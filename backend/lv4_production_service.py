@@ -44,22 +44,53 @@ def _run_pipeline(context):
     links = ()
     final_check = None
     access_denied = False
+    inputs_complete = False
+    state_supplied = False
+    prepared_state = set()
 
     def reasoner(request, evidence):
         """조회 세션이 닫힌 뒤 검사합니다. 계정 거부를 모델 장애 fallback으로 우회하지 않습니다."""
-        nonlocal links, final_check, access_denied
+        nonlocal links, final_check, access_denied, inputs_complete, state_supplied, prepared_state
         from database import SessionLocal
         def read():
+            from agent.lv4.state_specialist import AXES
+            for domain in ("body", "emotion"):
+                observation = getattr(context.state_context, domain)
+                origin = getattr(context, "_" + domain + "_origin")
+                if observation is not None and observation.source_ref == domain + "_source":
+                    if (origin is None or observation.observed_at is not None
+                            or observation.recorded_at != origin.recorded_at
+                            or tuple(getattr(observation, key) for key in (*AXES[domain], "confidence")) != origin.values
+                            or (domain == "emotion" and observation.dominant_emotion is not None)):
+                        raise PermissionError("state_origin_projection_changed")
             return read_evidence_links(session_factory=SessionLocal, user_id=context._evidence_owner,
                 memories=context._evidence_memories, evidence=evidence,
                 reference_time=max(context.reference_time, datetime.now(timezone.utc)), question=context.current_utterance,
-                body_origin=context._body_origin)
+                body_origin=context._body_origin, emotion_origin=context._emotion_origin)
         try:
             prepared = read()
         except Exception:
             access_denied = True
             raise PrivateModelAccessDenied from None
         links = prepared
+        state_refs = {"body_source": "body", "emotion_source": "emotion"}
+        verified = {(link.domain, link.evidence_ref) for link in prepared if link.validity == "VERIFIED_SOURCE"}
+        inputs_complete = all(
+            (item.source_type == "utterance" and item.evidence_ref == "current")
+            or (item.source_type in {"memory", "place"} and (item.source_type, item.evidence_ref) in verified)
+            or (item.source_type == "state" and (state_refs.get(item.evidence_ref), item.evidence_ref) in verified)
+            for item in evidence)
+        if request.state_opinion is not None:
+            state_supplied = True
+            prepared_state = {(item.evidence_ref, item.summary, item.observed_at) for item in evidence
+                if item.source_type == "state" and item.evidence_ref in state_refs}
+            # Aggregate conclusion/confidence can depend on inputs absent from reported used refs.
+            state = context.state_context
+            inputs_complete = inputs_complete and state.cognitive is None and not state.behaviors
+            supplied = {item.evidence_ref for item in evidence if item.source_type == "state"}
+            inputs_complete = inputs_complete and all(getattr(state, domain) is None
+                or (getattr(state, domain).source_ref == domain + "_source" and domain + "_source" in supplied)
+                for domain in ("body", "emotion"))
         def unchanged():
             nonlocal access_denied
             try:
@@ -88,7 +119,12 @@ def _run_pipeline(context):
         raise PrivateModelAccessDenied
     if final_check is not None:
         final_check()
+    if state_supplied:
+        inputs_complete = inputs_complete and result.state_opinion is not None and all(
+            item.source_type == "state" and (item.evidence_ref, item.summary, item.observed_at) in prepared_state
+            for item in result.state_opinion.evidence)
     result._evidence_read_links = links
+    result._evidence_inputs_complete = inputs_complete
     result._recommendation_candidate = candidates[-1] if candidates else None
     result._failure_diagnostic = diagnostics[-1] if diagnostics else None
     return result
@@ -177,13 +213,13 @@ def project_lv4_decision(result, text):
     reply = "\n".join([opinion.conclusion, *("- " + item.summary for item in opinion.suggested_actions)])
     links = tuple(getattr(result, "evidence_read_links", ()))
     evidence = checked.recommendation_opinion.evidence
-    body_refs = {link.evidence_ref for link in links if link.domain == "body" and link.validity == "VERIFIED_SOURCE"}
-    complete = all(item.source_type in {"utterance", "memory", "place"}
-        or (item.source_type == "state" and item.evidence_ref == "body_source" and item.evidence_ref in body_refs)
+    state_refs = {link.evidence_ref for link in links if link.domain in {"body", "emotion"} and link.validity == "VERIFIED_SOURCE"}
+    complete = getattr(result, "_evidence_inputs_complete", False) and all(item.source_type in {"utterance", "memory", "place"}
+        or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source"} and item.evidence_ref in state_refs)
         for item in evidence)
     complete = complete and all(link.validity == "VERIFIED_SOURCE" for link in links)
     complete = complete and len(links) == sum(item.source_type in {"memory", "place"}
-        or (item.source_type == "state" and item.evidence_ref == "body_source") for item in evidence)
+        or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source"}) for item in evidence)
     return Lv4ProductionDecision("ADOPTED", reply, arguments, confidence=opinion.confidence,
         risk_codes=tuple(item.code for item in opinion.risks), evidence_links=links, evidence_complete=complete)
 
@@ -229,6 +265,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
                 user_id=context.user_id, current_utterance=text, reference_time=datetime.now(timezone.utc),
             )
             body_origin = bridge.context._body_origin
+            emotion_origin = bridge.context._emotion_origin
             bridge = ContextBridgeResult.model_validate(bridge.model_dump())
             pipeline_context = bridge.context
             try:
@@ -242,6 +279,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             pipeline_context._evidence_owner = context.user_id
             pipeline_context._evidence_memories = tuple(memories[:4])
             pipeline_context._body_origin = body_origin
+            pipeline_context._emotion_origin = emotion_origin
             result = _run_pipeline(pipeline_context)
             # pipeline의 partial 실패가 내부 권한 거부를 숨겨도 이 경계에서 다시 fail-closed합니다.
             require_private_model_access()

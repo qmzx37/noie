@@ -98,6 +98,8 @@ class Lv4ContextBridge:
             relevant_constraints=CriticConstraints(memories=values["memory"], schedules=values["schedule"], relationships=values["relationship"]), places=values["place"])
         if state.body is not None and state.body.source_ref == "body_source":
             context._body_origin = state.body._body_origin
+        if state.emotion is not None and state.emotion.source_ref == "emotion_source":
+            context._emotion_origin = state.emotion._emotion_origin
         return ContextBridgeResult(context=context, diagnostics=diagnostics, bridge_status="PARTIAL" if any(item.status in {"failed", "not_configured"} for item in diagnostics) else "COMPLETE")
 
     @staticmethod
@@ -112,7 +114,18 @@ class Lv4ContextBridge:
                 if when is not None and not now-timedelta(minutes=120) <= when <= now:
                     continue
                 data = {name: row[name] for name in model.model_fields if name in row and name != "observed_at"}
-                if source == "body" and row.get("_body_origin") is not None:
+                if source == "emotion" and row.get("_emotion_origin") is not None:
+                    from .read_providers import EmotionOrigin
+                    from .state_specialist import AXES
+                    origin = row["_emotion_origin"]
+                    if (not isinstance(origin, EmotionOrigin) or origin.recorded_at != when
+                            or origin.values != tuple(row.get(key) for key in (*AXES["emotion"], "confidence"))):
+                        raise PermissionError("emotion_projection_changed")
+                    # The stored dominant label is private provenance, not a newly inferred input.
+                    data.update(source_ref="emotion_source", recorded_at=origin.recorded_at, dominant_emotion=None)
+                    observation = model(**data, observed_at=None)
+                    observation._emotion_origin = origin
+                elif source == "body" and row.get("_body_origin") is not None:
                     from .read_providers import BodyOrigin
                     origin = row["_body_origin"]
                     from .state_specialist import AXES

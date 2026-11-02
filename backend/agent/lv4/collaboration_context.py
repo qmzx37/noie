@@ -25,6 +25,7 @@ class Lv4CollaborationContext(ContractModel):
     _evidence_owner: UUID | None = PrivateAttr(default=None)
     _evidence_memories: tuple = PrivateAttr(default=())
     _body_origin: object | None = PrivateAttr(default=None)
+    _emotion_origin: object | None = PrivateAttr(default=None)
 
     @model_validator(mode="after")
     def validate_reference_time(self) -> "Lv4CollaborationContext":
@@ -47,6 +48,7 @@ class Lv4CollaborationResult(ContractModel):
     _recommendation_candidate: object | None = PrivateAttr(default=None)
     _failure_diagnostic: object | None = PrivateAttr(default=None)
     _evidence_read_links: tuple[EvidenceReadLink, ...] = PrivateAttr(default=())
+    _evidence_inputs_complete: bool = PrivateAttr(default=False)
 
     @property
     def evidence_read_links(self) -> tuple[EvidenceReadLink, ...]:

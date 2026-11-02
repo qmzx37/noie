@@ -27,6 +27,9 @@ class EmotionState(StateObservation):
     T: Score
     R: Score
     dominant_emotion: Literal["F", "A", "D", "J", "C", "G", "T", "R"] | None = None
+    source_ref: Literal["emotion_source"] | None = None
+    recorded_at: AwareDatetime | None = None
+    _emotion_origin: object | None = PrivateAttr(default=None)
 
 
 class BodyState(StateObservation):

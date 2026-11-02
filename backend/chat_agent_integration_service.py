@@ -195,6 +195,8 @@ def stage_final_chat_recommendation(context, arguments, reply, source, decision,
         candidate_memories=prepared.memories if prepared else [], confidence_basis="recommendation_candidate_not_arbitrator")
     if source == "lv4" and any(link.domain == "body" for link in evidence_links):
         binding["body_source_bound"] = True
+    if source == "lv4" and any(link.domain == "emotion" for link in evidence_links):
+        binding["emotion_source_bound"] = True
     lease = getattr(context, "chat_lease", None)
     if lease is not None:
         binding["request_lease"] = lease.stamp()

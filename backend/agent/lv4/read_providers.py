@@ -4,6 +4,7 @@ from datetime import timedelta
 from dataclasses import dataclass
 from hashlib import sha256
 import json
+import math
 from uuid import UUID
 
 from sqlalchemy import or_, text, select
@@ -76,16 +77,69 @@ def read_body_source(db, user_id, record_id, now):
     return BodyOrigin(user_id, row.id, source.id, row.created_at, values, snapshot)
 
 
-def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None):
+@dataclass(frozen=True)
+class EmotionOrigin:
+    owner_id: UUID
+    record_id: UUID
+    message_id: UUID
+    recorded_at: object
+    values: tuple
+    dominant_emotion: str | None
+    extractor_version: str | None
+    snapshot: tuple
+
+
+def read_emotion_source(db, user_id, record_id, now):
+    """Exact canonical extraction record; recording time is not emotion occurrence time."""
+    from memory_use_policy_service import canonical_source_predicate, require_source_use
+    from models.agent_action import AgentAction
+    predicate = canonical_source_predicate(EmotionEvent, user_id, now, "RECOMMENDATION")
+    row = db.scalar(select(EmotionEvent).where(EmotionEvent.id == record_id, predicate)
+        .execution_options(populate_existing=True))
+    latest = db.scalar(select(EmotionEvent.id).where(predicate,
+        EmotionEvent.created_at >= now - timedelta(minutes=120))
+        .order_by(EmotionEvent.created_at.desc(), EmotionEvent.id.desc()).limit(1))
+    if row is None or latest != row.id:
+        raise PermissionError("evidence_emotion_selection_changed")
+    source = db.get(Message, row.message_id, populate_existing=True)
+    action = db.get(AgentAction, row.agent_action_id, populate_existing=True)
+    values = tuple(getattr(row, key.lower()) for key in AXES["emotion"]) + (row.confidence,)
+    if (source is None or action is None or row.created_at.utcoffset() is None
+            or row.updated_at.utcoffset() is None or row.updated_at > now
+            or any(isinstance(value, bool) or not isinstance(value, (float, int))
+                or not math.isfinite(value) or not 0 <= value <= 1 for value in values)
+            or row.dominant_emotion not in (None, *AXES["emotion"]) or not isinstance(row.metadata_, dict)):
+        raise PermissionError("evidence_emotion_source_invalid")
+    provenance = (row.source, *(row.metadata_.get(key) for key in ("record_kind", "extractor_version", "pipeline")))
+    if any(value is not None and (not isinstance(value, str) or len(value) > 500) for value in provenance):
+        raise PermissionError("evidence_emotion_provenance_invalid")
+    require_source_use(db, user_id, source, "RECOMMENDATION")
+    revisions = list(db.execute(select(Memory.id, Memory.use_policy_revision, Memory.effective_use_deny_mask)
+        .join(MemoryEvidence, MemoryEvidence.memory_id == Memory.id).where(
+            MemoryEvidence.message_id == source.id, Memory.user_id == user_id)
+        .order_by(Memory.id).limit(MAX_EVIDENCE_READ_ITEMS + 1)))
+    if len(revisions) > MAX_EVIDENCE_READ_ITEMS or len(source.content) > MAX_READ_CONTENT_CHARS:
+        raise ResourceBudgetExceeded()
+    snapshot = ("emotion-record-v1", row.id, row.user_id, row.conversation_id, row.message_id,
+        row.agent_action_id, row.created_at, row.updated_at, values, row.dominant_emotion, provenance,
+        sha256(source.content.encode("utf-8")).hexdigest(), source.user_id, source.conversation_id,
+        source.role, source.created_at, action.action_id, action.updated_at,
+        tuple(tuple(revision) for revision in revisions))
+    return EmotionOrigin(user_id, row.id, source.id, row.created_at, values,
+        row.dominant_emotion, row.metadata_.get("extractor_version"), snapshot)
+
+
+def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None):
     """이미 선택한 Memory와 현재 Place만 원문으로 역추적합니다. 식별자는 모델에 보내지 않습니다."""
     selected = tuple(memories)[:4]
     targets = [item for item in evidence if item.source_type in {"memory", "place"}
-        or (item.source_type == "state" and item.evidence_ref == "body_source")]
+        or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source"})]
     if not targets:
         return ()
     if len(targets) > 7:
         raise ResourceBudgetExceeded()
-    unknown = lambda item: EvidenceReadLink("body" if item.evidence_ref == "body_source" else item.source_type, item.evidence_ref, user_id)
+    state_domains = {"body_source": "body", "emotion_source": "emotion"}
+    unknown = lambda item: EvidenceReadLink(state_domains.get(item.evidence_ref, item.source_type), item.evidence_ref, user_id)
     if not isinstance(user_id, UUID) or session_factory is None:
         return tuple(unknown(item) for item in targets)
     with session_factory() as db, db.no_autoflush:
@@ -94,10 +148,27 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
             if db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None))) is None:
                 raise PermissionError("evidence_owner_unavailable")
             result, held = [], pending_memory_correction_ids(db, user_id)
-            source_count, source_chars = 0, 0
+            proof_sources = {}
+            def account(rows):
+                proof_sources.update((row.id, len(row.content)) for row in rows)
+                if len(proof_sources) > MAX_EVIDENCE_READ_ITEMS or sum(proof_sources.values()) > MAX_READ_CONTENT_CHARS:
+                    raise ResourceBudgetExceeded()
             for item in targets:
                 link = unknown(item)
-                if item.source_type == "state":
+                if item.source_type == "state" and item.evidence_ref == "emotion_source":
+                    if not isinstance(emotion_origin, EmotionOrigin) or emotion_origin.owner_id != user_id:
+                        raise PermissionError("evidence_emotion_origin_missing")
+                    current = read_emotion_source(db, user_id, emotion_origin.record_id, reference_time)
+                    if current != emotion_origin:
+                        raise PermissionError("evidence_emotion_changed")
+                    expected = "emotion: " + ", ".join(f"{axis}={value}" for axis, value in zip(AXES["emotion"], current.values[:8]))
+                    expected += "; time_basis=recorded_at; actual_observed_at=unknown"
+                    if item.summary != expected or item.observed_at is not None:
+                        raise PermissionError("evidence_emotion_projection_changed")
+                    account([db.get(Message, current.message_id)])
+                    link = EvidenceReadLink("emotion", item.evidence_ref, user_id, current.record_id,
+                        (current.message_id,), "VERIFIED_SOURCE", snapshot=current.snapshot)
+                elif item.source_type == "state":
                     if not isinstance(body_origin, BodyOrigin) or body_origin.owner_id != user_id:
                         raise PermissionError("evidence_body_origin_missing")
                     current = read_body_source(db, user_id, body_origin.record_id, reference_time)
@@ -107,6 +178,7 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
                     expected += "; time_basis=recorded_at; actual_observed_at=unknown"
                     if item.summary != expected or item.observed_at is not None:
                         raise PermissionError("evidence_body_projection_changed")
+                    account([db.get(Message, current.message_id)])
                     link = EvidenceReadLink("body", item.evidence_ref, user_id, current.record_id,
                         (current.message_id,), "VERIFIED_SOURCE", snapshot=current.snapshot)
                 elif item.source_type == "memory":
@@ -130,10 +202,7 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
                             MemoryEvidence.memory_id == memory.id, Conversation.user_id == user_id,
                             Conversation.deleted_at.is_(None)).order_by(Message.id)
                         .limit(MAX_EVIDENCE_READ_ITEMS + 1)).scalars().all()
-                    source_count += len(rows)
-                    source_chars += sum(len(row.content) for row in rows)
-                    if source_count > MAX_EVIDENCE_READ_ITEMS or source_chars > MAX_READ_CONTENT_CHARS:
-                        raise ResourceBudgetExceeded()
+                    account(rows)
                     expected = getattr(candidate, "evidence_message_ids", None)
                     if expected is not None and frozenset(row.id for row in rows) != expected:
                         raise PermissionError("evidence_memory_rebound")
@@ -177,6 +246,7 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
                     from memory_use_policy_service import require_source_use, place_source_predicate
                     require_source_use(db, user_id, source, "RECOMMENDATION")
                     # Preserve the Provider's record time and unknown event time, not report time.
+                    account([source])
                     projected = PlaceContext(place_name=place.place_name, kind="context", relevance=1,
                         created_at=place.created_at, occurred_at=place.occurred_at)
                     excluded = {"confidence", "relevance", "preference_provenance"}
@@ -265,6 +335,11 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
                         # Origin stays server-only; equal values cannot select a different row.
                         try:
                             data["_body_origin"] = read_body_source(db, user_id, row.id, reference_time)
+                        except PermissionError:
+                            continue
+                    elif record_model is EmotionEvent:
+                        try:
+                            data["_emotion_origin"] = read_emotion_source(db, user_id, row.id, reference_time)
                         except PermissionError:
                             continue
                     result.append(data)

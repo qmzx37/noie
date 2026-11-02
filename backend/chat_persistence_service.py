@@ -417,9 +417,11 @@ def complete_chat_request(
                 if recommendation_delivery.binding.get("response_sha256") != chat_response_digest(response):
                     raise AccountWriteRejected("chat_response_changed")
             body_bound = recommendation_delivery is not None and recommendation_delivery.binding.get("body_source_bound") is True
-            if body_bound:
+            emotion_bound = recommendation_delivery is not None and recommendation_delivery.binding.get("emotion_source_bound") is True
+            state_bound = body_bound or emotion_bound
+            if state_bound:
                 if context.request_id is None or getattr(context, "chat_lease", None) is None:
-                    raise AccountWriteRejected("body_source_lease_required")
+                    raise AccountWriteRejected("state_source_lease_required")
                 from account_write_guard import bound_lifecycle_lock_wait
                 bound_lifecycle_lock_wait(db)
                 if db.scalar(select(User.id).where(User.id == context.user_id,
@@ -481,16 +483,17 @@ def complete_chat_request(
             if authority is not None:
                 assistant_message.metadata_ = {**assistant_message.metadata_, SIDECAR_KEY: authority}
             source_deadline = None
-            if body_bound:
-                from agent.chat_recommendation_binding import validate_recovery_binding, body_adoption_deadline
+            if state_bound:
+                from agent.chat_recommendation_binding import validate_recovery_binding, body_adoption_deadline, emotion_adoption_deadline
                 from agent.recommendation_service import verify_chat_receipt
                 from chat_request_lifecycle import database_now
                 row, action = verify_chat_receipt(db, context, content, source, recommendation_delivery)
                 now = database_now(db)
                 envelope = validate_recovery_binding(db, context, row, action, response=response, now=now)
-                source_deadline = body_adoption_deadline(db, envelope, now)
+                deadlines = (body_adoption_deadline(db, envelope, now), emotion_adoption_deadline(db, envelope, now))
+                source_deadline = min((deadline for deadline in deadlines if deadline is not None), default=None)
                 if source_deadline is None:
-                    raise AccountWriteRejected("body_source_missing")
+                    raise AccountWriteRejected("state_source_missing")
             if recommendation_delivery is not None:
                 from agent.recommendation_service import bind_chat_recommendation
                 bind_chat_recommendation(db, context, assistant_message, content, source, recommendation_delivery, response=response)
