@@ -14,7 +14,7 @@ from .collaboration_context import Lv4CollaborationContext
 from .critic_context import CriticConstraints
 from .place_context import PlaceContext, place_question
 from .recommendation_context import MemoryContext, RecommendationContext, RelationshipContext, ScheduleContext
-from .recommendation_specialist import prepare_evidence
+from .recommendation_specialist import prepare_evidence, current_only_request
 from .schemas import ContractModel, ShortText
 from .state_context import BodyState, CognitiveState, EmotionState, StateContext
 
@@ -62,15 +62,17 @@ class Lv4ContextBridge:
             raise TypeError("provider는 callable 또는 None이어야 합니다.")
         self._providers = providers
 
-    def build(self, *, user_id: UUID, current_utterance: str, reference_time: datetime) -> ContextBridgeResult:
+    def build(self, *, user_id: UUID, current_utterance: str, reference_time: datetime, current_only: bool = False) -> ContextBridgeResult:
         """원문을 수정하지 않고 실패한 source만 unknown으로 남기며 진단을 반환합니다."""
         user_id = TypeAdapter(UUID).validate_python(user_id)
         question = TypeAdapter(ShortText).validate_python(current_utterance)
         now = TypeAdapter(AwareDatetime).validate_python(reference_time)
+        if type(current_only) is not bool or (current_only and not current_only_request(question, now)):
+            raise ValueError("current_only_request_not_independent")
         values, diagnostics = {}, []
         for source in SOURCES:
             provider = getattr(self._providers, source)
-            if not recommendation_needed(question) or (source == "place" and not place_question(question)):
+            if current_only or not recommendation_needed(question) or (source == "place" and not place_question(question)):
                 status, selected = "skipped", []
             elif provider is None:
                 status, selected = "not_configured", []
@@ -96,6 +98,7 @@ class Lv4ContextBridge:
         state = StateContext(as_of=now, max_age_seconds=7200, **{name: values[name][0] if values[name] else None for name in ("emotion", "body", "cognitive")})
         context = Lv4CollaborationContext(current_utterance=question, reference_time=now, state_context=state,
             relevant_constraints=CriticConstraints(memories=values["memory"], schedules=values["schedule"], relationships=values["relationship"]), places=values["place"])
+        context._current_only = current_only
         if state.body is not None and state.body.source_ref == "body_source":
             context._body_origin = state.body._body_origin
         if state.emotion is not None and state.emotion.source_ref == "emotion_source":

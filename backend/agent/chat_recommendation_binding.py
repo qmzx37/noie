@@ -44,7 +44,7 @@ class SourceBinding(BaseModel):
     message_ids: tuple[UUID, ...] = Field(min_length=1, max_length=MAX_EVIDENCE_READ_ITEMS)
     snapshot_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     validity: Literal["VERIFIED_SOURCE"] = "VERIFIED_SOURCE"
-    usage: Literal["SUPPLIED_TO_ADAPTER", "MODEL_REPORTED_USED", "NOT_SUPPLIED"]
+    usage: Literal["SUPPLIED_TO_ADAPTER", "MODEL_REPORTED_USED", "NOT_SUPPLIED", "PRODUCT_USED"]
     semantic_status: Literal["UNVERIFIED"] = "UNVERIFIED"
     claim_subject: Literal["UNKNOWN"] = "UNKNOWN"
     answer_use: Literal["UNVERIFIED"] = "UNVERIFIED"
@@ -159,6 +159,26 @@ def _read_binding(action):
     return DeliveryBinding.model_validate(raw)
 
 
+def validate_product_provenance(sources, decision):
+    """제품 평가 출처를 모델 사용으로 위장하지 않고 기존 Receipt 해시에 결속합니다."""
+    product = [source for source in sources if source.usage == "PRODUCT_USED"]
+    decision = decision if isinstance(decision, dict) else {}
+    refs = decision.get("product_state_refs", [])
+    if not product and not refs:
+        return
+    model_refs = decision.get("model_evidence_refs")
+    domains = {"body_source": "body", "emotion_source": "emotion", "cognitive_source": "cognitive"}
+    if (decision.get("provenance_profile") != "candidate-then-state-v1"
+            or not isinstance(refs, list) or any(not isinstance(ref, str) or ref not in domains for ref in refs)
+            or len(refs) != len(set(refs)) or len(product) != len(refs) or set(refs) != {source.evidence_ref for source in product}
+            or not isinstance(model_refs, list) or any(not isinstance(ref, str) for ref in model_refs)
+            or model_refs != ["current"]
+            or set(refs).intersection(model_refs)
+            or any(source.domain != domains.get(source.evidence_ref) or source.validity != "VERIFIED_SOURCE"
+                or source.record_id is None or not source.message_ids for source in product)):
+        raise ValueError("product_provenance_invalid")
+
+
 def _validate_sealed_delivery(db, context, row, action, *, response=None, now=None):
     """Validate immutable historical material, not its suitability for adoption."""
     envelope = _read_binding(action)
@@ -196,6 +216,7 @@ def _validate_sealed_delivery(db, context, row, action, *, response=None, now=No
         raise ValueError("source_invalid")
     if any(source.owner_id != context.user_id for source in envelope.evidence):
         raise ValueError("source_invalid")
+    validate_product_provenance(envelope.evidence, binding.get("decision"))
     return envelope
 
 
@@ -257,21 +278,22 @@ def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(
     row, action = verify_chat_receipt(db, context, response["reply"], receipt.binding["reply_source"], receipt)
     original = db.get(Message, context.user_message_id, populate_existing=True)
     links = tuple(evidence_links)
+    validate_product_provenance(links, receipt.binding.get("decision"))
     if len(links) > 7:
         raise ValueError("too_many_sources")
     if any(link.domain == "body" for link in links) and (
             not receipt.binding.get("body_source_bound") or getattr(context, "chat_lease", None) is None
-            or any(link.validity != "VERIFIED_SOURCE" or link.usage != "MODEL_REPORTED_USED"
+            or any(link.validity != "VERIFIED_SOURCE" or link.usage not in {"MODEL_REPORTED_USED", "PRODUCT_USED"}
                 for link in links if link.domain == "body")):
         raise ValueError("body_source_not_bound")
     if any(link.domain == "emotion" for link in links) and (
             receipt.binding.get("emotion_source_bound") is not True or getattr(context, "chat_lease", None) is None
-            or any(link.validity != "VERIFIED_SOURCE" or link.usage != "MODEL_REPORTED_USED"
+            or any(link.validity != "VERIFIED_SOURCE" or link.usage not in {"MODEL_REPORTED_USED", "PRODUCT_USED"}
                 for link in links if link.domain == "emotion")):
         raise ValueError("emotion_source_not_bound")
     if any(link.domain == "cognitive" for link in links) and (
             receipt.binding.get("cognitive_source_bound") is not True or getattr(context, "chat_lease", None) is None
-            or any(link.validity != "VERIFIED_SOURCE" or link.usage != "MODEL_REPORTED_USED"
+            or any(link.validity != "VERIFIED_SOURCE" or link.usage not in {"MODEL_REPORTED_USED", "PRODUCT_USED"}
                 for link in links if link.domain == "cognitive")):
         raise ValueError("cognitive_source_not_bound")
     sources = tuple(SourceBinding(domain=link.domain, evidence_ref=link.evidence_ref, owner_id=link.owner_id,

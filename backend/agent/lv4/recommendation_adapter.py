@@ -54,6 +54,7 @@ class OpenAIRecommendationAdapter:
         """추천만 생성하고 실제 사용한 참조를 요청합니다. DB/Gateway/Executor를 호출하지 않습니다."""
         schema = recommendation_output_schema()
         schema["properties"]["used_evidence_refs"] = {"type": "array", "items": {"type": "string", "enum": [item.evidence_ref for item in evidence]}, "maxItems": 12}
+        schema["properties"]["used_evidence_refs"]["description"] = "실제 판단에 사용한 전달 근거의 정확한 evidence_ref. State opinion을 사용하면 state_evidence_dependencies의 원본 참조도 사용 근거에 포함한다. 미사용 근거를 추가하지 않는다."
         schema["required"].append("used_evidence_refs")
         schema["properties"]["needs_user_input"] = {"type": "boolean"}
         schema["properties"]["input_question"] = {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 500}, {"type": "null"}]}
@@ -62,7 +63,9 @@ class OpenAIRecommendationAdapter:
         # Lv4 Place evidence에만 적용하며 기존 production prompt는 수정하지 않습니다.
         purpose += " Place visit/context는 선호가 아니다. preference=like/dislike가 명시된 경우만 당시 선호 근거다. Place로 감정/관계/거리/영업시간을 추론하지 않으며 과거 장소가 현재 의사를 뒤집지 않는다."
         # Phase 8.1의 유일한 prompt 보완: 필수 대상 누락과 단순 개인 정보 unknown을 구분합니다.
-        purpose += " 비교할 대상 자체가 없거나 하나가 빠졌다면 일반론 대신 핵심 질문 하나만 input_question에 담고 needs_user_input=true, needs_action=false, actions=[]로 반환한다. 질문을 recommendation action으로 만들지 않는다. 선택지가 충분하고 개인 상태만 일부 unknown이면 조건부 후보를 제시할 수 있으며 질문을 강제하지 않는다."
+        purpose += " 명시적인 비교 질문에서 대상 자체가 없거나 하나가 빠졌다면 핵심 질문 하나만 input_question에 담고 needs_user_input=true, needs_action=false, actions=[]로 반환한다. 질문을 recommendation action으로 만들지 않는다. 선택지가 충분하고 개인 상태만 일부 unknown이면 조건부 후보를 제시할 수 있으며 질문을 강제하지 않는다."
+        purpose += " 명시적인 개발 시작 추천 요청은 비교 대상 누락과 다르다. 유효한 구체적 후보가 있으면 우선 활용한다. 프로젝트 진행 상황이나 작업 목록을 모르면 이를 만들지 말고, 가능할 때 '5분 동안 지금 떠오르는 개발 작업을 적고 작은 한 가지 고르기' 같은 작은 준비 행동을 제안할 수 있다. 이는 기존 작업이 실제 존재한다는 주장이 아닌 선택 가능한 시작 제안이다. 사용자 확정 행동·시간 제한·거부 의사를 유지하며, 위험한 변경이나 실제로 필수인 정보가 없으면 NEEDS_INPUT을 유지한다. 단순 보고/모든 질문을 추천으로 바꾸지 않는다."
+        purpose += " State opinion은 state_evidence_dependencies의 종합 해석이므로 이를 고려한 추천은 실제로 그 원본 제약을 함께 검토하고 정확한 참조를 반환해야 한다. 이 경로에서 추천 action을 수용하려면 전달된 State 원본 참조가 모두 필요하다. 단순히 제공됐다는 이유로 사용했다고 거짓 주장하거나 ID만 붙이지 않는다. State를 사용하지 못한 경우 이 의존성이 있는 추천을 반환하지 말고 필요한 확인 또는 무추천 계약을 사용한다. 현재 발화만 사용한 확인 질문은 current만 참조할 수 있다."
         # Phase 8.3의 단 한 번의 의미 보완입니다. 앞의 Lv3 일반 시작 규칙보다 이 Suggest 목적이 우선합니다.
         purpose += " 사용자가 구체적인 후보를 제시했다면 '중요한 하나부터' 같은 일반론 대신 그 후보를 이름으로 짚고 선택 기준 또는 작은 시작 행동을 제시한다. 확인되지 않은 개인 상태는 조건으로만 표현한다. 관계의 명칭이 없어도 만남/대화 선택에 답할 수 있으면 친구 여부나 현재 관계를 추가 질문하지 않는다. 임시 인물 표현은 그대로 쓰고 실명/친밀도/지속 만남을 묻지 않는다. 단 인물 구분이 현재 요청에 필수이면 가장 필요한 질문 하나만 한다. 과거 한번 싸움은 현재 나쁜 관계나 미해결 갈등이 아니며 rationale에서도 감정 정리/관계 회복이 필요하다고 확정하지 않는다. 현재 긍정 진술을 우선한다. 명시적 선택 질문은 뒤의 상태 보고만으로 무추천으로 바꾸지 않는다. 선택지가 충분하면 주 후보와 필요시 대안 하나로 답하고 우선순위 결정을 다시 사용자에게 떠넘기지 않는다."
         # 승인된 Behavior 필드만 전송합니다. raw evidence와 Message UUID는 내부에 남깁니다.
@@ -79,6 +82,9 @@ class OpenAIRecommendationAdapter:
                    "reference_time": context.reference_time.isoformat(),
                    "state_opinion": context.state_opinion.model_dump(mode="json", exclude={"evidence", "suggested_actions"}) if context.state_opinion else None,
                    "recommendation_evidence": standard_evidence}
+        payload["state_evidence_dependencies"] = [item.evidence_ref for item in evidence
+            if context.state_opinion is not None and item.source_type == "state"
+            and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"}]
         # 기존 purpose 지시는 그대로 둡니다. Behavior가 없는 호출에는 이 추가 지시도 없습니다.
         behavior_instruction = ""
         if behavior_context:

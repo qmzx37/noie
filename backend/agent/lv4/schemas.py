@@ -22,7 +22,7 @@ class EvidenceReadLink:
     message_ids: tuple[UUID, ...] = field(default=(), repr=False)
     validity: Literal["VERIFIED_SOURCE", "UNKNOWN"] = "UNKNOWN"
     stage: Literal["recommendation"] = "recommendation"
-    usage: Literal["SUPPLIED_TO_ADAPTER", "MODEL_REPORTED_USED", "NOT_SUPPLIED"] = "NOT_SUPPLIED"
+    usage: Literal["SUPPLIED_TO_ADAPTER", "MODEL_REPORTED_USED", "NOT_SUPPLIED", "PRODUCT_USED"] = "NOT_SUPPLIED"
     semantic_status: Literal["UNVERIFIED"] = "UNVERIFIED"
     claim_subject: Literal["UNKNOWN"] = "UNKNOWN"
     answer_use: Literal["UNVERIFIED"] = "UNVERIFIED"

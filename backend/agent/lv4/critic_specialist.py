@@ -8,9 +8,10 @@ from .critic_context import CriticContext
 from .schemas import AgentOpinion, OpinionEvidence, OpinionRisk, SpecialistInput, SuggestedAction
 from .specialist import SpecialistAgent
 from .place_context import PlaceContext, related_place
-from .recommendation_specialist import planned_duration_seconds, required_choice_question, unnecessary_relationship_question
-from .recommendation_context import related_relationship, explicit_choice_labels, relationship_choice, relationship_evidence_summary
+from .recommendation_specialist import planned_duration_seconds, required_choice_question, unnecessary_relationship_question, contextual_candidate_order, prepare_evidence
+from .recommendation_context import RecommendationContext, related_relationship, explicit_choice_labels, relationship_choice, relationship_evidence_summary
 from .schedule_ordering import ordering_issues, temporal_verdict
+from .state_specialist import state_review_issues, fuse_state
 
 
 def _asserts_certainty(text: str) -> bool:
@@ -210,6 +211,23 @@ class CriticSpecialist(SpecialistAgent):
             user = OpinionEvidence(source_type="utterance", evidence_ref="current", summary=request.current_utterance)
             assertions = _recommendation_assertions("\n".join(dict.fromkeys(
                 [recommendation.conclusion, *(item.summary for item in choices)])), request.current_utterance)
+            state_issues = set().union(*(state_review_issues(value, request.current_utterance, state, reference_time=request.reference_time)
+                for value in (recommendation.conclusion, *(item.summary for item in choices), rationale)))
+            state_sources = [] if state is None else [item for item in state.evidence if item.source_type == "state"][:3]
+            fusion = fuse_state(state, reference_time=request.reference_time, current_utterance=request.current_utterance)
+            proposed = [item.summary for item in choices]
+            if request.reference_time is not None:
+                selection_context = RecommendationContext(current_utterance=request.current_utterance, reference_time=request.reference_time,
+                    memories=request.relevant_constraints.memories, schedules=request.relevant_constraints.schedules)
+                ordered, _ = contextual_candidate_order(proposed, fusion, selection_context, prepare_evidence(selection_context))
+                if proposed and ordered != tuple(proposed):
+                    concern("opinion_conflict", "현재 목표·시간·선호·상태 제약과 후보 선택이 충돌합니다.", [user, quoted, *state_sources])
+            if state_issues & {"conflict", "confidence"}:
+                concern("opinion_conflict", "현재 상태 진술 또는 관찰 근거와 추천의 상태 단정이 일치하지 않습니다.", [user, quoted, *state_sources])
+            if "unsupported" in state_issues:
+                concern("unsupported_inference", "확인되지 않은 집중·피로·안정 상태를 단정했습니다.", [user, quoted, *state_sources])
+            if "confidence" in state_issues:
+                concern("state_confidence_overstatement", "상태 근거의 신뢰도보다 확정적인 표현입니다.", [user, quoted, *state_sources])
             if any(_ungrounded_current_relationship(value, request.current_utterance)
                    for value in (recommendation.conclusion, *(item.summary for item in choices), rationale)):
                 concern("relationship_overinterpretation", "현재 발화에 없는 관계 상태를 과거 사건이나 다른 대상의 근거로 확정했습니다.", [user, quoted])

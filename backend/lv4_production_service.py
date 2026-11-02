@@ -2,12 +2,13 @@
 
 import json
 import os
+from hashlib import sha256
 from datetime import datetime, timezone
 from uuid import UUID
 from dataclasses import dataclass, replace, field
 from pydantic import ValidationError
 from agent.recommendation_schemas import RecommendationArguments
-from agent.lv4.recommendation_specialist import RecommendationDecision
+from agent.lv4.recommendation_specialist import RecommendationDecision, planned_duration_seconds, current_only_request
 
 from agent.recommendation_context import recommendation_needed
 from agent.lv4.arbitrator_specialist import ArbitratorSpecialist
@@ -37,8 +38,23 @@ def _emit(outcome, reason):
         pass
 
 
-def _run_pipeline(context):
+def _run_pipeline(context, *, candidate_state_evaluation=True):
     """새 판단 규칙 없이 기존 네 Specialist를 연결하고 SDK 전송 직전 소유권을 재검사합니다."""
+    if context._current_only:
+        if (not current_only_request(context.current_utterance, context.reference_time)
+                or any(getattr(context.state_context, domain) is not None for domain in ("body", "emotion", "cognitive"))
+                or context.state_context.behaviors or context.places or context._evidence_memories
+                or any(getattr(context.relevant_constraints, name) for name in ("memories", "schedules", "relationships"))
+                or any(getattr(context, "_" + domain + "_origin") is not None for domain in ("body", "emotion", "cognitive"))):
+            raise PrivateModelAccessDenied
+    if type(candidate_state_evaluation) is not bool:
+        raise TypeError("candidate_state_evaluation은 bool이어야 합니다.")
+    state_domains = ("body", "emotion", "cognitive")
+    present = [domain for domain in state_domains if getattr(context.state_context, domain) is not None]
+    product_mode = (candidate_state_evaluation and not context._current_only and bool(present)
+        and not context.state_context.behaviors and not context.places and not context._evidence_memories
+        and not any(getattr(context.relevant_constraints, name) for name in ("memories", "schedules", "relationships"))
+        and all(getattr(context.state_context, domain).source_ref == domain + "_source" for domain in present))
     adapter = OpenAIRecommendationAdapter()
     candidates, diagnostics = [], []
     links = ()
@@ -47,10 +63,11 @@ def _run_pipeline(context):
     inputs_complete = False
     state_supplied = False
     prepared_state = set()
+    model_refs = ()
 
     def reasoner(request, evidence):
         """조회 세션이 닫힌 뒤 검사합니다. 계정 거부를 모델 장애 fallback으로 우회하지 않습니다."""
-        nonlocal links, final_check, access_denied, inputs_complete, state_supplied, prepared_state
+        nonlocal links, final_check, access_denied, inputs_complete, state_supplied, prepared_state, model_refs
         from database import SessionLocal
         def read():
             from agent.lv4.state_specialist import AXES
@@ -102,18 +119,22 @@ def _run_pipeline(context):
             access_denied = True
             raise PrivateModelAccessDenied from None
         final_check = unchanged
+        model_evidence = [item for item in evidence if item.source_type != "state"] if product_mode else evidence
+        model_request = request.model_copy(update={"state_opinion": None}) if product_mode else request
+        supplied_refs = {item.evidence_ref for item in model_evidence}
         with private_model_access_scope(unchanged):
             require_private_model_access()
-            links = tuple(replace(link, usage="SUPPLIED_TO_ADAPTER") for link in prepared)
-            result = adapter(request, evidence)
+            links = tuple(replace(link, usage="SUPPLIED_TO_ADAPTER" if link.evidence_ref in supplied_refs else "NOT_SUPPLIED") for link in prepared)
+            result = adapter(model_request, model_evidence)
             unchanged()
+        model_refs = tuple(result.used_evidence_refs)
         links = tuple(replace(link, usage="MODEL_REPORTED_USED" if link.evidence_ref in result.used_evidence_refs
-            else "SUPPLIED_TO_ADAPTER") for link in prepared)
+            else "SUPPLIED_TO_ADAPTER" if link.evidence_ref in supplied_refs else "NOT_SUPPLIED") for link in prepared)
         candidates.append(result.recommendation)
         return result
 
     result = Lv4CollaborationPipeline(
-        state_agent=StateSpecialist(), recommendation_agent=RecommendationSpecialist(reasoner),
+        state_agent=StateSpecialist(), recommendation_agent=RecommendationSpecialist(reasoner, product_state_evaluation=product_mode),
         critic_agent=CriticSpecialist(), arbitrator_agent=ArbitratorSpecialist(),
     ).run(context, failure_observer=diagnostics.append)
     if access_denied:
@@ -124,10 +145,24 @@ def _run_pipeline(context):
         inputs_complete = inputs_complete and result.state_opinion is not None and all(
             item.source_type == "state" and (item.evidence_ref, item.summary, item.observed_at) in prepared_state
             for item in result.state_opinion.evidence)
+    product_refs = ()
+    opinion = result.recommendation_opinion
+    if product_mode and opinion is not None and opinion.result_status == "OK":
+        trace = json.loads("".join(item.summary for item in opinion.risks if item.code == "contextual_selection"))
+        product_refs = tuple(trace["product_state_refs"])
+        expected = {item[0] for item in prepared_state}
+        if (len(product_refs) != len(set(product_refs)) or set(product_refs) != expected
+                or trace["model_evidence_refs"] != list(model_refs)
+                or set(product_refs) & set(model_refs)):
+            raise PrivateModelAccessDenied
+        links = tuple(replace(link, usage="PRODUCT_USED") if link.evidence_ref in product_refs else link for link in links)
     result._evidence_read_links = links
     result._evidence_inputs_complete = inputs_complete
     result._recommendation_candidate = candidates[-1] if candidates else None
     result._failure_diagnostic = diagnostics[-1] if diagnostics else None
+    result._model_evidence_refs = model_refs
+    result._product_state_refs = product_refs
+    result._reviewed_selection_reason = _reviewed_selection_reason(result, context.current_utterance)
     return result
 
 
@@ -141,14 +176,82 @@ class Lv4ProductionDecision:
     risk_codes: tuple[str, ...] = ()
     evidence_links: tuple = field(default=(), repr=False, compare=False)
     evidence_complete: bool = False
+    product_state_refs: tuple[str, ...] = field(default=(), repr=False)
+    model_evidence_refs: tuple[str, ...] = field(default=(), repr=False)
 
     def audit(self):
-        return dict(status=self.status, source="lv4", confidence=self.confidence,
+        value = dict(status=self.status, source="lv4", confidence=self.confidence,
             risk_codes=list(self.risk_codes), confidence_basis="arbitrator")
+        if self.product_state_refs:
+            value.update(provenance_profile="candidate-then-state-v1", product_state_refs=list(self.product_state_refs),
+                model_evidence_refs=list(self.model_evidence_refs))
+        return value
 
 
 def deferred_lv4_decision(status="VALIDATION_REJECTED"):
     return Lv4ProductionDecision(status, "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.")
+
+
+def _evidence_complete(result, checked):
+    links = tuple(getattr(result, "evidence_read_links", ()))
+    evidence = checked.recommendation_opinion.evidence
+    state_refs = {link.evidence_ref for link in links if link.domain in {"body", "emotion", "cognitive"} and link.validity == "VERIFIED_SOURCE"}
+    complete = getattr(result, "_evidence_inputs_complete", False) and all(item.source_type in {"utterance", "memory", "place"}
+        or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"} and item.evidence_ref in state_refs)
+        for item in evidence)
+    complete = complete and all(link.validity == "VERIFIED_SOURCE" for link in links)
+    products = set(getattr(result, "_product_state_refs", ()))
+    if products:
+        complete = complete and products == {link.evidence_ref for link in links if link.usage == "PRODUCT_USED"}
+        complete = complete and not products.intersection(getattr(result, "_model_evidence_refs", ()))
+    return complete and len(links) == sum(item.source_type in {"memory", "place"}
+        or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"}) for item in evidence)
+
+
+def _decision_fingerprint(result, text):
+    payload = {"text": text, "result": result.model_dump(mode="json")}
+    return sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def _reviewed_selection_reason(result, text):
+    """Render only reviewed selection constraints; never publish arbitrary model rationale or Memory."""
+    rec, critic, final = result.recommendation_opinion, result.critic_opinion, result.arbitrator_opinion
+    if (result.pipeline_status != "COMPLETED" or rec is None or critic is None or final is None
+            or any(o.result_status != "OK" or o.needs_user_input for o in (rec, critic, final))
+            or critic.risks or not isinstance(result._recommendation_candidate, RecommendationArguments)
+            or not _evidence_complete(result, result)):
+        return None
+    selected = [a.summary.removeprefix("선택 후보: ") for a in final.suggested_actions]
+    if selected != [a.summary for a in rec.suggested_actions] or not selected:
+        return None
+    if any(a.mode != "suggest" for a in final.suggested_actions):
+        return None
+    try:
+        trace = json.loads("".join(r.summary for r in rec.risks if r.code == "contextual_selection"))
+        refs = set(trace["preference_refs"]) | set(trace["constraint_refs"])
+        if not refs <= {e.evidence_ref for e in rec.evidence}:
+            return None
+        parts = []
+        budget = trace["budget_seconds"]
+        if type(budget) is int and budget >= 0 and all(0 < planned_duration_seconds(a) <= budget for a in selected):
+            parts.append(f"확인된 {budget/60:g}분 시간 범위 안에 드는 후보를 골랐습니다.")
+        goal = {"development": "개발", "study": "공부", "assignment": "과제"}.get(trace["goal"])
+        if goal:
+            parts.append(f"현재 {goal} 목표에 연결된 기존 후보입니다.")
+        labels = {"body_load": "신체 부담", "cognitive_load": "인지 부담", "low_focus": "집중 관련 제약", "emotional_load": "정서 부담"}
+        loads = [labels[key] for key in trace["state"] if key in labels]
+        if loads:
+            parts.append("전달된 상태 근거의 " + "·".join(loads) + "을 함께 고려했습니다.")
+        if "current_over_history" in trace["conflicts"]:
+            parts.append("과거 선호보다 이번에 명시한 선택을 우선했습니다.")
+        elif trace["preference_refs"]:
+            parts.append("현재 사용이 허용된 선호 근거만 참고했습니다.")
+        reason = " ".join(parts)
+        if reason and len(reason) <= 500:
+            return _decision_fingerprint(result, text), reason
+    except (ValueError, TypeError, KeyError):
+        pass
+    return None
 
 
 def _safe_lv3_fallback(context, candidate):
@@ -203,26 +306,28 @@ def project_lv4_decision(result, text):
         return deferred_lv4_decision()
     summaries = [item.summary.removeprefix("선택 후보: ") for item in opinion.suggested_actions]
     candidate = getattr(result, "_recommendation_candidate", None)
-    same = candidate is not None and summaries == [item.summary for item in checked.recommendation_opinion.suggested_actions]
+    same = (candidate is not None and summaries == [item.summary for item in checked.recommendation_opinion.suggested_actions]
+        and summaries == [candidate.primary_action] + ([candidate.alternative_action] if candidate.alternative_action else []))
+    complete = _evidence_complete(result, checked)
+    products = tuple(getattr(result, "_product_state_refs", ()))
+    if products and not complete:
+        return deferred_lv4_decision()
+    reviewed_reason = getattr(result, "_reviewed_selection_reason", None)
+    reason = (reviewed_reason[1] if complete and reviewed_reason is not None
+        and reviewed_reason[0] == _decision_fingerprint(checked, text) else opinion.conclusion)
     try:
         arguments = RecommendationArguments(primary_action=summaries[0], alternative_action=summaries[1] if len(summaries) == 2 else None,
-            rationale=opinion.conclusion, confidence=checked.recommendation_opinion.confidence,
+            rationale=reason, confidence=checked.recommendation_opinion.confidence,
             recommendation_kind=candidate.recommendation_kind if same else ("tradeoff" if len(summaries) == 2 else "direct"),
             reassess_after_minutes=candidate.reassess_after_minutes if same else None)
     except (ValidationError, AttributeError):
         return deferred_lv4_decision()
-    reply = "\n".join([opinion.conclusion, *("- " + item.summary for item in opinion.suggested_actions)])
+    reply = "\n".join([*([reason] if reason != opinion.conclusion else []), opinion.conclusion,
+        *("- " + item.summary for item in opinion.suggested_actions)])
     links = tuple(getattr(result, "evidence_read_links", ()))
-    evidence = checked.recommendation_opinion.evidence
-    state_refs = {link.evidence_ref for link in links if link.domain in {"body", "emotion", "cognitive"} and link.validity == "VERIFIED_SOURCE"}
-    complete = getattr(result, "_evidence_inputs_complete", False) and all(item.source_type in {"utterance", "memory", "place"}
-        or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"} and item.evidence_ref in state_refs)
-        for item in evidence)
-    complete = complete and all(link.validity == "VERIFIED_SOURCE" for link in links)
-    complete = complete and len(links) == sum(item.source_type in {"memory", "place"}
-        or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"}) for item in evidence)
     return Lv4ProductionDecision("ADOPTED", reply, arguments, confidence=opinion.confidence,
-        risk_codes=tuple(item.code for item in opinion.risks), evidence_links=links, evidence_complete=complete)
+        risk_codes=tuple(item.code for item in opinion.risks), evidence_links=links, evidence_complete=complete,
+        product_state_refs=products, model_evidence_refs=tuple(getattr(result, "_model_evidence_refs", ())))
 
 
 def format_lv4_reply(result, text):
@@ -260,10 +365,12 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
         # 최초 소유자를 고정하며 dev-user로 재선택하거나 DB transaction을 모델 통신 중 유지하지 않습니다.
         with private_model_access_scope(lambda: require_active_chat_user(context.user_id)):
             require_private_model_access()
-            selected = tuple({"content": item.content, "relevance": item.relevance,
+            reference_time = datetime.now(timezone.utc)
+            current_only = current_only_request(text, reference_time)
+            selected = () if current_only else tuple({"content": item.content, "relevance": item.relevance,
                               "confidence": getattr(item, "confidence", None)} for item in memories[:4])
             bridge = _make_bridge(context.user_id, selected).build(
-                user_id=context.user_id, current_utterance=text, reference_time=datetime.now(timezone.utc),
+                user_id=context.user_id, current_utterance=text, reference_time=reference_time, current_only=current_only,
             )
             body_origin = bridge.context._body_origin
             emotion_origin = bridge.context._emotion_origin
@@ -272,14 +379,15 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             pipeline_context = bridge.context
             try:
                 # 기존 feature flag/추천 gate 안에서만 현재 소유자의 메시지 하나를 읽습니다.
-                behaviors = read_behavior(user_id=context.user_id, message_id=context.user_message_id, current_utterance=text)
+                behaviors = [] if current_only else read_behavior(user_id=context.user_id, message_id=context.user_message_id, current_utterance=text)
                 state = StateContext.model_validate({**pipeline_context.state_context.model_dump(), "behaviors": behaviors})
                 pipeline_context = Lv4CollaborationContext.model_validate({**pipeline_context.model_dump(), "state_context": state})
             except Exception:
                 # None/invalid/exception은 기존 Lv4 판단과 /chat을 중단하지 않습니다.
                 pass
             pipeline_context._evidence_owner = context.user_id
-            pipeline_context._evidence_memories = tuple(memories[:4])
+            pipeline_context._evidence_memories = () if current_only else tuple(memories[:4])
+            pipeline_context._current_only = current_only
             pipeline_context._body_origin = body_origin
             pipeline_context._emotion_origin = emotion_origin
             pipeline_context._cognitive_origin = cognitive_origin
@@ -287,7 +395,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             # pipeline의 partial 실패가 내부 권한 거부를 숨겨도 이 경계에서 다시 fail-closed합니다.
             require_private_model_access()
             decision = project_lv4_decision(result, text)
-            if decision.status == "TECHNICAL_FAILURE" and _safe_lv3_fallback(pipeline_context, fallback_candidate):
+            if not current_only and decision.status == "TECHNICAL_FAILURE" and _safe_lv3_fallback(pipeline_context, fallback_candidate):
                 decision = replace(decision, reply=None, fallback_approved=True)
         _emit("adopted" if decision.status == "ADOPTED" else "deferred", decision.status.lower())
         return decision

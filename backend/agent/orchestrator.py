@@ -6,6 +6,7 @@ from resource_budget import create_model_response
 
 import json
 import os
+import re
 from copy import deepcopy
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -266,6 +267,41 @@ def recommendation_output_schema() -> dict:
     return schema
 
 
+def ground_cognitive_uncertainty(payload: dict, text: str) -> dict:
+    """선택 도움 요청을 인지 상태로 승격하지 않고 직접 보고가 없는 축만 unknown으로 둡니다."""
+    actions = payload.get("actions", [])
+    if (payload.get("needs_action") != bool(actions)
+            or [a.get("execution_order") for a in actions] != list(range(1, len(actions) + 1))):
+        return payload
+    reports = []
+    source = re.sub(r'''"[^"]*"|'[^']*'|“[^”]*”|‘[^’]*’|`[^`]*`''', " ", text)
+    for clause in re.split(r"(?<=[.!?;\n])|지만|는데", source):
+        compact = re.sub(r"\s+", "", clause)
+        subjects = re.findall(r"(?:^|\s)([가-힣A-Za-z0-9_]+?)(?:가|는|은|이)(?=\s)", clause)
+        if (any(s not in {"나", "저", "내", "제", "오늘", "지금", "현재", "요즘", "이제", "판단", "생각", "확신", "결정", "방향", "방법"} for s in subjects)
+                or re.search(r"친구|동료|엄마|아빠|그녀|[?？]|만약|가정|라면|다면|내일|어제|지난|아까|했었|했어|라고|다고|모르겠대|혼란스럽대", compact)):
+            continue
+        low = bool(re.search(r"불확실하지않|불확실하진않|판단에확신(?:이)?있", compact))
+        if not low and re.search(r"건아니|것은아니|지않|진않", compact):
+            continue
+        high = bool(re.search(r"(?:방향|방법).{0,12}맞는지모르겠|(?:뭘|무엇을|어떤것을).{0,12}(?:선택|결정|해야할지).{0,8}모르겠|(?:결정|선택)(?:을)?못하|혼란스러|판단(?:이)?어려|확신(?:이)?없|불확실(?:해|하)", compact)) and not low
+        if low or high:
+            reports.append("low" if low else "high")
+    remaining = []
+    for action in actions:
+        if action.get("intent") == "record_cognitive_state":
+            try:
+                checked = OrchestratorAction.model_validate(action)
+            except (ValidationError, ValueError):
+                remaining.append(action)
+                continue
+            value = checked.arguments.uncertainty
+            if value is not None and ("low" if value < .4 else "high") not in reports:
+                action = {**action, "arguments": {**action["arguments"], "uncertainty": None}}
+        remaining.append(action)
+    return {**payload, "actions": remaining}
+
+
 def discard_unknown_state_candidates(payload: dict) -> dict:
     """LLM의 전부 unknown인 placeholder만 제외하고 정상 도메인은 보존합니다."""
     actions = payload.get("actions", [])
@@ -448,6 +484,7 @@ def orchestrate_with_openai(
                 payload = {**payload, "needs_action": bool(kept), "actions": [{**item, "execution_order": index} for index, item in enumerate(kept, 1)]}
         if relationship_only and any(item.get("type") != "relationship" or item.get("intent") != "record_relationship_event" for item in payload.get("actions", [])):
             raise ValueError("relationship_purpose_violation")
+        payload = ground_cognitive_uncertainty(payload, text)
         return OrchestratorResult.model_validate(isolate_relationship_candidates(isolate_invalid_recommendations(discard_unknown_state_candidates(payload)), text))
     except Exception as error:
         print_openai_error(error)

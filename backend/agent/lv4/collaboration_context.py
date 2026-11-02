@@ -27,6 +27,7 @@ class Lv4CollaborationContext(ContractModel):
     _body_origin: object | None = PrivateAttr(default=None)
     _emotion_origin: object | None = PrivateAttr(default=None)
     _cognitive_origin: object | None = PrivateAttr(default=None)
+    _current_only: bool = PrivateAttr(default=False)
 
     @model_validator(mode="after")
     def validate_reference_time(self) -> "Lv4CollaborationContext":
@@ -50,6 +51,9 @@ class Lv4CollaborationResult(ContractModel):
     _failure_diagnostic: object | None = PrivateAttr(default=None)
     _evidence_read_links: tuple[EvidenceReadLink, ...] = PrivateAttr(default=())
     _evidence_inputs_complete: bool = PrivateAttr(default=False)
+    _reviewed_selection_reason: tuple[str, str] | None = PrivateAttr(default=None)
+    _model_evidence_refs: tuple[str, ...] = PrivateAttr(default=())
+    _product_state_refs: tuple[str, ...] = PrivateAttr(default=())
 
     @property
     def evidence_read_links(self) -> tuple[EvidenceReadLink, ...]:

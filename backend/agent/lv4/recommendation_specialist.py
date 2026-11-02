@@ -11,6 +11,7 @@ from agent.recommendation_context import recommendation_needed, related_memories
 from agent.recommendation_schemas import RecommendationArguments
 
 from .recommendation_context import RecommendationContext, related_relationship, relationship_choice, relationship_evidence_summary
+from .state_specialist import state_review_issues, fuse_state, with_fusion_summary, StateFusion
 from .schemas import AgentOpinion, ContractModel, OpinionEvidence, OpinionRisk, ShortText, SpecialistInput, SuggestedAction
 from .specialist import SpecialistAgent
 from .place_context import place_question, related_place
@@ -85,6 +86,181 @@ def planned_duration_seconds(text: str) -> int:
     return total
 
 
+def state_candidate_order(candidates: list[str], fusion: StateFusion, question: str) -> tuple[str, ...]:
+    """Prioritize existing same-goal choices, without generating actions or judging goal importance."""
+    original = tuple(candidates)
+    compact = re.sub(r"\s+", "", question)
+    committed = any(re.search(r"할거|하기로했|결정했|선택했|할래", clause)
+        for clause in _context_clauses(question, factual=True))
+    if (fusion.approach == "baseline" or committed
+            or re.search(r"(?:정리|계획|분해|구현|개발|공부).{0,3}(?:말고|하지마|원치않)|할까.*쉴까|쉴까.*할까", compact)):
+        return original
+    goals = [word for word in ("NOIE", "코딩", "개발", "공부") if word in question]
+    if not goals or not all(any(word in candidate for word in goals) for candidate in candidates):
+        return original
+    def profile(candidate):
+        kind = ("organize" if re.search(r"정리|분해|나눠|나누|쪼개|목록|계획|우선순위", candidate) else
+            "focus" if re.search(r"구현|수정|재현|복습|문제|풀어|읽어|학습|코딩|개발|공부", candidate) else "unknown")
+        duration = planned_duration_seconds(candidate)
+        bounded = bool(duration and duration <= 20 * 60) or bool(not duration and re.search(r"한\s*(?:개|가지|단계)|작은|짧게", candidate))
+        return kind, duration, bounded
+    profiles = {candidate: profile(candidate) for candidate in candidates}
+    # A 20-minute short-start comparison heuristic, not a medical capability limit.
+    # Explicit user duration/choices above remain outside this automatic ranking.
+    selected = [candidate for candidate in candidates if not (
+        fusion.constraints and profiles[candidate][1] > 20 * 60)]
+    def rank(candidate):
+        kind, duration, bounded = profiles[candidate]
+        if fusion.approach == "reduce_load":
+            return (kind != "organize", duration or float("inf"))
+        if fusion.approach == "light_focus":
+            return (not (kind == "focus" and bounded), duration or float("inf"))
+        if fusion.approach == "gentle_start":
+            return (duration or float("inf"), kind != "organize")
+        return (kind != "focus",)
+    return tuple(sorted(selected, key=rank))
+
+
+def prioritize_state_candidates(recommendation: RecommendationArguments, fusion: StateFusion, question: str) -> RecommendationArguments | None:
+    candidates = [recommendation.primary_action] + ([recommendation.alternative_action] if recommendation.alternative_action else [])
+    ordered = state_candidate_order(candidates, fusion, question)
+    if not ordered:
+        return None
+    if ordered == tuple(candidates):
+        return recommendation
+    # Retain the model rationale for Critic inspection; never hide an invalid reason.
+    return RecommendationArguments(primary_action=ordered[0], alternative_action=ordered[1] if len(ordered) > 1 else None,
+        rationale=recommendation.rationale, confidence=recommendation.confidence,
+        recommendation_kind="tradeoff" if len(ordered) > 1 else "direct")
+
+
+GOAL_WORDS = {"development": ("noie", "코딩", "개발", "프로그래밍"),
+    "study": ("공부", "시험", "학습"), "assignment": ("과제",)}
+
+
+def _context_clauses(text: str, *, factual: bool = False) -> list[str]:
+    """Read bounded own current intent/constraints, not another person's or hypothetical context."""
+    result = []
+    own = {"나", "저", "내", "제", "오늘", "지금", "현재", "이번", "내일", "시간", "수업", "일정", "회의", "시험", "공부", "과제", "코딩", "개발", "정리", "목표",
+        "오전", "아침", "저녁", "밤", "오전에", "아침에", "저녁에", "밤에", "구현", "재현"}
+    for raw in re.split(r"(?<=[.!?;\n])|지만|는데", text):
+        raw = re.sub(r"(?<![가-힣])한\s*시간(?=\s*(?:밖에|만|동안))", "1시간", raw)
+        value = re.sub(r"\s+", "", raw).lower()
+        subjects = re.findall(r"(?:^|\s)([가-힣A-Za-z0-9_]+?)(?:가|는|은|이)(?=\s)", raw)
+        past_check = re.sub(r"하기로했|결정했|선택했", "", value)
+        factual_check = re.sub(r"(?<!\d)\d{1,3}(?:분|시간)밖에없(?:어요|어|다|습니다)", "가용시간", value)
+        if (any(s not in own for s in subjects) or re.search(r"친구|동료|그녀|만약|가정|어제|지난|예전에|했었|했어|있었", past_check)
+                or (factual and re.search(r"[?？]|있다면|지도|수도|모르|것같|없어|없다|아니야|하지않|하진않", factual_check))):
+            continue
+        if value:
+            result.append(value)
+    return result
+
+
+def contextual_candidate_order(candidates: list[str], fusion: StateFusion, context: RecommendationContext,
+        evidence: list[OpinionEvidence]) -> tuple[tuple[str, ...], dict]:
+    """Compose existing candidate rules with explicit context; no scores, new actions or DB reads."""
+    question = context.current_utterance
+    clauses = _context_clauses(question);facts = _context_clauses(question, factual=True)
+    goals, priority = set(), []
+    for clause in clauses:
+        target = re.split(r"말고|대신", clause)[-1]
+        if re.search(r"\d+(?:분|시간)(?:뒤|후).*(?:수업|일정|약속|회의|시험)", target) and not re.search(r"우선|목표|하고싶|추천|시작", target):
+            continue
+        for name, words in GOAL_WORDS.items():
+            if any(word in target for word in words):
+                goals.add(name)
+                if any(re.search(re.escape(word) + r"(?:이|가|을|를)?(?:우선|목표|먼저|하고싶|진행하고싶)", target) for word in words):
+                    priority.append(name)
+    goal = priority[-1] if priority else next(iter(goals)) if len(goals) == 1 else None
+    budgets, constraint_refs = [], []
+    budget_pattern = r"(?<!\d)(\d{1,3})(분|시간)(?:밖에없(?:어요|어|다|습니다)|(?:만|밖에).{0,16}(?:할수|가능|쓸수))"
+    for clause in facts:
+        for pattern in (r"(?<!\d)(\d{1,3})(분|시간)(?:뒤|후)(?:에)?(?:수업|일정|약속|회의|시험)(?:이|가)?(?:있|시작|예정)", budget_pattern):
+            for match in re.finditer(pattern, clause):
+                budgets.append(int(match[1]) * (60 if match[2] == "분" else 3600));constraint_refs.append("current")
+    supplied = {e.evidence_ref: e for e in evidence}
+    for index, item in enumerate(context.schedules):
+        ref = f"schedule_{index}"
+        if ref in supplied and item.start_at > context.reference_time:
+            budgets.append(int((item.start_at-context.reference_time).total_seconds()));constraint_refs.append(ref)
+    budget = min(budgets) if budgets else None
+    ample = any(re.search(r"시간(?:이|은)?(?:넉넉|충분)", c) for c in facts)
+    deadline = any(re.search(r"(?:오늘|내일)(?:까지|안에)?.*(?:제출|마감)|(?:제출|마감).*내일", c) for c in facts)
+    period = next((match[1] for c in reversed(facts) if re.search(r"하고싶|선호|원해|할거", c)
+        for match in [re.search(r"(오전|아침|저녁|밤)에", c)] if match), None)
+    historical, preference_refs = [], []
+    for index, item in enumerate(related_memories(context.memories, question)):
+        ref = f"memory_{index}";content = re.sub(r"\s+", "", item.content)
+        if ref not in supplied or supplied[ref].summary != item.content or item.confidence is None or item.confidence < .5:
+            continue
+        match = re.fullmatch(r"(?:나는|저는)?(오전|아침|저녁|밤)에(공부|시험공부|NOIE개발|코딩)(?:하는것을|하기를)?선호(?:해|한다|합니다)[.!]?", content)
+        if match and (goal is None or any(w in match[2].lower() for w in GOAL_WORDS[goal])):
+            historical.append(match[1]);preference_refs.append(ref)
+    conflicts = []
+    if period is not None and any(p != period for p in historical):
+        conflicts.append("current_over_history")
+    preferred = period or (historical[0] if historical and len(set(historical)) == 1 else None)
+    if len(set(historical)) > 1 and period is None:
+        conflicts.append("preference_uncertain")
+    selected_duration = next((planned_duration_seconds(re.sub(r"하기로했|결정했|선택했", "할거", c)) for c in facts
+        if re.search(r"할거|하기로했|결정했|선택했|할래", c) and not re.search(budget_pattern, c)
+        and planned_duration_seconds(re.sub(r"하기로했|결정했|선택했", "할거", c))), None)
+    rejected = [(word, c) for c in clauses for word in ("정리", "계획", "분해", "구현", "개발", "공부")
+        if re.search(word + r"(?:는|은|를|을)?(?:말고|하지마|원치않|싫어)", c)
+        and not (word == "공부" and re.search(r"(?:오전|아침|저녁|밤)(?:에는|에)공부하지마", c))]
+    rejected_periods = [p for c in clauses for p in ("오전", "아침", "저녁", "밤")
+        if re.search(p + r"(?:에는|은|는|에)?(?:말고|싫어|원치않|공부하지마)", c)]
+    reasons = {str(i): [] for i in range(len(candidates))};eligible = []
+    for index, candidate in enumerate(candidates):
+        compact = re.sub(r"\s+", "", candidate).lower();duration = planned_duration_seconds(candidate)
+        why = reasons[str(index)]
+        if any(word in compact for word, _ in rejected):
+            why.append("declined")
+        if goal is not None and not any(word in compact for word in GOAL_WORDS[goal]):
+            why.append("other_goal")
+        if budget is not None and (not duration or duration > budget):
+            why.append("duration_unknown" if not duration else "over_time")
+        candidate_period = re.search(r"(오전|아침|저녁|밤)에", compact)
+        if candidate_period and candidate_period[1] in rejected_periods:
+            why.append("declined_period")
+        if period is not None and candidate_period and candidate_period[1] != period:
+            why.append("current_period_conflict")
+        if not why:
+            eligible.append(candidate)
+    if selected_duration is not None and budget is not None and selected_duration > budget:
+        conflicts.append("choice_time_conflict");eligible = []
+    state_question = re.sub(r"\d+\s*(?:분|시간)", "", question) if budget is not None and selected_duration is None else question
+    ordered = state_candidate_order(eligible, fusion, state_question)
+    if ample and ordered:
+        # Keep a longer existing option as an explicit tradeoff, never silently make it mandatory.
+        ordered += tuple(c for c in eligible if c not in ordered)
+    if selected_duration is not None:
+        ordered = tuple(sorted(eligible, key=lambda c: planned_duration_seconds(c) != selected_duration))
+        if fusion.constraints:
+            conflicts.append("state_vs_choice")
+    else:
+        if deadline and goal == "assignment":
+            ordered = tuple(sorted(ordered, key=lambda c: not re.search(r"제출|마무리|핵심", c)))
+            if fusion.constraints:
+                conflicts.append("state_vs_deadline")
+        if preferred is not None:
+            ordered = tuple(sorted(ordered, key=lambda c: preferred + "에" not in re.sub(r"\s+", "", c)))
+    for i, candidate in enumerate(candidates):
+        if candidate in ordered:
+            reasons[str(i)].append("primary" if candidate == ordered[0] else "alternative")
+        elif not reasons[str(i)]:
+            reasons[str(i)].append("state_burden")
+    unknown = ["value"]
+    if preferred is None:unknown.append("preference")
+    if goal is None:unknown.append("goal")
+    if budget is None:unknown.append("available_time")
+    if deadline:unknown.append("deadline_time")
+    trace = dict(goal=goal,budget_seconds=budget,state=list(fusion.constraints),transitions=list(fusion.reassessed_axes),
+        preference_refs=preference_refs,constraint_refs=list(dict.fromkeys(constraint_refs)),conflicts=conflicts,unknown=unknown,reasons=reasons)
+    return ordered, trace
+
+
 def single_clarification(text: str) -> str:
     """첫 질문만 보존합니다. 새 질문이나 인물 정보는 발명하지 않습니다."""
     match = re.search(r"[^?？]*[?？]", text)
@@ -98,6 +274,21 @@ def unnecessary_relationship_question(utterance: str, question: str) -> bool:
     # '그 형'만 있는 지시어는 해결하지 않습니다. 필요한 경우 최소 질문을 허용합니다.
     described = re.search(r"(?:그날|헬스장|같은\s*과|카페|지나가다).{0,35}(?:형|선배|사람)", utterance)
     return bool(described and re.search(r"누구|어떤\s*관계|친한\s*사이|자주\s*만날", question))
+
+
+def current_only_request(text: str, reference_time) -> bool:
+    """호출 전 명시적 목표/가용시간만 쓰는 좁은 분기입니다. 실패/모델 참조로 선택하지 않습니다."""
+    if not recommendation_needed(text) or reference_time is None:
+        return False
+    if re.search(r"피곤|피로|집중|의욕|동기|불안|긴장|졸|수면|잠|몸|신체|에너지|체력|머리|인지|혼란|스트레스|기분|감정|상태|회복|쉬었|쉬고|기억|기록|과거|지난|어제|예전|선호|취향|친구|관계|약속|일정|수업|회의", text):
+        return False
+    fusion = fuse_state(None, reference_time=reference_time, current_utterance=text)
+    if fusion.constraints or fusion.strengths or fusion.transitions:
+        return False
+    context = RecommendationContext(current_utterance=text, reference_time=reference_time)
+    _, selection = contextual_candidate_order([], fusion, context, prepare_evidence(context))
+    return selection["budget_seconds"] is not None and any(word in text.lower()
+        for words in GOAL_WORDS.values() for word in words)
 
 
 def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
@@ -152,12 +343,15 @@ def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
 class RecommendationSpecialist(SpecialistAgent):
     """판단 함수를 주입받습니다. 생성/import/등록만으로 OpenAI를 호출하지 않습니다."""
 
-    def __init__(self, reasoner: Callable[[RecommendationContext, list[OpinionEvidence]], RecommendationDecision]) -> None:
+    def __init__(self, reasoner: Callable[[RecommendationContext, list[OpinionEvidence]], RecommendationDecision], *, product_state_evaluation: bool = False) -> None:
         """테스트 fake 또는 명시적인 OpenAI adapter를 사용하며 새 prompt 판단 규칙을 복제하지 않습니다."""
         super().__init__("recommendation", "최소 관련 근거를 참고해 사용자 선택 후보를 제안")
         if not callable(reasoner):
             raise TypeError("명시적인 recommendation reasoner가 필요합니다.")
         self._reasoner = reasoner
+        if type(product_state_evaluation) is not bool:
+            raise TypeError("product_state_evaluation은 bool이어야 합니다.")
+        self._product_state_evaluation = product_state_evaluation
 
     def _run(self, request: SpecialistInput) -> AgentOpinion:
         """불필요한 추천은 reasoning 전에 중단하고 실제 참조 근거만 opinion에 남깁니다."""
@@ -175,6 +369,9 @@ class RecommendationSpecialist(SpecialistAgent):
             conclusion = state.conclusion if len(state_evidence) == len(state.evidence) else "선택된 상태 관찰만 참고하며 제외된 관찰로 현재 상태를 단정하지 않습니다."
             projected_state = AgentOpinion(agent_name="state", conclusion=conclusion, confidence=state.confidence, evidence=state_evidence, needs_user_input=state.needs_user_input, result_status=state.result_status)
         minimized = RecommendationContext(current_utterance=request.current_utterance, reference_time=request.reference_time, state_opinion=projected_state)
+        fusion = fuse_state(projected_state, reference_time=request.reference_time, current_utterance=request.current_utterance)
+        if projected_state is not None:
+            minimized = minimized.model_copy(update={"state_opinion": with_fusion_summary(projected_state, fusion)})
         available = {item.evidence_ref: item for item in evidence}
         decision = self._reasoner(minimized, list(evidence))
         if not isinstance(decision, RecommendationDecision):
@@ -182,6 +379,8 @@ class RecommendationSpecialist(SpecialistAgent):
         decision = RecommendationDecision.model_validate(decision.model_dump())
         if any(ref not in available for ref in decision.used_evidence_refs):
             raise ValueError("전달하지 않은 근거를 사용할 수 없습니다.")
+        if self._product_state_evaluation and any(available[ref].source_type == "state" for ref in decision.used_evidence_refs):
+            raise ValueError("candidate_model_state_ref_not_supplied")
         # adapter 밖에서 주입된 일반 조언도 명백한 대상 누락을 숨길 수 없게 계약을 검사합니다.
         if required_choice_question(request.current_utterance) and not decision.needs_user_input:
             raise ValueError("누락된 비교 대상에는 행동 추천 대신 필수 질문이 필요합니다.")
@@ -200,14 +399,35 @@ class RecommendationSpecialist(SpecialistAgent):
             raise ValueError("선택 지원 없는 일반론만 후보로 반환할 수 없습니다.")
         if "current" not in decision.used_evidence_refs:
             raise ValueError("추천은 현재 발화를 근거로 삼아야 합니다.")
-        if "body_source" in available and "body_source" not in decision.used_evidence_refs:
+        if not self._product_state_evaluation and "body_source" in available and "body_source" not in decision.used_evidence_refs:
             raise ValueError("body_source_reference_missing")
-        if "emotion_source" in available and "emotion_source" not in decision.used_evidence_refs:
+        if not self._product_state_evaluation and "emotion_source" in available and "emotion_source" not in decision.used_evidence_refs:
             raise ValueError("emotion_source_reference_missing")
-        if "cognitive_source" in available and "cognitive_source" not in decision.used_evidence_refs:
+        if not self._product_state_evaluation and "cognitive_source" in available and "cognitive_source" not in decision.used_evidence_refs:
             raise ValueError("cognitive_source_reference_missing")
         if any(item.source_type == "schedule" for item in evidence) and not any(available[ref].source_type == "schedule" for ref in decision.used_evidence_refs):
             raise ValueError("명확한 관련 일정 제약을 누락한 추천입니다.")
+        candidates = [recommendation.primary_action] + ([recommendation.alternative_action] if recommendation.alternative_action else [])
+        if self._product_state_evaluation and state_review_issues(" ".join([*candidates, recommendation.rationale]),
+                request.current_utterance, None, reference_time=request.reference_time):
+            raise ValueError("candidate_state_claim_not_current_grounded")
+        ordered, selection = contextual_candidate_order(candidates, fusion, request, evidence)
+        product_refs = [item.evidence_ref for item in state_evidence if item.evidence_ref in fusion.evidence_refs] if self._product_state_evaluation else []
+        if self._product_state_evaluation:
+            selection["product_state_refs"] = product_refs
+            selection["model_evidence_refs"] = list(decision.used_evidence_refs)
+        refs = list(dict.fromkeys([*decision.used_evidence_refs, *selection["preference_refs"], *selection["constraint_refs"]]))
+        decision = RecommendationDecision.model_validate({**decision.model_dump(), "used_evidence_refs": refs})
+        selection_text = json.dumps(selection, ensure_ascii=False, separators=(",", ":"))
+        selection_notes = [OpinionRisk(code="contextual_selection", summary=selection_text[i:i+500]) for i in range(0, len(selection_text), 500)]
+        if not ordered:
+            return AgentOpinion(agent_name="recommendation", conclusion="현재 목표와 시간·상태 제약에 맞는 기존 후보나 소요 시간을 확인해볼까요?",
+                confidence=None, evidence=[available[ref] for ref in dict.fromkeys([*decision.used_evidence_refs, *product_refs])],
+                risks=selection_notes, needs_user_input=True, result_status="NEEDS_INPUT")
+        if ordered != tuple(candidates):
+            recommendation = RecommendationArguments.model_validate({**recommendation.model_dump(),
+                "primary_action": ordered[0], "alternative_action": ordered[1] if len(ordered)>1 else None,
+                "recommendation_kind": "tradeoff" if len(ordered)>1 else "direct"})
         text = " ".join(value for value in (recommendation.primary_action, recommendation.alternative_action, recommendation.rationale) if value)
         # 명백한 강제 표현의 보수적 방어선일 뿐 모든 자연어 의미를 검증하는 Critic은 아닙니다.
         if any(marker in text for marker in ("무조건", "너는 항상", "반드시 해야", "이번 주 못 했으니", "그래도 개발해")):
@@ -221,15 +441,16 @@ class RecommendationSpecialist(SpecialistAgent):
                 stated_seconds = planned_duration_seconds(choice)
                 if stated_seconds > available_seconds:
                     raise ValueError("명시된 제안 시간이 가까운 일정 시작을 초과합니다.")
-        used = [available[ref] for ref in decision.used_evidence_refs]
+        used = [available[ref] for ref in dict.fromkeys([*decision.used_evidence_refs, *product_refs])]
         # 현재 발화만 사용한 관계 선택도 이유를 검토합니다. 개인 context를 새로 조회/전송하지 않습니다.
-        if (any(item.source_type == "relationship" for item in evidence) or relationship_choice(request.current_utterance)
+        if (state_review_issues(recommendation.rationale, request.current_utterance, request.state_opinion, reference_time=request.reference_time)
+                or any(item.source_type == "relationship" for item in evidence) or relationship_choice(request.current_utterance)
                 or re.search(r"관계|사이|서먹|친밀|갈등|화해|신뢰|실명|본명|동일인|정체", recommendation.rationale)):
             # 이유는 검토 대상 해석입니다. 600자 계약을 두 조각으로 보존하고 사실로 승격하지 않습니다.
             used.extend(OpinionEvidence(source_type="opinion", evidence_ref=f"recommendation_rationale_{index//500}",
                 summary=recommendation.rationale[index:index+500], interpretation=True)
                 for index in range(0, len(recommendation.rationale), 500))
-        risks = []
+        risks = list(selection_notes)
         if any(item.source_type in {"memory", "relationship"} for item in used):
             risks.append(OpinionRisk(code="historical_evidence", summary="과거 해석/사용자 진술은 참고 근거이며 현재 사실이나 상대 의도의 확정이 아닙니다."))
         if request.state_opinion is not None and request.state_opinion.result_status == "NEEDS_INPUT":
