@@ -336,7 +336,7 @@ def chat_lease_scope(context):
     return keep_chat_lease(context, SessionLocal)
 
 
-def _transition_managed_request(db, context, record, *, status, assistant_id=None, response=None):
+def _transition_managed_request(db, context, record, *, status, assistant_id=None, response=None, source_deadline=None):
     """The conditional SQL write is the authority linearization point, not the earlier guard."""
     if status not in {"completed", "failed"}:
         raise ValueError("unsupported_chat_transition")
@@ -368,6 +368,8 @@ def _transition_managed_request(db, context, record, *, status, assistant_id=Non
             table.c.fence_epoch == lease.epoch,
             table.c.lease_expires_at > func.clock_timestamp(type_=DateTime(timezone=True)), source,
         ).values(**values).returning(table.c.request_id)
+        if source_deadline is not None:
+            statement = statement.where(func.clock_timestamp(type_=DateTime(timezone=True)) < source_deadline)
         if db.execute(statement).scalars().all() != [context.request_id]:
             raise ChatLeaseLost("chat_request_transition_rejected")
         # Core UPDATE must not be followed by an unconditional ORM Request UPDATE.
@@ -414,6 +416,15 @@ def complete_chat_request(
                 from agent.recommendation_service import chat_response_digest
                 if recommendation_delivery.binding.get("response_sha256") != chat_response_digest(response):
                     raise AccountWriteRejected("chat_response_changed")
+            body_bound = recommendation_delivery is not None and recommendation_delivery.binding.get("body_source_bound") is True
+            if body_bound:
+                if context.request_id is None or getattr(context, "chat_lease", None) is None:
+                    raise AccountWriteRejected("body_source_lease_required")
+                from account_write_guard import bound_lifecycle_lock_wait
+                bound_lifecycle_lock_wait(db)
+                if db.scalar(select(User.id).where(User.id == context.user_id,
+                        User.deleted_at.is_(None)).with_for_update()) is None:
+                    raise AccountWriteRejected("account_write_rejected")
             require_active_account_for_write(db, context.user_id)
             from memory_use_policy_service import verify_usage, authority_sidecar, SIDECAR_KEY
             from agent.recommendation_service import chat_response_digest
@@ -469,6 +480,17 @@ def complete_chat_request(
             authority = authority_sidecar(context, chat_response_digest(response))
             if authority is not None:
                 assistant_message.metadata_ = {**assistant_message.metadata_, SIDECAR_KEY: authority}
+            source_deadline = None
+            if body_bound:
+                from agent.chat_recommendation_binding import validate_recovery_binding, body_adoption_deadline
+                from agent.recommendation_service import verify_chat_receipt
+                from chat_request_lifecycle import database_now
+                row, action = verify_chat_receipt(db, context, content, source, recommendation_delivery)
+                now = database_now(db)
+                envelope = validate_recovery_binding(db, context, row, action, response=response, now=now)
+                source_deadline = body_adoption_deadline(db, envelope, now)
+                if source_deadline is None:
+                    raise AccountWriteRejected("body_source_missing")
             if recommendation_delivery is not None:
                 from agent.recommendation_service import bind_chat_recommendation
                 bind_chat_recommendation(db, context, assistant_message, content, source, recommendation_delivery, response=response)
@@ -478,7 +500,7 @@ def complete_chat_request(
             if managed(record):
                 transition_started = True
                 _transition_managed_request(db, context, record, status="completed",
-                    assistant_id=assistant_message.id, response=response)
+                    assistant_id=assistant_message.id, response=response, source_deadline=source_deadline)
             else:
                 record.assistant_message_id = assistant_message.id
                 record.status = "completed"

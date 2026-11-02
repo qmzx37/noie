@@ -96,6 +96,8 @@ class Lv4ContextBridge:
         state = StateContext(as_of=now, max_age_seconds=7200, **{name: values[name][0] if values[name] else None for name in ("emotion", "body", "cognitive")})
         context = Lv4CollaborationContext(current_utterance=question, reference_time=now, state_context=state,
             relevant_constraints=CriticConstraints(memories=values["memory"], schedules=values["schedule"], relationships=values["relationship"]), places=values["place"])
+        if state.body is not None and state.body.source_ref == "body_source":
+            context._body_origin = state.body._body_origin
         return ContextBridgeResult(context=context, diagnostics=diagnostics, bridge_status="PARTIAL" if any(item.status in {"failed", "not_configured"} for item in diagnostics) else "COMPLETE")
 
     @staticmethod
@@ -110,8 +112,20 @@ class Lv4ContextBridge:
                 if when is not None and not now-timedelta(minutes=120) <= when <= now:
                     continue
                 data = {name: row[name] for name in model.model_fields if name in row and name != "observed_at"}
-                observations.append(model(**data, observed_at=when))
-            return sorted(observations, key=lambda item: item.observed_at or datetime.min.replace(tzinfo=now.tzinfo), reverse=True)[:1]
+                if source == "body" and row.get("_body_origin") is not None:
+                    from .read_providers import BodyOrigin
+                    origin = row["_body_origin"]
+                    from .state_specialist import AXES
+                    if (not isinstance(origin, BodyOrigin) or origin.recorded_at != when
+                            or origin.values != tuple(row.get(key) for key in (*AXES["body"], "confidence"))):
+                        raise PermissionError("body_projection_changed")
+                    data.update(source_ref="body_source", recorded_at=origin.recorded_at)
+                    observation = model(**data, observed_at=None)
+                    observation._body_origin = origin
+                else:
+                    observation = model(**data, observed_at=when)
+                observations.append(observation)
+            return sorted(observations, key=lambda item: getattr(item, "recorded_at", None) or item.observed_at or datetime.min.replace(tzinfo=now.tzinfo), reverse=True)[:1]
         if source == "memory":
             memories = [MemoryContext(content=row["content"][:500], relevance=row["relevance"], confidence=row.get("confidence"), observed_at=row.get("observed_at")) for row in rows]
             valid = [item for item in memories if item.relevance >= 0.55 and (item.observed_at is None or item.observed_at <= now)]
@@ -124,5 +138,5 @@ class Lv4ContextBridge:
             items = [ScheduleContext(title=row["title"][:500], start_at=row["start_at"], end_at=row.get("end_at"), relevance=row.get("relevance", 1.0)) for row in rows]
             items.sort(key=lambda item: item.start_at)
             return [item for item in items if any(e.source_type == "schedule" for e in prepare_evidence(RecommendationContext(current_utterance=question, reference_time=now, schedules=[item])))][:3]
-        items = [RelationshipContext(person_label=row["person_label"], summary=row.get("summary", row.get("relationship_statement")), record_kind=row["record_kind"], temporal_scope=row["temporal_scope"], confidence=row.get("confidence"), relevance=row.get("relevance", 1.0), observed_at=row.get("observed_at", row.get("created_at"))) for row in rows]
+        items = [RelationshipContext(person_label=row["person_label"], identity_kind=row.get("identity_kind"), summary=row.get("summary", row.get("relationship_statement")), record_kind=row["record_kind"], temporal_scope=row["temporal_scope"], confidence=row.get("confidence"), relevance=row.get("relevance", 1.0), observed_at=row.get("observed_at", row.get("created_at"))) for row in rows]
         return [item for item in items if any(e.source_type == "relationship" for e in prepare_evidence(RecommendationContext(current_utterance=question, reference_time=now, relationships=[item])))][:3]

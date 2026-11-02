@@ -193,6 +193,8 @@ def stage_final_chat_recommendation(context, arguments, reply, source, decision,
         reply_source=source, arguments=arguments.model_dump(mode="json"), decision=decision,
         candidate_context=prepared.context.model_dump(mode="json") if prepared else {},
         candidate_memories=prepared.memories if prepared else [], confidence_basis="recommendation_candidate_not_arbitrator")
+    if source == "lv4" and any(link.domain == "body" for link in evidence_links):
+        binding["body_source_bound"] = True
     lease = getattr(context, "chat_lease", None)
     if lease is not None:
         binding["request_lease"] = lease.stamp()

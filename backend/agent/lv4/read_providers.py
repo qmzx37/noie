@@ -1,6 +1,8 @@
 """기존 domain 목록 read를 재사용하는 명시적 provider factory입니다. 자동 연결은 없습니다."""
 
 from datetime import timedelta
+from dataclasses import dataclass
+from hashlib import sha256
 import json
 from uuid import UUID
 
@@ -31,15 +33,59 @@ from .schemas import EvidenceReadLink
 from .place_context import PlaceContext
 
 
-def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None):
+@dataclass(frozen=True)
+class BodyOrigin:
+    owner_id: UUID
+    record_id: UUID
+    message_id: UUID
+    recorded_at: object
+    values: tuple
+    snapshot: tuple
+
+
+def read_body_source(db, user_id, record_id, now):
+    """Revalidate exact canonical identity and recorded-time selection, never observation time."""
+    from memory_use_policy_service import canonical_source_predicate, require_source_use
+    from models.agent_action import AgentAction
+    predicate = canonical_source_predicate(BodyStateEvent, user_id, now, "RECOMMENDATION")
+    row = db.scalar(select(BodyStateEvent).where(BodyStateEvent.id == record_id, predicate)
+        .execution_options(populate_existing=True))
+    latest = db.scalar(select(BodyStateEvent.id).where(predicate,
+        BodyStateEvent.created_at >= now - timedelta(minutes=120))
+        .order_by(BodyStateEvent.created_at.desc(), BodyStateEvent.id.desc()).limit(1))
+    if row is None or latest != row.id:
+        raise PermissionError("evidence_body_selection_changed")
+    source = db.get(Message, row.message_id, populate_existing=True)
+    action = db.get(AgentAction, row.agent_action_id, populate_existing=True)
+    if (source is None or action is None or row.created_at.utcoffset() is None
+            or row.updated_at.utcoffset() is None or row.updated_at > now):
+        raise PermissionError("evidence_body_source_invalid")
+    require_source_use(db, user_id, source, "RECOMMENDATION")
+    revisions = list(db.execute(select(Memory.id, Memory.use_policy_revision, Memory.effective_use_deny_mask)
+        .join(MemoryEvidence, MemoryEvidence.memory_id == Memory.id).where(
+            MemoryEvidence.message_id == source.id, Memory.user_id == user_id)
+        .order_by(Memory.id).limit(MAX_EVIDENCE_READ_ITEMS + 1)))
+    if len(revisions) > MAX_EVIDENCE_READ_ITEMS or len(source.content) > MAX_READ_CONTENT_CHARS:
+        raise ResourceBudgetExceeded()
+    values = tuple(getattr(row, key) for key in (*AXES["body"], "confidence"))
+    snapshot = ("body-record-v1", row.id, row.user_id, row.conversation_id, row.message_id,
+        row.agent_action_id, row.created_at, row.updated_at, values,
+        sha256(source.content.encode("utf-8")).hexdigest(), source.user_id, source.conversation_id,
+        source.role, source.created_at,
+        action.action_id, action.updated_at, tuple(tuple(revision) for revision in revisions))
+    return BodyOrigin(user_id, row.id, source.id, row.created_at, values, snapshot)
+
+
+def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None):
     """이미 선택한 Memory와 현재 Place만 원문으로 역추적합니다. 식별자는 모델에 보내지 않습니다."""
     selected = tuple(memories)[:4]
-    targets = [item for item in evidence if item.source_type in {"memory", "place"}]
+    targets = [item for item in evidence if item.source_type in {"memory", "place"}
+        or (item.source_type == "state" and item.evidence_ref == "body_source")]
     if not targets:
         return ()
     if len(targets) > 7:
         raise ResourceBudgetExceeded()
-    unknown = lambda item: EvidenceReadLink(item.source_type, item.evidence_ref, user_id)
+    unknown = lambda item: EvidenceReadLink("body" if item.evidence_ref == "body_source" else item.source_type, item.evidence_ref, user_id)
     if not isinstance(user_id, UUID) or session_factory is None:
         return tuple(unknown(item) for item in targets)
     with session_factory() as db, db.no_autoflush:
@@ -51,7 +97,19 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
             source_count, source_chars = 0, 0
             for item in targets:
                 link = unknown(item)
-                if item.source_type == "memory":
+                if item.source_type == "state":
+                    if not isinstance(body_origin, BodyOrigin) or body_origin.owner_id != user_id:
+                        raise PermissionError("evidence_body_origin_missing")
+                    current = read_body_source(db, user_id, body_origin.record_id, reference_time)
+                    if current != body_origin:
+                        raise PermissionError("evidence_body_changed")
+                    expected = "body: " + ", ".join(f"{axis}={value}" for axis, value in zip(AXES["body"], current.values[:6]) if value is not None)
+                    expected += "; time_basis=recorded_at; actual_observed_at=unknown"
+                    if item.summary != expected or item.observed_at is not None:
+                        raise PermissionError("evidence_body_projection_changed")
+                    link = EvidenceReadLink("body", item.evidence_ref, user_id, current.record_id,
+                        (current.message_id,), "VERIFIED_SOURCE", snapshot=current.snapshot)
+                elif item.source_type == "memory":
                     candidates = [row for row in selected if getattr(row, "content", "")[:500] == item.summary]
                     if len(candidates) > 1:
                         raise PermissionError("evidence_memory_ambiguous")
@@ -202,7 +260,14 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
                         if not conversations[row.conversation_id]:
                             continue
                     # 원문/PK/metadata/GPS를 복사하지 않으며 실제 record의 필드만 투영합니다.
-                    result.append({"created_at": row.created_at, **{target: getattr(row, original) for target, original in fields.items()}})
+                    data = {"created_at": row.created_at, **{target: getattr(row, original) for target, original in fields.items()}}
+                    if record_model is BodyStateEvent:
+                        # Origin stays server-only; equal values cannot select a different row.
+                        try:
+                            data["_body_origin"] = read_body_source(db, user_id, row.id, reference_time)
+                        except PermissionError:
+                            continue
+                    result.append(data)
                 return result
         return read
 
@@ -211,5 +276,5 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
         ("emotion", list_emotion_events), ("body", list_body_state_events), ("cognitive", list_cognitive_state_events))}
     return ContextProviders(memory=memory_provider, **states,
         schedule=provider(nearby_schedules, {"title": "title", "start_at": "start_at", "end_at": "end_at"}, schedule=True),
-        relationship=provider(list_relationship_events, {"person_label": "person_label", "relationship_statement": "relationship_statement", "record_kind": "record_kind", "temporal_scope": "temporal_scope", "confidence": "confidence"}, record_model=RelationshipEvent),
+        relationship=provider(list_relationship_events, {"person_label": "person_label", "identity_kind": "identity_kind", "relationship_statement": "relationship_statement", "record_kind": "record_kind", "temporal_scope": "temporal_scope", "confidence": "confidence"}, record_model=RelationshipEvent),
         place=provider(list_place_events, {"place_name": "place_name", "kind": "kind", "preference": "preference", "occurred_at": "occurred_at"}, place=True))

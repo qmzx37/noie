@@ -39,6 +39,7 @@ class RelationshipContext(ContractModel):
     """현재 관계 정답이 아니라 관련된 사용자 진술 근거입니다."""
 
     person_label: Annotated[str, Field(strict=True, min_length=1, max_length=120, pattern=r"\S")]
+    identity_kind: Literal["named", "temporary"] | None = None
     summary: ShortText
     record_kind: Literal["social_relation", "relationship_state", "meaning_relation", "observation"]
     temporal_scope: Literal["past", "current"]
@@ -52,6 +53,11 @@ class RelationshipContext(ContractModel):
         if self.person_label not in self.summary or self.person_label.strip() in {"걔", "그 사람", "누군가"}:
             raise ValueError("식별 가능한 person_label이 근거에 있어야 합니다.")
         return self
+
+
+def relationship_evidence_summary(item: RelationshipContext) -> str:
+    """식별 상태는 보존하되 별칭/실명 대응이나 추가 개인정보는 만들지 않습니다."""
+    return f"{item.temporal_scope}/{item.record_kind}: {item.summary[:350]}; identity_kind={item.identity_kind or 'unknown'}"
 
 
 def related_relationship(item: RelationshipContext, question: str) -> bool:

@@ -53,11 +53,12 @@ def capture_recovery_policy(db, context):
 def _lock_sources(db, envelope, user_id):
     from models.memory import Memory, MemoryEvidence
     from models.place_event import PlaceEvent
+    from models.body_state_event import BodyStateEvent
     if envelope.user_id != user_id or any(s.owner_id != user_id for s in envelope.evidence):
         raise RecoveryRejected("UNKNOWN")
     # User FOR UPDATE also fences append-only Place changes through existing writer guards.
     for source in sorted(envelope.evidence, key=lambda x: (x.domain, str(x.record_id))):
-        model = Memory if source.domain == "memory" else PlaceEvent
+        model = {"memory": Memory, "place": PlaceEvent, "body": BodyStateEvent}[source.domain]
         if db.scalar(select(model).where(model.id == source.record_id, model.user_id == user_id)
                 .with_for_update(read=True)) is None:
             raise RecoveryRejected("source_invalid")
@@ -97,6 +98,10 @@ def _verify_material(db, context, record, row, action, now):
         from agent.chat_recommendation_binding import digest
         validate_sidecar(db,context.user_id,authority,request_id=context.request_id,response_hash=digest(envelope.response))
     deadline = bound_policy_deadline(envelope)
+    from agent.chat_recommendation_binding import body_adoption_deadline
+    body_deadline = body_adoption_deadline(db, envelope, now)
+    if body_deadline is not None:
+        deadline = min(deadline, body_deadline)
     if now >= deadline:
         raise RecoveryRejected("recovery_unavailable")
     # Source rows are locked and their versions were verified above. Bind Place's

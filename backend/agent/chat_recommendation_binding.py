@@ -1,6 +1,6 @@
 """Server-only, bounded delivery material. This module never recovers a request."""
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from typing import Literal
@@ -37,7 +37,7 @@ def digest(value):
 
 class SourceBinding(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-    domain: Literal["memory", "place"]
+    domain: Literal["memory", "place", "body"]
     evidence_ref: str = Field(min_length=1, max_length=64)
     owner_id: UUID
     record_id: UUID
@@ -87,6 +87,15 @@ def _source_snapshot(db, source, now):
     from models.memory import Memory, MemoryEvidence
     from models.place_event import PlaceEvent
     from agent.place_event_service import resolve_current_situation
+    if source.domain == "body":
+        from agent.lv4.read_providers import read_body_source
+        try:
+            origin = read_body_source(db, source.owner_id, source.record_id, now)
+        except PermissionError:
+            raise ValueError("source_invalid") from None
+        if source.evidence_ref != "body_source" or source.message_ids != (origin.message_id,):
+            raise ValueError("source_invalid")
+        return origin.snapshot
     if source.domain == "memory":
         row = db.scalar(select(Memory).where(Memory.id == source.record_id, Memory.user_id == source.owner_id,
             Memory.status == "active", Memory.deleted_at.is_(None), owned_memory_evidence(),
@@ -190,6 +199,14 @@ def validate_recovery_binding(db, context, row, action, *, response=None, now=No
     return envelope
 
 
+def body_adoption_deadline(db, envelope, now):
+    """Record-time TTL only; actual observation time is unknown, never reconstructed."""
+    from agent.lv4.read_providers import read_body_source
+    deadlines = [read_body_source(db, source.owner_id, source.record_id, now).recorded_at
+        + timedelta(minutes=120) for source in envelope.evidence if source.domain == "body"]
+    return min(deadlines) if deadlines else None
+
+
 def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(), evidence_complete=False,
         assistant_grounding=None, grounding_complete=False):
     from agent.recommendation_service import verify_chat_receipt
@@ -210,6 +227,11 @@ def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(
     links = tuple(evidence_links)
     if len(links) > 7:
         raise ValueError("too_many_sources")
+    if any(link.domain == "body" for link in links) and (
+            not receipt.binding.get("body_source_bound") or getattr(context, "chat_lease", None) is None
+            or any(link.validity != "VERIFIED_SOURCE" or link.usage != "MODEL_REPORTED_USED"
+                for link in links if link.domain == "body")):
+        raise ValueError("body_source_not_bound")
     sources = tuple(SourceBinding(domain=link.domain, evidence_ref=link.evidence_ref, owner_id=link.owner_id,
         record_id=link.record_id, message_ids=link.message_ids, snapshot_sha256=digest(link.snapshot), usage=link.usage)
         for link in links if link.validity == "VERIFIED_SOURCE" and link.record_id is not None and link.message_ids)

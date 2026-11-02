@@ -9,7 +9,7 @@ from .schemas import AgentOpinion, OpinionEvidence, OpinionRisk, SpecialistInput
 from .specialist import SpecialistAgent
 from .place_context import PlaceContext, related_place
 from .recommendation_specialist import planned_duration_seconds, required_choice_question, unnecessary_relationship_question
-from .recommendation_context import related_relationship, explicit_choice_labels, relationship_choice
+from .recommendation_context import related_relationship, explicit_choice_labels, relationship_choice, relationship_evidence_summary
 from .schedule_ordering import ordering_issues, temporal_verdict
 
 
@@ -39,6 +39,88 @@ def _asserts_outcome_guarantee(text: str) -> bool:
     affirmative = r"(?:합니다|한다|해요|됩니다|된다|할\s*(?:겁니다|거야|거예요|것입니다))(?=$|[\s,.!?;])"
     return bool(re.search(rf"(?:반드시|무조건|확실히|분명히|틀림없이|100\s*%).{{0,60}}{outcome}{affirmative}"
         rf"|{outcome}(?:을|를)?\s*보장(?:합니다|해요|할게요|됩니다|된다)(?=$|[\s,.!?;])", text))
+
+
+def _unverified_identity_claim(label: str, text: str, current_utterance: str) -> bool:
+    """명시적 동일성 단정만 비교합니다. 이름 추출/별칭 해소나 과거 기록 병합은 하지 않습니다."""
+    subject = rf"(?<![\w]){re.escape(label)}"
+    identity = rf"{subject}(?:의\s*(?:실명|본명|이름|정체)(?:은|는|이|가)\s*|(?:은|는)\s*)"
+    name = r"(?P<name>[가-힣A-Za-z][가-힣A-Za-z0-9_-]{1,39}?)"
+    copula = r"(?:이니|이야|야|입니다|이에요|예요|이다|이라고|라고|라는\s*사람|(?:와|과)\s*동일인(?:이니|이야|입니다|이다)?)"
+    claims = re.finditer(identity + name + copula + r"(?=$|[\s,.!?;])", text)
+    for claim in claims:
+        # 일반적인 관계 역할 서술은 실명/동일성 확정과 구분합니다.
+        if claim['name'] in {"친구", "내친구", "좋은친구", "동료", "선배", "후배", "가족"} and not re.search(r"실명|본명|이름|정체", claim.group()):
+            continue
+        confirmed = any(re.fullmatch(identity + re.escape(claim['name']) + r"(?:이야|야|입니다|이에요|예요|이다)", part.strip())
+                        for part in re.split(r"[.!;\n]", current_utterance))
+        if not confirmed:
+            return True
+    return False
+
+
+def _relationship_subjects(value: str) -> list[tuple[int, str]]:
+    """관계 사건/상태에 직접 연결된 원문 label만 읽습니다. 일반 명사를 인물로 해소하지 않습니다."""
+    pattern = r"(?<![\w])([가-힣A-Za-z0-9_]{1,30}?)(?:(?:와|과|랑|하고)(?:는|도)?|는|은|의)(?=\s|관계|사이|서먹|지금|현재|요즘|친밀)"
+    ordinary = {"지금", "현재", "오늘", "요즘", "이제", "아직", "관계", "사이", "상태", "나", "저", "우리"}
+    frame = r"(?:\s|지금|현재|요즘|오늘|아직|이제|지난주|부터|까지|는|도|은)*"
+    cue = r"(?:관계|사이|서먹|친밀|갈등|싸움|화해|잘\s*지내|다퉜|싸웠)"
+    return [(match.start(), match.group(1)) for match in re.finditer(pattern, value)
+            if match.group(1) not in ordinary and re.match(frame + cue, value[match.end():])]
+
+
+def _ungrounded_current_relationship(text: str, current_utterance: str) -> bool:
+    """현재 발화의 같은 대상·현재 진술만 대조합니다. 인물 해소나 관계 상태 생성은 하지 않습니다."""
+    patterns = (
+        ("bad", r"관계가\s*(?:나쁘|나빠|나쁜|좋지\s*않)|사이가\s*(?:안\s*좋|나쁘|나빠|좋지\s*않)"),
+        ("distant", r"서먹"),
+        ("very_close", r"매우\s*친밀"),
+        ("close", r"친밀한\s*사이|친밀해|친밀하니|친밀도가\s*높"),
+        ("conflict", r"미해결\s*갈등|갈등이\s*(?:있|남아|지속)|싸움의\s*여파(?:가|로)|관계\s*회복이\s*필요"),
+        ("recovered", r"화해했|잘\s*지내"),
+    )
+    labels = {label for _, label in _relationship_subjects(current_utterance)}
+    default_label = next(iter(labels)) if len(labels) == 1 else None
+    past = r"지난\s*(?:주|달|월|해)|어제|엊그제|그제|예전에|과거에|옛날에|\d+\s*(?:일|주|달|개월|년)\s*전"
+
+    def claims(value: str, *, source: bool):
+        previous = None
+        for index, clause in enumerate(re.split(r"(?<=[.!?;,\n])|지만|는데", value)):
+            targets = _relationship_subjects(clause)
+            found = sorted((match.start(), kind, match) for kind, pattern in patterns for match in re.finditer(pattern, clause))
+            for _, kind, match in found:
+                before = [label for position, label in targets if position < match.start()]
+                label = before[-1] if before else previous or (None if source else default_label)
+                prefix, tail = clause[:match.start()], re.sub(r"\s+", "", clause[match.end():])
+                nonfact = re.match(r"(?:지(?:는|도)?않|진않|하지않|건아니|것은아니|한건아니|다는건아니|다는것은아니|다는근거는없|하다는건아니|하다고.*모르|다고.*가정|다면|하다면|라면|한경우|해도|[?？]|니[?？])", tail)
+                if nonfact or (source and (re.search(r"[?？]|만약|가정", clause) or re.search(r"모르|불확실", tail))):
+                    if source:
+                        yield label, None, index
+                    continue
+                # 과거 시제의 서술은 현재 상태 단정으로 인증하거나 금지하지 않습니다.
+                if re.match(r"(?:았|었|했|하던|했던|던|했다)", tail) and kind != "recovered":
+                    continue
+                if source:
+                    past_marks = list(re.finditer(past, prefix))
+                    now_marks = list(re.finditer(r"지금|현재|요즘|이제|오늘|아직도", prefix))
+                    explicit_now = bool(now_marks and (not past_marks or now_marks[-1].start() > past_marks[-1].start()))
+                    continuing = bool(re.search(rf"(?:{past})부터", prefix) and "까지" not in prefix)
+                    if past_marks and not explicit_now and not continuing:
+                        continue
+                    if kind == "recovered" and match.group().startswith("화해") and not explicit_now:
+                        continue
+                yield label, kind, index
+            if targets:
+                previous = targets[-1][1]
+
+    supported = {}
+    for label, kind, index in claims(current_utterance, source=True):
+        if label is not None:
+            if label not in supported or supported[label][0] != index:
+                supported[label] = (index, set())
+            if kind is not None:
+                supported[label][1].add(kind)
+    return any(kind not in supported.get(label, (None, set()))[1] for label, kind, _ in claims(text, source=False))
 
 
 def _state_axes(opinion: AgentOpinion | None) -> dict[str, float | None]:
@@ -128,6 +210,9 @@ class CriticSpecialist(SpecialistAgent):
             user = OpinionEvidence(source_type="utterance", evidence_ref="current", summary=request.current_utterance)
             assertions = _recommendation_assertions("\n".join(dict.fromkeys(
                 [recommendation.conclusion, *(item.summary for item in choices)])), request.current_utterance)
+            if any(_ungrounded_current_relationship(value, request.current_utterance)
+                   for value in (recommendation.conclusion, *(item.summary for item in choices), rationale)):
+                concern("relationship_overinterpretation", "현재 발화에 없는 관계 상태를 과거 사건이나 다른 대상의 근거로 확정했습니다.", [user, quoted])
             if _asserts_outcome_guarantee(assertions):
                 needs_input = True
                 concern("unverified_outcome_guarantee", "모델 확신도나 참고 근거는 미래 성과의 보증이 아닙니다.", [user, quoted])
@@ -234,9 +319,22 @@ class CriticSpecialist(SpecialistAgent):
                     concern("relationship_overinterpretation", "사용자 관계 근거를 상대의 속마음/관계 강도로 확대했습니다.", [quoted, OpinionEvidence(source_type="relationship", summary=item.summary, observed_at=item.observed_at, interpretation=True)], "관계 진술과 상대 의도 추론을 분리해 검토")
 
             # 직접 주입된 opinion도 현재 typed 근거에 연결되어야 합니다. 인물 동일성 resolver는 아닙니다.
+            # Provider 최소화 후에도 현재 발화 속 대상의 실명을 근거 없이 붙이지 않습니다.
+            for label in {label for _, label in _relationship_subjects(request.current_utterance)}:
+                if _unverified_identity_claim(label, text + "\n" + rationale, request.current_utterance):
+                    concern("relationship_overinterpretation", "현재 발화의 미확인 인물을 근거 없이 실명으로 확정했습니다.", [user, quoted])
+            # 모델이 used_evidence_refs를 생략해도 원래 선택된 임시 식별 상태는 검토합니다.
+            for item in request.relevant_constraints.relationships:
+                if (item.identity_kind != "named" and item.relevance >= 0.55
+                        and (item.observed_at is None or request.reference_time is None or item.observed_at <= request.reference_time)
+                        and related_relationship(item, request.current_utterance)
+                        and _unverified_identity_claim(item.person_label, text + "\n" + rationale, request.current_utterance)):
+                    source = OpinionEvidence(source_type="relationship", summary=relationship_evidence_summary(item),
+                        observed_at=item.observed_at, interpretation=True, relevance=item.relevance)
+                    concern("relationship_overinterpretation", "임시/미확인 인물의 실명을 확인된 근거 없이 확정했습니다.", [user, quoted, source])
             for source in (item for item in recommendation.evidence if item.source_type == "relationship"):
                 matches = [item for item in request.relevant_constraints.relationships
-                           if source.summary in (item.summary, f"{item.temporal_scope}/{item.record_kind}: {item.summary[:350]}")]
+                           if source.summary in (item.summary, f"{item.temporal_scope}/{item.record_kind}: {item.summary[:350]}", relationship_evidence_summary(item))]
                 if not matches or not any(related_relationship(item, request.current_utterance) for item in matches):
                     concern("unrelated_relationship", "현재 질문에 연결되지 않는 관계 근거입니다.", [user, quoted, source])
                     continue
@@ -276,7 +374,7 @@ class CriticSpecialist(SpecialistAgent):
                 concern("missing_reference_time", "일정 제약을 비교할 기준 시각이 없습니다.", [])
                 needs_input = True
             elif schedules:
-                horizon = timedelta(hours=24 if "지금" not in request.current_utterance and any(word in request.current_utterance for word in ("오늘", "내일", "하루")) else 2)
+                horizon = timedelta(hours=24 if "내일" in request.current_utterance or ("지금" not in request.current_utterance and any(word in request.current_utterance for word in ("오늘", "하루"))) else 2)
                 for item in schedules:
                     if not request.reference_time <= item.start_at <= request.reference_time+horizon:
                         continue

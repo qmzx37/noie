@@ -20,12 +20,47 @@ class RelationshipDatabaseError(Exception):
     """내부 DB 정보가 응답에 노출되지 않도록 경계를 둡니다."""
 
 
+def _current_relationship_supported(statement: str, label: str) -> bool:
+    """원문에 명시된 현재/지속 상태만 확인합니다. 사건 시각이나 관계 상태를 생성하지 않습니다."""
+    past = r"지난\s*(?:주|달|월|해)|어제|엊그제|그제|예전에|과거에|옛날에|\d+\s*(?:일|주|달|개월|년)\s*전"
+    present = r"(?:서먹해(?:요)?|불편해(?:요)?|잘\s*지내(?:요)?|친해(?:요)?|사이가\s*(?:좋아|안\s*좋아)|관계가\s*(?:좋아|나빠)|자주\s*(?:만나|연락해)|(?:친구|동료|가족)(?:야|이야|입니다))\s*[.!]?\s*$"
+    completed = r"(?:다퉜|싸웠|만났|화해했|풀었|연락했|도와줬|이야기했)(?:어|어요|다|습니다)\s*[.!]?\s*$"
+    subject = rf"(?<![\w]){re.escape(label)}(?=\s|와|과|랑|하고|는|은|이|가|의|[.!;,]|$)"
+    for clause in re.split(r"[.!;\n]|지만|는데|(?<=[었았했웠])고", statement):
+        # 다른 대상의 현재 상태를 앞선 대상에게 붙이지 않습니다. 인물 동일성은 해소하지 않습니다.
+        targets = re.findall(r"(?<![\w])([가-힣A-Za-z0-9_]+?)(?:와|과|랑|하고|는|은)(?=\s)", clause)
+        ordinary = {"지금", "현재", "오늘", "요즘", "이제", "아직", "관계", "사이", "상태", "나", "저", "우리"}
+        if any(target != label and target not in ordinary for target in targets):
+            continue
+        anchor = re.search(r"지금(?:까지|도|은|는)?|현재(?:까지|도|는)?|요즘|이제|오늘|아직도", clause)
+        if anchor is not None:
+            tail = clause[anchor.start():]
+            if not re.search(past, tail) and (re.search(present, tail)
+                    or re.search(r"(?:화해했|풀었)(?:어|어요|다|습니다)\s*$", tail)
+                    or (anchor.group().startswith(("오늘", "지금", "현재")) and re.search(completed, tail))):
+                return True
+        if re.search(subject, clause) and re.search(present, clause):
+            if not re.search(past, clause) or (re.search(rf"(?:{past})부터", clause) and "까지" not in clause):
+                return True
+    return False
+
+
 def validate_relationship_evidence(arguments: RecordRelationshipArguments, content: str) -> None:
     """원문 없는 이름/구간을 차단하며 명백한 질문·가정·부정을 사실화하지 않습니다."""
     for record in arguments.records:
         statement = record.relationship_statement
         if statement not in content or record.person_label not in content:
             raise ValueError("relationship_evidence_not_in_message")
+        start = content.find(statement)
+        left = max(content.rfind(mark, 0, start) for mark in (".", "!", "?", "\n", "？")) + 1
+        ends = [content.find(mark, start + len(statement)) for mark in (".", "!", "?", "\n", "？")]
+        right = min((end + 1 for end in ends if end >= 0), default=len(content))
+        source_sentence = content[left:right]
+        if record.record_kind in ("observation", "relationship_state") and re.search(
+            r"[?？]|만약|가정|농담|다면|라면|였으면|(?:싸우|다투|화해하|만나|연락하)지\s*않|안\s*(?:싸|다투|만나|화해|연락)|(?:싸운|다툰)\s*적(?:이|은)?\s*없|(?:사실|말|이야기)(?:이|가|은|는)?\s*아니",
+            source_sentence,
+        ):
+            raise ValueError("relationship_nonpositive_event_statement")
         # 명백한 미래 희망/계획은 아직 관찰된 사건이나 현재 관계 상태가 아닙니다.
         # 과거에 희망을 말했던 실제 사건은 말했어/이야기했어로 끝나므로 이 검사와 구분됩니다.
         if record.record_kind in ("observation", "relationship_state") and re.search(
@@ -36,11 +71,6 @@ def validate_relationship_evidence(arguments: RecordRelationshipArguments, conte
         if record.record_kind == "social_relation":
             # 의미 전체 판단은 현재 발화 전용 LLM이 하며 이 검사는 보수적 방어선입니다.
             # 질문/부정 뒤를 잘라낸 substring도 원래 문장의 경계를 확인해 차단합니다.
-            start = content.find(statement)
-            left = max(content.rfind(mark, 0, start) for mark in (".", "!", "?", "\n", "？")) + 1
-            ends = [content.find(mark, start + len(statement)) for mark in (".", "!", "?", "\n", "？")]
-            right = min((end + 1 for end in ends if end >= 0), default=len(content))
-            source_sentence = content[left:right]
             if re.search(r"[?？]|였으면|라면|이라면|아니|않|아닌|농담|가정|라고\s*(?:해보|가정)", source_sentence):
                 raise ValueError("relationship_nonpositive_social_statement")
             # 이름만 일치해도 제3자 관계는 사용자 관계가 아닙니다. 명시적 '내/제' 소유는 구분합니다.
@@ -56,8 +86,10 @@ def validate_relationship_evidence(arguments: RecordRelationshipArguments, conte
             }
             if not re.search(explicit_types[record.relationship_type], statement):
                 raise ValueError("relationship_social_type_without_explicit_evidence")
-        if record.temporal_scope == "current" and re.search(r"예전에|과거에|옛날에", statement):
-            raise ValueError("relationship_past_as_current")
+        if record.temporal_scope == "current":
+            past = re.search(r"지난\s*(?:주|달|월|해)|어제|엊그제|그제|예전에|과거에|옛날에|\d+\s*(?:일|주|달|개월|년)\s*전|다퉜|싸웠", statement)
+            if (past or record.record_kind == "relationship_state") and not _current_relationship_supported(statement, record.person_label):
+                raise ValueError("relationship_past_as_current" if past else "relationship_current_without_explicit_evidence")
 
 
 def get_relationship_event(db: Session, event_id: UUID, user_id: UUID) -> RelationshipEvent:

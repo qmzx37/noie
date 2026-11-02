@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, Field
+from pydantic import AwareDatetime, Field, PrivateAttr
 
 from .schemas import ContractModel, OpinionEvidence, Score, SpecialistInput
 from agent.behavior_schemas import BehaviorObservation
@@ -38,6 +38,9 @@ class BodyState(StateObservation):
     hunger: Score | None = None
     physical_tension: Score | None = None
     discomfort: Score | None = None
+    source_ref: Literal["body_source"] | None = None
+    recorded_at: AwareDatetime | None = None
+    _body_origin: object | None = PrivateAttr(default=None)
 
 
 class CognitiveState(StateObservation):

@@ -10,7 +10,7 @@ from pydantic import Field, StrictBool, model_validator
 from agent.recommendation_context import recommendation_needed, related_memories
 from agent.recommendation_schemas import RecommendationArguments
 
-from .recommendation_context import RecommendationContext, related_relationship, relationship_choice
+from .recommendation_context import RecommendationContext, related_relationship, relationship_choice, relationship_evidence_summary
 from .schemas import AgentOpinion, ContractModel, OpinionEvidence, OpinionRisk, ShortText, SpecialistInput, SuggestedAction
 from .specialist import SpecialistAgent
 from .place_context import place_question, related_place
@@ -111,8 +111,9 @@ def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
             # 원문 Behavior evidence는 내부 provenance이며 모델에 재전송하지 않습니다.
             if item.source_type != "state" or (item.evidence_ref or "").startswith("behavior_"):
                 continue
-            if item.observed_at is not None and now-timedelta(minutes=120) <= item.observed_at <= now and "현재 상태 종합에서 제외" not in item.summary:
-                result.append(item.model_copy(update={"evidence_ref": f"state_{index}"}))
+            if ((item.evidence_ref == "body_source" and item.observed_at is None)
+                    or (item.observed_at is not None and now-timedelta(minutes=120) <= item.observed_at <= now)) and "현재 상태 종합에서 제외" not in item.summary:
+                result.append(item.model_copy(update={"evidence_ref": "body_source" if item.evidence_ref == "body_source" else f"state_{index}"}))
     if context.state_opinion is not None and context.state_opinion.result_status not in {"ERROR", "NOT_RUN"}:
         for item in context.state_opinion.evidence:
             fields = behavior_fields(item)
@@ -125,7 +126,7 @@ def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
         # 기존 retrieval의 .55 / Top-K 4는 변경하지 않습니다. 질문 주제가 없으면 개인 Memory는 제외합니다.
         if item.relevance >= 0.55 and (item.observed_at is None or item.observed_at <= now):
             result.append(OpinionEvidence(source_type="memory", evidence_ref=f"memory_{index}", summary=item.content, observed_at=item.observed_at, interpretation=True, relevance=item.relevance))
-    horizon = timedelta(hours=24 if "지금" not in question and any(word in question for word in ("오늘", "내일", "하루")) else 2)
+    horizon = timedelta(hours=24 if "내일" in question or ("지금" not in question and any(word in question for word in ("오늘", "하루"))) else 2)
     for index, item in enumerate(context.schedules):
         if item.relevance >= 0.55 and (activity or place_question(question) or "약속" in question or "일정" in question) and item.start_at <= now+horizon and (item.start_at >= now or (item.end_at is not None and item.end_at >= now)):
             summary = f"{item.title[:120]}; start_at={item.start_at.isoformat()}; end_at={item.end_at.isoformat() if item.end_at else 'unknown'}"
@@ -133,7 +134,7 @@ def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
     for index, item in enumerate(context.relationships):
         # Bridge도 이 경계를 재사용하므로 무관한 과거 관계는 LLM 전송 전에 제외됩니다.
         if item.relevance >= 0.55 and related_relationship(item, question) and (item.observed_at is None or item.observed_at <= now):
-            result.append(OpinionEvidence(source_type="relationship", evidence_ref=f"relationship_{index}", summary=f"{item.temporal_scope}/{item.record_kind}: {item.summary[:350]}", observed_at=item.observed_at, interpretation=True, relevance=item.relevance))
+            result.append(OpinionEvidence(source_type="relationship", evidence_ref=f"relationship_{index}", summary=relationship_evidence_summary(item), observed_at=item.observed_at, interpretation=True, relevance=item.relevance))
     # 장소는 질문 관련 관찰만 전달합니다. 방문을 선호/감정/관계로 바꾸지 않습니다.
     for index, item in enumerate(context.places):
         if item.relevance < 0.55 or not related_place(item, question) or item.created_at > now or (item.occurred_at is not None and item.occurred_at > now):
@@ -199,6 +200,8 @@ class RecommendationSpecialist(SpecialistAgent):
             raise ValueError("선택 지원 없는 일반론만 후보로 반환할 수 없습니다.")
         if "current" not in decision.used_evidence_refs:
             raise ValueError("추천은 현재 발화를 근거로 삼아야 합니다.")
+        if "body_source" in available and "body_source" not in decision.used_evidence_refs:
+            raise ValueError("body_source_reference_missing")
         if any(item.source_type == "schedule" for item in evidence) and not any(available[ref].source_type == "schedule" for ref in decision.used_evidence_refs):
             raise ValueError("명확한 관련 일정 제약을 누락한 추천입니다.")
         text = " ".join(value for value in (recommendation.primary_action, recommendation.alternative_action, recommendation.rationale) if value)
@@ -216,7 +219,8 @@ class RecommendationSpecialist(SpecialistAgent):
                     raise ValueError("명시된 제안 시간이 가까운 일정 시작을 초과합니다.")
         used = [available[ref] for ref in decision.used_evidence_refs]
         # 현재 발화만 사용한 관계 선택도 이유를 검토합니다. 개인 context를 새로 조회/전송하지 않습니다.
-        if any(item.source_type == "relationship" for item in used) or relationship_choice(request.current_utterance):
+        if (any(item.source_type == "relationship" for item in evidence) or relationship_choice(request.current_utterance)
+                or re.search(r"관계|사이|서먹|친밀|갈등|화해|신뢰|실명|본명|동일인|정체", recommendation.rationale)):
             # 이유는 검토 대상 해석입니다. 600자 계약을 두 조각으로 보존하고 사실로 승격하지 않습니다.
             used.extend(OpinionEvidence(source_type="opinion", evidence_ref=f"recommendation_rationale_{index//500}",
                 summary=recommendation.rationale[index:index+500], interpretation=True)

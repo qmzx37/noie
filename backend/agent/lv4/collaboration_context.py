@@ -24,6 +24,7 @@ class Lv4CollaborationContext(ContractModel):
     places: list[PlaceContext] = Field(default_factory=list, max_length=3)
     _evidence_owner: UUID | None = PrivateAttr(default=None)
     _evidence_memories: tuple = PrivateAttr(default=())
+    _body_origin: object | None = PrivateAttr(default=None)
 
     @model_validator(mode="after")
     def validate_reference_time(self) -> "Lv4CollaborationContext":

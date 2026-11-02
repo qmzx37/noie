@@ -52,7 +52,8 @@ def _run_pipeline(context):
         def read():
             return read_evidence_links(session_factory=SessionLocal, user_id=context._evidence_owner,
                 memories=context._evidence_memories, evidence=evidence,
-                reference_time=max(context.reference_time, datetime.now(timezone.utc)), question=context.current_utterance)
+                reference_time=max(context.reference_time, datetime.now(timezone.utc)), question=context.current_utterance,
+                body_origin=context._body_origin)
         try:
             prepared = read()
         except Exception:
@@ -176,9 +177,13 @@ def project_lv4_decision(result, text):
     reply = "\n".join([opinion.conclusion, *("- " + item.summary for item in opinion.suggested_actions)])
     links = tuple(getattr(result, "evidence_read_links", ()))
     evidence = checked.recommendation_opinion.evidence
-    complete = all(item.source_type in {"utterance", "memory", "place"} for item in evidence)
+    body_refs = {link.evidence_ref for link in links if link.domain == "body" and link.validity == "VERIFIED_SOURCE"}
+    complete = all(item.source_type in {"utterance", "memory", "place"}
+        or (item.source_type == "state" and item.evidence_ref == "body_source" and item.evidence_ref in body_refs)
+        for item in evidence)
     complete = complete and all(link.validity == "VERIFIED_SOURCE" for link in links)
-    complete = complete and len(links) == sum(item.source_type in {"memory", "place"} for item in evidence)
+    complete = complete and len(links) == sum(item.source_type in {"memory", "place"}
+        or (item.source_type == "state" and item.evidence_ref == "body_source") for item in evidence)
     return Lv4ProductionDecision("ADOPTED", reply, arguments, confidence=opinion.confidence,
         risk_codes=tuple(item.code for item in opinion.risks), evidence_links=links, evidence_complete=complete)
 
@@ -223,6 +228,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             bridge = _make_bridge(context.user_id, selected).build(
                 user_id=context.user_id, current_utterance=text, reference_time=datetime.now(timezone.utc),
             )
+            body_origin = bridge.context._body_origin
             bridge = ContextBridgeResult.model_validate(bridge.model_dump())
             pipeline_context = bridge.context
             try:
@@ -235,6 +241,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
                 pass
             pipeline_context._evidence_owner = context.user_id
             pipeline_context._evidence_memories = tuple(memories[:4])
+            pipeline_context._body_origin = body_origin
             result = _run_pipeline(pipeline_context)
             # pipeline의 partial 실패가 내부 권한 거부를 숨겨도 이 경계에서 다시 fail-closed합니다.
             require_private_model_access()

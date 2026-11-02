@@ -43,7 +43,9 @@ class StateSpecialist(SpecialistAgent):
                 unavailable.append(domain)
                 continue
             when = observation.observed_at
-            age = None if when is None else (request.as_of - when).total_seconds()
+            body_record = domain == "body" and observation.source_ref == "body_source"
+            basis = observation.recorded_at if body_record else when
+            age = None if basis is None else (request.as_of - basis).total_seconds()
             excluded = False
             if age is not None and age < 0:
                 future.append(domain)
@@ -59,9 +61,11 @@ class StateSpecialist(SpecialistAgent):
             summary = f"{domain}: " + ", ".join(f"{axis}={value}" for axis, value in values.items())
             if domain == "emotion" and observation.dominant_emotion is not None:
                 summary += f"; dominant_emotion={observation.dominant_emotion}"
+            if body_record:
+                summary += "; time_basis=recorded_at; actual_observed_at=unknown"
             if excluded:
                 summary += "; 현재 상태 종합에서 제외"
-            evidence.append(OpinionEvidence(source_type="state", evidence_ref=domain, summary=summary, observed_at=when, interpretation=True))
+            evidence.append(OpinionEvidence(source_type="state", evidence_ref="body_source" if body_record else domain, summary=summary, observed_at=when, interpretation=True))
             if excluded:
                 continue
             # Low/Mid/High의 기존 경계를 설명용으로만 사용합니다. 상태 간 원인/활동 능력을 확정하지 않습니다.

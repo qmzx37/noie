@@ -109,6 +109,9 @@ def temporal_verdict(candidate, utterance, reference_time, event_start):
         return "INVALID"
     if event_start is None or reference_time is None:
         return "INSUFFICIENT_TEMPORAL_INFO"
+    # Clock projection only supports the same calendar date; never re-anchor today to tomorrow.
+    if reference_time.astimezone(event_start.tzinfo).date() != event_start.date():
+        return "INSUFFICIENT_TEMPORAL_INFO"
     points, ambiguous = _clock_points(candidate, event_start)
     # 정보 없는 duration을 0으로 검증하지 않습니다. 조건/과거 시각은 points에 포함되지 않습니다.
     if ambiguous or not points.get("prepare") or not points.get("departure") or _duration(utterance, "준비") is None or _duration(utterance, "이동") is None:
