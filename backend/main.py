@@ -21,6 +21,7 @@ from auth_context import AuthPrincipal, auth_enabled, resolve_auth_principal
 from auth_ownership import require_core_principal
 from auth_bootstrap_router import router as auth_bootstrap_router
 from chat_storage_router import router as chat_storage_router
+from chat_recovery_router import router as chat_recovery_router
 from chat_persistence_service import (
     AuthenticatedOwnershipError,
     RequestIdConflictError,
@@ -29,6 +30,8 @@ from chat_persistence_service import (
     complete_chat_request,
     mark_chat_request_failed,
 )
+from chat_request_lifecycle import ChatLeaseLost, ChatLeaseConfigurationError
+from chat_persistence_service import chat_lease_scope
 from private_model_access import PrivateModelAccessDenied
 from chat_agent_integration_service import prepare_chat_recommendation, run_chat_agent_integration
 from chat_background_observability import run_background_probe, run_observed_background
@@ -99,6 +102,7 @@ app.add_middleware(
 
 # 원본 채팅 CRUD는 main.py와 분리된 라우터에서 관리합니다.
 app.include_router(chat_storage_router)
+app.include_router(chat_recovery_router)
 app.include_router(memory_router)
 app.include_router(admin_router)
 app.include_router(account_router)
@@ -1419,6 +1423,10 @@ def chat(
             persistence_start = begin_chat_request(
                 original_text, request.request_id, authenticated_user_id=principal.user_id,
             )
+    except ChatLeaseLost:
+        raise HTTPException(status_code=409, detail="요청 실행 권한을 확인할 수 없습니다.") from None
+    except ChatLeaseConfigurationError:
+        raise HTTPException(status_code=503, detail="요청 실행 설정을 확인할 수 없습니다.") from None
     except AuthenticatedOwnershipError as error:
         # 사용자 존재/삭제 상태/DB 오류를 구분해 노출하지 않고 동일한 안전 응답을 반환합니다.
         raise HTTPException(
@@ -1442,14 +1450,53 @@ def chat(
         return persistence_start.cached_response
 
     persistence_context = persistence_start.context
+    if persistence_context is None:
+        if request.messages:
+            raise HTTPException(status_code=403, detail="대화 근거 접근 권한을 확인할 수 없습니다.")
+        return _chat_with_memory_use_policy(request, background_tasks, principal, original_text, text, persistence_context)
+    from memory_use_policy_service import usage_scope, chat_purpose, require_source_use
+    from private_model_access import private_model_access_scope
+    from chat_persistence_service import SessionLocal as session_factory, require_active_chat_user
+    from models.message import Message
+    with usage_scope(persistence_context.user_id, chat_purpose(original_text), session_factory), \
+            private_model_access_scope(lambda: require_active_chat_user(persistence_context.user_id)), \
+            chat_lease_scope(persistence_context):
+        try:
+            with session_factory() as db:
+                original = db.get(Message, persistence_context.user_message_id)
+                if original is None:
+                    raise PrivateModelAccessDenied
+                require_source_use(db, persistence_context.user_id, original, chat_purpose(original_text))
+            return _chat_with_memory_use_policy(request, background_tasks, principal, original_text, text, persistence_context)
+        except PrivateModelAccessDenied:
+            mark_chat_request_failed(persistence_context)
+            raise HTTPException(status_code=403, detail="대화 근거 접근 권한을 확인할 수 없습니다.") from None
+        except ChatLeaseLost:
+            raise HTTPException(status_code=409, detail="요청 실행 권한을 확인할 수 없습니다.") from None
+
+
+def _chat_with_memory_use_policy(request, background_tasks, principal, original_text, text, persistence_context):
     relevant_memories = []
     if persistence_context and persistence_context.user_id:
-        # Retrieval은 품질 향상용이므로 실패하면 빈 context로 기존 흐름을 계속합니다.
-        relevant_memories = retrieve_relevant_memories_safe(
-            persistence_context.user_id,
-            text,
-        )
+        from memory_retriever import memory_selection_scope
+        from memory_use_policy_service import use_selected
+        from chat_persistence_service import SessionLocal as session_factory
+        with memory_selection_scope(principal, persistence_context, original_text):
+            relevant_memories = retrieve_relevant_memories_safe(persistence_context.user_id, text)
+        with session_factory() as db:
+            relevant_memories = use_selected(db, persistence_context.user_id, relevant_memories)
     relevant_memory_contents = [memory.content for memory in relevant_memories]
+    assistant_memory_grounding = None
+    grounding_complete = False
+    if not request.is_project:
+        try:
+            from memory_service import prepare_assistant_memory_grounding
+            assistant_memory_grounding = prepare_assistant_memory_grounding(principal, persistence_context, relevant_memories)
+            grounding_complete = True
+        except PrivateModelAccessDenied:
+            raise
+        except Exception:
+            pass
 
     try:
         analysis_response, source = analyze_text(text)
@@ -1463,6 +1510,10 @@ def chat(
         {"id": message.id, "role": message.role, "content": message.content}
         for message in request.messages
     ]
+    if history and persistence_context is not None:
+        from memory_use_policy_service import filter_history
+        with session_factory() as db:
+            history = filter_history(db, persistence_context.user_id, history)
 
     checkpoint_draft = None
     reply_source = "fallback"
@@ -1542,30 +1593,42 @@ def chat(
             reply = fallback_chat_reply(state_summary)
             reply_source = "rule" if source == "rule_based" else "fallback"
 
-    # 추천은 선택 지원이며 실행하지 않습니다. 실패하면 기존 reply를 그대로 보존합니다.
+    # Candidates remain request-local until the final decision is selected.
     prepared_routing = None
     if persistence_context and persistence_context.user_message_id:
         prepared_routing, recommendation_text = prepare_chat_recommendation(
             persistence_context.user_message_id, persistence_context.request_id, relevant_memories,
+            defer_delivery=True,
         )
         if recommendation_text:
             reply = f"{reply}\n\n{recommendation_text}"
 
-    # 첫 production slice는 일반 추천 채팅만 대상으로 합니다. project/checkpoint 계약은 그대로 둡니다.
-    # 유효한 Lv4 조정 결과만 최종 reply로 사용하고 None이면 이미 만든 Lv3 답변을 변경하지 않습니다.
+    from lv4_production_service import try_lv4_production_decision, deferred_lv4_decision
+    prepared = getattr(prepared_routing, "_prepared_chat_recommendation", None)
+    final_arguments = prepared.arguments if prepared is not None else None
+    decision_audit = {"status": "ADOPTED" if final_arguments is not None else "NONE", "source": "lv3"}
+    final_decision = None
     if not request.is_project:
         try:
-            lv4_reply = try_lv4_production_reply(context=persistence_context, text=text, memories=relevant_memories)
+            final_decision = try_lv4_production_decision(context=persistence_context, text=text, memories=relevant_memories,
+                fallback_candidate=prepared.arguments if prepared is not None else None)
         except PrivateModelAccessDenied:
             # 새 SDK 경계도 기존 권한 거부와 동일하게 요청을 정리하고 안전한 403으로 전달합니다.
             mark_chat_request_failed(persistence_context)
             raise HTTPException(status_code=403, detail="채팅 처리 권한을 확인할 수 없습니다.") from None
         except Exception:
-            # 선택적 Lv4 진입 자체의 장애도 이미 생성한 Lv3 답변과 저장 흐름을 중단하지 않습니다.
-            lv4_reply = None
-        if lv4_reply is not None:
-            reply = lv4_reply
+            final_decision = deferred_lv4_decision("TECHNICAL_FAILURE")
+        if final_decision.status == "TECHNICAL_FAILURE" and final_decision.fallback_approved:
+            args = prepared.arguments
+            reply = "\n".join(part for part in (args.primary_action, args.alternative_action, args.rationale) if part)
+            reply_source = "lv3"
+            decision_audit = dict(status="ADOPTED", source="lv3", lv4_status="TECHNICAL_FAILURE",
+                confidence=prepared.confidence, confidence_basis="recommendation_candidate")
+        elif final_decision.status != "NOT_RUN":
+            reply = final_decision.reply or deferred_lv4_decision().reply
             reply_source = "lv4"
+            final_arguments = final_decision.recommendation
+            decision_audit = final_decision.audit()
 
     response = {
         "reply": reply,
@@ -1582,8 +1645,23 @@ def chat(
     # 최종 응답과 assistant 원문을 함께 완료해 중복 요청이 같은 결과를 재사용하게 합니다.
     # 삭제/검사 오류로 저장이 거부되면 reply와 checkpoint를 반환하거나 후속 작업을 예약하지 않습니다.
     try:
+        response = ChatResponse.model_validate(response).model_dump(mode="json")
+        from chat_agent_integration_service import stage_final_chat_recommendation
+        delivery = None
+        if final_arguments is not None:
+            try:
+                delivery = stage_final_chat_recommendation(persistence_context, final_arguments,
+                    reply, reply_source, decision_audit, prepared, response=response,
+                    evidence_links=getattr(final_decision, "evidence_links", ()),
+                    evidence_complete=getattr(final_decision, "evidence_complete", False),
+                    assistant_grounding=assistant_memory_grounding,grounding_complete=grounding_complete)
+            except Exception:
+                mark_chat_request_failed(persistence_context)
+                raise HTTPException(status_code=503, detail="추천 결과를 안전하게 저장하지 못했습니다.") from None
         chat_persisted = complete_chat_request(
             persistence_context, reply, reply_source, response, reject_unsafe_response=True,
+            recommendation_delivery=delivery, recommendation_decision=decision_audit,
+            assistant_memory_grounding=assistant_memory_grounding,
         )
     except AuthenticatedOwnershipError as error:
         raise HTTPException(status_code=403, detail="채팅 저장 권한을 확인할 수 없습니다.") from error

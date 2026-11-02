@@ -1,6 +1,13 @@
 """Alembic과 애플리케이션이 모든 DB 모델을 한 번에 불러오는 모듈입니다."""
 
 from models.agent_action import AgentAction
+from models.activity import Activity
+from models.object_mention import ObjectMention
+from models.object_identity import ObjectIdentity
+from models.object_alias import ObjectAlias
+from models.object_mention_identity_link import ObjectMentionIdentityLink
+from models.thing_identity_transition import ThingIdentityTransition, ThingIdentityTransitionItem
+from models.thing_transition_application import ThingTransitionApplication, ThingTransitionApplicationItem
 from models.admin_grant import AdminGrant
 from models.admin_break_glass_session import AdminBreakGlassSession
 from models.admin_audit_log import AdminAuditLog
@@ -11,6 +18,7 @@ from models.daily_life_event import DailyLifeEvent
 from models.dream_goal import DreamGoal
 from models.emotion_event import EmotionEvent
 from models.memory import Memory, MemoryEvidence
+from models.memory_use_policy import MemoryUsePolicyEvent, MemoryUseDependency
 from models.memory_extraction import MemoryExtraction
 from models.message import Message
 from models.user import User
@@ -23,6 +31,15 @@ from models.recommendation import Recommendation
 from models.relationship_event import RelationshipEvent
 
 __all__ = [
+    "Activity",
+    "ObjectMention",
+    "ObjectIdentity",
+    "ObjectAlias",
+    "ObjectMentionIdentityLink",
+    "ThingIdentityTransition",
+    "ThingIdentityTransitionItem",
+    "ThingTransitionApplication",
+    "ThingTransitionApplicationItem",
     "AdminGrant",
     "AdminBreakGlassSession",
     "AdminAuditLog",

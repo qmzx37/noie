@@ -37,17 +37,20 @@ def get_emotion_event(db: Session, event_id: UUID, user_id: UUID) -> EmotionEven
         raise EmotionEventDatabaseError from error
 
 
-def list_emotion_events(db: Session, user_id: UUID, limit: int) -> list[EmotionEvent]:
+def list_emotion_events(db: Session, user_id: UUID, limit: int, *, use_purpose=None, reference_time=None) -> list[EmotionEvent]:
     try:
         active_user = db.scalar(
             select(User.id).where(User.id == user_id, User.deleted_at.is_(None))
         )
         if active_user is None:
             raise EmotionEventNotFoundError
+        statement = select(EmotionEvent).where(EmotionEvent.user_id == user_id)
+        if use_purpose is not None:
+            from memory_use_policy_service import canonical_source_predicate
+            statement = statement.where(canonical_source_predicate(EmotionEvent, user_id, reference_time, use_purpose))
         return list(
             db.scalars(
-                select(EmotionEvent)
-                .where(EmotionEvent.user_id == user_id)
+                statement
                 .order_by(EmotionEvent.created_at.desc(), EmotionEvent.id.desc())
                 .limit(limit)
             ).all()

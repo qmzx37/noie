@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 from resource_budget import create_model_response
+from private_model_access import require_private_model_access
 
 import json
 import os
@@ -258,6 +259,7 @@ def analyze_with_openai(text: str) -> EmotionAnalysis:
 
         client = OpenAI(api_key=api_key)
 
+        require_private_model_access()
         response = create_model_response(client,
             model=model,
             reasoning_effort="low",
@@ -308,6 +310,7 @@ def generate_title_with_openai(text: str) -> str:
         from openai import OpenAI
 
         client = OpenAI(api_key=api_key)
+        require_private_model_access()
         response = create_model_response(client,
             model=model,
             reasoning_effort="low",
@@ -392,6 +395,7 @@ def generate_save_decision_with_openai(
         from openai import OpenAI
 
         client = OpenAI(api_key=api_key)
+        require_private_model_access()
         response = create_model_response(client,
             model=model,
             reasoning_effort="medium",
@@ -549,6 +553,7 @@ def generate_save_decision_with_openai(
         from openai import OpenAI
 
         client = OpenAI(api_key=api_key)
+        require_private_model_access()
         response = create_model_response(client,
             model=model,
             reasoning_effort="medium",
@@ -681,6 +686,7 @@ def generate_chat_reply_with_openai(
         from openai import OpenAI
 
         client = OpenAI(api_key=api_key)
+        require_private_model_access()
         response = create_model_response(client,
             model=model,
             reasoning_effort="low",
@@ -818,6 +824,7 @@ def generate_project_chat_reply_with_checkpoint_openai(
         from openai import OpenAI
 
         client = OpenAI(api_key=api_key)
+        require_private_model_access()
         response = create_model_response(client,
             model=model,
             reasoning_effort="low",

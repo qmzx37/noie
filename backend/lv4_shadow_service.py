@@ -99,8 +99,8 @@ def schedule_shadow(background_tasks, *, context, text, memories):
         # 예약 준비의 오류도 이미 생성된 production 응답으로 전파하지 않습니다.
         correlation = hashlib.sha256((context.request_id or context.user_message_id or uuid4()).bytes).hexdigest()[:24]
         # 이미 production Retrieval이 선택한 최대 4개만 detached 최소 필드로 넘깁니다. 추가 검색은 없습니다.
-        selected = tuple({"content":item.content, "relevance":item.relevance,
-            "confidence":getattr(item,"confidence",None)} for item in memories[:4])
+        from memory_use_policy_service import detached_memories
+        selected = detached_memories(memories[:4])
         background_tasks.add_task(run_shadow_dispatch_observed, user_id=context.user_id, text=text,
             memories=selected, correlation=correlation)
         # allowlist를 통과해 실제 Shadow가 예약된 경우에만 뒤에 초경량 tail을 붙입니다.
@@ -143,6 +143,31 @@ def _make_pipeline(text):
 
 
 def run_shadow(*, user_id, text, memories, correlation):
+    from database import SessionLocal
+    from memory_use_policy_service import usage_scope, chat_purpose, consume_detached, filter_history, enabled
+    try:
+        with usage_scope(user_id,chat_purpose(text),SessionLocal), private_model_access_scope(lambda:require_active_chat_user(user_id)):
+            require_private_model_access()
+            if memories and SessionLocal is not None:
+                with SessionLocal() as db:
+                    if all(isinstance(item,dict) and item.get("memory_id") for item in memories):
+                        values=consume_detached(db,user_id,memories,chat_purpose(text))
+                        memories=tuple(dict(content=item.content,relevance=item.relevance,confidence=item.confidence) for item in values)
+                    else:
+                        if enabled():raise PrivateModelAccessDenied
+                        values=filter_history(db,user_id,[dict(content=item.get("content",""),role="memory") for item in memories])
+                        if len(values)!=len(memories):raise PrivateModelAccessDenied
+            elif memories and enabled():
+                raise PrivateModelAccessDenied
+            return _run_shadow_with_memory_policy(user_id=user_id,text=text,memories=memories,correlation=correlation)
+    except PrivateModelAccessDenied:
+        observation=dict(correlation=correlation,status="SKIPPED",outcome="SKIPPED",
+                         failure_stage="AUTHORIZATION",failure_code="private_access_denied")
+        _emit("skipped",observation)
+        return observation
+
+
+def _run_shadow_with_memory_policy(*, user_id, text, memories, correlation):
     """동기 background worker입니다. 전체 결과는 로컬에서만 보유하고 상태 metadata만 반환/기록합니다."""
     started = time.monotonic()
     # 아래 정책은 실행 권한 표시이며 측정된 카운터로 위장하지 않습니다.

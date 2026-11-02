@@ -6,7 +6,7 @@ import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import CheckConstraint, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint, text
+from sqlalchemy import BigInteger, CheckConstraint, DateTime, Float, ForeignKey, Integer, SmallInteger, String, Text, UniqueConstraint, text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -23,6 +23,12 @@ class Memory(SoftDeleteMixin, TimestampMixin, Base):
 
     __tablename__ = "memories"
     __table_args__ = (
+        UniqueConstraint("user_id", "id", name="uq_memories_owner_id"),
+        CheckConstraint("explicit_use_deny_mask IN (0,1,3)", name="ck_memories_explicit_use_mask"),
+        CheckConstraint("effective_use_deny_mask IN (0,1,3)", name="ck_memories_effective_use_mask"),
+        CheckConstraint("(effective_use_deny_mask | explicit_use_deny_mask) = effective_use_deny_mask",
+                        name="ck_memories_use_mask_inheritance"),
+        CheckConstraint("use_policy_revision >= 1", name="ck_memories_use_revision"),
         CheckConstraint(
             "importance IS NULL OR (importance >= 0 AND importance <= 100)",
             name="ck_memories_importance_range",
@@ -74,6 +80,11 @@ class Memory(SoftDeleteMixin, TimestampMixin, Base):
         default=dict,
         server_default=text("'{}'::jsonb"),
     )
+    explicit_use_deny_mask: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0, server_default=text("0"))
+    effective_use_deny_mask: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0, server_default=text("0"))
+    use_policy_revision: Mapped[int] = mapped_column(BigInteger, nullable=False, default=1, server_default=text("1"))
+    use_policy_rules: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict,
+                                                         server_default=text("'{}'::jsonb"))
 
     user: Mapped["User"] = relationship()
     supersedes: Mapped["Memory | None"] = relationship(
@@ -116,6 +127,7 @@ class MemoryEvidence(Base):
         nullable=False,
         index=True,
     )
+    use_provenance: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,

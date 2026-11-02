@@ -1,10 +1,51 @@
 """Place의 방문, 현재 장소, 선호와 읽기 응답 계약입니다."""
 
 from datetime import datetime
+import re
 from typing import Any, Literal
 from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
+
+
+class CurrentSituation(BaseModel):
+    """A bounded user report, not a sensor observation or a permanent Memory."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    place: str | None = Field(default=None, max_length=60)
+    activity: str | None = Field(default=None, max_length=60)
+    last_reported_activity: str | None = Field(default=None, max_length=60)
+    temporal_status: Literal["current", "unknown"] = "unknown"
+    reason: Literal["reported", "departed", "expired", "pending", "ambiguous_order", "incomplete"]
+    reported_at: AwareDatetime | None = None
+    basis: Literal["explicit_user_report"] = "explicit_user_report"
+    place_event_id: UUID | None = Field(default=None, exclude=True, repr=False)
+
+
+def explicit_context_statement(source: str) -> dict | None:
+    """Only complete self-report forms; labels remain literal source data."""
+    from memory_privacy import automatic_memory_allowed
+
+    if not automatic_memory_allowed(source):
+        return None
+    label = r"[가-힣A-Za-z0-9][가-힣A-Za-z0-9 _-]{0,59}?"
+    speaker = r"(?:(?:나는|나|저는) +)?"
+    forms = (
+        ("present", speaker + rf"지금 +(?P<place>{label})에서 +(?P<activity>{label}) +중이야[.!]?"),
+        ("left", speaker + rf"이제 +(?P<place>{label})에서 +나왔어[.!]?"),
+        ("present", speaker + rf"지금 +(?P<place>{label})(?:에 있어|이야|야)[.!]?"),
+    )
+    for change, pattern in forms:
+        match = re.fullmatch(pattern, source.strip())
+        if match is None:
+            continue
+        values = {key: value.strip() if value else None for key, value in match.groupdict().items()}
+        # An embedded subject, negation or reported speech is not an implicit self-report.
+        if any(re.search(r"(?:^|\s)(?:안|못|친구|엄마|아빠|그|그녀)(?:\s|$)|(?:이|가|는|은|만|도|의|라고|라는)\s|아니|않|가정|만약", value)
+               for value in values.values() if value):
+            return None
+        return dict(version="context-v1", change=change, place=values["place"], activity=values.get("activity"))
+    return None
 
 
 class RecordPlaceEventArguments(BaseModel):

@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 from uuid import UUID
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+# query 검증도 DB 조회 전에 수행하고 서비스의 한도 재검사를 함께 유지합니다.
+from resource_budget import PAGE_SIZE, MAX_PAGE_OFFSET
+
+from fastapi import Query, APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
-from auth_context import AuthPrincipal
+from auth_context import AuthPrincipal, resolve_auth_principal
 from auth_ownership import (
     require_core_principal,
     require_matching_user_id,
@@ -29,8 +33,11 @@ from memory_schemas import (
     MemoryRetrievalPreviewRequest,
     MemoryRetrievalPreviewResponse,
     MemoryResponse,
+    MemoryCorrectionRequest,
+    MemoryCorrectionTargetView,
+    ChatMemoryCorrectionState,
 )
-from memory_retriever import retrieve_relevant_memories
+from memory_retriever import MemoryRetrievalNotFoundError, retrieve_relevant_memories
 from memory_service import (
     MemoryDatabaseError,
     MemoryEvidenceValidationError,
@@ -38,10 +45,127 @@ from memory_service import (
     create_memory,
     get_memory,
     list_user_memories,
+    preview_memory_correction,
+    correct_memory,
+    MemoryCorrectionConflict,
+    read_chat_memory_correction,
 )
 
 
 router = APIRouter(tags=["memories"])
+
+
+@router.get("/memories/{memory_id}/use-policy")
+def get_memory_use_policy(memory_id: UUID, principal=Depends(resolve_auth_principal), db: Session = Depends(get_db)):
+    from memory_use_policy_service import read_policy, PolicyNotFound
+    owner = _correction_owner(principal)
+    try:
+        return read_policy(db, owner, memory_id)
+    except PolicyNotFound:
+        raise _not_found() from None
+    except Exception:
+        raise _database_error() from None
+
+
+from memory_schemas import MemoryUsePolicyRequest
+
+
+@router.put("/memories/{memory_id}/use-policy")
+def put_memory_use_policy(memory_id: UUID, data: MemoryUsePolicyRequest,
+        principal=Depends(resolve_auth_principal), db: Session = Depends(get_db)):
+    from memory_use_policy_service import update_policy, PolicyNotFound, PolicyConflict
+    _correction_owner(principal)
+    try:
+        return update_policy(db, principal, memory_id, data)
+    except PolicyNotFound:
+        raise _not_found() from None
+    except PolicyConflict:
+        raise HTTPException(409, "Memory use policy changed or scope unavailable") from None
+    except Exception:
+        raise _database_error() from None
+
+
+@router.get('/memories/{memory_id}/time-context')
+def get_memory_time_context(memory_id: UUID, principal: AuthPrincipal | None = Depends(resolve_auth_principal),
+                            db: Session = Depends(get_db)):
+    from memory_temporal import read_temporal_memory
+    owner = _correction_owner(principal)
+    try:
+        return read_temporal_memory(db, owner, memory_id)
+    except MemoryNotFoundError:
+        raise _not_found() from None
+    except MemoryDatabaseError:
+        raise _database_error() from None
+
+
+from memory_schemas import TemporalMemoryCorrectionRequest
+
+
+@router.post('/memories/{memory_id}/temporal-corrections', response_model=MemoryResponse)
+def post_temporal_memory_correction(memory_id: UUID, data: TemporalMemoryCorrectionRequest,
+        principal: AuthPrincipal | None = Depends(resolve_auth_principal), db: Session = Depends(get_db)):
+    # 명시적 API와 기존 version/source hash Writer를 재사용합니다. 일반 채팅의 실행 승인이 아닙니다.
+    owner = _correction_owner(principal)
+    from memory_temporal import memory_core_enabled
+    if not memory_core_enabled():
+        raise _not_found()
+    try:
+        return correct_memory(db, owner, memory_id, data)
+    except MemoryNotFoundError:
+        raise _not_found() from None
+    except MemoryCorrectionConflict:
+        raise HTTPException(409, 'Memory correction changed or unavailable') from None
+    except MemoryDatabaseError:
+        raise _database_error() from None
+
+
+def _correction_owner(principal):
+    if not isinstance(principal, AuthPrincipal):
+        raise HTTPException(401, "Authentication required")
+    return principal.user_id
+
+
+@router.get("/memory-corrections/chat/{request_id}", response_model=ChatMemoryCorrectionState)
+def get_chat_memory_correction(request_id: UUID, principal: AuthPrincipal | None = Depends(resolve_auth_principal),
+                               db: Session = Depends(get_db), choices: bool = False,
+                               offset: Annotated[int, Query(ge=0, le=MAX_PAGE_OFFSET)] = 0):
+    owner = _correction_owner(principal)
+    try:
+        return read_chat_memory_correction(db, owner, request_id, choices=choices, offset=offset)
+    except MemoryNotFoundError:
+        raise _not_found() from None
+    except MemoryCorrectionConflict:
+        raise HTTPException(409, "Memory correction changed or unavailable") from None
+    except MemoryDatabaseError:
+        raise _database_error() from None
+
+
+@router.get("/memories/{memory_id}/correction-target", response_model=MemoryCorrectionTargetView)
+def get_correction_target(memory_id: UUID, principal: AuthPrincipal | None = Depends(resolve_auth_principal),
+                          db: Session = Depends(get_db)):
+    owner = _correction_owner(principal)
+    try:
+        return preview_memory_correction(db, owner, memory_id)
+    except MemoryNotFoundError:
+        raise _not_found() from None
+    except MemoryCorrectionConflict:
+        raise HTTPException(409, "Memory correction changed or unavailable") from None
+    except MemoryDatabaseError:
+        raise _database_error() from None
+
+
+@router.post("/memories/{memory_id}/corrections", response_model=MemoryResponse)
+def post_memory_correction(memory_id: UUID, data: MemoryCorrectionRequest,
+                          principal: AuthPrincipal | None = Depends(resolve_auth_principal), db: Session = Depends(get_db)):
+    owner = _correction_owner(principal)
+    try:
+        return correct_memory(db, owner, memory_id, data)
+    except MemoryNotFoundError:
+        raise _not_found() from None
+    except MemoryCorrectionConflict:
+        raise HTTPException(409, "Memory correction changed or unavailable") from None
+    except MemoryDatabaseError:
+        raise _database_error() from None
 
 
 def _not_found() -> HTTPException:
@@ -91,9 +215,12 @@ def get_user_memories(
     user_id: UUID,
     principal: AuthPrincipal | None = Depends(require_core_principal),
     db: Session = Depends(get_db),
+    limit: Annotated[int, Query(ge=1, le=PAGE_SIZE)] = PAGE_SIZE,
+    offset: Annotated[int, Query(ge=0, le=MAX_PAGE_OFFSET)] = 0,
 ) -> list[MemoryResponse]:
     try:
-        return list_user_memories(db, require_matching_user_id(principal, user_id))
+        # ownership/privacy 필터는 그대로 두고 부모 Memory 조회만 페이지로 제한합니다.
+        return list_user_memories(db, require_matching_user_id(principal, user_id), limit=limit, offset=offset)
     except MemoryNotFoundError as error:
         raise _not_found() from error
     except MemoryDatabaseError as error:
@@ -196,6 +323,9 @@ def post_memory_retrieval_preview(
             candidates=candidates,
             selected_memories=selected,
         )
+    except MemoryRetrievalNotFoundError:
+        # 계정이 검색 도중 비활성화됐다면 성공 fallback으로 감추지 않고 payload 없이 거부합니다.
+        raise _not_found() from None
     except Exception as error:
         # Preview도 내부 오류를 노출하지 않고 fallback 여부만 명시합니다.
         print(f"[noie] memory retrieval preview failed: {type(error).__name__}")

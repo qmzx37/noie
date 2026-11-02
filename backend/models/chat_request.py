@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from typing import Any
+from datetime import datetime
 from uuid import UUID as UUIDValue
 
-from sqlalchemy import CheckConstraint, ForeignKey, String, text
+from sqlalchemy import BigInteger, CheckConstraint, DateTime, ForeignKey, String, text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -21,6 +22,14 @@ class ChatRequestRecord(TimestampMixin, Base):
         CheckConstraint(
             "status IN ('processing', 'completed', 'failed')",
             name="ck_chat_requests_status",
+        ),
+        CheckConstraint("fence_epoch >= 0", name="ck_chat_requests_fence_epoch"),
+        CheckConstraint("expired_at IS NULL OR (status = 'failed' AND fence_epoch > 0 "
+            "AND assistant_message_id IS NULL AND response IS NULL)", name="ck_chat_requests_expiration"),
+        CheckConstraint(
+            "(fence_epoch = 0 AND lease_owner IS NULL AND lease_expires_at IS NULL) OR "
+            "(fence_epoch > 0 AND lease_owner IS NOT NULL AND lease_expires_at IS NOT NULL)",
+            name="ck_chat_requests_lease_shape",
         ),
     )
 
@@ -56,3 +65,9 @@ class ChatRequestRecord(TimestampMixin, Base):
         server_default=text("'processing'"),
     )
     response: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
+    # Epoch zero is legacy, not permission to recover or take over a request.
+    lease_owner: Mapped[UUIDValue | None] = mapped_column(UUID(as_uuid=True), nullable=True)
+    fence_epoch: Mapped[int] = mapped_column(BigInteger, nullable=False, default=0, server_default=text("0"))
+    lease_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Logical terminal marker; immutable delivery material remains on the original Action.
+    expired_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

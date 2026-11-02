@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
@@ -13,6 +13,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from agent.executor_registry import ExecutorContext, ExecutorResult, get_executor
 from database import SessionLocal
+from chat_request_lifecycle import guard_action, ChatLeaseLost
 from account_write_guard import lock_account_for_write, require_active_account_for_write
 from models.agent_action import AgentAction
 
@@ -54,6 +55,7 @@ class Lease:
     user_id: UUID
     tool_name: str | None
     attempt_count: int
+    chat_lease: object | None = field(default=None, repr=False, compare=False)
 
 
 @dataclass(frozen=True)
@@ -87,7 +89,7 @@ def _validate_result_for_storage(result: ExecutorResult) -> ExecutorResult:
     return result
 
 
-def _acquire_lease(action_id: UUID, user_id: UUID) -> tuple[AgentAction, Lease | None]:
+def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _chat_lease=None) -> tuple[AgentAction, Lease | None]:
     """짧은 row lock transaction에서 한 worker만 실행 lease를 획득합니다."""
 
     if SessionLocal is None:
@@ -97,6 +99,8 @@ def _acquire_lease(action_id: UUID, user_id: UUID) -> tuple[AgentAction, Lease |
         with SessionLocal() as db:
             # lease를 얻기 전에 원래 계정을 보호하며, 외부 executor 호출 전 commit으로 해제합니다.
             require_active_account_for_write(db, user_id)
+            status = db.scalar(select(AgentAction.status).where(AgentAction.action_id == action_id, AgentAction.user_id == user_id))
+            guard_action(db, action_id, user_id, _chat_lease, write=status != "completed")
             action = db.scalar(
                 select(AgentAction)
                 .where(AgentAction.action_id == action_id, AgentAction.user_id == user_id)
@@ -104,6 +108,17 @@ def _acquire_lease(action_id: UUID, user_id: UUID) -> tuple[AgentAction, Lease |
             )
             if action is None:
                 raise ExecutorNotFoundError
+
+            from memory_use_policy_service import SIDECAR_KEY, validate_sidecar
+            if action.metadata_.get(SIDECAR_KEY) is not None:
+                validate_sidecar(db, user_id, action.metadata_[SIDECAR_KEY])
+
+            from agent.recommendation_service import CHAT_DELIVERY_CAPABILITY, require_public_chat_action
+            if _chat_capability is not CHAT_DELIVERY_CAPABILITY:
+                try:
+                    require_public_chat_action(db, action)
+                except ValueError:
+                    raise ExecutorNotFoundError from None
 
             now = datetime.now(timezone.utc)
             if action.status == "completed":
@@ -121,6 +136,7 @@ def _acquire_lease(action_id: UUID, user_id: UUID) -> tuple[AgentAction, Lease |
                     action.status = "failed"
                     action.lease_expires_at = None
                     action.error_message = "executor_retry_limit_reached"
+                    guard_action(db, action_id, user_id, _chat_lease)
                     db.commit()
                 raise ExecutorConflictError("최대 실행 시도 횟수를 초과했습니다.")
 
@@ -132,9 +148,10 @@ def _acquire_lease(action_id: UUID, user_id: UUID) -> tuple[AgentAction, Lease |
             action.error_message = None
             action.completed_at = None
             attempt_count = action.attempt_count
+            guard_action(db, action_id, user_id, _chat_lease)
             db.commit()
             db.refresh(action)
-            return action, Lease(action.action_id, action.user_id, action.tool_name, attempt_count)
+            return action, Lease(action.action_id, action.user_id, action.tool_name, attempt_count, _chat_lease)
     except (ExecutorNotFoundError, ExecutorConflictError, ExecutorBusyError):
         raise
     except SQLAlchemyError as error:
@@ -150,6 +167,9 @@ def _finish_success(lease: Lease, result: ExecutorResult) -> tuple[AgentAction, 
         with SessionLocal() as db:
             # inactive 상태도 User-first 잠금 안에서 최소 실패 상태만 기록할 수 있습니다.
             active = lock_account_for_write(db, lease.user_id)
+            if not active and lease.chat_lease is not None:
+                raise ChatLeaseLost("chat_owner_unavailable")
+            guard_action(db, lease.action_id, lease.user_id, lease.chat_lease)
             action = db.scalar(
                 select(AgentAction).where(
                     AgentAction.action_id == lease.action_id, AgentAction.user_id == lease.user_id,
@@ -166,6 +186,7 @@ def _finish_success(lease: Lease, result: ExecutorResult) -> tuple[AgentAction, 
             action.error_message = None
             action.lease_expires_at = None
             action.completed_at = datetime.now(timezone.utc)
+            guard_action(db, lease.action_id, lease.user_id, lease.chat_lease)
             db.commit()
             db.refresh(action)
             return action, False
@@ -182,6 +203,9 @@ def _finish_failure(lease: Lease, error: Exception) -> tuple[AgentAction, bool]:
         with SessionLocal() as db:
             # 실패 처리에서도 다른 계정으로 재연결하거나 결과 payload를 복구하지 않습니다.
             active = lock_account_for_write(db, lease.user_id)
+            if not active and lease.chat_lease is not None:
+                raise ChatLeaseLost("chat_owner_unavailable")
+            guard_action(db, lease.action_id, lease.user_id, lease.chat_lease)
             action = db.scalar(
                 select(AgentAction).where(
                     AgentAction.action_id == lease.action_id, AgentAction.user_id == lease.user_id,
@@ -198,6 +222,7 @@ def _finish_failure(lease: Lease, error: Exception) -> tuple[AgentAction, bool]:
             action.error_message = f"executor_failed:{type(error).__name__}"
             action.lease_expires_at = None
             action.completed_at = None
+            guard_action(db, lease.action_id, lease.user_id, lease.chat_lease)
             db.commit()
             db.refresh(action)
             return action, False
@@ -220,10 +245,11 @@ def _cancel_inactive_attempt(db, action: AgentAction, lease: Lease) -> AgentActi
     return action
 
 
-def execute_action(action_id: UUID, user_id: UUID) -> ExecutionOutcome:
+def execute_action(action_id: UUID, user_id: UUID, *, _chat_capability=None, _chat_lease=None) -> ExecutionOutcome:
     """lease 밖에서 executor를 호출하고 결과를 fencing과 함께 반영합니다."""
 
-    action, lease = _acquire_lease(action_id, user_id)
+    action, lease = (_acquire_lease(action_id, user_id) if _chat_capability is None and _chat_lease is None else
+        _acquire_lease(action_id, user_id, _chat_capability=_chat_capability, _chat_lease=_chat_lease))
     if lease is None:
         return ExecutionOutcome(action=action, executor_called=False)
 
@@ -240,6 +266,7 @@ def execute_action(action_id: UUID, user_id: UUID) -> ExecutionOutcome:
         user_id=str(lease.user_id),
         tool_name=lease.tool_name or "",
         attempt_count=lease.attempt_count,
+        chat_lease=lease.chat_lease,
     )
     try:
         result = executor(context)

@@ -1,0 +1,242 @@
+"""Server-only, bounded delivery material. This module never recovers a request."""
+
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+from typing import Literal
+from uuid import UUID
+
+from fastapi.encoders import jsonable_encoder
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, JsonValue, StrictBool
+from sqlalchemy import select
+
+from account_write_guard import require_active_account_for_write
+from models.agent_action import AgentAction
+from models.chat_request import ChatRequestRecord
+from models.conversation import Conversation
+from models.message import Message
+from models.recommendation import Recommendation
+from models.user import User
+from resource_budget import (MAX_RESPONSE_BYTES, MAX_HISTORY_CONTEXT_BYTES, MAX_MODEL_INPUT_BYTES,
+    MAX_EVIDENCE_READ_ITEMS, MAX_READ_CONTENT_CHARS)
+
+KEY = "chat_recovery"
+MAX_BINDING_BYTES = MAX_RESPONSE_BYTES + MAX_HISTORY_CONTEXT_BYTES
+MAX_ACTION_METADATA_BYTES = MAX_BINDING_BYTES + MAX_MODEL_INPUT_BYTES
+
+
+def encoded(value):
+    value = jsonable_encoder(value, custom_encoder={datetime: lambda t:
+        t.astimezone(timezone.utc).isoformat() if t.utcoffset() is not None else t.isoformat()})
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def digest(value):
+    return sha256(encoded(value)).hexdigest()
+
+
+class SourceBinding(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    domain: Literal["memory", "place"]
+    evidence_ref: str = Field(min_length=1, max_length=64)
+    owner_id: UUID
+    record_id: UUID
+    message_ids: tuple[UUID, ...] = Field(min_length=1, max_length=MAX_EVIDENCE_READ_ITEMS)
+    snapshot_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    validity: Literal["VERIFIED_SOURCE"] = "VERIFIED_SOURCE"
+    usage: Literal["SUPPLIED_TO_ADAPTER", "MODEL_REPORTED_USED", "NOT_SUPPLIED"]
+    semantic_status: Literal["UNVERIFIED"] = "UNVERIFIED"
+    claim_subject: Literal["UNKNOWN"] = "UNKNOWN"
+    answer_use: Literal["UNVERIFIED"] = "UNVERIFIED"
+
+
+class DeliveryBinding(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    version: Literal["chat-recovery-v1"] = "chat-recovery-v1"
+    user_id: UUID
+    conversation_id: UUID
+    request_id: UUID | None
+    message_id: UUID
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    reported_at: AwareDatetime
+    captured_at: AwareDatetime
+    reply_source: str = Field(min_length=1, max_length=32)
+    reply_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    response_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    response: dict[str, JsonValue]
+    action_id: UUID
+    action_record_id: UUID
+    recommendation_id: UUID
+    receipt_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    evidence: tuple[SourceBinding, ...] = Field(default=(), max_length=7)
+    evidence_complete: StrictBool
+    recovery_policy: dict[str, JsonValue] | None = None
+    assistant_grounding: dict[str, JsonValue] | None = None
+    grounding_complete: StrictBool = False
+
+
+class RecoveryReadiness(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    status: Literal["COMPLETED", "PROCESSING", "READY_FOR_EXPLICIT_RECOVERY", "UNKNOWN",
+                    "SOURCE_INVALID", "FORBIDDEN", "INCOMPLETE_RECEIPT", "UNBOUND_PENDING"]
+    reason: str
+
+
+def _source_snapshot(db, source, now):
+    from memory_ownership import owned_memory_evidence, pending_memory_correction_ids
+    from models.memory import Memory, MemoryEvidence
+    from models.place_event import PlaceEvent
+    from agent.place_event_service import resolve_current_situation
+    if source.domain == "memory":
+        row = db.scalar(select(Memory).where(Memory.id == source.record_id, Memory.user_id == source.owner_id,
+            Memory.status == "active", Memory.deleted_at.is_(None), owned_memory_evidence(),
+            Memory.id.not_in(pending_memory_correction_ids(db, source.owner_id))).execution_options(populate_existing=True))
+        if row is None:
+            raise ValueError("source_invalid")
+        from memory_use_policy_service import check_memory_view, require_source_use
+        check_memory_view(row, purpose="RECOMMENDATION")
+        messages = list(db.scalars(select(Message).join(MemoryEvidence, MemoryEvidence.message_id == Message.id)
+            .join(Conversation, Conversation.id == Message.conversation_id).where(MemoryEvidence.memory_id == row.id,
+                Conversation.user_id == source.owner_id, Conversation.deleted_at.is_(None))
+            .order_by(Message.id).limit(MAX_EVIDENCE_READ_ITEMS + 1).execution_options(populate_existing=True)))
+        if (tuple(m.id for m in messages) != source.message_ids
+                or sum(len(m.content) for m in messages) > MAX_READ_CONTENT_CHARS
+                or any(m.user_id != source.owner_id or m.role != "user" for m in messages)):
+            raise ValueError("source_invalid")
+        for message in messages:
+            require_source_use(db, source.owner_id, message, "RECOMMENDATION")
+        from memory_temporal import memory_core_enabled, revised_source_pairs
+        if memory_core_enabled():
+            revised = revised_source_pairs(db, source.owner_id, [message.id for message in messages])
+            if any((message.id, row.kind) in revised for message in messages):
+                raise ValueError("source_invalid")
+        return row.content, row.updated_at, tuple((m.id, m.content, m.created_at) for m in messages)
+    state = resolve_current_situation(db, source.owner_id, now)
+    if (state is None or state.temporal_status != "current" or state.place_event_id != source.record_id):
+        raise ValueError("source_invalid")
+    row = db.get(PlaceEvent, source.record_id, populate_existing=True)
+    message = db.get(Message, row.message_id, populate_existing=True)
+    if message is None or message.user_id != source.owner_id or (message.id,) != source.message_ids:
+        raise ValueError("source_invalid")
+    from memory_use_policy_service import require_source_use
+    require_source_use(db, source.owner_id, message, "RECOMMENDATION")
+    # Report time, record time, and nullable event time keep their separate meanings.
+    return (message.content, message.created_at, row.updated_at,
+        json.dumps(row.metadata_, sort_keys=True, ensure_ascii=True), row.created_at, row.occurred_at)
+
+
+def _read_binding(action):
+    raw = action.metadata_.get(KEY)
+    if not isinstance(raw, dict) or len(encoded(raw)) > MAX_BINDING_BYTES:
+        raise ValueError("binding_missing_or_oversize")
+    return DeliveryBinding.model_validate(raw)
+
+
+def _validate_sealed_delivery(db, context, row, action, *, response=None, now=None):
+    """Validate immutable historical material, not its suitability for adoption."""
+    envelope = _read_binding(action)
+    if now is None:
+        from chat_request_lifecycle import database_now
+        now = database_now(db) if envelope.recovery_policy is not None else datetime.now(timezone.utc)
+    binding = row.metadata_.get("chat_delivery", {})
+    if (row.metadata_.get("chat_recovery_sha256") != digest(action.metadata_[KEY])
+            or len(encoded(action.metadata_)) > MAX_ACTION_METADATA_BYTES
+            or envelope.user_id != context.user_id or envelope.conversation_id != context.conversation_id
+            or envelope.request_id != context.request_id or envelope.message_id != context.user_message_id
+            or envelope.action_id != action.action_id or envelope.action_record_id != action.id
+            or envelope.recommendation_id != row.id or envelope.receipt_sha256 != digest(binding)
+            or action.metadata_.get("chat_delivery") != binding or action.status != "completed"
+            or envelope.source_sha256 != binding.get("source_sha256")
+            or envelope.reply_source != binding.get("reply_source")
+            or envelope.reply_sha256 != binding.get("reply_sha256")
+            or envelope.response_sha256 != binding.get("response_sha256")
+            or envelope.response_sha256 != digest(envelope.response)
+            or envelope.response.get("request_id") != (str(context.request_id) if context.request_id else None)
+            or envelope.response.get("conversation_id") != str(context.conversation_id)
+            or not isinstance(envelope.response.get("reply"), str)
+            or sha256(envelope.response["reply"].encode("utf-8")).hexdigest() != envelope.reply_sha256
+            or (response is not None and encoded(jsonable_encoder(response)) != encoded(envelope.response))):
+        raise ValueError("binding_changed")
+    original = db.get(Message, context.user_message_id, populate_existing=True)
+    if (original is None or original.role != "user" or original.user_id != context.user_id
+            or original.conversation_id != context.conversation_id
+            or sha256(original.content.encode("utf-8")).hexdigest() != envelope.source_sha256
+            or original.created_at.utcoffset() is None or original.created_at != envelope.reported_at
+            or envelope.reported_at > now or envelope.captured_at > now):
+        raise ValueError("source_invalid")
+    if db.scalar(select(Conversation.id).join(User).where(Conversation.id == context.conversation_id,
+            Conversation.user_id == context.user_id, Conversation.deleted_at.is_(None), User.deleted_at.is_(None))) is None:
+        raise ValueError("source_invalid")
+    if any(source.owner_id != context.user_id for source in envelope.evidence):
+        raise ValueError("source_invalid")
+    return envelope
+
+
+def validate_recovery_binding(db, context, row, action, *, response=None, now=None):
+    """Adoption verifies current authority and sources, not just historical sealing."""
+    envelope = _validate_sealed_delivery(db, context, row, action, response=response, now=now)
+    if now is None:
+        from chat_request_lifecycle import database_now
+        now = database_now(db) if envelope.recovery_policy is not None else datetime.now(timezone.utc)
+    from memory_use_policy_service import SIDECAR_KEY, validate_sidecar, verify_usage
+    authority = action.metadata_.get(SIDECAR_KEY)
+    if authority is not None:
+        validate_sidecar(db, context.user_id, authority, request_id=context.request_id,
+            response_hash=envelope.response_sha256)
+    verify_usage(db)
+    for source in envelope.evidence:
+        if digest(_source_snapshot(db, source, now)) != source.snapshot_sha256:
+            raise ValueError("source_invalid")
+    return envelope
+
+
+def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(), evidence_complete=False,
+        assistant_grounding=None, grounding_complete=False):
+    from agent.recommendation_service import verify_chat_receipt
+    require_active_account_for_write(db, context.user_id)
+    from chat_request_lifecycle import guard_context
+    from memory_use_policy_service import verify_usage
+    guard_context(db, context)
+    verify_usage(db)
+    if context.request_id is not None:
+        request = db.scalar(select(ChatRequestRecord).where(ChatRequestRecord.request_id == context.request_id)
+            .with_for_update().execution_options(populate_existing=True))
+        if (request is None or request.status != "processing" or request.conversation_id != context.conversation_id
+                or request.user_message_id != context.user_message_id
+                or request.request_hash != receipt.binding["source_sha256"]):
+            raise ValueError("request_not_processing")
+    row, action = verify_chat_receipt(db, context, response["reply"], receipt.binding["reply_source"], receipt)
+    original = db.get(Message, context.user_message_id, populate_existing=True)
+    links = tuple(evidence_links)
+    if len(links) > 7:
+        raise ValueError("too_many_sources")
+    sources = tuple(SourceBinding(domain=link.domain, evidence_ref=link.evidence_ref, owner_id=link.owner_id,
+        record_id=link.record_id, message_ids=link.message_ids, snapshot_sha256=digest(link.snapshot), usage=link.usage)
+        for link in links if link.validity == "VERIFIED_SOURCE" and link.record_id is not None and link.message_ids)
+    from chat_recovery_service import capture_recovery_policy
+    captured_at, recovery_policy = capture_recovery_policy(db, context)
+    envelope = DeliveryBinding(user_id=context.user_id, conversation_id=context.conversation_id,
+        request_id=context.request_id, message_id=context.user_message_id, source_sha256=receipt.binding["source_sha256"],
+        reported_at=original.created_at, captured_at=captured_at,
+        reply_source=receipt.binding["reply_source"], reply_sha256=receipt.binding["reply_sha256"],
+        response_sha256=digest(jsonable_encoder(response)), response=jsonable_encoder(response), action_id=action.action_id,
+        action_record_id=action.id, recommendation_id=row.id, receipt_sha256=digest(receipt.binding),
+        evidence=sources, evidence_complete=evidence_complete and len(sources) == len(links),
+        recovery_policy=recovery_policy,assistant_grounding=assistant_grounding,grounding_complete=grounding_complete)
+    payload = envelope.model_dump(mode="json")
+    metadata = {**action.metadata_, KEY: payload}
+    if len(encoded(payload)) > MAX_BINDING_BYTES or len(encoded(metadata)) > MAX_ACTION_METADATA_BYTES:
+        raise ValueError("binding_oversize")
+    previous = action.metadata_.get(KEY)
+    if previous is not None:
+        old = DeliveryBinding.model_validate(previous)
+        envelope = envelope.model_copy(update={"captured_at": old.captured_at, "recovery_policy": old.recovery_policy})
+        if old.model_dump(exclude={"captured_at"}) != envelope.model_dump(exclude={"captured_at"}):
+            raise ValueError("binding_changed")
+    else:
+        action.metadata_ = metadata
+        row.metadata_ = {**row.metadata_, "chat_recovery_sha256": digest(payload)}
+    validate_recovery_binding(db, context, row, action, response=response)
+    verify_usage(db)
+    guard_context(db, context)
+    db.commit()

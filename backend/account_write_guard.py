@@ -41,3 +41,12 @@ def require_active_account_for_write(db: Session, user_id: UUID) -> None:
     if not lock_account_for_write(db, user_id):
         db.rollback()
         raise AccountWriteRejected("account_write_rejected")
+    # Only background work that consumed captured Memory opts into this check.
+    # The existing User lock fences policy changes through the caller's commit.
+    from memory_use_policy_service import MemoryUseDenied, require_worker_write
+    try:
+        with db.no_autoflush:
+            require_worker_write(db,user_id)
+    except MemoryUseDenied:
+        db.rollback()
+        raise

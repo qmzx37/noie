@@ -29,12 +29,16 @@ def get_body_state_event(db: Session, event_id: UUID, user_id: UUID) -> BodyStat
         raise BodyStateDatabaseError from error
 
 
-def list_body_state_events(db: Session, user_id: UUID, limit: int) -> list[BodyStateEvent]:
+def list_body_state_events(db: Session, user_id: UUID, limit: int, *, use_purpose=None, reference_time=None) -> list[BodyStateEvent]:
     """복합 인덱스로 생성 시각/UUID 역순의 안정된 목록을 조회합니다."""
     try:
         if db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None))) is None:
             raise BodyStateNotFoundError
-        return list(db.scalars(select(BodyStateEvent).where(BodyStateEvent.user_id == user_id)
+        statement = select(BodyStateEvent).where(BodyStateEvent.user_id == user_id)
+        if use_purpose is not None:
+            from memory_use_policy_service import canonical_source_predicate
+            statement = statement.where(canonical_source_predicate(BodyStateEvent, user_id, reference_time, use_purpose))
+        return list(db.scalars(statement
                     .order_by(BodyStateEvent.created_at.desc(), BodyStateEvent.id.desc()).limit(limit)).all())
     except SQLAlchemyError as error:
         raise BodyStateDatabaseError from error

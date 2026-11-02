@@ -1,12 +1,32 @@
 """개인 context dump 없이 짧은 결론과 근거를 전달하는 Lv4 계약입니다."""
 
 from typing import Annotated, Literal
+from dataclasses import dataclass, field
+from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictBool, StringConstraints, model_validator
 
 Name = Annotated[str, StringConstraints(strict=True, pattern=r"^[a-z][a-z0-9_]{0,63}$")]
 ShortText = Annotated[str, StringConstraints(strict=True, min_length=1, max_length=500, pattern=r"\S")]
 Score = Annotated[float, Field(strict=True, ge=0.0, le=1.0, allow_inf_nan=False)]
+
+
+@dataclass(frozen=True)
+class EvidenceReadLink:
+    """서버 내부 역추적 결과입니다. 원문 연결은 주체나 의미의 검증이 아닙니다."""
+
+    domain: Literal["memory", "place"]
+    evidence_ref: str
+    owner_id: UUID | None = field(repr=False)
+    record_id: UUID | None = field(default=None, repr=False)
+    message_ids: tuple[UUID, ...] = field(default=(), repr=False)
+    validity: Literal["VERIFIED_SOURCE", "UNKNOWN"] = "UNKNOWN"
+    stage: Literal["recommendation"] = "recommendation"
+    usage: Literal["SUPPLIED_TO_ADAPTER", "MODEL_REPORTED_USED", "NOT_SUPPLIED"] = "NOT_SUPPLIED"
+    semantic_status: Literal["UNVERIFIED"] = "UNVERIFIED"
+    claim_subject: Literal["UNKNOWN"] = "UNKNOWN"
+    answer_use: Literal["UNVERIFIED"] = "UNVERIFIED"
+    snapshot: tuple = field(default=(), repr=False)
 
 
 class ContractModel(BaseModel):

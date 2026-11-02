@@ -5,12 +5,12 @@ from __future__ import annotations
 import hashlib
 import os
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 from uuid import UUID
 
 from fastapi.encoders import jsonable_encoder
-from sqlalchemy import select
+from sqlalchemy import DateTime, func, select, update
 from sqlalchemy.exc import IntegrityError
 from account_write_guard import AccountWriteRejected, lock_account_for_write, require_active_account_for_write
 
@@ -21,6 +21,10 @@ from chat_storage_service import (
     create_user,
 )
 from database import SessionLocal
+from chat_request_lifecycle import (
+    ChatLeaseLost, ChatLeaseConfigurationError, guard_context, issue_lease,
+    keep_chat_lease, leases_enabled, managed,
+)
 from models.chat_request import ChatRequestRecord
 from models.conversation import Conversation
 from models.message import Message
@@ -35,6 +39,7 @@ class ChatPersistenceContext:
     conversation_id: UUID
     request_id: UUID | None = None
     user_message_id: UUID | None = None
+    chat_lease: object | None = field(default=None, repr=False, compare=False)
 
 
 @dataclass(frozen=True)
@@ -237,6 +242,8 @@ def begin_chat_request(
     """요청을 선점하고 사용자 원문을 OpenAI 호출 전에 한 번만 저장합니다."""
 
     if SessionLocal is None:
+        if leases_enabled():
+            raise ChatLeaseConfigurationError("chat_lease_database_required")
         # 실제 인증 경로는 DB 검증 없이 저장을 건너뛰어 성공한 것처럼 진행하지 않습니다.
         if authenticated_user_id is not None:
             raise AuthenticatedOwnershipError
@@ -244,6 +251,8 @@ def begin_chat_request(
         return ChatPersistenceStart(context=None)
 
     request_hash = _request_hash(content)
+    if leases_enabled() and request_id is None:
+        raise ChatLeaseLost("chat_request_id_required")
     try:
         with SessionLocal() as db:
             context = _resolve_context(db, authenticated_user_id=authenticated_user_id)
@@ -296,6 +305,7 @@ def begin_chat_request(
             db.add(user_message)
             db.flush()
             record.user_message_id = user_message.id
+            lease = issue_lease(db, record, context.user_id)
             db.commit()
 
             return ChatPersistenceStart(
@@ -304,20 +314,74 @@ def begin_chat_request(
                     conversation_id=context.conversation_id,
                     request_id=request_id,
                     user_message_id=user_message.id,
+                    chat_lease=lease,
                 )
             )
     except AccountWriteRejected as error:
         # 개발 경로도 이미 확인한 계정이 삭제됐다면 다른 사용자로 fallback하지 않습니다.
         raise AuthenticatedOwnershipError from error
-    except (RequestIdConflictError, RequestStillProcessingError, AuthenticatedOwnershipError):
+    except (RequestIdConflictError, RequestStillProcessingError, AuthenticatedOwnershipError,
+            ChatLeaseLost, ChatLeaseConfigurationError):
         raise
     except Exception as error:
-        if authenticated_user_id is not None:
+        if authenticated_user_id is not None or leases_enabled():
             # 인증된 사용자 검증/저장 오류는 fail closed합니다. 외부에 DB 오류 원문을 전달하지 않습니다.
             raise AuthenticatedOwnershipError from error
         # 저장 장애가 기존 채팅 기능까지 막지 않도록 request_id 저장만 건너뜁니다.
         print(f"[noie] user message persistence failed: {type(error).__name__}")
         return ChatPersistenceStart(context=None)
+
+
+def chat_lease_scope(context):
+    return keep_chat_lease(context, SessionLocal)
+
+
+def _transition_managed_request(db, context, record, *, status, assistant_id=None, response=None):
+    """The conditional SQL write is the authority linearization point, not the earlier guard."""
+    if status not in {"completed", "failed"}:
+        raise ValueError("unsupported_chat_transition")
+    with db.no_autoflush:
+        guard_context(db, context, row=record)
+        if db.is_modified(record, include_collections=False):
+            raise ChatLeaseLost("chat_request_transition_dirty")
+        # Flush assistant/adoption under the existing locks, never a dirty Request.
+        # A rejected transition rolls these uncommitted writes back with the session.
+        db.flush()
+        guard_context(db, context, row=record)
+        table = ChatRequestRecord.__table__
+        lease = context.chat_lease
+        source = select(Message.id).join(Conversation, Conversation.id == Message.conversation_id).join(
+            User, User.id == Conversation.user_id).where(
+                Message.id == table.c.user_message_id, Message.role == "user",
+                Message.user_id == context.user_id, Message.conversation_id == table.c.conversation_id,
+                Conversation.user_id == context.user_id, Conversation.deleted_at.is_(None),
+                User.deleted_at.is_(None)).correlate(table).exists()
+        values = {"status": status}
+        if status == "completed":
+            values.update(assistant_message_id=assistant_id, response=jsonable_encoder(response))
+        statement = update(table).where(
+            table.c.request_id == context.request_id,
+            table.c.conversation_id == context.conversation_id,
+            table.c.user_message_id == context.user_message_id,
+            table.c.request_hash == record.request_hash,
+            table.c.status == "processing", table.c.expired_at.is_(None), table.c.lease_owner == lease.owner,
+            table.c.fence_epoch == lease.epoch,
+            table.c.lease_expires_at > func.clock_timestamp(type_=DateTime(timezone=True)), source,
+        ).values(**values).returning(table.c.request_id)
+        if db.execute(statement).scalars().all() != [context.request_id]:
+            raise ChatLeaseLost("chat_request_transition_rejected")
+        # Core UPDATE must not be followed by an unconditional ORM Request UPDATE.
+        db.expire(record)
+
+
+def _insert_chat_assistant(db, context, content, source, decision):
+    assistant = Message(conversation_id=context.conversation_id, user_id=None, role="assistant",
+        content=content, metadata_={"source": source, "request_id": str(context.request_id)})
+    db.add(assistant)
+    db.flush()
+    if decision is not None:
+        assistant.metadata_ = {**assistant.metadata_, "recommendation_decision": decision}
+    return assistant
 
 
 def complete_chat_request(
@@ -327,6 +391,9 @@ def complete_chat_request(
     response: dict[str, Any],
     *,
     reject_unsafe_response: bool = False,
+    recommendation_delivery=None,
+    recommendation_decision=None,
+    assistant_memory_grounding=None,
 ) -> bool:
     """최종 assistant 원문과 재사용할 API 응답을 한 transaction으로 완료합니다."""
 
@@ -337,10 +404,20 @@ def complete_chat_request(
             raise AuthenticatedOwnershipError
         return False
 
+    transition_started = False
     try:
         with SessionLocal() as db:
             # 외부 응답 생성은 끝났습니다. User -> request 순서로 잠그고 같은 transaction에서 저장합니다.
+            if recommendation_decision is not None and response.get("reply") != content:
+                raise AccountWriteRejected("chat_response_changed")
+            if recommendation_delivery is not None:
+                from agent.recommendation_service import chat_response_digest
+                if recommendation_delivery.binding.get("response_sha256") != chat_response_digest(response):
+                    raise AccountWriteRejected("chat_response_changed")
             require_active_account_for_write(db, context.user_id)
+            from memory_use_policy_service import verify_usage, authority_sidecar, SIDECAR_KEY
+            from agent.recommendation_service import chat_response_digest
+            verify_usage(db)
             owner = db.scalar(select(Conversation.user_id).where(
                 Conversation.id == context.conversation_id,
                 Conversation.deleted_at.is_(None),
@@ -348,12 +425,23 @@ def complete_chat_request(
             if owner != context.user_id:
                 raise AccountWriteRejected("account_write_rejected")
             if context.request_id is None:
-                create_message(
-                    db,
-                    context.conversation_id,
-                    MessageCreate(role="assistant", content=content),
-                    metadata={"source": source},
-                )
+                guard_context(db, context)
+                assistant = Message(conversation_id=context.conversation_id, user_id=None,
+                    role="assistant", content=content, metadata_={"source": source,
+                        "recommendation_decision": recommendation_decision})
+                db.add(assistant)
+                db.flush()
+                authority = authority_sidecar(context, chat_response_digest(response))
+                if authority is not None:
+                    assistant.metadata_ = {**assistant.metadata_, SIDECAR_KEY: authority}
+                if recommendation_delivery is not None:
+                    from agent.recommendation_service import bind_chat_recommendation
+                    bind_chat_recommendation(db, context, assistant, content, source, recommendation_delivery, response=response)
+                if assistant_memory_grounding is not None:
+                    from memory_service import bind_assistant_memory_grounding
+                    bind_assistant_memory_grounding(db, context, assistant, response, assistant_memory_grounding)
+                verify_usage(db)
+                db.commit()
                 return True
 
             record = db.scalar(
@@ -361,34 +449,48 @@ def complete_chat_request(
                 .where(ChatRequestRecord.request_id == context.request_id)
                 .with_for_update()
             )
-            if record is None or record.status == "completed":
+            if record is None or record.status != "processing":
                 if reject_unsafe_response:
                     raise AccountWriteRejected("account_write_rejected")
                 return False
             if record.conversation_id != context.conversation_id or record.user_message_id != context.user_message_id:
                 raise AccountWriteRejected("account_write_rejected")
+            if managed(record) or getattr(context, "chat_lease", None) is not None or leases_enabled():
+                guard_context(db, context, row=record)
+            original = db.get(Message, context.user_message_id, populate_existing=True)
+            if (original is None or original.role != "user" or original.user_id != context.user_id
+                    or original.conversation_id != context.conversation_id
+                    or hashlib.sha256(original.content.encode()).hexdigest() != record.request_hash):
+                raise AccountWriteRejected("account_write_rejected")
 
-            assistant_message = Message(
-                conversation_id=context.conversation_id,
-                user_id=None,
-                role="assistant",
-                content=content,
-                metadata_={
-                    "source": source,
-                    "request_id": str(context.request_id),
-                },
-            )
-            db.add(assistant_message)
-            db.flush()
-            record.assistant_message_id = assistant_message.id
-            record.status = "completed"
-            record.response = jsonable_encoder(response)
+            assistant_message = _insert_chat_assistant(db, context, content, source, recommendation_decision)
+            if recommendation_decision is None:
+                assistant_message.metadata_ = {**assistant_message.metadata_, "recommendation_decision": None}
+            authority = authority_sidecar(context, chat_response_digest(response))
+            if authority is not None:
+                assistant_message.metadata_ = {**assistant_message.metadata_, SIDECAR_KEY: authority}
+            if recommendation_delivery is not None:
+                from agent.recommendation_service import bind_chat_recommendation
+                bind_chat_recommendation(db, context, assistant_message, content, source, recommendation_delivery, response=response)
+            if assistant_memory_grounding is not None:
+                from memory_service import bind_assistant_memory_grounding
+                bind_assistant_memory_grounding(db, context, assistant_message, response, assistant_memory_grounding)
+            if managed(record):
+                transition_started = True
+                _transition_managed_request(db, context, record, status="completed",
+                    assistant_id=assistant_message.id, response=response)
+            else:
+                record.assistant_message_id = assistant_message.id
+                record.status = "completed"
+                record.response = jsonable_encoder(response)
+            verify_usage(db)
             db.commit()
             return True
     except Exception as error:
         # 실패 상태만 기록하며, 검사 실패 후 생성 결과를 성공 응답으로 전달하지 않습니다.
         print(f"[noie] assistant message persistence failed: {type(error).__name__}")
-        mark_chat_request_failed(context)
+        if not transition_started and not isinstance(error, ChatLeaseLost):
+            mark_chat_request_failed(context)
         if reject_unsafe_response:
             raise AuthenticatedOwnershipError from error
         return False
@@ -412,12 +514,17 @@ def mark_chat_request_failed(context: ChatPersistenceContext | None) -> None:
                 ChatRequestRecord.request_id == context.request_id,
                 ChatRequestRecord.conversation_id == context.conversation_id,
             ).with_for_update())
-            if record is not None and record.status == "processing":
-                record.status = "failed"
+            if (record is not None and record.status == "processing"
+                    and record.user_message_id == context.user_message_id):
+                if managed(record) or getattr(context, "chat_lease", None) is not None or leases_enabled():
+                    guard_context(db, context, row=record)
+                if managed(record):
+                    _transition_managed_request(db, context, record, status="failed")
+                else:
+                    record.status = "failed"
                 db.commit()
     except Exception as error:
         print(f"[noie] chat request failure marking failed: {type(error).__name__}")
 
 
-# TODO: 프로세스가 강제 종료되어 processing에 남은 요청을 복구하는 lease 정책은
-# 운영 트래픽과 worker 구성이 정해진 뒤 별도 단계에서 추가합니다.
+# Expired/legacy requests remain unchanged here. Explicit recovery/takeover is not H2.1.

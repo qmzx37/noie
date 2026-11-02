@@ -108,6 +108,8 @@ class ArbitratorSpecialist(SpecialistAgent):
             risk("review_unverified", "검토 의견의 근거/처리 결과를 확인하지 못했습니다. 자동 취소 근거로 쓰지 않습니다.")
 
         # 부족한 상태 자체는 질문 강제 사유가 아닙니다. 선택 판단에 필요한 미해결 충돌만 보류합니다.
+        if "unverified_outcome_guarantee" in review_codes:
+            return finish("미래 성과를 보장할 근거는 없어 해당 추천은 보류합니다.", "NEEDS_INPUT", True)
         if "missing_choice_input" in review_codes:
             # 근거 있는 누락 지적만 보류합니다. 선택지나 대체 행동을 발명하지 않습니다.
             return finish("비교하고 있는 두 선택지가 무엇인가요?", "NEEDS_INPUT", True)

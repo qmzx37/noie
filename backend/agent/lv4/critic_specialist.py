@@ -19,6 +19,28 @@ def _asserts_certainty(text: str) -> bool:
     return bool(re.search(r"확실|분명|틀림없|100%", bounded))
 
 
+def _recommendation_assertions(text: str, current_utterance: str) -> str:
+    assertions = []
+    source = re.fullmatch(r"(?:나는|저는)\s*(?P<claim>.+?)(?:라고|다고)\s*(?:생각해(?:요)?|믿어(?:요)?|말했어(?:요)?)[.!]?", current_utterance.strip())
+    for clause in re.split(r"(?<=[.!?;])\s+|\n+", text):
+        clause = clause.strip().rstrip(".!?;")
+        report = re.fullmatch(r"(?:사용자(?:는|가)|당신(?:은|이)|너(?:는|가))\s*[\"'‘“]?(?P<claim>.+?)[\"'’”]?"
+            r"(?:라고|다고)\s*(?:말했습니다|말했어요|말했어|말씀하셨습니다)", clause.strip())
+        if report and source and re.sub(r"\s+", "", report["claim"]) == re.sub(r"\s+", "", source["claim"]):
+            continue
+        if re.fullmatch(r"(?:반드시|무조건|100\s*%)\s*(?:성공|합격|해결|목표\s*달성)(?:하는|할)\s*것(?:은|이)\s*아닙니다", clause.strip()):
+            continue
+        assertions.append(clause)
+    return "\n".join(assertions)
+
+
+def _asserts_outcome_guarantee(text: str) -> bool:
+    outcome = r"(?:성공|합격|해결|목표\s*달성)"
+    affirmative = r"(?:합니다|한다|해요|됩니다|된다|할\s*(?:겁니다|거야|거예요|것입니다))(?=$|[\s,.!?;])"
+    return bool(re.search(rf"(?:반드시|무조건|확실히|분명히|틀림없이|100\s*%).{{0,60}}{outcome}{affirmative}"
+        rf"|{outcome}(?:을|를)?\s*보장(?:합니다|해요|할게요|됩니다|된다)(?=$|[\s,.!?;])", text))
+
+
 def _state_axes(opinion: AgentOpinion | None) -> dict[str, float | None]:
     """State v0.1의 명시적 axis=value만 읽습니다. 설명 문장에서 점수를 새로 추정하지 않습니다."""
     result = {}
@@ -104,6 +126,11 @@ class CriticSpecialist(SpecialistAgent):
             compact = re.sub(r"\s+", "", text)
             quoted = OpinionEvidence(source_type="opinion", evidence_ref="recommendation", summary=text[:500])
             user = OpinionEvidence(source_type="utterance", evidence_ref="current", summary=request.current_utterance)
+            assertions = _recommendation_assertions("\n".join(dict.fromkeys(
+                [recommendation.conclusion, *(item.summary for item in choices)])), request.current_utterance)
+            if _asserts_outcome_guarantee(assertions):
+                needs_input = True
+                concern("unverified_outcome_guarantee", "모델 확신도나 참고 근거는 미래 성과의 보증이 아닙니다.", [user, quoted])
             # 명시된 활동 쌍이 있는데 후보에 둘 다 없으면 일반론 품질 우려입니다. 후보를 발명/자동 취소하지 않습니다.
             labels = explicit_choice_labels(request.current_utterance)
             if labels and choices and not any(label in text for label in labels):

@@ -59,6 +59,25 @@ def question_topics(text: str) -> tuple[str, ...]:
                               for word in group))
 
 
+def value_context_requested(content: str, question: str) -> bool:
+    """Link an explicit own criterion request to an existing closed Value context.
+
+    This is relevance only. Production must separately verify the stored Value,
+    representation, Evidence and ownership before supplying the additional match.
+    """
+    from memory_reconciler import _value_literal_claim, value_source_attribution_supported
+    if not isinstance(content, str) or not 1 <= len(content) <= 500 or not recommendation_needed(question):
+        return False
+    if not value_source_attribution_supported(content, dict(source_start=0, source_end=len(content))):
+        return False
+    claim = _value_literal_claim(content)
+    if claim is None or claim[1] is None or claim[1][0] != "choice":
+        return False
+    context = re.escape(claim[1][1]) + r"\s*선택\s*기준"
+    return re.search(r"(?:^|[\s,.!?])(?:내|나의|저의)\s+(?:현재\s+)?(?:상황과\s+)?" + context,
+        question) is not None
+
+
 def related_memories(memories, question: str):
     """기존 Retrieval 결과 중 질문 주제에 맞는 최소 내용만 추천 전용 호출에 전달합니다."""
     topics = question_topics(question)
@@ -82,11 +101,21 @@ def load_recommendation_context(user_id: UUID, as_of: datetime, question: str = 
             raise LookupError("active_user_not_found")
         def owned(model):
             """NULL 대화 또는 활성 소유 대화만 context에 포함합니다."""
-            return select(model).outerjoin(Conversation, model.conversation_id == Conversation.id).where(
+            statement = select(model).outerjoin(Conversation, model.conversation_id == Conversation.id).where(
                 model.user_id == user_id,
                 or_(model.conversation_id.is_(None), (Conversation.deleted_at.is_(None) & (Conversation.user_id == user_id))),
                 model.created_at <= as_of,
             )
+            if model is PlaceEvent:
+                from memory_use_policy_service import place_source_predicate
+                statement = statement.where(place_source_predicate(user_id, as_of, "RECOMMENDATION"))
+            elif model is Schedule:
+                from memory_use_policy_service import schedule_source_predicate
+                statement = statement.where(schedule_source_predicate(user_id, as_of, "RECOMMENDATION"))
+            elif model in (EmotionEvent, BodyStateEvent, CognitiveStateEvent, DreamGoal, DailyLifeEvent):
+                from memory_use_policy_service import canonical_source_predicate
+                statement = statement.where(canonical_source_predicate(model, user_id, as_of, "RECOMMENDATION"))
+            return statement
         def snapshot(row, fields):
             """생성 시각과 필요한 해석 필드만 남기고 내부 ID는 제외합니다."""
             # 내부 ID/원문 Message는 OpenAI가 추천하는 데 필요하지 않아 보내지 않습니다.
@@ -110,7 +139,10 @@ def load_recommendation_context(user_id: UUID, as_of: datetime, question: str = 
                 continue
             row = db.scalar(owned(model).where(model.created_at >= cutoff).order_by(model.created_at.desc(), model.id.desc()).limit(1))
             if row is not None:
-                result.recent_states[name] = snapshot(row, (*axes, "confidence"))
+                from memory_use_policy_service import authorized_canonical_records
+                allowed = authorized_canonical_records(db, user_id, [row], model, as_of, "RECOMMENDATION")
+                if allowed:
+                    result.recent_states[name] = snapshot(allowed[0], (*axes, "confidence"))
         # 준비/이동 시간이 없는 경우 임의로 채우지 않습니다. 가까운 확정 일정만 전달합니다.
         # 지금의 선택에는 임박한 2시간만, 오늘/내일 계획 질문에는 기존 상한 24시간까지 사용합니다.
         horizon_hours = 24 if "지금" not in question and any(word in question for word in ("오늘", "내일", "하루")) else 2
@@ -119,16 +151,23 @@ def load_recommendation_context(user_id: UUID, as_of: datetime, question: str = 
             Schedule.start_at <= as_of + timedelta(hours=horizon_hours),
             or_(Schedule.start_at >= as_of, Schedule.end_at >= as_of),
         ).order_by(Schedule.start_at, Schedule.id).limit(3)).all()
+        from memory_use_policy_service import authorized_schedules
+        schedules = authorized_schedules(db, user_id, schedules, as_of, "RECOMMENDATION")
         result.schedules = [{**snapshot(row, ("title",)), "start_at": row.start_at.isoformat(),
                              "end_at": row.end_at.isoformat() if row.end_at else None} for row in schedules]
         goals = db.scalars(owned(DreamGoal).where(related(DreamGoal.statement)).order_by(DreamGoal.created_at.desc(), DreamGoal.id.desc()).limit(3)).all()
+        from memory_use_policy_service import authorized_canonical_records
+        goals = authorized_canonical_records(db, user_id, goals, DreamGoal, as_of, "RECOMMENDATION")
         result.dream_goals = [snapshot(row, ("statement", "kind")) for row in goals]
         daily = db.scalars(owned(DailyLifeEvent).where(related(DailyLifeEvent.summary), DailyLifeEvent.created_at >= as_of - timedelta(hours=24))
                            .order_by(DailyLifeEvent.created_at.desc(), DailyLifeEvent.id.desc()).limit(3)).all()
+        daily = authorized_canonical_records(db, user_id, daily, DailyLifeEvent, as_of, "RECOMMENDATION")
         result.daily_life = [snapshot(row, ("summary", "category")) for row in daily]
         location = db.scalar(owned(PlaceEvent).where(location_choice, related(PlaceEvent.place_name), PlaceEvent.kind == "context", PlaceEvent.created_at >= cutoff)
                              .order_by(PlaceEvent.created_at.desc(), PlaceEvent.id.desc()).limit(1))
         preferences = db.scalars(owned(PlaceEvent).where(location_choice, related(PlaceEvent.place_name), PlaceEvent.kind == "preference")
                                  .order_by(PlaceEvent.created_at.desc(), PlaceEvent.id.desc()).limit(3)).all()
-        result.places = [snapshot(row, ("place_name", "kind", "preference")) for row in ([location] if location else []) + list(preferences)]
+        from memory_use_policy_service import authorized_place_events
+        places = authorized_place_events(db, user_id, ([location] if location else []) + list(preferences), as_of, "RECOMMENDATION")
+        result.places = [snapshot(row, ("place_name", "kind", "preference")) for row in places]
     return result

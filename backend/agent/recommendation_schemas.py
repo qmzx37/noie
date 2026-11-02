@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator, field_serializer
 
 
 class RecommendationArguments(BaseModel):
@@ -46,6 +46,22 @@ class RecommendationContext(BaseModel):
     places: list[dict[str, Any]] = Field(default_factory=list, max_length=4)
 
 
+class PreparedChatRecommendation(BaseModel):
+    """Request-local candidate; no recommendation has been persisted yet."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    user_id: UUID
+    conversation_id: UUID
+    message_id: UUID
+    request_id: UUID | None
+    source_sha256: str
+    arguments: RecommendationArguments
+    confidence: float = Field(ge=0, le=1)
+    context: RecommendationContext
+    memories: list[dict[str, Any]] = Field(default_factory=list, max_length=4)
+    use_authority: dict | None = Field(default=None, exclude=True, repr=False)
+
+
 class RecommendationResponse(RecommendationArguments):
     """추천 이력은 원문 Message와 연결되며 사용자 상태를 변경하지 않습니다."""
 
@@ -58,3 +74,12 @@ class RecommendationResponse(RecommendationArguments):
     metadata: dict[str, Any] = Field(validation_alias="metadata_")
     created_at: datetime
     updated_at: datetime
+
+    @field_serializer("metadata")
+    def public_metadata(self, value):
+        # Recovery material belongs to Action metadata; never export a misplaced copy.
+        public = {key: item for key, item in value.items() if key not in {"chat_recovery", "chat_recovery_sha256"}}
+        if isinstance(public.get("chat_delivery"), dict):
+            public["chat_delivery"] = {key: item for key, item in public["chat_delivery"].items()
+                if key not in {"response_sha256", "request_lease"}}
+        return public

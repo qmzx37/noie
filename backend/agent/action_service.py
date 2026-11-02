@@ -134,14 +134,35 @@ def _action_values(data: PersistActionPlanRequest, plan) -> dict:
     }
 
 
-def persist_action_plan(db: Session, data: PersistActionPlanRequest) -> list[AgentAction]:
+def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_capability=None, _chat_binding=None, _chat_lease=None) -> list[AgentAction]:
     """한 Orchestrator 결과의 계획들을 한 transaction으로 저장하거나 재사용합니다."""
 
     try:
         _validate_owner_context(db, data)
+        from chat_request_lifecycle import guard_request, managed
+        from agent.recommendation_service import CHAT_DELIVERY_CAPABILITY
+        def chat_write_guard():
+            if _chat_capability is CHAT_DELIVERY_CAPABILITY:
+                request = (_chat_binding or {}).get("request_id")
+                row = guard_request(db, data.user_id, data.conversation_id, data.message_id,
+                    UUID(request) if request else None, _chat_lease)
+                if managed(row) and (_chat_binding or {}).get("request_lease") != _chat_lease.stamp():
+                    raise ActionValidationError("Chat lease binding required")
+            elif any(plan.tool_name == "suggest_recommendation" for plan in data.plans):
+                from models.chat_request import ChatRequestRecord
+                request = db.scalar(select(ChatRequestRecord).where(ChatRequestRecord.user_message_id == data.message_id))
+                if managed(request):
+                    raise ActionConflictError("Chat request lease required")
+        chat_write_guard()
         saved: list[AgentAction] = []
         for plan in sorted(data.plans, key=lambda item: item.execution_order):
             values = _action_values(data, plan)
+            if _chat_binding is not None:
+                from agent.recommendation_service import CHAT_DELIVERY_CAPABILITY
+                if (_chat_capability is not CHAT_DELIVERY_CAPABILITY or plan.tool_name != "suggest_recommendation"
+                        or plan.mode != "suggest" or plan.requires_confirmation):
+                    raise ActionValidationError("chat_delivery_capability_required")
+                values["metadata"]["chat_delivery"] = _chat_binding
             inserted_id = db.scalar(
                 pg_insert(AgentAction)
                 .values(**values)
@@ -167,6 +188,11 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest) -> list[Age
                 ):
                     raise ActionConflictError("action_id 또는 idempotency_key가 충돌합니다.")
             saved.append(row)
+            if _chat_binding is not None and (row.metadata_.get("chat_delivery") != _chat_binding
+                    or row.arguments != values["arguments"] or row.conversation_id != data.conversation_id
+                    or row.message_id != data.message_id):
+                raise ActionConflictError("chat_delivery_binding_changed")
+        chat_write_guard()
         db.commit()
         for row in saved:
             db.refresh(row)
@@ -189,6 +215,11 @@ def get_action(db: Session, action_id: UUID, user_id: UUID) -> AgentAction:
         )
         if row is None:
             raise ActionNotFoundError
+        from agent.recommendation_service import require_public_chat_action
+        try:
+            require_public_chat_action(db, row)
+        except ValueError:
+            raise ActionNotFoundError from None
         return row
     except ActionNotFoundError:
         raise
@@ -201,10 +232,11 @@ def list_user_actions(db: Session, user_id: UUID) -> list[AgentAction]:
         active_user = db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None)))
         if active_user is None:
             raise ActionNotFoundError
+        from agent.recommendation_service import public_chat_action
         return list(
             db.scalars(
                 select(AgentAction)
-                .where(AgentAction.user_id == user_id)
+                .where(AgentAction.user_id == user_id, public_chat_action())
                 .order_by(AgentAction.created_at.desc(), AgentAction.execution_order.asc())
             ).all()
         )

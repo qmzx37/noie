@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from uuid import UUID, uuid5
+from hashlib import sha256
+from types import SimpleNamespace
 
 from sqlalchemy import select
 
@@ -12,7 +14,7 @@ from agent.executor_service import execute_action
 from agent.orchestrator import orchestrate_with_openai
 from agent.schemas import OrchestratorMemoryContext, OrchestratorResult
 from agent.recommendation_context import load_recommendation_context, recommendation_needed, related_memories
-from agent.recommendation_schemas import RecommendationContext
+from agent.recommendation_schemas import RecommendationContext, RecommendationArguments, PreparedChatRecommendation
 from agent.recommendation_service import get_recommendation
 from agent.tool_gateway import create_tool_plan
 from agent.tool_schemas import GatewayAction, ToolPlanRequest
@@ -41,7 +43,7 @@ AUTO_EXECUTE_TOOLS = {
 }
 
 
-def _load_user_message(message_id: UUID) -> tuple[Message, UUID, UUID]:
+def _load_user_message(message_id: UUID, *, expected_user_id=None) -> tuple[Message, UUID, UUID]:
     """Agent evidence로 사용할 활성 사용자의 정확한 user Message를 다시 확인합니다."""
 
     if SessionLocal is None:
@@ -61,6 +63,8 @@ def _load_user_message(message_id: UUID) -> tuple[Message, UUID, UUID]:
         if row is None:
             raise LookupError("active_user_message_not_found")
         message, conversation = row
+        if message.user_id != conversation.user_id or (expected_user_id is not None and conversation.user_id != expected_user_id):
+            raise LookupError("active_user_message_not_found")
         return message, conversation.user_id, conversation.id
 
 
@@ -86,15 +90,21 @@ def prepare_chat_recommendation(
     message_id: UUID,
     request_id: UUID | None = None,
     relevant_memories=None,
+    *, defer_delivery=False,
 ) -> tuple[OrchestratorResult | None, str | None]:
     """기존 Record routing을 유지하고 필요할 때만 추천 전용 판단과 저장을 추가합니다."""
     routing = None
     try:
         message, user_id, conversation_id = _load_user_message(message_id)
         selected = relevant_memories if relevant_memories is not None else retrieve_relevant_memories_safe(user_id, message.content)
+        from memory_use_policy_service import routing_memory_projection, require_source_use, authority_sidecar
+        with SessionLocal() as db:
+            require_source_use(db, user_id, message, "MIXED")
+            selected = routing_memory_projection(db, user_id, selected)
         memories = [OrchestratorMemoryContext(content=item.content, relevance=item.relevance) for item in selected]
         # 추가 개인 상태 없이 판단한 Record 결과를 유지하며 추천 필요성부터 확인합니다.
         routing = orchestrate_with_openai(message.content, memories, reference_time=message.created_at)
+        routing._memory_use_authority = authority_sidecar(SimpleNamespace(user_id=user_id, request_id=request_id))
         candidates = [item for item in routing.actions if item.intent == "suggest_recommendation"]
         if not candidates or not recommendation_needed(message.content):
             return routing, None
@@ -118,6 +128,15 @@ def prepare_chat_recommendation(
         plan = create_tool_plan(ToolPlanRequest(actions=[action])).plans[0]
         if plan.status != "ready" or not plan.implemented:
             return routing, None
+        if defer_delivery:
+            arguments = RecommendationArguments.model_validate(plan.arguments.model_dump())
+            routing._prepared_chat_recommendation = PreparedChatRecommendation(
+                user_id=user_id, conversation_id=conversation_id, message_id=message_id, request_id=request_id,
+                source_sha256=sha256(message.content.encode()).hexdigest(), arguments=arguments,
+                confidence=min(action.confidence, arguments.confidence), context=context,
+                memories=[item.model_dump(mode="json") for item in memories][:4],
+                use_authority=authority_sidecar(SimpleNamespace(user_id=user_id, request_id=request_id)))
+            return routing, "\n".join(part for part in (arguments.primary_action, arguments.alternative_action, arguments.rationale) if part)
         with SessionLocal() as db:
             saved = persist_action_plan(db, PersistActionPlanRequest(
                 user_id=user_id, conversation_id=conversation_id, message_id=message_id, plans=[plan],
@@ -148,23 +167,125 @@ def prepare_chat_recommendation(
         return routing, None
 
 
+def stage_final_chat_recommendation(context, arguments, reply, source, decision, prepared=None, *,
+        response=None, evidence_links=(), evidence_complete=False,
+        assistant_grounding=None, grounding_complete=False):
+    """Existing Suggest execution, with publication deferred to assistant commit."""
+    from agent.recommendation_service import ChatRecommendationReceipt, CHAT_DELIVERY_CAPABILITY
+    arguments = RecommendationArguments.model_validate(arguments.model_dump())
+    message, owner, conversation = _load_user_message(context.user_message_id, expected_user_id=context.user_id)
+    if conversation != context.conversation_id:
+        raise ValueError("recommendation_source_changed")
+    if prepared is not None and (prepared.user_id != owner or prepared.conversation_id != conversation
+            or prepared.message_id != message.id or prepared.request_id != context.request_id
+            or prepared.source_sha256 != sha256(message.content.encode()).hexdigest()):
+        raise ValueError("recommendation_candidate_owner_changed")
+    action = GatewayAction(type="recommendation", intent="suggest_recommendation", mode="suggest",
+        reason="final_chat_recommendation", confidence=arguments.confidence if source == "lv4" else
+        min(arguments.confidence, prepared.confidence), requires_confirmation=False, execution_order=1, arguments=arguments)
+    action.action_id = _deterministic_action_id(context.request_id, message.id, action)
+    plan = create_tool_plan(ToolPlanRequest(actions=[action])).plans[0]
+    if plan.status != "ready" or not plan.implemented:
+        raise ValueError("final_recommendation_policy_rejected")
+    binding = dict(version="chat-recommendation-v1", user_id=str(owner), conversation_id=str(conversation),
+        message_id=str(message.id), request_id=str(context.request_id) if context.request_id else None,
+        source_sha256=sha256(message.content.encode()).hexdigest(), reply_sha256=sha256(reply.encode()).hexdigest(),
+        reply_source=source, arguments=arguments.model_dump(mode="json"), decision=decision,
+        candidate_context=prepared.context.model_dump(mode="json") if prepared else {},
+        candidate_memories=prepared.memories if prepared else [], confidence_basis="recommendation_candidate_not_arbitrator")
+    lease = getattr(context, "chat_lease", None)
+    if lease is not None:
+        binding["request_lease"] = lease.stamp()
+    if response is not None:
+        from agent.recommendation_service import chat_response_digest
+        from resource_budget import check_response_budget
+        if response.get("reply") != reply:
+            raise ValueError("recommendation_response_changed")
+        check_response_budget(response)
+        binding["response_sha256"] = chat_response_digest(response)
+    with SessionLocal() as db:
+        from memory_use_policy_service import (restore_authority, reject_unbound_reuse, verify_usage,
+            authority_sidecar, SIDECAR_KEY)
+        if prepared is not None and prepared.use_authority is not None:
+            restore_authority(db, owner, prepared.use_authority)
+        elif prepared is not None:
+            reject_unbound_reuse(db, owner, prepared.memories)
+        verify_usage(db)
+        from chat_request_lifecycle import guard_context
+        guard_context(db, context)
+        saved = persist_action_plan(db, PersistActionPlanRequest(user_id=owner, conversation_id=conversation,
+            message_id=message.id, plans=[plan]), _chat_capability=CHAT_DELIVERY_CAPABILITY,
+            _chat_binding=binding, _chat_lease=lease)[0]
+        require_active_account_for_write(db, owner)
+        guard_context(db, context)
+        row = db.scalar(select(AgentAction).where(AgentAction.id == saved.id).with_for_update())
+        if row.metadata_.get("chat_delivery") != binding or row.arguments != arguments.model_dump(mode="json"):
+            raise ValueError("recommendation_plan_changed")
+        row.metadata_ = {**row.metadata_, "recommendation_context": prepared.context.model_dump(mode="json") if prepared and source != "lv4" else {},
+            "recommendation_memories": prepared.memories if prepared and source != "lv4" else []}
+        authority = authority_sidecar(context, binding.get("response_sha256"))
+        if authority is not None:
+            row.metadata_ = {**row.metadata_, SIDECAR_KEY: authority}
+        verify_usage(db)
+        guard_context(db, context)
+        db.commit()
+    outcome = execute_action(action.action_id, owner, _chat_capability=CHAT_DELIVERY_CAPABILITY, _chat_lease=lease)
+    if outcome.fenced or outcome.action.status != "completed" or not outcome.action.result:
+        raise ValueError("recommendation_not_staged")
+    receipt = ChatRecommendationReceipt(UUID(outcome.action.result["data"]["recommendation_id"]), action.action_id, binding)
+    if response is not None:
+        from agent.chat_recommendation_binding import persist_recovery_binding
+        if source != "lv4":
+            evidence_links = ()
+            evidence_complete = prepared is not None and not prepared.memories and not any(
+                getattr(prepared.context, name) for name in
+                ("recent_states", "schedules", "dream_goals", "daily_life", "places"))
+        with SessionLocal() as db:
+            persist_recovery_binding(db, context, receipt, response,
+                evidence_links=evidence_links, evidence_complete=evidence_complete,
+                assistant_grounding=assistant_grounding,grounding_complete=grounding_complete)
+    return receipt
+
+
 def run_chat_agent_integration(
     message_id: UUID,
     request_id: UUID | None = None,
     prepared_routing: OrchestratorResult | None = None,
 ) -> None:
+    from memory_use_policy_service import usage_scope, chat_purpose, require_source_use, worker_write_scope
+    try:
+        source, owner, _ = _load_user_message(message_id)
+        with usage_scope(owner, chat_purpose(source.content), SessionLocal):
+            with SessionLocal() as db:
+                require_source_use(db, owner, source, "MIXED")
+            with worker_write_scope():
+                return _run_chat_agent_with_memory_policy(message_id, request_id, prepared_routing)
+    except Exception as error:
+        print(f"[noie] chat agent integration failed: error={type(error).__name__}")
+
+
+def _run_chat_agent_with_memory_policy(message_id, request_id=None, prepared_routing=None):
     """Agent 실패를 chat 응답과 격리하고 허용된 record Tool만 자동 실행합니다."""
 
     try:
         message, user_id, conversation_id = _load_user_message(message_id)
         routing = prepared_routing
+        from memory_use_policy_service import restore_authority, reject_unbound_reuse, routing_memory_projection, verify_usage
+        with SessionLocal() as db:
+            if routing is not None and getattr(routing, "_memory_use_authority", None) is not None:
+                restore_authority(db, user_id, routing._memory_use_authority)
+            elif routing is not None:
+                reject_unbound_reuse(db, user_id, routing.actions)
         if routing is None:
             selected_memories = retrieve_relevant_memories_safe(user_id, message.content)
+            with SessionLocal() as db:
+                selected_memories = routing_memory_projection(db, user_id, selected_memories)
             memory_context = [OrchestratorMemoryContext(content=memory.content, relevance=memory.relevance) for memory in selected_memories]
             # 이미 응답 전 판단한 경우에는 추가 OpenAI 호출 없이 같은 후보를 재사용합니다.
             routing = orchestrate_with_openai(message.content, memory_context, reference_time=message.created_at)
         allowed_actions: list[GatewayAction] = []
         for action in routing.actions:
+            verify_usage(session_factory=SessionLocal)
             gateway_action = GatewayAction.model_validate(action.model_dump())
             gateway_action.action_id = _deterministic_action_id(
                 request_id,

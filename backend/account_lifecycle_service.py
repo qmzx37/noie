@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from uuid import UUID
 from account_write_guard import bound_lifecycle_lock_wait
 
-from sqlalchemy import delete, or_, select, text, update
+from sqlalchemy import and_, delete, or_, select, text, update
 
 from auth_context import AuthPrincipal
 from database import Base, SessionLocal
@@ -16,7 +16,11 @@ from models.user import User
 
 # 순서는 실제 FK 기준 child -> parent입니다. 새 테이블은 검토 없이 자동 삭제하지 않습니다.
 PURGE_ORDER = (
-    "memory_evidence", "memory_extractions", "body_state_events", "cognitive_state_events",
+    "thing_transition_application_items", "thing_transition_applications",
+    "thing_identity_transition_items", "thing_identity_transitions",
+    "memory_use_policy_events", "memory_use_dependencies",
+    "memory_evidence", "memory_extractions", "object_mention_identity_links", "object_aliases",
+    "object_identities", "object_mentions", "activities", "body_state_events", "cognitive_state_events",
     "daily_life_events", "dream_goals", "emotion_events", "place_events", "recommendations",
     "relationship_events", "schedules", "chat_requests", "agent_actions", "messages",
     "memories", "conversations", "admin_break_glass_sessions", "admin_grants",
@@ -114,31 +118,44 @@ def _purge_targets(db, user_id):
     sessions = tables["admin_break_glass_sessions"]
     targets[sessions.name] = select(sessions.c.id).where(or_(
         sessions.c.admin_user_id == user_id, sessions.c.target_user_id == user_id)).correlate(None)
+
+    def references_target(table, constraint):
+        # A referenced owner column is not the parent's PK; match the whole FK first.
+        parent_row = constraint.referred_table.alias()
+        parent_pk = next(iter(constraint.referred_table.primary_key.columns))
+        return select(parent_row.c[parent_pk.name]).where(
+            *(element.parent == parent_row.c[element.column.name] for element in constraint.elements),
+            parent_row.c[parent_pk.name].in_(targets[constraint.referred_table.name]),
+        ).correlate(table).exists()
+
     for name in ("memory_evidence", "memory_extractions", "chat_requests"):
         table = tables[name]
-        references = [fk.parent.in_(targets[fk.column.table.name]) for fk in table.foreign_keys]
+        references = [references_target(table, constraint) for constraint in table.foreign_key_constraints]
         pk = next(iter(table.primary_key.columns))
         targets[name] = select(pk).where(or_(*references)).correlate(None)
     # cross-user legacy FK 문제는 다른 사람의 데이터를 지우거나 SET NULL시키지 않고 중단합니다.
     for name in PURGE_ORDER:
         table = tables[name]
         pk = next(iter(table.primary_key.columns))
-        for fk in table.foreign_keys:
-            parent = fk.column.table.name
+        for constraint in table.foreign_key_constraints:
+            parent = constraint.referred_table.name
             if parent == "users" and name == "admin_break_glass_sessions":
                 continue  # 대상/발급자가 삭제 계정인 보안 허가 자체를 제거하는 정책입니다.
+            matched = references_target(table, constraint)
+            # MATCH SIMPLE permits a NULL component (for example an assistant's absent user_id).
+            linked = and_(*(element.parent.is_not(None) for element in constraint.elements))
             # 삭제 부모를 참조하는 다른 소유 행이 있으면 purge 전체를 rollback합니다.
-            foreign = select(pk).where(fk.parent.in_(targets[parent]), pk.not_in(targets[name])).limit(1)
+            foreign = select(pk).where(matched, pk.not_in(targets[name])).limit(1)
             if db.scalar(foreign) is not None:
                 raise AccountLifecycleError("CROSS_ACCOUNT_REFERENCE")
             # 링크의 한쪽만 자기 소유인 경우도 거부합니다. 타 사용자 근거 연결까지 삭제하지 않습니다.
-            outgoing = select(pk).where(pk.in_(targets[name]), fk.parent.is_not(None),
-                fk.parent.not_in(targets[parent])).limit(1)
+            outgoing = select(pk).where(pk.in_(targets[name]), linked, ~matched).limit(1)
             if db.scalar(outgoing) is not None:
                 raise AccountLifecycleError("CROSS_ACCOUNT_REFERENCE")
             # Message.user_id NULL(assistant/system)은 허용하되 다른 사용자 원문은 삭제하지 않습니다.
             if name == "messages" and parent == "users":
-                wrong = select(pk).where(pk.in_(targets[name]), fk.parent.is_not(None), fk.parent != user_id).limit(1)
+                wrong = select(pk).where(pk.in_(targets[name]), table.c.user_id.is_not(None),
+                    table.c.user_id != user_id).limit(1)
                 if db.scalar(wrong) is not None:
                     raise AccountLifecycleError("CROSS_ACCOUNT_REFERENCE")
     return targets
@@ -162,6 +179,13 @@ def purge_deleted_account(db, user_id: UUID):
         # RESTRICT 자기 참조는 같은 계정의 purge transaction 안에서만 먼저 해제합니다.
         db.execute(update(memories).where(memories.c.id.in_(targets["memories"]))
             .values(supersedes_memory_id=None))
+        mentions = Base.metadata.tables["object_mentions"]
+        db.execute(update(mentions).where(mentions.c.id.in_(targets["object_mentions"]))
+            .values(supersedes_mention_id=None))
+        for table_name, reference in (("object_mention_identity_links", "supersedes_link_id"),
+                                      ("object_aliases", "supersedes_alias_id")):
+            table = Base.metadata.tables[table_name]
+            db.execute(update(table).where(table.c.id.in_(targets[table_name])).values({reference: None}))
         for name in PURGE_ORDER:
             table = Base.metadata.tables[name]
             pk = next(iter(table.primary_key.columns))

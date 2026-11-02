@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, PrivateAttr, model_validator
 
 from agent.emotion_schemas import EmotionRecordArguments
 from agent.daily_life_schemas import DailyTraceArguments
@@ -127,6 +127,8 @@ class OrchestratorResult(BaseModel):
 
     needs_action: bool
     actions: list[OrchestratorAction] = Field(max_length=12)
+    _prepared_chat_recommendation: object | None = PrivateAttr(default=None)
+    _memory_use_authority: dict | None = PrivateAttr(default=None)
 
     @model_validator(mode="after")
     def validate_action_sequence(self) -> "OrchestratorResult":

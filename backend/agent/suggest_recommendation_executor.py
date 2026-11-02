@@ -10,6 +10,7 @@ from agent.executor_registry import ExecutorContext, ExecutorResult
 from agent.recommendation_schemas import RecommendationArguments
 from agent.tool_policy import CONFIDENCE_THRESHOLDS
 from database import SessionLocal
+from chat_request_lifecycle import guard_action
 from account_write_guard import require_active_account_for_write
 from models.agent_action import AgentAction
 from models.recommendation import Recommendation
@@ -35,6 +36,7 @@ def suggest_recommendation_executor(
         with SessionLocal() as db:
             # 삭제와 같은 User 행을 먼저 보호한 뒤 Action/domain을 잠그고 저장합니다.
             require_active_account_for_write(db, UUID(context.user_id))
+            guard_action(db, UUID(context.action_id), UUID(context.user_id), context.chat_lease)
             action = db.scalar(select(AgentAction).where(
                 AgentAction.action_id == UUID(context.action_id), AgentAction.user_id == UUID(context.user_id),
             ).with_for_update())
@@ -59,6 +61,13 @@ def suggest_recommendation_executor(
                 if message is None or (action.conversation_id is not None and message.conversation_id != action.conversation_id):
                     raise RecommendationExecutionError
             arguments = RecommendationArguments.model_validate(action.arguments)
+            from memory_use_policy_service import SIDECAR_KEY, restore_authority, reject_unbound_reuse, verify_usage
+            authority = action.metadata_.get(SIDECAR_KEY)
+            if authority is not None:
+                restore_authority(db, action.user_id, authority)
+            else:
+                reject_unbound_reuse(db, action.user_id, action.metadata_.get("recommendation_memories"))
+            verify_usage(db)
             if min(action.confidence, arguments.confidence) < CONFIDENCE_THRESHOLDS["suggest"]:
                 raise RecommendationExecutionError
             if before_insert is not None:
@@ -69,13 +78,16 @@ def suggest_recommendation_executor(
                 agent_action_id=action.id, **arguments.model_dump(),
                 metadata={"version": "recommendation-v1", "context": action.metadata_.get("recommendation_context", {}),
                           "relevant_memories": action.metadata_.get("recommendation_memories", []),
-                          "delivery": "proposed_not_executed"},
+                          "delivery": "pending_chat" if "chat_delivery" in action.metadata_ else "proposed_not_executed",
+                          **({"chat_delivery": action.metadata_["chat_delivery"]} if "chat_delivery" in action.metadata_ else {})},
             ).on_conflict_do_nothing(index_elements=[Recommendation.agent_action_id]).returning(Recommendation.id))
             item = db.get(Recommendation, inserted_id) if inserted_id else db.scalar(select(Recommendation).where(Recommendation.agent_action_id == action.id))
             if item is None:
                 raise RecommendationExecutionError
             if before_commit is not None:
                 before_commit()
+            verify_usage(db)
+            guard_action(db, UUID(context.action_id), UUID(context.user_id), context.chat_lease)
             db.commit()
             return ExecutorResult(outcome="recommendation_suggested", data={"recommendation_id": str(item.id), "recorded": inserted_id is not None})
     except SQLAlchemyError as error:

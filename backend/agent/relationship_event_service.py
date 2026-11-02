@@ -73,12 +73,16 @@ def get_relationship_event(db: Session, event_id: UUID, user_id: UUID) -> Relati
         raise RelationshipDatabaseError from error
 
 
-def list_relationship_events(db: Session, user_id: UUID, limit: int) -> list[RelationshipEvent]:
+def list_relationship_events(db: Session, user_id: UUID, limit: int, *, use_purpose=None, reference_time=None) -> list[RelationshipEvent]:
     """현재 관계 정답이 아니라 생성 시각/UUID 역순의 보존된 근거를 조회합니다."""
     try:
         if db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None))) is None:
             raise RelationshipNotFoundError
-        return list(db.scalars(select(RelationshipEvent).where(RelationshipEvent.user_id == user_id)
+        statement = select(RelationshipEvent).where(RelationshipEvent.user_id == user_id)
+        if use_purpose is not None:
+            from memory_use_policy_service import canonical_source_predicate
+            statement = statement.where(canonical_source_predicate(RelationshipEvent, user_id, reference_time, use_purpose))
+        return list(db.scalars(statement
                     .order_by(RelationshipEvent.created_at.desc(), RelationshipEvent.id.desc()).limit(limit)).all())
     except SQLAlchemyError as error:
         raise RelationshipDatabaseError from error

@@ -6,7 +6,12 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+# 요청 횟수와 별개로 한 번의 저장/모델 전송량을 제한합니다. 원문을 잘라 저장하지 않습니다.
+MAX_MEMORY_CONTENT_CHARS = 8192
+MAX_MEMORY_QUERY_CHARS = 16384
+MAX_SELECTION_INPUT_BYTES = 131072
 
 
 MemoryKind = Literal[
@@ -19,6 +24,8 @@ MemoryKind = Literal[
     "routine",
     "decision",
     "other",
+    "value",
+    "constraint",
 ]
 
 
@@ -26,11 +33,11 @@ class MemoryCreate(BaseModel):
     """Swagger에서 원문 evidence를 지정해 기억을 생성하는 요청입니다."""
 
     user_id: UUID
-    content: str
+    content: str = Field(max_length=MAX_MEMORY_CONTENT_CHARS)
     kind: str = Field(max_length=50)
     importance: int | None = Field(default=None, ge=0, le=100)
     confidence: float | None = Field(default=None, ge=0.0, le=1.0)
-    evidence_message_ids: list[UUID] = Field(min_length=1)
+    evidence_message_ids: list[UUID] = Field(min_length=1, max_length=100)
 
     @field_validator("content")
     @classmethod
@@ -105,6 +112,74 @@ class MemoryExtractionDecision(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
 
 
+class MemoryCorrectionTargetView(BaseModel):
+    """The version detects a changed target; it is not semantic verification or authorization."""
+    memory_id: UUID
+    content: str
+    kind: str
+    version: str
+
+
+class MemoryCorrectionRequest(BaseModel):
+    """Explicit replacement of the whole selected interpretation, never a model output or Action approval."""
+    model_config = ConfigDict(extra="forbid")
+    source_message_id: UUID
+    source_text_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    target_version: str = Field(pattern=r"^[0-9a-f]{64}$")
+    replacement_content: str = Field(min_length=1, max_length=MAX_MEMORY_CONTENT_CHARS)
+    scope: Literal["long_term"]
+    chat_request_id: UUID | None = None
+
+    @field_validator("replacement_content")
+    @classmethod
+    def validate_replacement(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("A correction must not be empty.")
+        return value
+
+
+class AssistantGroundedCorrectionRequest(MemoryCorrectionRequest):
+    """Internal only: retract a displayed interpretation, not a new enduring preference."""
+    scope: Literal["interpretation_retraction"]
+    assistant_message_id: UUID
+    assistant_binding: str = Field(pattern=r"^[0-9a-f]{64}$")
+    acknowledged_reply_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    acknowledged_request_id: UUID
+    source_chat_request_id: UUID
+
+
+class TemporalMemoryCorrectionRequest(MemoryCorrectionRequest):
+    """선택한 해석의 기간을 명시적으로 한정합니다. 새 장기 선호를 자동 생성하지 않습니다."""
+    scope: Literal["contextual"]
+
+
+class PendingMemoryCorrectionRequest(MemoryCorrectionRequest):
+    """Internal follow-up, bound to an unresolved source rather than a model-selected ID."""
+    pending_message_id: UUID
+    pending_binding: str = Field(pattern=r"^[0-9a-f]{64}$")
+    resolution_request_id: UUID
+
+
+class ValuePendingMemoryCorrectionRequest(PendingMemoryCorrectionRequest):
+    """Internal Value replacement; never broadens the public Preference contract."""
+    scope: Literal["contextual", "unspecified"]
+
+
+class MemoryCorrectionChoice(BaseModel):
+    memory_id: UUID
+    content: str
+    kind: str
+
+
+class ChatMemoryCorrectionState(BaseModel):
+    chat_request_id: UUID
+    state: Literal["pending", "not_required", "deferred"]
+    source_message_id: UUID | None = None
+    source_text_sha256: str | None = None
+    choices: list[MemoryCorrectionChoice] = Field(default_factory=list)
+    next_offset: int | None = None
+
+
 class MemoryExtractionRequest(BaseModel):
     """인증 전 개발 단계에서 message 소유자를 명시하는 요청입니다."""
 
@@ -147,7 +222,7 @@ class MemoryRetrievalPreviewRequest(BaseModel):
     """인증 전 개발 단계에서 특정 사용자의 retrieval을 확인하는 요청입니다."""
 
     user_id: UUID
-    query: str
+    query: str = Field(max_length=MAX_MEMORY_QUERY_CHARS)
 
     @field_validator("query")
     @classmethod
@@ -163,6 +238,13 @@ class MemoryRetrievalCandidate(BaseModel):
     kind: str
     importance: int | None
     confidence: float | None
+    # Record timestamps are not event or observation timestamps.
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+    # Internal source references are not truth labels or response payloads.
+    evidence_message_ids: frozenset[UUID] | None = Field(default=None, exclude=True, repr=False)
+    temporal_context: dict | None = Field(default=None, exclude=True, repr=False)
+    use_grant: dict | None = Field(default=None, exclude=True, repr=False)
 
 
 class SelectedMemory(BaseModel):
@@ -170,6 +252,39 @@ class SelectedMemory(BaseModel):
     content: str
     relevance: float = Field(ge=0.0, le=1.0)
     reason: str
+    confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+    evidence_message_ids: frozenset[UUID] | None = Field(default=None, exclude=True, repr=False)
+    temporal_context: dict | None = Field(default=None, exclude=True, repr=False)
+    use_grant: dict | None = Field(default=None, exclude=True, repr=False)
+
+
+class MemoryUseScope(BaseModel):
+    model_config = {"extra": "forbid"}
+    message_id: UUID
+    source_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    start: int = Field(ge=0, strict=True)
+    end: int = Field(gt=0, strict=True)
+
+
+class MemoryUsePolicyRequest(BaseModel):
+    model_config = {"extra": "forbid"}
+    operation_id: UUID
+    expected_use_policy_revision: int = Field(ge=1, strict=True)
+    content_version: str = Field(pattern=r"^[a-f0-9]{64}$")
+    action: Literal["RESTRICT", "RELEASE"]
+    policy: Literal["RECOMMENDATION_RESTRICTED", "PERSONALIZATION_RESTRICTED"] | None = None
+    scope: MemoryUseScope | None = None
+    scope_key: str | None = Field(default=None, max_length=64)
+
+    @model_validator(mode="after")
+    def validate_change(self):
+        if self.action == "RESTRICT" and (self.policy is None or self.scope_key is not None):
+            raise ValueError("Explicit restriction and source scope required")
+        if self.action == "RELEASE" and (self.policy is not None or self.scope is not None):
+            raise ValueError("Release must name an existing scope only")
+        return self
 
 
 class MemoryRetrievalPreviewResponse(BaseModel):

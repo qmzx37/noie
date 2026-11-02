@@ -8,7 +8,7 @@ fallback executor는 제공하지 않습니다.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from threading import Lock
 from typing import Any
 
@@ -32,6 +32,7 @@ class ExecutorContext:
     user_id: str
     tool_name: str
     attempt_count: int
+    chat_lease: object | None = field(default=None, repr=False, compare=False)
 
 
 ExecutorFunction = Callable[[ExecutorContext], ExecutorResult]

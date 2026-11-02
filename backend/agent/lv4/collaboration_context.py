@@ -1,11 +1,12 @@
 """미연결 협업의 최소 입출력 계약입니다. 기존 상태/제약 schema를 재사용합니다."""
 
 from typing import Literal
+from uuid import UUID
 
-from pydantic import AwareDatetime, Field, model_validator
+from pydantic import AwareDatetime, Field, PrivateAttr, model_validator
 
 from .critic_context import CriticConstraints
-from .schemas import AgentOpinion, ContractModel, ShortText
+from .schemas import AgentOpinion, ContractModel, EvidenceReadLink, ShortText
 from .state_context import StateContext
 from .place_context import PlaceContext
 
@@ -21,6 +22,8 @@ class Lv4CollaborationContext(ContractModel):
     state_context: StateContext
     relevant_constraints: CriticConstraints = Field(default_factory=CriticConstraints)
     places: list[PlaceContext] = Field(default_factory=list, max_length=3)
+    _evidence_owner: UUID | None = PrivateAttr(default=None)
+    _evidence_memories: tuple = PrivateAttr(default=())
 
     @model_validator(mode="after")
     def validate_reference_time(self) -> "Lv4CollaborationContext":
@@ -40,6 +43,14 @@ class Lv4CollaborationResult(ContractModel):
     pipeline_status: Literal["COMPLETED", "FAILED"]
     failed_stage: Stage | None = None
     failure_kind: Literal["exception", "reported_failure"] | None = None
+    _recommendation_candidate: object | None = PrivateAttr(default=None)
+    _failure_diagnostic: object | None = PrivateAttr(default=None)
+    _evidence_read_links: tuple[EvidenceReadLink, ...] = PrivateAttr(default=())
+
+    @property
+    def evidence_read_links(self) -> tuple[EvidenceReadLink, ...]:
+        """Server-only source links; never part of model_dump or public responses."""
+        return self._evidence_read_links
 
     @model_validator(mode="after")
     def validate_sequence(self) -> "Lv4CollaborationResult":
