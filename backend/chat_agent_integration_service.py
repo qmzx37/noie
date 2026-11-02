@@ -199,6 +199,9 @@ def stage_final_chat_recommendation(context, arguments, reply, source, decision,
         binding["emotion_source_bound"] = True
     if source == "lv4" and any(link.domain == "cognitive" for link in evidence_links):
         binding["cognitive_source_bound"] = True
+    if source == 'lv4' and any(link.domain=='relationship' for link in evidence_links):
+        if not evidence_complete:raise ValueError('relationship_evidence_incomplete')
+        binding['relationship_source_bound'] = True
     lease = getattr(context, "chat_lease", None)
     if lease is not None:
         binding["request_lease"] = lease.stamp()

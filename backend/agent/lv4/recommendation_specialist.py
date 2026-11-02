@@ -16,6 +16,7 @@ from .schemas import AgentOpinion, ContractModel, OpinionEvidence, OpinionRisk, 
 from .specialist import SpecialistAgent
 from .place_context import place_question, related_place
 from .behavior_adapter import behavior_fields, related_behavior
+from .relationship_advice import SemanticCandidate, SEMANTIC_VERSION, semantic_kind
 
 
 class RecommendationDecision(ContractModel):
@@ -25,6 +26,8 @@ class RecommendationDecision(ContractModel):
     used_evidence_refs: list[ShortText] = Field(default_factory=list, max_length=12)
     needs_user_input: StrictBool = False
     input_question: ShortText | None = None
+    semantic_profile: str | None = None
+    semantic_candidates: tuple[SemanticCandidate, ...] = Field(default=(), max_length=2)
 
     @model_validator(mode="after")
     def validate_refs(self) -> "RecommendationDecision":
@@ -35,6 +38,8 @@ class RecommendationDecision(ContractModel):
             raise ValueError("필수 정보 질문은 추천 없이 명확한 질문으로 반환해야 합니다.")
         if not self.needs_user_input and self.input_question is not None:
             raise ValueError("질문은 needs_user_input과 함께 반환해야 합니다.")
+        if self.semantic_profile not in (None, SEMANTIC_VERSION) or (self.semantic_candidates and self.semantic_profile is None):
+            raise ValueError("semantic_profile_invalid")
         return self
 
 
@@ -393,6 +398,13 @@ class RecommendationSpecialist(SpecialistAgent):
         if decision.recommendation is None:
             return AgentOpinion(agent_name="recommendation", conclusion="현재 입력에는 추가 추천을 제시하지 않습니다.", confidence=None, result_status="NO_RECOMMENDATION")
         recommendation = decision.recommendation
+        semantic = decision.semantic_candidates
+        if decision.semantic_profile is not None:
+            texts = [c.render(request.current_utterance) for c in semantic]
+            if (not texts or texts != [recommendation.primary_action] + ([recommendation.alternative_action] if recommendation.alternative_action else [])
+                    or any(c.target_ref not in decision.used_evidence_refs or available[c.target_ref].source_type != "relationship" for c in semantic)
+                    or recommendation.recommendation_kind != semantic_kind(semantic) or recommendation.reassess_after_minutes is not None):
+                raise ValueError("semantic_recommendation_mismatch")
         # 명백한 회피 문장만으로 된 후보는 성공으로 위장하지 않습니다. 새 후보/재호출 fallback은 없습니다.
         generic = re.sub(r"[\s.!?。！？]", "", recommendation.primary_action)
         if generic in {"상황에따라다릅니다", "장단점을생각해보세요", "본인이원하는걸선택하세요"}:
@@ -412,6 +424,15 @@ class RecommendationSpecialist(SpecialistAgent):
                 request.current_utterance, None, reference_time=request.reference_time):
             raise ValueError("candidate_state_claim_not_current_grounded")
         ordered, selection = contextual_candidate_order(candidates, fusion, request, evidence)
+        from .relationship_advice import candidate_order
+        ordered, relationship_selection = candidate_order(ordered, request, fusion)
+        if relationship_selection is not None:
+            selection["relationship_options"] = relationship_selection
+        if semantic and ordered:
+            by_text = {c.render(request.current_utterance): c for c in semantic}
+            selection["semantic_profile"] = SEMANTIC_VERSION
+            selection["semantic_candidates"] = [{"choice":by_text[text].model_dump(mode="json"),
+                "candidate_id":by_text[text].identity(request.current_utterance),"rendered":text} for text in ordered]
         product_refs = [item.evidence_ref for item in state_evidence if item.evidence_ref in fusion.evidence_refs] if self._product_state_evaluation else []
         if self._product_state_evaluation:
             selection["product_state_refs"] = product_refs
@@ -421,7 +442,9 @@ class RecommendationSpecialist(SpecialistAgent):
         selection_text = json.dumps(selection, ensure_ascii=False, separators=(",", ":"))
         selection_notes = [OpinionRisk(code="contextual_selection", summary=selection_text[i:i+500]) for i in range(0, len(selection_text), 500)]
         if not ordered:
-            return AgentOpinion(agent_name="recommendation", conclusion="현재 목표와 시간·상태 제약에 맞는 기존 후보나 소요 시간을 확인해볼까요?",
+            question = ("보내지 않고 초안만 준비하거나 기다리는 쪽을 원하시나요?" if relationship_selection is not None
+                else "현재 목표와 시간·상태 제약에 맞는 기존 후보나 소요 시간을 확인해볼까요?")
+            return AgentOpinion(agent_name="recommendation", conclusion=question,
                 confidence=None, evidence=[available[ref] for ref in dict.fromkeys([*decision.used_evidence_refs, *product_refs])],
                 risks=selection_notes, needs_user_input=True, result_status="NEEDS_INPUT")
         if ordered != tuple(candidates):

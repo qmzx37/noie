@@ -36,7 +36,7 @@ def recommendation_needed(text: str) -> bool:
     # 추천 거부 및 문장 뒤에서 확정한 결정을 앞의 고민 표현보다 우선합니다.
     if any(word in compact for word in ("추천하지마", "추천해주지마", "추천필요없", "추천은필요없", "추천말고")):
         return False
-    questions = ("할까", "갈까", "쉴까", "나을까", "좋을까", "추천해", "추천부탁", "뭐부터", "무엇부터", "뭘할", "어떻게할", "어디갈", "선택해", "골라줘")
+    questions = ("할까", "갈까", "쉴까", "나을까", "좋을까", "연락해볼까", "연락해도될까", "추천해", "추천부탁", "뭐부터", "무엇부터", "뭘할", "어떻게할", "어디갈", "선택해", "골라줘")
     decisions = ("할래", "갈래", "쉴래", "할게", "갈게", "쉴게", "잘거야", "기로했", "결정했")
     question_at = max((compact.rfind(word) for word in questions), default=-1)
     decision_at = max((compact.rfind(word) for word in decisions), default=-1)

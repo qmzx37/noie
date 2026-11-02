@@ -84,6 +84,8 @@ class ChatRecommendationReceipt:
 def verify_chat_receipt(db, context, reply, source, receipt, *, lock=True, check_use=True):
     if not isinstance(receipt, ChatRecommendationReceipt):
         raise ValueError("recommendation_receipt_required")
+    from agent.lv4.relationship_source import validate_semantic_audit
+    validate_semantic_audit(receipt.binding.get("decision"))
     from chat_request_lifecycle import guard_context, managed, ChatLeaseLost
     if lock:
         request = guard_context(db, context)

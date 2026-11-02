@@ -410,6 +410,14 @@ def complete_chat_request(
     try:
         with SessionLocal() as db:
             # 외부 응답 생성은 끝났습니다. User -> request 순서로 잠그고 같은 transaction에서 저장합니다.
+            from agent.lv4.relationship_source import validate_semantic_audit
+            validate_semantic_audit(recommendation_decision)
+            if recommendation_delivery is not None:
+                bound_decision = recommendation_delivery.binding.get("decision", {})
+                validate_semantic_audit(bound_decision)
+                public_audit = recommendation_decision.get("semantic_selection") if isinstance(recommendation_decision, dict) else None
+                if (bound_decision.get("semantic_selection") != public_audit):
+                    raise AccountWriteRejected("semantic_selection_changed")
             if recommendation_decision is not None and response.get("reply") != content:
                 raise AccountWriteRejected("chat_response_changed")
             if recommendation_delivery is not None:
@@ -419,8 +427,9 @@ def complete_chat_request(
             body_bound = recommendation_delivery is not None and recommendation_delivery.binding.get("body_source_bound") is True
             emotion_bound = recommendation_delivery is not None and recommendation_delivery.binding.get("emotion_source_bound") is True
             cognitive_bound = recommendation_delivery is not None and recommendation_delivery.binding.get("cognitive_source_bound") is True
+            relationship_bound = recommendation_delivery is not None and recommendation_delivery.binding.get('relationship_source_bound') is True
             state_bound = body_bound or emotion_bound or cognitive_bound
-            if state_bound:
+            if state_bound or relationship_bound:
                 if context.request_id is None or getattr(context, "chat_lease", None) is None:
                     raise AccountWriteRejected("state_source_lease_required")
                 from account_write_guard import bound_lifecycle_lock_wait
@@ -477,6 +486,13 @@ def complete_chat_request(
                     or hashlib.sha256(original.content.encode()).hexdigest() != record.request_hash):
                 raise AccountWriteRejected("account_write_rejected")
 
+            if relationship_bound:
+                from agent.recommendation_service import verify_chat_receipt
+                from agent.chat_recommendation_binding import _read_binding, validate_recovery_binding
+                from chat_recovery_service import _lock_sources
+                row, action = verify_chat_receipt(db,context,content,source,recommendation_delivery,lock=False)
+                _lock_sources(db,_read_binding(action),context.user_id)
+                validate_recovery_binding(db,context,row,action,response=response)
             assistant_message = _insert_chat_assistant(db, context, content, source, recommendation_decision)
             if recommendation_decision is None:
                 assistant_message.metadata_ = {**assistant_message.metadata_, "recommendation_decision": None}
@@ -511,6 +527,8 @@ def complete_chat_request(
                 record.status = "completed"
                 record.response = jsonable_encoder(response)
             verify_usage(db)
+            if relationship_bound:
+                validate_recovery_binding(db,context,row,action,response=response)
             db.commit()
             return True
     except Exception as error:

@@ -209,6 +209,14 @@ class CriticSpecialist(SpecialistAgent):
             compact = re.sub(r"\s+", "", text)
             quoted = OpinionEvidence(source_type="opinion", evidence_ref="recommendation", summary=text[:500])
             user = OpinionEvidence(source_type="utterance", evidence_ref="current", summary=request.current_utterance)
+            from .relationship_advice import semantic_review
+            semantic_choices = None
+            try:
+                semantic_choices = semantic_review(recommendation, request.current_utterance,
+                    {e.evidence_ref for e in recommendation.evidence if e.source_type == "relationship"})
+            except (ValueError, KeyError, TypeError):
+                needs_input = True
+                concern("semantic_action_mismatch", "구조화 후보와 검토할 공개 행동이 일치하지 않습니다.", [user, quoted])
             assertions = _recommendation_assertions("\n".join(dict.fromkeys(
                 [recommendation.conclusion, *(item.summary for item in choices)])), request.current_utterance)
             state_issues = set().union(*(state_review_issues(value, request.current_utterance, state, reference_time=request.reference_time)
@@ -231,6 +239,34 @@ class CriticSpecialist(SpecialistAgent):
             if any(_ungrounded_current_relationship(value, request.current_utterance)
                    for value in (recommendation.conclusion, *(item.summary for item in choices), rationale)):
                 concern("relationship_overinterpretation", "현재 발화에 없는 관계 상태를 과거 사건이나 다른 대상의 근거로 확정했습니다.", [user, quoted])
+            from agent.relationship_temporal import unsupported_relationship_claim
+            temporal_items = [item for item in request.relevant_constraints.relationships if item.temporal_resolution is not None]
+            if any(unsupported_relationship_claim(temporal_items, value) for value in
+                    (recommendation.conclusion, *(item.summary for item in choices), rationale)):
+                needs_input = True
+                concern("relationship_overinterpretation", "정정/상충/시간 불명확한 보고를 현재 관계의 확정 근거로 사용할 수 없습니다.", [user, quoted])
+            from agent.relationship_meaning import review_personal_meaning
+            meaning_risks = set().union(*(review_personal_meaning(request.relevant_constraints.relationships, value,
+                request.current_utterance, action_contact=False if semantic_choices is not None else None)
+                for value in (recommendation.conclusion, *(item.summary for item in choices), rationale)))
+            if semantic_choices is not None:
+                from .relationship_advice import semantic_rationale_risks
+                for choice in semantic_choices:
+                    meaning_risks |= review_personal_meaning(request.relevant_constraints.relationships, "",
+                        request.current_utterance, action_contact=choice.kind == "greeting")
+                meaning_risks |= semantic_rationale_risks(semantic_choices, rationale, request.relevant_constraints.relationships)
+            from .relationship_advice import advice_risks, action_kind, current_distance_request, explicit_contact_choice, unsealed_action_disclosure
+            meaning_risks |= set().union(*(advice_risks(value) for value in
+                (recommendation.conclusion, *(item.summary for item in choices), rationale)))
+            if (current_distance_request(request.current_utterance) and not explicit_contact_choice(request.current_utterance)
+                    and (any(choice.kind == "greeting" for choice in semantic_choices) if semantic_choices is not None
+                        else any(action_kind(item.summary) == "contact" for item in choices))):
+                meaning_risks.add("current_intent_violation")
+            if any(unsealed_action_disclosure(request.relevant_constraints.relationships, item.summary) for item in choices):
+                meaning_risks.add("relationship_explanation_caution")
+            for code in sorted(meaning_risks):
+                needs_input = True
+                concern(code, "개인적 의미의 직접 근거와 사용자 경계를 넘어선 관계 판단입니다.", [user, quoted])
             if _asserts_outcome_guarantee(assertions):
                 needs_input = True
                 concern("unverified_outcome_guarantee", "모델 확신도나 참고 근거는 미래 성과의 보증이 아닙니다.", [user, quoted])

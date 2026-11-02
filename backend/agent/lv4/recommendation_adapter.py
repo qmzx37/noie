@@ -46,12 +46,19 @@ class RecommendationEnvelope(ContractModel):
 class OpenAIRecommendationAdapter:
     """명시적 호출 때만 외부 통신합니다. fake client 주입으로 네트워크 없는 검증이 가능합니다."""
 
-    def __init__(self, client=None) -> None:
+    def __init__(self, client=None, *, relationship_semantic=True) -> None:
         """키를 읽거나 연결하지 않습니다. 제품 runtime에 자동 등록하지 않습니다."""
         self._client = client
+        if type(relationship_semantic) is not bool:
+            raise TypeError("relationship_semantic must be bool")
+        self._relationship_semantic = relationship_semantic
 
     def __call__(self, context: RecommendationContext, evidence: list[OpinionEvidence]) -> RecommendationDecision:
         """추천만 생성하고 실제 사용한 참조를 요청합니다. DB/Gateway/Executor를 호출하지 않습니다."""
+        if (self._relationship_semantic and any(e.source_type == "relationship" for e in evidence)
+                and all(e.source_type in {"utterance", "relationship"} for e in evidence)
+                and context.state_opinion is None and "연락" in context.current_utterance):
+            return self._semantic(context, evidence)
         schema = recommendation_output_schema()
         schema["properties"]["used_evidence_refs"] = {"type": "array", "items": {"type": "string", "enum": [item.evidence_ref for item in evidence]}, "maxItems": 12}
         schema["properties"]["used_evidence_refs"]["description"] = "실제 판단에 사용한 전달 근거의 정확한 evidence_ref. State opinion을 사용하면 state_evidence_dependencies의 원본 참조도 사용 근거에 포함한다. 미사용 근거를 추가하지 않는다."
@@ -160,3 +167,57 @@ class OpenAIRecommendationAdapter:
         finally:
             if owned_client:
                 client.close()
+
+    def _semantic(self, context, evidence):
+        from .relationship_advice import SemanticEnvelope, semantic_subject, semantic_kind, semantic_protocol_instruction
+        semantic_subject(context.current_utterance)
+        schema = SemanticEnvelope.model_json_schema()
+        refs = [e.evidence_ref for e in evidence]
+        targets = [e.evidence_ref for e in evidence if e.source_type == "relationship"]
+        for branch in schema["$defs"]["SemanticCandidate"]["anyOf"]:
+            branch["properties"]["target_ref"]["enum"] = targets
+        schema["properties"]["used_evidence_refs"]["items"]["enum"] = refs
+        instruction = ("Return relationship-semantic-v1 JSON only. Choices are Suggest, never execution. "
+            "Use supplied target_ref; never invent names, other-person feelings, private public text or message bodies. "
+            "greeting proposes contact; postpone waits without contact; present_boundary keeps current distance, not forever; "
+            "draft writes without sending; deferred_review only reconsiders later, not future sending. "
+            "Preserve brief/low_burden/first and defer_now/review_condition. possible_contact is a future possibility, never authorization. "
+            "Two choices are alternatives, not an action sequence. Unsupported compound actions require needs_input. "
+            "Reference only used evidence; current user choice overrides past context. rationale is private review input, not public wording."
+            + semantic_protocol_instruction())
+        client = self._client
+        owned = client is None
+        if owned:
+            client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""), timeout=60.0, max_retries=0)
+        try:
+            require_private_model_access()
+            response = budgeted_client(client).responses.create(
+                model=os.getenv("OPENAI_AGENT_MODEL", os.getenv("OPENAI_MODEL", "gpt-6-luna")), reasoning_effort="medium",
+                input=[{"role":"system","content":instruction}, {"role":"user","content":json.dumps({
+                    "current_user_utterance":context.current_utterance,"reference_time":context.reference_time.isoformat(),
+                    "recommendation_evidence":[e.model_dump(mode="json") for e in evidence]},ensure_ascii=False)}],
+                text={"format":{"type":"json_schema","name":"noie_relationship_semantic_v1","strict":True,"schema":schema}})
+            if getattr(response,"status","completed") != "completed":
+                raise ValueError("semantic_response_incomplete")
+            envelope = SemanticEnvelope.model_validate(json.loads(extract_output_text(response)))
+            if any(ref not in refs for ref in envelope.used_evidence_refs) or any(c.target_ref not in targets for c in envelope.choices):
+                raise ValueError("semantic_reference_invalid")
+            recommendation = None
+            if envelope.choices:
+                texts = [c.render(context.current_utterance) for c in envelope.choices]
+                if len(set(texts)) != len(texts):
+                    raise ValueError("semantic_duplicate_actions")
+                from agent.recommendation_schemas import RecommendationArguments
+                recommendation = RecommendationArguments(primary_action=texts[0],alternative_action=texts[1] if len(texts)==2 else None,
+                    rationale=envelope.rationale,confidence=envelope.confidence,recommendation_kind=semantic_kind(envelope.choices),reassess_after_minutes=None)
+            question = {"which_person":"어느 분에게 연락할지 말씀해 주실래요?",
+                "contact_mode":"보내지 않고 초안만 준비하거나 기다리는 쪽을 원하시나요?",
+                "unsupported_operation":"현재 의사에 맞는 비강제 후보로 원래 제안을 다시 검토해볼까요?"}.get(envelope.clarification)
+            return RecommendationDecision(recommendation=recommendation,used_evidence_refs=envelope.used_evidence_refs,
+                needs_user_input=envelope.status=="needs_input",input_question=question,
+                semantic_profile=envelope.profile,semantic_candidates=tuple(envelope.choices))
+        except Exception as error:
+            error._lv4_boundary, error._lv4_code = "relationship semantic adapter", "semantic_contract_invalid"
+            raise
+        finally:
+            if owned:client.close()

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 import math
+import re
 from uuid import UUID
 
 from sqlalchemy import or_, text, select
@@ -180,10 +181,10 @@ def read_cognitive_source(db, user_id, record_id, now):
     return CognitiveOrigin(user_id, row.id, source.id, row.created_at, values, snapshot)
 
 
-def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None):
+def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None, relationship_origins=()):
     """이미 선택한 Memory와 현재 Place만 원문으로 역추적합니다. 식별자는 모델에 보내지 않습니다."""
     selected = tuple(memories)[:4]
-    targets = [item for item in evidence if item.source_type in {"memory", "place"}
+    targets = [item for item in evidence if item.source_type in {"memory", "place", "relationship"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"})]
     if not targets:
         return ()
@@ -206,7 +207,19 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
                     raise ResourceBudgetExceeded()
             for item in targets:
                 link = unknown(item)
-                if item.source_type == "state" and item.evidence_ref == "cognitive_source":
+                if item.source_type == "relationship":
+                    from .relationship_source import RelationshipOrigin, read_relationship_source
+                    origins = {f'relationship_{i}':origin for i,origin in enumerate(relationship_origins)}
+                    origin = origins.get(item.evidence_ref)
+                    if not isinstance(origin,RelationshipOrigin) or origin.owner_id!=user_id:
+                        raise PermissionError('relationship_origin_missing')
+                    current = read_relationship_source(db,user_id,origin.record_id,reference_time,question)
+                    if current!=origin or item.summary!=current.summary or item.observed_at is not None or item.evidence_ref!=current.evidence_ref:
+                        raise PermissionError('relationship_projection_changed')
+                    account([db.get(Message,ident) for ident in current.message_ids])
+                    link = EvidenceReadLink('relationship',item.evidence_ref,user_id,current.record_id,current.message_ids,
+                        'VERIFIED_SOURCE',snapshot=current.snapshot)
+                elif item.source_type == "state" and item.evidence_ref == "cognitive_source":
                     if not isinstance(cognitive_origin, CognitiveOrigin) or cognitive_origin.owner_id != user_id:
                         raise PermissionError("evidence_cognitive_origin_missing")
                     current = read_cognitive_source(db, user_id, cognitive_origin.record_id, reference_time)
@@ -361,7 +374,7 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
 
     def provider(service, fields, *, schedule=False, place=False, record_model=None):
         """목록 조회·활성 대화 검증은 기존 서비스를 사용하고 반환 전에 세션을 닫습니다."""
-        def read(user_id, question, reference_time):
+        def read(user_id, question, reference_time, *, _proof_only=False):
             """단일 source의 최대 25개 후보만 읽습니다. commit/flush/외부 호출은 없습니다."""
             with session_factory() as db:
                 # PostgreSQL 서버에서도 이번 adapter의 transaction 쓰기를 차단합니다.
@@ -379,6 +392,22 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
                     if schedule:
                         from memory_use_policy_service import authorized_schedules
                         rows = authorized_schedules(db, user_id, rows, reference_time, "RECOMMENDATION")
+                identity_views, temporal_views, meaning_views = {}, {}, {}
+                if record_model is RelationshipEvent:
+                    from agent.relationship_event_service import relationship_identity_view
+                    from .recommendation_context import RelationshipContext, related_relationship
+                    identity_views = {row.id: relationship_identity_view(db, user_id, row, reference_time) for row in rows}
+                    from .relationship_source import relationship_anchor_ids
+                    anchors = relationship_anchor_ids(db, user_id, rows, identity_views, question, reference_time)
+                    # An ambiguous label must not mix independent people's experience histories.
+                    if len(anchors) != 1:
+                        return []
+                    rows = [row for row in rows if identity_views[row.id] is not None
+                        and identity_views[row.id]["anchor_id"] in anchors]
+                    from agent.relationship_temporal import project_history
+                    temporal_views = project_history(db, rows)
+                    from agent.relationship_meaning import project_meanings
+                    meaning_views = project_meanings(rows)
                 result, conversations = [], {}
                 for row in rows:
                     if row.user_id != user_id:
@@ -411,7 +440,41 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
                             data["_cognitive_origin"] = read_cognitive_source(db, user_id, row.id, reference_time)
                         except PermissionError:
                             continue
+                    elif record_model is RelationshipEvent:
+                        view = identity_views[row.id]
+                        if view is None:
+                            continue
+                        data.update(observed_at=None, reported_at=db.get(Message, row.message_id).created_at,
+                            recorded_at=row.created_at)
+                        data.update(temporal_views[row.id])
+                        data.update(personal_meanings=meaning_views[row.id], relationship_type=row.relationship_type,
+                            meaning_relation_type=row.meaning_relation_type, _relationship_owner=user_id)
+                        source_message = db.get(Message, row.message_id)
+                        data["_relationship_source_key"] = (str(row.id), str(row.message_id), str(row.updated_at),
+                            tuple(str(ident) for ident in view["event_ids"]), row.metadata_,
+                            sha256(source_message.content.encode()).hexdigest(), source_message.created_at)
+                        if view["basis"] is not None:
+                            data.update(identity_anchor_label=view["anchor_label"], identity_link_basis=view["basis"])
                     result.append(data)
+                if record_model is RelationshipEvent:
+                    # Order reports for presentation, not inferred event/observation times.
+                    result.sort(key=lambda data: data["reported_at"], reverse=True)
+                    from .relationship_source import read_relationship_source
+                    for data in result:
+                        try:
+                            data['_relationship_origin'] = read_relationship_source(db,user_id,
+                                UUID(data['_relationship_source_key'][0]),reference_time,question)
+                        except (PermissionError,ResourceBudgetExceeded):
+                            data['_relationship_origin'] = None
+                    if not _proof_only:
+                        fingerprint = json.dumps(result, sort_keys=True, default=str, ensure_ascii=True)
+                        def unchanged():
+                            from datetime import datetime, timezone
+                            current = read(user_id, question, max(reference_time, datetime.now(timezone.utc)), _proof_only=True)
+                            if json.dumps(current, sort_keys=True, default=str, ensure_ascii=True) != fingerprint:
+                                raise PermissionError("relationship_source_changed")
+                        for data in result:
+                            data["_relationship_guard"] = unchanged
                 return result
         return read
 

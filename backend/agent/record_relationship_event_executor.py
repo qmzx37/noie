@@ -8,8 +8,10 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 
 from agent.executor_registry import ExecutorContext, ExecutorResult
-from agent.relationship_event_service import validate_relationship_evidence
+from agent.relationship_event_service import validate_relationship_evidence, relationship_identity_metadata
 from agent.relationship_schemas import RecordRelationshipArguments
+from agent.relationship_temporal import implicit_subject, temporal_metadata
+from agent.relationship_meaning import meaning_metadata
 from agent.tool_policy import CONFIDENCE_THRESHOLDS
 from database import SessionLocal
 from account_write_guard import require_active_account_for_write
@@ -69,11 +71,16 @@ def record_relationship_event_executor(
                     })
                 if before_insert is not None:
                     before_insert()
-                items = [RelationshipEvent(
-                    user_id=action.user_id, conversation_id=action.conversation_id, message_id=action.message_id,
-                    agent_action_id=action.id, record_index=index, **record.model_dump(),
-                    metadata_={"extractor_version": "relationship-v1", "evidence_basis": "explicit_user_statement"},
-                ) for index, record in enumerate(arguments.records)]
+                items = []
+                for index, record in enumerate(arguments.records):
+                    identity = relationship_identity_metadata(db, record, message, datetime.now(timezone.utc)) if len(arguments.records) == 1 else {}
+                    if implicit_subject(record) and not identity:
+                        raise RecordRelationshipError
+                    items.append(RelationshipEvent(user_id=action.user_id, conversation_id=action.conversation_id,
+                        message_id=action.message_id, agent_action_id=action.id, record_index=index, **record.model_dump(),
+                        metadata_={"extractor_version": "relationship-v1-meaning", "evidence_basis": "explicit_user_statement",
+                            "relationship_temporal": temporal_metadata(record, message),
+                            "relationship_meaning": meaning_metadata(record,message), **identity}))
                 db.add_all(items)
                 db.flush()
                 if before_commit is not None:

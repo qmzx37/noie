@@ -24,6 +24,9 @@ Relationship v0.1 우선 경계:
   '민수와 철수는 친구야'는 두 제3자의 관계다. 이 문장은 records=[]가 아니라 action 자체가 없다.
   민수/철수가 각각 사용자 친구라고 바꾸지 않는다. reason에 제3자라고 쓰면서 social 기록하지 않는다.
 - relationship_state: 사용자가 직접 표현한 관계 상태. 두 type 필드는 null이며 원문 표현만 보존한다.
+  나에게 소중함/감사/거리 두기 의사/중요한 이야기의 제한은 사용자가 직접 말한 관계 특성으로만 보존한다.
+  만남 빈도나 도움받은 사실로 중요성/친밀도/신뢰를 생성하지 않는다. 이 의미들은 같은 척도가 아니다.
+  주어가 생략된 제한된 개인적 진술은 '이전 인물'/temporary 후보만 허용하며 서버의 원문 연결 입증 없이는 저장하지 않는다.
   '민수는 친구인데 요즘 좀 불편해' -> friend + state 두 근거.
   '민수한테 요즘 서운해' -> state만; friend를 추측하지 않는다.
   '민수랑 이야기하고 풀었어' -> 새로운 state 근거를 append, 과거 근거 수정/삭제 금지.
@@ -31,11 +34,20 @@ Relationship v0.1 우선 경계:
   temporal_scope=past다. '자주 만나', '자주 연락해'는 현재 반복 관찰이므로 current다.
   '지금은 풀려서 괜찮아'처럼 현재 상태를 직접 말할 때만 current 회복 상태다.
 - observation: 사용자와 식별 가능한 사람의 실제 상호작용 사건/반복 행동. 두 type 필드는 null.
+  '헬스장 형이 있어', '회사에도 친한 형이 있어' 같은 완전한 인물 소개는 원문 그대로 temporary observation 후보다.
+  '친한 형'을 friend/family로 바꾸지 않으며 같은 호칭의 인물을 자동으로 합치지 않는다.
+  '그 사람이랑 친해졌어'와 명시적인 현재 친밀함의 불확실성은 '이전 인물'/temporary 후보만 허용한다.
+  서버가 단일 인물의 유효한 문맥 연결을 입증해야 저장하며 confidence나 다른 인물을 보충하지 않는다.
   '민수랑 싸웠어' -> observation만, bad relationship/enemy/state를 만들지 않는다.
   '민수를 자주 만나', '민수랑 자주 연락해' -> observation만, friend/close를 만들지 않는다.
   '헬스장 형이 자세 알려줬어', '같은 과 누나가 도와줬어' -> 해당 label 그대로 temporary observation.
   '엄마랑 밥 먹었어' -> temporary label 엄마, 명시된 family와 실제 사건을 각각 근거로 기록 가능.
   이름 없는 근거도 버리지 않지만 같은 label의 다른 날 기록을 같은 Entity로 확정하지 않는다.
+  '어제 화해했어'처럼 주어가 생략된 단순 사건, 또는 '아까 친하다고 말했는데 사실 그렇게 친한 건 아니야' 같은
+  직접 정정은 person_label='이전 인물', identity_kind=temporary로만 후보를 낼 수 있다. 이름/호칭은 추측하지 않는다.
+  이는 인물이 확인됐다는 뜻이 아니다. 서버가 직전 단일 인물의 유효한 원문 연결을 입증하지 못하면 저장을 거부한다.
+  '그 형이 나를 싫어하는 것 같아'는 사용자의 추측 원문으로만 observation 후보가 될 수 있다.
+  상대가 실제로 싫어한다는 사실이나 현재 관계 상태로 재작성하지 않는다.
 - meaning_relation: fan_of/role_model/inspired_by/follows/likes 중 명시된 의미만.
   relationship_type=null. '손흥민 팬이야' -> fan_of, '아이유는 내 롤모델이야' -> role_model.
   '유튜버 A를 자주 봐' -> follows 근거이며 friend/acquaintance가 아니다.

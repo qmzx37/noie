@@ -82,6 +82,12 @@ class ArbitratorSpecialist(SpecialistAgent):
             risk("current_evidence_missing", "현재 발화와 일치하는 추천 근거가 없습니다.")
             return finish("현재 질문에 연결된 추천 근거를 확인해볼까요?", "NEEDS_INPUT")
         use(rec, [item for item in rec.evidence if item.source_type == "utterance"])
+        from .relationship_advice import semantic_review
+        try:
+            semantic_review(rec, request.current_utterance, {e.evidence_ref for e in rec.evidence if e.source_type == "relationship"})
+        except (ValueError, KeyError, TypeError):
+            risk("semantic_action_mismatch", "구조화 후보와 공개 행동의 일치 검증이 필요합니다.")
+            return finish("기존 행동 후보를 지지할 근거를 확인해볼까요?", "NEEDS_INPUT")
         if state is not None and state.result_status not in {"ERROR", "NOT_RUN"} and any(item.source_type == "state" for item in rec.evidence):
             # 추천이 실제 참조한 현재 관찰만 사용합니다. State 결론을 새 원인으로 쓰지 않습니다.
             sources = [item for item in rec.evidence if item.source_type == "state" and any(item.summary == source.summary and item.observed_at == source.observed_at for source in state.evidence) and "현재 상태 종합에서 제외" not in item.summary and (request.reference_time is None or item.observed_at is None or item.observed_at <= request.reference_time)]

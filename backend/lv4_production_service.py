@@ -5,7 +5,7 @@ import os
 from hashlib import sha256
 from datetime import datetime, timezone
 from uuid import UUID
-from dataclasses import dataclass, replace, field
+from dataclasses import dataclass, replace, field, asdict
 from pydantic import ValidationError
 from agent.recommendation_schemas import RecommendationArguments
 from agent.lv4.recommendation_specialist import RecommendationDecision, planned_duration_seconds, current_only_request
@@ -18,6 +18,7 @@ from agent.lv4.context_bridge import ContextBridgeResult
 from agent.lv4.critic_specialist import CriticSpecialist, _recommendation_assertions, _asserts_outcome_guarantee
 from agent.lv4.recommendation_adapter import OpenAIRecommendationAdapter
 from agent.lv4.recommendation_specialist import RecommendationSpecialist
+from agent.lv4.relationship_advice import semantic_kind
 from agent.lv4.state_specialist import StateSpecialist
 from agent.lv4.behavior_adapter import read_behavior
 from agent.lv4.state_context import StateContext
@@ -55,8 +56,10 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         and not context.state_context.behaviors and not context.places and not context._evidence_memories
         and not any(getattr(context.relevant_constraints, name) for name in ("memories", "schedules", "relationships"))
         and all(getattr(context.state_context, domain).source_ref == domain + "_source" for domain in present))
-    adapter = OpenAIRecommendationAdapter()
-    candidates, diagnostics = [], []
+    from agent.lv4.recommendation_context import contextual_person_question
+    unresolved_reference = contextual_person_question(context.current_utterance) and not context.relevant_constraints.relationships
+    adapter = None if unresolved_reference else OpenAIRecommendationAdapter()
+    candidates, diagnostics, semantic_choices = [], [], []
     links = ()
     final_check = None
     access_denied = False
@@ -68,9 +71,21 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     def reasoner(request, evidence):
         """조회 세션이 닫힌 뒤 검사합니다. 계정 거부를 모델 장애 fallback으로 우회하지 않습니다."""
         nonlocal links, final_check, access_denied, inputs_complete, state_supplied, prepared_state, model_refs
+        if unresolved_reference:
+            return RecommendationDecision(recommendation=None, needs_user_input=True, input_question="어느 분에게 연락할지 말씀해 주실래요?",
+                used_evidence_refs=['current'])
         from database import SessionLocal
         def read():
             from agent.lv4.state_specialist import AXES
+            relationships = context.relevant_constraints.relationships
+            if any(item._source_guard is None for item in relationships):
+                raise PermissionError("relationship_source_guard_missing")
+            if any(item._source_owner != context._evidence_owner for item in relationships):
+                raise PermissionError("relationship_source_owner_changed")
+            if any(item._source_projection_sha256 != sha256(item.model_dump_json().encode()).hexdigest() for item in relationships):
+                raise PermissionError("relationship_projection_changed")
+            for guard in {item._source_guard for item in relationships}:
+                guard()
             for domain in ("body", "emotion", "cognitive"):
                 observation = getattr(context.state_context, domain)
                 origin = getattr(context, "_" + domain + "_origin")
@@ -84,7 +99,8 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
                 memories=context._evidence_memories, evidence=evidence,
                 reference_time=max(context.reference_time, datetime.now(timezone.utc)), question=context.current_utterance,
                 body_origin=context._body_origin, emotion_origin=context._emotion_origin,
-                cognitive_origin=context._cognitive_origin)
+                cognitive_origin=context._cognitive_origin,
+                relationship_origins=tuple(item._source_origin for item in relationships))
         try:
             prepared = read()
         except Exception:
@@ -95,7 +111,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         verified = {(link.domain, link.evidence_ref) for link in prepared if link.validity == "VERIFIED_SOURCE"}
         inputs_complete = all(
             (item.source_type == "utterance" and item.evidence_ref == "current")
-            or (item.source_type in {"memory", "place"} and (item.source_type, item.evidence_ref) in verified)
+            or (item.source_type in {"memory", "place", "relationship"} and (item.source_type, item.evidence_ref) in verified)
             or (item.source_type == "state" and (state_refs.get(item.evidence_ref), item.evidence_ref) in verified)
             for item in evidence)
         if request.state_opinion is not None:
@@ -128,6 +144,14 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
             result = adapter(model_request, model_evidence)
             unchanged()
         model_refs = tuple(result.used_evidence_refs)
+        if result.semantic_profile is not None:
+            from agent.lv4.relationship_advice import SEMANTIC_VERSION
+            if result.semantic_profile != SEMANTIC_VERSION or any(
+                    not any(link.domain == 'relationship' and link.evidence_ref == choice.target_ref
+                        and link.validity == 'VERIFIED_SOURCE' for link in prepared)
+                    for choice in result.semantic_candidates):
+                raise PrivateModelAccessDenied
+            semantic_choices.extend(result.semantic_candidates)
         links = tuple(replace(link, usage="MODEL_REPORTED_USED" if link.evidence_ref in result.used_evidence_refs
             else "SUPPLIED_TO_ADAPTER" if link.evidence_ref in supplied_refs else "NOT_SUPPLIED") for link in prepared)
         candidates.append(result.recommendation)
@@ -157,13 +181,82 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
             raise PrivateModelAccessDenied
         links = tuple(replace(link, usage="PRODUCT_USED") if link.evidence_ref in product_refs else link for link in links)
     result._evidence_read_links = links
+    relation_refs = [link.evidence_ref for link in links if link.domain == 'relationship']
+    relationship_provenance = None
+    if relation_refs and opinion is not None and opinion.result_status == 'OK':
+        relationship_provenance = dict(version='relationship-h1-v1',supplied_refs=relation_refs,
+            model_refs=[ref for ref in model_refs if ref in relation_refs],product_refs=relation_refs)
+        links = tuple(replace(link,usage='MODEL_REPORTED_USED' if link.evidence_ref in model_refs else 'PRODUCT_USED')
+            if link.domain=='relationship' else link for link in links)
+        from agent.lv4.relationship_source import validate_relationship_provenance
+        validate_relationship_provenance(links,{'relationship_provenance':relationship_provenance})
+        # These are server review dependencies, never additions to model_evidence_refs.
+        supplied = {item.evidence_ref:item for item in prepare_relationship_evidence(context)}
+        used = list(opinion.evidence)
+        used.extend(supplied[ref] for ref in relation_refs if not any(e.evidence_ref==ref for e in used))
+        if len(used)>16:raise PrivateModelAccessDenied
+        result = result.model_copy(update={'recommendation_opinion':opinion.model_copy(update={'evidence':used})})
+    result._relationship_provenance = relationship_provenance
+    result._evidence_read_links = links
     result._evidence_inputs_complete = inputs_complete
     result._recommendation_candidate = candidates[-1] if candidates else None
     result._failure_diagnostic = diagnostics[-1] if diagnostics else None
     result._model_evidence_refs = model_refs
     result._product_state_refs = product_refs
     result._reviewed_selection_reason = _reviewed_selection_reason(result, context.current_utterance)
+    result._relationship_option_explanation = _relationship_option_explanation(result, context.current_utterance)
+    result._relationship_inputs = bool(context.relevant_constraints.relationships)
+    result._relationship_final_check = final_check if result._relationship_inputs else None
+    result._relationship_h1_explanation = None
+    if (os.getenv('NOIE_RELATIONSHIP_SEALED_EXPLANATION_ENABLED','').strip().lower() in {'1','true','yes','on'}
+            and relationship_provenance is not None and _evidence_complete(result,result)
+            and result.critic_opinion is not None and not result.critic_opinion.risks
+            and result.arbitrator_opinion is not None and result.arbitrator_opinion.result_status=='OK'
+            and any(meaning.facet=='importance' and meaning.value=='affirmed' and meaning.status=='reported'
+                and meaning.time_scope=='current' for item in context.relevant_constraints.relationships for meaning in item.personal_meanings)):
+        # Attributed report only; /chat must still stage and atomically commit this exact reply.
+        result._relationship_h1_explanation = (_decision_fingerprint(result,context.current_utterance),
+            '이전에 이 상대를 소중하게 여긴다고 직접 말한 보고를 참고했어요. 현재의 친밀함이나 상대 마음을 확정한 뜻은 아니에요.')
+    # Keep server authority in-process; the persisted audit is covered by the existing receipt hash.
+    expected_review = _decision_fingerprint(result, context.current_utterance)
+    originals = {choice.candidate_id: choice for choice in semantic_choices}
+    def contract_check(checked):
+        if _decision_fingerprint(checked, context.current_utterance) != expected_review:
+            raise PrivateModelAccessDenied
+        if not originals or checked.recommendation_opinion.result_status != 'OK':
+            return None
+        from agent.lv4.relationship_advice import semantic_review, SEMANTIC_VERSION
+        try:
+            selected = semantic_review(checked.recommendation_opinion, context.current_utterance, set(relation_refs))
+            final = checked.arbitrator_opinion
+            if selected is None or any(originals.get(choice.candidate_id) != choice for choice in selected):
+                raise ValueError('semantic_selection_changed')
+            if final is None or final.result_status != 'OK' or final.needs_user_input:
+                return None
+            if (checked.critic_opinion is None or checked.critic_opinion.result_status != 'OK'
+                    or checked.critic_opinion.risks or not _evidence_complete(result, checked)
+                    or [a.summary.removeprefix('선택 후보: ') for a in final.suggested_actions]
+                        != [choice.render(context.current_utterance) for choice in selected]):
+                raise ValueError('semantic_review_incomplete')
+            audit = []
+            for choice in selected:
+                source = next(link for link in links if link.domain == 'relationship' and link.evidence_ref == choice.target_ref)
+                payload = {'candidate_id':choice.identity(context.current_utterance), 'source':asdict(source)}
+                fingerprint = sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False,default=str,separators=(',', ':')).encode()).hexdigest()
+                audit.append(dict(candidate_id=payload['candidate_id'], fingerprint=fingerprint, target_ref=choice.target_ref))
+            return selected, {'version':SEMANTIC_VERSION, 'choices':audit}
+        except (ValueError, KeyError, TypeError, StopIteration):
+            raise PrivateModelAccessDenied from None
+    result._relationship_contract_check = contract_check if result._relationship_inputs else None
     return result
+
+
+def prepare_relationship_evidence(context):
+    from agent.lv4.recommendation_context import relationship_evidence_summary
+    from agent.lv4.schemas import OpinionEvidence
+    return [OpinionEvidence(source_type='relationship',evidence_ref=f'relationship_{index}',
+        summary=relationship_evidence_summary(item),observed_at=item.observed_at,interpretation=True,relevance=item.relevance)
+        for index,item in enumerate(context.relevant_constraints.relationships)]
 
 
 @dataclass(frozen=True)
@@ -178,6 +271,8 @@ class Lv4ProductionDecision:
     evidence_complete: bool = False
     product_state_refs: tuple[str, ...] = field(default=(), repr=False)
     model_evidence_refs: tuple[str, ...] = field(default=(), repr=False)
+    relationship_provenance: dict | None = field(default=None,repr=False)
+    semantic_selection: dict | None = field(default=None,repr=False)
 
     def audit(self):
         value = dict(status=self.status, source="lv4", confidence=self.confidence,
@@ -185,6 +280,10 @@ class Lv4ProductionDecision:
         if self.product_state_refs:
             value.update(provenance_profile="candidate-then-state-v1", product_state_refs=list(self.product_state_refs),
                 model_evidence_refs=list(self.model_evidence_refs))
+        if self.relationship_provenance is not None:
+            value['relationship_provenance'] = self.relationship_provenance
+        if self.semantic_selection is not None:
+            value['semantic_selection'] = self.semantic_selection
         return value
 
 
@@ -195,8 +294,17 @@ def deferred_lv4_decision(status="VALIDATION_REJECTED"):
 def _evidence_complete(result, checked):
     links = tuple(getattr(result, "evidence_read_links", ()))
     evidence = checked.recommendation_opinion.evidence
+    relationship_provenance = getattr(result,'_relationship_provenance',None)
+    if relationship_provenance is not None:
+        from agent.lv4.relationship_source import validate_relationship_provenance
+        try:validate_relationship_provenance(links,{'relationship_provenance':relationship_provenance})
+        except ValueError:return False
+        candidate = getattr(result,'_recommendation_candidate',None)
+        if candidate is None:return False
+        review_chunks = {f'recommendation_rationale_{i//500}':candidate.rationale[i:i+500] for i in range(0,len(candidate.rationale),500)}
+        evidence = [e for e in evidence if not (e.source_type=='opinion' and review_chunks.get(e.evidence_ref)==e.summary)]
     state_refs = {link.evidence_ref for link in links if link.domain in {"body", "emotion", "cognitive"} and link.validity == "VERIFIED_SOURCE"}
-    complete = getattr(result, "_evidence_inputs_complete", False) and all(item.source_type in {"utterance", "memory", "place"}
+    complete = getattr(result, "_evidence_inputs_complete", False) and all(item.source_type in {"utterance", "memory", "place", "relationship"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"} and item.evidence_ref in state_refs)
         for item in evidence)
     complete = complete and all(link.validity == "VERIFIED_SOURCE" for link in links)
@@ -204,7 +312,7 @@ def _evidence_complete(result, checked):
     if products:
         complete = complete and products == {link.evidence_ref for link in links if link.usage == "PRODUCT_USED"}
         complete = complete and not products.intersection(getattr(result, "_model_evidence_refs", ()))
-    return complete and len(links) == sum(item.source_type in {"memory", "place"}
+    return complete and len(links) == sum(item.source_type in {"memory", "place", "relationship"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"}) for item in evidence)
 
 
@@ -254,8 +362,28 @@ def _reviewed_selection_reason(result, text):
     return None
 
 
+def _relationship_option_explanation(result, text):
+    """A fixed description of reviewed Suggest operations, not an unsealed historical rationale."""
+    from agent.lv4.recommendation_context import relationship_choice
+    from agent.lv4.relationship_advice import option_explanation
+    rec, critic, final = result.recommendation_opinion, result.critic_opinion, result.arbitrator_opinion
+    if (not relationship_choice(text) or result.pipeline_status != "COMPLETED"
+            or any(o is None or o.result_status != "OK" or o.needs_user_input for o in (rec, critic, final))
+            or critic.risks):
+        return None
+    selected = [a.summary.removeprefix("선택 후보: ") for a in final.suggested_actions]
+    if (selected != [a.summary for a in rec.suggested_actions] or not 1 <= len(selected) <= 2
+            or any((a.type, a.intent, a.mode) != ("recommendation", "suggest_recommendation", "suggest") for a in final.suggested_actions)):
+        return None
+    explanation = option_explanation(selected)
+    return (_decision_fingerprint(result, text), explanation) if explanation else None
+
+
 def _safe_lv3_fallback(context, candidate):
     if context is None or not isinstance(candidate, RecommendationArguments):
+        return False
+    if context.relevant_constraints.relationships:
+        # main renders the original Lv3 rationale; an unsealed relationship cannot authorize it.
         return False
     try:
         candidate = RecommendationArguments.model_validate(candidate.model_dump())
@@ -294,10 +422,29 @@ def project_lv4_decision(result, text):
         return deferred_lv4_decision()
     if not any(item.source_type == "utterance" and item.summary == text for item in opinion.evidence):
         return deferred_lv4_decision()
+    # Reported model refs cannot prove that a deserialized result never received private sources.
+    if type(getattr(result, "_relationship_inputs", None)) is not bool:
+        raise PrivateModelAccessDenied
+    relationship_inputs = (getattr(result, "_relationship_inputs", False)
+        or (checked.recommendation_opinion is not None
+            and any(item.source_type == "relationship" for item in checked.recommendation_opinion.evidence)))
+    semantic_selection = None
+    if relationship_inputs:
+        # An in-process guard is not serializable authority or an atomic persistence seal.
+        guard = getattr(result, "_relationship_final_check", None)
+        if not callable(guard):
+            raise PrivateModelAccessDenied
+        guard()
+        contract = getattr(result, '_relationship_contract_check', None)
+        if not callable(contract):
+            raise PrivateModelAccessDenied
+        semantic_selection = contract(checked)
     if opinion.result_status in {"NEEDS_INPUT", "NO_RECOMMENDATION"}:
         if opinion.suggested_actions or (opinion.result_status == "NO_RECOMMENDATION" and opinion.needs_user_input):
             return deferred_lv4_decision()
-        return Lv4ProductionDecision(opinion.result_status, opinion.conclusion, confidence=opinion.confidence,
+        from agent.lv4.relationship_advice import public_clarification
+        reply = public_clarification(opinion.conclusion) if relationship_inputs and opinion.result_status == "NEEDS_INPUT" else opinion.conclusion
+        return Lv4ProductionDecision(opinion.result_status, reply, confidence=opinion.confidence,
             risk_codes=tuple(item.code for item in opinion.risks))
     if opinion.result_status != "OK" or opinion.needs_user_input or not 1 <= len(opinion.suggested_actions) <= 2:
         return deferred_lv4_decision()
@@ -305,6 +452,22 @@ def project_lv4_decision(result, text):
            for item in opinion.suggested_actions):
         return deferred_lv4_decision()
     summaries = [item.summary.removeprefix("선택 후보: ") for item in opinion.suggested_actions]
+    neutral_projection = False
+    if relationship_inputs and semantic_selection is None:
+        from agent.lv4.relationship_advice import public_operation, public_clarification, project_neutral_operations, neutral_protocol_preserved
+        if not all(public_operation(summary, text) for summary in summaries):
+            candidate = getattr(result, "_recommendation_candidate", None)
+            original = [candidate.primary_action] + ([candidate.alternative_action] if candidate.alternative_action else []) if candidate else []
+            projected = project_neutral_operations(summaries, text)
+            if (projected is None or summaries != original
+                    or summaries != [a.summary for a in checked.recommendation_opinion.suggested_actions]
+                    or not neutral_protocol_preserved(summaries, text, candidate.recommendation_kind, candidate.reassess_after_minutes)
+                    or checked.critic_opinion is None or checked.critic_opinion.result_status != "OK"
+                    or checked.critic_opinion.risks or not _evidence_complete(result, checked)):
+                return Lv4ProductionDecision("NEEDS_INPUT", public_clarification(""),
+                    risk_codes=("unsealed_relationship_output",))
+            summaries = projected
+            neutral_projection = True
     candidate = getattr(result, "_recommendation_candidate", None)
     same = (candidate is not None and summaries == [item.summary for item in checked.recommendation_opinion.suggested_actions]
         and summaries == [candidate.primary_action] + ([candidate.alternative_action] if candidate.alternative_action else []))
@@ -315,19 +478,46 @@ def project_lv4_decision(result, text):
     reviewed_reason = getattr(result, "_reviewed_selection_reason", None)
     reason = (reviewed_reason[1] if complete and reviewed_reason is not None
         and reviewed_reason[0] == _decision_fingerprint(checked, text) else opinion.conclusion)
+    option_reason = getattr(result, "_relationship_option_explanation", None)
+    if (reason == opinion.conclusion and option_reason is not None
+            and option_reason[0] == _decision_fingerprint(checked, text)):
+        reason = option_reason[1]
+    relationship_reason = getattr(result,'_relationship_h1_explanation',None)
+    if (complete and relationship_reason is not None
+            and relationship_reason[0]==_decision_fingerprint(checked,text)):
+        reason = relationship_reason[1] + (' ' + option_reason[1] if option_reason is not None
+            and option_reason[0]==_decision_fingerprint(checked,text) else '')
+    if neutral_projection:
+        from agent.lv4.relationship_advice import option_explanation
+        reason = option_explanation(summaries)
+        if not reason:
+            return deferred_lv4_decision()
+    if semantic_selection is not None:
+        choices, selection_audit = semantic_selection
+        reasons = {'greeting':'연락 여부와 시점은 직접 선택할 수 있어요.',
+            'postpone':'현재는 연락을 미루는 선택이며, 영구적인 연락 금지는 아니에요.',
+            'present_boundary':'현재의 거리 유지에 관한 제안이며, 연락을 의무화하지 않아요.',
+            'draft':'초안 작성만 제안하며 메시지를 보내지는 않아요.',
+            'deferred_review':'조건이 확인된 뒤 연락 여부를 다시 판단하는 제안이며, 지금 발송하지 않아요.'}
+        reason = ' '.join(dict.fromkeys(reasons[choice.kind] for choice in choices))
+        neutral_projection = True
     try:
         arguments = RecommendationArguments(primary_action=summaries[0], alternative_action=summaries[1] if len(summaries) == 2 else None,
             rationale=reason, confidence=checked.recommendation_opinion.confidence,
-            recommendation_kind=candidate.recommendation_kind if same else ("tradeoff" if len(summaries) == 2 else "direct"),
+            recommendation_kind=(semantic_kind(choices)
+                if semantic_selection is not None else candidate.recommendation_kind if same or neutral_projection else ("tradeoff" if len(summaries) == 2 else "direct")),
             reassess_after_minutes=candidate.reassess_after_minutes if same else None)
     except (ValidationError, AttributeError):
         return deferred_lv4_decision()
-    reply = "\n".join([*([reason] if reason != opinion.conclusion else []), opinion.conclusion,
-        *("- " + item.summary for item in opinion.suggested_actions)])
+    reply = ("\n".join([reason, *("- 선택 후보: " + summary for summary in summaries)]) if neutral_projection else
+        "\n".join([*([reason] if reason != opinion.conclusion else []), opinion.conclusion,
+        *("- " + item.summary for item in opinion.suggested_actions)]))
     links = tuple(getattr(result, "evidence_read_links", ()))
     return Lv4ProductionDecision("ADOPTED", reply, arguments, confidence=opinion.confidence,
         risk_codes=tuple(item.code for item in opinion.risks), evidence_links=links, evidence_complete=complete,
-        product_state_refs=products, model_evidence_refs=tuple(getattr(result, "_model_evidence_refs", ())))
+        product_state_refs=products, model_evidence_refs=tuple(getattr(result, "_model_evidence_refs", ())),
+        relationship_provenance=getattr(result,'_relationship_provenance',None),
+        semantic_selection=selection_audit if semantic_selection is not None else None)
 
 
 def format_lv4_reply(result, text):
@@ -375,6 +565,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             body_origin = bridge.context._body_origin
             emotion_origin = bridge.context._emotion_origin
             cognitive_origin = bridge.context._cognitive_origin
+            relationship_sources = tuple(bridge.context.relevant_constraints.relationships)
             bridge = ContextBridgeResult.model_validate(bridge.model_dump())
             pipeline_context = bridge.context
             try:
@@ -385,6 +576,17 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             except Exception:
                 # None/invalid/exception은 기존 Lv4 판단과 /chat을 중단하지 않습니다.
                 pass
+            relationships = pipeline_context.relevant_constraints.relationships
+            if len(relationships) != len(relationship_sources):
+                raise PrivateModelAccessDenied
+            for item, origin in zip(relationships, relationship_sources):
+                if item.model_dump() != origin.model_dump():
+                    raise PrivateModelAccessDenied
+                # Public revalidation must not discard the canonical in-process authority.
+                item._source_guard = origin._source_guard
+                item._source_owner = origin._source_owner
+                item._source_projection_sha256 = origin._source_projection_sha256
+                item._source_origin = origin._source_origin
             pipeline_context._evidence_owner = context.user_id
             pipeline_context._evidence_memories = () if current_only else tuple(memories[:4])
             pipeline_context._current_only = current_only

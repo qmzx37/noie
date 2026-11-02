@@ -4,6 +4,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from itertools import islice
+from hashlib import sha256
 from typing import Literal
 from uuid import UUID
 
@@ -13,7 +14,7 @@ from agent.recommendation_context import recommendation_needed, related_memories
 from .collaboration_context import Lv4CollaborationContext
 from .critic_context import CriticConstraints
 from .place_context import PlaceContext, place_question
-from .recommendation_context import MemoryContext, RecommendationContext, RelationshipContext, ScheduleContext
+from .recommendation_context import MemoryContext, RecommendationContext, RelationshipContext, ScheduleContext, relationship_history_question, relationship_context_requested
 from .recommendation_specialist import prepare_evidence, current_only_request
 from .schemas import ContractModel, ShortText
 from .state_context import BodyState, CognitiveState, EmotionState, StateContext
@@ -72,7 +73,8 @@ class Lv4ContextBridge:
         values, diagnostics = {}, []
         for source in SOURCES:
             provider = getattr(self._providers, source)
-            if current_only or not recommendation_needed(question) or (source == "place" and not place_question(question)):
+            unrelated_relationship = source == "relationship" and not relationship_context_requested(question)
+            if current_only or unrelated_relationship or (not recommendation_needed(question) and not (source == "relationship" and relationship_history_question(question))) or (source == "place" and not place_question(question)):
                 status, selected = "skipped", []
             elif provider is None:
                 status, selected = "not_configured", []
@@ -166,5 +168,12 @@ class Lv4ContextBridge:
             items = [ScheduleContext(title=row["title"][:500], start_at=row["start_at"], end_at=row.get("end_at"), relevance=row.get("relevance", 1.0)) for row in rows]
             items.sort(key=lambda item: item.start_at)
             return [item for item in items if any(e.source_type == "schedule" for e in prepare_evidence(RecommendationContext(current_utterance=question, reference_time=now, schedules=[item])))][:3]
-        items = [RelationshipContext(person_label=row["person_label"], identity_kind=row.get("identity_kind"), summary=row.get("summary", row.get("relationship_statement")), record_kind=row["record_kind"], temporal_scope=row["temporal_scope"], confidence=row.get("confidence"), relevance=row.get("relevance", 1.0), observed_at=row.get("observed_at", row.get("created_at"))) for row in rows]
+        temporal_fields = ("temporal_kind", "temporal_resolution", "time_markers", "chronology_known", "current_claim", "historical_report",
+            "personal_meanings", "relationship_type", "meaning_relation_type")
+        items = [RelationshipContext(person_label=row["person_label"], identity_kind=row.get("identity_kind"), summary=row.get("summary", row.get("relationship_statement")), record_kind=row["record_kind"], temporal_scope=row["temporal_scope"], confidence=row.get("confidence"), relevance=row.get("relevance", 1.0), observed_at=row.get("observed_at"), reported_at=row.get("reported_at"), recorded_at=row.get("recorded_at", row.get("created_at")), identity_anchor_label=row.get("identity_anchor_label"), identity_link_basis=row.get("identity_link_basis"), superseded_by_correction=row.get("superseded_by_correction", False), **{key: row[key] for key in temporal_fields if key in row}) for row in rows]
+        for item, row in zip(items, rows):
+            item._source_guard = row.get("_relationship_guard")
+            item._source_owner = row.get("_relationship_owner")
+            item._source_origin = row.get("_relationship_origin")
+            item._source_projection_sha256 = sha256(item.model_dump_json().encode()).hexdigest()
         return [item for item in items if any(e.source_type == "relationship" for e in prepare_evidence(RecommendationContext(current_utterance=question, reference_time=now, relationships=[item])))][:3]

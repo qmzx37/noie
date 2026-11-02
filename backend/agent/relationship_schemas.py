@@ -5,6 +5,7 @@ from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from agent.relationship_temporal import implicit_subject
 
 SOCIAL_TYPES = ("family", "friend", "colleague", "acquaintance", "partner", "other")
 MEANING_TYPES = ("fan_of", "role_model", "inspired_by", "follows", "likes")
@@ -29,7 +30,7 @@ class RelationshipRecord(BaseModel):
         """종류에 맞지 않는 관계 필드와 이름 없는 추측을 거부합니다."""
         if not self.person_label.strip() or not self.relationship_statement.strip():
             raise ValueError("대상과 근거는 공백일 수 없습니다.")
-        if self.person_label not in self.relationship_statement:
+        if self.person_label not in self.relationship_statement and not implicit_subject(self):
             raise ValueError("대상 label은 해당 원문 근거에 있어야 합니다.")
         if (self.record_kind == "social_relation") != (self.relationship_type is not None):
             raise ValueError("social_relation에만 사회관계 종류가 필요합니다.")

@@ -56,12 +56,34 @@ def _lock_sources(db, envelope, user_id):
     from models.body_state_event import BodyStateEvent
     from models.emotion_event import EmotionEvent
     from models.cognitive_state_event import CognitiveStateEvent
+    from models.relationship_event import RelationshipEvent
     if envelope.user_id != user_id or any(s.owner_id != user_id for s in envelope.evidence):
         raise RecoveryRejected("UNKNOWN")
+    relation_ids = set()
+    for source in envelope.evidence:
+        if source.domain == 'relationship':
+            from agent.lv4.relationship_source import read_relationship_source
+            from chat_request_lifecycle import database_now
+            from resource_budget import ResourceBudgetExceeded
+            original = db.get(Message,envelope.message_id,populate_existing=True)
+            if original is None:raise RecoveryRejected('source_invalid')
+            try:
+                origin = read_relationship_source(db,user_id,source.record_id,database_now(db),original.content)
+            except (PermissionError,ResourceBudgetExceeded):
+                raise RecoveryRejected('source_invalid') from None
+            relation_ids.update(origin.record_ids)
+    relationships_locked = False
     # User FOR UPDATE also fences append-only Place changes through existing writer guards.
     for source in sorted(envelope.evidence, key=lambda x: (x.domain, str(x.record_id))):
+        if source.domain == 'relationship':
+            if not relationships_locked:
+                rows = list(db.scalars(select(RelationshipEvent).where(RelationshipEvent.id.in_(relation_ids),
+                    RelationshipEvent.user_id==user_id).order_by(RelationshipEvent.id).with_for_update(read=True)))
+                if len(rows)!=len(relation_ids):raise RecoveryRejected('source_invalid')
+                relationships_locked = True
+            continue
         model = {"memory": Memory, "place": PlaceEvent, "body": BodyStateEvent, "emotion": EmotionEvent,
-            "cognitive": CognitiveStateEvent}[source.domain]
+            "cognitive": CognitiveStateEvent,'relationship':RelationshipEvent}[source.domain]
         if db.scalar(select(model).where(model.id == source.record_id, model.user_id == user_id)
                 .with_for_update(read=True)) is None:
             raise RecoveryRejected("source_invalid")
@@ -189,6 +211,8 @@ def recover_chat_request(principal, request_id):
                             or assistant.conversation_id != record.conversation_id or not record.response
                             or assistant.content != record.response.get("reply")):
                         raise RecoveryRejected("UNKNOWN")
+                    from agent.lv4.relationship_source import validate_semantic_audit
+                    validate_semantic_audit(assistant.metadata_.get("recommendation_decision"))
                     return record.response
                 if (record.status != "failed" or record.expired_at is not None or not managed(record) or record.fence_epoch < 1
                         or record.fence_epoch >= 9223372036854775807 or record.assistant_message_id is not None
@@ -252,6 +276,9 @@ def recover_chat_request(principal, request_id):
                         response_hash=envelope.response_sha256)
                 persistence._transition_managed_request(db, context, record, status="completed",
                     assistant_id=assistant.id, response=response)
+                if any(source.domain=='relationship' for source in envelope.evidence):
+                    from agent.chat_recommendation_binding import validate_recovery_binding
+                    validate_recovery_binding(db,context,row,action,response=response,now=database_now(db))
                 db.commit()
                 return response
     except RecoveryRejected:

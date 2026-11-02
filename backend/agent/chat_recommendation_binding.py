@@ -21,6 +21,8 @@ from resource_budget import (MAX_RESPONSE_BYTES, MAX_HISTORY_CONTEXT_BYTES, MAX_
     MAX_EVIDENCE_READ_ITEMS, MAX_READ_CONTENT_CHARS)
 
 KEY = "chat_recovery"
+LEGACY_BINDING_VERSION = "chat-recovery-v1"
+SEMANTIC_BINDING_VERSION = "chat-recovery-rel-semantic-v1"
 MAX_BINDING_BYTES = MAX_RESPONSE_BYTES + MAX_HISTORY_CONTEXT_BYTES
 MAX_ACTION_METADATA_BYTES = MAX_BINDING_BYTES + MAX_MODEL_INPUT_BYTES
 
@@ -37,7 +39,7 @@ def digest(value):
 
 class SourceBinding(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-    domain: Literal["memory", "place", "body", "emotion", "cognitive"]
+    domain: Literal["memory", "place", "body", "emotion", "cognitive", "relationship"]
     evidence_ref: str = Field(min_length=1, max_length=64)
     owner_id: UUID
     record_id: UUID
@@ -52,7 +54,7 @@ class SourceBinding(BaseModel):
 
 class DeliveryBinding(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-    version: Literal["chat-recovery-v1"] = "chat-recovery-v1"
+    version: Literal["chat-recovery-v1", "chat-recovery-rel-semantic-v1"] = LEGACY_BINDING_VERSION
     user_id: UUID
     conversation_id: UUID
     request_id: UUID | None
@@ -82,11 +84,18 @@ class RecoveryReadiness(BaseModel):
     reason: str
 
 
-def _source_snapshot(db, source, now):
+def _source_snapshot(db, source, now, *, question=None):
     from memory_ownership import owned_memory_evidence, pending_memory_correction_ids
     from models.memory import Memory, MemoryEvidence
     from models.place_event import PlaceEvent
     from agent.place_event_service import resolve_current_situation
+    if source.domain == 'relationship':
+        from agent.lv4.relationship_source import read_relationship_source
+        try:origin = read_relationship_source(db,source.owner_id,source.record_id,now,question)
+        except PermissionError:raise ValueError('source_invalid') from None
+        if source.message_ids!=origin.message_ids or source.evidence_ref!=origin.evidence_ref:
+            raise ValueError('source_invalid')
+        return origin.snapshot
     if source.domain == "cognitive":
         from agent.lv4.read_providers import read_cognitive_source
         try:
@@ -161,7 +170,11 @@ def _read_binding(action):
 
 def validate_product_provenance(sources, decision):
     """제품 평가 출처를 모델 사용으로 위장하지 않고 기존 Receipt 해시에 결속합니다."""
-    product = [source for source in sources if source.usage == "PRODUCT_USED"]
+    from agent.lv4.relationship_source import validate_relationship_provenance
+    validate_relationship_provenance(sources,decision)
+    product = [source for source in sources if source.usage == "PRODUCT_USED" and source.domain != 'relationship']
+    if product and any(source.domain=='relationship' for source in sources):
+        raise ValueError('mixed_product_provenance_unsupported')
     decision = decision if isinstance(decision, dict) else {}
     refs = decision.get("product_state_refs", [])
     if not product and not refs:
@@ -217,6 +230,15 @@ def _validate_sealed_delivery(db, context, row, action, *, response=None, now=No
     if any(source.owner_id != context.user_id for source in envelope.evidence):
         raise ValueError("source_invalid")
     validate_product_provenance(envelope.evidence, binding.get("decision"))
+    if envelope.version == SEMANTIC_BINDING_VERSION and (
+            not isinstance(binding.get("decision"), dict)
+            or "semantic_selection" not in binding["decision"]
+            or not envelope.evidence_complete
+            or not any(source.domain == "relationship" for source in envelope.evidence)
+            or binding.get("relationship_source_bound") is not True):
+        raise ValueError("semantic_binding_invalid")
+    if any(source.domain=='relationship' for source in envelope.evidence) and binding.get('relationship_source_bound') is not True:
+        raise ValueError('relationship_source_not_bound')
     return envelope
 
 
@@ -233,7 +255,8 @@ def validate_recovery_binding(db, context, row, action, *, response=None, now=No
             response_hash=envelope.response_sha256)
     verify_usage(db)
     for source in envelope.evidence:
-        if digest(_source_snapshot(db, source, now)) != source.snapshot_sha256:
+        original = db.get(Message,context.user_message_id,populate_existing=True)
+        if digest(_source_snapshot(db, source, now,question=original.content)) != source.snapshot_sha256:
             raise ValueError("source_invalid")
     return envelope
 
@@ -281,6 +304,10 @@ def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(
     validate_product_provenance(links, receipt.binding.get("decision"))
     if len(links) > 7:
         raise ValueError("too_many_sources")
+    if any(link.domain=='relationship' for link in links) and (
+            receipt.binding.get('relationship_source_bound') is not True or getattr(context,'chat_lease',None) is None
+            or not evidence_complete or any(link.validity!='VERIFIED_SOURCE' for link in links if link.domain=='relationship')):
+        raise ValueError('relationship_source_not_bound')
     if any(link.domain == "body" for link in links) and (
             not receipt.binding.get("body_source_bound") or getattr(context, "chat_lease", None) is None
             or any(link.validity != "VERIFIED_SOURCE" or link.usage not in {"MODEL_REPORTED_USED", "PRODUCT_USED"}
@@ -299,9 +326,15 @@ def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(
     sources = tuple(SourceBinding(domain=link.domain, evidence_ref=link.evidence_ref, owner_id=link.owner_id,
         record_id=link.record_id, message_ids=link.message_ids, snapshot_sha256=digest(link.snapshot), usage=link.usage)
         for link in links if link.validity == "VERIFIED_SOURCE" and link.record_id is not None and link.message_ids)
+    previous = action.metadata_.get(KEY)
+    old = _read_binding(action) if previous is not None else None
+    decision = receipt.binding.get("decision")
+    semantic = isinstance(decision, dict) and "semantic_selection" in decision
+    # Verified reuse preserves the original seal; only newly captured semantic material opts in.
+    version = old.version if old is not None else (SEMANTIC_BINDING_VERSION if semantic else LEGACY_BINDING_VERSION)
     from chat_recovery_service import capture_recovery_policy
     captured_at, recovery_policy = capture_recovery_policy(db, context)
-    envelope = DeliveryBinding(user_id=context.user_id, conversation_id=context.conversation_id,
+    envelope = DeliveryBinding(version=version, user_id=context.user_id, conversation_id=context.conversation_id,
         request_id=context.request_id, message_id=context.user_message_id, source_sha256=receipt.binding["source_sha256"],
         reported_at=original.created_at, captured_at=captured_at,
         reply_source=receipt.binding["reply_source"], reply_sha256=receipt.binding["reply_sha256"],
@@ -313,9 +346,7 @@ def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(
     metadata = {**action.metadata_, KEY: payload}
     if len(encoded(payload)) > MAX_BINDING_BYTES or len(encoded(metadata)) > MAX_ACTION_METADATA_BYTES:
         raise ValueError("binding_oversize")
-    previous = action.metadata_.get(KEY)
     if previous is not None:
-        old = DeliveryBinding.model_validate(previous)
         envelope = envelope.model_copy(update={"captured_at": old.captured_at, "recovery_policy": old.recovery_policy})
         if old.model_dump(exclude={"captured_at"}) != envelope.model_dump(exclude={"captured_at"}):
             raise ValueError("binding_changed")
