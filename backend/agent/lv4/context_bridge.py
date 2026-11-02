@@ -100,6 +100,8 @@ class Lv4ContextBridge:
             context._body_origin = state.body._body_origin
         if state.emotion is not None and state.emotion.source_ref == "emotion_source":
             context._emotion_origin = state.emotion._emotion_origin
+        if state.cognitive is not None and state.cognitive.source_ref == "cognitive_source":
+            context._cognitive_origin = state.cognitive._cognitive_origin
         return ContextBridgeResult(context=context, diagnostics=diagnostics, bridge_status="PARTIAL" if any(item.status in {"failed", "not_configured"} for item in diagnostics) else "COMPLETE")
 
     @staticmethod
@@ -114,7 +116,17 @@ class Lv4ContextBridge:
                 if when is not None and not now-timedelta(minutes=120) <= when <= now:
                     continue
                 data = {name: row[name] for name in model.model_fields if name in row and name != "observed_at"}
-                if source == "emotion" and row.get("_emotion_origin") is not None:
+                if source == "cognitive" and row.get("_cognitive_origin") is not None:
+                    from .read_providers import CognitiveOrigin
+                    from .state_specialist import AXES
+                    origin = row["_cognitive_origin"]
+                    if (not isinstance(origin, CognitiveOrigin) or origin.recorded_at != when
+                            or origin.values != tuple(row.get(key) for key in (*AXES["cognitive"], "confidence"))):
+                        raise PermissionError("cognitive_projection_changed")
+                    data.update(source_ref="cognitive_source", recorded_at=origin.recorded_at)
+                    observation = model(**data, observed_at=None)
+                    observation._cognitive_origin = origin
+                elif source == "emotion" and row.get("_emotion_origin") is not None:
                     from .read_providers import EmotionOrigin
                     from .state_specialist import AXES
                     origin = row["_emotion_origin"]

@@ -54,6 +54,9 @@ class CognitiveState(StateObservation):
     motivation: Score | None = None
     uncertainty: Score | None = None
     clarity: Score | None = None
+    source_ref: Literal["cognitive_source"] | None = None
+    recorded_at: AwareDatetime | None = None
+    _cognitive_origin: object | None = PrivateAttr(default=None)
 
 
 class StateContext(SpecialistInput):

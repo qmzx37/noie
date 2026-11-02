@@ -26,6 +26,7 @@ class Lv4CollaborationContext(ContractModel):
     _evidence_memories: tuple = PrivateAttr(default=())
     _body_origin: object | None = PrivateAttr(default=None)
     _emotion_origin: object | None = PrivateAttr(default=None)
+    _cognitive_origin: object | None = PrivateAttr(default=None)
 
     @model_validator(mode="after")
     def validate_reference_time(self) -> "Lv4CollaborationContext":

@@ -45,7 +45,8 @@ class StateSpecialist(SpecialistAgent):
             when = observation.observed_at
             body_record = domain == "body" and observation.source_ref == "body_source"
             emotion_record = domain == "emotion" and observation.source_ref == "emotion_source"
-            record = body_record or emotion_record
+            cognitive_record = domain == "cognitive" and observation.source_ref == "cognitive_source"
+            record = body_record or emotion_record or cognitive_record
             basis = observation.recorded_at if record else when
             age = None if basis is None else (request.as_of - basis).total_seconds()
             excluded = False

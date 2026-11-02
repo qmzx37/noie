@@ -37,7 +37,7 @@ def digest(value):
 
 class SourceBinding(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-    domain: Literal["memory", "place", "body", "emotion"]
+    domain: Literal["memory", "place", "body", "emotion", "cognitive"]
     evidence_ref: str = Field(min_length=1, max_length=64)
     owner_id: UUID
     record_id: UUID
@@ -87,6 +87,15 @@ def _source_snapshot(db, source, now):
     from models.memory import Memory, MemoryEvidence
     from models.place_event import PlaceEvent
     from agent.place_event_service import resolve_current_situation
+    if source.domain == "cognitive":
+        from agent.lv4.read_providers import read_cognitive_source
+        try:
+            origin = read_cognitive_source(db, source.owner_id, source.record_id, now)
+        except PermissionError:
+            raise ValueError("source_invalid") from None
+        if source.evidence_ref != "cognitive_source" or source.message_ids != (origin.message_id,):
+            raise ValueError("source_invalid")
+        return origin.snapshot
     if source.domain == "emotion":
         from agent.lv4.read_providers import read_emotion_source
         try:
@@ -223,6 +232,13 @@ def emotion_adoption_deadline(db, envelope, now):
     return min(deadlines) if deadlines else None
 
 
+def cognitive_adoption_deadline(db, envelope, now):
+    from agent.lv4.read_providers import read_cognitive_source
+    deadlines = [read_cognitive_source(db, source.owner_id, source.record_id, now).recorded_at
+        + timedelta(minutes=120) for source in envelope.evidence if source.domain == "cognitive"]
+    return min(deadlines) if deadlines else None
+
+
 def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(), evidence_complete=False,
         assistant_grounding=None, grounding_complete=False):
     from agent.recommendation_service import verify_chat_receipt
@@ -253,6 +269,11 @@ def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(
             or any(link.validity != "VERIFIED_SOURCE" or link.usage != "MODEL_REPORTED_USED"
                 for link in links if link.domain == "emotion")):
         raise ValueError("emotion_source_not_bound")
+    if any(link.domain == "cognitive" for link in links) and (
+            receipt.binding.get("cognitive_source_bound") is not True or getattr(context, "chat_lease", None) is None
+            or any(link.validity != "VERIFIED_SOURCE" or link.usage != "MODEL_REPORTED_USED"
+                for link in links if link.domain == "cognitive")):
+        raise ValueError("cognitive_source_not_bound")
     sources = tuple(SourceBinding(domain=link.domain, evidence_ref=link.evidence_ref, owner_id=link.owner_id,
         record_id=link.record_id, message_ids=link.message_ids, snapshot_sha256=digest(link.snapshot), usage=link.usage)
         for link in links if link.validity == "VERIFIED_SOURCE" and link.record_id is not None and link.message_ids)

@@ -111,9 +111,9 @@ def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
             # 원문 Behavior evidence는 내부 provenance이며 모델에 재전송하지 않습니다.
             if item.source_type != "state" or (item.evidence_ref or "").startswith("behavior_"):
                 continue
-            if ((item.evidence_ref in {"body_source", "emotion_source"} and item.observed_at is None)
+            if ((item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"} and item.observed_at is None)
                     or (item.observed_at is not None and now-timedelta(minutes=120) <= item.observed_at <= now)) and "현재 상태 종합에서 제외" not in item.summary:
-                result.append(item.model_copy(update={"evidence_ref": item.evidence_ref if item.evidence_ref in {"body_source", "emotion_source"} else f"state_{index}"}))
+                result.append(item.model_copy(update={"evidence_ref": item.evidence_ref if item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"} else f"state_{index}"}))
     if context.state_opinion is not None and context.state_opinion.result_status not in {"ERROR", "NOT_RUN"}:
         for item in context.state_opinion.evidence:
             fields = behavior_fields(item)
@@ -204,6 +204,8 @@ class RecommendationSpecialist(SpecialistAgent):
             raise ValueError("body_source_reference_missing")
         if "emotion_source" in available and "emotion_source" not in decision.used_evidence_refs:
             raise ValueError("emotion_source_reference_missing")
+        if "cognitive_source" in available and "cognitive_source" not in decision.used_evidence_refs:
+            raise ValueError("cognitive_source_reference_missing")
         if any(item.source_type == "schedule" for item in evidence) and not any(available[ref].source_type == "schedule" for ref in decision.used_evidence_refs):
             raise ValueError("명확한 관련 일정 제약을 누락한 추천입니다.")
         text = " ".join(value for value in (recommendation.primary_action, recommendation.alternative_action, recommendation.rationale) if value)

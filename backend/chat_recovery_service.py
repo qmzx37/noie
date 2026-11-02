@@ -55,11 +55,13 @@ def _lock_sources(db, envelope, user_id):
     from models.place_event import PlaceEvent
     from models.body_state_event import BodyStateEvent
     from models.emotion_event import EmotionEvent
+    from models.cognitive_state_event import CognitiveStateEvent
     if envelope.user_id != user_id or any(s.owner_id != user_id for s in envelope.evidence):
         raise RecoveryRejected("UNKNOWN")
     # User FOR UPDATE also fences append-only Place changes through existing writer guards.
     for source in sorted(envelope.evidence, key=lambda x: (x.domain, str(x.record_id))):
-        model = {"memory": Memory, "place": PlaceEvent, "body": BodyStateEvent, "emotion": EmotionEvent}[source.domain]
+        model = {"memory": Memory, "place": PlaceEvent, "body": BodyStateEvent, "emotion": EmotionEvent,
+            "cognitive": CognitiveStateEvent}[source.domain]
         if db.scalar(select(model).where(model.id == source.record_id, model.user_id == user_id)
                 .with_for_update(read=True)) is None:
             raise RecoveryRejected("source_invalid")
@@ -107,6 +109,10 @@ def _verify_material(db, context, record, row, action, now):
     emotion_deadline = emotion_adoption_deadline(db, envelope, now)
     if emotion_deadline is not None:
         deadline = min(deadline, emotion_deadline)
+    from agent.chat_recommendation_binding import cognitive_adoption_deadline
+    cognitive_deadline = cognitive_adoption_deadline(db, envelope, now)
+    if cognitive_deadline is not None:
+        deadline = min(deadline, cognitive_deadline)
     if now >= deadline:
         raise RecoveryRejected("recovery_unavailable")
     # Source rows are locked and their versions were verified above. Bind Place's

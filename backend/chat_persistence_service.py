@@ -418,7 +418,8 @@ def complete_chat_request(
                     raise AccountWriteRejected("chat_response_changed")
             body_bound = recommendation_delivery is not None and recommendation_delivery.binding.get("body_source_bound") is True
             emotion_bound = recommendation_delivery is not None and recommendation_delivery.binding.get("emotion_source_bound") is True
-            state_bound = body_bound or emotion_bound
+            cognitive_bound = recommendation_delivery is not None and recommendation_delivery.binding.get("cognitive_source_bound") is True
+            state_bound = body_bound or emotion_bound or cognitive_bound
             if state_bound:
                 if context.request_id is None or getattr(context, "chat_lease", None) is None:
                     raise AccountWriteRejected("state_source_lease_required")
@@ -484,13 +485,14 @@ def complete_chat_request(
                 assistant_message.metadata_ = {**assistant_message.metadata_, SIDECAR_KEY: authority}
             source_deadline = None
             if state_bound:
-                from agent.chat_recommendation_binding import validate_recovery_binding, body_adoption_deadline, emotion_adoption_deadline
+                from agent.chat_recommendation_binding import validate_recovery_binding, body_adoption_deadline, emotion_adoption_deadline, cognitive_adoption_deadline
                 from agent.recommendation_service import verify_chat_receipt
                 from chat_request_lifecycle import database_now
                 row, action = verify_chat_receipt(db, context, content, source, recommendation_delivery)
                 now = database_now(db)
                 envelope = validate_recovery_binding(db, context, row, action, response=response, now=now)
-                deadlines = (body_adoption_deadline(db, envelope, now), emotion_adoption_deadline(db, envelope, now))
+                deadlines = (body_adoption_deadline(db, envelope, now), emotion_adoption_deadline(db, envelope, now),
+                    cognitive_adoption_deadline(db, envelope, now))
                 source_deadline = min((deadline for deadline in deadlines if deadline is not None), default=None)
                 if source_deadline is None:
                     raise AccountWriteRejected("state_source_missing")

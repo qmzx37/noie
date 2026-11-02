@@ -129,16 +129,67 @@ def read_emotion_source(db, user_id, record_id, now):
         row.dominant_emotion, row.metadata_.get("extractor_version"), snapshot)
 
 
-def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None):
+@dataclass(frozen=True)
+class CognitiveOrigin:
+    owner_id: UUID
+    record_id: UUID
+    message_id: UUID
+    recorded_at: object
+    values: tuple
+    snapshot: tuple
+
+
+def read_cognitive_source(db, user_id, record_id, now):
+    """Bind the nullable extraction axes to one eligible canonical record, not an observation time."""
+    from memory_use_policy_service import canonical_source_predicate, require_source_use
+    from models.agent_action import AgentAction
+    predicate = canonical_source_predicate(CognitiveStateEvent, user_id, now, "RECOMMENDATION")
+    row = db.scalar(select(CognitiveStateEvent).where(CognitiveStateEvent.id == record_id, predicate)
+        .execution_options(populate_existing=True))
+    latest = db.scalar(select(CognitiveStateEvent.id).where(predicate,
+        CognitiveStateEvent.created_at >= now - timedelta(minutes=120))
+        .order_by(CognitiveStateEvent.created_at.desc(), CognitiveStateEvent.id.desc()).limit(1))
+    if row is None or latest != row.id:
+        raise PermissionError("evidence_cognitive_selection_changed")
+    source = db.get(Message, row.message_id, populate_existing=True)
+    action = db.get(AgentAction, row.agent_action_id, populate_existing=True)
+    axes = tuple(getattr(row, key) for key in AXES["cognitive"])
+    values = (*axes, row.confidence)
+    if (source is None or action is None or row.created_at.utcoffset() is None
+            or row.updated_at.utcoffset() is None or row.updated_at > now
+            or row.created_at > now or all(value is None for value in axes) or row.confidence is None
+            or any(isinstance(value, bool) or not isinstance(value, (float, int))
+                or not math.isfinite(value) or not 0 <= value <= 1
+                for value in values if value is not None) or not isinstance(row.metadata_, dict)):
+        raise PermissionError("evidence_cognitive_source_invalid")
+    provenance = (row.source, row.metadata_.get("extractor_version"))
+    if any(value is not None and (not isinstance(value, str) or len(value) > 500) for value in provenance):
+        raise PermissionError("evidence_cognitive_provenance_invalid")
+    require_source_use(db, user_id, source, "RECOMMENDATION")
+    revisions = list(db.execute(select(Memory.id, Memory.use_policy_revision, Memory.effective_use_deny_mask)
+        .join(MemoryEvidence, MemoryEvidence.memory_id == Memory.id).where(
+            MemoryEvidence.message_id == source.id, Memory.user_id == user_id)
+        .order_by(Memory.id).limit(MAX_EVIDENCE_READ_ITEMS + 1)))
+    if len(revisions) > MAX_EVIDENCE_READ_ITEMS or len(source.content) > MAX_READ_CONTENT_CHARS:
+        raise ResourceBudgetExceeded()
+    snapshot = ("cognitive-record-v1", row.id, row.user_id, row.conversation_id, row.message_id,
+        row.agent_action_id, row.created_at, row.updated_at, values, provenance,
+        sha256(source.content.encode("utf-8")).hexdigest(), source.user_id, source.conversation_id,
+        source.role, source.created_at, action.action_id, action.updated_at,
+        tuple(tuple(revision) for revision in revisions))
+    return CognitiveOrigin(user_id, row.id, source.id, row.created_at, values, snapshot)
+
+
+def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None):
     """이미 선택한 Memory와 현재 Place만 원문으로 역추적합니다. 식별자는 모델에 보내지 않습니다."""
     selected = tuple(memories)[:4]
     targets = [item for item in evidence if item.source_type in {"memory", "place"}
-        or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source"})]
+        or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"})]
     if not targets:
         return ()
     if len(targets) > 7:
         raise ResourceBudgetExceeded()
-    state_domains = {"body_source": "body", "emotion_source": "emotion"}
+    state_domains = {"body_source": "body", "emotion_source": "emotion", "cognitive_source": "cognitive"}
     unknown = lambda item: EvidenceReadLink(state_domains.get(item.evidence_ref, item.source_type), item.evidence_ref, user_id)
     if not isinstance(user_id, UUID) or session_factory is None:
         return tuple(unknown(item) for item in targets)
@@ -155,7 +206,20 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
                     raise ResourceBudgetExceeded()
             for item in targets:
                 link = unknown(item)
-                if item.source_type == "state" and item.evidence_ref == "emotion_source":
+                if item.source_type == "state" and item.evidence_ref == "cognitive_source":
+                    if not isinstance(cognitive_origin, CognitiveOrigin) or cognitive_origin.owner_id != user_id:
+                        raise PermissionError("evidence_cognitive_origin_missing")
+                    current = read_cognitive_source(db, user_id, cognitive_origin.record_id, reference_time)
+                    if current != cognitive_origin:
+                        raise PermissionError("evidence_cognitive_changed")
+                    expected = "cognitive: " + ", ".join(f"{axis}={value}" for axis, value in zip(AXES["cognitive"], current.values[:5]) if value is not None)
+                    expected += "; time_basis=recorded_at; actual_observed_at=unknown"
+                    if item.summary != expected or item.observed_at is not None:
+                        raise PermissionError("evidence_cognitive_projection_changed")
+                    account([db.get(Message, current.message_id)])
+                    link = EvidenceReadLink("cognitive", item.evidence_ref, user_id, current.record_id,
+                        (current.message_id,), "VERIFIED_SOURCE", snapshot=current.snapshot)
+                elif item.source_type == "state" and item.evidence_ref == "emotion_source":
                     if not isinstance(emotion_origin, EmotionOrigin) or emotion_origin.owner_id != user_id:
                         raise PermissionError("evidence_emotion_origin_missing")
                     current = read_emotion_source(db, user_id, emotion_origin.record_id, reference_time)
@@ -340,6 +404,11 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
                     elif record_model is EmotionEvent:
                         try:
                             data["_emotion_origin"] = read_emotion_source(db, user_id, row.id, reference_time)
+                        except PermissionError:
+                            continue
+                    elif record_model is CognitiveStateEvent:
+                        try:
+                            data["_cognitive_origin"] = read_cognitive_source(db, user_id, row.id, reference_time)
                         except PermissionError:
                             continue
                     result.append(data)
