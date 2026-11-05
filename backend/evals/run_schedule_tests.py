@@ -129,7 +129,9 @@ def run_database():
     check("06 completed reuse / same id", not duplicate.json()["executor_called"] and len(rows(first.action_id)[1]) == 1 and duplicate.json()["action"]["result"]["data"]["schedule_id"] == str(schedule.id))
     check("07 gateway forces confirmation", plan(confirmation=False).requires_confirmation and plan(confirmation=False).status == "pending_confirmation")
     check("08 low confidence held", plan(confidence=.79).status == "needs_review")
-    check("09 update/delete planning preserved", not find_tool("schedule", "update_schedule").implemented and not find_tool("schedule", "delete_schedule").implemented)
+    check("09 update/delete keep explicit confirmation", all(
+        find_tool("schedule", intent).implemented and find_tool("schedule", intent).requires_confirmation
+        for intent in ("update_schedule", "delete_schedule")))
 
     concurrent = plan(); confirm(save(concurrent)); responses = []; errors = []; barrier = threading.Barrier(2)
     def worker():

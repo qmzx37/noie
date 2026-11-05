@@ -396,6 +396,7 @@ def complete_chat_request(
     recommendation_delivery=None,
     recommendation_decision=None,
     assistant_memory_grounding=None,
+    schedule_delivery=None,
 ) -> bool:
     """최종 assistant 원문과 재사용할 API 응답을 한 transaction으로 완료합니다."""
 
@@ -428,8 +429,12 @@ def complete_chat_request(
             emotion_bound = recommendation_delivery is not None and recommendation_delivery.binding.get("emotion_source_bound") is True
             cognitive_bound = recommendation_delivery is not None and recommendation_delivery.binding.get("cognitive_source_bound") is True
             relationship_bound = recommendation_delivery is not None and recommendation_delivery.binding.get('relationship_source_bound') is True
+            from agent.chat_schedule_binding import is_schedule_h1_response
+            schedule_bound=schedule_delivery is not None or is_schedule_h1_response(response)
+            if schedule_bound and (recommendation_delivery is not None or recommendation_decision is not None or assistant_memory_grounding is not None):
+                raise AccountWriteRejected('mixed_schedule_delivery_unsupported')
             state_bound = body_bound or emotion_bound or cognitive_bound
-            if state_bound or relationship_bound:
+            if state_bound or relationship_bound or schedule_bound:
                 if context.request_id is None or getattr(context, "chat_lease", None) is None:
                     raise AccountWriteRejected("state_source_lease_required")
                 from account_write_guard import bound_lifecycle_lock_wait
@@ -447,8 +452,11 @@ def complete_chat_request(
             ))
             if owner != context.user_id:
                 raise AccountWriteRejected("account_write_rejected")
+            from agent.recommendation_service import require_sealed_chat_receipt
             if context.request_id is None:
+                if schedule_bound:raise AccountWriteRejected('schedule_request_id_required')
                 guard_context(db, context)
+                require_sealed_chat_receipt(db, context, recommendation_delivery)
                 assistant = Message(conversation_id=context.conversation_id, user_id=None,
                     role="assistant", content=content, metadata_={"source": source,
                         "recommendation_decision": recommendation_decision})
@@ -485,6 +493,8 @@ def complete_chat_request(
                     or original.conversation_id != context.conversation_id
                     or hashlib.sha256(original.content.encode()).hexdigest() != record.request_hash):
                 raise AccountWriteRejected("account_write_rejected")
+            # H1 Writer와 같은 request 잠금 안에서 누락을 검사해 일반 완료로의 경쟁 다운그레이드를 막습니다.
+            require_sealed_chat_receipt(db, context, recommendation_delivery)
 
             if relationship_bound:
                 from agent.recommendation_service import verify_chat_receipt
@@ -493,6 +503,10 @@ def complete_chat_request(
                 row, action = verify_chat_receipt(db,context,content,source,recommendation_delivery,lock=False)
                 _lock_sources(db,_read_binding(action),context.user_id)
                 validate_recovery_binding(db,context,row,action,response=response)
+            from agent.chat_schedule_binding import KEY as SCHEDULE_KEY,verify_schedule_delivery
+            schedule_material=None
+            if schedule_bound or SCHEDULE_KEY in original.metadata_:
+                schedule_original,schedule_material,schedule_deadline=verify_schedule_delivery(db,context,schedule_delivery,content,response)
             assistant_message = _insert_chat_assistant(db, context, content, source, recommendation_decision)
             if recommendation_decision is None:
                 assistant_message.metadata_ = {**assistant_message.metadata_, "recommendation_decision": None}
@@ -500,6 +514,10 @@ def complete_chat_request(
             if authority is not None:
                 assistant_message.metadata_ = {**assistant_message.metadata_, SIDECAR_KEY: authority}
             source_deadline = None
+            if schedule_material is not None:
+                from agent.chat_schedule_binding import publish_schedule_receipt
+                publish_schedule_receipt(db,context,assistant_message,schedule_original,schedule_material)
+                source_deadline=schedule_deadline
             if state_bound:
                 from agent.chat_recommendation_binding import validate_recovery_binding, body_adoption_deadline, emotion_adoption_deadline, cognitive_adoption_deadline
                 from agent.recommendation_service import verify_chat_receipt
@@ -529,6 +547,9 @@ def complete_chat_request(
             verify_usage(db)
             if relationship_bound:
                 validate_recovery_binding(db,context,row,action,response=response)
+            if schedule_material is not None:
+                from agent.chat_schedule_binding import revalidate_schedule_before_commit
+                revalidate_schedule_before_commit(db,context,schedule_material,response)
             db.commit()
             return True
     except Exception as error:

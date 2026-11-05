@@ -56,6 +56,10 @@ SessionLocal = (
     else None
 )
 
+# 공유 Session commit 경계입니다. 자체 런타임을 쓰는 구 바이너리까지 수정하지는 않습니다.
+from chat_completion_guard import install as _install_completion_guard
+_install_completion_guard()
+
 
 def get_db() -> Generator[Session, None, None]:
     """요청마다 DB 세션을 열고 응답이 끝나면 안전하게 닫습니다."""

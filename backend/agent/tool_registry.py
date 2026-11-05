@@ -29,8 +29,11 @@ TOOL_REGISTRY: tuple[ToolDefinition, ...] = (
     ToolDefinition("review_dream_goal_link", "dream_goal", ("link_action_to_dream_hypothesis", "confirm_action_dream_link"), ("record",), False, True, False),
     ToolDefinition("update_dream_progress", "dream_goal", ("update_dream_progress", "change_dream_goal"), ("execute",), True, True, False),
     ToolDefinition("create_schedule", "schedule", ("create_schedule",), ("execute",), True, True, True),
-    ToolDefinition("update_schedule", "schedule", ("update_schedule",), ("execute",), True, True, False),
-    ToolDefinition("delete_schedule", "schedule", ("delete_schedule",), ("execute",), True, True, False),
+    ToolDefinition("update_schedule", "schedule", ("update_schedule",), ("execute",), True, True, True),
+    ToolDefinition("delete_schedule", "schedule", ("delete_schedule",), ("execute",), True, True, True),
+    ToolDefinition("create_schedule_series", "schedule", ("create_schedule_series",), ("execute",), True, True, True),
+    ToolDefinition("update_schedule_series", "schedule", ("update_schedule_series",), ("execute",), True, True, True),
+    ToolDefinition("cancel_schedule_series", "schedule", ("cancel_schedule_series",), ("execute",), True, True, True),
     ToolDefinition("record_hobby", "hobby", ("record_hobby", "record_content_attention"), ("record",), False, False, False),
     ToolDefinition("record_place", "place", ("record_place", "record_place_interest"), ("record",), False, False, False),
     # 기존 관심 planning entry는 유지하고 명시적 사실/선호만 실행 가능한 Tool로 분리합니다.

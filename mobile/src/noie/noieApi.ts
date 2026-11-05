@@ -1,6 +1,8 @@
 import { API_BASE_URL } from "../constants/appConstants";
 import { randomUUID } from "expo-crypto";
 import { fetchChatWithAuth } from "../auth/chatAuthFetch";
+import { scheduleCompletionError } from "./scheduleCompletionError";
+import type { ScheduleChatInput } from "./scheduleChat";
 import type {
   ChatApiResponse,
   ExtractDailyTraceResponse,
@@ -14,9 +16,17 @@ export type NoieChatHistoryMessage = {
   content: string;
 };
 
+export class ChatPermissionError extends Error {
+  constructor() {
+    super("이 요청에 접근할 권한이 없습니다.");
+    this.name = "ChatPermissionError";
+  }
+}
+
 export async function requestChatReply(
   text: string,
-  messages: NoieChatHistoryMessage[]
+  messages: NoieChatHistoryMessage[],
+  options?: { conversationId?: string; schedule?: ScheduleChatInput }
 ) {
   // 한 번 만든 UUID는 이 HTTP 요청 본문에 고정되어 네트워크 재전송에도 재사용됩니다.
   const requestId = randomUUID();
@@ -27,10 +37,17 @@ export async function requestChatReply(
       text,
       messages,
       request_id: requestId,
+      ...(options?.conversationId ? { conversation_id: options.conversationId } : {}),
+      ...(options?.schedule ? { schedule: options.schedule } : {}),
     })
   );
 
   if (!response.ok) {
+    if (response.status === 403) throw new ChatPermissionError();
+    if (response.status === 503) {
+      const failure = scheduleCompletionError(response.status, await response.json().catch(() => null));
+      if (failure) throw failure;
+    }
     throw new Error(`API 응답 오류: ${response.status}`);
   }
 

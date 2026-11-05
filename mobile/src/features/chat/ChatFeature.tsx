@@ -31,6 +31,10 @@ import type {
   ScreenMode,
 } from "../../noie/types";
 import { ProjectSidebarList } from "../projects/ProjectFeature";
+import { scheduleOption } from "../../noie/scheduleChat";
+import type { ScheduleChatResult, SchedulePhase } from "../../noie/scheduleChat";
+
+type ScheduleAction = (messageId: string, phase: SchedulePhase | "DISMISS", answers?: Record<string, unknown>) => void;
 
 type NoieSaveRoute =
   | "dream_torch"
@@ -341,6 +345,7 @@ export type ChatScreenProps = {
   scrollViewRef: React.MutableRefObject<ScrollView | null>;
   onChangeInputText: (text: string) => void;
   onSendMessage: () => void;
+  onScheduleAction?: ScheduleAction;
   onToggleAdminView: (messageId: string) => void;
   onToggleSaveDecisionView: (messageId: string) => void;
   onConfirmDailyTrace: (messageId: string, dreamRole?: DreamRole, action?: TraceConfirmAction) => void;
@@ -358,6 +363,7 @@ export function ChatScreen({
   scrollViewRef,
   onChangeInputText,
   onSendMessage,
+  onScheduleAction,
   onToggleAdminView,
   onToggleSaveDecisionView,
   onConfirmDailyTrace,
@@ -387,6 +393,8 @@ export function ChatScreen({
             <ChatBubble
               key={message.id}
               message={message}
+              onScheduleAction={onScheduleAction}
+              scheduleDisabled={isSending || message.scheduleDismissed || message.id !== [...activeSession.messages].reverse().find((item) => item.role === "assistant")?.id}
               onToggleAdminView={onToggleAdminView}
               onToggleSaveDecisionView={onToggleSaveDecisionView}
               onConfirmDailyTrace={onConfirmDailyTrace}
@@ -440,6 +448,8 @@ function EmptyChat() {
 
 type ChatBubbleProps = {
   message: ChatMessage;
+  onScheduleAction?: ScheduleAction;
+  scheduleDisabled?: boolean;
   onToggleAdminView: (messageId: string) => void;
   onToggleSaveDecisionView: (messageId: string) => void;
   onConfirmDailyTrace: (messageId: string, dreamRole?: DreamRole, action?: TraceConfirmAction) => void;
@@ -450,6 +460,8 @@ type ChatBubbleProps = {
 
 function ChatBubble({
   message,
+  onScheduleAction,
+  scheduleDisabled,
   onToggleAdminView,
   onToggleSaveDecisionView,
   onConfirmDailyTrace,
@@ -485,6 +497,18 @@ function ChatBubble({
           <Text style={styles.errorText}>{message.error}</Text>
         ) : null}
 
+        {!isUser && !message.isLoading && !message.error && !message.analysis ? (
+          <Text style={styles.assistantText}>{message.reply || message.text}</Text>
+        ) : null}
+
+        {!isUser && message.schedule ? (
+          <ScheduleDetails result={message.schedule} disabled={scheduleDisabled || !onScheduleAction}
+            onAction={(phase, answers) => onScheduleAction?.(message.id, phase, answers)} />
+        ) : null}
+        {!isUser && message.scheduleDismissed ? (
+          <Text style={styles.assistantText}>이 요청의 승인을 보내지 않았습니다.</Text>
+        ) : null}
+
         {!isUser && message.analysis ? (
           <AnalysisCard
             message={message}
@@ -505,6 +529,67 @@ function ChatBubble({
       </View>
     </View>
   );
+}
+
+function ScheduleDetails({ result, disabled, onAction }: {
+  result: ScheduleChatResult; disabled?: boolean;
+  onAction: (phase: SchedulePhase | "DISMISS", answers?: Record<string, unknown>) => void;
+}) {
+  const preview = result.interpretation?.preview;
+  const zone = typeof preview?.timezone_name === "string" ? preview.timezone_name : result.origin_timezone_name ?? "Asia/Seoul";
+  const object = (value: unknown): Record<string, unknown> => value !== null && typeof value === "object" ? value as Record<string, unknown> : {};
+  const time = (value: unknown) => {
+    if (typeof value !== "string") return "";
+    try { return new Date(value).toLocaleString("ko-KR", { timeZone: zone }); } catch { return value; }
+  };
+  const slots = (value: unknown) => Array.isArray(value) ? value.map((slot, index) => {
+    const item = object(slot);
+    return <Text key={index} style={styles.assistantText}>{String(item.title ?? "일정")} · {time(item.start_at)}
+      {item.end_at ? ` ~ ${time(item.end_at)}` : ""}{item.location ? ` · ${String(item.location)}` : ""}
+      {item.cancelled || item.status === "cancelled" ? " · 취소" : ""}</Text>;
+  }) : null;
+  const button = (label: string, action: () => void) => (
+    <TouchableOpacity key={label} accessibilityRole="button" accessibilityLabel={label} disabled={disabled} onPress={action}
+      style={{ padding: 10, borderWidth: 1, borderColor: "#707780", borderRadius: 6, opacity: disabled ? 0.45 : 1 }}>
+      <Text style={styles.assistantText}>{label}</Text>
+    </TouchableOpacity>
+  );
+  const answers = object(result.interpretation?.state?.answers);
+  const conflicts = object(preview?.conflicts);
+  const rule = object(preview?.recurrence);
+  const scopeLabel = { THIS_OCCURRENCE: "이번 회차만", THIS_AND_FOLLOWING: "이번부터 이후", ENTIRE_SERIES: "시리즈 전체" };
+  const frequencyLabel = { daily: "매일", weekly: "매주", monthly: "매월" };
+  return <View style={{ marginTop: 10, gap: 8 }}>
+    {preview ? <>
+      <Text style={styles.assistantText}>변경 전</Text>{slots(preview.before)}
+      <Text style={styles.assistantText}>변경 후</Text>{slots(preview.after)}
+      <Text style={styles.assistantText}>시간대: {zone} · 적용 범위: {scopeLabel[String(preview.scope) as keyof typeof scopeLabel] ?? "확인 필요"}</Text>
+      {preview.recurrence ? <Text style={styles.assistantText}>반복: {frequencyLabel[String(rule.frequency) as keyof typeof frequencyLabel] ?? "확인 필요"}
+        {rule.interval ? ` · 간격 ${String(rule.interval)}` : ""}{rule.count ? ` · ${String(rule.count)}회` : ""}
+        {rule.until ? ` · 종료 ${String(rule.until)}` : ""}</Text> : null}
+      <Text style={styles.assistantText}>충돌 확인: {conflicts.checked ? `${time(conflicts.from_at)} ~ ${time(conflicts.to_at)} · ${conflicts.has_conflict ? "충돌 있음" : "충돌 없음"}` : "확인되지 않음"}</Text>
+    </> : null}
+    {result.questions.map((question, index) => <Text key={index} style={styles.assistantText}>{question}</Text>)}
+    {result.status === "NEEDS_CLARIFICATION" ? <>
+      {(result.interpretation?.options ?? []).map((option, index) => {
+        const selected = scheduleOption(option);
+        return selected ? button(`${String(option.title ?? "일정")} ${time(option.start_at)} (${index + 1})`, () => onAction("ROUTE", selected)) : null;
+      })}
+      {result.questions.some((question) => /오전|오후/.test(question)) ? <View style={{ flexDirection: "row", gap: 8 }}>
+        {button("오전", () => onAction("ROUTE", { meridiem: "AM" }))}
+        {button("오후", () => onAction("ROUTE", { meridiem: "PM" }))}
+      </View> : null}
+      {answers.target_kind === "series" && !answers.scope ? <View style={{ gap: 8 }}>
+        {button("이번 회차만", () => onAction("ROUTE", { scope: "THIS_OCCURRENCE" }))}
+        {button("이번부터 이후", () => onAction("ROUTE", { scope: "THIS_AND_FOLLOWING" }))}
+        {button("시리즈 전체", () => onAction("ROUTE", { scope: "ENTIRE_SERIES" }))}
+      </View> : null}
+      {button("새 요청", () => onAction("DISMISS"))}
+    </> : null}
+    {result.status === "PREVIEW_READY" ? button("변경 내용 확인", () => onAction("SUBMIT")) : null}
+    {result.status === "PENDING_APPROVAL" ? button("승인하고 적용", () => onAction("APPROVE")) : null}
+    {result.status === "PREVIEW_READY" || result.status === "PENDING_APPROVAL" ? button("적용하지 않기", () => onAction("DISMISS")) : null}
+  </View>;
 }
 
 type AnalysisCardProps = {

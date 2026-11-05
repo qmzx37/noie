@@ -99,6 +99,8 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
         with SessionLocal() as db:
             # lease를 얻기 전에 원래 계정을 보호하며, 외부 executor 호출 전 commit으로 해제합니다.
             require_active_account_for_write(db, user_id)
+            from agent.schedule_chat_guard import guard_schedule_chat
+            guard_schedule_chat(db,user_id)
             status = db.scalar(select(AgentAction.status).where(AgentAction.action_id == action_id, AgentAction.user_id == user_id))
             guard_action(db, action_id, user_id, _chat_lease, write=status != "completed")
             action = db.scalar(
@@ -137,6 +139,7 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
                     action.lease_expires_at = None
                     action.error_message = "executor_retry_limit_reached"
                     guard_action(db, action_id, user_id, _chat_lease)
+                    guard_schedule_chat(db,user_id)
                     db.commit()
                 raise ExecutorConflictError("최대 실행 시도 횟수를 초과했습니다.")
 
@@ -149,6 +152,7 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
             action.completed_at = None
             attempt_count = action.attempt_count
             guard_action(db, action_id, user_id, _chat_lease)
+            guard_schedule_chat(db,user_id)
             db.commit()
             db.refresh(action)
             return action, Lease(action.action_id, action.user_id, action.tool_name, attempt_count, _chat_lease)
@@ -167,6 +171,8 @@ def _finish_success(lease: Lease, result: ExecutorResult) -> tuple[AgentAction, 
         with SessionLocal() as db:
             # inactive 상태도 User-first 잠금 안에서 최소 실패 상태만 기록할 수 있습니다.
             active = lock_account_for_write(db, lease.user_id)
+            from agent.schedule_chat_guard import guard_schedule_chat
+            guard_schedule_chat(db,lease.user_id)
             if not active and lease.chat_lease is not None:
                 raise ChatLeaseLost("chat_owner_unavailable")
             guard_action(db, lease.action_id, lease.user_id, lease.chat_lease)
@@ -187,6 +193,7 @@ def _finish_success(lease: Lease, result: ExecutorResult) -> tuple[AgentAction, 
             action.lease_expires_at = None
             action.completed_at = datetime.now(timezone.utc)
             guard_action(db, lease.action_id, lease.user_id, lease.chat_lease)
+            guard_schedule_chat(db,lease.user_id)
             db.commit()
             db.refresh(action)
             return action, False
@@ -203,6 +210,8 @@ def _finish_failure(lease: Lease, error: Exception) -> tuple[AgentAction, bool]:
         with SessionLocal() as db:
             # 실패 처리에서도 다른 계정으로 재연결하거나 결과 payload를 복구하지 않습니다.
             active = lock_account_for_write(db, lease.user_id)
+            from agent.schedule_chat_guard import guard_schedule_chat
+            guard_schedule_chat(db,lease.user_id)
             if not active and lease.chat_lease is not None:
                 raise ChatLeaseLost("chat_owner_unavailable")
             guard_action(db, lease.action_id, lease.user_id, lease.chat_lease)
@@ -223,6 +232,7 @@ def _finish_failure(lease: Lease, error: Exception) -> tuple[AgentAction, bool]:
             action.lease_expires_at = None
             action.completed_at = None
             guard_action(db, lease.action_id, lease.user_id, lease.chat_lease)
+            guard_schedule_chat(db,lease.user_id)
             db.commit()
             db.refresh(action)
             return action, False

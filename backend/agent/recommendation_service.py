@@ -81,6 +81,54 @@ class ChatRecommendationReceipt:
     binding: dict
 
 
+def _bound_chat_pairs(db, context):
+    if context.user_message_id is None:
+        return []
+    return list(db.execute(select(Recommendation.id, AgentAction.action_id)
+        .join(AgentAction, AgentAction.id == Recommendation.agent_action_id)
+        .where(Recommendation.message_id == context.user_message_id,
+            or_(AgentAction.metadata_["chat_recovery"].as_string().is_not(None),
+                Recommendation.metadata_["chat_recovery_sha256"].as_string().is_not(None),
+                AgentAction.metadata_["chat_delivery"].as_string().is_not(None),
+                Recommendation.metadata_["chat_delivery"].as_string().is_not(None)))
+        .limit(2)))
+
+
+def require_sealed_chat_receipt(db, context, receipt):
+    """호출 인자 누락으로 이미 봉인된 H1을 일반 채팅 완료로 낮추지 않습니다."""
+    # Writer의 Seal 저장 직전 pending-chat 구간도 같은 Receipt 계약으로 보호합니다.
+    pairs = _bound_chat_pairs(db, context)
+    if not pairs:
+        return
+    if (len(pairs) != 1 or not isinstance(receipt, ChatRecommendationReceipt)
+            or pairs[0] != (receipt.recommendation_id, receipt.action_id)):
+        raise ValueError("sealed_recommendation_receipt_required")
+
+
+def verify_completed_sealed_chat(db, context, assistant, response):
+    """과거 완료 결과도 봉인·채택·Assistant 연결 없이 신뢰하지 않습니다. 재채택은 아닙니다."""
+    pairs = _bound_chat_pairs(db, context)
+    if not pairs:
+        return
+    if len(pairs) != 1:
+        raise ValueError("completed_recommendation_ambiguous")
+    row = db.get(Recommendation, pairs[0][0], populate_existing=True)
+    action = db.scalar(select(AgentAction).where(AgentAction.action_id == pairs[0][1])
+        .execution_options(populate_existing=True))
+    if (row is None or action is None or row.metadata_.get("assistant_message_id") != str(assistant.id)
+            or assistant.metadata_.get("recommendation_id") != str(row.id)
+            or db.scalar(select(Recommendation.id).where(Recommendation.id == row.id,
+                Recommendation.user_id == context.user_id, Recommendation.message_id == context.user_message_id,
+                Recommendation.conversation_id == context.conversation_id, _published_chat_recommendation())) is None):
+        raise ValueError("completed_recommendation_receipt_changed")
+    if "chat_recovery" in action.metadata_ or row.metadata_.get("chat_recovery_sha256") is not None:
+        from agent.chat_recommendation_binding import _validate_sealed_delivery
+        _validate_sealed_delivery(db, context, row, action, response=response)
+    elif (row.metadata_.get("chat_delivery", {}).get("response_sha256") is not None
+            and row.metadata_["chat_delivery"]["response_sha256"] != chat_response_digest(response)):
+        raise ValueError("completed_recommendation_response_changed")
+
+
 def verify_chat_receipt(db, context, reply, source, receipt, *, lock=True, check_use=True):
     if not isinstance(receipt, ChatRecommendationReceipt):
         raise ValueError("recommendation_receipt_required")

@@ -12,7 +12,9 @@ from agent.schemas import ActionMode, AgentType
 from agent.emotion_schemas import EmotionRecordArguments
 from agent.daily_life_schemas import DailyTraceArguments
 from agent.dream_goal_schemas import DreamGoalArguments
-from agent.schedule_schemas import CreateScheduleArguments
+from agent.schedule_schemas import CreateScheduleArguments, UpdateScheduleArguments, CancelScheduleArguments, validate_schedule_action
+from agent.schedule_recurrence_schemas import CreateSeriesArguments, UpdateSeriesArguments, CancelSeriesArguments
+from agent.schedule_contract import SCHEDULE_ARGUMENTS
 from agent.place_schemas import RecordPlaceEventArguments
 from agent.body_state_schemas import RecordBodyStateArguments
 # 인지 인자는 다른 도메인과 분리해 검증합니다.
@@ -49,7 +51,12 @@ class GatewayAction(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     requires_confirmation: bool
     execution_order: int = Field(ge=1)
-    arguments: EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | None = None
+    arguments: EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | None = None
+
+    @model_validator(mode="after")
+    def validate_schedule_arguments(self):
+        validate_schedule_action(self.type, self.intent, self.mode, self.arguments)
+        return self
 
     @model_validator(mode="after")
     def validate_relationship_arguments(self) -> "GatewayAction":
@@ -131,7 +138,14 @@ class ToolExecutionPlan(BaseModel):
     implemented: bool
     can_execute: bool = False
     policy_messages: list[str] = Field(default_factory=list)
-    arguments: EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | None = None
+    arguments: EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | None = None
+
+    @model_validator(mode="after")
+    def validate_schedule_arguments(self):
+        validate_schedule_action(self.action_type, self.intent, self.mode, self.arguments)
+        if self.intent in SCHEDULE_ARGUMENTS and not self.requires_confirmation:
+            raise ValueError("Schedule plans require user confirmation")
+        return self
 
 
 class ToolPlanResponse(BaseModel):

@@ -1,4 +1,6 @@
 ﻿export type EmotionLevel = "Low" | "Mid" | "High";
+import type { ScheduleChatResult } from "./scheduleChat";
+
 export type AnalysisSource = "openai" | "rule_based";
 export type ScreenMode =
   | "chat"
@@ -182,7 +184,9 @@ export type AnalyzeEmotionResponse = {
 export type ChatApiResponse = {
   reply: string;
   state_summary: string;
-  analysis: AnalyzeEmotionResponse;
+  analysis: AnalyzeEmotionResponse | null;
+  analysis_status?: string;
+  schedule?: ScheduleChatResult | null;
   source: AnalysisSource;
   checkpoint_draft?: ProjectCheckpointDraft | null;
   conversation_id?: string | null;
@@ -321,6 +325,8 @@ export type ChatMessage = {
   reply?: string;
   stateSummary?: string;
   analysis?: AnalyzeEmotionResponse;
+  schedule?: ScheduleChatResult;
+  scheduleDismissed?: boolean;
   isLoading?: boolean;
   error?: string;
   showAdminView?: boolean;
@@ -337,6 +343,7 @@ export type ChatSession = {
   id: string;
   title: string;
   messages: ChatMessage[];
+  backendConversationId?: string;
   createdAt: string;
   updatedAt: string;
 };

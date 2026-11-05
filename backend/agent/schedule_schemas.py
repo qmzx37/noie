@@ -1,6 +1,6 @@
 """일정 생성 입력과 읽기 전용 응답 계약입니다."""
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any
 from uuid import UUID
 
@@ -15,6 +15,7 @@ class CreateScheduleArguments(BaseModel):
     title: str = Field(min_length=1, max_length=120)
     start_at: AwareDatetime
     end_at: AwareDatetime | None = None
+    location: str | None = Field(default=None, max_length=240)
 
     @field_validator("title")
     @classmethod
@@ -32,6 +33,37 @@ class CreateScheduleArguments(BaseModel):
         return self
 
 
+class UpdateScheduleArguments(CreateScheduleArguments):
+    """승인할 최종 필드 전체와 조회했던 Revision을 전달합니다."""
+
+    schedule_id: UUID
+    expected_revision: int = Field(ge=1)
+
+
+class CancelScheduleArguments(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    schedule_id: UUID
+    expected_revision: int = Field(ge=1)
+
+
+SCHEDULE_ARGUMENTS = {"create_schedule": CreateScheduleArguments,
+                      "update_schedule": UpdateScheduleArguments,
+                      "delete_schedule": CancelScheduleArguments}
+
+
+def validate_schedule_action(action_type, intent, mode, arguments, *, allow_unknown=False):
+    from agent.schedule_contract import SCHEDULE_ARGUMENTS as all_arguments
+    if intent in all_arguments:
+        if action_type != "schedule" or mode != "execute":
+            raise ValueError("Schedule changes require an execute plan")
+        if allow_unknown and arguments is None:
+            return
+        if type(arguments) is not all_arguments[intent]:
+            raise ValueError("Schedule target, revision or arguments are missing")
+    elif isinstance(arguments, tuple(all_arguments.values())):
+        raise ValueError("Schedule arguments require a Schedule Tool")
+
+
 class ScheduleResponse(BaseModel):
     """원문 대신 Message FK와 구조화된 일정을 반환합니다."""
 
@@ -45,7 +77,17 @@ class ScheduleResponse(BaseModel):
     title: str
     start_at: datetime
     end_at: datetime | None
+    location: str | None
+    status: str
+    revision: int
+    cancelled_at: datetime | None
     source: str
     metadata: dict[str, Any] = Field(validation_alias="metadata_")
     created_at: datetime
     updated_at: datetime
+
+    @field_validator("start_at", "end_at", "cancelled_at", "created_at", "updated_at", mode="before")
+    @classmethod
+    def utc_storage(cls, value):
+        # SQLite drops the offset; Schedule writers normalize all new values to UTC.
+        return value.replace(tzinfo=timezone.utc) if isinstance(value, datetime) and value.tzinfo is None else value

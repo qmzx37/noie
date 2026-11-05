@@ -18,7 +18,6 @@ from agent.recommendation_schemas import RecommendationContext, RecommendationAr
 from agent.recommendation_service import get_recommendation
 from agent.tool_gateway import create_tool_plan
 from agent.tool_schemas import GatewayAction, ToolPlanRequest
-from agent.schedule_schemas import CreateScheduleArguments
 from database import SessionLocal
 from account_write_guard import require_active_account_for_write
 from memory_retriever import retrieve_relevant_memories_safe
@@ -295,6 +294,8 @@ def _run_chat_agent_with_memory_policy(message_id, request_id=None, prepared_rou
         allowed_actions: list[GatewayAction] = []
         for action in routing.actions:
             verify_usage(session_factory=SessionLocal)
+            if action.type=='schedule':
+                continue  # Schedule chat mutations must use the bound Preview/Approval path.
             gateway_action = GatewayAction.model_validate(action.model_dump())
             gateway_action.action_id = _deterministic_action_id(
                 request_id,
@@ -316,14 +317,7 @@ def _run_chat_agent_with_memory_policy(message_id, request_id=None, prepared_rou
             and plan.implemented
             and not plan.requires_confirmation
         ]
-        # Schedule은 확인 대기 계획만 저장하고 자동 실행 목록에는 넣지 않습니다.
-        pending_schedules = [
-            plan for plan in gateway_result.plans
-            if plan.tool_name == "create_schedule" and plan.mode == "execute"
-            and plan.status == "pending_confirmation" and plan.requires_confirmation
-            and isinstance(plan.arguments, CreateScheduleArguments)
-        ]
-        if not executable_plans and not pending_schedules:
+        if not executable_plans:
             return
 
         if SessionLocal is None:
@@ -335,7 +329,7 @@ def _run_chat_agent_with_memory_policy(message_id, request_id=None, prepared_rou
                     user_id=user_id,
                     conversation_id=conversation_id,
                     message_id=message_id,
-                    plans=sorted(executable_plans + pending_schedules, key=lambda plan: plan.execution_order),
+                    plans=sorted(executable_plans, key=lambda plan: plan.execution_order),
                 ),
             )
 

@@ -22,7 +22,8 @@ PURGE_ORDER = (
     "memory_evidence", "memory_extractions", "object_mention_identity_links", "object_aliases",
     "object_identities", "object_mentions", "activities", "body_state_events", "cognitive_state_events",
     "daily_life_events", "dream_goals", "emotion_events", "place_events", "recommendations",
-    "relationship_events", "schedules", "chat_requests", "agent_actions", "messages",
+    "relationship_events", "schedule_series_mutations", "schedule_exceptions", "schedule_segments", "schedule_series",
+    "schedule_mutations", "schedules", "chat_requests", "agent_actions", "messages",
     "memories", "conversations", "admin_break_glass_sessions", "admin_grants",
     "auth_identities", "users",
 )
@@ -118,6 +119,9 @@ def _purge_targets(db, user_id):
     sessions = tables["admin_break_glass_sessions"]
     targets[sessions.name] = select(sessions.c.id).where(or_(
         sessions.c.admin_user_id == user_id, sessions.c.target_user_id == user_id)).correlate(None)
+    for name in ('schedule_segments','schedule_exceptions','schedule_series_mutations'):
+        table=tables[name]
+        targets[name]=select(table.c.id).where(table.c.series_id.in_(targets['schedule_series'])).correlate(None)
 
     def references_target(table, constraint):
         # A referenced owner column is not the parent's PK; match the whole FK first.

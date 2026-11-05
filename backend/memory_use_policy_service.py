@@ -481,6 +481,7 @@ def schedule_source_predicate(user_id, reference_time, purpose="RECOMMENDATION")
     source = select(Message.id).join(Conversation, Conversation.id == Message.conversation_id).join(
         User, User.id == Conversation.user_id).join(AgentAction, AgentAction.id == Schedule.agent_action_id).where(
         Schedule.user_id == user_id, Schedule.created_at <= reference_time,
+        Schedule.status == "active", Schedule.revision == 1,
         Message.id == Schedule.message_id, Message.role == "user", Message.user_id == user_id,
         Message.created_at <= reference_time, Conversation.user_id == user_id,
         Conversation.deleted_at.is_(None), User.deleted_at.is_(None),

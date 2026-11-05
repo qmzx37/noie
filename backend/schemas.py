@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Dict, Literal, Optional, TypedDict
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator, model_serializer
 
 
 # 감정축은 프로젝트 전체에서 항상 같은 8개를 사용합니다.
@@ -264,16 +264,35 @@ class ChatRequest(BaseModel):
     project_next_action: Optional[str] = None
     project_status: Optional[str] = None
     latest_checkpoint: Optional[ProjectCheckpointContext] = None
+    schedule: Optional["ScheduleChatInput"] = None
 
 
 class ChatResponse(BaseModel):
     reply: str
     state_summary: str
-    analysis: AnalyzeEmotionResponse
+    analysis: Optional[AnalyzeEmotionResponse]
     source: Literal["openai", "rule_based"]
     checkpoint_draft: Optional[ProjectCheckpointDraft] = None
     conversation_id: Optional[UUID] = None
     request_id: Optional[UUID] = None
+    schedule: Optional["ScheduleChatResult"] = None
+    analysis_status: Literal['COMPLETE','NOT_RUN'] = 'COMPLETE'
+
+    @model_validator(mode='after')
+    def validate_schedule_analysis(self):
+        if self.analysis is None and (self.schedule is None or self.analysis_status!='NOT_RUN'):
+            raise ValueError('Missing analysis requires an explicit Schedule NOT_RUN result')
+        if self.analysis is not None and self.analysis_status!='COMPLETE':
+            raise ValueError('Analysis status contradicts the supplied analysis')
+        return self
+
+    @model_serializer(mode='wrap')
+    def preserve_legacy_envelope(self,handler):
+        result=handler(self)
+        if self.schedule is None:
+            result.pop('schedule',None)
+            result.pop('analysis_status',None)
+        return result
 
 
 DailyTraceItemType = Literal[
@@ -308,6 +327,12 @@ class ExtractDailyTraceResponse(BaseModel):
     targetDate: Optional[str] = None
     targetYear: Optional[str] = None
     targetText: Optional[str] = None
+
+
+# Load Agent-linked types only after legacy analysis names are available.
+from agent.schedule_chat_schemas import ScheduleChatInput,ScheduleChatResult
+ChatRequest.model_rebuild()
+ChatResponse.model_rebuild()
 
 
 

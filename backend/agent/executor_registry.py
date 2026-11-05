@@ -94,6 +94,13 @@ register_executor("record_dream_goal", record_dream_goal_executor)
 from agent.create_schedule_executor import create_schedule_executor  # noqa: E402
 
 register_executor("create_schedule", create_schedule_executor)
+from agent.schedule_executor import update_schedule_executor, cancel_schedule_executor  # noqa: E402
+
+register_executor("update_schedule", update_schedule_executor)
+register_executor("delete_schedule", cancel_schedule_executor)
+from agent.schedule_series_executor import schedule_series_executor  # noqa: E402
+for _series_tool in ('create_schedule_series','update_schedule_series','cancel_schedule_series'):
+    register_executor(_series_tool,schedule_series_executor)
 from agent.record_place_event_executor import record_place_event_executor  # noqa: E402
 
 # Place도 공통 lease/retry/fencing 경로에서만 실행합니다.

@@ -205,6 +205,10 @@ def recover_chat_request(principal, request_id):
                         Conversation.id == record.conversation_id, Conversation.user_id == principal.user_id,
                         Conversation.deleted_at.is_(None)).with_for_update(read=True)) is None:
                     raise RecoveryRejected("Not found", 404)
+                original=db.get(Message,record.user_message_id,populate_existing=True)
+                from agent.chat_schedule_binding import KEY as SCHEDULE_KEY,recover_schedule_locked
+                if original is not None and SCHEDULE_KEY in original.metadata_:
+                    return recover_schedule_locked(db,owner,record,original)
                 if record.status == "completed":
                     assistant = db.get(Message, record.assistant_message_id, populate_existing=True)
                     if (assistant is None or assistant.role != "assistant" or assistant.user_id not in (None, owner)
@@ -213,6 +217,9 @@ def recover_chat_request(principal, request_id):
                         raise RecoveryRejected("UNKNOWN")
                     from agent.lv4.relationship_source import validate_semantic_audit
                     validate_semantic_audit(assistant.metadata_.get("recommendation_decision"))
+                    from agent.recommendation_service import verify_completed_sealed_chat
+                    verify_completed_sealed_chat(db,persistence.ChatPersistenceContext(owner,record.conversation_id,
+                        request_id,record.user_message_id),assistant,record.response)
                     return record.response
                 if (record.status != "failed" or record.expired_at is not None or not managed(record) or record.fence_epoch < 1
                         or record.fence_epoch >= 9223372036854775807 or record.assistant_message_id is not None

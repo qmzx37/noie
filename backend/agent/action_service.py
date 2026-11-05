@@ -64,6 +64,8 @@ def _validate_owner_context(db: Session, data: PersistActionPlanRequest) -> None
         require_active_account_for_write(db, data.user_id)
     except AccountWriteRejected as error:
         raise ActionValidationError("활성 사용자를 찾을 수 없습니다.") from error
+    from agent.schedule_chat_guard import guard_schedule_chat
+    guard_schedule_chat(db,data.user_id)
 
     if data.conversation_id is not None:
         conversation = db.scalar(
@@ -134,7 +136,8 @@ def _action_values(data: PersistActionPlanRequest, plan) -> dict:
     }
 
 
-def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_capability=None, _chat_binding=None, _chat_lease=None) -> list[AgentAction]:
+def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_capability=None, _chat_binding=None, _chat_lease=None,
+                       _schedule_preview=None, _schedule_preview_capability=None) -> list[AgentAction]:
     """한 Orchestrator 결과의 계획들을 한 transaction으로 저장하거나 재사용합니다."""
 
     try:
@@ -142,6 +145,8 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
         from chat_request_lifecycle import guard_request, managed
         from agent.recommendation_service import CHAT_DELIVERY_CAPABILITY
         def chat_write_guard():
+            from agent.schedule_chat_guard import guard_schedule_chat
+            guard_schedule_chat(db,data.user_id)
             if _chat_capability is CHAT_DELIVERY_CAPABILITY:
                 request = (_chat_binding or {}).get("request_id")
                 row = guard_request(db, data.user_id, data.conversation_id, data.message_id,
@@ -157,6 +162,13 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
         saved: list[AgentAction] = []
         for plan in sorted(data.plans, key=lambda item: item.execution_order):
             values = _action_values(data, plan)
+            if _schedule_preview is not None:
+                from agent.schedule_preview_service import PREVIEW_CAPABILITY
+                from agent.schedule_contract import SCHEDULE_ARGUMENTS
+                if (_schedule_preview_capability is not PREVIEW_CAPABILITY or len(data.plans)!=1
+                        or plan.tool_name not in SCHEDULE_ARGUMENTS or not plan.requires_confirmation):
+                    raise ActionValidationError('schedule_preview_capability_required')
+                values['metadata']['schedule_preview']=_schedule_preview
             if _chat_binding is not None:
                 from agent.recommendation_service import CHAT_DELIVERY_CAPABILITY
                 if (_chat_capability is not CHAT_DELIVERY_CAPABILITY or plan.tool_name != "suggest_recommendation"
@@ -188,10 +200,22 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
                 ):
                     raise ActionConflictError("action_id 또는 idempotency_key가 충돌합니다.")
             saved.append(row)
+            if _schedule_preview is not None and row.metadata_.get('schedule_preview')!=_schedule_preview:
+                raise ActionConflictError('schedule_preview_binding_changed')
             if _chat_binding is not None and (row.metadata_.get("chat_delivery") != _chat_binding
                     or row.arguments != values["arguments"] or row.conversation_id != data.conversation_id
                     or row.message_id != data.message_id):
                 raise ActionConflictError("chat_delivery_binding_changed")
+            from agent.schedule_contract import SCHEDULE_ARGUMENTS
+            if plan.tool_name in SCHEDULE_ARGUMENTS:
+                try:
+                    existing_arguments = SCHEDULE_ARGUMENTS[plan.tool_name].model_validate(row.arguments).model_dump(mode="json")
+                except ValueError:
+                    raise ActionConflictError("schedule_request_payload_changed") from None
+                if (existing_arguments != values["arguments"] or row.tool_name != plan.tool_name
+                        or row.mode != "execute" or not row.requires_confirmation
+                        or row.conversation_id != data.conversation_id or row.message_id != data.message_id):
+                    raise ActionConflictError("schedule_request_payload_changed")
         chat_write_guard()
         db.commit()
         for row in saved:
@@ -256,6 +280,8 @@ def _transition_confirmation(
     try:
         # 승인/거절도 User -> Action 순서를 지켜 purge와 잠금 순서가 뒤집히지 않습니다.
         require_active_account_for_write(db, data.user_id)
+        from agent.schedule_chat_guard import guard_schedule_chat
+        guard_schedule_chat(db,data.user_id)
         row = db.scalar(
             select(AgentAction)
             .where(AgentAction.action_id == action_id, AgentAction.user_id == data.user_id)
@@ -267,6 +293,19 @@ def _transition_confirmation(
             raise ActionConfirmationError
         if row.status != "pending_confirmation" or row.confirmation_status != "pending":
             raise ActionConflictError("현재 상태에서는 승인 또는 거절할 수 없습니다.")
+        if not reject:
+            binding=row.metadata_.get('schedule_preview')
+            if binding is not None:
+                import hmac
+                if (data.preview_digest is None or not isinstance(binding,dict)
+                        or not isinstance(binding.get('preview_digest'),str) or not hmac.compare_digest(
+                        data.preview_digest,binding['preview_digest'])):
+                    raise ActionConfirmationError('Schedule preview approval required')
+                from agent.schedule_preview_service import validate_bound_preview
+                try:validate_bound_preview(db,row)
+                except ValueError:raise ActionConflictError('schedule_preview_stale_or_invalid') from None
+            elif data.preview_digest is not None:
+                raise ActionConfirmationError('Action has no bound schedule preview')
 
         now = datetime.now(timezone.utc)
         if reject:
@@ -277,6 +316,7 @@ def _transition_confirmation(
             row.status = "ready"
             row.confirmation_status = "confirmed"
             row.confirmed_at = now
+        guard_schedule_chat(db,data.user_id)
         db.commit()
         db.refresh(row)
         return row

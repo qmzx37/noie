@@ -1447,6 +1447,10 @@ def chat(
         ) from error
 
     if persistence_start.cached_response is not None:
+        from agent.schedule_chat_service import validate_cached_schedule_turn,ScheduleChatRejected
+        try:validate_cached_schedule_turn(request,persistence_start.cached_response)
+        except ScheduleChatRejected:
+            raise HTTPException(status_code=409,detail="동일 요청의 일정 입력이 변경됐습니다. 새 요청 ID가 필요합니다.") from None
         return persistence_start.cached_response
 
     persistence_context = persistence_start.context
@@ -1475,7 +1479,43 @@ def chat(
             raise HTTPException(status_code=409, detail="요청 실행 권한을 확인할 수 없습니다.") from None
 
 
+def _schedule_chat_response(request,context):
+    """No model, private provider or unbound background Schedule action is used."""
+    from agent.schedule_chat_service import handle_schedule_chat,schedule_reply
+    from chat_persistence_service import SessionLocal as factory
+    from resource_budget import check_response_budget
+    try:
+        schedule=handle_schedule_chat(request,context,factory)
+        response=ChatResponse(reply=schedule_reply(schedule),state_summary="일정 전용 처리: 상태 분석 미실행",
+            analysis=None,analysis_status='NOT_RUN',source='rule_based',schedule=schedule,
+            conversation_id=context.conversation_id if context else None,request_id=request.request_id).model_dump(mode='json')
+        check_response_budget(response)
+        if context is not None:
+            from agent.chat_schedule_binding import enabled as schedule_h1_enabled,prepare_response,capture_schedule_seal
+            reading=(schedule.interpretation or {}).get('schedule_evidence')
+            if schedule_h1_enabled() and reading and reading.get('snapshot') and reading.get('status')=='READ_ONLY':
+                response=prepare_response(response)
+                check_response_budget(response)
+                receipt=capture_schedule_seal(factory,context,response)
+                complete_chat_request(context,response['reply'],'schedule',response,reject_unsafe_response=True,schedule_delivery=receipt)
+            else:
+                complete_chat_request(context,response['reply'],'schedule',response,reject_unsafe_response=True)
+        return response
+    except ChatLeaseLost:
+        raise
+    except PrivateModelAccessDenied:
+        raise
+    except Exception:
+        from agent.schedule_chat_service import schedule_failure_detail
+        detail=schedule_failure_detail(request,context,factory)
+        mark_chat_request_failed(context)
+        raise HTTPException(status_code=503,detail=detail) from None
+
+
 def _chat_with_memory_use_policy(request, background_tasks, principal, original_text, text, persistence_context):
+    from agent.schedule_chat_service import schedule_requested
+    if schedule_requested(original_text,request.schedule):
+        return _schedule_chat_response(request,persistence_context)
     relevant_memories = []
     if persistence_context and persistence_context.user_id:
         from memory_retriever import memory_selection_scope

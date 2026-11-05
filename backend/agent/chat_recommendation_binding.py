@@ -23,6 +23,8 @@ from resource_budget import (MAX_RESPONSE_BYTES, MAX_HISTORY_CONTEXT_BYTES, MAX_
 KEY = "chat_recovery"
 LEGACY_BINDING_VERSION = "chat-recovery-v1"
 SEMANTIC_BINDING_VERSION = "chat-recovery-rel-semantic-v1"
+SCHEDULE_BINDING_VERSION = "chat-recovery-schedule-v1"
+SCHEDULE_CONTEXT_BINDING_VERSION = "chat-recovery-schedule-context-v1"
 MAX_BINDING_BYTES = MAX_RESPONSE_BYTES + MAX_HISTORY_CONTEXT_BYTES
 MAX_ACTION_METADATA_BYTES = MAX_BINDING_BYTES + MAX_MODEL_INPUT_BYTES
 
@@ -35,6 +37,16 @@ def encoded(value):
 
 def digest(value):
     return sha256(encoded(value)).hexdigest()
+
+def read_h1_material(raw):
+    """도메인별 계약을 섞지 않는 명시적 버전 dispatch입니다."""
+    if isinstance(raw,dict) and raw.get('version')==SCHEDULE_CONTEXT_BINDING_VERSION:
+        from agent.chat_schedule_binding import ScheduleContextDeliverySeal
+        return ScheduleContextDeliverySeal.model_validate(raw)
+    if isinstance(raw,dict) and raw.get('version')==SCHEDULE_BINDING_VERSION:
+        from agent.chat_schedule_binding import ScheduleDeliverySeal
+        return ScheduleDeliverySeal.model_validate(raw)
+    return DeliveryBinding.model_validate(raw)
 
 
 class SourceBinding(BaseModel):

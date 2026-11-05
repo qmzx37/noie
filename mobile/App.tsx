@@ -1,5 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AuthGate } from "./src/features/auth/AuthGate";
+import { ScheduleCompletionError } from "./src/noie/scheduleCompletionError";
+import { ChatPermissionError } from "./src/noie/noieApi";
+import { scheduleTurn } from "./src/noie/scheduleChat";
+import type { ScheduleChatInput, SchedulePhase } from "./src/noie/scheduleChat";
 import {
   Alert,
   KeyboardAvoidingView,
@@ -882,8 +886,8 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     });
   };
 
-  const sendMessage = async () => {
-    const trimmedText = inputText.trim();
+  const sendMessage = async (scheduleOverride?: ScheduleChatInput, textOverride?: string) => {
+    const trimmedText = (textOverride ?? inputText).trim();
     if (!trimmedText || isSending || !activeSession) {
       return;
     }
@@ -921,25 +925,35 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
 
     const earlyScheduleRoute = findFutureOneTimeScheduleRoute(trimmedText);
 
-    if (shouldGenerateTitle) {
-      generateTitle(trimmedText).then((title) => {
-        updateSession(sessionId, (session) =>
-          session.title === "새 채팅"
-            ? { ...session, title, updatedAt: new Date().toISOString() }
-            : session
-        );
-      });
-    }
-
     try {
-      const [chatData, traceCandidate] = await Promise.all([
-        requestChatReply(trimmedText, activeSession.messages),
-        extractDailyTraceCandidate(trimmedText),
-      ]);
-      const saveDecision = chatData.analysis.save_decision;
+      const latest = [...activeSession.messages].reverse().find((message) => message.role === "assistant");
+      const schedule = scheduleOverride ?? (latest?.scheduleDismissed ? undefined : scheduleTurn(latest?.schedule, "ROUTE"));
+      const chatData = await requestChatReply(trimmedText, activeSession.messages, {
+        conversationId: activeSession.backendConversationId, schedule,
+      });
+      if (chatData.schedule || !chatData.analysis) {
+        updateSession(sessionId, (session) => ({
+          ...session,
+          backendConversationId: chatData.conversation_id ?? session.backendConversationId,
+          title: shouldGenerateTitle ? makeFallbackTitle(trimmedText) : session.title,
+          messages: session.messages.map((message) => message.id === assistantMessageId ? {
+            id: assistantMessageId, role: "assistant", text: chatData.reply, reply: chatData.reply,
+            stateSummary: chatData.state_summary, schedule: chatData.schedule ?? undefined, createdAt: message.createdAt,
+          } : message),
+          updatedAt: new Date().toISOString(),
+        }));
+        return;
+      }
+      if (shouldGenerateTitle) {
+        generateTitle(trimmedText).then((title) => updateSession(sessionId, (session) =>
+          session.title === "새 채팅" ? { ...session, title, updatedAt: new Date().toISOString() } : session));
+      }
+      const traceCandidate = await extractDailyTraceCandidate(trimmedText);
+      const analysis = chatData.analysis;
+      const saveDecision = analysis.save_decision;
       const localMemoryPolicy = classifyMemorySavePolicy(
         trimmedText,
-        chatData.analysis.user_view.emotion_axis,
+        analysis.user_view.emotion_axis,
         traceCandidate ?? undefined
       );
       const decisionMemoryPolicy = saveDecision
@@ -1078,8 +1092,8 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
                 reply: assistantReply,
                 stateSummary:
                   chatData.state_summary ||
-                  chatData.analysis.user_view.state_summary,
-                analysis: chatData.analysis,
+                  analysis.user_view.state_summary,
+                analysis,
                 dailyTraceCandidate: resolvedTraceCandidate ?? undefined,
                 dailyTraceStatus,
                 dailyTraceNotice,
@@ -1096,9 +1110,13 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
               }
             : message
         ),
+        backendConversationId: chatData.conversation_id ?? session.backendConversationId,
         updatedAt: new Date().toISOString(),
       }));
     } catch (error) {
+      const failureText = error instanceof ScheduleCompletionError || error instanceof ChatPermissionError
+        ? error.message
+        : "noie 응답 생성에 실패했습니다. 백엔드 서버를 확인해주세요.";
       updateSession(sessionId, (session) => ({
         ...session,
         messages: session.messages.map((message) =>
@@ -1106,8 +1124,8 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
             ? {
                 id: assistantMessageId,
                 role: "assistant",
-                text: "noie 응답 생성에 실패했습니다. 백엔드 서버를 확인해주세요.",
-                error: "noie 응답 생성에 실패했습니다. 백엔드 서버를 확인해주세요.",
+                text: failureText,
+                error: failureText,
                 createdAt: message.createdAt,
               }
             : message
@@ -1118,6 +1136,19 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
       setIsSending(false);
       scrollToBottom();
     }
+  };
+
+  const sendScheduleAction = (messageId: string, phase: SchedulePhase | "DISMISS", answers?: Record<string, unknown>) => {
+    if (!activeSession || isSending) return;
+    const latest = [...activeSession.messages].reverse().find((message) => message.role === "assistant");
+    if (latest?.id !== messageId || latest.scheduleDismissed) return;
+    if (phase === "DISMISS") {
+      updateSession(activeSession.id, (session) => ({ ...session, messages: session.messages.map((message) =>
+        message.id === messageId ? { ...message, scheduleDismissed: true } : message) }));
+      return;
+    }
+    const turn = scheduleTurn(latest.schedule, phase, answers);
+    if (turn) void sendMessage(turn, phase === "APPROVE" ? "검토한 일정 변경 승인" : phase === "SUBMIT" ? "일정 미리보기 확인" : "일정 대상과 범위 선택");
   };
 
   const sendProjectMessage = async (textOverride?: string) => {
@@ -1171,6 +1202,8 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
         previousMessages,
         activeProject
       );
+      if (!data.analysis) throw new Error("프로젝트 분석 정보를 확인할 수 없습니다.");
+      const projectAnalysis = data.analysis;
       setProjectMessages((currentMessages) =>
         currentMessages.map((message) =>
           message.id === assistantMessageId
@@ -1179,9 +1212,9 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
                 projectId,
                 role: "assistant",
                 content: data.reply,
-                emotionAdminView: flattenEmotionAdminView(data.analysis),
+                emotionAdminView: flattenEmotionAdminView(projectAnalysis),
                 stateSummary:
-                  data.state_summary || data.analysis.user_view.state_summary,
+                  data.state_summary || projectAnalysis.user_view.state_summary,
                 source: data.source,
                 createdAt: message.createdAt,
               }
@@ -1244,8 +1277,8 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     });
   };
 
-  const requestChatReply = async (text: string, messages: ChatMessage[]) => {
-    return requestNoieChatReply(text, toChatHistory(messages));
+  const requestChatReply = async (text: string, messages: ChatMessage[], options?: { conversationId?: string; schedule?: ScheduleChatInput }) => {
+    return requestNoieChatReply(text, toChatHistory(messages), options);
   };
 
   const extractDailyTraceCandidate = async (text: string) => {
@@ -3784,7 +3817,8 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
               isSending={isSending}
               scrollViewRef={scrollViewRef}
               onChangeInputText={setInputText}
-              onSendMessage={sendMessage}
+              onSendMessage={() => void sendMessage()}
+              onScheduleAction={sendScheduleAction}
               onToggleAdminView={toggleAdminView}
               onToggleSaveDecisionView={toggleSaveDecisionView}
               onConfirmDailyTrace={confirmDailyTrace}

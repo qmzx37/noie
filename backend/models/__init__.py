@@ -22,7 +22,8 @@ from models.memory_use_policy import MemoryUsePolicyEvent, MemoryUseDependency
 from models.memory_extraction import MemoryExtraction
 from models.message import Message
 from models.user import User
-from models.schedule import Schedule
+from models.schedule import Schedule, ScheduleMutation
+from models.schedule_series import ScheduleSeries, ScheduleSegment, ScheduleException, ScheduleSeriesMutation
 from models.place_event import PlaceEvent
 from models.body_state_event import BodyStateEvent
 # Alembic도 새 인지 모델을 동일한 metadata에서 확인합니다.
@@ -56,6 +57,8 @@ __all__ = [
     "Message",
     "User",
     "Schedule",
+    "ScheduleMutation",
+    "ScheduleSeries", "ScheduleSegment", "ScheduleException", "ScheduleSeriesMutation",
     "PlaceEvent",
     "BodyStateEvent",
     "CognitiveStateEvent",

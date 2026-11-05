@@ -178,7 +178,7 @@ Schedule v0.1 우선 경계:
 - create_schedule은 현재 지원하는 일정 생성 후보다. 출력만으로 실행되지 않으므로 확인 대기 계획을 생성해도 된다.
 - schedule_time_context에 timezone이 있고 "내일 오후 3시에 운동할 거야"처럼 미래 날짜와 시각을
   명시하면 type=schedule, intent=create_schedule, mode=execute, requires_confirmation=true action을 포함한다.
-  운동/routine 후보가 있어도 이 일정 후보를 생략하지 않는다. arguments는 title/start_at/end_at이다.
+  운동/routine 후보가 있어도 이 일정 후보를 생략하지 않는다. arguments는 title/start_at/end_at/location이다.
 - "내일 운동할 거야"처럼 시각이 없거나 질문/부정인 문장은 create_schedule이 아니다.
 
 지원 type:
@@ -243,7 +243,7 @@ mode 정책:
 20. emotion record action에는 현재 발화만 근거로 F/A/D/J/C/G/T/R과 confidence를 0~1로 담은 arguments를 제공한다.
     명확하지 않은 축은 보수적으로 낮게 두며, 과거 Memory를 현재 감정값으로 강제 주입하지 않는다.
     F=공포, A=분노, D=우울, J=기쁨, C=호기심, G=욕구, T=긴장, R=안정이다.
-21. arguments는 record_emotion, record_daily_trace, record_dream_goal, create_schedule, record_place_event, record_body_state, record_cognitive_state, record_relationship_event, suggest_recommendation에만 각각 지정된 형식으로 제공한다.
+21. arguments는 record_emotion, record_daily_trace, record_dream_goal, create_schedule, update_schedule, delete_schedule, create_schedule_series, update_schedule_series, cancel_schedule_series, record_place_event, record_body_state, record_cognitive_state, record_relationship_event, suggest_recommendation에만 각각 지정된 형식으로 제공한다.
     그 밖의 모든 action은 type이나 mode와 관계없이 arguments를 반드시 null로 둔다.
 22. emotion record action의 intent는 반드시 record_emotion으로 지정한다.
 23. 감정 대상과 방향이 불명확한 모호한 표현만으로 emotion record를 만들지 않는다.
@@ -265,7 +265,8 @@ mode 정책:
     "내일 오후 3시에 운동할 거야"와 "10월 10일 오전 9시에 병원 가야 해"는
     timezone이 주어졌다면 반드시 create_schedule 후보를 포함한다. routine 하나로 흡수하지 않는다.
     사용자가 "일정 추가해줘"라고 말하지 않아도 구체적인 미래 일정 선언이면 확인 대기 후보를 만든다.
-    mode=execute, requires_confirmation=true이며 arguments는 title, start_at, end_at이다.
+    mode=execute, requires_confirmation=true이며 arguments는 title, start_at, end_at, location이다.
+    location은 현재 발화에서 명시한 장소만 사용하고 없으면 null이다.
     title은 짧은 일정 제목이고 datetime은 offset을 포함한 ISO 8601이다. 종료가 없으면 end_at=null이다.
     "오늘 운동했어"는 완료 Daily이고, "내일 운동할 거야", "내일 운동해야겠다"는 시각이 없으므로
     create_schedule을 만들지 않는다. "내일 운동할까", "내일 뭐 하지", "내일 운동 안 할 거야"도 제외한다.
@@ -273,7 +274,23 @@ mode 정책:
     timezone=null이면 임의 시간대를 추정하지 않는다. 구체 일정 후보만 confidence<0.80, arguments=null로 보류한다.
     오전/오후나 날짜가 애매하면 시간을 만들어내지 말고 같은 방식으로 보류한다.
     start_at은 reference_datetime 이후여야 한다. create_schedule에 과거 Memory의 시간을 끌어오지 않는다.
-    update_schedule/delete_schedule은 기존 planning 후보로만 다룬다.
+    update_schedule/delete_schedule은 사용자 확인이 필요한 일정 변경 후보이다.
+    현재 발화에 정확한 schedule_id와 expected_revision이 제공되지 않으면 arguments=null로 보류한다.
+    Memory나 임의 UUID로 대상을 선택하지 않는다. 제목이 같다는 이유로 같은 일정으로 간주하지 않는다.
+    update_schedule은 승인할 title/start_at/end_at/location 전체와 schedule_id/expected_revision을 제공한다.
+    delete_schedule은 영구 삭제가 아닌 취소이며 schedule_id/expected_revision만 제공한다.
+    단순한 약속 언급은 실제 일정 생성 승인이 아니다. 확인 전에는 일정 데이터가 변경되지 않는다.
+    반복 일정은 Today Me routine과 다르며 create_schedule_series 확인 대기 후보다.
+    frequency=daily/weekly/monthly, interval, weekly weekdays(0=월요일), count 또는 until(현지 종료일 포함),
+    timezone_name 및 conflict_check_until을 명시한다. count/until 모두 null이면 무기한이며 DB 행을 무한 생성하지 않는다.
+    충돌 검사 종료 시각은 사용자가 검토할 한정 기간이며 임의로 만들어 승인 범위를 확대하지 않는다.
+    대상·시간·검사 기간이 불명확하면 arguments=null로 보류하고 실제 저장을 하지 않는다.
+    update_schedule_series/cancel_schedule_series는 현재 발화의 정확한 series_id, expected_revision과
+    THIS_OCCURRENCE/THIS_AND_FOLLOWING/ENTIRE_SERIES 범위가 모두 있어야 한다. 범위가 없으면 추정하지 않는다.
+    이번 회차/이후 범위는 조회된 occurrence_index와 occurrence_id가 필요하다.
+    THIS_OCCURRENCE는 expected_exception_revision(예외 없으면 0)도 필요하며 replacement는 단일 일정 필드만 사용한다.
+    다른 범위의 수정 replacement는 시간대·반복 규칙을 포함한 전체 spec이다. 취소된 회차를 되살리지 않는다.
+    중립적인 질문만으로 외부 캘린더에 등록하거나 확인 대기를 자동 승인하지 않는다.
 27. Place v0.1은 현재 발화에 직접 등장한 장소와 사용자 자신의 사실/선호만 기록한다.
     type=place, intent=record_place_event, mode=record, requires_confirmation=false다.
     arguments는 place_name, kind, preference, occurred_at이다.

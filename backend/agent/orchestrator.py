@@ -21,6 +21,7 @@ from agent.body_state_schemas import BODY_AXES
 from agent.cognitive_state_schemas import COGNITIVE_AXES
 from agent.recommendation_schemas import RecommendationContext
 from agent.relationship_schemas import RecordRelationshipArguments
+from agent.schedule_contract import SCHEDULE_ARGUMENTS
 from agent.relationship_event_service import validate_relationship_evidence
 from openai_analyzer import extract_output_text, print_openai_error
 
@@ -43,6 +44,45 @@ AGENT_TYPES = [
     "recommendation",
     "reflection",
 ]
+
+
+class ScheduleModelUnavailable(RuntimeError):
+    """Operational call failure; never a user-information question."""
+
+
+def orchestrate_schedule_preview(text,*,reference_time,timezone_name,client=None):
+    """현재 발화만 의미 후보로 해석하며, 일정 조회·승인·실행은 호출하지 않습니다."""
+    from agent.schedule_semantic_schemas import ScheduleSemanticEnvelope
+    from private_model_access import require_private_model_access,PrivateModelAccessDenied
+    owned=client is None
+    try:
+        try:
+            if owned:client=OpenAI(api_key=os.getenv('OPENAI_API_KEY',''),max_retries=0,timeout=60.0)
+            require_private_model_access()
+            response=create_model_response(client,model='gpt-6-luna',store=False,max_output_tokens=2048,reasoning_effort='low',
+                input=[{'role':'system','content':
+                    'Return schedule-semantic-v1 only. This is preview, NEVER execution or approval. '
+                    'Only current text is supplied: no stored Memory, State, Relationship or Schedule evidence. '
+                    'Extract literal Python character spans with exact text. Never invent IDs, revisions or resolved timestamps. '
+                    'Choose CREATE, READ, UPDATE, CANCEL only for explicit instructions; reports are MENTION. '
+                    'Unknown target/date/clock/meridiem/scope/conditions require CLARIFY with missing codes. '
+                    'Preserve all modifiers and conditions. Include every time phrase, the whole directive, title/target and scope. '
+                    'Use minimal noun title/target spans without particles, preserving meaningful words and explicit titles. '
+                    'Keep THIS_OCCURRENCE distinct from THIS_AND_FOLLOWING and ENTIRE_SERIES. '
+                    'Do not produce rationale, questions, private facts, approval or execution instructions.'},
+                    {'role':'user','content':json.dumps({'current_user_utterance':text,'reference_time':reference_time.isoformat(),
+                        'timezone_name':timezone_name},ensure_ascii=False)}],
+                text={'format':{'type':'json_schema','name':'noie_schedule_semantic_v1','strict':True,
+                    'schema':ScheduleSemanticEnvelope.model_json_schema()}})
+        except PrivateModelAccessDenied:raise
+        except Exception as error:
+            raise ScheduleModelUnavailable('schedule_model_unavailable') from error
+        if getattr(response,'status',None)!='completed':raise ValueError('schedule_model_incomplete')
+        return ScheduleSemanticEnvelope.model_validate_json(extract_output_text(response))
+    except (PrivateModelAccessDenied,ScheduleModelUnavailable):raise
+    except Exception:raise ValueError('schedule_semantic_unavailable') from None
+    finally:
+        if owned and client is not None:client.close()
 
 ORCHESTRATOR_OUTPUT_SCHEMA = {
     "type": "object",
@@ -115,17 +155,38 @@ ORCHESTRATOR_OUTPUT_SCHEMA = {
     "additionalProperties": False,
 }
 
-# OpenAI strict output에서도 세 필드를 모두 요구하고 선택적 종료는 null로 받습니다.
-ORCHESTRATOR_OUTPUT_SCHEMA["properties"]["actions"]["items"]["properties"]["arguments"]["anyOf"].insert(-1, {
-    "type": "object",
-    "properties": {
-        "title": {"type": "string", "minLength": 1, "maxLength": 120},
-        "start_at": {"type": "string", "format": "date-time"},
-        "end_at": {"anyOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]},
-    },
-    "required": ["title", "start_at", "end_at"],
-    "additionalProperties": False,
-})
+def _schedule_output_schema(model):
+    schema = model.model_json_schema()
+    definitions=schema.pop('$defs',{})
+    def inline(node):
+        if isinstance(node,dict):
+            if '$ref' in node:
+                return inline(deepcopy(definitions[node['$ref'].split('/')[-1]]))
+            return {key:inline(value) for key,value in node.items()}
+        if isinstance(node,list):return [inline(value) for value in node]
+        return node
+    schema=inline(schema)
+    def strict(node):
+        if isinstance(node, dict):
+            node.pop("default", None)
+            if node.get("format") == "uuid":
+                node.pop("format")
+                node["pattern"] = r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            if node.get("type") == "object":
+                node["required"] = list(node["properties"])
+                node["additionalProperties"] = False
+            for value in node.values():
+                strict(value)
+        elif isinstance(node, list):
+            for value in node:
+                strict(value)
+    strict(schema)
+    return schema
+
+
+for _schedule_model in SCHEDULE_ARGUMENTS.values():
+    ORCHESTRATOR_OUTPUT_SCHEMA["properties"]["actions"]["items"]["properties"]["arguments"]["anyOf"].insert(
+        -1, _schedule_output_schema(_schedule_model))
 
 
 # strict output의 선택 필드도 누락하지 않고 명시적 null로 받습니다.
@@ -339,7 +400,7 @@ def schedule_time_context(reference_time: datetime | None = None) -> dict:
     instant = reference_time or datetime.now(timezone.utc)
     if instant.tzinfo is None or instant.utcoffset() is None:
         raise ValueError("reference_time에는 timezone이 필요합니다.")
-    zone_name = os.getenv("NOIE_SCHEDULE_TIMEZONE", "").strip()
+    zone_name = os.getenv("NOIE_SCHEDULE_TIMEZONE", "Asia/Seoul").strip()
     if zone_name:
         try:
             zone = ZoneInfo(zone_name)
@@ -458,7 +519,7 @@ def orchestrate_with_openai(
         # 모델이 비지원 action에 다른 Tool의 arguments를 붙여도 실행 계약으로 전달하지 않습니다.
         # Place를 추가해도 Schedule/Emotion 등의 기존 인자 보존 정책은 유지합니다.
         # 새 인지 인자만 추가하며 기존 도메인 인자 보존 정책은 유지합니다.
-        argument_intents = {"record_emotion", "record_daily_trace", "record_dream_goal", "create_schedule", "record_place_event", "record_body_state", "record_cognitive_state", "record_relationship_event", "suggest_recommendation"}
+        argument_intents = {"record_emotion", "record_daily_trace", "record_dream_goal", *SCHEDULE_ARGUMENTS, "record_place_event", "record_body_state", "record_cognitive_state", "record_relationship_event", "suggest_recommendation"}
         for action in payload.get("actions", []):
             if action.get("intent") not in argument_intents:
                 action["arguments"] = None
