@@ -1,0 +1,1048 @@
+{
+  "status": "IMPLEMENTED_AND_RAM_VERIFIED_NOT_POSTGRESQL_OR_WHOLE_C",
+  "base_commit": "08190d1c03386655b330f48eb5bf21c1318e135b",
+  "C_implementation_ancestor": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+  "B_ancestor": "9d670b1dc69ac95ab9b2e484b5f93bfee9351e07",
+  "changed_product_and_test_hashes": {
+    "backend/account_lifecycle_service.py": "36b2f84c2d846ee0c87f5f3bc9c21c405349f80129bb3596a11fc5b48d070ff2",
+    "backend/agent/action_router.py": "fcf62574194a41c84458791b2233f7d33ea1074c8d43352fe41ca5e720889388",
+    "backend/agent/action_service.py": "a36f21aa17bb8a5d371767f7caae6b7c071a44f3f897824b456845b948466d3f",
+    "backend/agent/executor_registry.py": "3703e49f2455c563869fd5854ea1935c8d7d94627ee44ca037d8ad6a90fc002c",
+    "backend/agent/executor_service.py": "daa02c94bbca905f43658d6381b60d0570696a1379991f1aeda1c6a2297c49a4",
+    "backend/agent/tool_registry.py": "683b4b076641c49a67c86a02730363950b9b2bf58da65ef0dbecfa720f131e56",
+    "backend/agent/tool_schemas.py": "ea1b7b5fe970f924c3655d273df153e304a98bdc13af5d50e8df1e50e00bd358",
+    "backend/models/__init__.py": "1e97614cb860268423cf545b397e24828aa7dfa2ed998f3acf86fa3206551d3e",
+    "backend/models/agent_action.py": "bfb73dcb670127e2426a737040fb3a1faa16393cadef6b0a3ebd94bd8f4988c7",
+    "backend/models/daily_life_event.py": "c32c5eaaafe1ad5828f937f08b408b86bcd4db5c9f56d94dc6f5d9314d986fe5",
+    "backend/models/dream_goal.py": "cb07037899d040f9deb65cd7e8180947b2418b64d859a2aa73b16b1a6f76e2fb",
+    "backend/agent/goal_daily_link_executor.py": "60a7bad568f405820bff592d50365b2f6396c2a6542d5c9abb8fd3a20ca860a6",
+    "backend/agent/goal_daily_link_schemas.py": "3cb199e512357ee8f070baf456191091011997a1d74874655d7f5a0de6b03291",
+    "backend/agent/goal_daily_link_service.py": "16be68be11737e3f6b32e6f5b9470d157b21c976d29060f3c3499af693839f75",
+    "backend/models/goal_daily_link.py": "6c1ba694e1009500d8b6b8cdccaf6047f8b1822374e17399bd0e8fd85f0d778b",
+    "backend/migrations/versions/20261119_0031_goal_daily_links.py": "ebfdfc36f992a92c9db001299d3d2c17caae6995732c4737e07456fb314f02b1",
+    "backend/evals/c_goal_daily_links/run.py": "9441babb9443a87529f8fd717843461494963a56372d72a298f1302fd831d1e1",
+    "backend/evals/c_goal_daily_links/link_tests.py": "02d8954df7113e5d11f6c68723f635516dbfa9b93075444363f8bb25da0c06e3",
+    "backend/evals/c_goal_daily_links/schema_static.py": "def8c9cfc6951bf7b0786949d3ad45879d3cd92d0ae46a722e26ba33cd816aed"
+  },
+  "final_backend_python_file_count": 331,
+  "final_python_file_set_sha256": "c6048751a2487e6b4f00c444d1f2ceef7840ff3e27fa9b40da7e95b36519b3bb",
+  "all_final_python_files_verified_against_disk": true,
+  "final_results": [
+    {
+      "label": "final-links",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-goal-daily-links-foqqcndy",
+      "counts": {
+        "PASS": 44,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "hashes": {
+        "process.json": "8a92c74e325471fbcd1d98ef4e459f5a5304450af389e92be4ece3a8d266af05",
+        "stdout.txt": "22a1b818341c934aee89232dfa3c62883fb6e009c7c04e871503a41b59a33685",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/final-links.json": "b6070e00b86f86ce2e057afaf6deff93f5f033576f2dabd844e6b4f863cefa00"
+      },
+      "child_pid": 24316,
+      "child_exited": true,
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 44,
+        "paid_calls": 0,
+        "runner_retries": 0
+      }
+    },
+    {
+      "label": "final-affected-b-c",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-goal-daily-links-j7wwpjn2",
+      "counts": {
+        "PASS": 18,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "hashes": {
+        "process.json": "3734dcac55a8ab3b5d597dd509f4bc56300f1f4ce2a5e9b7e9d72c5fcac75179",
+        "stdout.txt": "cf89b311fe74fc29ebb46a82db17f34e748cce32534f58bf0c85a9de87cff982",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/final-affected-b-c.json": "23a1fa28da4fe5f725780eb2572a85bac3c849ca6e97798e3d0970f44226d89e"
+      },
+      "child_pid": 37672,
+      "child_exited": true,
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 18,
+        "paid_calls": 0,
+        "runner_retries": 0
+      }
+    }
+  ],
+  "final_unique_cases": 62,
+  "count_scope": "44_NEW_FOCUSED_41_RAM_FUNCTION_CONSTRAINT_PURGE_PLUS_3_STATIC_MOCK_AND_18_AFFECTED_REGRESSIONS_ACROSS_TWO_RUNS",
+  "cases": [
+    {
+      "case": "test_D01_missing_references_rejected_with_FK_enabled",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_D02_required_reference_nulls_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_D03_cross_owner_goal_FK_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_D04_cross_owner_daily_FK_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_D05_cross_owner_action_FK_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_D06_active_pair_and_create_action_unique",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_D07_lifecycle_basis_digest_constraints",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_D08_source_deletion_restricted_while_link_exists",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_D09_cross_owner_unlink_action_FK_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_D10_unlink_action_cannot_be_reused_across_links",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L01_owned_full_lifecycle_preserves_sources",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true,
+        "data_unchanged": true,
+        "query_only_restored": true
+      }
+    },
+    {
+      "case": "test_L02_no_confirmation_no_link",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L03_principal_required_before_any_query",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L04_foreign_targets_and_read_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L05_generic_gateway_cannot_prepare_link",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L06_same_request_replay_is_no_write",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L07_same_request_cannot_switch_targets_or_operation",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_L08_changed_message_before_prepare_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L09_changed_content_before_confirm_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L10_changed_content_after_confirm_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L11_source_drift_visible_without_query_writes",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_L12_unlink_replay_and_old_create_never_resurrect",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_L13_new_confirmation_relinks_as_new_generation",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_L14_same_pair_new_active_approval_conflicts",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_L15_pair_not_global_one_to_one",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L16_link_rollback_and_explicit_retry_preserve_seven_domains",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "precommit_faults": 1
+      }
+    },
+    {
+      "case": "test_L17_unlink_failure_preserves_active_relationship",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "precommit_faults": 1,
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_L18_failed_finalize_then_unlink_and_creator_retry",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_L19_nullable_source_link_has_no_invented_evidence",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_L20_completed_cache_corruption_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L21_record_link_tool_reclassification_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L22_anonymous_existing_action_routes_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L23_source_use_policy_revocation_redacts_read",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_L24_link_wrapper_cannot_execute_other_tools",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L25_malformed_preview_seal_rejected",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L26_exact_preview_digest_is_required",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L27_read_database_error_is_redacted",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_L28_new_duplicate_unlink_preserves_first_provenance",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_L29_failed_duplicate_approval_cannot_create_after_unlink",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_L30_unexecuted_old_approval_cannot_relink_after_cycle",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "reader_DML": 0,
+        "all_data_unchanged": true,
+        "FK_on_every_checkout": true
+      }
+    },
+    {
+      "case": "test_M01_migration_head_offline_DDL_matches_approved_shape",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {
+        "migration_execution": "OFFLINE_DDL_ONLY_NO_POSTGRESQL"
+      }
+    },
+    {
+      "case": "test_M02_account_purge_inventory_and_order",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_M03_downgrade_refuses_offline_and_populated_table",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_M04_account_purge_in_RAM_handles_new_owner_FKs",
+      "status": "PASS",
+      "execution": "final-links",
+      "observations": {}
+    },
+    {
+      "case": "test_G06_reuse_normal",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {}
+    },
+    {
+      "case": "test_D06_reuse_normal",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {}
+    },
+    {
+      "case": "test_G14_nullable",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {}
+    },
+    {
+      "case": "test_D14_nullable",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {}
+    },
+    {
+      "case": "test_G08_cache_result_id",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {}
+    },
+    {
+      "case": "test_D11_plan_payload",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {}
+    },
+    {
+      "case": "test_I01_owned_read_only_example",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {
+        "reader_DML": 0,
+        "data_unchanged": true,
+        "query_only_restored": true
+      }
+    },
+    {
+      "case": "test_I13_capability_and_registry_guards",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {
+        "reader_DML": 0,
+        "data_unchanged": true,
+        "query_only_restored": true
+      }
+    },
+    {
+      "case": "test_I16_c_failures_preserve_seven_domain_controls",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {
+        "domains": 7,
+        "precommit_fault_each": 1,
+        "explicit_retry_each": 1,
+        "old_rows_preserved": true,
+        "record_domains": [
+          "G",
+          "D"
+        ]
+      }
+    },
+    {
+      "case": "test_P01_goal_classification_binding",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {}
+    },
+    {
+      "case": "test_P02_daily_classification_binding",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {}
+    },
+    {
+      "case": "test_P24_normal_cache",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {
+        "dml": 0,
+        "executor_called": false,
+        "records": 2
+      }
+    },
+    {
+      "case": "test_L01_changed_tool_cannot_skip_registration_binding",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {}
+    },
+    {
+      "case": "test_B11_complete_owner",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {
+        "completed_cache": "REJECTED",
+        "repair": false,
+        "state_unchanged": true
+      }
+    },
+    {
+      "case": "test_C19_complete_normal",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {
+        "completed_cache": "VALID",
+        "executor_called": false,
+        "dml": 0
+      }
+    },
+    {
+      "case": "test_E18_complete_normal",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {
+        "completed_cache": "VALID",
+        "executor_called": false,
+        "dml": 0
+      }
+    },
+    {
+      "case": "test_R09_valid_batch_replay_read_only",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {
+        "replay": "VALID_CACHE",
+        "dml_count": 0,
+        "records": 2
+      }
+    },
+    {
+      "case": "test_01_create_pending_approval_and_replay",
+      "status": "PASS",
+      "execution": "final-affected-b-c",
+      "observations": {}
+    }
+  ],
+  "execution_history": [
+    {
+      "label": "initial",
+      "folder": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-goal-daily-links-za9slx7e",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 1,
+        "NOT_RUN": 32
+      },
+      "exit": 1,
+      "child_pid": 24584,
+      "child_exited": true,
+      "hashes": {
+        "process.json": "f44d547d50ee48c641286b60d6fd22225fd20e3cd924d5a0f65ea1ecce5ecd5b",
+        "stdout.txt": "8dfe3849abc50904888c8fa2ecb219af7499d71568e5eeddba9d20a9b3e2e1f3",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/initial.json": "20716a838dada43570ad65598f858274d6f117e04e40be1a692a6a59d462854b"
+      },
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 1,
+        "paid_calls": 0,
+        "runner_retries": 0
+      },
+      "failures": [
+        {
+          "case": "test_D01_missing_references_rejected_with_FK_enabled",
+          "status": "ERROR",
+          "seconds": 0.1224,
+          "observations": {},
+          "exception_type": "AttributeError",
+          "frames": [
+            {
+              "file": "case.py",
+              "function": "testPartExecutor",
+              "line": 58
+            },
+            {
+              "file": "case.py",
+              "function": "run",
+              "line": 669
+            },
+            {
+              "file": "case.py",
+              "function": "_callTestMethod",
+              "line": 615
+            },
+            {
+              "file": "link_tests.py",
+              "function": "test_D01_missing_references_rejected_with_FK_enabled",
+              "line": 359
+            },
+            {
+              "file": "link_tests.py",
+              "function": "raw_values",
+              "line": 107
+            },
+            {
+              "file": "link_tests.py",
+              "function": "prepare",
+              "line": 57
+            },
+            {
+              "file": "goal_daily_link_service.py",
+              "function": "preview_goal_daily_link",
+              "line": 139
+            },
+            {
+              "file": "goal_daily_link_service.py",
+              "function": "_pair",
+              "line": 108
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "message-binding-fixed",
+      "folder": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-goal-daily-links-auctpqnp",
+      "counts": {
+        "PASS": 23,
+        "FAIL": 0,
+        "ERROR": 1,
+        "NOT_RUN": 9
+      },
+      "exit": 1,
+      "child_pid": 14180,
+      "child_exited": true,
+      "hashes": {
+        "process.json": "510c7ef8e2aea6002adac0c39ab87b4f450d43d7452f2d4e532ec7a00f59669e",
+        "stdout.txt": "6ac95e8bba6735d7b92f81c31443e9c5d918773b9c62476a298ead6ad0c099c3",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/message-binding-fixed.json": "8268421b98a122bcaca9149cea18cf711a3aa3cc437035fb46a11225b0c2665d"
+      },
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 24,
+        "paid_calls": 0,
+        "runner_retries": 0
+      },
+      "failures": [
+        {
+          "case": "test_L16_link_rollback_and_explicit_retry_preserve_seven_domains",
+          "status": "ERROR",
+          "seconds": 0.2021,
+          "observations": {},
+          "exception_type": "TypeError",
+          "frames": [
+            {
+              "file": "case.py",
+              "function": "testPartExecutor",
+              "line": 58
+            },
+            {
+              "file": "case.py",
+              "function": "run",
+              "line": 669
+            },
+            {
+              "file": "case.py",
+              "function": "_callTestMethod",
+              "line": 615
+            },
+            {
+              "file": "link_tests.py",
+              "function": "test_L16_link_rollback_and_explicit_retry_preserve_seven_domains",
+              "line": 267
+            },
+            {
+              "file": "emotion_regression.py",
+              "function": "five_domain_request",
+              "line": 108
+            },
+            {
+              "file": "relationship_regression.py",
+              "function": "three_domain_request",
+              "line": 220
+            },
+            {
+              "file": "run_schedule_crud_tests.py",
+              "function": "create",
+              "line": 151
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "helper-binding-fixed",
+      "folder": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-goal-daily-links-0jcd001v",
+      "counts": {
+        "PASS": 33,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "exit": 0,
+      "child_pid": 15520,
+      "child_exited": true,
+      "hashes": {
+        "process.json": "c67c21b078f3527b262e12cfe39b2f723d0ae3760363472dc0c7aa4cd566a3ad",
+        "stdout.txt": "c7d85a2a2ae3643646320653917cc1554e5cfd7712f3484b20c7f8ee4a12bb44",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/helper-binding-fixed.json": "0502fc02e7302b2b69fd91b402c28e06ac45ef7937b72e38690707dd8695bcdb"
+      },
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 33,
+        "paid_calls": 0,
+        "runner_retries": 0
+      },
+      "failures": []
+    },
+    {
+      "label": "expanded-functional",
+      "folder": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-goal-daily-links-c8019ojd",
+      "counts": {
+        "PASS": 42,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "exit": 0,
+      "child_pid": 29740,
+      "child_exited": true,
+      "hashes": {
+        "process.json": "a304add36d4ab40cf71a7c2bffbb0e4fdc44f97b46a8273c7c947b75a295257f",
+        "stdout.txt": "2757e4fd70ec80cb20805d3df939b4b6dbe4b5a18c76bf72cb84a43c9799033e",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/expanded-functional.json": "fe83f3eefdd27f0d91c4f27ddb74a06df6e205adc87f31a9b54986360e57c457"
+      },
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 42,
+        "paid_calls": 0,
+        "runner_retries": 0
+      },
+      "failures": []
+    },
+    {
+      "label": "affected-b-c",
+      "folder": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-goal-daily-links-74voj8f8",
+      "counts": {
+        "PASS": 18,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "exit": 0,
+      "child_pid": 21180,
+      "child_exited": true,
+      "hashes": {
+        "process.json": "b556a083cd4bb491f0990efe66de5b5f104bd2e870803e1dc3809416abac276c",
+        "stdout.txt": "cf89b311fe74fc29ebb46a82db17f34e748cce32534f58bf0c85a9de87cff982",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/affected-b-c.json": "03881b1ef7ce64e9564591fc3c930d8ad42294293e54da1aca8f1a788daaebf1"
+      },
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 18,
+        "paid_calls": 0,
+        "runner_retries": 0
+      },
+      "failures": []
+    },
+    {
+      "label": "stale-approval-red",
+      "folder": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-goal-daily-links-vl64db2h",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "exit": 1,
+      "child_pid": 7716,
+      "child_exited": true,
+      "hashes": {
+        "process.json": "6ef016d9e92473e2f5437210776066c81ebc191a1927d5b8efd6a85725ef44bc",
+        "stdout.txt": "972e0de65e24940b521287ad708029f4a8878945a9458b8d44bd75e8624a3b25",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/stale-approval-red.json": "ac4dded890e53c7341c4aea677f6be66ffffec826874082b192e23f1ab44c461"
+      },
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 1,
+        "paid_calls": 0,
+        "runner_retries": 0
+      },
+      "failures": [
+        {
+          "case": "test_L29_failed_duplicate_approval_cannot_create_after_unlink",
+          "status": "FAIL",
+          "seconds": 0.2314,
+          "observations": {},
+          "exception_type": "AssertionError",
+          "frames": [
+            {
+              "file": "case.py",
+              "function": "testPartExecutor",
+              "line": 58
+            },
+            {
+              "file": "case.py",
+              "function": "run",
+              "line": 669
+            },
+            {
+              "file": "case.py",
+              "function": "_callTestMethod",
+              "line": 615
+            },
+            {
+              "file": "link_tests.py",
+              "function": "test_L29_failed_duplicate_approval_cannot_create_after_unlink",
+              "line": 408
+            },
+            {
+              "file": "case.py",
+              "function": "assertEqual",
+              "line": 925
+            },
+            {
+              "file": "case.py",
+              "function": "assertMultiLineEqual",
+              "line": 1291
+            },
+            {
+              "file": "case.py",
+              "function": "fail",
+              "line": 750
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "generation-fixed",
+      "folder": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-goal-daily-links-lco1d1k1",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "exit": 0,
+      "child_pid": 31256,
+      "child_exited": true,
+      "hashes": {
+        "process.json": "a7bbaebcf3130f520ebc27586ebbe8fdb0420af4552afc5b16f88f35028c36db",
+        "stdout.txt": "df2f016b4556de087f3df4a14b04afc430b5e26d6c826b68820115522a572ff2",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/generation-fixed.json": "44599d2c8061ebf07c7d3a1711e7623a07db89eb3aad1e223a229cb2e5360204"
+      },
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 2,
+        "paid_calls": 0,
+        "runner_retries": 0
+      },
+      "failures": []
+    },
+    {
+      "label": "final-links",
+      "folder": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-goal-daily-links-foqqcndy",
+      "counts": {
+        "PASS": 44,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "exit": 0,
+      "child_pid": 24316,
+      "child_exited": true,
+      "hashes": {
+        "process.json": "8a92c74e325471fbcd1d98ef4e459f5a5304450af389e92be4ece3a8d266af05",
+        "stdout.txt": "22a1b818341c934aee89232dfa3c62883fb6e009c7c04e871503a41b59a33685",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/final-links.json": "b6070e00b86f86ce2e057afaf6deff93f5f033576f2dabd844e6b4f863cefa00"
+      },
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 44,
+        "paid_calls": 0,
+        "runner_retries": 0
+      },
+      "failures": []
+    },
+    {
+      "label": "final-affected-b-c",
+      "folder": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-goal-daily-links-j7wwpjn2",
+      "counts": {
+        "PASS": 18,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "exit": 0,
+      "child_pid": 37672,
+      "child_exited": true,
+      "hashes": {
+        "process.json": "3734dcac55a8ab3b5d597dd509f4bc56300f1f4ce2a5e9b7e9d72c5fcac75179",
+        "stdout.txt": "cf89b311fe74fc29ebb46a82db17f34e748cce32534f58bf0c85a9de87cff982",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/final-affected-b-c.json": "23a1fa28da4fe5f725780eb2572a85bac3c849ca6e97798e3d0970f44226d89e"
+      },
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 18,
+        "paid_calls": 0,
+        "runner_retries": 0
+      },
+      "failures": []
+    }
+  ],
+  "history_scope": "INTERMEDIATE_PASSES_AND_TARGETED_RECHECKS_EXCLUDED_FROM_FINAL_UNIQUE_COUNTS",
+  "issues_fixed": [
+    {
+      "run": "initial",
+      "kind": "INTRODUCED_IMPLEMENTATION_ATTRIBUTE_ERROR",
+      "cause": "Message has created_at, not updated_at",
+      "fix": "actual created_at plus content hash; no invented column"
+    },
+    {
+      "run": "message-binding-fixed",
+      "kind": "NEW_TEST_BINDING_ERROR",
+      "cause": "approve helper shadowed existing Schedule fixture",
+      "fix": "new approve_link/execute_link names; original fixtures/assertions unchanged"
+    },
+    {
+      "run": "stale-approval-red",
+      "kind": "REPRODUCED_FUNCTIONAL_DEFECT",
+      "cause": "failed/unexecuted old duplicate approval could create after another link was unlinked",
+      "fix": "bind actual pair-generation aggregate in approval digest; validate before domain commit"
+    }
+  ],
+  "schema": {
+    "new_tables": [
+      "goal_daily_links"
+    ],
+    "owner_uniques": [
+      "dream_goals(user_id,id)",
+      "daily_life_events(user_id,id)",
+      "agent_actions(user_id,id)"
+    ],
+    "owner_FKs": [
+      "user_id -> users.id",
+      "user_id,goal_id -> dream_goals.user_id,id",
+      "user_id,daily_life_event_id -> daily_life_events.user_id,id",
+      "user_id,create_action_id -> agent_actions.user_id,id",
+      "user_id,unlink_action_id -> agent_actions.user_id,id"
+    ],
+    "indexes": [
+      "uq_gdl_active_pair(user_id,goal_id,daily_life_event_id) WHERE status=active"
+    ],
+    "migration": "20261119_0031",
+    "down_revision": "20261102_0030",
+    "actual_migration_execution": false,
+    "sqlite_digest_check": "length=64 AND NOT GLOB invalid lower-hex characters; same shape, not PostgreSQL regex execution",
+    "static_result": {
+      "status": "PASS",
+      "scope": "UNADAPTED_MODEL_AND_MIGRATION_POSTGRESQL_DDL_STATIC_ONLY",
+      "new_tables": 1,
+      "owner_unique_constraints": 3,
+      "owner_FKs": 5,
+      "exact_approved_columns_types_nullability": true,
+      "postgres_DDL_sha256": "21cf0e29a052c2e13ce792e0891f4d7ad5e48073ea33cb1cd34d0a0f09d8448d",
+      "actual_postgresql_execution": "NOT_RUN",
+      "attempts": {
+        "network": 0,
+        "process": 0,
+        "database": 0,
+        "environment_file": 0
+      }
+    },
+    "static_result_sha256": "bd9094ea557d0af52874ee06419b486232f3a867abc54037fea25ee25d11bcc5"
+  },
+  "preservation": "NO_EDITS_TO_PRIOR_WORKTREES_OR_EVIDENCE_OLD_ASSERTION_AND_FIXTURE_FILES_BYTE_IDENTICAL",
+  "old_evidence": "C73_THREE_RUNS_C_PORT24_AND_DRAFT12_REUSED_NOT_ADDED_OR_RERUN",
+  "database_scope": "ACTUAL_RAM_SQLITE_WITH_FK_ON_EVERY_CHECKOUT_NOT_ZERO_DB_USAGE",
+  "final_RAM_connections": 62,
+  "PostgreSQL_Native": "NOT_RUN",
+  "operational_DB_calls": 0,
+  "real_HTTP_browser_iPhone": "NOT_RUN",
+  "independent_type_checker": "NOT_RUN",
+  "limitations": [
+    "domain commit precedes Action finalize: retained rows are explicitly reusable, never implicitly resurrected",
+    "source content/current row timestamps are not a tamper-proof mutation history; Message has no updated_at",
+    "PostgreSQL row locks, concurrency, migration application, SQLSTATE constraints and uncertain COMMIT NOT_RUN",
+    "pair-history aggregate correctness assumes supported no-delete/no-reactivate lifecycle; no arbitrary direct-SQL guarantee"
+  ],
+  "gates": {
+    "Frozen7": "7_NOT_RUN",
+    "N12": "HOLD",
+    "B7": "HOLD",
+    "Release": "BLOCKED",
+    "C_whole": "NOT_DECLARED_COMPLETE"
+  }
+}

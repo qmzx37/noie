@@ -137,7 +137,8 @@ def _action_values(data: PersistActionPlanRequest, plan) -> dict:
 
 
 def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_capability=None, _chat_binding=None, _chat_lease=None,
-                       _schedule_preview=None, _schedule_preview_capability=None) -> list[AgentAction]:
+                       _schedule_preview=None, _schedule_preview_capability=None,
+                       _goal_daily_preview=None, _goal_daily_capability=None) -> list[AgentAction]:
     """한 Orchestrator 결과의 계획들을 한 transaction으로 저장하거나 재사용합니다."""
 
     try:
@@ -162,6 +163,14 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
         saved: list[AgentAction] = []
         for plan in sorted(data.plans, key=lambda item: item.execution_order):
             values = _action_values(data, plan)
+            from agent.goal_daily_link_service import LINK_ARGUMENTS, PREVIEW_KEY, PREVIEW_CAPABILITY as LINK_CAPABILITY, is_link_operation
+            if plan.tool_name in LINK_ARGUMENTS:
+                if (_goal_daily_capability is not LINK_CAPABILITY or _goal_daily_preview is None
+                        or len(data.plans) != 1 or _schedule_preview is not None or _chat_binding is not None):
+                    raise ActionValidationError('goal_daily_preparation_required')
+                values['metadata'][PREVIEW_KEY] = _goal_daily_preview
+            elif _goal_daily_preview is not None:
+                raise ActionValidationError('goal_daily_tool_required')
             if _schedule_preview is not None:
                 from agent.schedule_preview_service import PREVIEW_CAPABILITY
                 from agent.schedule_contract import SCHEDULE_ARGUMENTS
@@ -208,7 +217,15 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
                 raise ActionConflictError("chat_delivery_binding_changed")
             from agent.schedule_contract import SCHEDULE_ARGUMENTS
             from agent.declared_record_binding import is_declared_record, validate_declared_plan_reuse, validate_declared_record
-            if is_declared_record(plan) or is_declared_record(row):
+            if is_link_operation(plan) or is_link_operation(row):
+                from agent.goal_daily_link_service import validate_plan_reuse
+                try:
+                    if row.metadata_.get(PREVIEW_KEY) != _goal_daily_preview:
+                        raise ValueError('goal_daily_binding_changed')
+                    validate_plan_reuse(db, row, values)
+                except (ValueError, TypeError, KeyError):
+                    raise ActionConflictError('goal_daily_request_binding_changed') from None
+            elif is_declared_record(plan) or is_declared_record(row):
                 try:
                     validate_declared_plan_reuse(row, values)
                     if row.status == 'completed':
@@ -317,6 +334,15 @@ def _transition_confirmation(
         if row.status != "pending_confirmation" or row.confirmation_status != "pending":
             raise ActionConflictError("현재 상태에서는 승인 또는 거절할 수 없습니다.")
         if not reject:
+            from agent.goal_daily_link_service import is_link_operation, validate_operation
+            if is_link_operation(row):
+                import hmac
+                try:
+                    args = validate_operation(db, row, fresh=True)
+                    if data.preview_digest is None or not hmac.compare_digest(data.preview_digest, args.evidence_digest):
+                        raise ActionConfirmationError('Goal/Daily preview approval required')
+                except (ValueError, TypeError, KeyError):
+                    raise ActionConflictError('goal_daily_reconfirm_required') from None
             binding=row.metadata_.get('schedule_preview')
             if binding is not None:
                 import hmac
@@ -327,8 +353,15 @@ def _transition_confirmation(
                 from agent.schedule_preview_service import validate_bound_preview
                 try:validate_bound_preview(db,row)
                 except ValueError:raise ActionConflictError('schedule_preview_stale_or_invalid') from None
-            elif data.preview_digest is not None:
+            elif data.preview_digest is not None and not is_link_operation(row):
                 raise ActionConfirmationError('Action has no bound schedule preview')
+
+        from agent.goal_daily_link_service import is_link_operation, validate_operation
+        if is_link_operation(row):
+            try:
+                validate_operation(db, row)
+            except (ValueError, TypeError, KeyError):
+                raise ActionConflictError('goal_daily_binding_invalid') from None
 
         now = datetime.now(timezone.utc)
         if reject:

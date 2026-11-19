@@ -14,6 +14,7 @@ from models.common import TimestampMixin
 class DreamGoal(TimestampMixin, Base):
     __tablename__ = "dream_goals"
     __table_args__ = (
+        UniqueConstraint('user_id', 'id', name='uq_dream_goals_user_id_id'),
         UniqueConstraint("agent_action_id", name="uq_dream_goals_agent_action_id"),
         CheckConstraint("kind IN ('dream', 'goal')", name="ck_dream_goals_kind"),
         Index("ix_dream_goals_user_id_created_at", "user_id", "created_at"),

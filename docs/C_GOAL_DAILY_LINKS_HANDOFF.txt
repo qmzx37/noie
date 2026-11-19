@@ -1,0 +1,107 @@
+NOIE C - explicit Goal/Daily links, isolated implementation
+Base plan commit: 08190d1c03386655b330f48eb5bf21c1318e135b
+C ancestor: c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf
+Status: IMPLEMENTED / RAM VERIFIED. PostgreSQL Native NOT_RUN; whole C NOT_COMPLETE.
+
+Schema and migration
+- Exactly one new table: goal_daily_links. Columns/types/nullability and PostgreSQL
+  FK/check/index graph match the approved draft. No source-data backfill/conversion.
+- UNIQUE(user_id,id) added to dream_goals, daily_life_events and agent_actions.
+- Composite FKs: (user_id,goal_id) -> dream_goals(user_id,id);
+  (user_id,daily_life_event_id) -> daily_life_events(user_id,id);
+  (user_id,create_action_id)/(user_id,unlink_action_id) -> agent_actions(user_id,id).
+  Separate user_id -> users.id; all five ON DELETE RESTRICT, no ON UPDATE cascade.
+- Required target/owner/create references NOT NULL. Only unlink Action/time nullable,
+  and the lifecycle CHECK requires both for unlinked and neither for active.
+- UNIQUE create/unlink Action references and a partial UNIQUE active owner/pair index.
+  No global per-Goal/per-Daily limit. Re-link creates a new row; old row stays terminal.
+- Migration 20261119_0031 follows actual isolated head 20261102_0030. Source file and
+  offline PostgreSQL DDL verified, NOT applied to any PostgreSQL/existing database.
+- RAM SQLite uses the real FK/unique/lifecycle constraints, with an explicit equivalent
+  lowercase-hex digest CHECK instead of PostgreSQL's regex operator. Native regex,
+  locking/concurrency/SQLSTATE behavior is not proved by SQLite.
+- Added owner unique constraints require indexes/scans/locks on existing tables when
+  eventually applied; review scale and deployment coordination before authorization.
+- Downgrade rejects offline mode or a populated link table, preventing silent loss
+  of confirmation/unlink history. An approved empty-table downgrade drops link index/
+  table first, then the three owner unique constraints. No old Migration was edited.
+
+Internal usage; no public route added
+Use an AuthPrincipal already verified by the existing authentication boundary, and
+the application's existing session factory. Synthetic Principals are test-only.
+1. preview_goal_daily_link(factory, principal, goal_id, daily_id): bounded identifying
+   record contents/IDs, actual nullable source status and evidence_digest.
+2. prepare_goal_daily_link(db, principal, request_uuid, goal_id, daily_id, digest):
+   fresh validation, one Gateway pending-confirmation Action with server-only seal.
+3. confirm_goal_daily_operation(db, principal, action_id, confirmation_id, digest):
+   existing confirm_action with exact Tool-scoped preview validation, not auto-approval.
+4. execute_goal_daily_operation(principal, action_id): only these link/unlink Tools;
+   existing lease/Executor/finalization path. Unrelated Action IDs cannot execute here.
+5. get_goal_daily_link(factory, principal, link_id): authoritative current lifecycle
+   and MATCHED/CHANGED/UNVERIFIABLE/RESTRICTED/UNAVAILABLE evidence status, no DML.
+6. preview_goal_daily_unlink -> prepare_goal_daily_unlink -> same confirm/execute:
+   exact relation/target IDs, no disclosure of restricted content, originals unchanged.
+New request UUID is mandatory for a fresh re-link confirmation. Same request with
+different IDs/payload/operation fails; exact prepare/execute replay is no-write.
+Replayed confirmation itself retains the existing confirmation-state conflict rule.
+
+Safety and semantics
+- Explicit owner selection only, no generic Gateway persistence without the private
+  preparation capability. Existing Action API routes propagate Principal; even legacy
+  Auth-OFF cannot anonymously read/confirm/reject/execute these new operation Actions.
+- Shared Action dispatch validates BOTH stored/requested classifications before old
+  Record guards. Schedule preview checks, Receipt/Recovery and old Tool policy remain.
+- Existing B/C test/Fixture files are byte-identical. No new Agent or LLM schema/prompt.
+- Pending Action metadata holds only bounded approval hashes, not the permanent relation.
+  Evidence digest binds actual source values plus a pair-generation aggregate. Retained
+  total/unlinked counts change on every supported lifecycle generation, blocking old
+  failed/unexecuted approvals after a different link/unlink cycle. No new DB column.
+- Exclusive User lock is acquired FIRST, with existing lifecycle lock timeout, before
+  the account FOR SHARE guard and source/Action locks. PostgreSQL interleavings still
+  need Native verification. The old FOR SHARE guard alone does not serialize creates.
+- Message has created_at, NOT updated_at. Bind actual created_at/content hash; do not
+  fabricate a revision. Goal/Daily/Action use real updated_at fields. Arbitrary SQL
+  tampering/restored content is not a tamper-proof historical revision guarantee.
+- Source policy/ownership rechecked; nullable source remains supported, never invented.
+  User reports/plans/wishes are not externally verified facts. Progress/completion null.
+- Query never updates/unlinks/repairs a relationship when source evidence changes.
+- Creation result is a HISTORICAL receipt containing link_id, not current-active state;
+  always read the relation for current lifecycle. Completed replay cannot reactivate.
+- Existing domain commit -> Action finalize split is retained. A precommit failure
+  rolls back all relationship changes. A later finalize failure can leave the complete
+  committed relation with a failed Action; explicit retry reuses it, including after
+  unlink, and never recreates/reactivates it. This is not end-to-end uncertain COMMIT
+  or server-outage recovery. No automatic recovery/retries were enabled.
+- Account purge inventory/order includes links before Goal/Daily/Action. Explicit unlink
+  preserves sources; full synthetic account purge is a separate existing policy tested.
+
+Verification and reuse
+- final-links: 44 PASS (41 RAM function/constraint/purge cases and three static/Mock
+  migration/inventory checks). final-affected-b-c: 18 PASS on the SAME final Python hashes.
+  62 distinct cases across TWO executions, not one 62-PASS suite. Not added to old C73,
+  prior port24, old proposal12, B Native32 or earlier/intermediate passes.
+- Initial AttributeError (nonexistent Message.updated_at), test helper name collision
+  and one reproduced stale-approval FAIL are preserved in original new run folders.
+  Fixed locally; Assertions/Guards were not weakened. See C_GOAL_DAILY_LINKS_EVIDENCE.json.
+- FK enabled and asserted on every test checkout; actual wrong owner/missing reference/
+  NULL/duplicate inserts and source deletion fail in RAM. Reader DML=0 and fingerprints
+  unchanged; nullable source, failed commit/finalize, revocation and seven-domain data
+  preservation included. Actual RAM DB usage: yes; final two runs use 62 RAM connections.
+- Isolated fresh-model static process validates PostgreSQL types/nullability, FK graph,
+  owner uniques and offline Migration SQL without the SQLite Fixture type adapters.
+- 331 Python files compile; separate mypy/pyright NOT_RUN. Network/paid/operational DB
+  attempts zero. No PostgreSQL/real HTTP/browser/iPhone, install, LAN opening or deploy.
+- Reusable free test command from this worktree, using the existing test environment:
+  & 'C:\Users\qmzx3\AppData\Local\Temp\noie-b5-action-status-ux-20261115-1\.venv\Scripts\python.exe' -I -u -B backend/evals/c_goal_daily_links/run.py --label your-unique-label
+  Optional exact case names select focused tests. One sanitized bounded child, retries0,
+  new OS Temp outputs only. schema_static.py independently checks unadapted PG DDL.
+
+Next approved work, not run here
+Use a NEW synthetic PostgreSQL DB for actual 0031 upgrade/empty downgrade and retained-
+data downgrade refusal; FK/NOT NULL/unique/CHECK SQLSTATE checks; competing same-pair
+creates; preview-confirm-commit source changes; unlink/relink/stale-approved retries;
+rollback/finalize fault paths and purge with the new composite FKs. Verify owner lock
+ordering against existing source writers and policy updates. Review aggregate-query
+performance at scale; no unapproved global relationship limit was added.
+No production migration/deployment. Frozen7 seven NOT_RUN / N12 HOLD / B-7 HOLD /
+Release BLOCKED; whole B/C and A/B/C/D completion are not declared by this change.

@@ -19,6 +19,7 @@ class AgentAction(TimestampMixin, Base):
 
     __tablename__ = "agent_actions"
     __table_args__ = (
+        UniqueConstraint('user_id', 'id', name='uq_agent_actions_user_id_id'),
         UniqueConstraint("action_id", name="uq_agent_actions_action_id"),
         UniqueConstraint("idempotency_key", name="uq_agent_actions_idempotency_key"),
         UniqueConstraint("confirmation_id", name="uq_agent_actions_confirmation_id"),

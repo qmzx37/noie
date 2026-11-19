@@ -40,6 +40,13 @@ from agent.executor_service import (
 router = APIRouter(tags=["agent-actions"])
 
 
+def _protect_goal_daily_read(principal, rows):
+    from agent.goal_daily_link_service import is_link_operation, require_principal
+    for row in rows:
+        if is_link_operation(row):
+            require_principal(principal, row.user_id)
+
+
 def _translate(error: Exception) -> HTTPException:
     if isinstance(error, ActionNotFoundError):
         return HTTPException(status_code=404, detail="요청한 action을 찾을 수 없습니다.")
@@ -71,7 +78,9 @@ def get_action_by_id(action_id: UUID, user_id: UUID = Query(),
                      db: Session = Depends(get_db)):
     try:
         # 다른 사용자 action은 기존 SQL 소유권 필터가 동일한 404로 차단합니다.
-        return get_action(db, action_id, require_matching_user_id(principal, user_id))
+        row = get_action(db, action_id, require_matching_user_id(principal, user_id))
+        _protect_goal_daily_read(principal, [row])
+        return row
     except (ActionNotFoundError, ActionDatabaseError) as error:
         raise _translate(error) from error
 
@@ -84,7 +93,9 @@ def post_confirm_action(action_id: UUID, data: ConfirmationRequest,
         # 인증된 Principal만 자신의 저장된 Action을 승인할 수 있습니다.
         owner = require_matching_user_id(principal, data.user_id)
         owned_data = data if principal is None else data.model_copy(update={"user_id": owner})
-        return confirm_action(db, action_id, owned_data)
+        from agent.goal_daily_link_service import operation_principal
+        with operation_principal(principal):
+            return confirm_action(db, action_id, owned_data)
     except (ActionNotFoundError, ActionConflictError, ActionConfirmationError, ActionDatabaseError) as error:
         raise _translate(error) from error
 
@@ -97,7 +108,9 @@ def post_reject_action(action_id: UUID, data: ConfirmationRequest,
         # confirmation_id를 알아도 다른 사용자 Action에는 상태 변경을 할 수 없습니다.
         owner = require_matching_user_id(principal, data.user_id)
         owned_data = data if principal is None else data.model_copy(update={"user_id": owner})
-        return reject_action(db, action_id, owned_data)
+        from agent.goal_daily_link_service import operation_principal
+        with operation_principal(principal):
+            return reject_action(db, action_id, owned_data)
     except (ActionNotFoundError, ActionConflictError, ActionConfirmationError, ActionDatabaseError) as error:
         raise _translate(error) from error
 
@@ -108,7 +121,9 @@ def get_user_agent_actions(user_id: UUID,
                            db: Session = Depends(get_db)):
     try:
         # Auth OFF는 기존 path UUID, Auth ON은 Principal UUID로만 목록을 조회합니다.
-        return list_user_actions(db, require_matching_user_id(principal, user_id))
+        rows = list_user_actions(db, require_matching_user_id(principal, user_id))
+        _protect_goal_daily_read(principal, rows)
+        return rows
     except (ActionNotFoundError, ActionDatabaseError) as error:
         raise _translate(error) from error
 
@@ -120,7 +135,9 @@ def post_execute_action(action_id: UUID, data: ExecuteActionRequest,
 
     try:
         # 서버 Principal을 lease 획득 계층에 전달하며 기존 retry/fencing은 변경하지 않습니다.
-        outcome = execute_action(action_id, require_matching_user_id(principal, data.user_id))
+        from agent.goal_daily_link_service import operation_principal
+        with operation_principal(principal):
+            outcome = execute_action(action_id, require_matching_user_id(principal, data.user_id))
         return ExecuteActionResponse(
             action=AgentActionResponse.model_validate(outcome.action),
             executor_called=outcome.executor_called,

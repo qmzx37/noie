@@ -21,6 +21,7 @@ from agent.body_state_schemas import RecordBodyStateArguments
 from agent.cognitive_state_schemas import RecordCognitiveStateArguments
 from agent.recommendation_schemas import RecommendationArguments
 from agent.relationship_schemas import RecordRelationshipArguments
+from agent.goal_daily_link_schemas import LinkGoalDailyArguments, UnlinkGoalDailyArguments, LINK_ARGUMENTS
 
 
 PlanStatus = Literal[
@@ -51,7 +52,17 @@ class GatewayAction(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     requires_confirmation: bool
     execution_order: int = Field(ge=1)
-    arguments: EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | None = None
+    arguments: EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
+
+    @model_validator(mode='after')
+    def validate_goal_daily_link_arguments(self):
+        schema = LINK_ARGUMENTS.get(self.intent)
+        if schema is not None:
+            if self.type != 'dream_goal' or self.mode != 'execute' or not self.requires_confirmation or not isinstance(self.arguments, schema):
+                raise ValueError('Explicit confirmed Goal/Daily operation required')
+        elif isinstance(self.arguments, (LinkGoalDailyArguments, UnlinkGoalDailyArguments)):
+            raise ValueError('Goal/Daily operation arguments require their exact Tool')
+        return self
 
     @model_validator(mode="after")
     def validate_schedule_arguments(self):
@@ -138,7 +149,7 @@ class ToolExecutionPlan(BaseModel):
     implemented: bool
     can_execute: bool = False
     policy_messages: list[str] = Field(default_factory=list)
-    arguments: EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | None = None
+    arguments: EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
 
     @model_validator(mode="after")
     def validate_schedule_arguments(self):

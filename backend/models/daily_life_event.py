@@ -14,6 +14,7 @@ from models.common import TimestampMixin
 class DailyLifeEvent(TimestampMixin, Base):
     __tablename__ = "daily_life_events"
     __table_args__ = (
+        UniqueConstraint('user_id', 'id', name='uq_daily_life_events_user_id_id'),
         UniqueConstraint("agent_action_id", name="uq_daily_life_events_agent_action_id"),
         Index("ix_daily_life_events_user_id_created_at", "user_id", "created_at"),
     )
