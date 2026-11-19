@@ -1,0 +1,95 @@
+NOIE C - Explicit Goal progress (internal, synthetic RAM verified)
+
+Authority: user adoption of D1-D5 and the capacity/increment/precision amendments
+in attachment cecefad1-2964-41a0-8422-1095b4bf848a. This is new authority,
+not reconstruction or retrospective amendment of an earlier contract.
+Product parent: 6457b7c3a5ce8504e82c726e272f5fbf24000ffc.
+
+Schema: goal_progress_specs, goal_progress_events, uq_gdl_owner_pair_id.
+Migration 20261119_0032 follows 20261119_0031. Frozen PostgreSQL DDL is checked
+against unadapted ORM metadata, not mutable runtime imports in the migration.
+No backfill, implicit conversion, new public endpoint, frontend or provider calls.
+Existing link views retain progress=null and original nullable source semantics.
+
+Internal entrypoints: agent.goal_progress_service.preview_goal_progress,
+preview_goal_progress_unlink, prepare_goal_progress, confirm_goal_progress,
+execute_goal_progress, get_goal_progress, get_goal_progress_history.
+Use a verified AuthPrincipal. Generic plan/HTTP execution cannot supply the private
+preparation capability or the internal principal context. No automatic approval.
+Record/Persist/LLM confidence do not count as consent.
+
+Definitions: positive exact target, page/count/minute, finite period and IANA zone.
+Amounts: exact decimal strings, at most three significant fractional places,
+NUMERIC(18,3) range for each stored amount. No float or silent input rounding.
+PostgreSQL uses NUMERIC; RAM SQLite stores thousandths as bounded INTEGER so the
+SQLite driver cannot round via binary floats. Aggregate sums are exact strings
+and may exceed an individual column's range. Percent display uses Decimal and
+HALF_UP to one place; raw percentage is a Decimal projection, not a measured fact.
+Direct privileged SQL coercion is not an input-validation guarantee; N12 stays HOLD.
+
+One bucket = spec + Daily + performed_on. More work on the same bucket is revise
+to a reviewed absolute total, with explicit increment intent and increment value
+when applicable. No global Daily uniqueness or inference of real-world duplicates.
+Completion is an independent self-report, including below-target completion.
+100 percent and performed language do not automatically complete a Goal.
+
+Unlink alone preserves quantities. Optional unlink+all selected link bucket
+withdrawals is ONE Progress Action/domain transaction. Count ALL effects,
+including unlink and an explicit state change, before preparing/executing:
+maximum32, effect_index0..31. Over-limit requests are wholly unsupported/rejected;
+no partial work, chunking, automatic splitting or retry. Zero-contribution unlink
+uses the existing unlink operation rather than a fabricated progress event.
+Completed downward corrections require keep_completed or reopen_to_in_progress.
+
+Source digest covers actual owner/record/payload/source Message content and source
+Action identity/arguments, not normal finalize status/result timestamps or link
+lifecycle. Preview approval additionally binds head, current bucket, source
+projection, link lifecycle, explicit amount/unit/date/intent and state choices.
+Changed source -> CHANGED/needs_review/current percent null; historical approved
+percentage is identified separately. Restricted/unavailable source -> redacted
+details and aggregate. Withdrawals remain possible without exposing old amounts,
+including in preview arguments; state-only previews also respect restricted Daily
+evidence. Reconfirm never overrides owner, record-integrity or privacy guards.
+
+Each domain effect has an Action/ordinal unique and exact retained result.
+Domain commit can survive finalize failure. Explicit retry validates/reuses that
+history, never adds quantities or restores a retracted/unlinked generation.
+Receipts list historical event IDs, not a cached assertion of current progress.
+Read and history operations do not mutate/finalize. Definition versions require
+zero current balance and an explicitly reopened completed state.
+History validation is bounded to 10000 events per Goal. Beyond that budget the
+operation fails closed with evaluation_incomplete, not a partial aggregate.
+This initial implementation does not claim unbounded history capacity.
+
+Purge order: events -> specs -> links -> Goal/Daily -> Actions/other parents.
+Self FKs are deferred NO ACTION; other owner references are RESTRICT. Existing
+individual Goal/Daily/Action delete service/route was not found in scoped source
+inspection; none was added. Synthetic account purge and other-owner preservation
+were exercised. Raw SQL deletion is not a newly supported product feature.
+Downgrade refuses populated history/offline unverified deletion. Never silently
+drop history. Apply/rollback in any real PostgreSQL needs separate approval.
+
+Verification: see C_GOAL_PROGRESS_EVIDENCE.json for run paths, hashes and mapping.
+GP11/12 have sequential stale-version RAM evidence only, not actual PG races.
+GP24 proves distinct, separately approved backend Actions; the one-card coordinator
+and UI are NOT_IMPLEMENTED/NOT_RUN. Active-link progress is the implemented path.
+The two-Action link+progress combination must not be represented as atomic.
+Public legacy Action lists omit internal Progress rows without hiding unrelated
+Actions. Direct generic reads/confirmation/execution cannot expose this operation.
+New public API/screens, real PG locks/constraints, deployment and devices NOT_RUN.
+Original Native31 evidence remains bound to its old product, not this new revision.
+
+Reproduce free verification with an existing compatible offline venv:
+  python -I -u -B backend/evals/c_goal_progress/run.py --label <new-unique-label>
+  python -I -u -B backend/evals/c_goal_progress/schema_static.py verify <new-output.json>
+Both entrypoints are local-only; the RAM child blocks network/provider/process and
+environment-file access. Do not use or load operational environment files.
+No mypy installation was available; AST/compile and runtime schema checks are not
+a claim of passing a separate static type checker.
+
+Next PG approval: new synthetic DB upgrade0031->0032 with preexisting seed;
+actual FK/NULL/partial UNIQUE/NUMERIC/deferred purge SQLSTATEs and two-connection
+apply/revise/retract/source/unlink/relink/old receipt races, lock ordering, domain
+commit/finalize separation and cleanup. No uncertain-COMMIT/server-crash claim.
+Frozen7 NOT_RUN / N12 HOLD / B-7 HOLD / Release BLOCKED.
+No production deployment before A/B/C/D and required final security verification.

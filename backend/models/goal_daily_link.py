@@ -11,6 +11,7 @@ from database import Base
 class GoalDailyLink(Base):
     __tablename__ = 'goal_daily_links'
     __table_args__ = (
+        UniqueConstraint('user_id','goal_id','daily_life_event_id','id',name='uq_gdl_owner_pair_id'),
         ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='RESTRICT', name='fk_gdl_owner'),
         ForeignKeyConstraint(['user_id', 'goal_id'], ['dream_goals.user_id', 'dream_goals.id'], ondelete='RESTRICT', name='fk_gdl_goal_owner'),
         ForeignKeyConstraint(['user_id', 'daily_life_event_id'], ['daily_life_events.user_id', 'daily_life_events.id'], ondelete='RESTRICT', name='fk_gdl_daily_owner'),

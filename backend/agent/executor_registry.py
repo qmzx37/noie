@@ -84,6 +84,8 @@ register_executor("test_failure_tool", _test_failure_executor)
 from agent.goal_daily_link_executor import execute_goal_daily_link
 register_executor('link_goal_daily', execute_goal_daily_link)
 register_executor('unlink_goal_daily', execute_goal_daily_link)
+from agent.goal_progress_executor import execute_goal_progress
+register_executor('update_dream_progress',execute_goal_progress)
 
 # 실제 업무 executor는 암묵적 fallback 없이 tool_name과 정확히 일치하게 등록합니다.
 from agent.record_emotion_executor import record_emotion_executor  # noqa: E402

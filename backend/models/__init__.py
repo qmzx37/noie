@@ -17,6 +17,8 @@ from models.conversation import Conversation
 from models.daily_life_event import DailyLifeEvent
 from models.dream_goal import DreamGoal
 from models.goal_daily_link import GoalDailyLink
+from models.goal_progress_spec import GoalProgressSpec
+from models.goal_progress_event import GoalProgressEvent
 from models.emotion_event import EmotionEvent
 from models.memory import Memory, MemoryEvidence
 from models.memory_use_policy import MemoryUsePolicyEvent, MemoryUseDependency
@@ -52,6 +54,7 @@ __all__ = [
     "DailyLifeEvent",
     "DreamGoal",
     "GoalDailyLink",
+    "GoalProgressSpec", "GoalProgressEvent",
     "EmotionEvent",
     "Memory",
     "MemoryEvidence",

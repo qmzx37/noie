@@ -29,7 +29,7 @@ TOOL_REGISTRY: tuple[ToolDefinition, ...] = (
     ToolDefinition("create_memory_candidate", "memory", ("record_memory_candidate", "record_goal_memory", "record_preference_change"), ("record",), False, True, False),
     ToolDefinition("record_dream_goal", "dream_goal", ("record_dream_goal",), ("record",), False, True, True),
     ToolDefinition("review_dream_goal_link", "dream_goal", ("link_action_to_dream_hypothesis", "confirm_action_dream_link"), ("record",), False, True, False),
-    ToolDefinition("update_dream_progress", "dream_goal", ("update_dream_progress", "change_dream_goal"), ("execute",), True, True, False),
+    ToolDefinition("update_dream_progress", "dream_goal", ("update_dream_progress", "change_dream_goal"), ("execute",), True, True, True),
     ToolDefinition("create_schedule", "schedule", ("create_schedule",), ("execute",), True, True, True),
     ToolDefinition("update_schedule", "schedule", ("update_schedule",), ("execute",), True, True, True),
     ToolDefinition("delete_schedule", "schedule", ("delete_schedule",), ("execute",), True, True, True),

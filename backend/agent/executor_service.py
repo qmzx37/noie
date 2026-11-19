@@ -123,6 +123,10 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
                     raise ExecutorNotFoundError from None
 
             now = datetime.now(timezone.utc)
+            from agent import goal_progress_service as progress
+            if progress.is_progress(action):
+                try: progress.validate_operation(db,action)
+                except (ValueError,TypeError,KeyError): raise ExecutorConflictError('goal_progress_binding_invalid') from None
             from agent.goal_daily_link_service import is_link_operation, validate_operation, validate_history
             if is_link_operation(action):
                 try:
@@ -131,7 +135,11 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
                     raise ExecutorConflictError('goal_daily_binding_invalid') from None
             if action.status == "completed":
                 from agent.declared_record_binding import is_declared_record, validate_declared_record
-                if is_link_operation(action):
+                if progress.is_progress(action):
+                    try:
+                        if progress.validate_history(db,action) is None: raise ValueError('missing_progress_history')
+                    except (ValueError,TypeError,KeyError): raise ExecutorConflictError('completed_progress_binding_invalid') from None
+                elif is_link_operation(action):
                     try:
                         validate_history(db, action)
                     except (ValueError, TypeError, KeyError):

@@ -21,7 +21,7 @@ PURGE_ORDER = (
     "memory_use_policy_events", "memory_use_dependencies",
     "memory_evidence", "memory_extractions", "object_mention_identity_links", "object_aliases",
     "object_identities", "object_mentions", "activities", "body_state_events", "cognitive_state_events",
-    "goal_daily_links", "daily_life_events", "dream_goals", "emotion_events", "place_events", "recommendations",
+    "goal_progress_events", "goal_progress_specs", "goal_daily_links", "daily_life_events", "dream_goals", "emotion_events", "place_events", "recommendations",
     "relationship_events", "schedule_series_mutations", "schedule_exceptions", "schedule_segments", "schedule_series",
     "schedule_mutations", "schedules", "chat_requests", "agent_actions", "messages",
     "memories", "conversations", "admin_break_glass_sessions", "admin_grants",

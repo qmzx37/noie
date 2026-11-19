@@ -1,0 +1,339 @@
+{
+  "status": "IMPLEMENTED_RAM_VERIFIED_LIMITATIONS_EXPLICIT",
+  "product_parent": "6457b7c3a5ce8504e82c726e272f5fbf24000ffc",
+  "policy": "D1-D5 plus explicit capacity, increment and decimal amendments",
+  "migration": "20261119_0032",
+  "new_tables": 2,
+  "additional_existing_table_unique": 1,
+  "final_unique_RAM_cases": 91,
+  "executions": [
+    {
+      "label": "commit-progress",
+      "path": "C:/Users/qmzx3/AppData/Local/Temp/noie-goal-progress-bcjig6gb",
+      "counts": {
+        "PASS": 49,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "source_stable": true,
+      "exit": 0,
+      "child_exited": true,
+      "hashes": {
+        "process.json": "c0b9ef93fabbbfcc9533b77cc1d54984ae7f3b892066077d3f2123274ac5bf8c",
+        "stdout.txt": "cce5b3898510da4e49528713c8e07109e4effd111a5b154f504e372a9fa157ec",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/commit-progress.json": "1a672ce74a9774768b3bf79d2ccf9b1ed65199108b5adc5dac66f868eca2e891"
+      }
+    },
+    {
+      "label": "commit-b-c",
+      "path": "C:/Users/qmzx3/AppData/Local/Temp/noie-goal-progress-r1o42s2v",
+      "counts": {
+        "PASS": 42,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "source_stable": true,
+      "exit": 0,
+      "child_exited": true,
+      "hashes": {
+        "process.json": "0a172156e88df4ac783d0e723f8a6323879d358bea3d33ec480779ad50156295",
+        "stdout.txt": "2757e4fd70ec80cb20805d3df939b4b6dbe4b5a18c76bf72cb84a43c9799033e",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/commit-b-c.json": "3be36e658fed82d35dfb439726297347a0a466304d053abb4b2d7a9506dc5945"
+      }
+    }
+  ],
+  "original24": [
+    {
+      "id": "GP01",
+      "test": "test_GP01_normal_quantity",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP02",
+      "test": "test_GP02_ambiguous_report_has_no_progress",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP03",
+      "test": "test_GP03_unit_and_period_reject",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP04",
+      "test": "test_GP04_replay_and_changed_request",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP05",
+      "test": "test_GP05_source_changed_before_confirmation",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP06",
+      "test": "test_GP06_absolute_correction_preserves_records",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP07",
+      "test": "test_GP07_unlink_only_and_atomic_withdraw",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP08",
+      "test": "test_GP08_old_receipt_after_withdrawal",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP09",
+      "test": "test_GP09_new_link_generation_explicit_revision",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP10",
+      "test": "test_GP10_completed_downward_choices",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP11",
+      "test": "test_GP11_stale_head_not_native_concurrency",
+      "RAM_result": "PASS",
+      "contract_status": "PARTIAL",
+      "limitation": "Actual PostgreSQL concurrency NOT_RUN"
+    },
+    {
+      "id": "GP12",
+      "test": "test_GP12_stale_bucket_revision_not_native_concurrency",
+      "RAM_result": "PASS",
+      "contract_status": "PARTIAL",
+      "limitation": "Actual PostgreSQL concurrency NOT_RUN"
+    },
+    {
+      "id": "GP13",
+      "test": "test_GP13_finalize_failure_and_explicit_retry",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP14",
+      "test": "test_GP14_failed_receipt_retry_after_retract",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP15",
+      "test": "test_GP15_owner_and_internal_boundary",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP16",
+      "test": "test_GP16_same_daily_other_goal",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP17",
+      "test": "test_GP17_source_change_and_reconfirm",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP18",
+      "test": "test_GP18_nullable_source_is_not_fabricated",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP19",
+      "test": "test_GP19_definition_version_requires_zero_and_reopen",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP20",
+      "test": "test_GP20_readonly_and_corrupt_cache",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP21",
+      "test": "test_GP21_unlink_withdraw_atomic_rollback",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP22",
+      "test": "test_GP22_explicit_state_below_target_no_automatic_completion",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP23",
+      "test": "test_GP23_account_purge_preserves_other_owner",
+      "RAM_result": "PASS",
+      "contract_status": "PASS",
+      "limitation": null
+    },
+    {
+      "id": "GP24",
+      "test": "test_GP24_two_action_stages_not_atomic_UI",
+      "RAM_result": "PASS",
+      "contract_status": "PARTIAL",
+      "limitation": "Separate backend Actions verified; single-card coordinator NOT_IMPLEMENTED and UI NOT_RUN"
+    }
+  ],
+  "additional_case_ids": [
+    "test_X01_same_bucket_increment_vs_absolute",
+    "test_X02_exact_decimal_and_maximum",
+    "test_X03_capacity_below_limit",
+    "test_X04_capacity_at_limit",
+    "test_X05_capacity_over_limit_has_no_partial_write",
+    "test_X06_state_effect_counts_toward_limit",
+    "test_X07_restricted_and_unavailable_withdrawal",
+    "test_X08_database_constraints_on_real_RAM_connection",
+    "test_X09_post_approval_source_change_domain_rejects",
+    "test_X10_generic_plan_cannot_prepare_progress",
+    "test_X11_corrupt_definition_and_event_payload",
+    "test_X12_ongoing_approval_cannot_change_effects",
+    "test_X13_unavailable_source_redacted_and_withdrawn",
+    "test_X14_completed_at_limit_accounts_for_state",
+    "test_X15_readonly_fingerprint_includes_progress",
+    "test_X16_normal_finalize_and_state_do_not_drift_sources",
+    "test_X17_definition_review_and_source_revision",
+    "test_X18_unlinked_increase_rejected_decrease_allowed",
+    "test_X19_plan_record_is_not_performance",
+    "test_X20_existing_inspection_contract_is_still_fixed",
+    "test_X21_real_SQL_checks_and_duplicate_bucket",
+    "test_X22_history_and_definition_versions_are_readonly",
+    "test_X23_preview_records_and_history_redaction",
+    "test_X24_state_preview_respects_restricted_daily",
+    "test_X25_sum_can_exceed_single_quantity_column_limit"
+  ],
+  "red_history": [
+    {
+      "label": "red-preview-redaction",
+      "result": "C:/Users/qmzx3/AppData/Local/Temp/noie-goal-progress-259tl0_i/results/red-preview-redaction.json",
+      "sha256": "3ce327ed8de01963bfeac9f898cd7ad04edc45ebbad2d74a59f7a55f520d7cdf",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "not_added_to_final_counts": true
+    },
+    {
+      "label": "red-state-preview",
+      "result": "C:/Users/qmzx3/AppData/Local/Temp/noie-goal-progress-nxj3zcer/results/red-state-preview.json",
+      "sha256": "460c0f83a835ca42afe3a58e19c652957098cff61379564bccc2641e65bb7ea8",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "not_added_to_final_counts": true
+    },
+    {
+      "label": "red-aggregate-range",
+      "result": "C:/Users/qmzx3/AppData/Local/Temp/noie-goal-progress-ph01sz5t/results/red-aggregate-range.json",
+      "sha256": "eac61461389037e43331cf0d1bacf467b3113dff8e180dc621df17ee7bbea578",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "not_added_to_final_counts": true
+    },
+    {
+      "label": "red-action-list",
+      "path": "C:/Users/qmzx3/AppData/Local/Temp/noie-goal-progress-q78d0sxa",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 1,
+        "NOT_RUN": 0
+      },
+      "safety": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 1,
+        "paid_calls": 0,
+        "runner_retries": 0
+      },
+      "exit": 1,
+      "timeout": false,
+      "child_exited": true,
+      "source_stable": true,
+      "current_mismatches": [],
+      "hashes": {
+        "process.json": "abfecc1ffe7831992d594ce9417cc5679e9139cb1cafb909ab53ec371577b0d2",
+        "stdout.txt": "362c3c4fc2159d81d6c23475c0bdde43700df3a6386eb9a05b982f2c55afcba5",
+        "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "results/red-action-list.json": "5534983649f8679d9b9d787c6a1ce2cc00c150bbb11cdf0cff3e84ff02f4d069"
+      },
+      "not_added_to_final_counts": true
+    }
+  ],
+  "DDL_static": {
+    "status": "PASS",
+    "scope": "POSTGRESQL_DDL_AND_PYTHON_STATIC_ONLY",
+    "compiled_python": 341,
+    "migration": "20261119_0032",
+    "new_tables": 2,
+    "additional_link_unique": 1,
+    "statements": 8,
+    "attempts": {
+      "network": 0,
+      "database": 0,
+      "process": 0,
+      "environment_file": 0
+    },
+    "actual_postgresql": "NOT_RUN"
+  },
+  "original_native31": "Preserved product6457 evidence; new product actual PostgreSQL NOT_RUN",
+  "type_checker": "NOT_RUN_mypy_unavailable",
+  "gates": {
+    "Frozen7": "NOT_RUN",
+    "N12": "HOLD",
+    "B7": "HOLD",
+    "Release": "BLOCKED"
+  }
+}
