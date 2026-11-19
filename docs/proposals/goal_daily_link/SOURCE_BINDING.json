@@ -1,0 +1,89 @@
+{
+  "scope": "UNAPPLIED_SCHEMA_PROPOSAL_SOURCE_MAP_NOT_RUNTIME_PASS",
+  "base_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+  "sources": {
+    "backend/models/dream_goal.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "37d807ba18d4f9ac89605fa7e0338c3cc8fe198ebc8c980665c426b2b301e56e"
+    },
+    "backend/models/daily_life_event.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "f2359485b7e949146783e7bcaef89ced234d2bdbe9e15bc5ad4fee3d7c1cd276"
+    },
+    "backend/models/agent_action.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "1c36e20131c6fc1dd384404900491a34b53864d08a025bebb1e5a50a744e7f95"
+    },
+    "backend/models/object_mention_identity_link.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "283daf785be7a033e7733187e28eedb57699e5d861659cf5fefee21b3cfdec4d"
+    },
+    "backend/models/relationship_event.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "7f73bbc38dd532da2a1d9a2d981e75a25308f3bf6e3e836f5ba256acd40fa81b"
+    },
+    "backend/models/memory_use_policy.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "b16828fec99f5bcfd172f7f4bfb6924d0c97bd2b9cb1b91ea803415dc954cff5"
+    },
+    "backend/models/common.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "ff8b36d56c0b7df13915554f6bace2576dddef41a20df5afe1f09102cb612024"
+    },
+    "backend/agent/action_service.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "9a938a9ebb1fdda84eec966c714aebbd897a8d0ea159a260878c09d729bb51b7"
+    },
+    "backend/agent/executor_service.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "a2c9fc78ba0dbee11dc654896e3ca50d6083be41239d43b273fe3bbfaf1210ef"
+    },
+    "backend/agent/declared_record_binding.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "4f3dec25760f654467b96a7129fa0757eaa170515df3edad8c51d712cafb5f3d"
+    },
+    "backend/agent/goal_daily_evidence.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "aea23d00413e94b1aab623f499f6e518725df33549a8736525140f4dfc9b71b9"
+    },
+    "backend/agent/goal_daily_evidence_schemas.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "4daad3596bd549cd1057a2d106d08a6176fc1810cf028e6890ad03c93b7ec56a"
+    },
+    "backend/agent/tool_registry.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "e43cf94cd4b6bea79879195baf10108725ecf09daf6a22ac0bdea44f2aaa156a"
+    },
+    "backend/agent/tool_schemas.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "680ae6fee3d9843d581c518ac2782efa6de57fbe2cf6ffe0f22c83afa5680eda"
+    },
+    "backend/agent/schemas.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "bb03b30b7c2a7cfa947ff5d7584cfbd4072918b3a412e2274b59f755e27c221a"
+    },
+    "backend/agent/tool_gateway.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "a6529959216a33218e8e360595881d18cd8db5767f379ea7c505337e1638da5c"
+    },
+    "backend/agent/schedule_preview_service.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "5306187b1506c39bb7b75e8269031c8b6c712ce2d4ec8410d1556f0559798ee7"
+    },
+    "backend/agent/schedule_evidence_snapshot.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "4f690deff2594ed8e7dc818056148542ff30773c97ffe7ae362c6fe808e574e6"
+    },
+    "backend/account_lifecycle_service.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "295a3af9709aa362fd482d008f6fef98f0fe62a75a97afe2701476df0b94f3d2"
+    },
+    "backend/migrations/versions/20261102_0030_schedule_recurrence.py": {
+      "source_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+      "sha256": "fcfc6779ee3480716ea3ad24cc0af116fa8b4d7062351152167bf5d108ae524c"
+    }
+  },
+  "actual_product_changes": 0,
+  "actual_registered_models_added": 0,
+  "actual_migrations_added": 0
+}

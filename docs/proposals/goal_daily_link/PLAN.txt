@@ -1,0 +1,163 @@
+NOIE C - explicit Goal/Daily link, query and unlink: UNAPPLIED SCHEMA PROPOSAL
+Base: c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf
+State: NEEDS_SCHEMA_APPROVAL; runtime implementation NOT_COMPLETE, NOT_RUN.
+Authority: current user request permits preparation, NOT automatic schema application.
+
+1. Adopted behavior, not a claim of completed implementation
+One explicit confirmation selects one DreamGoal ID and one DailyLifeEvent ID owned
+by the authenticated AuthPrincipal. Existing DreamGoal.kind is preserved; no new
+goal-only restriction or many-to-one/one-to-one global constraint is introduced.
+Only explicit server-prepared/confirmed Actions can save or unlink a relationship.
+Record creation, conversation interpretation and candidate generation cannot save it.
+User-reported activity remains a report; planned/wished/performed meaning is not
+promoted to independent observation. No progress, completion, Schedule or habit writes.
+Same request must not create another relation or switch targets. Unlink changes only
+the relationship, preserves records and is idempotent. Old create approval cannot
+restore an unlinked relation. Re-link requires a new explicit confirmation/Action.
+Query is owner-only and DML-free; changed evidence is reported, never auto-repaired.
+
+2. Why current storage cannot be reused
+- models/dream_goal.py: DreamGoal holds statement/kind/source and one originating
+  record Action; no Daily FK, relation lifecycle or unlink approval exists.
+- models/daily_life_event.py: one originating record Action, not a relation store.
+- models/object_mention_identity_link.py: FKs point to object_mentions/object_identities
+  and uq_object_links_active_mention imposes one active identity per mention. Using
+  Goal/Daily IDs here would violate both referential and semantic constraints.
+- models/relationship_event.py: append-only person-label evidence; its record-kind
+  checks and nonnullable Message/Conversation fields are not Goal/Daily associations.
+- models/memory_use_policy.py: memory_use_dependencies references Memory pairs and
+  defined use-policy kinds, not explicit Goal/Daily relationships.
+- models/agent_action.py: arguments/result/metadata store execution/approval material,
+  not an FK-backed domain relation with its own terminal unlink state. Do not use
+  JSON or completed caches as the permanent relation store.
+- tool_registry.py: review_dream_goal_link is unimplemented Record/confirmation=false;
+  it is NOT an implementation or authority for this explicit execute contract.
+
+3. Exact minimal proposed DB change (not registered or applied)
+One new table goal_daily_links, no new column/data conversion on existing records.
+See schema_draft.py and UPGRADE_DRAFT.sql.txt for complete columns/constraints.
+- UUID PK; owner, Goal, Daily, create Action and optional first unlink Action IDs.
+- basis=user_confirmed; active/unlinked lifecycle; snapshot version and approved digest;
+  created_at/unlinked_at. No raw source text, arbitrary metadata or progress column.
+- RESTRICT ownership-matched composite FKs to Goal, Daily and both Action references.
+- Three new UNIQUE(user_id,id) constraints on dream_goals, daily_life_events and
+  agent_actions enable those composite FKs. Existing id PKs make this redundant for
+  uniqueness, NOT unnecessary for the composite FK target; no row rewrite/backfill.
+- Unique create_action_id and nullable unlink_action_id; active-pair partial UNIQUE
+  (user_id,goal_id,daily_life_event_id) WHERE status='active'. No per-Goal/per-Daily unique.
+- An unlinked row is retained. Re-link creates a NEW row/new create Action. Source
+  records survive unlink. Distinct new approval for an already-active pair conflicts
+  (PAIR_ALREADY_ACTIVE); it does not silently take over the existing provenance.
+- DB checks enforce lifecycle/digest shape, not AuthPrincipal, confirmation validity,
+  source-use permissions, Tool identity or no-resurrection: service/Executor guards
+  must enforce these. A DB user could otherwise change unlinked back to active.
+
+4. Content confirmation and stale detection plan
+Display bounded identifying Goal.statement/kind and Daily.summary/category plus
+their exact IDs and actual source availability. No raw source text in logs/results.
+Use existing canonical digest serialization (chat_recommendation_binding.digest)
+for versioned deterministic material: owner and target IDs; normalized record fields;
+origin Action IDs/arguments, source IDs, status and existing updated_at; available
+Message role/owner/conversation/content hash and updated_at; explicit null markers.
+Never fabricate a source Message/hash, confidence or performed status when absent.
+Existing nullable record/source bindings remain valid; source evidence can be
+unverifiable while the owned record pair is explicitly selected. Reuse existing
+declared_record_binding validation and current source-use/active-account guards.
+Recheck existing use policy separately at preparation, confirmation and execution;
+permission denial is not turned into stale-success. Do not hash wall-clock read
+timestamps into a token that would become stale on every read.
+Pending approval's bounded seal belongs in the existing Action approval material,
+NOT the permanent relation metadata. Action arguments bind IDs/version/digest.
+The new relation stores that approved digest/version only. No source snapshot table.
+Recompute under transaction locks; mismatch before confirmation or commit returns
+RECONFIRM_REQUIRED, no domain insert. New confirmation needs a new request identity;
+do not mutate the old Action into different targets or evidence.
+For query: current valid digest equal -> MATCHED; different -> CHANGED; missing/
+nullable evidence -> UNVERIFIABLE; denied content -> restricted/redacted or original
+safe denial. Link lifecycle remains active/unlinked independently of comparison.
+TimestampMixin.updated_at is ORM-managed, NOT a DB trigger/monotonic revision.
+This detects observable content/timestamp changes, not tampering that restores all
+values/timestamps via direct SQL. Native concurrency and the source-writer protocol
+must be verified; do not claim arbitrary mutation-history/ABA protection. If that
+stronger guarantee is required, propose revisions/triggers separately before claiming
+completion; do not quietly add them or waive the requirement.
+
+5. Reuse existing approval/Executor boundary, do not bypass it
+Future internal prepare_link/prepare_unlink requires AuthPrincipal. User ID is not
+trusted from a caller body. No new public HTTP route, new Agent or model invocation.
+Proposed Tools: link_goal_daily/unlink_goal_daily, existing dream_goal type, execute,
+requires_confirmation=true. Preserve old review_dream_goal_link placeholder unchanged.
+Use existing Gateway policy/Action IDs/confirmation IDs, not a new approval system.
+Only trusted server preparation may bind the preview; generic Gateway plans lacking
+the scoped seal must fail closed. This does not auto-approve an LLM candidate.
+action_service._transition_confirmation currently validates preview_digest ONLY for
+schedule_preview and rejects it otherwise. Add a mutually exclusive, exact Tool-scoped
+goal_daily_preview branch; never remove the Schedule check or accept unbound digests.
+is_declared_record currently includes ALL dream_goal Actions: action_service plan
+reuse and executor_service completed-cache paths would reject a new link Tool.
+Add strict link dispatch FIRST, validating BOTH requested and stored bindings and
+exact Tool/type/mode/confirmation/arguments/seal; then retain existing Record guards.
+Do not simply exclude all dream_goal Actions or trust an incoming Tool label.
+Add cross-classification regression cases for forged Record -> Link and reverse.
+Reuse existing lease fencing, retry limits and commit/finalize separation. Do not
+enable unsupported processing recovery or change Receipt/chat-delivery policies.
+
+6. Atomicity, retry and unlink
+After lease acquisition, domain Executor rechecks active owner and confirmed Action;
+re-lock owner using existing account_write_guard, then request Action and applicable
+source/domain rows in a consistent documented order. Recheck the preview immediately
+before insert. Validate ordering with existing writers; SQLite cannot prove row locks.
+Create link + transaction-local effects atomically. Source Goal/Daily stay unchanged.
+Different same-owner concurrent approvals serialize through the existing owner lock
+and active-pair unique key; native interleaving tests are mandatory before claiming it.
+On source-policy/owner/stale failure, no relation write. On integrity/SQL failure,
+rollback the whole domain transaction, then use existing failure/finalization handling.
+Finalize-loss retry looks up create_action_id. Existing active/unlinked row is reused
+without INSERT/repair; unlinked must NEVER be restored even if the Action is failed.
+Completed creation receipt stays historical (link ID/outcome, NOT a current-active
+claim). Revalidate its tuple/digest/provenance; query authoritative current lifecycle
+separately. Old confirmation replay conflicts in existing confirmation state machine;
+old execute replay is no-write and reports history/current unlinked, not reactivation.
+Unlink approval binds link ID/owner/create Action and lifecycle; no evidence permission
+waiver or other-owner data access. Lock relation; active -> unlinked with first unlink
+Action/time; already-unlinked -> no-write success, preserve first provenance. A later
+old unlink request addresses ONLY its old link ID, never a newly re-linked row.
+
+7. Proposed application file changes after explicit schema approval
+NEW backend/models/goal_daily_link.py; register in backend/models/__init__.py.
+MODIFY models/dream_goal.py, daily_life_event.py, agent_action.py: owner unique keys.
+NEW backend/migrations/versions/20261119_0031_goal_daily_links.py, proposed revision
+20261119_0031 / down_revision 20261102_0030; recheck real head before authoring it.
+NEW backend/agent/goal_daily_link_schemas.py, goal_daily_link_service.py,
+goal_daily_link_executor.py; reuse existing read/source validation, no C reader rewrite.
+MODIFY agent/tool_schemas.py, tool_registry.py, executor_registry.py and, only if
+needed for existing shared argument unions, agent/schemas.py; no prompt/Agent addition.
+MODIFY agent/action_service.py and executor_service.py for scoped bindings/cache.
+MODIFY backend/account_lifecycle_service.py PURGE_ORDER: links before Goal/Daily/Action;
+validate_inventory otherwise raises UNREVIEWED_SCHEMA. Review privacy deletion tests.
+NEW focused backend/evals/c_goal_daily_links assets; reuse existing RAM Fixtures,
+keep original B/C Assertions. No automatic registration of draft files below docs/.
+
+8. Migration, compatibility and rollback review
+Today: no Base model added, no Alembic revision file, no DB connection/create_all,
+no Migration or existing data conversion. Existing 73/24 evidence remains scoped.
+Proposed upgrade: three owner UNIQUE constraints, create empty relation table/index.
+Review constraint-name collisions, real head, table/index size/locks and old worker
+compatibility first. No backfill from Daily text, metadata or previous inspections.
+Register table and purge inventory together; never deploy only the schema or only
+the ORM model against a mismatched application. Operational execution needs approval.
+Downgrade after future use must STOP if links exist; dropping them loses confirmations
+and terminal unlink history. Do not silently downgrade populated data. With an explicitly
+approved empty table: drop active-pair index/table, then the three named owner unique
+constraints (uq_dream_goals_user_id_id, uq_daily_life_events_user_id_id,
+uq_agent_actions_user_id_id). Restore previous code/purge inventory consistently.
+
+9. Current results and next single task
+12 PASS / 0 FAIL / 0 ERROR: proposal metadata and PostgreSQL DDL compilation ONLY.
+No engine, DB, server or functional link/query/unlink operation was executed.
+VERIFICATION.json lists all required functional cases as NOT_RUN, not simulated PASS.
+Approve the exact one-table/three-owner-unique schema design and scoped file plan,
+then implement it in isolation with new RAM functional tests and affected regressions.
+Creating an Alembic/model file is a separate next approval; executing a PostgreSQL
+migration/Native test or deployment remains separately gated. No repeated old suite.
+Frozen7 seven NOT_RUN / N12 HOLD / B-7 HOLD / Release BLOCKED. Whole C is not complete.

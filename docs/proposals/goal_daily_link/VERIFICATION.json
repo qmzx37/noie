@@ -1,0 +1,50 @@
+{
+  "status": "SCHEMA_APPROVAL_REQUIRED_RUNTIME_NOT_IMPLEMENTED",
+  "base_commit": "c7ef7eaa610a80adfdc24c6e0b50e02d3fd52faf",
+  "observed_free_checks": {
+    "scope": "UNAPPLIED_PROPOSAL_METADATA_AND_POSTGRESQL_DDL_COMPILATION_ONLY",
+    "record_type": "SUMMARY_OF_OBSERVED_TOOL_OUTPUT_NOT_A_FUNCTIONAL_RUN_LOG",
+    "executed": 12,
+    "PASS": 12,
+    "FAIL": 0,
+    "ERROR": 0,
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "database_attempts": 0,
+    "environment_file_attempts": 0,
+    "schema_applied": false
+  },
+  "new_contract_cases_not_original_case_ids": [
+    {"id":"GDL01","requirement":"explicit owned link/query/unlink","status":"NOT_RUN"},
+    {"id":"GDL02","requirement":"missing approval/invalid Principal rejected","status":"NOT_RUN"},
+    {"id":"GDL03","requirement":"foreign or wrong targets rejected","status":"NOT_RUN"},
+    {"id":"GDL04","requirement":"changed content before confirmation requires reconfirmation","status":"NOT_RUN"},
+    {"id":"GDL05","requirement":"changed content after confirmation before commit rejected","status":"NOT_RUN"},
+    {"id":"GDL06","requirement":"same request duplicate execution creates no duplicate","status":"NOT_RUN"},
+    {"id":"GDL07","requirement":"same request ID with different targets rejected","status":"NOT_RUN"},
+    {"id":"GDL08","requirement":"source change after link visible; query DML zero","status":"NOT_RUN"},
+    {"id":"GDL09","requirement":"repeat unlink no additional effects; records preserved","status":"NOT_RUN"},
+    {"id":"GDL10","requirement":"old approval/failed-finalize replay cannot resurrect unlinked row","status":"NOT_RUN"},
+    {"id":"GDL11","requirement":"fresh explicit reapproval creates new relation generation","status":"NOT_RUN"},
+    {"id":"GDL12","requirement":"no global one-to-one relationship restriction","status":"NOT_RUN"},
+    {"id":"GDL13","requirement":"nullable sources supported without invented evidence","status":"NOT_RUN"},
+    {"id":"GDL14","requirement":"progress/completion/Schedule and original records unchanged","status":"NOT_RUN"},
+    {"id":"GDL15","requirement":"transaction failure no partial relation effects","status":"NOT_RUN"},
+    {"id":"GDL16","requirement":"affected B/C cache/rollback/Receipt/approval regressions","status":"NOT_RUN"},
+    {"id":"GDL17","requirement":"revoked source policy and private content not disclosed","status":"NOT_RUN"},
+    {"id":"GDL18","requirement":"Record/Link reclassification cannot bypass binding guards","status":"NOT_RUN"}
+  ],
+  "postgresql_native_not_run": [
+    "owner-matched FKs and check/unique constraints",
+    "same-pair concurrent creation and request uniqueness",
+    "confirmation/source-change interleaving and source lock ordering",
+    "unlink/relink/old-replay concurrent ordering and failed-finalize retry",
+    "rollback integrity and lifecycle purge inventory/order"
+  ],
+  "old_evidence": {
+    "C_73": "PRESERVED_THREE_RUNS_NOT_REEXECUTED_OR_ADDED",
+    "C_portability_24": "PRESERVED_NOT_REEXECUTED_OR_ADDED",
+    "new_link_runtime_PASS": 0
+  },
+  "gates": {"Frozen7":"7_NOT_RUN","N12":"HOLD","B7":"HOLD","Release":"BLOCKED"}
+}

@@ -1,0 +1,40 @@
+-- UNAPPLIED PROPOSAL ONLY. NO EXECUTION AUTHORIZED.
+ALTER TABLE dream_goals ADD CONSTRAINT uq_dream_goals_user_id_id UNIQUE (user_id, id);
+
+ALTER TABLE daily_life_events ADD CONSTRAINT uq_daily_life_events_user_id_id UNIQUE (user_id, id);
+
+ALTER TABLE agent_actions ADD CONSTRAINT uq_agent_actions_user_id_id UNIQUE (user_id, id);
+
+
+CREATE TABLE goal_daily_links (
+	id UUID DEFAULT gen_random_uuid() NOT NULL,
+	user_id UUID NOT NULL,
+	goal_id UUID NOT NULL,
+	daily_life_event_id UUID NOT NULL,
+	create_action_id UUID NOT NULL,
+	unlink_action_id UUID,
+	basis VARCHAR(20) NOT NULL,
+	status VARCHAR(16) NOT NULL,
+	snapshot_version VARCHAR(32) NOT NULL,
+	approved_evidence_sha256 VARCHAR(64) NOT NULL,
+	created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
+	unlinked_at TIMESTAMP WITH TIME ZONE,
+	PRIMARY KEY (id),
+	CONSTRAINT fk_gdl_owner FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE RESTRICT,
+	CONSTRAINT fk_gdl_goal_owner FOREIGN KEY(user_id, goal_id) REFERENCES dream_goals (user_id, id) ON DELETE RESTRICT,
+	CONSTRAINT fk_gdl_daily_owner FOREIGN KEY(user_id, daily_life_event_id) REFERENCES daily_life_events (user_id, id) ON DELETE RESTRICT,
+	CONSTRAINT fk_gdl_create_owner FOREIGN KEY(user_id, create_action_id) REFERENCES agent_actions (user_id, id) ON DELETE RESTRICT,
+	CONSTRAINT fk_gdl_unlink_owner FOREIGN KEY(user_id, unlink_action_id) REFERENCES agent_actions (user_id, id) ON DELETE RESTRICT,
+	CONSTRAINT uq_gdl_create_action UNIQUE (create_action_id),
+	CONSTRAINT uq_gdl_unlink_action UNIQUE (unlink_action_id),
+	CONSTRAINT ck_gdl_basis CHECK (basis = 'user_confirmed'),
+	CONSTRAINT ck_gdl_snapshot_version CHECK (snapshot_version = 'goal-daily-link-v1'),
+	CONSTRAINT ck_gdl_digest CHECK (approved_evidence_sha256 ~ '^[0-9a-f]{64}$'),
+	CONSTRAINT ck_gdl_lifecycle CHECK ((status = 'active' AND unlink_action_id IS NULL AND unlinked_at IS NULL) OR (status = 'unlinked' AND unlink_action_id IS NOT NULL AND unlinked_at IS NOT NULL)),
+	CONSTRAINT ck_gdl_distinct_actions CHECK (unlink_action_id IS NULL OR unlink_action_id <> create_action_id)
+)
+
+;
+
+CREATE UNIQUE INDEX uq_gdl_active_pair ON goal_daily_links (user_id, goal_id, daily_life_event_id) WHERE status = 'active';
+-- END UNAPPLIED PROPOSAL.
