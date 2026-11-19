@@ -7,6 +7,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import SQLAlchemyError
 
 from agent.daily_life_schemas import DailyTraceArguments
+from agent.declared_record_binding import validate_declared_record
 from agent.executor_registry import ExecutorContext, ExecutorResult
 from database import SessionLocal
 from account_write_guard import require_active_account_for_write
@@ -34,7 +35,7 @@ def record_daily_trace_executor(
             # 삭제와 같은 User 행을 먼저 보호한 뒤 Action/domain을 잠그고 저장합니다.
             require_active_account_for_write(db, UUID(context.user_id))
             action = db.scalar(select(AgentAction).where(AgentAction.action_id == UUID(context.action_id), AgentAction.user_id == UUID(context.user_id)).with_for_update())
-            if action is None or action.tool_name != "record_daily_trace" or action.status != "processing" or action.attempt_count != context.attempt_count:
+            if action is None or context.tool_name != "record_daily_trace" or action.tool_name != "record_daily_trace" or action.status != "processing" or action.attempt_count != context.attempt_count:
                 raise RecordDailyTraceError
             if db.scalar(select(User.id).where(User.id == action.user_id, User.deleted_at.is_(None))) is None:
                 raise RecordDailyTraceError
@@ -55,6 +56,10 @@ def record_daily_trace_executor(
             event = db.get(DailyLifeEvent, inserted_id) if inserted_id else db.scalar(select(DailyLifeEvent).where(DailyLifeEvent.agent_action_id == action.id))
             if event is None:
                 raise RecordDailyTraceError
+            try:
+                validate_declared_record(db, action, item=event)
+            except (ValueError, TypeError):
+                raise RecordDailyTraceError from None
             if before_commit is not None:
                 before_commit()
             db.commit()

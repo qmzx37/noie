@@ -207,6 +207,14 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
                     or row.message_id != data.message_id):
                 raise ActionConflictError("chat_delivery_binding_changed")
             from agent.schedule_contract import SCHEDULE_ARGUMENTS
+            from agent.declared_record_binding import is_declared_record, validate_declared_plan_reuse, validate_declared_record
+            if is_declared_record(plan) or is_declared_record(row):
+                try:
+                    validate_declared_plan_reuse(row, values)
+                    if row.status == 'completed':
+                        validate_declared_record(db, row, completed=True)
+                except (ValueError, TypeError):
+                    raise ActionConflictError('declared_request_binding_changed') from None
             if (plan.tool_name == 'record_relationship_event' or plan.action_type == 'relationship'
                     or row.tool_name == 'record_relationship_event' or row.action_type == 'relationship'):
                 from agent.relationship_action_binding import validate_relationship_plan_reuse, validate_completed_relationship

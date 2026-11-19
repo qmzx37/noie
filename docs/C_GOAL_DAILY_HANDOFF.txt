@@ -1,0 +1,77 @@
+NOIE LAB 3.0 - existing C Goal/Daily slice on the verified B commit
+
+Base and scope
+- Exact B parent: 9d670b1dc69ac95ab9b2e484b5f93bfee9351e07.
+- Branch: dev/noie-c-goal-daily-verified-20261119; separate worktree, not main/B.
+- Original source: noie-c-goal-daily-evidence-20261119-1/candidate/backend.
+- This preserves an already implemented C slice. No new feature/storage policy.
+- C_GOAL_DAILY_VERIFIED_EVIDENCE.json lists all 337 product SHA256 values, prior
+  result paths/hashes, original failure history and the new portability checks.
+- This is not whole B/C completion, a new acceptance decision or Release approval.
+
+Product delta from B: four modified, three added; zero port-time behavior edits
+- agent/action_service.py: Goal/Daily re-registration and completed-result binding.
+- agent/executor_service.py: validate Goal/Daily completed cache before early return.
+- agent/record_dream_goal_executor.py and agent/record_daily_trace_executor.py:
+  original error classes, context/record binding before commit/reuse, no repairs.
+- agent/declared_record_binding.py: schema-normalized original Action/record/result
+  validation; no invented source hashes or new required model fields.
+- agent/goal_daily_evidence.py and agent/goal_daily_evidence_schemas.py:
+  internal owner-only read-only inspection, existing Behavior analysis/use policy.
+- All 337 product blobs match the existing C Candidate byte-for-byte. 330 original
+  B product files are unchanged; shared Action edits are insertion-only and retain
+  all earlier Relationship/Body/Cognitive/Emotion/Public Action protection code.
+- B test assets/docs remain byte-identical. Their manifests describe the B baseline,
+  not Native/browser verification of this changed C version. No Mobile changes.
+
+Preserved contract and explicit non-features
+- Existing AuthPrincipal only; owned active account/conversation/Message/Action
+  bindings and source-use restrictions are revalidated. Nullable source reuse stays
+  supported; unverifiable inspection is distinct from a globally rejected record.
+- DML-free inspection selects evidence without saving any Goal-Daily association.
+  Source observation and record times stay distinct; no fabricated confidence/time.
+- Association is caller_selected_not_confirmed_or_saved, progress not_evaluated,
+  progress_value/completion_claim null, writes/model/execution permission false.
+- Existing Receipt/Recovery and explicit Schedule approval contracts are unchanged.
+- No permanent link, progress/completion update, public HTTP route, new Agent/table/
+  Migration, Activity Recorder extra write, SDK/mobile/network change is included.
+
+Reused evidence, without new PASS inflation
+- Original red evidence: eight separate one-case FAIL runs, preserved in place.
+- Original green: C54, extra C1 and affected B18 across THREE runs = 73 unique
+  mapped cases (C55 + B18), NOT one 73-PASS execution or newly executed 73 here.
+- Each original process binds the same 315 product Python file hashes. The earlier
+  test-source snapshot preceding I16 remains preserved with its original hash.
+- REQUIREMENT_MAPPING.json groups evidence; its ten labels are not ten more tests.
+- The limited B acceptance record is referenced as historical evidence, not used
+  to grant whole B acceptance or waive Frozen/operational/device gates.
+- Raw results/logs/examples remain outside Git at their original evidence paths.
+
+Portable test assets and supported invocation
+- backend/evals/c_goal_daily/c_regression.py is the existing test module. Only
+  import/output bootstrap was relocated to reuse backend/evals/b_reuse unchanged.
+  Test classes, helpers, input SPECS, scenarios, Assertions and generated-case
+  loops retain identical ASTs. No fixture or Guard weakening.
+- From this worktree, use the existing test interpreter (no install performed):
+  & 'C:\Users\qmzx3\AppData\Local\Temp\noie-b5-action-status-ux-20261115-1\.venv\Scripts\python.exe' -I -u -B backend/evals/c_goal_daily/run.py
+- Validated Python 3.14.3 / SQLAlchemy 2.1.1 / Pydantic 2.12.5 environment.
+- Default: 24 selected existing cases (18 C, six B), fail-fast. Optional positional
+  args are exact existing test method names. A new OS Temp output directory is
+  created on each explicit invocation; no previous evidence is overwritten.
+- The launcher sanitizes inherited env, disables dotenv/bytecode, owns one child
+  with a 180-second bound and zero retries. Existing B audit denies network/DNS,
+  child subprocesses, non-RAM SQLite and .env reads before product imports.
+- New results: 24 PASS, zero FAIL/ERROR/NOT_RUN; five reader cases directly confirm
+  reader DML=0, unchanged fingerprints and query_only restoration. Seven-domain
+  rollback/manual-retry controls also pass. All external/forbidden attempts zero.
+- These results verify the port, not 24 new unique contracts or Native/HTTP PASS.
+  323 Python files compile in memory; no independent type-checker install/run.
+
+Handoff limits
+- New C PostgreSQL Native/HTTP/browser/iPhone verification: NOT_RUN.
+- Permanent connection semantics require a separate approved contract; selecting
+  Goal and Daily IDs for inspection is NOT consent to store causal/progress links.
+- Original main, B branch/worktree and old C evidence remain unchanged.
+- This worktree is under Temp; the branch/commit is stored in C:\noie's Git database.
+- Frozen7 seven NOT_RUN / N12 HOLD / B-7 HOLD / Release BLOCKED.
+  No deployment, push, main merge, reset or history rewrite is authorized by this commit.

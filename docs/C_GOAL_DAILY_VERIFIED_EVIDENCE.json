@@ -1,0 +1,949 @@
+{
+  "purpose": "PORT_EXISTING_C_FIRST_SLICE_ON_VERIFIED_B_NOT_C_WIDE_COMPLETION",
+  "B_base_commit": "9d670b1dc69ac95ab9b2e484b5f93bfee9351e07",
+  "B_base_worktree": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-b-backend-verified-worktree-20261119-1",
+  "C_source": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1",
+  "product_files": {
+    "backend/.gitignore": "d8f97d7d9d0c727b9b92aa9559b0a693beaa51ac33fa58e09ff136127ee72c9e",
+    "backend/BODY_STATE_V1.md": "031c5f06253161bc72cde2b165b3bdedb558428dbb812e13dea739cff2e06fed",
+    "backend/COGNITIVE_STATE_V1.md": "b3d8578edd5441f0684f0f3e241fe3e353d97d57d15e27c45bb28216ba127683",
+    "backend/PLACE_V1.md": "9452128229aa5c75f19c27e8375e620f6356d990fe4373a8e0b628fcb27b47d4",
+    "backend/README.md": "3fbc18ee7b3221dbf00339728c8a5ce2f48e6fec472a86a1391463cebf8b0aa9",
+    "backend/RECOMMENDATION_V1.md": "b5def200cb6bb55fbf4530e59621d473c9e88de4a34b2f78f245abff39c30e1f",
+    "backend/SCHEDULE_V1.md": "6ef981f3cfa0a0d815cf9feade5e2fdabc0fd9670cc30e425e346f6d5884dd36",
+    "backend/account_lifecycle_service.py": "295a3af9709aa362fd482d008f6fef98f0fe62a75a97afe2701476df0b94f3d2",
+    "backend/account_router.py": "9fff15efa13613a5b02586a0819b3f5a2a11666d238f60e2fd4255931a476d96",
+    "backend/account_write_guard.py": "782373f63ac6ce4e9c6ba0bdc0ba764200a389e3d1b14e0eb0b376142f236066",
+    "backend/admin_access_service.py": "c3a5d2f82002f87a2c1be5edb156457a8da0ea7c3391ca916525a352a34697af",
+    "backend/admin_router.py": "df17cb390edd912272c5925ae45a0944c634489ce3ebe04b1270bbd6dee8d8cb",
+    "backend/agent/__init__.py": "a91aa1e05c0521998c4512c4336e10669130a844ed8c7ac4b2152bee986a0773",
+    "backend/agent/action_router.py": "b9c51d3dbf16837d28366d3f8fc043afe0d2c9adf21dd2da4a4281a39149f728",
+    "backend/agent/action_schemas.py": "ffb1f1d53fa080ce24acdc4640972d141b69b9552357f418a9bbc1b2b29cf49e",
+    "backend/agent/action_service.py": "9a938a9ebb1fdda84eec966c714aebbd897a8d0ea159a260878c09d729bb51b7",
+    "backend/agent/behavior_router.py": "74afef537fff1bea570b2ead48ffb3246c15d7132a0eb23feb981616aad61998",
+    "backend/agent/behavior_schemas.py": "eb18c4e9876a0d62d295839363df59608076a576eb0ec01a0a1bc2658217e4c3",
+    "backend/agent/behavior_service.py": "25b7b2521ff56f989563b555df83c999ff9f168d7b23007ecddfe61eec5646b8",
+    "backend/agent/behavior_specialist.py": "91ef56c00b02b06254cea463e5740f99c84133a5b0bf48528bfc316bfb17adeb",
+    "backend/agent/body_state_event_router.py": "6b0a4046b60ca07fb01166c1200024ebc987b39dd9249b4216463a509d5ab33c",
+    "backend/agent/body_state_event_service.py": "db7c59ef7d6075377059c881f03f548c1c43b66f8598b9a66cdb7b0fa9c59efd",
+    "backend/agent/body_state_schemas.py": "fb436995c689c21dad0b144da56a8fc22f30d6769870dd441043ccaef0289e01",
+    "backend/agent/chat_recommendation_binding.py": "1aea5b37aff2adb7198b8f69d37c4692ff0d82753bff13779a40b85e746a2566",
+    "backend/agent/chat_schedule_binding.py": "79dd66f89cec96816ae8a860f83d850c6b8078ce0694450537692cf0874d8070",
+    "backend/agent/cognitive_state_event_router.py": "71572fb2e98465f9b8bd879ba4cf2da8d6b0357777e923725ccef92ea9b6e113",
+    "backend/agent/cognitive_state_event_service.py": "7da5d51cebc23f14d6d31983d7f5c2e037f4959c16fd74d662620a8ceab7decc",
+    "backend/agent/cognitive_state_schemas.py": "e1fdb661dab362ea4a60b78e13e71248627e50d83aae9fa52a4f22acb7c79009",
+    "backend/agent/create_schedule_executor.py": "4020ca09aa697065ad9f7a81b901256ca931fe17439624a2e14688accf512217",
+    "backend/agent/daily_life_event_router.py": "c9ba5398999a413b79fc80b34fece7c7a925590fde05fbe8f33ce46bfe87f075",
+    "backend/agent/daily_life_event_schemas.py": "85e571dcb8dd850e53aa4473d7a12a881eadcd9e69815ff86df1651194507678",
+    "backend/agent/daily_life_event_service.py": "5c041109b0886cd375157ed54188dad30226ce79ce2bf79b188157640e339efb",
+    "backend/agent/daily_life_schemas.py": "f8752de0400736a963d953c0da83b3e387a0c269085a8b75ad1ad156bdb94d41",
+    "backend/agent/declared_record_binding.py": "4f3dec25760f654467b96a7129fa0757eaa170515df3edad8c51d712cafb5f3d",
+    "backend/agent/dream_goal_event_router.py": "e1a159f049cf829d6c66857b4a301ccbf4aaa29e725a6f0ddb01b1ab502d3555",
+    "backend/agent/dream_goal_event_schemas.py": "ce219d63560f1f25aec38100dd33aace75d1b3e33800e5a33520c85295d18896",
+    "backend/agent/dream_goal_event_service.py": "b31ecd87e6b6ce2e4087f3b1d465ab140fe2ab8cc55737b71c4ad0c5b0e6a77e",
+    "backend/agent/dream_goal_schemas.py": "5f218d2105d5ddbcbf0fceda16b0abcfa393340c183b0be1bd3d4a452d880647",
+    "backend/agent/emotion_event_router.py": "80bd6a72ed3bbfa8fb5c8e3b25848c5b79759fd95bb09fb5a889e7dd25345652",
+    "backend/agent/emotion_event_schemas.py": "3616d8d58f601d5fa3d51bdd38e474b1b49b0c9250d55a69b0a5850d3526d572",
+    "backend/agent/emotion_event_service.py": "1671437af6ac0d760c0ad1b064b87c8ea5aa88703120e8d8caf4b19144c34947",
+    "backend/agent/emotion_schemas.py": "6d71f84d2901363d326fc49ae0d0e28547635f19e1f95c337472f549d117323d",
+    "backend/agent/executor_registry.py": "36c6aa6c6e4011667a5912b48e829d425639a99b48bfdf9abbe14794426e9614",
+    "backend/agent/executor_service.py": "a2c9fc78ba0dbee11dc654896e3ca50d6083be41239d43b273fe3bbfaf1210ef",
+    "backend/agent/goal_daily_evidence.py": "aea23d00413e94b1aab623f499f6e518725df33549a8736525140f4dfc9b71b9",
+    "backend/agent/goal_daily_evidence_schemas.py": "4daad3596bd549cd1057a2d106d08a6176fc1810cf028e6890ad03c93b7ec56a",
+    "backend/agent/lv4/__init__.py": "0da3ed074dceb34d06b3da4a77bdc1fef92f9bbf8991cccab934b3395147e511",
+    "backend/agent/lv4/arbitrator_context.py": "3d1225a381413a63294567d9314c8e557bf97ac847a64ba348865077c21011cb",
+    "backend/agent/lv4/arbitrator_specialist.py": "be9a8c60af6856e5627ae4bf8dcca7a3ba24b6ffe69163519113caf98b86a494",
+    "backend/agent/lv4/behavior_adapter.py": "9e7a1b24a8eab0513d390b6f89da99c7da33633614fd1544fcea109046d18d04",
+    "backend/agent/lv4/collaboration_context.py": "ef6af9bbc823379de94ac345b5f4f2be38329b068d3e7817df69b668ef9f88c0",
+    "backend/agent/lv4/collaboration_pipeline.py": "371db51d9a18a1078d33462e869e7f3e3ef8873e017c4defdbadc3a55f811fa3",
+    "backend/agent/lv4/context_bridge.py": "8263f513c756641528a3b3b2a7cb929f0b7f55eaa9e4fec11033cb73238beb68",
+    "backend/agent/lv4/critic_context.py": "e6129a740eb536941f22671c5772677a5bb2a532cfb4d2edabe01db6d359c3a7",
+    "backend/agent/lv4/critic_specialist.py": "8c0eb6c93e358027cd7c57fe5e06e50f974e3608b42e208ec50256bc982421fb",
+    "backend/agent/lv4/failure_diagnostics.py": "989339eb30c4a28d0a1d8a727dabae3e72c282720985495e1b701d132698410b",
+    "backend/agent/lv4/place_context.py": "1de4d40f0abd1f12852fb2889c681293c017ade663d2c8003ec2c75c43837bc5",
+    "backend/agent/lv4/read_providers.py": "ad8426061451f53c8854a055a4c0859105f028b0881c46234f5aefd374210c76",
+    "backend/agent/lv4/recommendation_adapter.py": "b6900ce0408780ba0a6e849c18ed01442f1110ba31e68d0d8088cc84299f5a86",
+    "backend/agent/lv4/recommendation_context.py": "ac4a2b1097222a667b93f6c0e594364dc0c1af5650b1c04874fd28d51f791e26",
+    "backend/agent/lv4/recommendation_specialist.py": "31cf0765ecb7f70b189410edf7d690b7db379e26a42f23629952d1e584891e18",
+    "backend/agent/lv4/registry.py": "648307a523c7cbce8ab987c0015f64551e4d63c96e28cb643a7cfc4a8ad33e92",
+    "backend/agent/lv4/relationship_advice.py": "8d1edfc136d34416d1dd74509422773684d097d1af0c12be4df8400089450a7c",
+    "backend/agent/lv4/relationship_source.py": "ef2953dbcc2405bdcf2c651058b9d4f030824b68c9fbc81a0fdf41c93b940494",
+    "backend/agent/lv4/schedule_ordering.py": "92960edd80b6ab2b52c9df7b6f282874a3b27d59b321e145e376e87db7b9bf54",
+    "backend/agent/lv4/schemas.py": "52c343978727e1be51d5ea049a3ee320ef85df3ca92ddb5bb6e42bcf37053de2",
+    "backend/agent/lv4/specialist.py": "fb041ef1b33db0435cf31ac278246783f78199f78fb2c07d1a11317fb82f588d",
+    "backend/agent/lv4/state_context.py": "7cf833b729f71b20da848fd6b3ac4fd0a83237508bbc9a4e843368f5fd62a29b",
+    "backend/agent/lv4/state_specialist.py": "d6ff1396ea795a97d21122b8a67b27f5d51f526048fa650839f6d00edd22d84d",
+    "backend/agent/orchestrator.py": "ddf1ec55adeae0703004599a4f55b0ce3992db9d5d09142ff58cb22b6fb15ffc",
+    "backend/agent/place_event_router.py": "96374e421fee403db11ba114ad17038700d3f5543f252712649b0a9cbd687a73",
+    "backend/agent/place_event_service.py": "74e22a4683d95115b06658aff6758aad0c5070d352186218be0bf690380ab2ea",
+    "backend/agent/place_schemas.py": "78411bf70ff994d7cd3a0d4fdebc114e8c30c647ee3b5cfa5735ed5a696f3dd6",
+    "backend/agent/prompts.py": "0be1d9b04f584fc4a946cfef771306472f692c1e7d75d834f57a783637df2249",
+    "backend/agent/recommendation_context.py": "8dbc544c6755fde365f58f20c591bc78e48e5130845d439c4609f702e3bd8f0a",
+    "backend/agent/recommendation_router.py": "338f839d74a1c579ef408d07bd1898c39b6f6d3f1d210fd2ca23a4b323f1f29f",
+    "backend/agent/recommendation_schemas.py": "7ef6b31d163e204ae2953bcaa7ebd5ed34e1f9df145d0fcfd786e84ea3c35504",
+    "backend/agent/recommendation_service.py": "f8b9ff59d5f700173d5de648aba86cbc056ab93d4c18404a7294697ab57f7ff0",
+    "backend/agent/record_body_state_executor.py": "25b8b8c766f1cf7fece4f144906c34df56943d22cba67a5a51c30ae1671b7a45",
+    "backend/agent/record_cognitive_state_executor.py": "2d6e56b720ba275b9acca1cca415f634207b307138f5c3e9e952dccbac914050",
+    "backend/agent/record_daily_trace_executor.py": "c18001f4df66bb150e9c1d660495a8c90942d019a566f3f20b4a418631bd1bc9",
+    "backend/agent/record_dream_goal_executor.py": "d8a484324ba15b6f7b98a6ea571cd909dc98a8062928ef9fa11c7ccec82d2400",
+    "backend/agent/record_emotion_executor.py": "fcdf2d297597a933dd707669e3f68b3b74b9fd6a067707b7996d8016dd12c0ff",
+    "backend/agent/record_place_event_executor.py": "68e1cbd4d13ace59ea3ee23c9bfbfbb8445b5352a40d3b9372db7fa932b34ef5",
+    "backend/agent/record_relationship_event_executor.py": "e269f836925685977b3f4436b96f9692f7cedbbc349214170be2fcac8d037ca6",
+    "backend/agent/relationship_action_binding.py": "b031dff819adc2cab23ba399b913088cae06c74db741b1bd00acc6e603d1a4d7",
+    "backend/agent/relationship_event_router.py": "078af0793c2ce20f6dac95774644073557eaf8ce9d777888f72736a2a45244b3",
+    "backend/agent/relationship_event_service.py": "4439ed1bffdd1841f308d004e9405ebcba81041582f7f2f0d1ae2c8da9ca9edf",
+    "backend/agent/relationship_meaning.py": "1a0da18aa601a00476dcbb7666c525d7d6d4dd72a488eaa4e9c6b1b8cb78e646",
+    "backend/agent/relationship_schemas.py": "f6dd65e856d70f8452b0d05d72028b347d19995610e2e36d010fa4778005091a",
+    "backend/agent/relationship_temporal.py": "174a83828dc1d5e8edc5d4a92395167b60565cec3f762fe168734bb814a4e7a5",
+    "backend/agent/router.py": "b3c21912e4d118a5a58c59122234f813d44bd6edfeb5fdcde2aef62f82f18c00",
+    "backend/agent/schedule_chat_guard.py": "9280386f738b952e632a33db71a7d819e71326a06f73839f78bcda4d18a70116",
+    "backend/agent/schedule_chat_schemas.py": "bbd1b57fcf0ff9650b97bf17d3d1ec8ee8e4789c99089ce9aeb7fabb11013ff0",
+    "backend/agent/schedule_chat_service.py": "470a07ce1060d7f5d667191ae9183b25a702110c420f1297eab8ea99692340dd",
+    "backend/agent/schedule_contract.py": "9983615305afb5996f064012e795f2d7d941b456e95bc9ba5085077886528d24",
+    "backend/agent/schedule_evidence_reader.py": "0be9175cba60af89b4790ff26a3f9137dab0d0a57529330cfe8f79b5fd2a5329",
+    "backend/agent/schedule_evidence_router.py": "09946aec4cdb1649aaa1402d899f966c44f5b6a481cd3fc6a141ff0882f4834e",
+    "backend/agent/schedule_evidence_schemas.py": "1128a799843feb0600375b74df77a285ebca6d9eea22c5c7380eba4fa224dce9",
+    "backend/agent/schedule_evidence_snapshot.py": "4f690deff2594ed8e7dc818056148542ff30773c97ffe7ae362c6fe808e574e6",
+    "backend/agent/schedule_evidence_source.py": "7e0703caea6bee5e701bcdc7ad19748397992bf71f95f37851ad0869f159fa13",
+    "backend/agent/schedule_executor.py": "807ab8ac56b2bb2a48d3622fb8882217059ea71a7d3db0e2268984252ac1dc96",
+    "backend/agent/schedule_interpretation.py": "2a3605317fc0a53a6ed4dee20e3ddbeaa9a345949103f3724446dd305bb59756",
+    "backend/agent/schedule_personalization.py": "83a2665a8ecfa8ba8358e6cf43673c8bb0ce41ef31e6426b1c4928be013d277b",
+    "backend/agent/schedule_preview_router.py": "21de72f5f122539c821d01e7cb24a84841f9985f14d9ff573e7758562f7e8d64",
+    "backend/agent/schedule_preview_schemas.py": "26b27c23262c427ccd1f014661762e339ab847a9a76e40b6886f44e6f8da0173",
+    "backend/agent/schedule_preview_service.py": "5306187b1506c39bb7b75e8269031c8b6c712ce2d4ec8410d1556f0559798ee7",
+    "backend/agent/schedule_recurrence.py": "28b85a6f3df2c95efbdf872fb03d9cf30b70073fca4a75f7b0940be4a5577f59",
+    "backend/agent/schedule_recurrence_schemas.py": "78be48c6231bbdaa991a3a51a5493978780f021b8444e7cd942b194a84875038",
+    "backend/agent/schedule_router.py": "67978f20161642b3c2cb6aafbe707f7d2b334cb14ca85f7090d419ae1bf2b6f3",
+    "backend/agent/schedule_schemas.py": "5bad2f9bcea5f750de5fd37849bef4d3d5fc27da7fe6ba3e69df2a16bd0c73cc",
+    "backend/agent/schedule_semantic_schemas.py": "93346263a2ba77e7b850803bfebf75146c974b1455bc6950175d77085af3787e",
+    "backend/agent/schedule_semantics.py": "9c2a110c0ebe3455b9185970bee491d53d52527edcabfd42f8e1c78cb610c949",
+    "backend/agent/schedule_series_executor.py": "3b015e93432e99bc055bb717e1c555968eeb5ff021141f28617578054b186501",
+    "backend/agent/schedule_series_router.py": "24bbfb7f41296b7f5a3362eb9f1fd3309993c981afbd3ad6683a6fa1265ab7cc",
+    "backend/agent/schedule_service.py": "aac05d82caedbda2886aae27fecbb04a48e66f6c9532e8fce140102c43aaa552",
+    "backend/agent/schedule_temporal.py": "b7a2351fd6524f2f79a93f30a993782583d79b7149e0e8acf5bdf529ed903646",
+    "backend/agent/schemas.py": "bb03b30b7c2a7cfa947ff5d7584cfbd4072918b3a412e2274b59f755e27c221a",
+    "backend/agent/semantic_grounding.py": "ae41d031e71a135911b6efabbc11f2ee370e98bed898b36f712bcd41db59c909",
+    "backend/agent/state_record_binding.py": "ea9a971d3643220db61079f8ad47d1cd7eb201d4773b7b3eef31350039f5d412",
+    "backend/agent/suggest_recommendation_executor.py": "a43a1cbe6b390b1bf56cf2ddd11c1b4c6e230710a8270ec78930d1fc46052ca1",
+    "backend/agent/tool_gateway.py": "a6529959216a33218e8e360595881d18cd8db5767f379ea7c505337e1638da5c",
+    "backend/agent/tool_policy.py": "546569265166eeda3c991d3770630d46d50bfa916194913129b55f0dfcbef941",
+    "backend/agent/tool_registry.py": "e43cf94cd4b6bea79879195baf10108725ecf09daf6a22ac0bdea44f2aaa156a",
+    "backend/agent/tool_schemas.py": "680ae6fee3d9843d581c518ac2782efa6de57fbe2cf6ffe0f22c83afa5680eda",
+    "backend/alembic.ini": "3259e4b992ba99a4becea59a01c9342d8af3cd8542fc0c550c2e6bfae5768131",
+    "backend/auth_account_link_service.py": "1ecb34d48fb50d37dcc589b4e156b792811ea785f017bef0e1b7a67cebe1c65b",
+    "backend/auth_bootstrap_router.py": "4a52e6b0646e72c4116960b237c411530d1db87163598fece0c3576a79a17bb3",
+    "backend/auth_bootstrap_service.py": "f8d29d4b18124a031e5aba4ac444a11b4619fb8916fb4371c8c86e9a32ec3d7a",
+    "backend/auth_context.py": "bafdfaf7d0ec7141bd12ab667780d377e3b1d2fb7a0ed25a4d7105a1b996f396",
+    "backend/auth_identity_service.py": "565ab464310abb8dbfdd9af4017376c9a30b94d01b326832ebd6c0edba81d76c",
+    "backend/auth_ownership.py": "17dce635c05cd728d88a76cbc6e9f57ccf2e234e552614c4b557d0f2112c5398",
+    "backend/chat_agent_integration_service.py": "8745920416244aae63fb4e0db39efeeb92b43ddb15df0bf5ecd1db76cb0ab960",
+    "backend/chat_background_observability.py": "9014ec7551c33e1ed7a80d12ee32a8c554309ba1b1d2eb1af34d21c705412a99",
+    "backend/chat_completion_guard.py": "1a96a250580f1263c4a7c712aa7e46e916587ff5f40e0363b905d91176af9c28",
+    "backend/chat_expiration_service.py": "83de0105dad4b26d09b0c076f471b5b3dd96037e2f106e51506242d01088dcf9",
+    "backend/chat_persistence_service.py": "5b30fb7af7bd800a7565db486cd60e06c61cfc134c32c74f2d028fc5a134e4f1",
+    "backend/chat_recovery_router.py": "59922ee2a301f955e63746a4038106775e8b8812fb1b3c9e8a295fd204fa53fe",
+    "backend/chat_recovery_service.py": "bd0255f215ceaa449483941ca0052ebb86d7979685407658ef3ba4670c85f39d",
+    "backend/chat_request_lifecycle.py": "e2dff9f3f6ee36fc58246a2392cb7a5427b8d0c96c210a6c72581e2ce0662656",
+    "backend/chat_storage_router.py": "5de9102b6c544514e0c5744c99c17e646f37bf2ecd949747c6a37e020c4dd6e2",
+    "backend/chat_storage_schemas.py": "4085c9995e1077845237a762a7db6e7c5225135dabe71283cebedfc2e7caf968",
+    "backend/chat_storage_service.py": "6146b9956fd3520e3095e87298eaee8ad954aa955ec258382589d60aee98e4e3",
+    "backend/daily_trace_analyzer.py": "73fb1f3a36bc9c2097adc8dc1ca4f6d74efd3b02173eac0887393479170c75db",
+    "backend/database.py": "d36f0612d55b70c37e72a26341abeb3a56a566b3d3d57227a10b03326ef1c8f2",
+    "backend/emotion_analyzer.py": "7d777180acd3030160ca76a82d43fd531d24db4b09d0997be8e6e8b1258d75e8",
+    "backend/eval_results/eval_results_2026-07-07_1318.csv": "74d7699d879937e300e1a1c68699cb1c8544ee1b2daa088de92da4075a43965a",
+    "backend/eval_results/eval_results_2026-07-07_1318.json": "8f284f953fc8a0a0cff13d25ec39f961b95e618c77a4ebf24eb76df55d7f96d7",
+    "backend/eval_results/eval_results_2026-07-07_1329.csv": "ff5034874b8fbd9c430814e6e2de40932fb9ff34d2ba89995cfe9cf2b2ee4777",
+    "backend/eval_results/eval_results_2026-07-07_1329.json": "8fcc79305336f3354ddaadde6cd608d4dcae1df068f86226f2968d531f98bfec",
+    "backend/eval_results/eval_results_2026-07-07_1339.csv": "ee8018abf3a156594f9c681932dea387b9fc825555bf41738561b2acbf4097d0",
+    "backend/eval_results/eval_results_2026-07-07_1339.json": "7e1b86d28cb5c0e5eb02bd56b1026405d35206db34d9b24202798ce7c22964d8",
+    "backend/eval_results/eval_results_2026-07-07_1342.csv": "fed0468cb8258e91b03dabd666184d2cc3584370c419b4d8a0f9961cc1d90477",
+    "backend/eval_results/eval_results_2026-07-07_1342.json": "f7191978aaff4b9417434e507aa425ff6ef7d0eea6f8228fa3cc455c771dfac7",
+    "backend/evals/chat_test_fixture.py": "b0c83e95a7401916f8aff5a5ca80f864eb5d17e79447b2f4d6b0c666921e897c",
+    "backend/evals/emotion_analysis_eval.py": "4b945c846c20492aecbba6971fc6d15b60f6dede7b8d0195d58bef7a155e7d50",
+    "backend/evals/memory_eval_cases.json": "0bb2bdca4de21bcc8a0c4fc1b1226c94049050d94ba4c2963826d3b0ce1c2ccb",
+    "backend/evals/orchestrator_eval_cases.json": "047e16a2eb4a66ace02d60efac4442b8fe535345f826c27c27cfc8590594f35f",
+    "backend/evals/project_checkpoint_eval.py": "fe7d058a41f6ec9a644f062cb17a46cd8649374a5ad18904c968ddb91fc4c1ca",
+    "backend/evals/run_account_link_tests.py": "bc4d883d0b4a5006ebc6a532bbeda05d621b16fcc5e37ffae92c468d53a92ad3",
+    "backend/evals/run_agent_action_persistence_tests.py": "b80289e60ab1e27ab3f8a9a2dfda366ce25388562028ecf9e40d5c6de28a2cbe",
+    "backend/evals/run_arbitrator_specialist_tests.py": "b6d7ded5e45ae2692c33e0ff8f17d35fa2b397086af7c4d62d312729ad6cefc4",
+    "backend/evals/run_auth_access_tests.py": "545077cb3168334570d9a9c9eb5025dfc304c4dac883c28320ca49ce06cb0da7",
+    "backend/evals/run_auth_agent_surface_tests.py": "e70021d4f03754411e73f7faf4c651765bbf383b23e989ffdf974ecdf87778f7",
+    "backend/evals/run_auth_bootstrap_tests.py": "c9fb82ef072691f51ccbab8cedf33d2daec95bc7a29aeb3d4de06c120ba54afa",
+    "backend/evals/run_auth_principal_tests.py": "2fc971b70bfa1e963f559f3f710a73c42c969f80fb7bf2add63810a234a42fc6",
+    "backend/evals/run_auth_surface_tests.py": "42b1bc550c3bffb275bb83770fcaf6c8108af01459142aca55af3f351a955112",
+    "backend/evals/run_background_endpoint_probe_tests.py": "87ef6026aae0c3253f9998ae3aaa136de40f01b2c121666d584c2766eb71ac26",
+    "backend/evals/run_behavior_lv4_adapter_tests.py": "c9d65a52c4646a201ac43cc4b80de70c02464a21a95b13dd47a7e52e9eca3004",
+    "backend/evals/run_behavior_tests.py": "16835100026d01e9671eadaa91fa16ac72ed6f44bc4d71907374036209b1c157",
+    "backend/evals/run_body_state_tests.py": "ccaf4d95b4ca6c572c40daaa65895aac0b91fdd03b24d09c10bfa354b422a79b",
+    "backend/evals/run_bundle_schedule_context_tests.py": "aa522dfc3b5ec5360610d43dfc1fcab17470fd9195a414390683fce78480ef19",
+    "backend/evals/run_chat_agent_integration_tests.py": "06607540b969fc0d364171d9967c1abcbc860d4c7bcf0b7c4e29ebf906090e96",
+    "backend/evals/run_chat_background_observability_tests.py": "23a8abc20c1a1659e1984fd95565afec2de21fbabd00e5c0d9392ce0bb816e07",
+    "backend/evals/run_chat_background_probe_tests.py": "ca3e20b1240bd4709bf1eeb92a1214bf18b9c95654c142c6fcb5af2d391d4ef2",
+    "backend/evals/run_chat_ownership_tests.py": "b0a023fd057762cab56d6f1819d93b3ffcd0e9aa0b2112314c574dbbe62c0e15",
+    "backend/evals/run_cognitive_state_tests.py": "79425f089e9c73b0c0e06b066ce569b9552f874e8ff4494f9d67b305ee58e98f",
+    "backend/evals/run_collaboration_pipeline_tests.py": "2f4d65921a4abb1e7ec8240e6a53a3ff972b9c2c9bab8948b04c7fd6fc527e3b",
+    "backend/evals/run_context_bridge_tests.py": "bf1150724f1c562ae57a2e72e85f0aea2b54a48ab1549e1ae5fb3c01c6ec3b1d",
+    "backend/evals/run_critic_specialist_tests.py": "7378df1a29b3113ee698efbeaaeb789aec64263328ba790f39b5244b22a1b730",
+    "backend/evals/run_daily_life_e2e.py": "6e69a8b090cf745441f1c4c51669657e273caf666f07169297e57810c358d436",
+    "backend/evals/run_daily_life_hardening_tests.py": "62311db06846fb80504123c9802940ce0291da1a9b7bd976606ca1a9ca785449",
+    "backend/evals/run_daily_life_multi_action_tests.py": "5a3e3018503be9a062ac9aab35eb6237bb668e20f3c788435cb696b53ad4d607",
+    "backend/evals/run_daily_life_tests.py": "276fecee45200e727c43d7d7c4c032a55089cea41666d1971989f68ae4987991",
+    "backend/evals/run_dream_goal_e2e.py": "2b18ac33a6e9d649575271a5437edd3bbfb9d20cdbb1a87cfb3f270806c29fa2",
+    "backend/evals/run_dream_goal_multi_action.py": "7e47c19d71c7c96510ecceea3cdcd6d73bbb7626ed26b941b61bdfa0de51a274",
+    "backend/evals/run_dream_goal_tests.py": "643b802953b24efd0b9b03a7188fe8548e43c55fbe7fd250ae42ef33b103695d",
+    "backend/evals/run_emotion_domain_hardening_tests.py": "8cf3530a7ab12eb4479d3a8bf078bd40aa8356a7c51f6446f61b4317ae8c2fcd",
+    "backend/evals/run_emotion_policy_eval.py": "7657344f95f9dc6cff4bbbf1c038e8c5872982d930ad53d880162faf2b988e28",
+    "backend/evals/run_executor_common_layer_tests.py": "79c1af997791d4333bfc8de659e3a5fa69810a7eab5f12fdb813bca3bdb1025e",
+    "backend/evals/run_luna_live_release_tests.py": "004261ebc4fec086db5e7deb6850e096c3c0e403a08671d3fbdc923fb2ab1065",
+    "backend/evals/run_lv4_chat_entrypoint_closure_tests.py": "0097bc406d354a66a5ad3cdb4d9ba05165037243be53d8f7d03626bacf11e9b4",
+    "backend/evals/run_lv4_phase1_tests.py": "a17a0c19f3f16ee82f241fb08e7b21c840ad209438432313ee43c025f4682c7a",
+    "backend/evals/run_lv4_production_integration_tests.py": "bef4e3a9b20c541eadc5e9055bec9c37e974884bec9b8432834b1751e7dad4c1",
+    "backend/evals/run_lv4_production_local_canary_tests.py": "74451c777b4ae0112c4cd212bc9ac718cd489b3ddc3755b0930eb9cc40b3bf0c",
+    "backend/evals/run_lv4_reliability_triage.py": "452e4a4068ff844754715d5f892c7a879572a42e504a0634fe62d0d0e2843ba4",
+    "backend/evals/run_lv4_shadow_mode_tests.py": "a3a66ca9547896aae11bae9f83d951bfa47cf34d5e2bebb5cad18dcb4a7422c5",
+    "backend/evals/run_memory_eval.py": "52191e78898895370d248a87fbfb903c7f4de4b1efdc3b0cf119ba63f62334ab",
+    "backend/evals/run_orchestrator_eval.py": "1cba3f2ad0dd56ff678ede3c23a0d2d91ceb97e6056a29437eddb11124cb2dc2",
+    "backend/evals/run_place_tests.py": "d66f5f0d86de52fc45425becf12fc83a348123db06c71c3f0a1138e43ba97704",
+    "backend/evals/run_processing_retry_tests.py": "15117ea9a3d05120f4f7a4d30005a1eaaff06ec40803d6b5faed28087f9c7b3b",
+    "backend/evals/run_recommendation_specialist_tests.py": "068290c3af3c600a11ce13a392c22289e4d5038dd32b9e92644216f8c76a07c4",
+    "backend/evals/run_recommendation_tests.py": "0851c31bd90868a7cf592847826d2bd1cca96997eec7c9a3a7542af6d1b21d8c",
+    "backend/evals/run_record_emotion_e2e.py": "e78ca7de47ee6782abcde471f747402ad2a39dedfade8ae9a6ae739faa47bbcb",
+    "backend/evals/run_record_emotion_tests.py": "0c5de545685311c65eabe1da3b9120c54614921bcaefecbd4d8bc2e6cd23a44e",
+    "backend/evals/run_relationship_tests.py": "024cf37a60431726789e04d569afe648818c30f45ca691aa73cecd92e35c897f",
+    "backend/evals/run_runtime_repository_closure_tests.py": "3dfe1f62e40bdb68522002e20b23086bc20a639adb0aaef3792c07cd1cfa94a7",
+    "backend/evals/run_schedule_chat_tests.py": "2fb32911afba122048d02dd76bf52ee91a7754316030c6e47c3b22e573d6d3ee",
+    "backend/evals/run_schedule_completion_guard_tests.py": "c7c8e3413d484edc99bffae89fcfbe7e24c1b1b47ac7bc31141f97fa5b1c2013",
+    "backend/evals/run_schedule_completion_tests.py": "f25a666a87a7ff87be4f03856c0b3efb6bf0d5f7dcb675b59733c16c65990835",
+    "backend/evals/run_schedule_crud_tests.py": "e0aa4609599d38da00ad25098b20aef2f326dd1d0d0aa4497504534a4af51cee",
+    "backend/evals/run_schedule_evidence_tests.py": "926b439af9a488e6b3cd23eb49b2deb823fd0513298812d9de6d45e95bf96f46",
+    "backend/evals/run_schedule_final_sprint_tests.py": "b5679bfc8e32eb9ccebe6d3f6b97a4a3d7106e1df9f56913d6b9fadc0f43cab5",
+    "backend/evals/run_schedule_h1_tests.py": "b5e274d21906c3a93e6739fd28851d856b7e437a12a0cb3731c2786fe4e51738",
+    "backend/evals/run_schedule_personalization_regressions.py": "6ef244912afb0adf0bcb6b44d6253b1176c6b12662e6b0126adc63b138881745",
+    "backend/evals/run_schedule_personalization_tests.py": "b571b19953422b4f18d8fb3155ad585ba6a8d7ca99fcc5db54a7cf56ba45a520",
+    "backend/evals/run_schedule_preview_tests.py": "038b32f64bd05c48094bd590ce67cecea58fdf6b72f746ebe7bceb17c7d6061f",
+    "backend/evals/run_schedule_recurrence_tests.py": "b34c206e1d7ef87c07eea360be703e583951fc6bc29facd3c7775372afe15430",
+    "backend/evals/run_schedule_semantic_tests.py": "3d59c6caaf9996bb36b18c79eab45ef9a2608e13326b1eb57c2b655fc251c7c7",
+    "backend/evals/run_schedule_tests.py": "371cf2520393ee5b50a659936c5234b3b0eec72c8bce4a0e5ff2f2728360344c",
+    "backend/evals/run_security_account_deletion_tests.py": "de6b38064a99c9808e88bb4f95da982570dc07cdce2c67c8996f11e517ed086c",
+    "backend/evals/run_security_admin_access_tests.py": "15db01ad75444778e4f735762eedf7b7d33f1ae358064be78a346efc910be40e",
+    "backend/evals/run_security_adversarial_tests.py": "9f69cbdab03f451814179194063af0e9281d0c9126c1b61addf68cbce9ba586b",
+    "backend/evals/run_security_adversarial_verification.py": "b6932d8c7935ba473ce5f1d565b56b10518a6c4ad60a21ab2828cc472aa0e429",
+    "backend/evals/run_security_api_surface_tests.py": "7f7bfd5a0455828f157ac2aa084f87d6dbf7264999f649fc11ba8a531630bc9b",
+    "backend/evals/run_security_auth_fail_closed_tests.py": "4eed705a99e3b8eed2912ff1f53a67a3731ef8ad9c7f5b1334007becbd15d8f9",
+    "backend/evals/run_security_behavior_lv4_adapter_tests.py": "6954f0666ce6be6e198473258fb14a92a0c283bca72e244d457b9ca3eb27ded7",
+    "backend/evals/run_security_behavior_tests.py": "0764b1918566644819a50d462a6c73d83e28272919f1cb6b66d6613b31e83e3a",
+    "backend/evals/run_security_lifecycle_write_tests.py": "851ae5a63deb32bdae7f37e8cafde247a8d4a42d89cda923697206d26c02a7a4",
+    "backend/evals/run_security_memory_privacy_tests.py": "8377e16fcb993a3d12fd9aa186a88d115c36a7f9d458023d623eafd0fcfca8a6",
+    "backend/evals/run_security_project_log_privacy_tests.py": "0e74dbc36b25008b88f9dc6bb1dbfefcb3fd5b46ea637fd1c690b281d32c4354",
+    "backend/evals/run_security_rate_limit_tests.py": "dda190eb8f5103585dbdbedba1d94f3a5b837b3e647281f7065263c883dc3848",
+    "backend/evals/run_security_shadow_privacy_tests.py": "7317bfc91a5580ef9bd7cbad803a99dfa565240270e14a6c3c95abd2b90be4fb",
+    "backend/evals/run_security_spaced_password_tests.py": "d7ca579633782fce4a3366c53f129911620997253f13742972c6f821c6ac7606",
+    "backend/evals/run_security_supply_chain_tests.py": "e911ec8035a48ae853590f9b5d42f3e9ee3d9765863ad0a008ef328a84ff4c81",
+    "backend/evals/run_security_validation_privacy_tests.py": "f20d5730d6268a4a95050ba5815d3ab9d426a76543d8cec4acf92eab5644aa13",
+    "backend/evals/run_shadow_dispatch_tail_tests.py": "d080e94c797255977f1dffcc57193ace5d64caca91d7e6c349586da306b8d2a0",
+    "backend/evals/run_state_specialist_tests.py": "d3ddd296e19f55a3eb193813f621477b8dc74809ee4df9b27abc8f1e58bf5330",
+    "backend/evals/run_supabase_auth_tests.py": "772645c9302bd828f3e05ba564790ebd8fdc47ec4ed9f2ebf966f142fa6d53ce",
+    "backend/evals/run_tool_gateway_tests.py": "c65d7e0ab7a73cabcc91aedf7afc2232775299d7a56634b2645c4ec335e0dd06",
+    "backend/lv4_production_service.py": "738edd0f08c703111890b05b124c5557c05e0d54552b1e39db67fd1cd8e81509",
+    "backend/lv4_shadow_service.py": "064420995d8e8ea825410a039d57c65be8f262af6676d9788af4820af3f1d216",
+    "backend/main.py": "512f4272aa41d08df90637ea534fc4e612db857b47db32499566c4275727e992",
+    "backend/memory_constraint.py": "6a73ff504d4105a75e7e263de5c0cadd3832875a317071dabb5ee5bbb29edb47",
+    "backend/memory_extraction_service.py": "fbce6e18ec507cd4f88966c6034f72f78c7594278cb5332e7f0194d9634e7154",
+    "backend/memory_extractor.py": "0943734fbef9ed9f9cba4e2975bd6d2a758658e9248f987a8a501a8bd038cfe9",
+    "backend/memory_grounding.py": "501aaecc6afbc33179ee4baa7808714f049d7e32a18cd10877c46f68f8b7edf4",
+    "backend/memory_ownership.py": "8c84e1b26acb24f88162a98b94fe7427e6b64583735639e1fd146db7be0a39fe",
+    "backend/memory_privacy.py": "fcdb8f35e7051c4d63311fee1d1184e97d76c7ff545d5c50bb50c166770a6e99",
+    "backend/memory_reconciler.py": "8353e68eb4b6d6a4ddc58c4df4a25496f4701d0de14966b816b45ac19b099a1d",
+    "backend/memory_reconciliation_service.py": "8d3244b1222efba9fe45e1c6b0ac28f961261adbf81075f2b74d5612fbbc134f",
+    "backend/memory_retriever.py": "c99d4faeb607e9b8e53b0e09a709b140200ad931dcd11121e996f419eb36f4b0",
+    "backend/memory_router.py": "3b49abeafe624198172c30153bce75c1867530ee053d3c392cdf0b93eb9a6521",
+    "backend/memory_schemas.py": "92b217158da15b06642091c166840b70df1f52c278d1e9b56fc828638bfcdf2f",
+    "backend/memory_service.py": "1a6b535cf1d6c23d809807e65aa241aca40e78a6a2be085f4e933eec6fa28b5a",
+    "backend/memory_temporal.py": "de1982f2895c5b1727b189bd7902c735835b0a2d8257c29bc315f5100dd0a2fa",
+    "backend/memory_use_policy_service.py": "37d7e13a5dbe52c737e52d6ae99ada67188bc16464bc2792161cbfbc05f69b39",
+    "backend/message_ownership.py": "5c617492bea3c8b6f8e91eb1e7282f70131a341ae125fc76df1a607fffbd3829",
+    "backend/migrations/env.py": "f6c0678d7bc7e99090841718cfcc71cb809fb9ff10da4c382a1b0fe3e518b643",
+    "backend/migrations/script.py.mako": "0948f4aca0c0ee2b95d8c4b31d7f7a689bad0313a25f3f6fd804b1e5533ea364",
+    "backend/migrations/versions/20260930_0001_create_chat_tables.py": "b064da57039d61db4c445d3fc3859b797b60ed908087015f7f8d97c110682a6a",
+    "backend/migrations/versions/20260930_0002_add_user_name.py": "df41a64b4c4e2c9856bb523675b580b0568e391d46b557184ca0951c39dc77b3",
+    "backend/migrations/versions/20260930_0003_add_chat_requests.py": "e1ec21ef22b861aef056b760742de10fc52fad7e62a7f357b9ca673a0a5ec8d2",
+    "backend/migrations/versions/20260930_0004_add_memories.py": "81e91110594eb45a4857f475b5e5e257dedafe31119a2e4734a02f0e32f95fa2",
+    "backend/migrations/versions/20260930_0005_add_memory_extractions.py": "6cee4e7d60e4b187d67169752171e193d1b60fffdcc2f3b2906f305b38363b33",
+    "backend/migrations/versions/20260930_0006_add_memory_reconciliation.py": "34fabf764e695dc68bfc7a769315e0a7ed91450ccb885464d055fad7d958dfeb",
+    "backend/migrations/versions/20261001_0007_add_memory_extraction_lease.py": "259ec1cd98b1a49cf0a4f5d18979899b3a71e74e712f273441a568b78111cf0d",
+    "backend/migrations/versions/20261001_0008_add_agent_actions.py": "d17d1c98a66f7a051ae00fdfd4ffe2e0b40e29ebfd3e61cb8cedd2137b7c15f5",
+    "backend/migrations/versions/20261002_0009_add_emotion_events.py": "d940eec5685c9b52c210157fd1855f1189ff60f006591127c5e2eb2acc426984",
+    "backend/migrations/versions/20261002_0010_add_daily_life_events.py": "003706699c8170082cafb02e6f0032136bf60a61fce3068f783f0d3ee578689d",
+    "backend/migrations/versions/20261002_0011_add_dream_goals.py": "45cc073879f400f05ff0498c481616743cd78fbd96cb5431c0f72adf692451b6",
+    "backend/migrations/versions/20261003_0012_add_schedules.py": "8bf556ad05655f9adc4b882bfbeeb49d0590f035bf1ba421ff029ec95ac8e64b",
+    "backend/migrations/versions/20261003_0013_add_place_events.py": "d5f1cc5bf9a40f6565114e7400401247ff2ce83bbcb47ba27464248324745dba",
+    "backend/migrations/versions/20261003_0014_add_body_state_events.py": "721b07cf24cb52aa512f688fb5a70624f899013912ee366581ee2bcff69f5962",
+    "backend/migrations/versions/20261003_0015_add_cognitive_state_events.py": "4379bfaee16e9b6151aea640f78bddb05f0bac52a768a0e2831ee249310bc89d",
+    "backend/migrations/versions/20261003_0016_add_recommendations.py": "127656a7a73e7401af71e5446e693ac2ad1f102eabd96ea1805885b4877fb90f",
+    "backend/migrations/versions/20261003_0017_add_relationship_events.py": "9789e84a0cb5b72cf7210eddc611347edd0739e65bd9342c5f56c99fda983331",
+    "backend/migrations/versions/20261005_0018_add_auth_identities.py": "0ab6f5d90d27dcdcaa5338f24f9c8b66f0ddf4d502a099b1f2cacfe040a560bb",
+    "backend/migrations/versions/20261006_0019_add_admin_access.py": "7454625c2e2aabc35c68c800b3c866e54337cbb631f7fd5f51db763e51b39333",
+    "backend/migrations/versions/20261006_0020_add_account_deletion_audit.py": "5dde91fbd67adcfdea8f872a20202e82ad9932032a56315a135d62e9ddc08194",
+    "backend/migrations/versions/20261008_0021_add_activities.py": "8cb7caa03fb5cc0bc49a020473b69c8bcfef80f87d10da47ab63c6682426853b",
+    "backend/migrations/versions/20261009_0022_add_object_mentions.py": "a0e62e5fc9ec33e8df1d3ad554a460f9162358d4cd8015dd9459842d34d1e9fb",
+    "backend/migrations/versions/20261010_0023_add_object_identities.py": "ea7b8c90d72936dcdb9dd11c48e59f536f3c32464f1d39c980c0ef961ac0fa49",
+    "backend/migrations/versions/20261010_0024_add_thing_transition_plans.py": "8163e6d356cf277114c0734592ed8d96cd9d8b30bd92869a899a548f978c9225",
+    "backend/migrations/versions/20261011_0025_add_thing_application_history.py": "ce4cfec457c14332163f519528f9f67fc9303dc8c09fceb69a4a44f7daf33d5f",
+    "backend/migrations/versions/20261024_0026_add_chat_request_lease.py": "993244cc1a3116836dcd52556b41ee7aca23b432bd1e5434ae6360f1209c2cac",
+    "backend/migrations/versions/20261025_0027_add_chat_request_expiration.py": "8f44a4cf9df996ba67aabcd0361fb8ae8e970fcf936ed0b028e6f544617d71bf",
+    "backend/migrations/versions/20261026_0028_add_memory_use_restrictions.py": "47a1c6154489e6e03ae2b1476eb03738fcd7dd4bbe4b9fc33c64c621abe279d6",
+    "backend/migrations/versions/20261102_0029_schedule_crud.py": "5b4e8e807e0f2b73800e5b756cfb0f8aecd75ff1c0d9236b6cdb04b2727e369f",
+    "backend/migrations/versions/20261102_0030_schedule_recurrence.py": "fcfc6779ee3480716ea3ad24cc0af116fa8b4d7062351152167bf5d108ae524c",
+    "backend/models/__init__.py": "a8614ce84ed94be34d3c1a459b47149fc03528048b4d2ea5f13298395d741c6d",
+    "backend/models/activity.py": "ec9bfdfa0ab9af1bf7c9aa675c0e4138812b114d2e574a8356c0d64396cbb81b",
+    "backend/models/admin_audit_log.py": "df1b8b176bc11959cd3781b6575836df9ddea1d8a49561b43e4ec2cb6f6434d8",
+    "backend/models/admin_break_glass_session.py": "c56a693baa4bb1d58341a1d0a52553c9b2a7fa883c3c91f8edc183579d9680a6",
+    "backend/models/admin_grant.py": "5d1359fca5c27d6576e1bc06e237d8619e55f1f26f9d5de7e5cf048b579228cd",
+    "backend/models/agent_action.py": "1c36e20131c6fc1dd384404900491a34b53864d08a025bebb1e5a50a744e7f95",
+    "backend/models/auth_identity.py": "d88fe16858bb6a30259a499083212757ff797b30289cfdf0bf1d54c263277d6c",
+    "backend/models/body_state_event.py": "b562309df29861cc7c094356cfce2a1734beac56d3f4e0ec78ed3b41ffaaf1ab",
+    "backend/models/chat_request.py": "0d4199cfd4e35f30306a25561b4378a3dabc9ab8f8a2332cdddffac36ba5579d",
+    "backend/models/cognitive_state_event.py": "bb6ccfe5c062c5ac82a9a1f57a7e8a43c569e5ca072f0552121a8ae4bd4df2db",
+    "backend/models/common.py": "ff8b36d56c0b7df13915554f6bace2576dddef41a20df5afe1f09102cb612024",
+    "backend/models/conversation.py": "e8cef0f9be8c5e48106d3b2c5062c101e06bc806553b4e6456908943a928013c",
+    "backend/models/daily_life_event.py": "f2359485b7e949146783e7bcaef89ced234d2bdbe9e15bc5ad4fee3d7c1cd276",
+    "backend/models/dream_goal.py": "37d807ba18d4f9ac89605fa7e0338c3cc8fe198ebc8c980665c426b2b301e56e",
+    "backend/models/emotion_event.py": "acf5d9eddb9c0322f0768f4ea2f8c7a5c4e50ac2e0f7f2a439b742946c6a3018",
+    "backend/models/memory.py": "1edbe7bcab63c7f377219903ffe86679338c75d4d3ae888106d6799a5e47056f",
+    "backend/models/memory_extraction.py": "edbff68ca76c932a9bec9cc6562a451de9f5346ffa4a0248e5ec50195a3e1e63",
+    "backend/models/memory_use_policy.py": "b16828fec99f5bcfd172f7f4bfb6924d0c97bd2b9cb1b91ea803415dc954cff5",
+    "backend/models/message.py": "290abc7b19d3d37c3143ddd84aaf9a3f0c5116dd89846f571320792b8bfdde20",
+    "backend/models/object_alias.py": "c888eb36b2da8968a5a3b95207cfc479ed9f1edceed124b171f1a924de6503ce",
+    "backend/models/object_identity.py": "e6dbe6f7ce84aa37fa980953eaf3e039f662dccbee4d9bacdf32d43a000ff770",
+    "backend/models/object_mention.py": "fac3bd22adafd09db11d7a3d4934049b3bb8fcabc5d35ee4168faa187afbcc9d",
+    "backend/models/object_mention_identity_link.py": "283daf785be7a033e7733187e28eedb57699e5d861659cf5fefee21b3cfdec4d",
+    "backend/models/place_event.py": "c1cb8e627685a44249ed915f53886157d40e764980c38547f544f665a29808d2",
+    "backend/models/recommendation.py": "584d656a33e4b8bb7a75702add26edf86eacc1bd916a86535b0a729a88bea5b5",
+    "backend/models/relationship_event.py": "7f73bbc38dd532da2a1d9a2d981e75a25308f3bf6e3e836f5ba256acd40fa81b",
+    "backend/models/schedule.py": "b47af344379b98701fd8174470398a479b4e4bd14178e9fd41d5abbfeb9278e3",
+    "backend/models/schedule_series.py": "d8947b286b34d06337ab54aab8842c17db4828058aa72614085e291d634aa167",
+    "backend/models/thing_identity_transition.py": "42a2edb15874358153574365f8a79977998e133d25f56f4bf2847a7bf3e8a24a",
+    "backend/models/thing_transition_application.py": "3ff23800c4081ce8a83abb257ad32bf0c518b37cc01766a43523ffbf790da008",
+    "backend/models/user.py": "59daa62bf6532dae728a7580fbd0b5e045d240ad6bfaf95202faf2ec717a7493",
+    "backend/openai_analyzer.py": "3af8dbf7920471ed921975440d117579d3a1646b410a5b36698a4b5d5a567704",
+    "backend/private_model_access.py": "107e22a061fa4af5876bf8ec8dba35975180370368e3d634e3437d9405be618e",
+    "backend/requirements.constraints.txt": "a08179a91a4d88e975780f438c95cfeafa037ac21b0cb77fecca8d193a03cca3",
+    "backend/requirements.txt": "36e91ee980ceb4315d053698c12c665ec74839f8943417e01a889cc3b2a5f5e2",
+    "backend/resource_budget.py": "d3a063eaabbb24894cd683bacbb3dd2f901a1b597f7bb7a10f6be9424cadda06",
+    "backend/run_eval.py": "828c3fb72a1a1e9af7ea1ab54ec5963798716ec82ef4d4c8612d98608d3e3bdb",
+    "backend/schemas.py": "5c444a7a9a4c6bf6a0cb1559f917f2668051570ccfb7e0c520e9ea2002477171",
+    "backend/scripts/__init__.py": "06406dfc2d86f0100d123eaed649846463aa3b84aa6049ebb52afb967f9c6451",
+    "backend/scripts/dependency_inventory.py": "72f0b618558f65377b2cc263e8ba36796d5dd62c7985f8a76f57b8cabe088e1c",
+    "backend/scripts/grant_admin_role.py": "67969e034270f4484a2e7a512870ca11b3e0d44882c42ec191baa72c87c6bbbe",
+    "backend/scripts/link_supabase_identity.py": "8fb8796e6b39ca9ea987fe48d7111d6e368ed6dfe06c9f72dcd8d5f402513e16",
+    "backend/scripts/purge_deleted_accounts.py": "356e464eaa00089fee28e413e2da51f4b9c815802b6c5fb4d365b3f06c4cd9ef",
+    "backend/security_config.py": "d81ce1cced76a668194dc6a5de9fc93119a540f016c039bc1fb658045e8cab6e",
+    "backend/security_rate_limit.py": "be6a3d2f5a12f43048b6c810b099fd3c37bf510f22834010090142b0ad33694a",
+    "backend/supabase_auth_verifier.py": "ab4156b92a9fe887e48f303fa00a1957ac2748b9dff692e9bcc5d4c3acc153f3",
+    "backend/test_cases.json": "80eacdec5305f8d621487f526be8c7269ee1276e256294df27453294cbeb7167"
+  },
+  "product_file_count": 337,
+  "product_delta": {
+    "changed": [
+      "backend/agent/action_service.py",
+      "backend/agent/executor_service.py",
+      "backend/agent/record_daily_trace_executor.py",
+      "backend/agent/record_dream_goal_executor.py"
+    ],
+    "added": [
+      "backend/agent/declared_record_binding.py",
+      "backend/agent/goal_daily_evidence.py",
+      "backend/agent/goal_daily_evidence_schemas.py"
+    ],
+    "removed": []
+  },
+  "existing_C_file_set_sha256": "9d5efd72a430076eed1085a1c2cfa124544d89f4a09b18f09ad8084edf4d61da",
+  "product_behavior_port_changes": 0,
+  "cumulative_B": "PRESERVED_330_BASELINE_PRODUCT_FILES_IDENTICAL_SHARED_GUARDS_INSERT_ONLY",
+  "B_test_assets": "UNCHANGED_ALL_EXISTING_B_WORKTREE_FILES_PRESERVED_EXCEPT_THE_REVIEWED_4_C_PRODUCT_DELTAS",
+  "C_test_asset": {
+    "source": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\c_regression.py",
+    "source_sha256": "53791eb8daafa3d4583a5743fd9bac61b3d42bebde0cb8f05404cdc53e415400",
+    "committed_path": "backend/evals/c_goal_daily/c_regression.py",
+    "committed_sha256": "87e2cc5cd5c44337f497eb537f4aa0a2687d7d82e660d7e44b650ea057702c82",
+    "port_changes": "ONLY_IMPORT_AND_ISOLATED_OUTPUT_BOOTSTRAP_CLASS_FUNCTION_INPUT_AND_GENERATOR_ASTS_IDENTICAL",
+    "uses_existing_B_assets": "backend/evals/b_reuse",
+    "launcher": "backend/evals/c_goal_daily/run.py"
+  },
+  "reused_evidence": {
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\REPORT.txt": "8d0ef99471f41618a3184f770d208eed32553fef825e6b809c232e94cb00a954",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\MINIMAL_DIFF.patch": "fa52f550a3c72ffbb99cc4429a00ca86ce09248bd6fc4640efe1980bb83792c0",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\FINAL_COVERAGE.json": "c7fa601ddc171be5eb90d4434e429bcb105890fbf0485cee64517ac734f11ce7",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\REQUIREMENT_MAPPING.json": "b11759473baad0449e8e3bb237e102a67f7a1a2d2d0b4e2d2e25854393131315",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\B_ACCEPTANCE_RECORD.json": "48bffcc95305fd3f29fed6eea18c0f4cd3f73ad64be95406074137b67cf93077",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\B_EVIDENCE_BINDING.json": "465529ec00efedceda743ed46a7d50eb55591ee4303ca9ea6d55301b2059f372",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\INTEGRITY.json": "7b0ac101d07e88bafdefb8ab2d4c5f6d974362629d533a93a3a00af680856ec0",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\CANDIDATE_MANIFEST.json": "ab6167b7e348084017426a52222c90fd89043eae7be8a250804918cd8b5723e0",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\STATIC.json": "c79b3a70aea9c17854121e9ffd503ff4ffa717ae8f1f33cd4e0728be75888b6c",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\c_regression.py": "53791eb8daafa3d4583a5743fd9bac61b3d42bebde0cb8f05404cdc53e415400",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\c-regression-before-integration.py.txt": "4d350c8a37904383c4360015521dc899bebe142aa5c5a6acb4b8f31638625cea",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\ARTIFACT_MANIFEST.json": "cb98d8e7a1e2d6e8ff9568b6dbf45ed691cf91c299aff8af165f44b2b3399af6",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\c-final.json": "b81220d231262017de75f2b15749ef8e2bfaaecd88f6d54147895270dbadc9ce",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\c-final.process.json": "6438de7863e99ecf7e260222dc53fa12a0ae9fcf0bfdcf7aeb36b9744e9d779d",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\c-integration-failure.json": "05559a066fcaad2f2dccd7a94f11290ba9c2f0ffebd3863849d6ec3d96d15b34",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\c-integration-failure.process.json": "919e20278bdf67de1c3e08c191468855c93ad43abeb0b327e704c4bf70bafa1e",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\b-affected-regression.json": "e55de8e320d6c395c29cfa54274b02a0c2821ed52fcad707dfceebc869cb0ed7",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\b-affected-regression.process.json": "8e57e0aa1cd0e1002a1c21fda870e49dab679eb8f50dad83e1f0c81e08b7e6b3",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-reuse.json": "e042efd4012689a7b9a0d4a99086627e82a604e8a3142424fb76e2d2cbd1dd75",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-reuse.process.json": "9277adc73a1a82d92a90bda3ea45b704440ceafa4c6389e96475693df5212f30",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-reuse.json": "97039e22c7050d82901416da559f378d1252f58e2944b36c903f0117f38540fc",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-reuse.process.json": "651f1fc06bbf8837fe6f791c231b1ab8d216ce66db95f4eb704b8c701bbf493c",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-cache.json": "04cc7119ab436fe3cfbd200f01177f1254cd828a4db114bda1d8fb77da5abc57",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-cache.process.json": "fed29ecfeb07e13054eb4eb6fb20bca9ac5fcffddd4ea00abaf0f2d84e2409f0",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-cache.json": "08d3c808593416ed6ffabc995cf46076ba3e9a87f187a926fbb80883d00f5eda",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-cache.process.json": "db52e6dbdf9c75b100b55e59d11b47bc09a17ef69c4f7222d1932cd495d6bb3d",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-plan.json": "28222bac8e0c7f83cb6b07893d4b00d1bcca65e5529958b52aa9dd2597667b8a",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-plan.process.json": "0c765adf297678fae07d4b5f6fdb160844e46b046e6e1a32ef360dce618f6925",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-plan.json": "c76459be0889cfa11dd8dd67de7649c2b23d9812ea905d8fa7ffc9cd6bb1dfa8",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-plan.process.json": "39078e683bfd7fdea8834362c207a4e96ae44224ad7db26f78cae5d9c4a85bf6",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-context.json": "07730ae39b773637f055b25b70686ecdb82a004c4dabf348e9db1e142bf78d73",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-context.process.json": "a4497cb278612577af8b079325d21ecccd28233ca37438d8e71c0cfdcd26a8da",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-context.json": "78b9d49e18a3552a90760f80c5b6d91b829c139811584414f775d1e2a56493f3",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-context.process.json": "3d3cddbddb6287070af182ed2d17f8dd68d22bff832c2252bfd1fbad883a12ff"
+  },
+  "old_executions": [
+    {
+      "label": "c-final",
+      "counts": {
+        "PASS": 54,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "runtime_python_files": 315,
+      "test_source_sha256": "4d350c8a37904383c4360015521dc899bebe142aa5c5a6acb4b8f31638625cea",
+      "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\c-final.json",
+      "sha256": "b81220d231262017de75f2b15749ef8e2bfaaecd88f6d54147895270dbadc9ce"
+    },
+    {
+      "label": "c-integration-failure",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "runtime_python_files": 315,
+      "test_source_sha256": "53791eb8daafa3d4583a5743fd9bac61b3d42bebde0cb8f05404cdc53e415400",
+      "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\c-integration-failure.json",
+      "sha256": "05559a066fcaad2f2dccd7a94f11290ba9c2f0ffebd3863849d6ec3d96d15b34"
+    },
+    {
+      "label": "b-affected-regression",
+      "counts": {
+        "PASS": 18,
+        "FAIL": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0
+      },
+      "runtime_python_files": 315,
+      "test_source_sha256": "4d350c8a37904383c4360015521dc899bebe142aa5c5a6acb4b8f31638625cea",
+      "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\b-affected-regression.json",
+      "sha256": "e55de8e320d6c395c29cfa54274b02a0c2821ed52fcad707dfceebc869cb0ed7"
+    }
+  ],
+  "old_unique_scope": "55_C_AND_18_B_ACROSS_54_1_18_THREE_RUNS_NOT_ONE_73_PASS_RUN",
+  "historical_failures": [
+    {
+      "label": "baseline-goal-reuse",
+      "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-reuse.json",
+      "sha256": "e042efd4012689a7b9a0d4a99086627e82a604e8a3142424fb76e2d2cbd1dd75"
+    },
+    {
+      "label": "baseline-daily-reuse",
+      "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-reuse.json",
+      "sha256": "97039e22c7050d82901416da559f378d1252f58e2944b36c903f0117f38540fc"
+    },
+    {
+      "label": "baseline-goal-cache",
+      "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-cache.json",
+      "sha256": "04cc7119ab436fe3cfbd200f01177f1254cd828a4db114bda1d8fb77da5abc57"
+    },
+    {
+      "label": "baseline-daily-cache",
+      "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-cache.json",
+      "sha256": "08d3c808593416ed6ffabc995cf46076ba3e9a87f187a926fbb80883d00f5eda"
+    },
+    {
+      "label": "baseline-goal-plan",
+      "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-plan.json",
+      "sha256": "28222bac8e0c7f83cb6b07893d4b00d1bcca65e5529958b52aa9dd2597667b8a"
+    },
+    {
+      "label": "baseline-daily-plan",
+      "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-plan.json",
+      "sha256": "c76459be0889cfa11dd8dd67de7649c2b23d9812ea905d8fa7ffc9cd6bb1dfa8"
+    },
+    {
+      "label": "baseline-goal-context",
+      "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-goal-context.json",
+      "sha256": "07730ae39b773637f055b25b70686ecdb82a004c4dabf348e9db1e142bf78d73"
+    },
+    {
+      "label": "baseline-daily-context",
+      "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\results\\baseline-daily-context.json",
+      "sha256": "78b9d49e18a3552a90760f80c5b6d91b829c139811584414f775d1e2a56493f3"
+    }
+  ],
+  "historical_failure_records_unchanged": true,
+  "coverage_mapping": [
+    {
+      "case": "test_D01_reuse_owner",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D02_reuse_conversation",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D03_reuse_message",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D04_reuse_payload",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D05_reuse_context",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D06_reuse_normal",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D07_cache_owner",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D08_cache_result_id",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D09_cache_result_flag",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D10_cache_normal",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D11_plan_payload",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D12_plan_message",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D13_plan_normal",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D14_nullable",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D15_rollback_retry",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D16_finalize_loss",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_D17_failed_corrupt",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G01_reuse_owner",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G02_reuse_conversation",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G03_reuse_message",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G04_reuse_payload",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G05_reuse_context",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G06_reuse_normal",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G07_cache_owner",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G08_cache_result_id",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G09_cache_result_flag",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G10_cache_normal",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G11_plan_payload",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G12_plan_message",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G13_plan_normal",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G14_nullable",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G15_rollback_retry",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G16_finalize_loss",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_G17_failed_corrupt",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I01_owned_read_only_example",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I02_six_statuses_not_promoted",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I03_anonymous_before_queries",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I04_foreign_missing_and_invalid",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I05_inactive_user_and_conversation",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I06_corrupt_source_and_payload",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I07_nullable_or_unfinished_unverifiable",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I08_same_owner_cross_conversation",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I09_unsupported_is_not_empty_progress",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I10_privacy_abstains",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I11_existing_policy_revocation",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I12_database_error_is_safe_503",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I13_capability_and_registry_guards",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I14_original_get_owner_contracts",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I15_cumulative_seven_domains_read_only",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_P01_goal_classification_binding",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_P02_daily_classification_binding",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_P03_goal_completed_corrupt_reregister",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_P04_daily_completed_corrupt_reregister",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_P05_existing_public_error_responses",
+      "status": "PASS",
+      "source_execution": "c-final"
+    },
+    {
+      "case": "test_I16_c_failures_preserve_seven_domain_controls",
+      "status": "PASS",
+      "source_execution": "c-integration-failure"
+    },
+    {
+      "case": "test_M01_five_domains_cumulative_read_only",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_M02_relationship_failure_retry_preserves_five_domains",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_M03_body_failure_retry_preserves_five_domains",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_M04_cognitive_failure_retry_preserves_five_domains",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_M05_emotion_failure_retry_preserves_five_domains",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_M06_foreign_principal_five_domains_rejected",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_M07_changed_emotion_invalidates_five_domain_read",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_01_create_pending_approval_and_replay",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_B11_complete_owner",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_B19_complete_normal",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_C11_complete_owner",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_C19_complete_normal",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_E10_complete_owner",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_E18_complete_normal",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_P01_cache_owner",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_P17_plan_payload",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_P24_normal_cache",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    },
+    {
+      "case": "test_L01_changed_tool_cannot_skip_registration_binding",
+      "status": "PASS",
+      "source_execution": "b-affected-regression"
+    }
+  ],
+  "requirement_mapping_source": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\REQUIREMENT_MAPPING.json",
+  "B_acceptance_record": "PRESERVED_HISTORICAL_LIMITED_RECORD_NOT_NEW_B_WIDE_APPROVAL",
+  "new_portability": {
+    "scope": "SELECTED_18_C_AND_6_B_RAM_PORTABILITY_NOT_NEW_73_OR_NATIVE_EXECUTION",
+    "counts": {
+      "PASS": 24,
+      "FAIL": 0,
+      "ERROR": 0,
+      "NOT_RUN": 0
+    },
+    "result": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-portability-lbr9arqd\\results\\portability.json",
+    "sha256": "ba7564bb38bcedb1ae22022f344b7e45bb4c851b4932a63493f77f40f9378d5b",
+    "process": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-portability-lbr9arqd\\process.json",
+    "process_sha256": "63d93ee729322a79d96ff3e8d80c3a05b62fc698ae6d01d33044b6709940a46b",
+    "static": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-local-commit-20261119-1\\PORTABILITY_STATIC.json",
+    "static_sha256": "2307430c61ecb1a48f6379bf0f2ae75da86ddd7f2f0c56869c3f48d020913a95",
+    "reader_cases": [
+      {
+        "case": "test_I01_owned_read_only_example",
+        "reader_DML": 0,
+        "data_unchanged": true,
+        "query_only_restored": true
+      },
+      {
+        "case": "test_I04_foreign_missing_and_invalid",
+        "reader_DML": 0,
+        "data_unchanged": true,
+        "query_only_restored": true
+      },
+      {
+        "case": "test_I06_corrupt_source_and_payload",
+        "reader_DML": 0,
+        "data_unchanged": true,
+        "query_only_restored": true
+      },
+      {
+        "case": "test_I11_existing_policy_revocation",
+        "reader_DML": 0,
+        "data_unchanged": true,
+        "query_only_restored": true
+      },
+      {
+        "case": "test_I15_cumulative_seven_domains_read_only",
+        "reader_DML": 0,
+        "data_unchanged": true,
+        "query_only_restored": true,
+        "domains": 7,
+        "original_B_rows_preserved": true
+      }
+    ],
+    "safety": {
+      "network_attempts": 0,
+      "subprocess_attempts": 0,
+      "non_ram_database_attempts": 0,
+      "environment_file_attempts": 0,
+      "ram_connections": 24,
+      "paid_calls": 0,
+      "runner_retries": 0
+    },
+    "compile_files": 323,
+    "automatic_retries": 0
+  },
+  "preserved_contract": [
+    "owner-only AuthPrincipal",
+    "original nullable source bindings",
+    "source use policy revalidation",
+    "read-only inspection no saved relation",
+    "not_evaluated progress/null completion",
+    "existing Receipt Recovery explicit approval"
+  ],
+  "not_implemented": [
+    "permanent Goal-Daily link",
+    "automatic progress or completion writes",
+    "public HTTP route",
+    "new Agent table migration",
+    "Activity Recorder extra writes",
+    "mobile SDK network changes"
+  ],
+  "remaining": {
+    "C_PostgreSQL_Native": "NOT_RUN",
+    "C_HTTP": "NOT_RUN",
+    "C_browser_device": "NOT_RUN",
+    "independent_type_checker": "NOT_RUN_NO_NEW_TOOL_INSTALL",
+    "Frozen7": "7_NOT_RUN",
+    "N12": "HOLD",
+    "B7": "HOLD",
+    "Release": "BLOCKED"
+  }
+}
