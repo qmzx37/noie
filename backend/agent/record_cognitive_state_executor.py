@@ -7,6 +7,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import SQLAlchemyError
 
 from agent.cognitive_state_schemas import RecordCognitiveStateArguments
+from agent.state_record_binding import validate_state_record
 from agent.executor_registry import ExecutorContext, ExecutorResult
 from agent.tool_policy import CONFIDENCE_THRESHOLDS
 from database import SessionLocal
@@ -40,7 +41,7 @@ def record_cognitive_state_executor(
                 AgentAction.action_id == UUID(context.action_id),
                 AgentAction.user_id == UUID(context.user_id),
             ).with_for_update())
-            if (action is None or action.tool_name != "record_cognitive_state"
+            if (action is None or context.tool_name != "record_cognitive_state" or action.tool_name != "record_cognitive_state"
                 or action.intent != "record_cognitive_state" or action.action_type != "cognitive_state"
                 or action.mode != "record" or action.requires_confirmation
                 or action.status != "processing" or action.attempt_count != context.attempt_count):
@@ -75,6 +76,10 @@ def record_cognitive_state_executor(
             item = db.get(CognitiveStateEvent, inserted_id) if inserted_id else db.scalar(select(CognitiveStateEvent).where(CognitiveStateEvent.agent_action_id == action.id))
             if item is None:
                 raise RecordCognitiveStateError
+            try:
+                validate_state_record(db, action, item=item)
+            except (ValueError, TypeError):
+                raise RecordCognitiveStateError from None
             if before_commit is not None:
                 before_commit()
             db.commit()

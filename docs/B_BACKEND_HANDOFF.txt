@@ -1,0 +1,75 @@
+NOIE LAB 3.0 - verified cumulative B backend preservation
+
+Purpose and base
+- Local preservation only; not a B-wide closeout or production approval.
+- Base: c1ecb773675c2a1d39480633bdb825f8737987cf (preserved isolated B checkpoint).
+- Base tree: 0adda481017df8877fda488c4e1d1e7d8a51ef1f.
+- C:\noie main was c5979ad2c776553c0373543d3bce58fde312b48a, NOT this base.
+  Its unrelated later work and dirty files are not merged, reverted or staged here.
+- Exact source: noie-b-backend-public-action-closeout-20261118-1/candidate/backend.
+  Native closeout -20261119-2 confirmed this same source without product edits.
+- New C product implementation and unrelated Mobile changes are excluded.
+
+Cumulative product delta: six modifications and two added helpers
+- action_service.py: validate State/Relationship plan re-registration bindings;
+  Relationship checks stored AND requested classification to prevent bypass.
+- executor_service.py: validate completed State/Relationship cache before return.
+- record_body_state_executor.py, record_cognitive_state_executor.py,
+  record_emotion_executor.py: validate reused record ownership/payload and context.
+- record_relationship_event_executor.py: validate complete batch source/payload.
+- state_record_binding.py and relationship_action_binding.py: shared validation;
+  reject inconsistent records/results without silently repairing persisted data.
+- No schema/migration, acceptance policy, Receipt Guard or Schedule approval change.
+
+Byte correspondence
+- All 334 backend paths in the verified Candidate match this worktree byte-for-byte.
+- 326 already match the base; the eight paths above provide the ENTIRE backend delta.
+- B_BACKEND_VERIFIED_EVIDENCE.json records every backend SHA256 and evidence reference.
+- The inherited backend/.env.example stays unchanged; the filtered Candidate omits it.
+- The original 447-file Candidate differs from the base in six Mobile UX files.
+  Those are explicitly listed in the JSON but NOT imported by this backend commit.
+  Therefore no full Mobile/tree equivalence or fresh B-6 browser result is claimed.
+
+Reused evidence (NOT rerun for this commit)
+- SQLite: 40 public + 8 cumulative + 23 regression cases in THREE separate runs;
+  71 unique mapped cases, not one 71-PASS execution. Previous failures remain.
+- PostgreSQL 18.6 / new synthetic DB / Migration 0030: 32 unique contracts across
+  TWO runs: first 29 PASS / 1 ERROR / 2 NOT_RUN; follow-up 3 PASS.
+  The original harness error remains in the original evidence and is not erased.
+- COMMIT fault injection is before driver COMMIT; uncertain COMMIT, server outage
+  recovery, real identity/authentication and production operation are not proved.
+- Original reports/results stay in their original Temp folders; only paths/hashes
+  and case mappings are committed. The JSON links 32 actual Native case files.
+- B_CLOSEOUT_DECISION_DRAFT.json is not treated as an adopted acceptance record.
+
+Reusable RAM regression assets
+- backend/evals/b_reuse contains the four existing regression modules. Test classes,
+  setup helpers, generated-case loops and Assertions have identical ASTs to source.
+- Only relationship_regression bootstrap paths/SQLiteSession loading were ported.
+  sqlite_fixture.py contains the exact trusted SQLiteSession class, not a new fixture.
+  It adapts PostgreSQL SET TRANSACTION READ ONLY to SQLite SELECT 1, so RAM tests
+  do NOT prove PostgreSQL locks, isolation, native constraints or server read-only mode.
+- Run the supported bounded launcher from this worktree with the existing test env:
+  & 'C:\Users\qmzx3\AppData\Local\Temp\noie-b5-action-status-ux-20261115-1\.venv\Scripts\python.exe' -I -u -B backend/evals/b_reuse/run.py
+- No dependency installation is performed. Validated interpreter: Python 3.14.3;
+  existing SQLAlchemy 2.1.1 / Pydantic 2.12.5 environment. Product dependency policy
+  and requirements are unchanged. Other environments need their own compatibility check.
+- Optional positional arguments select exact existing test method names, fail-fast.
+  Default: 12 representative cache/owner/route/five-domain/rollback portability cases.
+  Output uses a NEW OS Temp directory; no original result file is overwritten.
+- Launcher sanitizes inherited environment, disables dotenv and bytecode, uses one
+  child with 180-second bound, no retries. Existing child audit rejects network/DNS,
+  subprocess creation, non-RAM SQLite and .env reads before importing product code.
+- New checks: 12 PASS / 0 FAIL / 0 ERROR / 0 NOT_RUN for test relocation only;
+  318 Python files compiled in memory; original test/fixture AST equality confirmed.
+  These 12 are NOT added to historical unique counts or labeled Native/HTTP PASS.
+
+Preservation and next use
+- Keep original evidence, approvals, used markers and historical failures untouched.
+- No secrets, user data, environments, DB/container data or bulk logs added here.
+- No Native/HTTP/browser/iPhone run, migration, deployment or remote Git operation.
+- Start C on this new B preservation commit, not on C:\noie main or a later C Temp
+  implementation. Adding C functionality requires its own scope and verification.
+- Frozen Relationship originals: NOT_RUN. N12: HOLD. B-7: HOLD.
+  Old interrupted Docker run Cleanup: UNKNOWN and its resources remain preserved.
+  Release: BLOCKED. This commit does not grant B-wide approval or release permission.

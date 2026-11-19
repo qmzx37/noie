@@ -66,6 +66,12 @@ def record_relationship_event_executor(
                     # 저장 후 finalize 유실은 최초 묶음을 그대로 재사용합니다. 일부 묶음은 정상 성공이 아닙니다.
                     if len(existing) != len(arguments.records) or [item.record_index for item in existing] != list(range(len(existing))):
                         raise RecordRelationshipError
+                    # A complete batch must still belong to this immutable source and plan.
+                    for item, record in zip(existing, arguments.records):
+                        if (item.user_id != action.user_id or item.conversation_id != action.conversation_id
+                                or item.message_id != action.message_id
+                                or any(getattr(item, field) != value for field, value in record.model_dump().items())):
+                            raise RecordRelationshipError
                     return ExecutorResult(outcome="relationship_recorded", data={
                         "relationship_event_ids": [str(item.id) for item in existing], "recorded": False,
                     })

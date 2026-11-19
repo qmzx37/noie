@@ -207,6 +207,21 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
                     or row.message_id != data.message_id):
                 raise ActionConflictError("chat_delivery_binding_changed")
             from agent.schedule_contract import SCHEDULE_ARGUMENTS
+            if (plan.tool_name == 'record_relationship_event' or plan.action_type == 'relationship'
+                    or row.tool_name == 'record_relationship_event' or row.action_type == 'relationship'):
+                from agent.relationship_action_binding import validate_relationship_plan_reuse, validate_completed_relationship
+                try:
+                    validate_relationship_plan_reuse(row, values)
+                    if row.status == 'completed':
+                        validate_completed_relationship(db, row)
+                except (ValueError, TypeError):
+                    raise ActionConflictError('relationship_request_binding_changed') from None
+            from agent.state_record_binding import STATE_RECORDS, validate_state_plan_reuse
+            if plan.tool_name in STATE_RECORDS:
+                try:
+                    validate_state_plan_reuse(row, values)
+                except (ValueError, TypeError):
+                    raise ActionConflictError("state_request_payload_changed") from None
             if plan.tool_name in SCHEDULE_ARGUMENTS:
                 try:
                     existing_arguments = SCHEDULE_ARGUMENTS[plan.tool_name].model_validate(row.arguments).model_dump(mode="json")

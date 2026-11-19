@@ -124,6 +124,18 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
 
             now = datetime.now(timezone.utc)
             if action.status == "completed":
+                if action.tool_name == 'record_relationship_event' or action.action_type == 'relationship':
+                    from agent.relationship_action_binding import validate_completed_relationship
+                    try:
+                        validate_completed_relationship(db, action)
+                    except (ValueError, TypeError):
+                        raise ExecutorConflictError('completed_relationship_binding_invalid') from None
+                from agent.state_record_binding import is_state_record, validate_state_record
+                if is_state_record(action):
+                    try:
+                        validate_state_record(db, action, completed=True)
+                    except (ValueError, TypeError):
+                        raise ExecutorConflictError("completed_state_binding_invalid") from None
                 return action, None
             if action.status == "processing":
                 if action.lease_expires_at is not None and action.lease_expires_at > now:

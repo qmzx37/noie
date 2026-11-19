@@ -10,6 +10,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import SQLAlchemyError
 
 from agent.emotion_schemas import EmotionRecordArguments
+from agent.state_record_binding import validate_state_record
 from agent.executor_registry import ExecutorContext, ExecutorResult
 from database import SessionLocal
 from account_write_guard import require_active_account_for_write
@@ -62,6 +63,7 @@ def record_emotion_executor(
             )
             if (
                 action is None
+                or context.tool_name != "record_emotion"
                 or action.tool_name != "record_emotion"
                 or action.status != "processing"
                 or action.attempt_count != context.attempt_count
@@ -135,6 +137,10 @@ def record_emotion_executor(
             )
             if event is None or event.user_id != action.user_id:
                 raise RecordEmotionValidationError
+            try:
+                validate_state_record(db, action, item=event)
+            except (ValueError, TypeError):
+                raise RecordEmotionValidationError from None
             if before_commit is not None:
                 before_commit()
             db.commit()
