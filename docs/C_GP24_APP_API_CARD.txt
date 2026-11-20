@@ -1,0 +1,96 @@
+GP24 앱 API와 단일 확인 카드 - 격리 구현 인계
+
+기준 제품: 4a660705b9a0b3682cfe9ae3e06a5239eb5c0d02
+기준 프런트: 위 커밋의 mobile (Expo48/React18). SDK58 사본을 이식하지 않았다.
+설치된 검증 도구: Expo48.0.21 / React18.2.0 / RN0.71.14 / TypeScript4.9.5.
+node_modules는 기존 SDK48 설치를 참조하는 격리 worktree의 junction이며 커밋 대상이 아니다.
+새 패키지 설치·SDK/lockfile/데이터 구조·Migration 변경 없음.
+
+1. 전용 API
+agent.router가 agent.goal_progress_card_router를 포함한다.
+모두 /agent/goal-progress 아래이며 기존 인증 Principal이 필수다. AUTH OFF도 익명 쓰기를 허용하지 않는다.
+GET /targets: 자신의 접근 가능한 Goal/Daily 후보, 종류별 최신50개 안에서 유효한 근거만 반환.
+GET /goals/{goal_id}: 현재 진행 projection과 저장된 수량 기준 읽기.
+POST /preview: request_id/goal_id/daily_id/effects/선택적 definition/completion_choice/unlink_link_id.
+  읽기 전용. CardReview와 현재 projection/표시용 기준을 반환한다.
+POST /cards: 서버 preview의 CardReview를 기존 coordinator로 재검증하고 pending Action을 등록한다.
+  저장 단계이며 읽기 전용도, 사용자 승인도, 도메인 효과 실행도 아니다.
+GET /cards/{request_id}: 기존 get_card. 읽기만 하며 제한된 근거는 과거 표시도 가린다.
+POST /cards/{request_id}/confirm-execute: card_digest + confirmation_digest.
+  한 사용자 확인 요청에서 기존 confirm_card → execute_card를 호출한다.
+POST /cards/{request_id}/retry: card_digest. 기존 실행기의 명시적 재시도, 자동 승인 없음.
+POST /cards/{request_id}/cancel: card_digest. 남은 실행만 취소하며 기존 저장 효과를 철회하지 않는다.
+
+본문 user_id/approved는 권한이 아니다. Draft/Command는 extra=forbid이며 CardReview.owner도 Principal과 대조한다.
+선행 링크 Action과 Progress Action의 서로 다른 confirmation ID 및 공통 계획 결속은 기존 coordinator가 검증한다.
+일반 공개 Action allowlist는 확장하지 않았다. 카드/Progress 내부 Action의 generic 조회·실행 차단도 그대로다.
+Action steps의 내부 result/error 문자열은 앱 응답에서 제외한다. 원문 제한 응답을 과거 값과 병합하지 않는다.
+단계가 별도 commit인 원래 정책을 유지하며, 503/응답 유실을 전체 rollback으로 표시하지 않는다.
+
+2. 앱 사용 흐름
+기존 꿈의 조각 화면에 GoalProgressPanel 하나를 연결했다. 로컬 Routine ID를 서버 Goal ID로 간주하지 않는다.
+대상 불러오기 → 서버의 Goal/Daily 선택 → 효과/정확소수/날짜/명시적 수행 보고 입력 → 반영 내용 검토.
+검토는 preview만 호출한다. 화면 열기/렌더링으로 등록·승인·실행하지 않는다.
+확인하고 반영 버튼 한 번에 prepare 후 서버가 반환한 confirmation_digest로 confirm-execute를 호출한다.
+수행량+선택적 자기 보고 상태를 같은 카드에 결속할 수 있다. 초기 기준 configure도 기존 계약으로 전달한다.
+정정/철회/근거 재확인/자기 보고 상태/전체 bucket 철회+unlink는 현재 coordinator가 지원하는 범위만 연결한다.
+100%·Goal 자기 보고 완료·Action 완료는 별도 표시다. completed 후 하향 정정의 keep/reopen은 기본 선택하지 않는다.
+십진 문자열을 숫자 연산으로 바꾸지 않는다. 서버 preview의 원값을 승인하고 화면 계산값으로 덮어쓰지 않는다.
+현재 percent=null은 평가 보류이며0이나 last_approved_percent로 대체하지 않는다.
+옛 카드에는 과거 승인과 현재 상태를 구분하는 표시가 있다.
+
+쓰기 요청은 한 번만 전송한다. 기존 chat helper의 401 쓰기 재전송을 GP24에는 사용하지 않는다.
+기존 getValidAuthSession을 전송 전에 사용하되 GP24 응답의401/실패/시간 초과를 자동 replay하지 않는다.
+즉시 busy ref로 이중 클릭을 막는다. 재렌더/재접속/복원으로 쓰기하지 않는다.
+명시적 재시도만 같은 request/digest를 사용한다. UNKNOWN은 결과 확인부터 제공한다.
+원문 제한/로그아웃/사용자 세대 변경/늦은 응답에서 이전 개인 카드·계획을 다시 표시하거나 실행하지 않는다.
+메모리 상태만 사용하며 새로운 영구 카드/승인 저장소를 추가하지 않았다.
+
+3. 테스트 전용 origin과 운영 경계
+새 GP24 client는 EXPO_PUBLIC_GP24_API_ORIGIN의 명시적 빌드 주입이 없으면 요청 전 fail-closed한다.
+API_BASE_URL로 fallback하지 않는다. 허용 origin은 loopback HTTP(S), 또는 사설 IPv4 HTTPS다.
+운영 Render/Supabase 및 공개 origin은 이 격리 client에서 거부한다. 실제 LAN/인증서 신뢰는 검증하지 않았다.
+SDK48의 모든 runtime이 이 환경변수를 자동 주입한다고 주장하지 않는다.
+확인한 Webpack 테스트 경로는 DefinePlugin으로 이 값을 정확히 주입한다. Native 설정/기기 실행은 별도 범위다.
+기존 다른 앱 기능의 운영 주소/기존 provider 인증 코드는 이번에 전역 리팩터링하지 않았다.
+오프라인 빌드는 정확한 constants 모듈의 테스트 override를 사용하고 원래 운영 주소가 번들에 없음을 감사한다.
+합성 Principal은 RAM 테스트 dependency override에만 존재하며 제품의 synthetic-login 경로를 만들지 않았다.
+
+4. 재사용 가능한 무료 검증
+원본 Fixture/기존 Assertion/Guard를 수정하지 않았다.
+backend/evals/c_goal_progress/card_api_tests.py는 기존 card_tests RAM Fixture를 상속한다.
+SQLite FK 확인, 실제 coordinator/Executor/Action을 사용하는 TestClient ASGI이며 실제 서버가 아니다.
+Windows 기본 이벤트 루프의 self-pipe가 기존 network Guard에 걸려, 새 테스트 안에 descriptor를 받지 않는
+MemorySelector/MemoryLoop만 결속했다. Guard는 유지하고 OS 소켓 없이 ASGI 스레드 알림을 처리한다.
+실제 socket/네트워크·운영 인증·PostgreSQL 동시성의 증거로 사용하지 않는다.
+
+PowerShell 예시(실제 서버/Native 명령이 아님):
+$env:NOIE_C_TEST_OUTPUT='<새 고유 결과 폴더; results 하위 폴더를 먼저 준비>'
+<기존 Python> -B backend/evals/c_goal_progress/card_api_tests.py <고유 label>
+node mobile/tests/goalProgress.test.cjs <고유 label>
+node mobile/tests/offline_gp24_build.cjs <고유 label>
+결과는 exclusive-create하며 이전 label을 덮어쓰지 않는다.
+UI 검증은 기존 TS VM/React hook mock 방식의 실제 컴포넌트 이벤트와 ReactDOMServer SSR을 구분한다.
+실제 브라우저·네이티브 렌더·터치·레이아웃 스크린샷 검증은 수행하지 않았다.
+
+최종 근거 위치:
+C:\Users\qmzx3\AppData\Local\Temp\noie-c-gp24-app-api-20261120-1
+results/api-final-v2.json: 24 PASS
+results/ui-final-v2.json: 22 PASS (컴포넌트/클라이언트/SSR, 실제 화면 아님)
+results/impact-final.json: C4 + B2 = 6 PASS
+세 실행의 서로 다른52개 사례다. 기존 Native14/과거 무료 결과에 더한 수치가 아니다.
+types-final.json의71소스/오류0 및 최종 기능 보완 후 동일한 전체 tsc 재검사 오류0.
+results/web-final-v2.json: 최종 실제 App Webpack 컴파일/주소 감사 PASS.
+중간 오류/실패 파일도 같은 results에 보존한다. 최종 성공으로 과거 실패를 삭제하지 않는다.
+보고서/coverage의 SHA256 목록이 실제 근거와 소스를 결속한다. 원시 로그·번들은 커밋하지 않는다.
+
+5. 후속 승인 범위
+실제 localhost HTTP·Web UI에서 합성 인증/합성 데이터로 대상 선택~한 확인~부분 성공~명시적 재시도,
+정확소수/nullable 진행값/완료 하향 선택/제한 근거 가림/계정 전환/취소를 확인하는 최소 실행이 남았다.
+기존 검증된 격리 Host/합성 인증 자산을 선별 재사용하되 새 origin과 결과 경로를 결속해야 한다.
+현재 패키지는 서버 실행 승인이나 일회용 Native 승인 패키지가 아니다. 실제 실행 명령을 발급하지 않는다.
+이전 coordinator Native14 증거는 그대로인 내부 코드/당시 환경에만 적용한다.
+새 API/UI 커밋 전체가 Native 검증됐다고 승계하지 않는다.
+이전 Host OLD_INVENTORY_CHANGED HOLD/컨테이너 UNKNOWN은 보존하며 조사를 재개하지 않는다.
+GP24 전체 PARTIAL / Frozen7 NOT_RUN / N12 HOLD / B-7 HOLD / Release BLOCKED.
+A/B/C/D 및 필요한 최종 검증 전 운영 배포 금지.

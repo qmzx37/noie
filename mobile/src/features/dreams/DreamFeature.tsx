@@ -49,6 +49,7 @@ export type DreamTorchDisplayItem = {
 
 export type DreamFeatureProps = {
   summaryNode: ReactNode;
+  progressNode?: ReactNode;
   torch: DreamTorchDisplayItem | null;
   activeDreamFragments: DreamFragmentDisplayItem[];
   completedDreamFragments: CompletedDreamFragmentDisplayItem[];
@@ -67,6 +68,7 @@ export type DreamFeatureProps = {
 
 export function DreamFeature({
   summaryNode,
+  progressNode,
   torch,
   activeDreamFragments,
   completedDreamFragments,
@@ -110,6 +112,7 @@ export function DreamFeature({
       </View>
 
       {summaryNode}
+      {progressNode}
 
       {!hasDreamContent ? (
         <View style={styles.flowCard}>

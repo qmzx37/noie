@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AuthGate } from "./src/features/auth/AuthGate";
+import { GoalProgressPanel } from "./src/features/dreams/GoalProgressCard";
 import { ScheduleCompletionError } from "./src/noie/scheduleCompletionError";
 import { ChatPermissionError } from "./src/noie/noieApi";
 import { scheduleTurn } from "./src/noie/scheduleChat";
@@ -3580,6 +3581,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     return (
       <DreamFeature
         summaryNode={<DreamProjectSummaryCard summary={dreamView.dreamProjectSummary} />}
+        progressNode={<GoalProgressPanel key={accountNamespace} namespace={accountNamespace} />}
         torch={dreamView.torch}
         activeDreamFragments={dreamView.activeDreamFragmentCards}
         completedDreamFragments={dreamView.completedDreamFragments}
