@@ -14,11 +14,14 @@ require('node:net').Socket.prototype.connect = deny; require('node:tls').connect
 const deps = path.join(root, 'node_modules');
 const webpack = require('webpack'), ts = require('typescript');
 const createConfig = require('@expo/webpack-config');
-const origin = 'https://127.0.0.1:19443'; // 합성 빌드 전용이며 실제 서버는 시작하지 않습니다.
+const origin = process.env.NOIE_GP24_TEST_ORIGIN || 'https://127.0.0.1:19443';
+const parsedOrigin = new URL(origin);
+if (parsedOrigin.hostname !== '127.0.0.1' || !parsedOrigin.port || parsedOrigin.origin !== origin ||
+    !['http:', 'https:'].includes(parsedOrigin.protocol)) throw Error('EXACT_LOOPBACK_ORIGIN_REQUIRED');
 const replacements = new Map();
 for (const [file, values] of [
   ['appConstants.ts', { API_BASE_URL: origin }],
-  ['authConfig.ts', { SUPABASE_URL: origin, SUPABASE_PUBLISHABLE_KEY: 'synthetic-not-a-provider-key' }],
+  ['authConfig.ts', { SUPABASE_URL: 'https://noie-b6-auth.invalid', SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_synthetic_b6' }],
 ]) {
   const original = path.join(root, 'src/constants', file);
   const source = ts.createSourceFile(original, fs.readFileSync(original, 'utf8'), ts.ScriptTarget.Latest, true);

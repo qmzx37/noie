@@ -1,0 +1,68 @@
+GP24 실제 앱 HTTP/Web 단일 Host 검증 인계
+
+제품 기준: b0b0fd6bfa42e6c9c689384292e7a3626ac3e64e.
+이번 브랜치의 제품 변경은 알려진409 재확인 코드의 제한적 DTO 처리와 안전한 카드 문구뿐이다.
+coordinator/원장/승인·소유권·Receipt·Recovery 정책/모델/Migration 변경 없음.
+현재 mobile은 같은 SDK48이며 B7 SDK58 사본을 섞지 않았다.
+
+실제 앱 경로:
+App.tsx → AuthGate → NoieApp → DreamFeature → GoalProgressPanel → goalProgressApi →
+goal_progress_card_router → 실제 coordinator/기존 Executor/합성 RAM SQLite.
+별도 카드 데모 페이지나 정상 성공 응답 Mock을 사용하지 않는다.
+
+실제 실행은 일반 사용자 Host 경로다. 기존 Codex GPU 실패를 재진단하지 않았다.
+기존 성공 B6 private Job 감독·프로세스 식별·소유 Job 정리, 동일 Playwright/Chrome 옵션을 재사용한다.
+600초 전체/630초 외부 대기, launch15초/Page20초, 브라우저 suite450초.
+case45초(W10만75초), 첫 예상 밖 실패 시 후속 사례 NOT_RUN. 세션 재실행0.
+실제 자원은 loopback FastAPI/Web 서버1개, 브라우저 세션1개, private Job과 신규 프로필뿐이다.
+Docker/Native/실제 DB/운영 Render·Supabase/유료 API/iPhone/LAN/방화벽/터널은 범위 밖이다.
+
+포트는 실행 전 Manifest에 고정한다. 점유 시 HOLD, 다른 프로세스 종료나 자동 대체 포트 사용 없음.
+서버 readiness의 새 run ID/포트/Job PID와 실제 Web 응답 확인 → 번들 AST origin 검사 → 브라우저 시작 순서다.
+원래 Job의 임시 포트 선택만 역할을 확인한 AST로 선정 포트에 결속한다. 나머지 Job/종료 로직은 보존한다.
+
+제품 인증 검사를 완화하지 않는다. HTTPS/publishable 형식이 필요한 기존 인증 client는 B6의 예약 합성 호스트
+https://noie-b6-auth.invalid를 사용하고, Playwright가 token/user 경로만 실제 같은 loopback 서버로 전달한다.
+이는 실제 운영 provider 인증/HTTPS 인증서 검증 성공이 아니다. 다른 외부 브라우저 요청은 거부한다.
+실제 bearer/refresh 값은 실행 중 메모리만 사용하며 결과/캡처/코드에 저장하지 않는다.
+서버의 합성 Principal override는 격리 Fixture에만 있다. 제품 테스트 로그인/제어 API는 추가하지 않았다.
+장애·데이터 준비·원문 변경·접근 제한은 run 파일 제어로만 수행한다. 일반 앱 성공 응답은 실제 제품 응답이다.
+network Guard의 소켓 경계만 검증된 B6 loopback 정책으로 결속하며 RAM/env-file/subprocess 차단은 유지한다.
+
+cases는 backend/evals/gp24_host/contracts.py가 원본이다.
+H01: 실제 HTTP 인증/소유권/본문 권한 거부/읽기 DML0.
+H02: 실제 HTTP 승인 결속·generic 내부 Action 거부.
+W01: 실제 앱 새 링크+0.001+100% 미만 자기 보고 완료.
+W02: 기존 링크+최대 유효 소수,100%와 자기 보고 완료 분리.
+W03: preview 취소·이중 클릭·동일 요청 replay의 실제 효과 불변.
+W04: 오래된 확인과 재검토 표시.
+W05~08: link/progress domain/finalize 네 경계의 실제 실패 상태와 명시 retry.
+W09: 실제 저장 후 응답 유실, UNKNOWN·GET 확인·자동 쓰기 없음.
+W10: 완료 하향 keep/reopen·원문 변경 후 null.
+W11: 제한 근거 가림·계정 전환.
+W12: 실제 App desktop/narrow 표시·승인 전 무효과.
+각 PASS에는 실제 요청/서버 상태/screenshot이 필요하다. 정적 준비 PASS로 위 사례를 채우지 않는다.
+
+무료 확인:
+free_checks.py: 역할별 Job 포트·timeout FAIL CLOSED, Fixture Guard 결속,
+  소켓 없는 MemoryLoop ASGI에서 실제 Host Fixture/제품 API/partial→retry.
+test_origin.cjs: 알려진 Webpack method/property 및 Babel 인자 AST, 중복/누락/동적/잘못된 origin 거부.
+  bundle eval/실행 없음. 실제 artifact도 같은 관측기로 검사한다.
+mobile/tests/goalProgress.test.cjs의 새 selector로 영향받는5건만 확인했다. 기존52 전체를 반복하지 않았다.
+오프라인 Web 빌드는 단일 고정 origin과 예약 합성 인증 설정으로 재생성했다.
+최신 산출물 루트: C:\Users\qmzx3\AppData\Local\Temp\noie-c-gp24-http-web-20261120-1
+준비 결과는 실제 Host 결과와 분리한다. 기존 Native14/과거52에 이번 준비17건을 더하지 않는다.
+
+사용자 실행 패키지는 그 루트의 host-package, 실제 명령·Manifest·일회 승인·만료는 REPORT에서 확인한다.
+기존 승인/.used/results를 재사용하지 않는다. 승인·Manifest 두 SHA와 새 run/result 경로를 결속한다.
+StaticCheck는 파일/정책/만료/미사용 확인만 하고 서버·브라우저·Job을 시작하지 않는다.
+Execute는 새 사용 표식을 먼저 만들며 한 번만 실행한다. 실패/시간 초과/무출력 후 재실행하지 않는다.
+성공 출력도 최종 증거 감사 전에는 GP24 확정 PASS가 아니라 PENDING_EVIDENCE_AUDIT다.
+PowerShell이 실제로 관측한 supervisor exit와 script의 예정 return을 구분해 보존한다.
+Cleanup은 browser.close/Playwright 종료/서버0 exit/선정 port 해제/private Job 잔여0을 각각 확인한다.
+과거 Docker inventory를 새 조건으로 추가하지 않으며 무관한 Chrome/개발 서버/컨테이너는 건드리지 않는다.
+
+현재 실제 HTTP/Web은 사용자 실행 전 NOT_RUN, GP24 전체 PARTIAL.
+과거 Native14 증거 충족과 Host HOLD/컨테이너 UNKNOWN은 각각 보존한다.
+Frozen7 NOT_RUN / N12 HOLD / B7 HOLD / Release BLOCKED.
+A/B/C/D 및 필요한 최종 검증 전 운영 배포 금지.

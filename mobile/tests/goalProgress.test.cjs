@@ -10,6 +10,7 @@ require('node:net').Socket.prototype.connect = deny; require('node:tls').connect
 global.fetch = deny;
 const rows = [];
 function check(name, fn) {
+  if (process.env.NOIE_GP24_TEST_FILTER && !new RegExp(process.env.NOIE_GP24_TEST_FILTER).test(name)) return;
   test(name, async () => {
     try { await fn(); rows.push({ case: name, status: 'PASS' }); }
     catch (e) { rows.push({ case: name, status: 'FAIL', error: String(e.message).slice(0, 700) }); throw e; }
@@ -129,6 +130,12 @@ check('lost write response is not retried', async () => {
   const e = environment({ handler: () => { throw Error('SYNTHETIC_TRANSPORT_LOSS'); } });
   await assert.rejects(e.api.createProgressCardClient(1).confirm('id', 'a'.repeat(64), 'b'.repeat(64))); assert.equal(e.calls.length, 1);
 });
+check('409 exposes only a known recheck code, not arbitrary server text', async () => {
+  const e = environment({ handler: () => response({ detail: 'reconfirm_required' }, 409) });
+  await assert.rejects(e.api.createProgressCardClient(1).retry('id', 'a'.repeat(64)), error => error.code === 'reconfirm_required');
+  const other = environment({ handler: () => response({ detail: 'PRIVATE_SERVER_ERROR' }, 409) });
+  await assert.rejects(other.api.createProgressCardClient(1).retry('id', 'a'.repeat(64)), error => error.code === undefined && !error.message.includes('PRIVATE'));
+});
 check('account generation rejects before send and late response', async () => {
   const d = deferred(); const e = environment({ handler: () => d.promise }); const client = e.api.createProgressCardClient(1);
   const pending = client.targets(); await wait(); e.changeUser(); d.resolve(response({})); await assert.rejects(pending);
@@ -157,6 +164,12 @@ check('one card can request quantity plus explicit reported completion, not auto
 check('cancel preview creates no Action or domain effect', async () => {
   const e = await readyUI(); const n = e.calls.length; e.click('남은 실행 취소'); await wait(); assert.equal(e.calls.length, n);
   assert.ok(!e.text().includes('확인하고 반영'));
+});
+check('stale response asks for recheck without confirming or automatic replay', async () => {
+  const e = await readyUI({ handler: url => url.endsWith('/cards') ? response({ detail: 'reconfirm_required' }, 409) : undefined });
+  e.click('확인하고 반영'); await wait(); const n = e.calls.length;
+  assert.ok(e.text().includes('새로 검토해 주세요.')); assert.equal(e.calls.filter(c => c.url.endsWith('/confirm-execute')).length, 0);
+  e.render(); assert.equal(e.calls.length, n);
 });
 check('partial success shown; only explicit retry sends the next write', async () => {
   const e = await readyUI({ handler: url => url.endsWith('/confirm-execute') ? response({ ...sample('LINKED_NOT_APPLIED'), link_status: 'active' }) : undefined });

@@ -32,7 +32,7 @@ export type CardDraft = {
 };
 
 export class ProgressRequestError extends Error {
-  constructor(public readonly status: number) { super("진행 요청을 완료하지 못했습니다."); }
+  constructor(public readonly status: number, public readonly code?: string) { super("진행 요청을 완료하지 못했습니다."); }
 }
 
 export function progressOrigin(value: string | undefined): string {
@@ -66,7 +66,12 @@ export function createProgressCardClient(generation: number, configuredOrigin = 
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       });
       if (!active()) throw new Error("계정이 변경됐습니다.");
-      if (!response.ok) throw new ProgressRequestError(response.status);
+      if (!response.ok) {
+        const value = await response.json().catch(() => null);
+        const allowed = ["card_request_rejected", "reconfirm_required", "card_display_changed", "card_request_changed", "card_confirmation_changed",
+          "completion_choice_required", "completion_choice_mismatch"];
+        throw new ProgressRequestError(response.status, allowed.includes(value?.detail) ? value.detail : undefined);
+      }
       const result = await response.json();
       if (!active()) throw new Error("계정이 변경됐습니다.");
       return result as T;

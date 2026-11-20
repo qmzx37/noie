@@ -107,7 +107,9 @@ export function GoalProgressPanel({ namespace }: { namespace: string }) {
         if (writing || error instanceof ProgressRequestError && [401, 403].includes(error.status)) {
           setTargets({ goals: [], dailies: [] }); setView(null);
         }
-        setMessage(writing ? states.UNKNOWN : "대상·근거와 필수 선택을 확인해 주세요. 이전 승인을 자동 사용하지 않습니다.");
+        const changed = error instanceof ProgressRequestError && error.status === 409 && error.code !== undefined;
+        setMessage(changed ? "요청한 내용이나 승인 조건을 확인할 수 없습니다. 결과를 확인한 뒤 새로 검토해 주세요." :
+          writing ? states.UNKNOWN : "대상·근거와 필수 선택을 확인해 주세요. 이전 승인을 자동 사용하지 않습니다.");
       }
     } finally { lock.current = false; if (current()) setBusy(false); }
   }
