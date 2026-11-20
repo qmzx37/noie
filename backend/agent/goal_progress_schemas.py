@@ -4,7 +4,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Literal
 from uuid import UUID
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator, model_serializer
 
 VERSION = 'goal-progress-v1'
 MAX_QUANTITY = Decimal('999999999999999.999')
@@ -55,6 +55,7 @@ class ProgressEffect(Contract):
     daily_life_event_id: UUID | None = None
     performed_on: date | None = None
     link_id: UUID | None = None
+    link_create_action_id: UUID | None = None
     root_event_id: UUID | None = None
     previous_bucket_event_id: UUID | None = None
     quantity_after: str | None = None
@@ -74,8 +75,10 @@ class ProgressEffect(Contract):
     @model_validator(mode='after')
     def shape(self):
         if self.kind in NUMERIC_KINDS:
-            if None in (self.daily_life_event_id,self.performed_on,self.link_id,self.quantity_after,self.unit):
+            if None in (self.daily_life_event_id,self.performed_on,self.quantity_after,self.unit):
                 raise ValueError('numeric_effect_fields_required')
+            if (self.link_id is None) == (self.link_create_action_id is None):
+                raise ValueError('exactly_one_link_reference_required')
             if self.kind in ('apply','revise') and self.user_reported_performed is not True:
                 raise ValueError('explicit_performance_report_required')
             if self.kind in ('apply','revise') and Decimal(self.quantity_after) <= 0:
@@ -85,7 +88,7 @@ class ProgressEffect(Contract):
             if self.kind == 'apply' and self.root_event_id is not None: raise ValueError('new_root_required')
             if self.reported_state_after is not None: raise ValueError('separate_state_effect_required')
         else:
-            if any(v is not None for v in (self.daily_life_event_id,self.performed_on,self.link_id,self.root_event_id,self.previous_bucket_event_id,self.quantity_after,self.before_quantity,self.unit,self.increment)) or self.intent != 'absolute':
+            if any(v is not None for v in (self.daily_life_event_id,self.performed_on,self.link_id,self.link_create_action_id,self.root_event_id,self.previous_bucket_event_id,self.quantity_after,self.before_quantity,self.unit,self.increment)) or self.intent != 'absolute':
                 raise ValueError('nonnumeric_effect_fields_invalid')
         if self.kind == 'set_state' and self.reported_state_after is None: raise ValueError('state_required')
         if self.kind != 'set_state' and self.reported_state_after is not None: raise ValueError('state_tool_required')
@@ -93,6 +96,14 @@ class ProgressEffect(Contract):
             raise ValueError('explicit_increment_required')
         if self.intent == 'absolute' and self.increment is not None: raise ValueError('unexpected_increment')
         return self
+
+    @model_serializer(mode='wrap')
+    def serialize(self, handler):
+        result = handler(self)
+        # Preserve existing persisted argument digests for ordinary link-ID actions.
+        if self.link_create_action_id is None:
+            result.pop('link_create_action_id', None)
+        return result
 
 
 class ProgressPreview(Contract):

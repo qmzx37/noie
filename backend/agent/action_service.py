@@ -180,6 +180,8 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
                 values['metadata'][PREVIEW_KEY] = _goal_daily_preview
             elif _goal_daily_preview is not None:
                 raise ActionValidationError('goal_daily_tool_required')
+            from agent.goal_progress_card_service import bind_values
+            bind_values(values)
             if _schedule_preview is not None:
                 from agent.schedule_preview_service import PREVIEW_CAPABILITY
                 from agent.schedule_contract import SCHEDULE_ARGUMENTS
@@ -347,13 +349,22 @@ def _transition_confirmation(
             raise ActionConfirmationError
         if row.status != "pending_confirmation" or row.confirmation_status != "pending":
             raise ActionConflictError("현재 상태에서는 승인 또는 거절할 수 없습니다.")
+        from agent.goal_progress_card_service import validate_action as validate_card, require_access, CardError
+        card = validate_card(db,row)
+        if card is not None:
+            try: require_access(card)
+            except CardError: raise ActionNotFoundError from None
         if not reject:
+            if card is not None and row.metadata_['goal_progress_card']['state'] != 'ready':
+                raise ActionConflictError('goal_progress_card_not_ready')
             from agent import goal_progress_service as progress
             if progress.is_progress(row):
                 import hmac
                 try:
                     args=progress.validate_operation(db,row)
-                    _,sha,_=progress._compile(db,row.user_id,args,fill=False)
+                    from agent.goal_progress_card_service import review_action
+                    with review_action(db,row):
+                        _,sha,_=progress._compile(db,row.user_id,args,fill=False)
                     if data.preview_digest is None or not hmac.compare_digest(data.preview_digest,args.evidence_digest) or sha!=args.evidence_digest:
                         raise ValueError('progress_reconfirm_required')
                 except (ValueError,TypeError,KeyError): raise ActionConflictError('goal_progress_reconfirm_required') from None

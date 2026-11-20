@@ -24,6 +24,8 @@ def execute_goal_progress(context,*,before_commit=None):
                 or action.confirmation_status!='confirmed' or action.confirmed_at is None):
                 raise service.GoalProgressError('approved_lease_required')
             args=service.validate_operation(db,action)
+            from agent.goal_progress_card_service import guard_execution
+            guard_execution(db,action)
             receipt=service.validate_history(db,action,require_result=False)
             if receipt is not None: return ExecutorResult(**receipt)
             _,sha,info=service._compile(db,owner,args,fill=False)
@@ -36,7 +38,7 @@ def execute_goal_progress(context,*,before_commit=None):
                 db.flush()
             previous=info['rows'][-1].id if info['rows'] else None
             state=info['state']; identifiers=[]
-            for i,e in enumerate(args.effects):
+            for i,e in enumerate(info['resolved_effects']):
                 ident=uuid4()
                 if e.kind=='set_state': state=e.reported_state_after
                 db.add(GoalProgressEvent(id=ident,user_id=owner,goal_id=args.goal_id,spec_id=args.spec_id,

@@ -1,0 +1,110 @@
+GP24 internal coordinator handoff
+
+Base product: 7b8590d18ce1447b162b9a4c2f0c2ece0772ddec.
+Scope: internal services on the approved 0032 schema; no new HTTP route,
+table, migration, automatic inference, progress update or compensation.
+Original contract: noie-c-goal-progress-policy-spec-20261119-1/REPORT.txt
+section6 and GP24. D1-D5 and the effect limit remain unchanged.
+The original 23 PASS is cross-run evidence, not one 23-case execution.
+Old PostgreSQL evidence remains tied to the original product commit.
+
+API (agent.goal_progress_card_service)
+- preview_card(factory, principal, request_id, goal_id, daily_id, effects,
+  definition=None, completion_choice=None): read-only CardReview.
+- preview_unlink_card(factory, principal, request_id, goal_id, link_id,
+  completion_choice=None): existing atomic full-withdraw/unlink Preview.
+- prepare_card(factory, principal, review): persistent pending Actions.
+  This is registration, NOT read-only Preview or domain execution.
+- confirm_card(factory, principal, request_id, card_digest,
+  confirmation_digest): one explicit confirmation of the displayed plan.
+- execute_card(factory, principal, request_id, card_digest): one attempt;
+  calling it again is an explicit user retry, never an automatic loop.
+- get_card(factory, principal, request_id): read-only actual stages/current
+  projection. Invalid/missing domain history raises a validation error;
+  callers must treat that as unconfirmed evidence, not success/zero.
+- cancel_card(factory, principal, request_id, card_digest): block remaining
+  execution; do not erase approvals or undo already committed domains.
+
+Use the existing authenticated Principal, never a client-supplied owner ID.
+New-link mode stores two independently confirmed Actions. Existing-link
+mode uses one Progress Action and does not create another relationship.
+Numeric effects require explicit date/unit/quantity/performance reporting.
+An optional initial definition and explicitly selected state are displayed
+with their effect count. Per-Progress limit32 still includes unlink/state.
+Source restrictions redact the stored review and current evaluation in
+responses; immutable approval data is not permission to disclose it.
+Changed sources retain the existing CHANGED/null/reconfirmation semantics.
+
+Binding
+- link_create_action_id is the predecessor's public Action UUID, NOT a
+  predicted relationship UUID. The actual predecessor PK is bound in both
+  card metadata records and in the confirmation digest.
+- Both prepared Actions contain the same typed review and seal marker.
+  PREPARING/READY/CANCELLED are coordinator binding lifecycle states, not
+  replacement domain records. Partial preparation cannot execute.
+- Review digest binds owner/pair/spec/head/evidence/effects/display.
+  Confirmation digest also binds the actual Action/confirmation IDs and
+  predecessor PK. The confirmation IDs remain distinct.
+- Only a validated review scope permits a pending producer reference.
+  Execution resolves the real relationship by exact creator/owner/pair.
+  Stored approved arguments/digests are never rewritten with the new ID.
+- Existing ordinary link-ID argument serialization is unchanged: the new
+  producer field is omitted when absent, preserving old persisted digests.
+- Both legacy seals, both confirmations, common producer PK and current
+  preconditions are checked before a new predecessor write. Revalidation
+  also runs in lease/domain paths. The old lock/lease/fencing policy stays.
+- Internal ContextVars scope authority during a synchronous call; success
+  and retry decisions come from persisted Actions/relations/events, not
+  process-local success flags. No new bearer token or approval framework.
+- Existing public get/list/confirm/reject/execute cannot expose or run a
+  card-bound Action. Normal unbound link/Action APIs keep their contract.
+
+Transaction/result boundaries
+Each original confirmation commits independently. Both must be confirmed
+before execution. Link and Progress domains still commit separately.
+Link result is revalidated before Progress; quantity+selected state (or
+full withdrawal+unlink) stays one Progress domain transaction.
+States distinguish NOT_EXECUTED, LINK_FAILED_PROGRESS_NOT_RUN,
+LINK_COMMITTED_FINALIZE_FAILED, LINKED_NOT_APPLIED,
+APPLIED_FINALIZE_PENDING, COMPLETED, HISTORICAL_COMPLETION, CANCELLED.
+steps contains actual Action status/attempt/Receipt; current is a separate
+read-only projection. receipt_is_historical prevents historical completion
+from being presented as current contribution/link state.
+Existing domain history is validated before finalize retry. A withdrawn or
+unlinked old Receipt never creates new effects or restores a relationship.
+Preflight/ownership/history validation errors reject execution; they must
+not be reported as whole rollback, normal success or a zero projection.
+No automatic unlink, reapproval, splitting, retry, or new approval TTL.
+lease_expires_at remains an execution lease, not approval expiry.
+
+Tests
+Reuse evals/c_goal_progress/card_tests.py and the preserved safety fixture.
+Create a fresh writable output directory with an empty results child, then
+set NOIE_C_TEST_OUTPUT to its absolute path. From an isolated environment:
+python -I -B backend/evals/c_goal_progress/card_tests.py <unique_result_tag>
+Optional arguments after the tag select existing test method names.
+The runner refuses to overwrite its output. Safety fixture blocks network,
+subprocess, operational environment files and non-RAM database connections.
+FK enabled on every SQLite connection; synthetic data only.
+Do not replace actual PostgreSQL/HTTP/UI evidence with these RAM tests.
+
+Evidence directory:
+C:\Users\qmzx3\AppData\Local\Temp\noie-c-gp24-coordinator-20261120-1
+Final focused suite: results/card-final-2.json (32 PASS).
+Impact suites: results/c-impact-1.json (28 PASS), b-impact-1.json (14 PASS).
+These are three executions with distinct purposes, not one74-pass run.
+Intermediate failures and privacy-before-fix reproduction remain outside
+Git in that directory. FINAL_COVERAGE.json records result hashes and code
+mapping. A final envelope-only check is separately recorded, not added.
+
+Remaining
+GP24 internal coordinator implemented/tested in synthetic RAM only.
+GP24 whole contract PARTIAL: actual card rendering, one user click,
+displayed combined effects, confirmation/cancel and partial-success/retry
+interaction have not been tested in an actual UI. No public HTTP wiring.
+Next: focused PostgreSQL verification of this new coordinator version,
+especially mutual approval gate, dependency resolution, separate commits,
+rollback/finalize retry and lifecycle races. This requires new approval.
+UI/HTTP integration follows separately; iPhone remains deferred.
+Frozen7 NOT_RUN / N12 HOLD / B-7 HOLD / Release BLOCKED.
+No deployment until A/B/C/D and required final gates are complete.

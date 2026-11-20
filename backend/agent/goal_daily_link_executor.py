@@ -26,6 +26,8 @@ def execute_goal_daily_link(context, *, before_commit=None):
                     or action.confirmed_at is None):
                 raise GoalDailyLinkError('approved_lease_required')
             args = validate_operation(db, action)
+            from agent.goal_progress_card_service import guard_execution
+            guard_execution(db,action)
             if action.tool_name == 'link_goal_daily':
                 row = db.scalar(select(GoalDailyLink).where(GoalDailyLink.create_action_id == action.id))
                 if row is not None:

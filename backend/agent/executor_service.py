@@ -133,6 +133,9 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
                     validate_operation(db, action)
                 except (ValueError, TypeError, KeyError):
                     raise ExecutorConflictError('goal_daily_binding_invalid') from None
+            from agent.goal_progress_card_service import guard_execution
+            try: guard_execution(db,action)
+            except (ValueError,TypeError,KeyError): raise ExecutorConflictError('goal_progress_card_invalid') from None
             if action.status == "completed":
                 from agent.declared_record_binding import is_declared_record, validate_declared_record
                 if progress.is_progress(action):

@@ -187,14 +187,16 @@ def validate_operation(db, action, *, fresh=False, lock=False):
         raise GoalDailyLinkError('operation_binding_invalid')
     args = schema.model_validate(action.arguments)
     seal = action.metadata_.get(PREVIEW_KEY)
-    if (not isinstance(seal, dict) or set(seal) != {'version', 'owner', 'request_id', 'tool', 'arguments_sha256',
-                                                 'source_sha256', 'pair_generation_sha256'}
+    from agent.goal_progress_card_service import validate_action, seal_fields
+    if (not isinstance(seal, dict) or set(seal) != seal_fields(action,{'version', 'owner', 'request_id', 'tool', 'arguments_sha256',
+                                                 'source_sha256', 'pair_generation_sha256'})
             or any(not isinstance(value, str) for value in seal.values())
             or seal['version'] != VERSION or seal['owner'] != str(action.user_id)
             or seal['tool'] != action.tool_name or seal['arguments_sha256'] != digest(args.model_dump(mode='json'))
             or action.action_id != action_identity(action.user_id, UUID(seal['request_id']))
             or 'schedule_preview' in action.metadata_):
         raise GoalDailyLinkError('operation_binding_invalid')
+    validate_action(db,action)
     for key in ('source_sha256', 'pair_generation_sha256'):
         if len(seal[key]) != 64 or any(c not in '0123456789abcdef' for c in seal[key]):
             raise GoalDailyLinkError('operation_binding_invalid')

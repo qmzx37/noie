@@ -164,6 +164,9 @@ def _total(value):
 
 
 def _link(db,owner,goal_id,effect):
+    if effect.link_create_action_id is not None:
+        from agent.goal_progress_card_service import resolve_producer
+        return resolve_producer(db,owner,goal_id,effect)
     row=db.scalar(select(GoalDailyLink).where(GoalDailyLink.id==effect.link_id,GoalDailyLink.user_id==owner,
         GoalDailyLink.goal_id==goal_id,GoalDailyLink.daily_life_event_id==effect.daily_life_event_id))
     if row is None: raise GoalProgressError('link_unavailable')
@@ -248,9 +251,9 @@ def _compile(db,owner,args,*,fill):
                     if value!=old_amount+Decimal(e.increment): raise GoalProgressError('increment_total_mismatch')
             if e.kind=='reconfirm' and value!=old_amount: raise GoalProgressError('reconfirm_quantity_changed')
             link=_link(db,owner,args.goal_id,e)
-            if (e.kind=='apply' or value>old_amount) and link.status!='active':
+            if (e.kind=='apply' or value>old_amount) and link.status not in ('active','pending_creation'):
                 raise GoalProgressError('active_link_required')
-            if old is not None and old.link_id!=e.link_id and value<=old_amount:
+            if old is not None and old.link_id!=link.id and value<=old_amount:
                 raise GoalProgressError('bucket_link_changed')
             visible=True
             try:
@@ -272,8 +275,11 @@ def _compile(db,owner,args,*,fill):
             records.append(dict(daily_life_event_id=str(e.daily_life_event_id),summary=daily.summary if daily else None,
                 category=daily.category if daily else None,redacted=not visible,performed_on=e.performed_on.isoformat(),
                 before_quantity=e.before_quantity,after_quantity=e.quantity_after if visible else None,unit=e.unit if visible else None))
-            bindings.append(dict(link=str(link.id),status=link.status,creator=str(link.create_action_id),
-                unlinker=str(link.unlink_action_id),unlinked_at=str(link.unlinked_at)))
+            if e.link_create_action_id is not None:
+                bindings.append(dict(producer=str(e.link_create_action_id)))
+            else:
+                bindings.append(dict(link=str(link.id),status=link.status,creator=str(link.create_action_id),
+                    unlinker=str(link.unlink_action_id),unlinked_at=str(link.unlinked_at)))
         else:
             if not fill and e.evidence_sha256!=goal_sha: raise GoalProgressError('reconfirm_required')
             e.evidence_sha256=goal_sha
@@ -301,7 +307,9 @@ def _compile(db,owner,args,*,fill):
     if projection_blocked:source_status='UNAVAILABLE'
     elif projection_changed:source_status='CHANGED'
     elif projection_unverifiable and source_status=='MATCHED':source_status='UNVERIFIABLE'
-    return sealed,digest(material),dict(goal=goal,goal_sha=goal_sha,current=current,version=next_version,
+    resolved = [e.model_copy(update={'link_id':_link(db,owner,args.goal_id,e).id,
+        'link_create_action_id':None}) if e.link_create_action_id is not None else e for e in planned]
+    return sealed,digest(material),dict(resolved_effects=resolved,goal=goal,goal_sha=goal_sha,current=current,version=next_version,
         before=before,after=after,state=state,target_state=target_state,source_status=source_status,rows=rows,records=records)
 
 
@@ -346,7 +354,8 @@ def validate_operation(db,action):
         raise GoalProgressError('operation_binding_invalid')
     args=ProgressArguments.model_validate(action.arguments)
     seal=(action.metadata_ or {}).get(PREVIEW_KEY)
-    if (not isinstance(seal,dict) or set(seal)!={'version','owner','request_id','arguments_sha256'}
+    from agent.goal_progress_card_service import validate_action, seal_fields
+    if (not isinstance(seal,dict) or set(seal)!=seal_fields(action,{'version','owner','request_id','arguments_sha256'})
         or any(not isinstance(value,str) for value in seal.values())
         or seal['version']!=VERSION or seal['owner']!=str(owner)
         or seal['arguments_sha256']!=digest(args.model_dump(mode='json'))
@@ -354,6 +363,9 @@ def validate_operation(db,action):
         or action.confirmation_id is None or action.conversation_id is not None or action.message_id is not None
         or any(k in action.metadata_ for k in ('goal_daily_preview','schedule_preview','chat_delivery'))):
         raise GoalProgressError('operation_binding_invalid')
+    validate_action(db,action)
+    if any(e.link_create_action_id is not None for e in args.effects) and 'goal_progress_card' not in action.metadata_:
+        raise GoalProgressError('card_binding_required')
     return args
 
 
@@ -365,9 +377,10 @@ def validate_history(db,action,*,require_result=True):
     if len(rows)!=len(args.effects): raise GoalProgressError('history_integrity_invalid')
     for i,(row,e) in enumerate(zip(rows,args.effects)):
         expected_root=row.id if e.kind=='apply' else e.root_event_id
+        expected_link=_link(db,action.user_id,args.goal_id,e).id if e.link_create_action_id is not None else e.link_id
         if (row.user_id,row.goal_id,row.spec_id,row.effect_index,row.kind,row.daily_life_event_id,row.performed_on,
             row.link_id,row.root_event_id,row.previous_bucket_event_id,row.approved_evidence_sha256,row.snapshot_version)!=(
-            action.user_id,args.goal_id,args.spec_id,i,e.kind,e.daily_life_event_id,e.performed_on,e.link_id,
+            action.user_id,args.goal_id,args.spec_id,i,e.kind,e.daily_life_event_id,e.performed_on,expected_link,
             expected_root,e.previous_bucket_event_id,e.evidence_sha256,VERSION): raise GoalProgressError('history_integrity_invalid')
         if (None if row.quantity_after is None else quantity(str(row.quantity_after)))!=e.quantity_after:
             raise GoalProgressError('history_quantity_invalid')
@@ -391,6 +404,9 @@ def validate_plan_reuse(db,action,values):
 def prepare_goal_progress(db,principal,request_id,arguments):
     owner=require_principal(principal)
     args=ProgressArguments.model_validate(arguments)
+    if any(e.link_create_action_id is not None for e in args.effects):
+        from agent.goal_progress_card_service import _preparing, CardError
+        if _preparing.get() is None: raise CardError('card_preparation_required')
     try:
         with internal(principal):
             lock_owner(db,owner)

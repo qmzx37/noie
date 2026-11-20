@@ -42,7 +42,10 @@ router = APIRouter(tags=["agent-actions"])
 
 def _protect_goal_daily_read(principal, rows):
     from agent.goal_daily_link_service import is_link_operation, require_principal
+    from agent.goal_progress_card_service import is_card
     for row in rows:
+        if is_card(row):
+            raise HTTPException(404,'Internal progress card operation')
         from agent.goal_progress_service import is_progress
         if is_progress(row):
             raise HTTPException(404,'Internal progress operation')
@@ -126,7 +129,8 @@ def get_user_agent_actions(user_id: UUID,
         # Auth OFF는 기존 path UUID, Auth ON은 Principal UUID로만 목록을 조회합니다.
         rows = list_user_actions(db, require_matching_user_id(principal, user_id))
         from agent.goal_progress_service import is_progress
-        rows = [row for row in rows if not is_progress(row)]
+        from agent.goal_progress_card_service import is_card
+        rows = [row for row in rows if not is_progress(row) and not is_card(row)]
         _protect_goal_daily_read(principal, rows)
         return rows
     except (ActionNotFoundError, ActionDatabaseError) as error:
