@@ -195,6 +195,8 @@ def main():
                 elif path == '/account': response = JSONResponse(dict(user_id=str(actor(request))))
                 elif path in ('/generate-title','/extract-daily-trace','/chat'):
                     raise HTTPException(403, 'Outside GP24 session scope')
+                elif request.method in ('GET','HEAD') and path == '/static/js/bundle.js':
+                    response = await call_next(request)
                 elif path.startswith('/web/') or path.startswith('/agent/goal-progress/') or \
                     __import__('re').fullmatch(r'/agent/actions/[a-f0-9-]{36}(?:/execute)?', path):
                     response = await call_next(request)
@@ -215,6 +217,7 @@ def main():
             return response
 
     app.mount('/web', StaticFiles(directory=CFG['web_root'], html=True), name='actual-app-web')
+    app.mount('/static', StaticFiles(directory=Path(CFG['web_root'])/'static'), name='actual-app-static')
     server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=CFG['port'], log_level='warning', access_log=False))
     note('SERVER_START', host='127.0.0.1', port=CFG['port'])
     try: server.run()

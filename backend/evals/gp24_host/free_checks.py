@@ -47,6 +47,7 @@ def fixture_ast():
     return dict(preserved_RAM_env_subprocess_guards=True)
 def asgi_fixture():
     work=OUTPUT/('free-server-'+LABEL);work.mkdir();(work/'results').mkdir();(work/'logs').mkdir();(work/'web').mkdir()
+    (work/'web/static').mkdir()
     shutil.copy2(HERE/'server_fixture.py',work/'server_fixture.py');shutil.copy2(HERE/'contracts.py',work/'contracts.py')
     cfg=dict(product_root=str(Path(sys.argv[3]).resolve()) if len(sys.argv)>3 else str(HERE.parents[2]),run_id='FREE_ASGI_ONLY',port=19524,web_root=str(work/'web'),
         b6_run_local=r'C:\Users\qmzx3\AppData\Local\Temp\noie-b-step5-b6-ast-origin-repair-20261118-1\host-ui\template\run_local.py')

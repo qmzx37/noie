@@ -66,3 +66,21 @@ Cleanup은 browser.close/Playwright 종료/서버0 exit/선정 port 해제/priva
 과거 Native14 증거 충족과 Host HOLD/컨테이너 UNKNOWN은 각각 보존한다.
 Frozen7 NOT_RUN / N12 HOLD / B7 HOLD / Release BLOCKED.
 A/B/C/D 및 필요한 최종 검증 전 운영 배포 금지.
+
+2026-11-20 BOOT 결속 보정:
+이전 run noie-gp24-web-20261120-6d4f8791은 실제 서버/Chrome/Context/Page 생성 후
+HTML의 /static/js/bundle.js 요청이403으로 거부돼 로그인 입력 fill에서 timeout됐다.
+14건은 사례 loop 진입 전 NOT_RUN이며 실제 서버/브라우저가0회였다는 뜻이 아니다.
+이후 없는 BROWSER_RESULT를 읽은 FileNotFoundError가 child의 최초 browser 실패를 가렸다.
+이전 HOLD와 사용 승인/결과를 변경하지 않는다.
+
+Fixture에 기존 HTML이 지시하는 정확한 bundle의 GET/HEAD만 연결했다.
+다른 /static 경로와 쓰기 메서드의 거부, 제품 인증/소유권/원장 정책은 보존한다.
+BOOT_STATE/BOOT_RESOURCES는 인증값 없이 앱 진입 자원 상태를 남긴다.
+collect_browser_result는 원래 browser 예외/프레임과 결과 누락·손상·run/계약 불일치,
+자식 종료 실패를 분리한다. 유효한 사례는 유지하고 미실행은 NOT_RUN으로 남긴다.
+repair_checks.py는 소켓 금지/가짜 Uvicorn.run/실제 RAM ASGI로 해당 경계만 검사한다.
+수정 전403 재현과 수정 후 결과는 새 감사 폴더에 보존하며 실제 HTTP/Web PASS가 아니다.
+후속 패키지는 이전366개 Manifest 입력에서만 복사하고 이전 run/승인/.used를 복사하지 않는다.
+Web bundle/API/제품 도메인 코드/14개 계약 기대값/브라우저 옵션은 그대로다.
+후속 실제 실행·Cleanup은 사용자 Host 실행 이후에만 판정한다.

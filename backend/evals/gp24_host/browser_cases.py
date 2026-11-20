@@ -7,7 +7,7 @@ from contracts import CASES
 
 ROOT=Path(__file__).resolve().parent
 C=json.loads((ROOT/'CONTRACT.json').read_text('utf8')); BASE=C['origin']
-rows=[];calls=[];errors=[];blocked=[];current='BOOT';sequence=0;last={};page=None
+rows=[];calls=[];errors=[];blocked=[];current='BOOT';sequence=0;last={};page=None;boot_resources=[]
 
 def save(name, value):
     (ROOT/'results'/name).write_text(json.dumps(value,ensure_ascii=True,indent=2)+'\n','ascii')
@@ -41,6 +41,9 @@ def latest_http():
 def observe(response):
     u=urlsplit(response.url)
     if u.hostname!='127.0.0.1' or u.port!=C['port']: return
+    if u.path in ('/web/','/static/js/bundle.js'):
+        boot_resources.append(dict(path=u.path,status=response.status))
+        save('BOOT_RESOURCES.json',dict(run_id=C['run_id'],resources=boot_resources))
     if not u.path.startswith('/agent/goal-progress'):return
     entry=dict(case_id=current,method=response.request.method,path=u.path,status=response.status)
     if response.request.post_data: entry['request']=scrub(json.loads(response.request.post_data))
@@ -121,7 +124,13 @@ def main():
         context.route('**/*',route);page=context.new_page();page.set_default_timeout(10000)
         page.on('response',observe);page.on('pageerror',lambda error:errors.append(dict(case_id=current,type=type(error).__name__)))
         try:
-            page.goto(BASE+'/web/',wait_until='networkidle');login('owner@example.invalid')
+            save('BOOT_STATE.json',dict(run_id=C['run_id'],stage='APP_NAVIGATION_BEGIN'))
+            page.goto(BASE+'/web/',wait_until='networkidle')
+            if not any(r['path']=='/static/js/bundle.js' and r['status']==200 for r in boot_resources):
+                raise RuntimeError('APP_ENTRY_RESOURCE_NOT_READY')
+            save('BOOT_STATE.json',dict(run_id=C['run_id'],stage='ENTRY_RESOURCES_READY'))
+            login('owner@example.invalid')
+            save('BOOT_STATE.json',dict(run_id=C['run_id'],stage='APP_LOGIN_READY'))
             # API probes use fresh synthetic credentials only in memory; never save auth responses/headers.
             token_response=context.request.post(BASE+'/auth/v1/token',data={'email':'owner@example.invalid','password':'synthetic-gp24-only'})
             assert token_response.status==200
@@ -306,6 +315,6 @@ def main():
 if __name__=='__main__':
     try:raise SystemExit(main())
     except Exception as error:
-        save('BROWSER_FAILURE.json',dict(case_id=current,error_type=type(error).__name__,
+        save('BROWSER_FAILURE.json',dict(run_id=C['run_id'],case_id=current,error_type=type(error).__name__,
             frames=[dict(file=Path(f.filename).name,function=f.name,line=f.lineno) for f in traceback.extract_tb(error.__traceback__)]))
         raise SystemExit(1)

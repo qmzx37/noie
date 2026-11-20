@@ -10,6 +10,37 @@ sys.dont_write_bytecode=True
 def save(name,value): (ROOT/'results'/name).write_text(json.dumps(value,indent=2)+'\n','ascii')
 def load(path):return json.loads(Path(path).read_text('utf-8-sig'))
 
+def collect_browser_result(directory,run_id,plan,exit_code):
+    """Preserve the browser's primary failure separately from result handoff errors."""
+    directory=Path(directory); result={}; issue=None; primary=None
+    expected={r['case_id']:r['contract'] for r in plan}
+    for name in ('BROWSER_RESULT.json','CASES.json'):
+        path=directory/name
+        if not path.exists():continue
+        try:
+            value=json.loads(path.read_text('utf-8-sig')); cases=value['cases']
+            assert value['run_id']==run_id and isinstance(cases,list)
+            assert len({r['case_id'] for r in cases})==len(cases)
+            assert all(r['case_id'] in expected and r['contract']==expected[r['case_id']] and
+                r['status'] in ('PASS','FAIL','ERROR','NOT_RUN') for r in cases)
+            result=value
+        except (ValueError,KeyError,TypeError,AssertionError):issue='BROWSER_RESULT_INVALID'
+        break
+    if not result and issue is None:issue='BROWSER_RESULT_MISSING'
+    path=directory/'BROWSER_FAILURE.json'
+    if path.exists():
+        try:
+            value=json.loads(path.read_text('utf-8-sig'))
+            assert value['run_id']==run_id and isinstance(value['error_type'],str)
+            frames=[dict(file=Path(f['file']).name,function=f['function'],line=f['line']) for f in value.get('frames',[])]
+            primary=dict(stage='BROWSER_EXECUTION',code='BROWSER_EXECUTION_FAILED',case_id=value['case_id'],
+                error_type=value['error_type'],frames=frames,result_issue=issue)
+        except (ValueError,KeyError,TypeError,AssertionError):issue='BROWSER_FAILURE_INVALID'
+    if primary:return result,primary
+    if issue:return result,dict(stage='BROWSER_RESULT_HANDOFF',code=issue,error_type='ResultEvidenceError')
+    if exit_code!=0:return result,dict(stage='BROWSER_PROCESS',code='BROWSER_PROCESS_EXIT',error_type='ChildExitError',exit_code=exit_code)
+    return result,None
+
 def bound_parent(adapter,source,port):
     fn,facts=adapter.bind_parent_deadline(source,600)
     calls=[n for n in ast.walk(fn) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)
@@ -85,7 +116,7 @@ def child(ref):
         stdout,stderr=runner.communicate(timeout=450);browser_exit=runner.returncode
         for name,data in (('browser-stdout-safe.log',stdout),('browser-stderr-safe.log',stderr)):
             (ROOT/'logs'/name).write_text('\n'.join(ref.clean(line) for line in data.decode('utf8','replace').splitlines())+'\n','utf8')
-        result=load(ROOT/'results/BROWSER_RESULT.json')
+        result,failure=collect_browser_result(ROOT/'results',C['run_id'],load(PACKAGE/'PLAN.json')['cases'],browser_exit)
     except Exception as error:failure=dict(stage='HTTP_WEB_CHILD',error_type=type(error).__name__,code=str(error) if str(error).isupper() else 'REDACTED')
     finally:
         (ROOT/'shutdown.request').write_text(C['run_id'],'ascii')
@@ -105,8 +136,6 @@ def child(ref):
         profiles=load(profile_file).get('owned_profile_names',[]) if profile_file.exists() else []
         profile_remaining=[name for name in profiles if (ROOT/'tmp'/name).exists()]
         profiles_clean=profile_file.exists() and bool(profiles) and not profile_remaining
-        from_runtime=ROOT/'results/CASES.json'
-        if not result and from_runtime.exists():result=load(from_runtime)
         cases=result.get('cases',[])
         plan=load(PACKAGE/'PLAN.json')['cases']
         cases += [dict(case_id=r['case_id'],contract=r['contract'],status='NOT_RUN') for r in plan if not any(x['case_id']==r['case_id'] for x in cases)]
