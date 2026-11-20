@@ -1,6 +1,6 @@
 """Host-only synthetic app, real product router/coordinator, no public fault API."""
 from pathlib import Path
-import ast, asyncio, hashlib, importlib.util, json, os, sys, threading, time
+import ast, asyncio, hashlib, importlib.util, json, os, sys, threading, time, traceback
 from uuid import UUID, uuid4
 from unittest.mock import patch
 
@@ -129,14 +129,14 @@ def main():
             projection=fixture.view(), FK_on_every_checkout=all(fixture.checkouts))
 
     async def controls():
+        from contracts import CASES, FAULTS, control_filename
         while not server.should_exit:
             async with lock:
                 if (ROOT/'shutdown.request').exists(): server.should_exit = True
-                path = ROOT/'CONTROL.json'
+                path = ROOT/control_filename('CONTROL',state['command']+1)
                 if path.exists():
                     control = json.loads(path.read_text('ascii'))
                     if control['sequence'] > state['command']:
-                        from contracts import CASES, FAULTS
                         assert control['case_id'] in dict(CASES) and control['run_id'] == CFG['run_id']
                         state['case'] = control['case_id']
                         mode = control['operation']
@@ -162,7 +162,7 @@ def main():
                             with fixture.factory() as db: state['restricted'].add(str(db.get(DailyLifeEvent, fixture.did).message_id))
                         else: raise RuntimeError('INVALID_CONTROL')
                         state['command'] = control['sequence']
-                        write('CONTROL_ACK.json', dict(run_id=CFG['run_id'], sequence=state['command'], case_id=state['case'],
+                        write(control_filename('CONTROL_ACK',state['command']), dict(run_id=CFG['run_id'], sequence=state['command'], case_id=state['case'],
                             goal_id=str(fixture.gid), daily_id=str(fixture.did), snapshot=snapshot()))
                         note('CONTROL_APPLIED', case_id=state['case'], operation=mode, sequence=state['command'])
                 if server.started and not (ROOT/'results/SERVER_READY.json').exists():
@@ -173,7 +173,10 @@ def main():
     async def start_controls():
         def done(task):
             if not task.cancelled() and task.exception():
-                write('CONTROL_FAILURE.json', dict(error_type=type(task.exception()).__name__, case_id=state['case']))
+                error=task.exception()
+                write('CONTROL_FAILURE.json', dict(run_id=CFG['run_id'],error_type=type(error).__name__,case_id=state['case'],
+                    sequence=state['command'],errno=getattr(error,'errno',None),winerror=getattr(error,'winerror',None),
+                    frames=[dict(file=Path(f.filename).name,function=f.name,line=f.lineno) for f in traceback.extract_tb(error.__traceback__)]))
                 server.should_exit = True
         task = asyncio.create_task(controls()); task.add_done_callback(done)
 

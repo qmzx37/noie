@@ -3,7 +3,7 @@ from pathlib import Path
 import datetime as dt, json, os, threading, time, traceback
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
-from contracts import CASES
+from contracts import CASES, control_filename
 
 ROOT=Path(__file__).resolve().parent
 C=json.loads((ROOT/'CONTRACT.json').read_text('utf8')); BASE=C['origin']
@@ -18,6 +18,7 @@ def select_cases(case_ids,available):
 
 def safe_error_code(error):
     message=str(error)
+    if message in ('SERVER_CONTROL_FAILED','CONTROL_ACK_BINDING_MISMATCH'):return message
     if 'Clicking the checkbox did not change its state' in message:return 'CHECKED_STATE_DID_NOT_CHANGE'
     if 'Not a checkbox or radio button' in message:return 'CHECKED_CONTROL_UNSUPPORTED'
     return 'UNCLASSIFIED_ERROR_MESSAGE_NOT_SAVED'
@@ -35,19 +36,22 @@ def control(case,operation='seed',**fields):
     global sequence
     sequence+=1
     value=dict(run_id=C['run_id'],sequence=sequence,case_id=case,operation=operation,**fields)
-    temp=ROOT/'CONTROL.tmp';temp.write_text(json.dumps(value),'ascii');temp.replace(ROOT/'CONTROL.json')
+    path=ROOT/control_filename('CONTROL',sequence)
+    temp=path.with_suffix('.tmp');temp.write_text(json.dumps(value),'ascii');temp.replace(path)
     until=time.monotonic()+10
     while time.monotonic()<until:
         if (ROOT/'results/CONTROL_FAILURE.json').exists(): raise RuntimeError('SERVER_CONTROL_FAILED')
-        path=ROOT/'results/CONTROL_ACK.json'
+        path=ROOT/'results'/control_filename('CONTROL_ACK',sequence)
         if path.exists():
             ack=json.loads(path.read_text('ascii'))
-            if ack['sequence']==sequence:return ack
+            if ack['sequence']==sequence:
+                if ack['run_id']!=C['run_id'] or ack['case_id']!=case:raise RuntimeError('CONTROL_ACK_BINDING_MISMATCH')
+                return ack
         time.sleep(.05)
     raise TimeoutError('CONTROL_ACK_TIMEOUT')
 
 def seed(case,existing=False):return control(case,existing=existing)
-def snapshot():return json.loads((ROOT/'results/CONTROL_ACK.json').read_text('ascii'))['snapshot']
+def snapshot():return json.loads((ROOT/'results'/control_filename('CONTROL_ACK',sequence)).read_text('ascii'))['snapshot']
 def latest_http():
     paths=sorted((ROOT/'results').glob('http-*.json'))
     return json.loads(paths[-1].read_text('ascii')) if paths else None

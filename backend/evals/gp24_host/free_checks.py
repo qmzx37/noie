@@ -67,12 +67,14 @@ def asgi_fixture():
                 credentials=client.post('/auth/v1/token',json={'email':'owner@example.invalid','password':'synthetic-gp24-only'}).json()
                 headers={'Authorization':'Bearer '+credentials['access_token']}
                 def control(sequence,operation='seed',**fields):
-                    temp=work/'CONTROL.tmp';temp.write_text(json.dumps(dict(run_id=cfg['run_id'],case_id='W06',sequence=sequence,operation=operation,**fields)),'ascii');temp.replace(work/'CONTROL.json')
+                    from contracts import control_filename
+                    path=work/control_filename('CONTROL',sequence)
+                    temp=path.with_suffix('.tmp');temp.write_text(json.dumps(dict(run_id=cfg['run_id'],case_id='W06',sequence=sequence,operation=operation,**fields)),'ascii');temp.replace(path)
                     until=time.monotonic()+5
                     while time.monotonic()<until:
                         failure=work/'results/CONTROL_FAILURE.json'
                         if failure.exists():raise AssertionError(failure.read_text('ascii'))
-                        ack=work/'results/CONTROL_ACK.json'
+                        ack=work/'results'/control_filename('CONTROL_ACK',sequence)
                         if ack.exists():
                             value=json.loads(ack.read_text('ascii'))
                             if value['sequence']==sequence:return value

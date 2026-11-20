@@ -100,3 +100,19 @@ check를 click/text 검사로 대체하거나 제품의 승인·저장 기대값
 서버·auth·H01/H02 입력/기대값/제품 Backend는 그대로이므로 두 HTTP PASS는 기존 실행 증거로 재사용한다.
 후속12건과 기존2건을 단일 실행14 PASS로 합산하지 않는다. 과거ERROR/NOT_RUN 이력은 그대로다.
 실제 서버/브라우저는 이번 보정에서 시작하지 않으며 새 run의 성공은 사용자 실행 후에만 판정한다.
+
+2026-11-20 W11 제어 ACK 발행 보정:
+fdf3e7a0의 W01~W10 실제 PASS는 보존한다. W11 seed에서 CONTROL_FAILURE PermissionError가 났고
+sequence18 ACK 임시 JSON은 완성돼 있지만 공용 ACK는 W10/17에 남았다. W12는 fail-fast 미진입이다.
+원본에는 서버 frame/errno/winerror/잠금 주체가 없다. 특정 잠금 주체나 OS 오류 번호를 소급 확정하지 않는다.
+Windows에서 기존 ACK를 읽는 핸들을 유지하고 실제 Fixture write/replace를 호출해 PermissionError를 재현했다.
+공유 파일 교체 대신 CONTROL-N.json / CONTROL_ACK-N.json의 순번별 불변 메시지를 사용한다.
+원자적인 tmp->새 경로 발행은 유지하며 읽는 기존 파일을 교체하지 않는다. 쓰기 재시도/timeout 증가는 없다.
+명령과 ACK의 run/case/sequence를 결속하고 서버 task 실패에는 안전한 frame/errno/winerror를 남긴다.
+제품 승인/소유권/원장/인증과 privacy 기대값, 과거 기능 Assertion은 그대로다.
+control_checks.py는 실제 Windows 파일 핸들/Fixture write, 실제 browser control 함수,
+실제 RAM ASGI의 원문 변경->W11 seed/apply/restrict->다음 seed를 소켓 없이 검사한다.
+후속 Host는 공통 제어 변경의 대표 회귀 W10 + 미충족 W11/W12만 실행한다.
+다른 W01~W09와 기존 H01/H02는 불변 제품/입력/기대값의 이전 직접 증거로 재사용한다.
+기존 W10 PASS도 이력으로 보존하되 후속 회귀와 고유 계약 수를 중복 합산하지 않는다.
+새 Host 전에는 실제 W11 privacy/계정 전환 및 W12 반응형 화면은 여전히 미검증이다.

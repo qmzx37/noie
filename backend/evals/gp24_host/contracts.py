@@ -9,3 +9,9 @@ CASES = [
     ('W11', 'restricted_evidence_and_account_switch'), ('W12', 'desktop_narrow_readonly_layout'),
 ]
 FAULTS = ('none', 'link_domain', 'progress_domain', 'link_finalize', 'progress_finalize', 'response_delay')
+
+
+def control_filename(kind, sequence):
+    if kind not in ('CONTROL', 'CONTROL_ACK') or type(sequence) is not int or sequence < 1:
+        raise RuntimeError('INVALID_CONTROL_MESSAGE')
+    return kind+'-'+str(sequence)+'.json'
