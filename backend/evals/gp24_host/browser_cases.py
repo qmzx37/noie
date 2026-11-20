@@ -9,6 +9,19 @@ ROOT=Path(__file__).resolve().parent
 C=json.loads((ROOT/'CONTRACT.json').read_text('utf8')); BASE=C['origin']
 rows=[];calls=[];errors=[];blocked=[];current='BOOT';sequence=0;last={};page=None;boot_resources=[]
 
+def select_cases(case_ids,available):
+    if not isinstance(case_ids,list) or not case_ids or len(set(case_ids))!=len(case_ids):
+        raise RuntimeError('INVALID_CASE_SELECTION')
+    selected=[(case,name) for case,name in available if case in case_ids]
+    if [case for case,_ in selected]!=case_ids:raise RuntimeError('UNKNOWN_OR_REORDERED_CASE_SELECTION')
+    return selected
+
+def safe_error_code(error):
+    message=str(error)
+    if 'Clicking the checkbox did not change its state' in message:return 'CHECKED_STATE_DID_NOT_CHANGE'
+    if 'Not a checkbox or radio button' in message:return 'CHECKED_CONTROL_UNSUPPORTED'
+    return 'UNCLASSIFIED_ERROR_MESSAGE_NOT_SAVED'
+
 def save(name, value):
     (ROOT/'results'/name).write_text(json.dumps(value,ensure_ascii=True,indent=2)+'\n','ascii')
 
@@ -104,6 +117,7 @@ def assert_amount(value,amount):
 
 def main():
     global page,current
+    selected=select_cases(C['case_ids'],CASES); selected_ids={case for case,_ in selected}
     os.environ.pop('DEBUG',None)
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=C['browser_path'],headless=True,chromium_sandbox=True,timeout=15000)
@@ -286,6 +300,7 @@ def main():
                 lambda:failure('W07','link_finalize','LINK_COMMITTED_FINALIZE_FAILED','0.000'),
                 lambda:failure('W08','progress_finalize','APPLIED_FINALIZE_PENDING','20.001'),lost,downward,privacy,layout]
             for (case,name),fn in zip(CASES,functions):
+                if case not in selected_ids:continue
                 current=case;save('case-start-'+case+'.json',dict(run_id=C['run_id'],case_id=case,contract=name,utc=dt.datetime.now(dt.timezone.utc).isoformat()))
                 def expired(cid=case):
                     save('CASE_TIMEOUT.json',dict(case_id=cid,timeout_seconds=75 if cid=='W10' else 45));os._exit(124)
@@ -298,6 +313,7 @@ def main():
                     try:page.screenshot(path=str(ROOT/'screenshots'/(case+'-failure.png')),full_page=True)
                     except Exception:pass
                     rows.append(dict(case_id=case,contract=name,status='FAIL' if isinstance(error,AssertionError) else 'ERROR',error_type=type(error).__name__,
+                        error_code=safe_error_code(error),
                         frames=[dict(file=Path(f.filename).name,function=f.name,line=f.lineno) for f in traceback.extract_tb(error.__traceback__)]))
                     break
                 finally:timer.cancel();save('CASES.json',dict(run_id=C['run_id'],cases=rows))
@@ -305,12 +321,12 @@ def main():
             context.close();browser.close()
             save('BROWSER_CLEANUP.json',dict(run_id=C['run_id'],context_closed=True,browser_closed=True,
                 owned_profile_names=profile_names,credentials_or_storage_state_exported=False))
-    for case,name in CASES:
+    for case,name in selected:
         if not any(r['case_id']==case for r in rows):rows.append(dict(case_id=case,contract=name,status='NOT_RUN'))
     counts={s:sum(r['status']==s for r in rows) for s in ('PASS','FAIL','ERROR','NOT_RUN')}
     save('BROWSER_RESULT.json',dict(run_id=C['run_id'],cases=rows,counts=counts,actual_browser_execution=True,
         errors=errors,blocked_external=blocked,automatic_retries=0))
-    return 0 if counts['PASS']==len(CASES) else 1
+    return 0 if counts['PASS']==len(selected) else 1
 
 if __name__=='__main__':
     try:raise SystemExit(main())

@@ -38,6 +38,9 @@ def collect_browser_result(directory,run_id,plan,exit_code):
         except (ValueError,KeyError,TypeError,AssertionError):issue='BROWSER_FAILURE_INVALID'
     if primary:return result,primary
     if issue:return result,dict(stage='BROWSER_RESULT_HANDOFF',code=issue,error_type='ResultEvidenceError')
+    bad=next((r for r in result['cases'] if r['status'] in ('FAIL','ERROR')),None)
+    if bad:return result,dict(stage='BROWSER_CASE',code='BROWSER_CASE_FAILED',case_id=bad['case_id'],
+        error_type=bad.get('error_type','CaseFailure'),error_code=bad.get('error_code'),frames=bad.get('frames',[]))
     if exit_code!=0:return result,dict(stage='BROWSER_PROCESS',code='BROWSER_PROCESS_EXIT',error_type='ChildExitError',exit_code=exit_code)
     return result,None
 

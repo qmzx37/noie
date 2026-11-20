@@ -35,7 +35,7 @@ const response = (data, status = 200) => ({ ok: status >= 200 && status < 300, s
 const wait = () => new Promise(setImmediate);
 const deferred = () => { let resolve, reject; const promise = new Promise((a, b) => { resolve = a; reject = b; }); return { promise, resolve, reject }; };
 
-function environment({ origin = 'http://127.0.0.1:19999', handler, realReact } = {}) {
+function environment({ origin = 'http://127.0.0.1:19999', handler, realReact, platform = 'web' } = {}) {
   let generation = 1, uuid = 0, authCalls = 0;
   const listeners = new Set(), slots = new Map(), modules = new Map(), effects = [], calls = [];
   let context = '', cursor = 0;
@@ -57,7 +57,7 @@ function environment({ origin = 'http://127.0.0.1:19999', handler, realReact } =
     const req = id => {
       if (id === 'react') return react;
       if (id === 'react-native') return { View: realReact ? 'div' : 'View', Text: realReact ? 'span' : 'Text',
-        TouchableOpacity: realReact ? 'button' : 'TouchableOpacity', TextInput: realReact ? 'input' : 'TextInput', StyleSheet: { create: x => x } };
+        TouchableOpacity: realReact ? 'button' : 'TouchableOpacity', TextInput: realReact ? 'input' : 'TextInput', StyleSheet: { create: x => x }, Platform: { OS: platform } };
       if (id === 'expo-crypto') return { randomUUID: () => '00000000-0000-4000-8000-' + String(++uuid).padStart(12, '0') };
       if (id.endsWith('/authSession')) return auth;
       if (id.endsWith('/supabaseAuth')) return { getValidAuthSession: async () => { authCalls++; return { accessToken: 'SYNTHETIC_ACCESS_ONLY' }; } };
@@ -239,4 +239,40 @@ check('real React SSR renders the confirmation without browser or requests', () 
   const e = environment({ realReact: React });
   const html = renderToStaticMarkup(React.createElement(e.component().ProgressConfirmation, { result: sample() }));
   assert.ok(html.includes('SYNTHETIC_GOAL_PRIVATE')); assert.ok(html.includes('20.001')); assert.equal(e.calls.length, 0);
+});
+
+function realWebControl(node) {
+  const React = require('react'); const Web = require('react-native-web');
+  return require('react-dom/server').renderToStaticMarkup(React.createElement(Web.TouchableOpacity, node.props,
+    React.createElement(Web.Text, null, 'synthetic control')));
+}
+check('real RN Web checkbox exposes checked state before and after actual callback', () => {
+  const e = environment();
+  const checkbox = () => e.nodes(e.render()).find(n => n.props.accessibilityRole === 'checkbox');
+  assert.ok(realWebControl(checkbox()).includes('aria-checked="false"'));
+  e.click('직접 수행했다고 보고합니다');
+  assert.ok(realWebControl(checkbox()).includes('aria-checked="true"'));
+  assert.equal(checkbox().props.accessibilityState.checked, true);
+  e.click('직접 수행했다고 보고합니다');
+  assert.ok(realWebControl(checkbox()).includes('aria-checked="false"'));
+  assert.equal(e.calls.length, 0);
+});
+check('real RN Web radio retains selected state through the actual choice callback', async () => {
+  const e = environment();
+  await e.choose('처리', '수행량 정정');
+  const button = e.nodes(e.render()).find(n => n.props.accessibilityLabel?.startsWith('처리:'));
+  button.props.onPress();
+  const radios = e.nodes(e.render()).filter(n => n.props.accessibilityRole === 'radio');
+  const selected = radios.filter(n => n.props.accessibilityState.checked);
+  assert.equal(selected.length, 1);
+  assert.ok(realWebControl(selected[0]).includes('aria-checked="true"'));
+  assert.ok(radios.filter(n => !n.props.accessibilityState.checked).every(n => realWebControl(n).includes('aria-checked="false"')));
+  assert.equal(e.calls.length, 0);
+});
+check('native checkbox callback keeps accessibilityState without web-only props', () => {
+  const e = environment({ platform: 'ios' }); e.click('직접 수행했다고 보고합니다');
+  const checkbox = e.nodes(e.render()).find(n => n.props.accessibilityRole === 'checkbox');
+  assert.equal(checkbox.props.accessibilityState.checked, true);
+  assert.equal(Object.hasOwn(checkbox.props, 'accessibilityChecked'), false);
+  assert.equal(e.calls.length, 0);
 });

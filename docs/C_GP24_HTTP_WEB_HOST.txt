@@ -84,3 +84,19 @@ repair_checks.py는 소켓 금지/가짜 Uvicorn.run/실제 RAM ASGI로 해당 �
 후속 패키지는 이전366개 Manifest 입력에서만 복사하고 이전 run/승인/.used를 복사하지 않는다.
 Web bundle/API/제품 도메인 코드/14개 계약 기대값/브라우저 옵션은 그대로다.
 후속 실제 실행·Cleanup은 사용자 Host 실행 이후에만 판정한다.
+
+2026-11-20 W01 checked 결속 보정:
+run e0bd9a20의 실제 HTTP H01/H02 PASS는 기능 경계 증거이며 준비 PASS가 아니다.
+W01은 목표/일상 선택과 수량·날짜 입력 뒤 checkbox.check에서 Error로 중단됐다.
+정확한 예외 메시지는 미보존이다. 그 메시지를 소급 확정하지 않는다.
+실제 RN Web0.18 렌더러로 checkbox/radio의 aria-checked 누락을2 FAIL로 재현했다.
+Web 전용 accessibilityChecked를 같은 상태에 연결하고 Native accessibilityState/콜백은 유지했다.
+check를 click/text 검사로 대체하거나 제품의 승인·저장 기대값을 완화하지 않는다.
+알려진 driver 오류는 안전한 분류 코드만 남기며 raw 메시지/인증값을 저장하지 않는다.
+부모는 유효한 사례의 최초 오류를 child failure에도 전달한다.
+
+후속 실행은 CONTRACT.case_ids/PLAN/승인의 순서가 결속된 W01~W12만 선택한다.
+검사 선택은 누락/중복/미등록 ID/순서 변경을 거부한다. BOOT/로그인/readiness/origin/cleanup은 필수다.
+서버·auth·H01/H02 입력/기대값/제품 Backend는 그대로이므로 두 HTTP PASS는 기존 실행 증거로 재사용한다.
+후속12건과 기존2건을 단일 실행14 PASS로 합산하지 않는다. 과거ERROR/NOT_RUN 이력은 그대로다.
+실제 서버/브라우저는 이번 보정에서 시작하지 않으며 새 run의 성공은 사용자 실행 후에만 판정한다.

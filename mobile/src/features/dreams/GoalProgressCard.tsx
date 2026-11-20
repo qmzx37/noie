@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { randomUUID } from "expo-crypto";
 import { getAuthSessionGeneration, subscribeAuthSession } from "../../auth/authSession";
 import { CardDraft, CardResult, createProgressCardClient, Definition, ProgressRequestError, ProgressView, Targets } from "../../noie/goalProgressApi";
@@ -23,6 +23,10 @@ function Command({ label, onPress, disabled = false }: { label: string; onPress:
   return <TouchableOpacity accessibilityRole="button" accessibilityLabel={label} disabled={disabled} onPress={onPress}
     style={[styles.command, disabled && styles.disabled]}><Text style={styles.commandText}>{label}</Text></TouchableOpacity>;
 }
+
+// RN Web 0.18 consumes accessibilityChecked; native retains accessibilityState.
+const checkedProps = (checked: boolean) => ({ accessibilityState: { checked },
+  ...(Platform.OS === "web" ? { accessibilityChecked: checked } : {}) });
 
 export function ProgressConfirmation({ result }: { result: CardResult }) {
   if (result.review_redacted || result.current?.status === "evaluation_blocked") {
@@ -61,7 +65,7 @@ function Choices({ label, value, options, choose, disabled }: { label: string; v
   const [open, setOpen] = useState(false);
   return <View style={styles.field}>
     <Command label={label + ": " + (options.find((o) => o.id === value)?.label ?? "선택")} disabled={disabled} onPress={() => setOpen(!open)} />
-    {open ? options.map((o) => <TouchableOpacity key={o.id} accessibilityRole="radio" accessibilityState={{ checked: value === o.id }}
+    {open ? options.map((o) => <TouchableOpacity key={o.id} accessibilityRole="radio" {...checkedProps(value === o.id)}
       disabled={disabled} onPress={() => { choose(o.id); setOpen(false); }} style={styles.option}>
       <Text style={styles.text}>{value === o.id ? "● " : "○ "}{o.label}</Text>
     </TouchableOpacity>) : null}
@@ -187,7 +191,7 @@ export function GoalProgressPanel({ namespace }: { namespace: string }) {
       {["apply", "revise"].includes(mode) ? <>
         {input("반영 후 수행량", amount, setAmount, true)}
         {mode === "apply" ? input("수행 날짜 (YYYY-MM-DD)", day, setDay) : null}
-        <TouchableOpacity accessibilityRole="checkbox" accessibilityLabel="직접 수행했다고 보고합니다" accessibilityState={{ checked: performed }} disabled={busy}
+        <TouchableOpacity accessibilityRole="checkbox" accessibilityLabel="직접 수행했다고 보고합니다" {...checkedProps(performed)} disabled={busy}
           onPress={() => { invalidate(); setPerformed(!performed); }} style={styles.option}><Text style={styles.text}>{performed ? "☑" : "☐"} 직접 수행했다고 보고합니다</Text></TouchableOpacity>
       </> : null}
       {view?.status === "not_configured" ? <>
