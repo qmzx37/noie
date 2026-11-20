@@ -4,6 +4,7 @@ from contextvars import ContextVar
 from types import SimpleNamespace
 from uuid import UUID, uuid5
 from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
 from models import AgentAction, GoalDailyLink
 from models.goal_progress_event import GoalProgressEvent
 from agent import goal_daily_link_service as links, goal_progress_service as progress
@@ -417,10 +418,20 @@ def execute_card(factory, principal, request_id, card_digest):
         if review.link_action_id:
             outcome = links.execute_goal_daily_operation(principal,review.link_action_id)
             if outcome.action.status != 'completed':
-                return get_card(factory,principal,request_id)
+                return _observed_result(factory,principal,request_id)
         _, consumer = identities(review.owner,request_id)
         progress.execute_goal_progress(principal,consumer)
-    return get_card(factory,principal,request_id)
+    return _observed_result(factory,principal,request_id)
+
+
+def _observed_result(factory, principal, request_id):
+    try:
+        return get_card(factory,principal,request_id)
+    except (ValueError,SQLAlchemyError):
+        # Only after an authorized attempt: failed observation is not evidence of rollback.
+        return dict(state='UNKNOWN',request_id=str(request_id),steps=[],current=None,
+            progress_domain_committed=None,atomic_across_actions=False,
+            verification_error='stored_result_unverified')
 
 
 def cancel_card(factory, principal, request_id, card_digest):

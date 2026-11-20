@@ -67,6 +67,10 @@ full withdrawal+unlink) stays one Progress domain transaction.
 States distinguish NOT_EXECUTED, LINK_FAILED_PROGRESS_NOT_RUN,
 LINK_COMMITTED_FINALIZE_FAILED, LINKED_NOT_APPLIED,
 APPLIED_FINALIZE_PENDING, COMPLETED, HISTORICAL_COMPLETION, CANCELLED.
+If result verification fails after an authorized execution attempt, return
+UNKNOWN with current/domain_committed null, never inferred zero/rollback.
+Pre-execution validation and the strict get_card reader still reject
+invalid authorization, ownership, bindings and corrupt persisted history.
 steps contains actual Action status/attempt/Receipt; current is a separate
 read-only projection. receipt_is_historical prevents historical completion
 from being presented as current contribution/link state.
@@ -90,11 +94,11 @@ Do not replace actual PostgreSQL/HTTP/UI evidence with these RAM tests.
 
 Evidence directory:
 C:\Users\qmzx3\AppData\Local\Temp\noie-c-gp24-coordinator-20261120-1
-Final focused suite: results/card-final-2.json (32 PASS).
+Final focused suite: results/card-final-3.json (33 PASS).
 Impact suites: results/c-impact-1.json (28 PASS), b-impact-1.json (14 PASS).
-These are three executions with distinct purposes, not one74-pass run.
+These are three executions with distinct purposes, not one75-pass run.
 Intermediate failures and privacy-before-fix reproduction remain outside
-Git in that directory. FINAL_COVERAGE.json records result hashes and code
+Git in that directory. FINAL_COVERAGE_V2.json records result hashes and code
 mapping. A final envelope-only check is separately recorded, not added.
 
 Remaining

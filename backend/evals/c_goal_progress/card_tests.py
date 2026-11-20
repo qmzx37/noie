@@ -373,6 +373,14 @@ class Cases(original.Cases):
         with self.assertRaises(ValueError):self.run_card(p)
         self.assertEqual(self.link_count(),before)
 
+    def test_post_execute_observation_failure_is_unknown_not_zero_or_rollback(self):
+        p,r=self.confirmed()
+        with patch.object(card,'get_card',side_effect=service.GoalProgressError('history_integrity_invalid')):
+            result=self.run_card(p)
+        self.assertEqual(result['state'],'UNKNOWN')
+        self.assertIsNone(result['current']);self.assertIsNone(result['progress_domain_committed'])
+        self.assertEqual(self.view()['reported_total'],'20.000')
+
 
 if __name__=='__main__':
     names=sys.argv[2:] or sorted(n for n in Cases.__dict__ if n.startswith('test_'))
