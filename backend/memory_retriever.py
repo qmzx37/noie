@@ -88,12 +88,13 @@ def _recent_user_context(binding, user_id, query):
                     ChatRequestRecord.conversation_id == context.conversation_id)).one_or_none()
             if source is None or source[1] != source_text or source[2] != sha256(source_text.encode()).hexdigest():
                 return None
+            from agent.daily_revision_service import unchanged_source
             rows = db.execute(select(Message.id,
                     func.substr(Message.content, 1, MAX_RECENT_STATEMENT_CHARS + 1), Message.created_at)
                 .join(Conversation, Conversation.id == Message.conversation_id)
                 .join(User, User.id == Conversation.user_id)
                 .where(Message.conversation_id == context.conversation_id, Message.user_id == user_id,
-                    Message.role == "user", Message.id != context.user_message_id,
+                    Message.role == "user", Message.id != context.user_message_id,unchanged_source(user_id,Message.id),
                     Message.created_at <= source[0], Conversation.user_id == user_id,
                     Conversation.deleted_at.is_(None), User.deleted_at.is_(None))
                 .order_by(Message.created_at.desc(), Message.id.desc()).limit(MAX_RECENT_USER_STATEMENTS + 1)).all()

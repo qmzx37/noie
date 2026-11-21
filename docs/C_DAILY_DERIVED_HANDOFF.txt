@@ -1,0 +1,93 @@
+Daily Life 5: current-revision provenance for existing derived results
+
+Base: d6410f1c5185e663efe3181f8fd405d82688af8c
+Branch: dev/noie-c-daily-derived-revisions-20261121
+Evidence: C:/Users/qmzx3/AppData/Local/Temp/noie-c-daily-derived-20261121-1
+
+Scope
+- Existing recommendation context, Action/result storage, authenticated chat and
+  self-analysis context, completed request reuse and explicit recovery reads.
+- No schema/Migration, API route, algorithm, Agent, automatic regeneration or
+  bulk cache deletion. Existing owner/purpose/approval checks remain mandatory.
+- Old raw Daily messages are still excluded. The latest readable projection is
+  supplied as a user-confirmed report, never independently verified performance.
+
+Provenance
+- Existing memory_use_authority_v1 metadata sidecar has an optional daily member:
+  daily-derived-v1, owner, owner revision count, bounded record bindings.
+- Each binding uses Daily ID, revision ID (nullable for unchanged original),
+  sequence, projection digest, delivered-view digest, actual purpose and source
+  grants. No original message body is copied into this provenance.
+- Capture happens BEFORE generation. Validate before private model transmission,
+  domain/result commit, recommendation read, completed reuse and recovery.
+- Request-local snapshots reuse already loaded projection data; this is not a
+  persistent cache. Pre-send and pre-commit checks are still fresh.
+- New chat response provenance is also marked on its original request Message,
+  so removing the assistant proof cannot downgrade it to a legacy result.
+- A candidate SQL predicate is NOT authorization; runtime validation is required.
+- Public recommendation metadata excludes the private provenance sidecar.
+- Unbound legacy results remain conservatively blocked after any owner revision;
+  no provenance is reconstructed at reuse time.
+- Owner revision count also protects absent/unselected context: an unrelated
+  revision may invalidate a previous result. Fine-grained invalidation is NOT
+  claimed. A newly generated, validly bound result can be used after correction.
+- Nullable/unsealed legacy originals and sensitive automatic inputs are not
+  guessed valid. Existing conservative source handling remains.
+
+Transaction boundaries
+- Existing derived-write shared owner guard is paired with an exclusive owner
+  lock FIRST in revision mutation. Do not upgrade an already-held SHARE.
+- No transaction isolation policy changed. Actual PostgreSQL lock/concurrency
+  behavior is NOT_RUN in this task. RAM rollback/retry tests do not prove it.
+- Existing Goal progress quantities and GP24 policies are unchanged.
+
+Evidence (distinct executions, not an accumulated rerun score)
+- before: baseline latest-projection availability contract 1 FAIL.
+- focused-final-v2: 23 new cases PASS, FAIL/ERROR 0 before final type guard.
+- malformed-before: extended malformed-sidecar case ERROR (rejection masked by
+  TypeError). Type-only guard fixed; assertions unchanged after reproduction.
+- malformed-after: 2 affected cases PASS; substitutes those same two cases in
+  focused-final-v2, not two extra unique contracts.
+- revision-regression: 5 selected existing cases PASS.
+- daily-save-regression: 4 selected existing cases PASS.
+- gp24-regression: 4 selected RAM/ASGI cases PASS.
+- purpose-regression: 2 selected existing cases PASS.
+- Selected final total: 38 distinct contracts across six executions, consisting
+  of 23 new plus 15 related regressions. Prior 72 PASS are NOT added.
+- Failures and intermediate test/fixture fixes remain in external evidence.
+- Model ports are mocked; real Action, store/read and memory ASGI routes run on
+  guarded synthetic RAM SQLite with FK checks. No actual model/server/browser.
+- Static AST and in-memory compile: 367 backend Python files, 0 errors.
+
+Reproduction in an approved isolated environment with existing dependencies:
+  python -I -B backend/evals/c_daily_life/derived_tests.py --output <NEW_DIRECTORY>
+  python -I -B backend/evals/c_daily_life/derived_tests.py --output <NEW_DIRECTORY> --metrics
+The runner sanitizes the child environment and inherits existing no-network,
+no-external-DB and no-subprocess guards inside the synthetic test child.
+Do not point --subject-root at production or change existing test assertions.
+
+Same-fixture SQL/performance (single local samples, not a load benchmark)
+- Daily registration/first execution/duplicate/detail/list:
+  6/38/8/5/5 -> 6/38/8/5/5 statements.
+- Recommendation context: 12 -> 14 SQL; 31.298 -> 32.891 ms.
+- Corrected context: 9 SQL / zero usable rows -> 14 SQL / one current row;
+  10.059 -> 16.881 ms. The baseline was conservatively unavailable.
+- Use-scope capture: 0 -> 1 SQL.
+- Ordinary chat complete: 20 -> 22 SQL; 11.647 -> 37.925 ms.
+- Ordinary chat duplicate: 7 -> 7 SQL; 2.751 -> 4.908 ms.
+- Bound current duplicate: 13 SQL, 11.899 ms; baseline interface absent.
+- Revision execution: 30 -> 31 SQL for exclusive owner guard; normal Daily
+  create/read paths unchanged. Statement counts are not affected-row counts.
+- Higher derived-path costs come from current provenance/source validation;
+  no security checks were removed. Bounded joined/batched reads may be profiled
+  later if necessary; no full-cache regeneration or unverified cache is added.
+
+Limits / next independent Daily work
+- No real HTTP, browser, iPhone, Docker, PostgreSQL, Migration application or paid
+  model invocation. RAM/ASGI results are not Native or physical UI evidence.
+- Verify actual correction/withdrawal/re-entry UI binding in a separately
+  approved session; later PostgreSQL 0033 and owner-lock concurrency need their
+  own isolated verification. No new date/time policy is adopted here.
+- Daily overall remains PARTIAL. Prior scoped GP24 PASS is preserved.
+- Frozen7 NOT_RUN / N12 HOLD / B-7 iPhone HOLD / Release BLOCKED.
+- No push, merge or deployment; this commit does not close all of C.

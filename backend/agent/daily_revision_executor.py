@@ -13,7 +13,11 @@ def execute_daily_revision(context,*,before_insert=None,before_commit=None):
     if SessionLocal is None:raise service.DailyRevisionError('database_unavailable')
     try:
         with SessionLocal() as db:
-            owner=UUID(context.user_id);require_active_account_for_write(db,owner)
+            owner=UUID(context.user_id)
+            # Exclusive FIRST: derived writers hold the existing shared owner guard
+            # while checking provenance and committing. Never upgrade a held SHARE.
+            from memory_use_policy_service import _lock_owner
+            _lock_owner(db,owner);require_active_account_for_write(db,owner)
             action=db.scalar(select(AgentAction).where(AgentAction.action_id==UUID(context.action_id),AgentAction.user_id==owner).with_for_update())
             if (action is None or action.status!='processing' or action.attempt_count!=context.attempt_count or context.tool_name!=service.TOOL
                     or action.lease_expires_at is None or service._aware(action.lease_expires_at)<=datetime.now(timezone.utc)):

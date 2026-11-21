@@ -46,7 +46,7 @@ def unchanged_memory():
         ~unchanged_source(Memory.user_id,MemoryEvidence.message_id)).correlate(Memory).exists()
     return ~affected
 
-def sources(db,owner,expected,*,new_ids=(),strict=False,fact_ids=()):
+def sources(db,owner,expected,*,new_ids=(),strict=False,fact_ids=(),for_purpose=None,purpose_grants=None):
     # Fresh column mappings never flush or overwrite caller-owned ORM edits.
     import re
     if not isinstance(expected,list) or any(not isinstance(g,dict) or set(g)!={'message_id','content_sha256','view_sha256','purpose','policy_sha256'}
@@ -64,21 +64,30 @@ def sources(db,owner,expected,*,new_ids=(),strict=False,fact_ids=()):
         if strict:query=query.with_for_update(read=True,of=Message)
         rows=db.execute(query).mappings().all()
         if len(rows)!=len(wanted):raise DailyRevisionError('daily_source_unavailable')
+        bits=purpose_bits(for_purpose) if for_purpose is not None else 2
         policy=db.execute(_columns(Memory).add_columns(MemoryEvidence.message_id.label('_source_id')).join(
             MemoryEvidence,MemoryEvidence.memory_id==Memory.id).where(MemoryEvidence.message_id.in_(wanted),
-            Memory.user_id==owner,Memory.effective_use_deny_mask.op('&')(purpose_bits('PERSONALIZATION_MAINTENANCE'))!=0)
+            Memory.user_id==owner,Memory.effective_use_deny_mask.op('&')(bits|2)!=0)
             .limit(MAX_EVIDENCE_READ_ITEMS+1)).mappings().all()
         if len(policy)>MAX_EVIDENCE_READ_ITEMS:raise DailyRevisionError('daily_source_budget')
         grants=[]
         for raw in rows:
             msg=Message(**dict(raw));p=[Memory(**{k:v for k,v in r.items() if k!='_source_id'}) for r in policy if r['_source_id']==msg.id]
             if msg.id in fact_ids:_admissible(msg.content,sensitive_approved=True)
-            try:view,grant=source_view(db,owner,msg,'PERSONALIZATION_MAINTENANCE',track=False,_rows=p)
+            try:view,grant=source_view(db,owner,msg,'PERSONALIZATION_MAINTENANCE',track=False,
+                _rows=[r for r in p if r.effective_use_deny_mask & 2])
             except MemoryUseDenied:raise DailyRevisionError('daily_source_restricted') from None
             old=wanted[msg.id]
             if view!=msg.content or (old is not None and (old['content_sha256']!=grant['content_sha256']
                     or (strict and old['policy_sha256']!=grant['policy_sha256']))):
                 raise DailyRevisionError('daily_source_changed_or_restricted')
+            if for_purpose is not None:
+                # Only an already validated projection may bypass raw-source supersession.
+                try:allowed,proof=source_view(db,owner,msg,for_purpose,track=False,
+                    _rows=[r for r in p if r.effective_use_deny_mask & bits],_daily_checked=True)
+                except MemoryUseDenied:raise DailyRevisionError('daily_source_restricted') from None
+                if allowed!=msg.content:raise DailyRevisionError('daily_source_restricted')
+                if purpose_grants is not None:purpose_grants.append(proof)
             grants.append(grant)
         return sorted(grants,key=lambda g:g['message_id'])
 
@@ -123,7 +132,7 @@ def validate_row(row,action):
         raise DailyRevisionError('daily_revision_record_changed')
     return meta
 
-def projection(db,base,row,actor,*,include_withdrawn=False):
+def projection(db,base,row,actor,*,include_withdrawn=False,for_purpose=None):
     original=dict(summary=base.summary,category=base.category)
     if row:
         meta=validate_row(row,actor)
@@ -131,7 +140,8 @@ def projection(db,base,row,actor,*,include_withdrawn=False):
         required={str(x) for x in (base.message_id,actor.message_id) if x is not None}
         if not required.issubset({g.get('message_id') for g in meta['sources'] if isinstance(g,dict)}):
             raise DailyRevisionError('daily_source_binding_missing')
-        base._revision_sources=sources(db,base.user_id,meta['sources'])
+        base._purpose_sources=[]
+        base._revision_sources=sources(db,base.user_id,meta['sources'],for_purpose=for_purpose,purpose_grants=base._purpose_sources)
         if row.operation=='correct':base.summary=row.summary_after;base.category=row.category_after
     base.revision_id=row.id if row else None;base.revision_sequence=row.sequence if row else 0
     base.revision_state='withdrawn' if row and row.operation=='withdraw' else 'active'

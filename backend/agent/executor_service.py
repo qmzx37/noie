@@ -130,12 +130,17 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
                     raise ExecutorConflictError('daily_registration_review_required') from None
             from memory_use_policy_service import SIDECAR_KEY, validate_sidecar
             if action.metadata_.get(SIDECAR_KEY) is not None:
-                validate_sidecar(db, user_id, action.metadata_[SIDECAR_KEY])
+                from memory_use_policy_service import MemoryUseDenied
+                try:validate_sidecar(db, user_id, action.metadata_[SIDECAR_KEY])
+                except MemoryUseDenied:
+                    if isinstance(action.metadata_[SIDECAR_KEY],dict) and 'daily' in action.metadata_[SIDECAR_KEY]:
+                        raise ExecutorConflictError('daily_derived_result_stale') from None
+                    raise
 
             from agent.recommendation_service import CHAT_DELIVERY_CAPABILITY, require_public_chat_action
             if _chat_capability is not CHAT_DELIVERY_CAPABILITY:
                 try:
-                    require_public_chat_action(db, action)
+                    require_public_chat_action(db, action,_use_checked=action.metadata_.get(SIDECAR_KEY) is not None)
                 except ValueError:
                     raise ExecutorNotFoundError from None
 

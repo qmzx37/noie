@@ -217,11 +217,7 @@ def _wait_for_existing_request(
             if record.request_hash != request_hash:
                 raise RequestIdConflictError
             if record.status == "completed" and record.response is not None:
-                from agent.daily_revision_service import unbound_derived_allowed
-                # Stored chat responses do not identify the Daily revision they used.
-                if db.scalar(select(Conversation.id).where(Conversation.id==record.conversation_id,
-                        unbound_derived_allowed(Conversation.user_id))) is None:
-                    raise RequestIdConflictError
+                _verify_daily_cached_response(db,record)
                 return ChatPersistenceStart(
                     context=ChatPersistenceContext(
                         user_id=authenticated_user_id,
@@ -236,6 +232,33 @@ def _wait_for_existing_request(
         time.sleep(_DUPLICATE_POLL_SECONDS)
 
     raise RequestStillProcessingError
+
+
+def _verify_daily_cached_response(db,record):
+    from agent.daily_revision_service import epoch_count
+    from agent.daily_derived_binding import require_metadata
+    from agent.recommendation_service import chat_response_digest
+    from memory_use_policy_service import MemoryUseDenied,SIDECAR_KEY
+    from sqlalchemy.orm import aliased
+    from agent.daily_derived_binding import SCHEMA
+    original=aliased(Message)
+    snapshot=db.execute(select(Conversation.user_id,epoch_count(Conversation.user_id),Message.metadata_,Message.content,
+            Message.user_id,original.metadata_,original.content).join(User,User.id==Conversation.user_id).outerjoin(Message,
+            (Message.id==record.assistant_message_id)&(Message.conversation_id==Conversation.id)&(Message.role=='assistant'))
+        .outerjoin(original,(original.id==record.user_message_id)&(original.conversation_id==Conversation.id)&
+            (original.user_id==Conversation.user_id)&(original.role=='user'))
+        .where(Conversation.id==record.conversation_id,Conversation.deleted_at.is_(None),User.deleted_at.is_(None))).first()
+    if snapshot is None:raise RequestIdConflictError
+    owner,count,metadata,content,author,source_metadata,source_content=snapshot
+    authority=metadata.get(SIDECAR_KEY) if isinstance(metadata,dict) else None
+    marker=source_metadata.get('daily_provenance_schema') if isinstance(source_metadata,dict) else None
+    if marker is not None and (marker!=SCHEMA or not isinstance(authority,dict) or 'daily' not in authority):
+        raise RequestIdConflictError
+    if isinstance(authority,dict) and 'daily' in authority:
+        if (content!=record.response.get('reply') or author not in (None,owner) or source_content is None
+                or hashlib.sha256(source_content.encode()).hexdigest()!=record.request_hash):raise RequestIdConflictError
+    try:require_metadata(db,owner,metadata,known_epoch=count,request_id=record.request_id,response_hash=chat_response_digest(record.response))
+    except (MemoryUseDenied,ValueError,TypeError,KeyError):raise RequestIdConflictError from None
 
 
 def begin_chat_request(
@@ -518,6 +541,9 @@ def complete_chat_request(
             authority = authority_sidecar(context, chat_response_digest(response))
             if authority is not None:
                 assistant_message.metadata_ = {**assistant_message.metadata_, SIDECAR_KEY: authority}
+                if 'daily' in authority:
+                    from agent.daily_derived_binding import SCHEMA
+                    original.metadata_={**original.metadata_,'daily_provenance_schema':SCHEMA}
             source_deadline = None
             if schedule_material is not None:
                 from agent.chat_schedule_binding import publish_schedule_receipt

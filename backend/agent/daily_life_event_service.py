@@ -32,6 +32,7 @@ def _readable_record(db: Session, event: DailyLifeEvent, user_id: UUID) -> bool:
         validate_declared_record(db, action, item=event)
     except (ValueError, TypeError):
         return False
+    event._creator_action=action
     return True
 
 

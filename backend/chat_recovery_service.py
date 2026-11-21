@@ -121,7 +121,8 @@ def _verify_material(db, context, record, row, action, now):
         raise RecoveryRejected("UNKNOWN")
     if authority is not None:
         from agent.chat_recommendation_binding import digest
-        validate_sidecar(db,context.user_id,authority,request_id=context.request_id,response_hash=digest(envelope.response))
+        from agent.daily_derived_binding import require_metadata
+        require_metadata(db,context.user_id,action.metadata_,request_id=context.request_id,response_hash=digest(envelope.response))
     deadline = bound_policy_deadline(envelope)
     from agent.chat_recommendation_binding import body_adoption_deadline
     body_deadline = body_adoption_deadline(db, envelope, now)
@@ -210,6 +211,8 @@ def recover_chat_request(principal, request_id):
                 if original is not None and SCHEDULE_KEY in original.metadata_:
                     return recover_schedule_locked(db,owner,record,original)
                 if record.status == "completed":
+                    try:persistence._verify_daily_cached_response(db,record)
+                    except persistence.RequestIdConflictError:raise RecoveryRejected('UNKNOWN') from None
                     assistant = db.get(Message, record.assistant_message_id, populate_existing=True)
                     if (assistant is None or assistant.role != "assistant" or assistant.user_id not in (None, owner)
                             or assistant.conversation_id != record.conversation_id or not record.response

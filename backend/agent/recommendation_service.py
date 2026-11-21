@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 from fastapi.encoders import jsonable_encoder
-from sqlalchemy import select, or_, and_, cast, String, func
+from sqlalchemy import select, or_, and_, cast, String, func,inspect
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from sqlalchemy.orm import aliased
@@ -30,7 +30,7 @@ def _same_uuid(column, value):
 
 
 def _published_chat_recommendation():
-    from agent.daily_revision_service import unbound_derived_allowed
+    from agent.daily_derived_binding import candidate_predicate
     action = aliased(AgentAction)
     committed_action = select(action.id).where(action.id == Recommendation.agent_action_id,
         action.user_id == Recommendation.user_id, action.status == "completed", action.mode == "suggest",
@@ -43,13 +43,14 @@ def _published_chat_recommendation():
         or_(Message.user_id.is_(None), Message.user_id == Recommendation.user_id),
         _same_uuid(Message.id, Recommendation.metadata_["assistant_message_id"].as_string()),
         _same_uuid(Recommendation.id, Message.metadata_["recommendation_id"].as_string())).correlate(Recommendation)
-    return and_(unbound_derived_allowed(Recommendation.user_id), Recommendation.metadata_["delivery"].as_string() == "adopted_not_executed",
+    return and_(candidate_predicate(Recommendation.metadata_,Recommendation.user_id), Recommendation.metadata_["delivery"].as_string() == "adopted_not_executed",
         Recommendation.metadata_["chat_delivery"]["decision"]["status"].as_string() == "ADOPTED",
         committed_action.exists(), assistant.exists())
 
 
 def _visible_recommendation():
-    from agent.daily_revision_service import unbound_derived_allowed
+    from agent.daily_derived_binding import candidate_predicate
+    from memory_use_policy_service import SIDECAR_KEY
     delivery = Recommendation.metadata_["delivery"].as_string()
     action_marked = select(AgentAction.id).where(AgentAction.id == Recommendation.agent_action_id,
         or_(AgentAction.metadata_["chat_delivery"].as_string().is_not(None),
@@ -57,11 +58,16 @@ def _visible_recommendation():
     legacy = and_(Recommendation.metadata_["chat_delivery"].as_string().is_(None),
         Recommendation.metadata_["chat_recovery"].as_string().is_(None), ~action_marked,
         or_(delivery.is_(None), delivery == "proposed_not_executed"))
-    return and_(unbound_derived_allowed(Recommendation.user_id),or_(legacy, _published_chat_recommendation()))
+    marked_daily=select(AgentAction.id).where(AgentAction.id==Recommendation.agent_action_id,
+        AgentAction.metadata_[SIDECAR_KEY]['daily'].as_string().is_not(None)).correlate(Recommendation).exists()
+    same_authority=select(AgentAction.id).where(AgentAction.id==Recommendation.agent_action_id,
+        AgentAction.user_id==Recommendation.user_id,AgentAction.metadata_[SIDECAR_KEY]==Recommendation.metadata_[SIDECAR_KEY]).correlate(Recommendation).exists()
+    return and_(candidate_predicate(Recommendation.metadata_,Recommendation.user_id),or_(~marked_daily,same_authority),
+        or_(legacy, _published_chat_recommendation()))
 
 
 def public_chat_action():
-    from agent.daily_revision_service import unbound_derived_allowed
+    from agent.daily_derived_binding import candidate_predicate
     linked = select(Recommendation.id).where(Recommendation.agent_action_id == AgentAction.id).correlate(AgentAction)
     marked = or_(AgentAction.metadata_["chat_delivery"].as_string().is_not(None),
         AgentAction.metadata_["chat_recovery"].as_string().is_not(None),
@@ -69,13 +75,18 @@ def public_chat_action():
             Recommendation.metadata_["chat_recovery"].as_string().is_not(None),
             Recommendation.metadata_["delivery"].as_string().not_in(["proposed_not_executed"]))).exists())
     return and_(or_(AgentAction.tool_name!='suggest_recommendation',AgentAction.tool_name.is_(None),
-                    unbound_derived_allowed(AgentAction.user_id)),
+                    candidate_predicate(AgentAction.metadata_,AgentAction.user_id)),
                 or_(~marked,linked.where(_published_chat_recommendation()).exists()))
 
 
-def require_public_chat_action(db, action):
+def require_public_chat_action(db, action,*,_use_checked=False):
     if db.scalar(select(AgentAction.id).where(AgentAction.id == action.id, public_chat_action())) is None:
         raise ValueError("chat_recommendation_not_public")
+    if action.tool_name=='suggest_recommendation' and not _use_checked:
+        from agent.daily_derived_binding import require_metadata
+        from memory_use_policy_service import MemoryUseDenied
+        try:require_metadata(db,action.user_id,action.metadata_)
+        except MemoryUseDenied:raise ValueError('daily_recommendation_unavailable') from None
 
 
 @dataclass(frozen=True)
@@ -111,6 +122,8 @@ def require_sealed_chat_receipt(db, context, receipt):
 
 def verify_completed_sealed_chat(db, context, assistant, response):
     """과거 완료 결과도 봉인·채택·Assistant 연결 없이 신뢰하지 않습니다. 재채택은 아닙니다."""
+    from agent.daily_derived_binding import require_metadata
+    require_metadata(db,context.user_id,assistant.metadata_,request_id=context.request_id,response_hash=chat_response_digest(response))
     pairs = _bound_chat_pairs(db, context)
     if not pairs:
         return
@@ -153,10 +166,10 @@ def verify_chat_receipt(db, context, reply, source, receipt, *, lock=True, check
     binding = receipt.binding
     from memory_use_policy_service import SIDECAR_KEY, validate_sidecar, reject_unbound_reuse, verify_usage
     authority = action.metadata_.get(SIDECAR_KEY) if action is not None else None
-    if check_use and authority is not None:
-        validate_sidecar(db, context.user_id, authority, request_id=context.request_id,
-            response_hash=binding.get("response_sha256"))
-    elif check_use and action is not None:
+    if check_use and action is not None:
+        from agent.daily_derived_binding import require_metadata
+        require_metadata(db,context.user_id,action.metadata_,request_id=context.request_id,response_hash=binding.get('response_sha256'))
+    if check_use and authority is None and action is not None:
         reject_unbound_reuse(db, context.user_id, action.metadata_.get("recommendation_memories"))
     if check_use:
         verify_usage(db)
@@ -222,12 +235,13 @@ class RecommendationDatabaseError(Exception):
 def get_recommendation(db: Session, event_id: UUID, user_id: UUID) -> Recommendation:
     """활성 소유자의 추천만 반환합니다. user_id 필터는 아직 인증이 아닙니다."""
     try:
-        item = db.scalar(select(Recommendation).join(User).where(
-            Recommendation.id == event_id, Recommendation.user_id == user_id, User.deleted_at.is_(None), _visible_recommendation(),
-        ))
-        if item is None:
-            raise RecommendationNotFoundError
-        return item
+        with db.no_autoflush:
+            data=db.execute(_record_snapshot(Recommendation).join(User).where(
+                Recommendation.id == event_id, Recommendation.user_id == user_id, User.deleted_at.is_(None), _visible_recommendation(),
+            )).mappings().first()
+            if data is None:raise RecommendationNotFoundError
+            item=Recommendation(**dict(data));_require_daily_result(db,item)
+            return item
     except SQLAlchemyError as error:
         raise RecommendationDatabaseError from error
 
@@ -235,9 +249,41 @@ def get_recommendation(db: Session, event_id: UUID, user_id: UUID) -> Recommenda
 def list_recommendations(db: Session, user_id: UUID, limit: int) -> list[Recommendation]:
     """인덱스와 일치하는 최신 시각/UUID 역순으로 제한된 목록을 반환합니다."""
     try:
-        if db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None))) is None:
+        with db.no_autoflush:
+            active=db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None)))
+        if active is None:
             raise RecommendationNotFoundError
-        return list(db.scalars(select(Recommendation).where(Recommendation.user_id == user_id, _visible_recommendation())
-                              .order_by(Recommendation.created_at.desc(), Recommendation.id.desc()).limit(limit)).all())
+        with db.no_autoflush:
+            candidates=db.execute(_record_snapshot(Recommendation).where(Recommendation.user_id == user_id, _visible_recommendation())
+                .order_by(Recommendation.created_at.desc(), Recommendation.id.desc()).limit(limit)).mappings().all()
+            result=[]
+            for data in candidates:
+                item=Recommendation(**dict(data))
+                try:_require_daily_result(db,item)
+                except RecommendationNotFoundError:continue
+                result.append(item)
+            return result
     except SQLAlchemyError as error:
         raise RecommendationDatabaseError from error
+
+
+def _require_daily_result(db,item):
+    from memory_use_policy_service import SIDECAR_KEY,MemoryUseDenied
+    from agent.daily_derived_binding import require_metadata
+    try:
+        if not isinstance(item.metadata_,dict):raise RecommendationNotFoundError
+        require_metadata(db,item.user_id,item.metadata_)
+        authority=item.metadata_.get(SIDECAR_KEY)
+        if isinstance(authority,dict) and 'daily' in authority:
+            data=db.execute(_record_snapshot(AgentAction).where(AgentAction.id==item.agent_action_id,AgentAction.user_id==item.user_id)).mappings().first()
+            action=AgentAction(**dict(data)) if data else None
+            if (action is None or action.metadata_.get(SIDECAR_KEY)!=authority or action.status!='completed'
+                    or action.tool_name!='suggest_recommendation' or action.message_id!=item.message_id
+                    or action.conversation_id!=item.conversation_id
+                    or RecommendationArguments.model_validate(item,from_attributes=True).model_dump(mode='json')!=action.arguments):
+                raise RecommendationNotFoundError
+    except (ValueError,TypeError,KeyError,MemoryUseDenied):raise RecommendationNotFoundError from None
+
+
+def _record_snapshot(model):
+    return select(*(getattr(model,c.key).label(c.key) for c in inspect(model).column_attrs))

@@ -85,6 +85,21 @@ def related_memories(memories, question: str):
             if topics and any((re.search(HOME_PATTERN, item.content.lower()) if topic == "집" else topic in item.content.lower()) for topic in topics)][:4]
 
 
+def related_expression(column,topics):
+    return or_(*(column.op("~*")(r"(^|[^가-힣A-Za-z0-9])집(에서|에|으로|이|은|을|$|[^가-힣A-Za-z0-9])")
+        if topic == "집" else column.icontains(topic,autoescape=True) for topic in topics)) if topics else False
+
+
+def load_daily_context(user_id,as_of,question,purpose):
+    topics=question_topics(question)
+    if not topics:return [],None
+    if SessionLocal is None or as_of is None or as_of.utcoffset() is None:
+        raise RuntimeError('daily_context_unavailable')
+    from agent.daily_derived_binding import snapshot
+    with SessionLocal() as db:
+        return snapshot(db,user_id,as_of,lambda column:related_expression(column,topics),purpose,reuse_key=topics)
+
+
 def load_recommendation_context(user_id: UUID, as_of: datetime, question: str = "") -> RecommendationContext:
     """현재 이후/삭제된 대화의 기록은 제외하고 반환 전에 DB 세션을 닫습니다."""
     if SessionLocal is None or as_of.utcoffset() is None:
@@ -97,7 +112,9 @@ def load_recommendation_context(user_id: UUID, as_of: datetime, question: str = 
     activity = any(word in question.lower() for word in ("개발", "코딩", "공부", "운동", "쉬", "피곤", "잠", "졸", "집중", "뭐부터", "무엇부터", "뭘 할", "할 일"))
     location_choice = any(word in question for word in ("카페", "도서관", "어디", "장소")) or bool(re.search(HOME_PATTERN, question))
     with SessionLocal() as db:
-        if db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None))) is None:
+        from agent.daily_revision_service import epoch_count
+        owner=db.execute(select(User.id,epoch_count(User.id)).where(User.id == user_id, User.deleted_at.is_(None))).first()
+        if owner is None:
             raise LookupError("active_user_not_found")
         def owned(model):
             """NULL 대화 또는 활성 소유 대화만 context에 포함합니다."""
@@ -128,8 +145,7 @@ def load_recommendation_context(user_id: UUID, as_of: datetime, question: str = 
         def related(column):
             """매개변수화된 SQL 조건으로 관련 자료를 먼저 제한하고 그 뒤 개수 제한을 적용합니다."""
             # PostgreSQL 정규식도 매개변수로 전달하여 집/집중/맛집을 구분합니다.
-            return or_(*(column.op("~*")(r"(^|[^가-힣A-Za-z0-9])집(에서|에|으로|이|은|을|$|[^가-힣A-Za-z0-9])")
-                         if topic == "집" else column.icontains(topic, autoescape=True) for topic in topics)) if topics else False
+            return related_expression(column,topics)
         cutoff = as_of - timedelta(minutes=result.state_window_minutes)
         for name, model, axes in (
             ("emotion", EmotionEvent, ("f", "a", "d", "j", "c", "g", "t", "r")),
@@ -159,10 +175,8 @@ def load_recommendation_context(user_id: UUID, as_of: datetime, question: str = 
         from memory_use_policy_service import authorized_canonical_records
         goals = authorized_canonical_records(db, user_id, goals, DreamGoal, as_of, "RECOMMENDATION")
         result.dream_goals = [snapshot(row, ("statement", "kind")) for row in goals]
-        daily = db.scalars(owned(DailyLifeEvent).where(related(DailyLifeEvent.summary), DailyLifeEvent.created_at >= as_of - timedelta(hours=24))
-                           .order_by(DailyLifeEvent.created_at.desc(), DailyLifeEvent.id.desc()).limit(3)).all()
-        daily = authorized_canonical_records(db, user_id, daily, DailyLifeEvent, as_of, "RECOMMENDATION")
-        result.daily_life = [snapshot(row, ("summary", "category")) for row in daily]
+        from agent.daily_derived_binding import snapshot as daily_snapshot
+        result.daily_life,result.daily_revision_binding=daily_snapshot(db,user_id,as_of,related,'RECOMMENDATION',reuse_key=topics,known_epoch=owner[1])
         location = db.scalar(owned(PlaceEvent).where(location_choice, related(PlaceEvent.place_name), PlaceEvent.kind == "context", PlaceEvent.created_at >= cutoff)
                              .order_by(PlaceEvent.created_at.desc(), PlaceEvent.id.desc()).limit(1))
         preferences = db.scalars(owned(PlaceEvent).where(location_choice, related(PlaceEvent.place_name), PlaceEvent.kind == "preference")

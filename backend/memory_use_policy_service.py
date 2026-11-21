@@ -213,6 +213,8 @@ class Usage:
     sources: dict = field(default_factory=dict)
     legacy_history_sha: str | None = None
     worker_write_guard: bool = False
+    daily: dict | None = None
+    daily_snapshots: dict = field(default_factory=dict)
 
 
 _usage = ContextVar("memory_use_scope", default=None)
@@ -226,6 +228,16 @@ def usage_scope(user_id, purpose, session_factory=None):
     bits = purpose_bits(purpose)
     state = Usage(user_id, bits, parent.grants if parent else {}, parent.sources if parent else {},
                   parent.legacy_history_sha if parent else None, parent.worker_write_guard if parent else False)
+    state.daily=deepcopy(parent.daily) if parent is not None else None
+    state.daily_snapshots=parent.daily_snapshots if parent is not None else {}
+    if state.daily is None:
+        if session_factory is None:
+            from database import SessionLocal
+            session_factory=SessionLocal
+        if session_factory is not None:
+            from agent.daily_derived_binding import empty,epoch
+            with session_factory() as db:
+                with db.no_autoflush:state.daily=empty(user_id,epoch(db,user_id))
     token = _usage.set(state)
     try:
         with private_model_access_scope(lambda: verify_usage(session_factory=session_factory)):
@@ -280,9 +292,12 @@ def validate_grants(db, user_id, grants):
 
 def verify_usage(db=None, *, session_factory=None):
     state = _usage.get()
-    if state is None or not (state.grants or state.sources or state.legacy_history_sha):
+    if state is None or not (state.grants or state.sources or state.legacy_history_sha or state.daily is not None):
         return
     if db is not None:
+        if state.daily is not None:
+            from agent.daily_derived_binding import validate
+            validate(db,state.user_id,state.daily)
         validate_grants(db, state.user_id, tuple(state.grants.values()))
         validate_source_grants(db,state.user_id,tuple(state.sources.values()))
         if state.legacy_history_sha is not None and state.legacy_history_sha != _policy_fingerprint(db,state.user_id):
@@ -316,7 +331,7 @@ def worker_write_scope():
 
 def authority_sidecar(context, response_hash=None,*,selected=None):
     state = _usage.get()
-    if state is None or not (state.grants or state.sources or state.legacy_history_sha):
+    if state is None or not (state.grants or state.sources or state.legacy_history_sha or state.daily is not None):
         if selected is None:return None
         grants=[deepcopy(getattr(item,"use_grant",None)) for item in selected]
         if any(grant is None for grant in grants):return None
@@ -326,16 +341,20 @@ def authority_sidecar(context, response_hash=None,*,selected=None):
         raise MemoryUseDenied("memory_use_owner_changed")
     return dict(schema=BINDING_SCHEMA, user_id=str(state.user_id), request_id=str(context.request_id),
                 response_sha256=response_hash, grants=deepcopy(list(state.grants.values())),
-                sources=deepcopy(list(state.sources.values())),legacy_history_sha=state.legacy_history_sha)
+                sources=deepcopy(list(state.sources.values())),legacy_history_sha=state.legacy_history_sha,
+                **({'daily':deepcopy(state.daily)} if state.daily is not None else {}))
 
 
-def validate_sidecar(db, user_id, sidecar, *, request_id=None, response_hash=None):
+def validate_sidecar(db, user_id, sidecar, *, request_id=None, response_hash=None,_daily_epoch=None):
     if (not isinstance(sidecar, dict) or sidecar.get("schema") != BINDING_SCHEMA
             or sidecar.get("user_id") != str(user_id)
             or (request_id is not None and sidecar.get("request_id") != str(request_id))
             or (response_hash is not None and sidecar.get("response_sha256") != response_hash)
             or not isinstance(sidecar.get("grants"), list)):
         raise MemoryUseDenied("memory_use_binding_invalid")
+    if 'daily' in sidecar:
+        from agent.daily_derived_binding import validate
+        validate(db,user_id,sidecar['daily'],known_epoch=_daily_epoch)
     validate_grants(db, user_id, sidecar["grants"])
     validate_source_grants(db,user_id,sidecar.get("sources",[]))
     if sidecar.get("legacy_history_sha") is not None and sidecar["legacy_history_sha"] != _policy_fingerprint(db,user_id):
@@ -614,7 +633,10 @@ def filter_history(db,user_id,history,purpose=None):
                 continue
             try:validate_sidecar(db,user_id,sidecar)
             except MemoryUseDenied:continue
-        view,_=source_view(db,user_id,source,purpose)
+        try:view,_=source_view(db,user_id,source,purpose)
+        except MemoryUseDenied as error:
+            if str(error)=='daily_source_superseded':continue
+            raise
         if view:result.append({**item,"content":view})
     return result
 
@@ -708,6 +730,10 @@ def routing_memory_projection(db,user_id,items):
 
 def restore_authority(db,user_id,sidecar):
     validate_sidecar(db,user_id,sidecar)
+    from agent.daily_derived_binding import register as register_daily,epoch
+    if 'daily' not in sidecar and epoch(db,user_id)!=0:
+        raise MemoryUseDenied('daily_derived_unbound')
+    if 'daily' in sidecar:register_daily(sidecar['daily'])
     state=_usage.get()
     if state is not None:
         if state.user_id!=user_id:raise MemoryUseDenied("memory_use_owner_changed")

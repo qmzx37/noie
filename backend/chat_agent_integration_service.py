@@ -128,13 +128,14 @@ def prepare_chat_recommendation(
         if plan.status != "ready" or not plan.implemented:
             return routing, None
         if defer_delivery:
+            from agent.daily_derived_binding import context_authority
             arguments = RecommendationArguments.model_validate(plan.arguments.model_dump())
             routing._prepared_chat_recommendation = PreparedChatRecommendation(
                 user_id=user_id, conversation_id=conversation_id, message_id=message_id, request_id=request_id,
                 source_sha256=sha256(message.content.encode()).hexdigest(), arguments=arguments,
                 confidence=min(action.confidence, arguments.confidence), context=context,
                 memories=[item.model_dump(mode="json") for item in memories][:4],
-                use_authority=authority_sidecar(SimpleNamespace(user_id=user_id, request_id=request_id)))
+                use_authority=context_authority(context,SimpleNamespace(user_id=user_id,request_id=request_id)))
             return routing, "\n".join(part for part in (arguments.primary_action, arguments.alternative_action, arguments.rationale) if part)
         with SessionLocal() as db:
             saved = persist_action_plan(db, PersistActionPlanRequest(
@@ -147,6 +148,12 @@ def prepare_chat_recommendation(
             if "recommendation_context" not in locked.metadata_:
                 locked.metadata_ = {**locked.metadata_, "recommendation_context": context.model_dump(mode="json") if context else {},
                                     "recommendation_memories": [item.model_dump(mode="json") for item in memories]}
+                from agent.daily_derived_binding import context_authority
+                from memory_use_policy_service import SIDECAR_KEY,validate_sidecar
+                authority=context_authority(context,SimpleNamespace(user_id=user_id,request_id=request_id))
+                if authority is not None:
+                    validate_sidecar(db,user_id,authority)
+                    locked.metadata_={**locked.metadata_,SIDECAR_KEY:authority}
                 db.commit()
         outcome = execute_action(action.action_id, user_id)
         if outcome.action.status != "completed" or outcome.fenced or not outcome.action.result:
@@ -232,6 +239,11 @@ def stage_final_chat_recommendation(context, arguments, reply, source, decision,
         row.metadata_ = {**row.metadata_, "recommendation_context": prepared.context.model_dump(mode="json") if prepared and source != "lv4" else {},
             "recommendation_memories": prepared.memories if prepared and source != "lv4" else []}
         authority = authority_sidecar(context, binding.get("response_sha256"))
+        if authority is None and prepared is not None and prepared.use_authority is not None:
+            from copy import deepcopy
+            from memory_use_policy_service import validate_sidecar
+            authority={**deepcopy(prepared.use_authority),'response_sha256':binding.get('response_sha256')}
+            validate_sidecar(db,owner,authority,request_id=context.request_id,response_hash=binding.get('response_sha256'))
         if authority is not None:
             row.metadata_ = {**row.metadata_, SIDECAR_KEY: authority}
         verify_usage(db)

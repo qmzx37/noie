@@ -43,6 +43,7 @@ class RecommendationContext(BaseModel):
     schedules: list[dict[str, Any]] = Field(default_factory=list, max_length=3)
     dream_goals: list[dict[str, Any]] = Field(default_factory=list, max_length=3)
     daily_life: list[dict[str, Any]] = Field(default_factory=list, max_length=3)
+    daily_revision_binding: dict[str, Any] | None = Field(default=None,exclude=True,repr=False)
     places: list[dict[str, Any]] = Field(default_factory=list, max_length=4)
 
 
@@ -78,7 +79,8 @@ class RecommendationResponse(RecommendationArguments):
     @field_serializer("metadata")
     def public_metadata(self, value):
         # Recovery material belongs to Action metadata; never export a misplaced copy.
-        public = {key: item for key, item in value.items() if key not in {"chat_recovery", "chat_recovery_sha256"}}
+        from memory_use_policy_service import SIDECAR_KEY
+        public = {key: item for key, item in value.items() if key not in {"chat_recovery", "chat_recovery_sha256",SIDECAR_KEY}}
         if isinstance(public.get("chat_delivery"), dict):
             public["chat_delivery"] = {key: item for key, item in public["chat_delivery"].items()
                 if key not in {"response_sha256", "request_lease"}}

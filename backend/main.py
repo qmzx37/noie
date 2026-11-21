@@ -1465,7 +1465,8 @@ def chat(
                 if original is None:
                     raise PrivateModelAccessDenied
                 require_source_use(db, persistence_context.user_id, original, chat_purpose(original_text))
-            return _chat_with_memory_use_policy(request, background_tasks, principal, original_text, text, persistence_context)
+            return _chat_with_memory_use_policy(request, background_tasks, principal, original_text, text, persistence_context,
+                _daily_reference_time=original.created_at)
         except PrivateModelAccessDenied:
             mark_chat_request_failed(persistence_context)
             raise HTTPException(status_code=403, detail="대화 근거 접근 권한을 확인할 수 없습니다.") from None
@@ -1506,7 +1507,7 @@ def _schedule_chat_response(request,context):
         raise HTTPException(status_code=503,detail=detail) from None
 
 
-def _chat_with_memory_use_policy(request, background_tasks, principal, original_text, text, persistence_context):
+def _chat_with_memory_use_policy(request, background_tasks, principal, original_text, text, persistence_context,*,_daily_reference_time=None):
     from agent.schedule_chat_service import schedule_requested
     if schedule_requested(original_text,request.schedule):
         return _schedule_chat_response(request,persistence_context)
@@ -1520,6 +1521,13 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
         with session_factory() as db:
             relevant_memories = use_selected(db, persistence_context.user_id, relevant_memories)
     relevant_memory_contents = [memory.content for memory in relevant_memories]
+    if persistence_context and not request.is_project and _daily_reference_time is not None:
+        import json
+        from agent.recommendation_context import load_daily_context
+        from memory_use_policy_service import chat_purpose
+        daily_values,_=load_daily_context(persistence_context.user_id,_daily_reference_time,text,chat_purpose(original_text))
+        if daily_values:
+            relevant_memory_contents.append('현재 유효한 Daily 자기 보고(독립 수행 인증 아님): '+json.dumps(daily_values,ensure_ascii=False))
     assistant_memory_grounding = None
     grounding_complete = False
     if not request.is_project:

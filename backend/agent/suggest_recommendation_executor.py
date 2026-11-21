@@ -79,10 +79,14 @@ def suggest_recommendation_executor(
                 metadata={"version": "recommendation-v1", "context": action.metadata_.get("recommendation_context", {}),
                           "relevant_memories": action.metadata_.get("recommendation_memories", []),
                           "delivery": "pending_chat" if "chat_delivery" in action.metadata_ else "proposed_not_executed",
-                          **({"chat_delivery": action.metadata_["chat_delivery"]} if "chat_delivery" in action.metadata_ else {})},
+                          **({"chat_delivery": action.metadata_["chat_delivery"]} if "chat_delivery" in action.metadata_ else {}),
+                          **({SIDECAR_KEY:authority} if authority is not None else {})},
             ).on_conflict_do_nothing(index_elements=[Recommendation.agent_action_id]).returning(Recommendation.id))
             item = db.get(Recommendation, inserted_id) if inserted_id else db.scalar(select(Recommendation).where(Recommendation.agent_action_id == action.id))
             if item is None:
+                raise RecommendationExecutionError
+            if (item.user_id!=action.user_id or item.metadata_.get(SIDECAR_KEY)!=authority
+                    or RecommendationArguments.model_validate(item,from_attributes=True)!=arguments):
                 raise RecommendationExecutionError
             if before_commit is not None:
                 before_commit()
