@@ -631,7 +631,8 @@ def filter_history(db,user_id,history,purpose=None):
         if source.role=="assistant" and restricted:
             if sidecar is None:
                 continue
-            try:validate_sidecar(db,user_id,sidecar)
+            from agent.daily_derived_binding import require_metadata
+            try:require_metadata(db,user_id,source.metadata_)
             except MemoryUseDenied:continue
         try:view,_=source_view(db,user_id,source,purpose)
         except MemoryUseDenied as error:

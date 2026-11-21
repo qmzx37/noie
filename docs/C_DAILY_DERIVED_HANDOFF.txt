@@ -28,6 +28,8 @@ Provenance
 - Public recommendation metadata excludes the private provenance sidecar.
 - Unbound legacy results remain conservatively blocked after any owner revision;
   no provenance is reconstructed at reuse time.
+- Historical assistant messages with Memory-only authority are not Daily-bound.
+  After revision they are excluded; valid current bound assistant history works.
 - Owner revision count also protects absent/unselected context: an unrelated
   revision may invalidate a previous result. Fine-grained invalidation is NOT
   claimed. A newly generated, validly bound result can be used after correction.
@@ -48,12 +50,16 @@ Evidence (distinct executions, not an accumulated rerun score)
   TypeError). Type-only guard fixed; assertions unchanged after reproduction.
 - malformed-after: 2 affected cases PASS; substitutes those same two cases in
   focused-final-v2, not two extra unique contracts.
+- history-before: 1 FAIL proving legacy Memory-only history was still admitted
+  after correction. history-final: 3 PASS after using existing Daily-aware
+  require_metadata for restricted assistant history, including a current valid
+  history control. This adds one contract and replaces two earlier cases.
 - revision-regression: 5 selected existing cases PASS.
 - daily-save-regression: 4 selected existing cases PASS.
 - gp24-regression: 4 selected RAM/ASGI cases PASS.
 - purpose-regression: 2 selected existing cases PASS.
-- Selected final total: 38 distinct contracts across six executions, consisting
-  of 23 new plus 15 related regressions. Prior 72 PASS are NOT added.
+- Selected final total: 39 distinct contracts across seven executions, consisting
+  of 24 new plus 15 related regressions. Prior 72 PASS are NOT added.
 - Failures and intermediate test/fixture fixes remain in external evidence.
 - Model ports are mocked; real Action, store/read and memory ASGI routes run on
   guarded synthetic RAM SQLite with FK checks. No actual model/server/browser.

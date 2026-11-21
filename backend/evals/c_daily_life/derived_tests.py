@@ -241,6 +241,23 @@ def run():
                 self.assertEqual(filter_history(db,self.uid,old,'SELF_ANALYSIS'),[])
             values,_=reader.load_daily_context(self.uid,datetime.now(timezone.utc),'운동 기록 분석','SELF_ANALYSIS')
             self.assertEqual(values[0]['summary'],'어제 운동 30분 했어.');self.assertFalse(values[0]['independently_verified'])
+        def test_legacy_memory_only_assistant_history_is_not_daily_provenance(self):
+            from memory_use_policy_service import filter_history
+            ident,_=self.record();request,_,_=self.chat_result()
+            with self.factory() as db:
+                record=db.get(ChatRequestRecord,request);assistant=db.get(Message,record.assistant_message_id)
+                authority=deepcopy(assistant.metadata_[SIDECAR_KEY]);authority.pop('daily')
+                authority.update(grants=[],sources=[],legacy_history_sha=None)
+                assistant.metadata_={**assistant.metadata_,SIDECAR_KEY:authority};db.commit()
+                old=[dict(id=str(assistant.id),role='assistant',content=assistant.content)]
+                self.assertEqual(len(filter_history(db,self.uid,old,'SELF_ANALYSIS')),1)
+            self.revise(ident)
+            with self.factory() as db:self.assertEqual(filter_history(db,self.uid,old,'SELF_ANALYSIS'),[])
+            fresh,_,_=self.chat_result()
+            with self.factory() as db:
+                record=db.get(ChatRequestRecord,fresh);assistant=db.get(Message,record.assistant_message_id)
+                current=[dict(id=str(assistant.id),role='assistant',content=assistant.content)]
+                self.assertEqual(filter_history(db,self.uid,current,'SELF_ANALYSIS'),current)
         def main_chat(self,*,recommendation=False):
             import main
             from lv4_shadow_service import schedule_shadow
