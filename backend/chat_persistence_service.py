@@ -90,6 +90,7 @@ def _configured_uuid(name: str) -> UUID | None:
 def _resolve_context(db, authenticated_user_id: UUID | None = None) -> ChatPersistenceContext:
     """인증 계층의 UUID를 우선하고, 없을 때만 기존 개발용 선택/bootstrap을 사용합니다."""
 
+    from agent.daily_revision_input import visible_conversation
     if authenticated_user_id is not None:
         # 이 인자는 request body가 아니라 미래 인증 계층이 검증한 UUID만 받는 내부 경계입니다.
         if not isinstance(authenticated_user_id, UUID):
@@ -103,6 +104,7 @@ def _resolve_context(db, authenticated_user_id: UUID | None = None) -> ChatPersi
             select(Conversation).where(
                 Conversation.user_id == authenticated_user_id,
                 Conversation.deleted_at.is_(None),
+                visible_conversation(),
             ).order_by(Conversation.created_at.desc(), Conversation.id.desc()).limit(1)
         )
         if conversation is None:
@@ -120,6 +122,7 @@ def _resolve_context(db, authenticated_user_id: UUID | None = None) -> ChatPersi
             select(Conversation).where(
                 Conversation.id == configured_conversation_id,
                 Conversation.deleted_at.is_(None),
+                visible_conversation(),
             )
         )
         if conversation is None:
@@ -169,6 +172,7 @@ def _resolve_context(db, authenticated_user_id: UUID | None = None) -> ChatPersi
         .where(
             Conversation.user_id == user.id,
             Conversation.deleted_at.is_(None),
+            visible_conversation(),
         )
         .order_by(Conversation.created_at.desc(), Conversation.id.desc())
         .limit(1)

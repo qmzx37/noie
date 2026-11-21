@@ -15,7 +15,7 @@ export type DailyRevisionReview = {
   action_id: string; user_id: string; confirmation_id: string; status: string;
   confirmation_status: string; tool_name: string; arguments: Arguments;
   daily_revision_review: { daily_life_event_id: string; operation: "correct" | "withdraw";
-    summary: string | null; category: string | null; preview_digest: string; expires_at: string };
+    summary: string | null; category: string | null; preview_digest: string; expires_at: string; user_input_source?: boolean };
 };
 type ServerAction = Omit<DailyRevisionReview, "arguments" | "daily_revision_review"> & {
   arguments: null; daily_revision_review: DailyRevisionReview["daily_revision_review"] | null;
@@ -23,7 +23,7 @@ type ServerAction = Omit<DailyRevisionReview, "arguments" | "daily_revision_revi
 const uuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const hash = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f]{64}$/.test(v);
 export class DailyRevisionRequestError extends Error {
-  constructor(public readonly status = 0) { super("기록 상태를 확인하지 못했어요. 다시 불러와 주세요."); }
+  constructor(public readonly status = 0, public readonly sourceRequired = false) { super("기록 상태를 확인하지 못했어요. 다시 불러와 주세요."); }
 }
 
 // Local notes/plans are not server revisions. Known server-source copies and
@@ -49,7 +49,10 @@ export function createDailyRevisionClient(generation: number, configuredOrigin =
         ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
       if (!active()) throw new DailyRevisionRequestError();
       // Do not expose server errors or raw sensitive text in the UI.
-      if (!response.ok) throw new DailyRevisionRequestError(response.status);
+      if (!response.ok) {
+        const value = await response.json().catch(() => null);
+        throw new DailyRevisionRequestError(response.status, response.status === 409 && value?.detail === "daily_sensitive_source_required");
+      }
       const value = await response.json();
       if (!active()) throw new DailyRevisionRequestError();
       return value as T;
@@ -105,23 +108,26 @@ export function createDailyRevisionClient(generation: number, configuredOrigin =
       }).finally(() => { listPromise = undefined; });
       return listPromise;
     },
-    async prepare(selected: DailyRecord, operation: "correct" | "withdraw", summary: string, requestId = randomUUID()) {
+    async prepare(selected: DailyRecord, operation: "correct" | "withdraw", summary: string, requestId = randomUUID(), inputText?: string) {
       if (!uuid(requestId)) throw new DailyRevisionRequestError();
       const current = await get(selected.id);
       if (current.user_id !== selected.user_id || current.revision_id !== selected.revision_id ||
           current.revision_digest !== selected.revision_digest) throw new DailyRevisionRequestError(409);
       const args: Arguments = { daily_life_event_id: current.id, operation, expected_revision_id: current.revision_id,
-        expected_digest: current.revision_digest, summary: operation === "correct" ? summary.trim() : null,
+        expected_digest: current.revision_digest, summary: operation === "correct" ? (inputText === undefined ? summary.trim() : summary) : null,
         category: operation === "correct" ? current.category : null };
       if (operation === "correct" && (!args.summary || args.summary.length > 200)) throw new DailyRevisionRequestError();
+      if (inputText !== undefined && (operation !== "correct" || inputText !== args.summary)) throw new DailyRevisionRequestError();
       const key = await digestStringAsync(CryptoDigestAlgorithm.SHA256, `noie-tool-action:${requestId}:revise_daily_life_event`);
-      const rows = await send<ServerAction[]>("/agent/actions/plan", { user_id: current.user_id, plans: [{
+      const rows = await send<ServerAction[]>("/agent/actions/plan", { user_id: current.user_id,
+        ...(inputText === undefined ? {} : { daily_revision_input: inputText }), plans: [{
         action_id: requestId, action_type: "daily_life", intent: "revise_daily_life_event", tool_name: "revise_daily_life_event",
         mode: "execute", status: "pending_confirmation", confidence: 1, requires_confirmation: true, confirmation_status: "pending",
         confirmation_id: null, execution_order: 1, idempotency_key: key, implemented: true, can_execute: false,
         policy_messages: [], arguments: args }] });
       if (!Array.isArray(rows) || rows.length !== 1) throw new DailyRevisionRequestError();
       const a = review(rows[0], current.user_id, requestId, args);
+      if (inputText !== undefined && a.daily_revision_review.user_input_source !== true) throw new DailyRevisionRequestError();
       if (a.status !== "pending_confirmation" || a.confirmation_status !== "pending" || Date.parse(a.daily_revision_review.expires_at) <= Date.now())
         throw new DailyRevisionRequestError(409);
       return a;

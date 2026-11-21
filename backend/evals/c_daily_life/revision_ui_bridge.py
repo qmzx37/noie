@@ -17,16 +17,17 @@ with contextlib.redirect_stdout(io.StringIO()):
     from account_router import router as account,require_account_principal
     from agent.action_router import router as actions
     from agent.daily_life_event_router import router as reads
+    from chat_storage_router import router as storage
     from agent import daily_revision_executor as writer
     from database import get_db,Base
     from models import DailyLifeEventRevision,DailyLifeEvent,AgentAction,Message,Memory,MemoryEvidence
     from sqlalchemy import select,event
     from unittest.mock import patch
-    from uuid import uuid4
+    from uuid import UUID,uuid4
 
-case=None;requests=[];observations=[];statements=[];principal=None
+case=None;requests=[];observations=[];statements=[];principal=None;fail_confirmation=False
 def setup():
-    global case,app,principal,source,daily
+    global case,app,principal,source,daily,fail_confirmation
     if case is not None:case.tearDown();case.doCleanups()
     case=fixture.Cases('runTest');case.setUp();Base.metadata.create_all(case.engine)
     case.stack.enter_context(patch.object(writer,'SessionLocal',case.factory))
@@ -38,7 +39,8 @@ def setup():
     from uuid import UUID
     daily=UUID(outcome.action.result['data']['daily_event_id'])
     principal=AuthPrincipal(case.uid)
-    app=FastAPI();app.include_router(account);app.include_router(actions);app.include_router(reads)
+    fail_confirmation=False
+    app=FastAPI();app.include_router(account);app.include_router(actions);app.include_router(reads);app.include_router(storage)
     app.dependency_overrides[require_core_principal]=lambda:principal
     app.dependency_overrides[require_account_principal]=lambda:principal
     def db():
@@ -48,34 +50,74 @@ def setup():
     return dict(owner=str(case.uid),other=str(case.oid),daily=str(daily),source=str(source))
 
 def handle(command):
-    global principal
+    global principal,fail_confirmation
     op=command.get('op')
     if op=='setup':return setup()
     if op=='principal':principal=AuthPrincipal(case.oid if command['other'] else case.uid);return True
+    if op=='fail_next_confirm':fail_confirmation=True;return True
+    from agent.daily_revision_input import SOURCE,KEY as INPUT_KEY
+    if op in ('tamper_source','tamper_action','tamper_binding','remove_binding'):
+        with case.factory() as db:
+            if op=='tamper_source':
+                msg=db.scalar(select(Message).where(Message.metadata_[SOURCE].as_string().is_not(None)))
+                msg.content='오늘 다른 실제 사건을 말했어.'
+            else:
+                action=db.scalar(select(AgentAction).where(AgentAction.action_id==UUID(command['action_id'])))
+                if op=='tamper_action':action.arguments={**action.arguments,'summary':'오늘 다른 사건을 말했어.'}
+                elif op=='remove_binding':action.metadata_={k:v for k,v in action.metadata_.items() if k!=INPUT_KEY}
+                else:action.metadata_={**action.metadata_,INPUT_KEY:{**action.metadata_[INPUT_KEY],'schema':'unknown'}}
+            db.commit()
+        return True
+    if op=='context':
+        import chat_persistence_service as chat
+        with case.factory() as db:return str(chat._resolve_context(db,case.uid).conversation_id)
+    if op=='private_model_denied':
+        from memory_use_policy_service import source_view,MemoryUseDenied
+        with case.factory() as db:
+            msg=db.scalar(select(Message).where(Message.metadata_[SOURCE].as_string().is_not(None)))
+            try:source_view(db,case.uid,msg,'SELF_ANALYSIS')
+            except MemoryUseDenied:return True
+            return False
+    if op=='context_rows':
+        from agent.daily_derived_binding import snapshot
+        from datetime import datetime,timezone
+        from sqlalchemy import true
+        with case.factory() as db:return len(snapshot(db,case.uid,datetime.now(timezone.utc),lambda _:true(),'SELF_ANALYSIS')[0])
     if op=='restrict':
         from memory_use_policy_service import bind_provenance,update_policy,content_hash
         from memory_schemas import MemoryUsePolicyRequest
         case.stack.enter_context(patch.dict(os.environ,NOIE_MEMORY_USE_RESTRICTION_ENABLED='1'))
         with case.factory() as db:
-            memory=Memory(user_id=case.uid,content=db.get(Message,source).content,kind='fact',metadata_={})
-            db.add(memory);db.flush();db.add(MemoryEvidence(memory_id=memory.id,message_id=source));db.flush();bind_provenance(db,memory);db.commit()
+            target_source=source
+            if command.get('private'):
+                target_source=db.scalar(select(Message.id).where(Message.metadata_[SOURCE].as_string().is_not(None)))
+            memory=Memory(user_id=case.uid,content=db.get(Message,target_source).content,kind='fact',metadata_={})
+            db.add(memory);db.flush();db.add(MemoryEvidence(memory_id=memory.id,message_id=target_source));db.flush();bind_provenance(db,memory);db.commit()
             update_policy(db,AuthPrincipal(case.uid),memory.id,MemoryUsePolicyRequest(operation_id=uuid4(),
                 expected_use_policy_revision=memory.use_policy_revision,content_version=content_hash(memory.content),
                 action='RESTRICT',policy='PERSONALIZATION_RESTRICTED'))
         return True
     if op=='audit':
         with case.factory() as db:
+            private=list(db.scalars(select(Message).where(Message.metadata_[SOURCE].as_string().is_not(None))))
             return dict(revisions=len(list(db.scalars(select(DailyLifeEventRevision)))),
                 original_summaries=list(db.scalars(select(DailyLifeEvent.summary))),
+                private_sources=[dict(id=str(m.id),conversation_id=str(m.conversation_id),content=m.content) for m in private],
                 domain=case.domain_rows(),safety=fixture.prior.SAFE)
     if op!='request':raise ValueError('unknown_fixture_command')
     async def invoke():
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://synthetic.invalid') as client:
             return await client.request(command['method'],command['path'],**({'json':command['body']} if 'body' in command else {}))
     statements.clear()
-    started=time.perf_counter();response=asyncio.run(invoke(),loop_factory=MemoryLoop)
+    fault=fail_confirmation and command['path'].split('?')[0].endswith('/confirm')
+    if fault:fail_confirmation=False
+    from sqlalchemy.orm import Session
+    from sqlalchemy.exc import SQLAlchemyError
+    with patch.object(Session,'commit',side_effect=SQLAlchemyError('synthetic confirmation fault')) if fault else contextlib.nullcontext():
+        started=time.perf_counter();response=asyncio.run(invoke(),loop_factory=MemoryLoop)
     entry=dict(method=command['method'],path=command['path'],status=response.status_code,SQL=len(statements),
         DML=sum(s in ('INSERT','UPDATE','DELETE') for s in statements),milliseconds=round((time.perf_counter()-started)*1000,3))
+    entry['scenario']=command.get('scenario')
     if response.status_code>=400:entry['error']=response.json()
     requests.append(entry)
     return dict(status=response.status_code,body=response.json(),observation=entry)

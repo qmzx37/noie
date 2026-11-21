@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { AppState, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { AppState, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { getAuthSessionGeneration, subscribeAuthSession } from "../../auth/authSession";
-import { createDailyRevisionClient, DailyRecord, DailyRevisionReview } from "../../noie/dailyRevisionApi";
+import { createDailyRevisionClient, DailyRecord, DailyRevisionRequestError, DailyRevisionReview } from "../../noie/dailyRevisionApi";
 import { getLocalDateString } from "../../noie/dateUtils";
 
 function Command({ label, onPress, disabled = false }: { label: string; onPress: () => void; disabled?: boolean }) {
@@ -21,8 +21,11 @@ export function DailyRevisionRecords({ selectedDate }: { selectedDate: string })
   const [review, setReview] = useState<DailyRevisionReview | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [sourceRequired, setSourceRequired] = useState(false);
+  const [sourceConfirmed, setSourceConfirmed] = useState(false);
+  const [edited, setEdited] = useState(false);
   const accountActive = () => generation === getAuthSessionGeneration();
-  const reset = () => { setRows([]); setSelected(null); setSummary(""); setReview(null); };
+  const reset = () => { setRows([]); setSelected(null); setSummary(""); setReview(null); setSourceRequired(false); setSourceConfirmed(false); setEdited(false); };
   const valid = (ticket: number) => live.current && serial.current === ticket && accountActive();
   async function reload(message = "") {
     if (running.current || !accountActive()) return;
@@ -63,10 +66,16 @@ export function DailyRevisionRecords({ selectedDate }: { selectedDate: string })
   }
   async function prepare(operation: "correct" | "withdraw") {
     if (running.current || !selected) return;
+    if (operation === "correct" && sourceRequired && (!edited || !sourceConfirmed)) return;
     running.current = true; setBusy(true); setNotice("");
     const ticket = ++serial.current;
-    try { const value = await client.current.prepare(selected, operation, summary); if (valid(ticket)) setReview(value); }
-    catch { if (valid(ticket)) { reset(); setNotice("내용을 다시 확인해 주세요. 민감한 정정은 대화 원문 확인이 필요할 수 있어요."); } }
+    try { const value = await client.current.prepare(selected, operation, summary, undefined,
+      operation === "correct" && sourceRequired ? summary : undefined); if (valid(ticket)) setReview(value); }
+    catch (error) { if (valid(ticket)) {
+      if (error instanceof DailyRevisionRequestError && error.sourceRequired) {
+        setSourceRequired(true); setSourceConfirmed(false); setNotice("새 정정 내용을 직접 입력하고 확인해 주세요.");
+      } else { reset(); setNotice("기록 상태가 달라졌거나 접근할 수 없어요. 내용을 다시 확인해 주세요."); }
+    } }
     finally { if (valid(ticket)) { running.current = false; setBusy(false); } }
   }
   async function confirm() {
@@ -106,10 +115,17 @@ export function DailyRevisionRecords({ selectedDate }: { selectedDate: string })
     </TouchableOpacity>) : null}
     {selected && !review ? <View>
       <Text style={styles.text}>{selected.summary}</Text>
-      <TextInput accessibilityLabel="정정할 기록 내용" value={summary} onChangeText={setSummary} editable={!busy}
+      <TextInput accessibilityLabel="정정할 기록 내용" value={summary} onChangeText={value => {
+        setSummary(value); setEdited(true); setSourceConfirmed(false); setReview(null);
+      }} editable={!busy}
         maxLength={200} multiline style={styles.input} />
+      {sourceRequired ? <View style={styles.header}>
+        <Text style={styles.text}>직접 입력한 내용을 정정 원문으로 확인</Text>
+        <Switch accessibilityLabel="새 정정 원문 확인" value={sourceConfirmed} disabled={busy || !edited}
+          onValueChange={setSourceConfirmed} />
+      </View> : null}
       <View style={styles.actions}>
-        <Command label="정정 내용 확인" disabled={busy || !summary.trim()} onPress={() => { prepare("correct"); }} />
+        <Command label="정정 내용 확인" disabled={busy || !summary.trim() || sourceRequired && (!edited || !sourceConfirmed)} onPress={() => { prepare("correct"); }} />
         <Command label="기록 철회 확인" disabled={busy} onPress={() => { prepare("withdraw"); }} />
         <Command label="기록 닫기" disabled={busy} onPress={() => { reload(); }} />
       </View>

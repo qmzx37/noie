@@ -86,12 +86,14 @@ def list_user_conversations(db: Session, user_id: UUID) -> list[Conversation]:
     if user is None:
         raise StorageNotFoundError("활성 사용자를 찾을 수 없습니다.")
 
+    from agent.daily_revision_input import visible_conversation
     return _read_all(
         db,
         select(Conversation)
         .where(
             Conversation.user_id == user_id,
             Conversation.deleted_at.is_(None),
+            visible_conversation(),
         )
         .order_by(Conversation.created_at.desc(), Conversation.id.desc()),
     )
@@ -100,11 +102,13 @@ def list_user_conversations(db: Session, user_id: UUID) -> list[Conversation]:
 def _get_active_conversation(db: Session, conversation_id: UUID) -> Conversation:
     """삭제된 대화를 외부에 노출하지 않고 활성 대화만 찾습니다."""
 
+    from agent.daily_revision_input import visible_conversation
     conversation = _read_one(
         db,
         select(Conversation).where(
             Conversation.id == conversation_id,
             Conversation.deleted_at.is_(None),
+            visible_conversation(),
         ),
     )
     if conversation is None:

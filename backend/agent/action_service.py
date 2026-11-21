@@ -157,6 +157,8 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
     """한 Orchestrator 결과의 계획들을 한 transaction으로 저장하거나 재사용합니다."""
 
     from agent import daily_revision_service as revisions
+    if data.daily_revision_input is not None and (len(data.plans)!=1 or data.plans[0].tool_name!=revisions.TOOL):
+        raise ActionValidationError('daily_input_correction_only')
     if any(p.tool_name==revisions.TOOL for p in data.plans):
         if len(data.plans)!=1:raise ActionValidationError('single_daily_revision_required')
         try:revisions.clean(db);revisions.require_principal(_daily_principal,data.user_id)
@@ -184,8 +186,10 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
         for plan in sorted(data.plans, key=lambda item: item.execution_order):
             values = _action_values(data, plan)
             if plan.tool_name==revisions.TOOL:
-                try:revisions.bind_values(db,values,_daily_principal)
-                except (ValueError,TypeError,KeyError):raise ActionConflictError('daily_revision_review_required') from None
+                try:revisions.bind_values(db,values,_daily_principal,input_text=data.daily_revision_input)
+                except (ValueError,TypeError,KeyError) as error:
+                    code='daily_sensitive_source_required' if isinstance(error,revisions.DailyRevisionError) and str(error)=='daily_sensitive_source_required' else 'daily_revision_review_required'
+                    raise ActionConflictError(code) from None
             if plan.tool_name == 'record_daily_trace':
                 from agent.daily_write_admission import REGISTRATION_KEY, registration_binding
                 try:
@@ -293,7 +297,7 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
                     raise ActionConflictError('goal_daily_request_binding_changed') from None
             elif plan.tool_name==revisions.TOOL or row.tool_name==revisions.TOOL:
                 if (plan.tool_name!=row.tool_name or row.arguments!=values['arguments'] or row.user_id!=data.user_id
-                        or row.message_id!=data.message_id or row.conversation_id!=data.conversation_id
+                        or row.message_id!=values['message_id'] or row.conversation_id!=values['conversation_id']
                         or row.metadata_.get(revisions.KEY)!=values['metadata'].get(revisions.KEY)):
                     raise ActionConflictError('daily_revision_request_changed')
             elif is_declared_record(plan) or is_declared_record(row):

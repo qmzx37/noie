@@ -1,0 +1,100 @@
+Daily Life 7: explicit sensitive correction input
+
+Base: 2c98d087c1f8f4a95925e9f03c27eb0b2b84733e
+Branch: dev/noie-c-daily-sensitive-revision-20261121
+Evidence: C:/Users/qmzx3/AppData/Local/Temp/noie-c-daily-sensitive-revision-20261121-1
+
+Existing UI/Action/revision reuse, no new schema, route, Agent or cache engine.
+- Existing Daily editor first requests ordinary preparation. Only the safe fixed
+  409 daily_sensitive_source_required enables the typed-source confirmation.
+- User must edit the input and explicitly enable the source-confirmation switch.
+  Editing again clears that choice. No old source ID/cache/receipt is substituted.
+- Existing plan endpoint accepts optional daily_revision_input, max200, only one
+  correction Action. It must exactly equal the submitted summary, without a
+  client digest or approved=true authority. Source input preserves entered text.
+- Existing pending Action arguments already hold the correction draft. New
+  daily_revision_input_v1 metadata stores only server digest, target, owner,
+  Action and allocated source references, never another raw-text copy.
+- Pending/rejected/abandoned preparation creates NO source Message/Conversation
+  and NO Daily revision. It DOES store the existing pending Action draft: do not
+  claim all DB writes0 or no sensitive draft storage before confirmation.
+- Server preview digest includes the input binding. Explicit confirm revalidates
+  owner, current target/revision, source restrictions, preview ID and expiry.
+- Only then, within the SAME existing confirmation transaction, create one
+  private audit Conversation and one new user Message with exactly that input,
+  bind them to this Action and merge fresh source grants. All roll back if
+  confirmation commit fails. There is no separate source commit.
+- Revision execution retains existing lease/domain/finalize contracts. An
+  approved source may remain if later domain/finalize fails; that is not an
+  unapproved record or whole-operation rollback claim.
+- Existing input-less legacy Actions retain their contract; typed Actions cannot
+  be re-registered without the same input or backfilled from current source text.
+- Message mutation, argument/binding mutation, missing/unknown metadata, wrong
+  owner, stale target and withdrawn record are rejected. Repeated completed
+  approval does not create another source or revision.
+
+Privacy
+- Scoped source Messages and their private Conversation carry server marker
+  daily_revision_private_source_v1. They are omitted from chat lists/direct
+  generic storage reads, default chat conversation selection and ordinary raw
+  model-source eligibility, including before domain execution.
+- Typed sensitive-source projections are not automatic recommendation/analysis
+  input. Owner's current Daily display/maintenance remains allowed until source
+  permission changes; no new personalization consent is inferred.
+- Only initial preparation returns the minimum user review text. Other Action
+  DTOs keep arguments=null. Scoped validation failures return a fixed generic
+  422; source text is never echoed in validation/errors.
+- UI stores input/review only in component memory; reset/account switch,
+  background and reentry retain existing clearing and fresh-read behavior.
+- Synthetic test introspection/diagnostics are not product cache or public API.
+  No physical keyboard gesture or real JWT/provider verification is claimed.
+
+Evidence
+client-verified/results/client.json:32 PASS/0 FAIL.
+  22 inherited client cases are rechecked, not new functionality. Ten added
+  typed-source cases include2 hook-Mock checks and8 actual RAM/ASGI checks.
+  Whole file:19 Mock/hook cases +13 real RAM/ASGI cases, INCLUDED in32.
+revision-final/results/result.json:8 selected existing cases PASS.
+derived-regression/results/result.json:4 selected existing cases PASS.
+Three separate final executions, not a single44-PASS run. Prior Daily6 results
+and repeated attempts are not added.
+Existing guarded RAM SQLite, FK-on, actual product routes/client/component
+callbacks over stdio. Synthetic Principal/token ports, no real HTTP socket,
+browser, iPhone, provider/model, Docker or PostgreSQL.
+AST/in-memory compile369 Python files0 errors. TypeScript noEmit PASS. Actual App
+offline Webpack PASS with TEST origins; not deployable and not browser proof.
+Failures client-1(27/2) and client-2(28/1) retained. Source fixture text was made
+consistent with the UNCHANGED sensitive detector; UUID fixture conversion fixed.
+The real UI failure from masked source-required code was minimally corrected.
+No Guard or expected success/denial outcome was relaxed.
+
+Costs (same ordinary fixture before/after)
+registration6->6, first execution38->38, duplicate8->8, detail7->7, list7->7 SQL.
+Single-sample ms before/after:10.016/9.192,33.437/31.612,5.249/4.770,
+10.575/11.399,9.099/9.106. Not P95/device/network timing.
+Ordinary complete correction remains9 client requests; sensitive source-needed
+flow11. First missing-source refusal remains8 SQL/0 DML. Typed preparation13 SQL;
+typed confirmation16 SQL/3 DML vs existing ordinary confirm12 SQL/1 DML.
+Extra4 confirmation SQL:2 existing-table INSERTs +2 new-source checks.
+Old checked/locked source grants are reused, not re-read during allocation.
+Existing revision execute31 SQL. No LLM call, full cache invalidation or re-scan.
+The old UI could not complete sensitive-source correction; do not compare its
+failed prefix with the new successful flow as equivalent performance.
+
+Reproduce with existing dependencies and NEW result directories:
+  $env:NOIE_C_TEST_OUTPUT='<NEW_DIRECTORY_WITH_RESULTS_SUBDIR>'
+  $env:NOIE_TEST_PYTHON='<EXISTING_TEST_PYTHON>'
+  node tests/dailyRevision.test.cjs
+  node node_modules/typescript/bin/tsc --noEmit --incremental false
+  node tests/offline_gp24_build.cjs daily-sensitive-revision-web
+Run client commands from mobile in an isolated worktree, not against services.
+Existing Python revision_tests.py/derived_tests.py accept --output and explicit
+case names; use only the selected relevant cases listed in external REPORT.
+
+Remaining: date/restoration consistency audit, actual isolated PostgreSQL0033
+and transaction/lock/lifecycle checks, then minimal approved localhost HTTP/Web
+UI verification. iPhone remains deferred. No next feature expansion is implied.
+No actual Migration applied, no Native, actual server/browser or paid API run.
+No push, merge or deployment.
+Daily overall PARTIAL / GP24 prior scoped PASS / Frozen7 NOT_RUN /
+N12 HOLD / B-7 HOLD / Release BLOCKED.

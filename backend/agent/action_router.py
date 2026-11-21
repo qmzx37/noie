@@ -3,6 +3,9 @@
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.exceptions import RequestValidationError
+from fastapi.routing import APIRoute
+from starlette.responses import JSONResponse
 from sqlalchemy.orm import Session
 from auth_context import AuthPrincipal
 from auth_ownership import require_core_principal, require_matching_user_id
@@ -37,7 +40,21 @@ from agent.executor_service import (
 )
 
 
-router = APIRouter(tags=["agent-actions"])
+class DailyInputRoute(APIRoute):
+    def get_route_handler(self):
+        handler=super().get_route_handler()
+        async def safe(request):
+            try:return await handler(request)
+            except RequestValidationError as error:
+                body=error.body
+                if isinstance(body,dict) and ('daily_revision_input' in body or any(
+                        isinstance(p,dict) and p.get('tool_name')=='revise_daily_life_event'
+                        for p in (body.get('plans') if isinstance(body.get('plans'),list) else []))):
+                    return JSONResponse({'detail':'정정 요청 형식을 확인해 주세요.'},status_code=422)
+                raise
+        return safe
+
+router = APIRouter(tags=["agent-actions"],route_class=DailyInputRoute)
 
 
 def _protect_goal_daily_read(principal, rows):

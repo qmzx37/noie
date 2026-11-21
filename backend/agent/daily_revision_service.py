@@ -36,7 +36,12 @@ def unbound_derived_allowed(owner):
 
 def unchanged_source(owner,message_id):
     actor=aliased(AgentAction)
-    return ~select(Revision.id).join(DailyLifeEvent,DailyLifeEvent.id==Revision.daily_life_event_id).join(
+    from agent.daily_revision_input import SOURCE
+    private_message=aliased(Message);private_conversation=aliased(Conversation)
+    private=select(private_message.id).join(private_conversation,private_conversation.id==private_message.conversation_id).where(
+        private_message.id==message_id,private_message.user_id==owner,or_(private_message.metadata_[SOURCE].as_string().is_not(None),
+            private_conversation.metadata_[SOURCE].as_string().is_not(None))).correlate_except(private_message,private_conversation).exists()
+    return ~private & ~select(Revision.id).join(DailyLifeEvent,DailyLifeEvent.id==Revision.daily_life_event_id).join(
         actor,(actor.id==Revision.agent_action_id)&(actor.user_id==Revision.user_id)).where(
         Revision.user_id==owner,DailyLifeEvent.user_id==owner,or_(DailyLifeEvent.message_id==message_id,
             actor.message_id==message_id)).correlate(Memory,MemoryEvidence,Message).exists()
@@ -46,7 +51,7 @@ def unchanged_memory():
         ~unchanged_source(Memory.user_id,MemoryEvidence.message_id)).correlate(Memory).exists()
     return ~affected
 
-def sources(db,owner,expected,*,new_ids=(),strict=False,fact_ids=(),for_purpose=None,purpose_grants=None):
+def sources(db,owner,expected,*,new_ids=(),strict=False,fact_ids=(),for_purpose=None,purpose_grants=None,action_source=None,private_authority=None):
     # Fresh column mappings never flush or overwrite caller-owned ORM edits.
     import re
     if not isinstance(expected,list) or any(not isinstance(g,dict) or set(g)!={'message_id','content_sha256','view_sha256','purpose','policy_sha256'}
@@ -73,6 +78,16 @@ def sources(db,owner,expected,*,new_ids=(),strict=False,fact_ids=(),for_purpose=
         grants=[]
         for raw in rows:
             msg=Message(**dict(raw));p=[Memory(**{k:v for k,v in r.items() if k!='_source_id'}) for r in policy if r['_source_id']==msg.id]
+            from agent.daily_revision_input import SOURCE,KEY as INPUT_KEY
+            marker=msg.metadata_.get(SOURCE)
+            if marker is not None and for_purpose is not None and for_purpose!='PERSONALIZATION_MAINTENANCE':
+                raise DailyRevisionError('daily_input_source_private')
+            if msg.id in fact_ids and marker is not None and marker!=private_authority:
+                raise DailyRevisionError('daily_input_source_reuse_denied')
+            if action_source is not None and msg.id==action_source.message_id and (marker is not None or INPUT_KEY in action_source.metadata_):
+                if INPUT_KEY not in action_source.metadata_ or marker!=dict(action_id=str(action_source.action_id),
+                        daily_id=str(action_source.arguments['daily_life_event_id']),user_id=str(owner)):
+                    raise DailyRevisionError('daily_input_source_binding_invalid')
             if msg.id in fact_ids:_admissible(msg.content,sensitive_approved=True)
             try:view,grant=source_view(db,owner,msg,'PERSONALIZATION_MAINTENANCE',track=False,
                 _rows=[r for r in p if r.effective_use_deny_mask & 2])
@@ -120,6 +135,10 @@ def action_binding(action,*,fresh=False):
     if action.confirmation_status=='confirmed' and (action.confirmed_at is None or action.created_at is None
             or not _aware(action.created_at)<=_aware(action.confirmed_at)<=datetime.now(timezone.utc)):
         raise DailyRevisionError('daily_revision_confirmation_invalid')
+    from agent.daily_revision_input import validate
+    typed=validate(action,args,meta)
+    if args.operation=='correct' and action.message_id is None and typed is None and any(needs_confirmation(t) for t in (args.summary,args.category or '')):
+        raise DailyRevisionError('daily_sensitive_source_required')
     return args,meta
 
 def validate_row(row,action):
@@ -141,7 +160,7 @@ def projection(db,base,row,actor,*,include_withdrawn=False,for_purpose=None):
         if not required.issubset({g.get('message_id') for g in meta['sources'] if isinstance(g,dict)}):
             raise DailyRevisionError('daily_source_binding_missing')
         base._purpose_sources=[]
-        base._revision_sources=sources(db,base.user_id,meta['sources'],for_purpose=for_purpose,purpose_grants=base._purpose_sources)
+        base._revision_sources=sources(db,base.user_id,meta['sources'],for_purpose=for_purpose,purpose_grants=base._purpose_sources,action_source=actor)
         if row.operation=='correct':base.summary=row.summary_after;base.category=row.category_after
     base.revision_id=row.id if row else None;base.revision_sequence=row.sequence if row else 0
     base.revision_state='withdrawn' if row and row.operation=='withdraw' else 'active'
@@ -162,7 +181,7 @@ def target(db,owner,ident,*,lock=False,include_withdrawn=False):
     grants=view._revision_sources if row else sources(db,owner,[],new_ids=(view.message_id,))
     return view,grants
 
-def bind_values(db,values,principal):
+def bind_values(db,values,principal,*,input_text=None):
     require_principal(principal,values['user_id']);clean(db)
     if (values['action_type'],values['intent'],values['mode'],values['requires_confirmation'],values['status'])!=('daily_life',TOOL,'execute',True,'pending_confirmation'):
         raise DailyRevisionError('daily_revision_preparation_required')
@@ -170,6 +189,8 @@ def bind_values(db,values,principal):
     existing=db.execute(_columns(AgentAction).where(AgentAction.action_id==values['action_id'])).mappings().first()
     if existing is not None:
         existing=AgentAction(**dict(existing));old,_=action_binding(existing)
+        from agent.daily_revision_input import bind
+        bind(values,args,input_text,existing)
         if existing.user_id!=values['user_id'] or old!=args or any(getattr(existing,k)!=values[k] for k in ('tool_name','intent','mode','confidence','execution_order','conversation_id','message_id','idempotency_key')):
             raise DailyRevisionError('daily_revision_request_changed')
         values['metadata'][KEY]=existing.metadata_[KEY]
@@ -186,8 +207,11 @@ def bind_values(db,values,principal):
     if args.operation=='correct':
         _admissible(args.summary,sensitive_approved=True)
         if args.category is not None:_admissible(args.category,sensitive_approved=True)
-        if any(needs_confirmation(text) for text in (args.summary,args.category or '')) and values['message_id'] is None:
+        from agent.daily_revision_input import bind
+        inline=bind(values,args,input_text)
+        if any(needs_confirmation(text) for text in (args.summary,args.category or '')) and values['message_id'] is None and not inline:
             raise DailyRevisionError('daily_sensitive_source_required')
+    elif input_text is not None:raise DailyRevisionError('daily_input_correction_only')
     grants=sources(db,values['user_id'],grants,new_ids=(values['message_id'],),
         fact_ids=(values['message_id'],) if args.operation=='correct' else ())
     values['metadata'][KEY]=dict(schema='daily-revision-v1',user_id=str(values['user_id']),
@@ -197,9 +221,12 @@ def bind_values(db,values,principal):
 
 def preview(action):
     args,meta=action_binding(action)
+    from agent.daily_revision_input import KEY as INPUT_KEY
+    signed=dict(binding=meta,confirmation_id=action.confirmation_id,created_at=_aware(action.created_at).isoformat())
+    if INPUT_KEY in action.metadata_:signed['user_input']=action.metadata_[INPUT_KEY]
     return dict(operation=args.operation,daily_life_event_id=str(args.daily_life_event_id),summary=args.summary,category=args.category,
         expires_at=(_aware(action.created_at)+CONFIRMATION_MAX_AGE).isoformat(),
-        preview_digest=digest(dict(binding=meta,confirmation_id=action.confirmation_id,created_at=_aware(action.created_at).isoformat())))
+        preview_digest=digest(signed),**({'user_input_source':True} if INPUT_KEY in action.metadata_ else {}))
 
 def confirm(db,action,principal,provided):
     require_principal(principal,action.user_id);args,meta=action_binding(action,fresh=True)
@@ -207,7 +234,9 @@ def confirm(db,action,principal,provided):
     if provided is None or not hmac.compare_digest(provided,preview(action)['preview_digest']):raise DailyRevisionError('daily_review_changed')
     view,_=target(db,action.user_id,args.daily_life_event_id)
     if view.revision_id!=args.expected_revision_id or view.revision_digest!=args.expected_digest:raise DailyRevisionError('daily_revision_stale')
-    sources(db,action.user_id,meta['sources'],strict=True)
+    sources(db,action.user_id,meta['sources'],strict=True,action_source=action)
+    from agent.daily_revision_input import validate,materialize
+    materialize(db,action,args,meta,validate(action,args,meta))
 
 def receipt(db,action):
     args,_=action_binding(action)

@@ -19,6 +19,7 @@ class PersistActionPlanRequest(BaseModel):
     conversation_id: UUID | None = None
     message_id: UUID | None = None
     plans: list[ToolExecutionPlan] = Field(min_length=1, max_length=12)
+    daily_revision_input: str | None = Field(default=None,min_length=1,max_length=200)
 
 
 class ConfirmationRequest(BaseModel):

@@ -32,7 +32,7 @@ def execute_daily_revision(context,*,before_insert=None,before_commit=None):
             service.action_binding(action,fresh=True)
             view,_=service.target(db,owner,args.daily_life_event_id,lock=True)
             if view.revision_id!=args.expected_revision_id or view.revision_digest!=args.expected_digest:raise service.DailyRevisionError('daily_revision_stale')
-            service.sources(db,owner,meta['sources'],strict=True)
+            service.sources(db,owner,meta['sources'],strict=True,action_source=action)
             if before_insert:
                 before_insert()
                 # The production target row remains locked; this hook observes ordered RAM faults.
@@ -48,7 +48,7 @@ def execute_daily_revision(context,*,before_insert=None,before_commit=None):
             if (new_args!=args or new_meta!=meta or fresh.status!='processing' or fresh.attempt_count!=context.attempt_count
                     or fresh.lease_expires_at is None or service._aware(fresh.lease_expires_at)<=datetime.now(timezone.utc)):
                 raise service.DailyRevisionError('daily_revision_action_changed')
-            service.sources(db,owner,meta['sources'],strict=True)
+            service.sources(db,owner,meta['sources'],strict=True,action_source=fresh)
             db.commit()
             return ExecutorResult(outcome='daily_revision_recorded',data=dict(revision_id=str(row.id),sequence=row.sequence))
     except SQLAlchemyError as error:raise service.DailyRevisionError('daily_revision_database_failure') from error
