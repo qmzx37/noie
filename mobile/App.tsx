@@ -2732,6 +2732,9 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     let deletedTitle = "";
     let didDelete = false;
     const nextItems = cancelDailyTraceSchedule(dailyTraces, scheduleId, now);
+    if (nextItems === dailyTraces) {
+      return { didDelete: false, title: "" };
+    }
     const target = dailyTraces.find((item) => item.id === scheduleId);
     if (target) {
       deletedTitle = target.title;

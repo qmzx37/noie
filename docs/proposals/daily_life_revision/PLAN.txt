@@ -1,0 +1,120 @@
+Daily cancellation boundary and proposed revision history
+=========================================================
+Base: d9c789e164e6ff15ad3cf90705ec4dfadfa92c12.
+Implemented now: existing local planned-item cancellation safety ONLY.
+Backend revision schema below is PROPOSED / NOT_APPROVED / NOT_IMPLEMENTED.
+
+Existing contracts and delivered fix
+-----------------------------------
+DailyLifeEvent stores summary/category, nullable source/conversation, creator
+agent_action_id and timestamps. It has no quantity, performed_on, business-day,
+revision sequence or withdrawal state. Its metadata describes record provenance,
+not an approved mutation ledger. Goal Progress quantity/date belong elsewhere.
+The existing local updateRecentDailyTraceLineInItems overwrites title/text/memo;
+it is not an immutable Backend correction history. Existing local cancellation
+uses cancelled status/time, while Action reject is only pending approval refusal.
+Rejecting a completed Action returns409 and is NOT Daily fact withdrawal.
+
+cancelDailyTraceSchedule now requires one unambiguous matching schedule/todo,
+not a completed/deleted/cancelled item. Existing traceFeature predicates define
+those states; no new status or cancellation/withdrawal meaning was introduced.
+Invalid, replayed or ambiguous targets return the original array. Valid calls
+copy only the selected record and retain content/source/Goal/routine fields.
+The existing App callback skips state/storage writes and title-bearing success
+notices on an unchanged result. A replay is a no-change result, not a new event.
+Local accountStorage namespace isolation and persistence are reused. No new
+Action endpoint or backend approval bypass was added. This does not implement
+cross-device CAS, correction receipts or durable Backend withdrawal history.
+
+Verification and scope
+----------------------
+Evidence:
+C:\Users\qmzx3\AppData\Local\Temp\noie-c-daily-cancellation-20261121-1
+paired-before: same11 tests against preserved d9c789e mobile source, 2 PASS/9 FAIL.
+paired-after: 11 PASS. These are contract-case results, not nine distinct bugs.
+The tests load the actual helpers, extract the actual App callback, reuse real
+accountStorage with an in-memory storage port, and round-trip saved JSON. They
+are not a browser/native device test or proof of physical-device persistence.
+RAM/ASGI: new completed-reject boundary1 plus relevant existing regression4 PASS.
+Stored sensitive approval25, earlier39/51 and GP24 evidence are separate reuse.
+SQL measurement uses the unchanged fixture: registration6/execute38/replay8.
+No new SQL, model calls, sync or work during normal Daily read/save was added.
+Cancellation CPU has necessary state/duplicate-ID checks; timings/limitations
+are in REPORT.txt, not claimed as application or database latency guarantees.
+
+Why a separate schema decision is required
+-----------------------------------------
+Overwriting Daily.summary/category destroys the old fact. Changing creator
+agent_action_id would invalidate historical receipts and silently repurpose a
+creator FK. A growing metadata cache would not supply approved revision/FK/CAS
+semantics. The existing row and completed Action must remain historical input.
+Do not equate Schedule cancellation, pending Action reject, or Memory purpose
+restriction with withdrawal of a persisted Daily fact.
+
+Minimum Backend proposal (not executable DDL)
+---------------------------------------------
+One new table: daily_life_event_revisions, append-only authenticated mutations.
+Proposed columns:
+  id UUID PK NOT NULL; user_id UUID NOT NULL; daily_life_event_id UUID NOT NULL;
+  agent_action_id UUID NOT NULL; sequence BIGINT NOT NULL >=1;
+  previous_revision_id UUID NULL (first revision only);
+  operation VARCHAR(16) NOT NULL (proposed correct/withdraw);
+  expected_projection_sha256 CHAR(64) NOT NULL (canonical server digest);
+  summary_after TEXT NULL; category_after VARCHAR(50) NULL;
+  created_at timezone-aware timestamp NOT NULL, server generated.
+Proposed constraints/indexes:
+  FK user_id -> users.id, ON DELETE RESTRICT.
+  FK (user_id,daily_life_event_id) -> daily_life_events(user_id,id), RESTRICT;
+    existing parent UNIQUE uq_daily_life_events_user_id_id is reusable.
+  FK (user_id,agent_action_id) -> agent_actions(user_id,id), RESTRICT;
+    existing parent UNIQUE uq_agent_actions_user_id_id is reusable.
+  UNIQUE(agent_action_id); UNIQUE(daily_life_event_id,sequence);
+  UNIQUE(user_id,daily_life_event_id,id) for previous-revision owner/target FK.
+  previous FK uses (user_id,daily_life_event_id,previous_revision_id), RESTRICT.
+  First event: sequence1 + previous NULL. Later: sequence>1 + previous non-NULL.
+  One first event per Daily (partial unique); one successor per previous event.
+  Correct requires summary_after length1..200 (existing Daily argument limit);
+  withdraw requires summary_after/category_after NULL, no new raw payload.
+  Latest revision index(user_id,daily_life_event_id,sequence).
+Sequence adjacency, immutable history and valid operation transitions also need
+the existing User -> Action -> Daily lock order and server-side checks. A FK
+alone is not claimed to prove those contracts. PostgreSQL races need later
+separate Native approval; no such database verification occurred here.
+
+Integration and compatibility required before implementation
+-----------------------------------------------------------
+Keep existing Daily/creator Action/Goal links unchanged. A server preview seals
+the exact target and current projection digest; the normal confirm/Receipt path
+must bind it. Registration is not mutation. Domain commit/finalize stay distinct.
+Projection reads show a valid latest correction; withdrawn records are excluded
+from current-fact lists/cache reuse. Historical receipts must not restore facts.
+Current source ownership/purpose restrictions and sensitive approval must apply
+to detail/history/Action responses too; do not expose before-images or source
+text through an audit view. No automatic Goal Progress/Schedule mutation.
+Existing nullable original source is preserved, not promoted to verified source.
+New operation authority for legacy/source-less sensitive records requires its
+explicit review contract, not automatic rebinding or inferred approval.
+Whether a withdrawn fact can ever be restored by a NEW explicit operation is
+still a separate policy decision; no restore operation is proposed/adopted here.
+Correction of quantity/business date is NOT specified by today's Backend model;
+do not put Goal Progress values or a new date policy into this table implicitly.
+No backfill or conversion: existing rows are the historical base until an
+explicit new operation. No synthetic approvals or revision events during migration.
+Account purge would remove owned revisions before Daily/Action rows; unrelated
+owners and Goal reference integrity must be tested. No purge code changed now.
+Downgrade after real revisions risks exposing withdrawn base data and losing
+history: freeze new writes, preserve authorized evidence, and require an explicit
+rollback decision. Do not automatically drop the ledger as a recovery action.
+
+Expected future files (names/layout to confirm when separately approved):
+  backend/models/daily_life_event_revision.py and models/__init__.py;
+  one new migration after the repository's then-current head (not numbered here);
+  Daily mutation arguments/executor registration, Action/Receipt validation;
+  central Daily detail/list/current-cache projections and account purge ordering;
+  focused RAM/ASGI tests plus separately approved PostgreSQL constraints/races.
+No model, SQL, migration or mutating endpoint for this proposal is authored now.
+
+Daily Life overall PARTIAL. Backend correction/withdrawal history: schema approval
+HOLD. Actual Web UI/device NOT_RUN. Do not advance to independent Behavior work
+or claim all Daily contracts complete from this cancellation fix.
+GP24 scoped PASS; Frozen7 NOT_RUN; N12/B-7 HOLD; Release BLOCKED. No deployment.

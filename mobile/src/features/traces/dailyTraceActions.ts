@@ -1,5 +1,5 @@
 import type { DailyTraceItem } from "../../noie/types";
-import { isLifeRepeatTraceItem } from "./traceFeature";
+import { isCancelledTraceItem, isCompletedTraceScheduleItem, isLifeRepeatTraceItem } from "./traceFeature";
 import type { DailyLongRecord } from "./traceFeature";
 
 type CompletedDatesTraceItem = DailyTraceItem & {
@@ -73,16 +73,21 @@ export function cancelDailyTraceSchedule(
   scheduleId: string,
   now: string
 ) {
-  return items.map((item) =>
-    item.id === scheduleId
-      ? ({
-          ...item,
-          status: "cancelled",
-          cancelledAt: now,
-          updatedAt: now,
-        } as CancelledScheduleTraceItem)
-      : item
-  );
+  const index = items.findIndex((item) => item.id === scheduleId);
+  const target = items[index];
+  if (!target || (target.type !== "schedule" && target.type !== "todo") ||
+      isCancelledTraceItem(target) || isCompletedTraceScheduleItem(target) ||
+      items.some((item, other) => other !== index && item.id === scheduleId)) {
+    return items;
+  }
+  const nextItems = items.slice();
+  nextItems[index] = {
+    ...target,
+    status: "cancelled",
+    cancelledAt: now,
+    updatedAt: now,
+  } as CancelledScheduleTraceItem;
+  return nextItems;
 }
 
 export function updateDailyTraceReminder(

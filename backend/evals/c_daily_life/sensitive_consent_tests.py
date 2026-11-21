@@ -121,6 +121,15 @@ def run():
             self.assertEqual(rejected.status_code,200);self.assertEqual(rejected.json()['status'],'rejected')
             self.assertEqual(self.execute(a).status_code,409);self.assertEqual(self.approve(a).status_code,409)
             self.assertEqual(self.rows(),[])
+        def test_rejecting_completed_action_is_not_daily_withdrawal(self):
+            a,_=self.candidate();self.assertEqual(self.approve(a).status_code,200)
+            self.assertEqual(self.execute(a).json()['action']['status'],'completed')
+            before=[(str(row.id),row.summary,row.category) for row in self.rows()]
+            response=self.call('POST',f"/agent/actions/{a['action_id']}/reject",dict(user_id=str(self.uid),confirmation_id=a['confirmation_id']))
+            self.assertEqual(response.status_code,409)
+            self.assertEqual([(str(row.id),row.summary,row.category) for row in self.rows()],before)
+            self.assertFalse(self.execute(a).json()['executor_called'])
+            self.assertEqual(len(self.rows()),1)
         def test_changed_source_before_approval_requires_review(self):
             a,mid=self.candidate()
             with self.factory() as db:db.get(Message,mid).content='오늘 독서했어.';db.commit()
