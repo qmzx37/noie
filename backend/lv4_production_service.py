@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from hashlib import sha256
 from datetime import datetime, timezone
 from uuid import UUID
@@ -291,6 +292,20 @@ def deferred_lv4_decision(status="VALIDATION_REJECTED"):
     return Lv4ProductionDecision(status, "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.")
 
 
+_EXECUTION_CLAIM = re.compile(
+    r"(?:실행|저장|반영|처리|완료)\s*(?:을|를|가|이)?\s*(?:완료\s*)?"
+    r"(?:해\s*드렸|해\s*뒀|했|됐|되었|하였)(?:어요|습니다|어|다|죠|음|[.!])(?![가-힣A-Za-z])"
+    r"|\b(?:I|we|NOIE)\s+(?:have\s+)?(?:successfully\s+)?(?:executed|saved|completed|applied)\b",
+    re.IGNORECASE,
+)
+
+
+def _claims_execution(text):
+    # This projection has suggestion authority only, not an execution Receipt.
+    # Reject explicit completion assertions; this is not a general language verifier.
+    return bool(_EXECUTION_CLAIM.search(text))
+
+
 def _evidence_complete(result, checked):
     links = tuple(getattr(result, "evidence_read_links", ()))
     evidence = checked.recommendation_opinion.evidence
@@ -387,6 +402,9 @@ def _safe_lv3_fallback(context, candidate):
         return False
     try:
         candidate = RecommendationArguments.model_validate(candidate.model_dump())
+        if any(_claims_execution(value) for value in
+                (candidate.primary_action, candidate.alternative_action or "", candidate.rationale)):
+            return False
         if _asserts_outcome_guarantee(_recommendation_assertions(candidate.rationale, context.current_utterance)):
             return False
         def replay(request, evidence):
@@ -444,6 +462,8 @@ def project_lv4_decision(result, text):
             return deferred_lv4_decision()
         from agent.lv4.relationship_advice import public_clarification
         reply = public_clarification(opinion.conclusion) if relationship_inputs and opinion.result_status == "NEEDS_INPUT" else opinion.conclusion
+        if _claims_execution(reply):
+            return deferred_lv4_decision()
         return Lv4ProductionDecision(opinion.result_status, reply, confidence=opinion.confidence,
             risk_codes=tuple(item.code for item in opinion.risks))
     if opinion.result_status != "OK" or opinion.needs_user_input or not 1 <= len(opinion.suggested_actions) <= 2:
@@ -512,6 +532,8 @@ def project_lv4_decision(result, text):
     reply = ("\n".join([reason, *("- 선택 후보: " + summary for summary in summaries)]) if neutral_projection else
         "\n".join([*([reason] if reason != opinion.conclusion else []), opinion.conclusion,
         *("- " + item.summary for item in opinion.suggested_actions)]))
+    if _claims_execution(reply):
+        return deferred_lv4_decision()
     links = tuple(getattr(result, "evidence_read_links", ()))
     return Lv4ProductionDecision("ADOPTED", reply, arguments, confidence=opinion.confidence,
         risk_codes=tuple(item.code for item in opinion.risks), evidence_links=links, evidence_complete=complete,
