@@ -31,7 +31,11 @@ export function normalizeDailyLongRecords(
       updatedAt: record.updatedAt || record.createdAt || new Date().toISOString(),
     };
     const existingRecord = recordByDate.get(record.dateKey);
-    if (!existingRecord || normalizedRecord.updatedAt > existingRecord.updatedAt) {
+    const updatedAt = Date.parse(normalizedRecord.updatedAt);
+    const existingUpdatedAt = existingRecord ? Date.parse(existingRecord.updatedAt) : NaN;
+    // Compare instants, not ISO spellings; an invalid timestamp cannot prove a newer edit.
+    if (!existingRecord || Number.isFinite(updatedAt) &&
+        (!Number.isFinite(existingUpdatedAt) || updatedAt > existingUpdatedAt)) {
       recordByDate.set(record.dateKey, normalizedRecord);
     }
   });

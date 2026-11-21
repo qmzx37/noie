@@ -15,6 +15,7 @@ export function DailyRevisionRecords({ selectedDate }: { selectedDate: string })
   const client = useRef(createDailyRevisionClient(generation));
   const live = useRef(true), serial = useRef(0), running = useRef(false);
   const date = useRef(selectedDate);
+  const appState = useRef(AppState.currentState);
   const [rows, setRows] = useState<DailyRecord[]>([]);
   const [selected, setSelected] = useState<DailyRecord | null>(null);
   const [summary, setSummary] = useState("");
@@ -26,9 +27,11 @@ export function DailyRevisionRecords({ selectedDate }: { selectedDate: string })
   const [edited, setEdited] = useState(false);
   const accountActive = () => generation === getAuthSessionGeneration();
   const reset = () => { setRows([]); setSelected(null); setSummary(""); setReview(null); setSourceRequired(false); setSourceConfirmed(false); setEdited(false); };
-  const valid = (ticket: number) => live.current && serial.current === ticket && accountActive();
+  const available = () => live.current && accountActive() && appState.current === "active";
+  const interactive = () => available() && date.current === selectedDate;
+  const valid = (ticket: number) => available() && serial.current === ticket;
   async function reload(message = "") {
-    if (running.current || !accountActive()) return;
+    if (running.current || !available()) return;
     running.current = true; setBusy(true); reset(); setNotice(message);
     const ticket = ++serial.current;
     try { const result = await client.current.list(); if (valid(ticket)) setRows(result); }
@@ -44,6 +47,8 @@ export function DailyRevisionRecords({ selectedDate }: { selectedDate: string })
       if (!accountActive()) { ++serial.current; client.current.dispose(); reset(); setNotice(""); running.current = false; setBusy(false); }
     });
     const subscription = AppState.addEventListener("change", state => {
+      if (state === appState.current) return;
+      appState.current = state;
       ++serial.current; client.current.dispose(); reset(); setNotice(""); running.current = false; setBusy(false);
       if (state === "active" && accountActive()) { client.current = createDailyRevisionClient(generation); reload(); }
     });
@@ -53,11 +58,11 @@ export function DailyRevisionRecords({ selectedDate }: { selectedDate: string })
     if (date.current === selectedDate) return;
     date.current = selectedDate;
     ++serial.current; client.current.dispose(); client.current = createDailyRevisionClient(generation);
-    running.current = false; setBusy(false); reload();
+    running.current = false; setBusy(false); reset(); setNotice(""); reload();
   }, [selectedDate]);
 
   async function choose(row: DailyRecord) {
-    if (running.current) return;
+    if (running.current || !interactive()) return;
     running.current = true; setBusy(true); reset(); setNotice("");
     const ticket = ++serial.current;
     try { const current = await client.current.get(row.id); if (valid(ticket)) { setSelected(current); setSummary(current.summary); } }
@@ -65,7 +70,7 @@ export function DailyRevisionRecords({ selectedDate }: { selectedDate: string })
     finally { if (valid(ticket)) { running.current = false; setBusy(false); } }
   }
   async function prepare(operation: "correct" | "withdraw") {
-    if (running.current || !selected) return;
+    if (running.current || !selected || !interactive()) return;
     if (operation === "correct" && sourceRequired && (!edited || !sourceConfirmed)) return;
     running.current = true; setBusy(true); setNotice("");
     const ticket = ++serial.current;
@@ -79,7 +84,7 @@ export function DailyRevisionRecords({ selectedDate }: { selectedDate: string })
     finally { if (valid(ticket)) { running.current = false; setBusy(false); } }
   }
   async function confirm() {
-    if (running.current || !review) return;
+    if (running.current || !review || !interactive()) return;
     running.current = true; setBusy(true); setNotice("");
     const ticket = ++serial.current;
     let message = "처리 결과가 불확실해요. 다시 요청하기 전에 최신 기록을 확인해 주세요.";
@@ -93,7 +98,7 @@ export function DailyRevisionRecords({ selectedDate }: { selectedDate: string })
     }
   }
   async function decline() {
-    if (running.current || !review) return;
+    if (running.current || !review || !interactive()) return;
     running.current = true; setBusy(true);
     const ticket = ++serial.current;
     let message = "거절 상태를 확인하지 못했어요. 현재 기록을 다시 확인해 주세요.";
@@ -101,7 +106,7 @@ export function DailyRevisionRecords({ selectedDate }: { selectedDate: string })
     catch { /* Refusal transport failure must not claim a completed server rejection. */ }
     finally { if (valid(ticket)) { running.current = false; setBusy(false); reset(); await reload(message); } }
   }
-  if (!accountActive()) return null;
+  if (!interactive()) return null;
   const visible = rows.filter(row => getLocalDateString(new Date(row.created_at)) === selectedDate);
   return <View style={styles.section}>
     <View style={styles.header}><Text style={styles.title}>저장된 기록</Text>

@@ -9,7 +9,7 @@ const uid='00000000-0000-4000-8000-000000000001',did='00000000-0000-4000-8000-00
 const row=()=>({id:did,user_id:uid,summary:'운동 2시간',category:'activity',created_at:'2026-11-21T01:00:00Z',revision_id:null,revision_sequence:0,revision_digest:'a'.repeat(64),revision_state:'active'});
 const copy=v=>JSON.parse(JSON.stringify(v)),response=(body,status=200)=>({ok:status>=200&&status<300,status,json:async()=>copy(body)});
 const tick=()=>new Promise(setImmediate),defer=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};
-function environment({origin='http://127.0.0.1:19443',transport,owner=uid}={}){
+function environment({origin='http://127.0.0.1:19443',transport,owner=uid,DateClass=Date,initialDate='2026-11-21',initialAppState='active',storagePort}={}){
   let generation=1,cursor=0,context='',mounted=true;const slots=new Map(),effects=[],listeners=new Set(),states=new Set(),modules=new Map(),calls=[],tasks=new Set();
   const model={rows:[row()],actions:new Map()};let uuid=0;
   const hook=init=>{const key=context+':'+cursor++;if(!slots.has(key))slots.set(key,init());return [key,slots.get(key)];};
@@ -32,38 +32,40 @@ function environment({origin='http://127.0.0.1:19443',transport,owner=uid}={}){
   }
   function load(relative){
     const file=path.resolve(root,relative);if(!file.startsWith(root+path.sep))throw Error('OUTSIDE_SOURCE');if(modules.has(file))return modules.get(file).exports;
+    if(storagePort&&file===path.join(root,'src/noie/storage.ts'))return storagePort;
     const module={exports:{}};modules.set(file,module);
-    const output=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,esModuleInterop:true},reportDiagnostics:true});assert.equal(output.diagnostics.length,0);
+    const output=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,esModuleInterop:true},reportDiagnostics:true});assert.equal(output.diagnostics.length,0);
     const auth={getAuthSessionGeneration:()=>generation,subscribeAuthSession:fn=>{listeners.add(fn);return ()=>listeners.delete(fn);}};
     const req=id=>{
       if(id==='react')return react;
-      if(id==='react-native')return {View:'View',Text:'Text',TextInput:'TextInput',Switch:'Switch',TouchableOpacity:'TouchableOpacity',StyleSheet:{create:x=>x},AppState:{addEventListener:(_,fn)=>{states.add(fn);return {remove:()=>states.delete(fn)};}}};
+      if(id==='react-native')return {View:'View',Text:'Text',TextInput:'TextInput',Switch:'Switch',TouchableOpacity:'TouchableOpacity',StyleSheet:{create:x=>x},AppState:{currentState:initialAppState,addEventListener:(_,fn)=>{states.add(fn);return {remove:()=>states.delete(fn)};}}};
       if(id==='expo-crypto')return {randomUUID:crypto.randomUUID,CryptoDigestAlgorithm:{SHA256:'sha256'},digestStringAsync:async(_,s)=>crypto.createHash('sha256').update(s).digest('hex')};
       if(id.endsWith('/authSession'))return auth;
       if(id.endsWith('/supabaseAuth'))return {getValidAuthSession:async()=>({accessToken:'SYNTHETIC_ONLY'})};
       if(!id.startsWith('.'))throw Error('UNEXPECTED_DEPENDENCY:'+id);
       return load(path.relative(root,path.resolve(path.dirname(file),id+'.ts')));
     };
-    vm.runInNewContext(output.outputText,{module,exports:module.exports,require:req,URL,AbortController,setTimeout,clearTimeout,
+    vm.runInNewContext(output.outputText,{module,exports:module.exports,require:req,URL,AbortController,setTimeout,clearTimeout,Date:DateClass,
       process:{env:{EXPO_PUBLIC_DAILY_API_ORIGIN:origin}},console,fetch:(url,options)=>{calls.push({url,method:options.method,body:options.body?JSON.parse(options.body):undefined});const task=Promise.resolve().then(()=>transport?transport(url,options,model):mock(url,options));tasks.add(task);task.then(()=>tasks.delete(task),()=>tasks.delete(task));return task;}}, {filename:file});return module.exports;
   }
   const api=load('src/noie/dailyRevisionApi.ts'),component=()=>load('src/features/traces/DailyRevisionRecords.tsx').DailyRevisionRecords;
   function expand(node,key){if(!node||typeof node!=='object')return node;if(typeof node.type==='function'){const before=[context,cursor];context=key;cursor=0;const value=node.type({...node.props,children:node.children});[context,cursor]=before;return expand(value,key+'/render');}return {...node,children:node.children.map((n,i)=>expand(n,key+'/'+i))};}
-  let date='2026-11-21';
-  function render(){if(!mounted)return null;const tree=expand(react.createElement(component(),{selectedDate:date}),'root');effects.splice(0).forEach(fn=>fn());return tree;}
+  let date=initialDate;
+  const flushEffects=()=>effects.splice(0).forEach(fn=>fn());
+  function render({flush=true}={}){if(!mounted)return null;const tree=expand(react.createElement(component(),{selectedDate:date}),'root');if(flush)flushEffects();return tree;}
   const nodes=n=>!n||typeof n!=='object'?[]:[n,...n.children.flatMap(nodes)];
   const text=()=>nodes(render()).filter(n=>n.type==='Text').map(n=>n.children.filter(v=>typeof v==='string').join('')).join('|');
   async function settle(){for(let i=0;i<12;i++){render();await Promise.allSettled([...tasks]);await tick();}return render();}
   function click(label){const button=nodes(render()).find(n=>n.props.accessibilityLabel===label);assert.ok(button,'missing '+label);if(!button.props.disabled)button.props.onPress();return button;}
   const input=value=>{const n=nodes(render()).find(n=>n.props.accessibilityLabel==='정정할 기록 내용');assert.ok(n);n.props.onChangeText(value);};
   const toggle=value=>{const n=nodes(render()).find(n=>n.props.accessibilityLabel==='새 정정 원문 확인');assert.ok(n);if(!n.props.disabled)n.props.onValueChange(value);};
-  return {api,model,calls,render,settle,text,click,input,toggle,client:()=>api.createDailyRevisionClient(1,origin),setDate:value=>date=value,
+  return {api,model,calls,load,render,flushEffects,settle,text,click,input,toggle,client:()=>api.createDailyRevisionClient(1,origin),setDate:value=>date=value,
     changeAccount:()=>{generation++;listeners.forEach(fn=>fn(null));},appState:value=>states.forEach(fn=>fn(value)),
     unmount:()=>{mounted=false;for(const value of slots.values())value?.cleanup?.();}};
 }
 const rows=[],observations={};let finished=false,currentCase=null;
 const progress=value=>fs.appendFileSync(path.join(out,'progress.jsonl'),JSON.stringify(value)+'\n');
-process.on('beforeExit',()=>{if(!finished){fs.writeFileSync(path.join(out,'results','incomplete.json'),JSON.stringify({status:'ERROR',currentCase,cases:rows}),{flag:'wx'});process.exitCode=1;}});
+if(require.main===module)process.on('beforeExit',()=>{if(!finished){fs.writeFileSync(path.join(out,'results','incomplete.json'),JSON.stringify({status:'ERROR',currentCase,cases:rows}),{flag:'wx'});process.exitCode=1;}});
 async function check(case_id,fn){currentCase=case_id;progress({case_id,phase:'BEGIN'});try{await fn();rows.push({case_id,status:'PASS'});}catch(error){rows.push({case_id,status:'FAIL',error:String(error.stack)});}progress(rows[rows.length-1]);}
 async function selected(e){e.render();await e.settle();e.click('저장 기록 선택');await e.settle();}
 async function correction(e){await selected(e);e.input('운동 30분');e.click('정정 내용 확인');await e.settle();}
@@ -80,7 +82,8 @@ async function bridge(){
     close:async()=>{let timeout=false;if(!exited){const ended=new Promise(resolve=>child.once('exit',resolve));const timer=setTimeout(()=>{timeout=true;child.kill();},10000);child.stdin.end(JSON.stringify({op:'close'})+'\n');await ended;clearTimeout(timer);}if(stderr)fs.writeFileSync(path.join(out,'bridge-stderr.txt'),stderr,{flag:'wx'});fs.writeFileSync(path.join(out,'bridge-process.json'),JSON.stringify({pid:child.pid,exit:exitCode,child_exited:exited,timeout,retries:0}),{flag:'wx'});assert.equal(exitCode,0);assert.equal(timeout,false);}};
 }
 
-(async()=>{
+module.exports={environment,bridge,row,response,copy,tick,defer,setScenario:value=>{currentCase=value;}};
+if(require.main===module)(async()=>{
   await check('origin_missing_and_public_origin_blocked_before_auth',async()=>{for(const origin of ['', 'https://example.com']){const e=environment({origin});await assert.rejects(()=>e.client().list());assert.equal(e.calls.length,0);}});
   await check('render_read_only_bounded_dedup_no_persistent_cache',async()=>{const e=environment();e.render();await e.settle();for(let i=0;i<5;i++)e.render();assert.equal(e.calls.length,2);assert.ok(e.calls.every(c=>c.method==='GET'));assert.ok(e.calls[1].url.endsWith('?limit=30'));const c=e.client();await Promise.all([c.list(),c.list()]);assert.equal(e.calls.length,4);observations.initial_GETs=2;});
   await check('explicit_two_step_correction_refreshes_current_content',async()=>{const e=environment();await correction(e);assert.equal(e.model.rows[0].summary,'운동 2시간');assert.equal(e.calls.filter(c=>c.url.endsWith('/execute')).length,0);e.click('변경 승인');e.click('변경 승인');await e.settle();assert.equal(e.model.rows[0].summary,'운동 30분');assert.ok(e.text().includes('운동 30분'));assert.ok(!e.text().includes('운동 2시간'));assert.equal(e.calls.filter(c=>c.url.endsWith('/execute')).length,1);assert.equal(e.calls.length,9);observations.correction_total_requests=9;});
