@@ -274,6 +274,7 @@ class ChatResponse(BaseModel):
     source: Literal["openai", "rule_based"]
     checkpoint_draft: Optional[ProjectCheckpointDraft] = None
     conversation_id: Optional[UUID] = None
+    user_message_id: Optional[UUID] = None
     request_id: Optional[UUID] = None
     schedule: Optional["ScheduleChatResult"] = None
     analysis_status: Literal['COMPLETE','NOT_RUN'] = 'COMPLETE'
@@ -289,6 +290,8 @@ class ChatResponse(BaseModel):
     @model_serializer(mode='wrap')
     def preserve_legacy_envelope(self,handler):
         result=handler(self)
+        if self.user_message_id is None:
+            result.pop('user_message_id',None)
         if self.schedule is None:
             result.pop('schedule',None)
             result.pop('analysis_status',None)

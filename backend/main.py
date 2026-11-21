@@ -1674,6 +1674,7 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
         if persistence_context
         else None,
         "request_id": request.request_id,
+        "user_message_id": persistence_context.user_message_id if persistence_context else None,
     }
 
     # 최종 응답과 assistant 원문을 함께 완료해 중복 요청이 같은 결과를 재사용하게 합니다.

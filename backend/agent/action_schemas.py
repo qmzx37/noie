@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from agent.schemas import ActionMode, AgentType
 from agent.tool_schemas import ConfirmationStatus, PlanStatus, ToolExecutionPlan
@@ -39,6 +39,22 @@ class ExecuteActionRequest(BaseModel):
 
 class AgentActionResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+
+    @model_validator(mode='before')
+    @classmethod
+    def daily_review(cls,value):
+        if getattr(value,'tool_name',None)=='record_daily_trace' and getattr(value,'requires_confirmation',False):
+            from agent.daily_write_admission import confirmation_preview
+            fields={key:getattr(value,key) for key in cls.model_fields if key!='daily_confirmation'}
+            try:
+                fields['daily_confirmation']=confirmation_preview(value)
+                if hasattr(value,'_daily_review_source'):
+                    fields['daily_confirmation']['source_text']=value._daily_review_source
+            except (ValueError,TypeError,KeyError):fields['daily_confirmation']=None
+            return fields
+        return value
+
+    daily_confirmation: dict[str, Any] | None = None
 
     id: UUID
     user_id: UUID

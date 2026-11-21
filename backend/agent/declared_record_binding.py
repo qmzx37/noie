@@ -30,8 +30,13 @@ def validate_declared_plan_reuse(action, values):
 
 def validate_declared_record(db, action, *, item=None, completed=False):
     spec = DECLARED_RECORDS.get(action.tool_name)
-    if spec is None or (action.action_type, action.intent, action.mode, action.requires_confirmation) != (
-            spec[0], action.tool_name, 'record', False):
+    if spec is None or (action.action_type, action.intent, action.mode) != (
+            spec[0], action.tool_name, 'record'):
+        raise ValueError('declared_action_binding_invalid')
+    if action.tool_name == 'record_daily_trace':
+        from agent.daily_write_admission import validate_confirmation
+        validate_confirmation(action,historical=True)
+    elif action.requires_confirmation:
         raise ValueError('declared_action_binding_invalid')
     arguments = spec[1].model_validate(action.arguments)
     if action.conversation_id is not None and db.scalar(select(Conversation.id).where(

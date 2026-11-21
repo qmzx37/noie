@@ -1,0 +1,91 @@
+Daily sensitive-event explicit storage consent
+=============================================
+Base: ad1a9fc3916b3d8d3c7e758d972aa08968ca3684.
+Scope: existing Daily record/Action path. No new table, column, migration,
+Agent, endpoint or independent approval system. No Goal/Behavior/GP24 rewrite.
+
+Contract
+--------
+Registration uses the existing server-owned daily_registration_source_v1 seal.
+Sensitive events and existing self SENSITIVE privacy classification require
+pending_confirmation, regardless of the incoming plan's no-confirmation flag.
+Source-less sensitive candidates are rejected. Registration itself creates an
+Action, NOT a DailyLifeEvent. Plan/inference/third-party and secret checks are
+not waived by approval; third-party sensitive information remains denied.
+No raw source is duplicated into DB metadata. Source review text is a response
+projection from the fresh registration query, not an additional query/cache.
+
+The existing Action response optionally exposes daily_confirmation (prompt,
+summary, category, source Message ID, server preview digest, expires_at).
+Registration also returns source_text for review, not as persisted metadata.
+The digest binds the existing source/argument seal, confirmation ID and Action
+creation time. The existing authenticated confirm endpoint validates it and
+rechecks the current source, ownership, purpose restrictions and factuality.
+Confirmation uses existing confirmed_at/confirmation_status/confirmation_id.
+Daily review freshness is 15 minutes from registration, following the existing
+Schedule preview convention. Duplicate registration cannot extend this window.
+Unknown/changed/missing evidence requires a new explicit review/registration;
+there is no automatic repair, rebind or fresh Action creation during retry.
+
+Only confirmed, owned Actions may execute. Sensitive execution also requires
+the server Principal even in otherwise-auth-off development APIs. Existing
+writer snapshots recheck consent and source before insertion and commit using
+the same source/policy queries. Generic Action receipt/idempotency/recovery
+remains in place. Historical completed receipts are not newly authorized
+writes and are not expired/backfilled. Independent normal records stay valid.
+
+Existing UI connection
+----------------------
+The prompt remains "최근 사건을 저장할까요?", with "저장하기" and "안 할래".
+The normal chat response supplies optional persisted user_message_id alongside
+conversation_id; old responses lacking it fail closed for this consent path.
+The first selection prepares a server Action/review, without confirm/execute.
+The card then shows the exact server summary and current source text. Another
+explicit selection confirms that displayed digest and executes the same Action.
+Declining a prepared review calls existing reject; absence/navigation does not
+approve. In-flight guarding prevents duplicate taps in this client instance.
+No sensitive path falls through to the old local-only Daily memory storage.
+No Goal Progress or Schedule effect is added. Recorded events remain user
+reports, never independently verified performance.
+
+Client configuration: EXPO_PUBLIC_DAILY_API_ORIGIN must explicitly name an
+isolated origin accepted by the existing progressOrigin validator. No fallback
+to API_BASE_URL/Render. Existing auth-session helper is reused; it is stubbed
+in offline client tests, not an assertion of real provider/auth verification.
+There is no fetch on app mount/render. After a user selects prepare: account
+lookup + plan (2 requests); after explicit review: get + confirm + execute (3).
+Reject: get + reject. Writes are never automatically retried on 401/timeout.
+Explicit retry inspects the same Action and cannot substitute a new target.
+
+Evidence and performance
+------------------------
+Evidence root:
+C:\Users\qmzx3\AppData\Local\Temp\noie-c-daily-sensitive-consent-20261121-1
+Original product reproduction: before-bound = 1 FAIL (ready instead of pending).
+First ASGI attempt was blocked on Windows loop self-pipe socket creation. It is
+preserved separately; existing card_api_tests memory-only loop was reused,
+without weakening the network Guard. No real server was started.
+Final RAM/ASGI acceptance: 24 PASS; separate plain-plan denial: 1 PASS.
+Impact regression: 16 PASS; reader regression: 4 PASS; client Mock: 10 PASS.
+These are distinct executions/scopes, not one combined test run. Earlier 39/51
+PASS evidence is not included. Intermediate failures and binding corrections
+are retained in the external evidence directory.
+TypeScript noEmit: exit0; changed Python AST/memory compile: 9 files.
+Normal SQL statements remain registration6 / initial execute38 / replay8.
+Sensitive Action statements: registration6 / confirmation7 / execute38 / replay8.
+The new confirmation7 (SELECT6 + UPDATE1) includes fresh checks and refresh.
+This excludes client account/read lookup requests, source fixture setup and
+driver commit/rollback; it is not latency or PostgreSQL round-trip measurement.
+All new model/paid calls = 0. Query checks use synthetic RAM SQLite.
+
+Next boundary
+-------------
+Approved isolated Backend write-safety contract: PASS, not whole Daily/C PASS.
+New UI hookup is implemented/type-checked/Mock-checked; real Web UI, phone,
+HTTP server and PostgreSQL locking/Native verification are NOT_RUN.
+Finite language classification, nullable legacy provenance and summary/source
+semantic entailment retain their existing documented limitations.
+Next Daily implementation unit: correction/cancellation/withdrawal history,
+only under its own approval and schema/policy review. No such work started.
+GP24 existing scoped PASS; Frozen7 NOT_RUN, N12/B-7 HOLD, Release BLOCKED.
+No push, main merge or deployment. Preserve original evidence/approvals/resources.

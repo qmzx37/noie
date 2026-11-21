@@ -89,7 +89,7 @@ def _validate_result_for_storage(result: ExecutorResult) -> ExecutorResult:
     return result
 
 
-def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _chat_lease=None) -> tuple[AgentAction, Lease | None]:
+def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _chat_lease=None, _daily_principal=None) -> tuple[AgentAction, Lease | None]:
     """짧은 row lock transaction에서 한 worker만 실행 lease를 획득합니다."""
 
     if SessionLocal is None:
@@ -112,6 +112,8 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
                 raise ExecutorNotFoundError
 
             if action.tool_name == 'record_daily_trace':
+                if action.requires_confirmation and (_daily_principal is None or _daily_principal.user_id != user_id):
+                    raise ExecutorConflictError('authenticated_daily_execution_required')
                 from agent.daily_write_admission import validate_registration_identity
                 try:
                     validate_registration_identity(action)
@@ -301,11 +303,14 @@ def _cancel_inactive_attempt(db, action: AgentAction, lease: Lease) -> AgentActi
     return action
 
 
-def execute_action(action_id: UUID, user_id: UUID, *, _chat_capability=None, _chat_lease=None) -> ExecutionOutcome:
+def execute_action(action_id: UUID, user_id: UUID, *, _chat_capability=None, _chat_lease=None, _daily_principal=None) -> ExecutionOutcome:
     """lease 밖에서 executor를 호출하고 결과를 fencing과 함께 반영합니다."""
 
-    action, lease = (_acquire_lease(action_id, user_id) if _chat_capability is None and _chat_lease is None else
-        _acquire_lease(action_id, user_id, _chat_capability=_chat_capability, _chat_lease=_chat_lease))
+    if _daily_principal is not None:
+        action,lease=_acquire_lease(action_id,user_id,_chat_capability=_chat_capability,_chat_lease=_chat_lease,_daily_principal=_daily_principal)
+    else:
+        action, lease = (_acquire_lease(action_id, user_id) if _chat_capability is None and _chat_lease is None else
+            _acquire_lease(action_id, user_id, _chat_capability=_chat_capability, _chat_lease=_chat_lease))
     if lease is None:
         return ExecutionOutcome(action=action, executor_called=False)
 

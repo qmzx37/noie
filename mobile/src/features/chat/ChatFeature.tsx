@@ -907,7 +907,12 @@ function DailyTraceCandidateCard({
       accessibilityLabel={`save-suggestion-${noieDestination}-${noieSuggestionAction}`}
     >
       <Text style={styles.traceCandidateQuestion}>{questionText}</Text>
-      {isRoutineAdjustmentConfirm ? (
+      {message.dailyConsent ? (
+        <>
+          <Text style={styles.traceCandidateTitle}>{message.dailyConsent.daily_confirmation.summary}</Text>
+          <Text style={styles.traceCandidateMemo}>{message.dailyConsent.daily_confirmation.source_text}</Text>
+        </>
+      ) : isRoutineAdjustmentConfirm ? (
         <>
           <Text style={styles.traceCandidateTitle}>{routineAdjustmentTitle}</Text>
           {routineAdjustmentPreviousText ? (

@@ -186,6 +186,15 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
                     raise ActionValidationError('daily_registration_source_invalid') from error
                 if binding is not None:
                     values['metadata'][REGISTRATION_KEY] = binding
+                from agent.daily_write_admission import needs_confirmation
+                args=values['arguments'] or {}
+                if any(needs_confirmation(text) for text in (daily_source.content if daily_source else '',
+                        args.get('summary',''),args.get('category') or '')):
+                    if binding is None:
+                        raise ActionValidationError('daily_sensitive_source_required')
+                    if values['status'] == 'ready':
+                        values.update(status='pending_confirmation',requires_confirmation=True,
+                            confirmation_status='pending',confirmation_id=uuid4())
             from agent import goal_progress_service as progress
             if plan.tool_name == progress.TOOL:
                 if (_goal_progress_capability is not progress.CAPABILITY or _goal_progress_preview is None
@@ -309,6 +318,9 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
         db.commit()
         for row in saved:
             db.refresh(row)
+            if row.tool_name == 'record_daily_trace' and row.requires_confirmation and daily_source is not None:
+                # Response-only review text; never duplicate the source in persisted metadata.
+                row._daily_review_source=daily_source.content
         return saved
     except (ActionValidationError, ActionConflictError):
         db.rollback()
@@ -365,6 +377,7 @@ def _transition_confirmation(
     data: ConfirmationRequest,
     *,
     reject: bool,
+    principal=None,
 ) -> AgentAction:
     try:
         # 승인/거절도 User -> Action 순서를 지켜 purge와 잠금 순서가 뒤집히지 않습니다.
@@ -382,6 +395,20 @@ def _transition_confirmation(
             raise ActionConfirmationError
         if row.status != "pending_confirmation" or row.confirmation_status != "pending":
             raise ActionConflictError("현재 상태에서는 승인 또는 거절할 수 없습니다.")
+        daily_confirmation = row.tool_name == 'record_daily_trace'
+        if daily_confirmation:
+            if principal is None or principal.user_id != row.user_id:
+                raise ActionConfirmationError('authenticated_daily_confirmation_required')
+            if not reject:
+                from agent.daily_write_admission import confirmation_preview, review_confirmation
+                import hmac
+                try:
+                    if data.preview_digest is None or not hmac.compare_digest(
+                            data.preview_digest,confirmation_preview(row)['preview_digest']):
+                        raise ValueError('daily_confirmation_changed')
+                    review_confirmation(db,row)
+                except (ValueError,TypeError,KeyError):
+                    raise ActionConflictError('daily_reconfirmation_required') from None
         from agent.goal_progress_card_service import validate_action as validate_card, require_access, CardError
         card = validate_card(db,row)
         if card is not None:
@@ -420,7 +447,7 @@ def _transition_confirmation(
                 from agent.schedule_preview_service import validate_bound_preview
                 try:validate_bound_preview(db,row)
                 except ValueError:raise ActionConflictError('schedule_preview_stale_or_invalid') from None
-            elif data.preview_digest is not None and not is_link_operation(row) and not progress.is_progress(row):
+            elif data.preview_digest is not None and not is_link_operation(row) and not progress.is_progress(row) and not daily_confirmation:
                 raise ActionConfirmationError('Action has no bound schedule preview')
 
         from agent.goal_daily_link_service import is_link_operation, validate_operation
@@ -455,9 +482,9 @@ def _transition_confirmation(
         raise ActionDatabaseError from error
 
 
-def confirm_action(db: Session, action_id: UUID, data: ConfirmationRequest) -> AgentAction:
-    return _transition_confirmation(db, action_id, data, reject=False)
+def confirm_action(db: Session, action_id: UUID, data: ConfirmationRequest, *, principal=None) -> AgentAction:
+    return _transition_confirmation(db, action_id, data, reject=False,principal=principal)
 
 
-def reject_action(db: Session, action_id: UUID, data: ConfirmationRequest) -> AgentAction:
-    return _transition_confirmation(db, action_id, data, reject=True)
+def reject_action(db: Session, action_id: UUID, data: ConfirmationRequest, *, principal=None) -> AgentAction:
+    return _transition_confirmation(db, action_id, data, reject=True,principal=principal)

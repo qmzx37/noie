@@ -71,6 +71,8 @@ def post_action_plan(data: PersistActionPlanRequest,
                      db: Session = Depends(get_db)):
     try:
         # Client UUID는 일치 확인용입니다. 기존 서비스가 대화/메시지의 owner를 함께 검증합니다.
+        if principal is None and any(plan.tool_name=='record_daily_trace' for plan in data.plans):
+            raise HTTPException(401,'인증이 필요합니다.')
         owner = require_matching_user_id(principal, data.user_id)
         owned_data = data if principal is None else data.model_copy(update={"user_id": owner})
         return persist_action_plan(db, owned_data)
@@ -101,7 +103,7 @@ def post_confirm_action(action_id: UUID, data: ConfirmationRequest,
         owned_data = data if principal is None else data.model_copy(update={"user_id": owner})
         from agent.goal_daily_link_service import operation_principal
         with operation_principal(principal):
-            return confirm_action(db, action_id, owned_data)
+            return confirm_action(db, action_id, owned_data,principal=principal)
     except (ActionNotFoundError, ActionConflictError, ActionConfirmationError, ActionDatabaseError) as error:
         raise _translate(error) from error
 
@@ -116,7 +118,7 @@ def post_reject_action(action_id: UUID, data: ConfirmationRequest,
         owned_data = data if principal is None else data.model_copy(update={"user_id": owner})
         from agent.goal_daily_link_service import operation_principal
         with operation_principal(principal):
-            return reject_action(db, action_id, owned_data)
+            return reject_action(db, action_id, owned_data,principal=principal)
     except (ActionNotFoundError, ActionConflictError, ActionConfirmationError, ActionDatabaseError) as error:
         raise _translate(error) from error
 
@@ -146,7 +148,7 @@ def post_execute_action(action_id: UUID, data: ExecuteActionRequest,
         # 서버 Principal을 lease 획득 계층에 전달하며 기존 retry/fencing은 변경하지 않습니다.
         from agent.goal_daily_link_service import operation_principal
         with operation_principal(principal):
-            outcome = execute_action(action_id, require_matching_user_id(principal, data.user_id))
+            outcome = execute_action(action_id, require_matching_user_id(principal, data.user_id),_daily_principal=principal)
         return ExecuteActionResponse(
             action=AgentActionResponse.model_validate(outcome.action),
             executor_called=outcome.executor_called,

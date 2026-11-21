@@ -190,6 +190,7 @@ export type ChatApiResponse = {
   source: AnalysisSource;
   checkpoint_draft?: ProjectCheckpointDraft | null;
   conversation_id?: string | null;
+  user_message_id?: string | null;
   request_id?: string | null;
 };
 
@@ -335,6 +336,9 @@ export type ChatMessage = {
   dailyTraceStatus?: DailyTraceStatus;
   dailyTraceNotice?: string;
   dailyMemoryPolicy?: MemorySavePolicy;
+  dailyBackendSource?: { conversationId: string; messageId: string };
+  dailyConsentRequestId?: string;
+  dailyConsent?: import('./dailyConsentApi').DailyConsentAction;
   dreamSavePromptKind?: DreamSavePromptKind;
   createdAt: string;
 };

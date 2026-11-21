@@ -4,6 +4,8 @@ import { GoalProgressPanel } from "./src/features/dreams/GoalProgressCard";
 import { ScheduleCompletionError } from "./src/noie/scheduleCompletionError";
 import { ChatPermissionError } from "./src/noie/noieApi";
 import { scheduleTurn } from "./src/noie/scheduleChat";
+import { getAuthSessionGeneration } from "./src/auth/authSession";
+import { createDailyConsentClient, newDailyConsentRequestId } from "./src/noie/dailyConsentApi";
 import type { ScheduleChatInput, SchedulePhase } from "./src/noie/scheduleChat";
 import {
   Alert,
@@ -421,6 +423,7 @@ export default function App() {
 }
 
 function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
+  const dailyConsentInFlight = useRef(new Set<string>());
   // 각 instance는 mount 당시 namespace를 고정합니다. 모든 기존 저장/초기화 호출이 이 경계를 사용합니다.
   const [accountStorage] = useState(() => createAccountStorage(accountNamespace));
   const { loadStringValue, removeStorageValue, saveJsonValue, saveStringValue } = accountStorage;
@@ -1099,6 +1102,9 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
                 dailyTraceStatus,
                 dailyTraceNotice,
                 dailyMemoryPolicy: routedMemoryPolicy,
+                dailyBackendSource: chatData.conversation_id && chatData.user_message_id ? {
+                  conversationId: chatData.conversation_id, messageId: chatData.user_message_id,
+                } : undefined,
                 saveRoutingResult: routingResult,
                 dreamSavePromptKind: routedMemoryPolicy.type === "project" && routingResult.route === "dream_fragment"
                   ? "fragment_first"
@@ -2047,6 +2053,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     if (!activeSession || savingDailyTraceMessageIds.includes(messageId)) {
       return;
     }
+    if (dailyConsentInFlight.current.has(messageId)) return;
 
     const message = activeSession.messages.find((item) => item.id === messageId);
     const candidate = message?.dailyTraceCandidate;
@@ -2063,6 +2070,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     setSavingDailyTraceMessageIds((currentIds) =>
       currentIds.includes(messageId) ? currentIds : [...currentIds, messageId]
     );
+    dailyConsentInFlight.current.add(messageId);
 
     try {
       const now = new Date().toISOString();
@@ -2073,6 +2081,26 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
         sourceText: sourceUserMessage?.text,
       });
       const routingResult = (message as RoutedChatMessage).saveRoutingResult;
+
+      if (message.dailyMemoryPolicy?.type === "sensitive_event" || routingResult?.route === "sensitive_event") {
+        const client = createDailyConsentClient(getAuthSessionGeneration());
+        if (!message.dailyConsent) {
+          if (!message.dailyBackendSource) throw new Error("확인할 원문이 없습니다.");
+          const requestId = message.dailyConsentRequestId ?? newDailyConsentRequestId();
+          updateSession(activeSession.id, session => ({ ...session, messages: session.messages.map(item =>
+            item.id === messageId ? { ...item, dailyConsentRequestId: requestId } : item) }));
+          const review = await client.prepare(requestId, message.dailyBackendSource, candidate.title);
+          updateSession(activeSession.id, session => ({ ...session, messages: session.messages.map(item =>
+            item.id === messageId ? { ...item, dailyConsent: review, dailyTraceStatus: "pending",
+              dailyTraceNotice: "최근 사건을 저장할까요?" } : item) }));
+          return; // The returned server review must be displayed before another explicit choice.
+        }
+        const result = await client.confirmAndExecute(message.dailyConsent);
+        updateSession(activeSession.id, session => ({ ...session, messages: session.messages.map(item =>
+          item.id === messageId ? { ...item, dailyTraceStatus: result.executor_called ? "added" : "duplicate",
+            dailyTraceNotice: "최근 사건을 저장했어요." } : item) }));
+        return; // Never fall through to local-only storage or progress changes.
+      }
 
       if (routingResult?.route === "life_schedule_date_request") {
         if (action === "open_calendar") {
@@ -2378,21 +2406,34 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
             ? {
                 ...item,
                 dailyTraceStatus: "pending",
-                dailyTraceNotice: "저장하지 못했어요. 다시 눌러주세요.",
+                dailyTraceNotice: message.dailyMemoryPolicy?.type === "sensitive_event"
+                  ? "저장 상태와 내용을 다시 확인해 주세요." : "저장하지 못했어요. 다시 눌러주세요.",
               }
             : item
         ),
         updatedAt: new Date().toISOString(),
       }));
     } finally {
+      dailyConsentInFlight.current.delete(messageId);
       setSavingDailyTraceMessageIds((currentIds) =>
         currentIds.filter((id) => id !== messageId)
       );
     }
   };
-  const dismissDailyTrace = (messageId: string) => {
+  const dismissDailyTrace = async (messageId: string) => {
     if (!activeSession) {
       return;
+    }
+    if (dailyConsentInFlight.current.has(messageId)) return;
+    const message = activeSession.messages.find(item => item.id === messageId);
+    if (message?.dailyConsent) {
+      dailyConsentInFlight.current.add(messageId);
+      try { await createDailyConsentClient(getAuthSessionGeneration()).decline(message.dailyConsent); }
+      catch {
+        updateSession(activeSession.id, session => ({ ...session, messages: session.messages.map(item =>
+          item.id === messageId ? { ...item, dailyTraceNotice: "저장 상태를 다시 확인해 주세요." } : item) }));
+        return;
+      } finally { dailyConsentInFlight.current.delete(messageId); }
     }
 
     updateSession(activeSession.id, (session) => ({
