@@ -1,0 +1,74 @@
+Daily Life phase 1: owner/source-consistent read snapshots (2026-11-21)
+
+Base: 2a3700d7268b13e0658f95c7ed4aef05a19bbd54.
+Its ancestor eefa0ad772a9f464e17602223a5c1df5b11ae125 is the accepted GP24
+baseline. No branch merge, cherry-pick, Behavior or Goal implementation change.
+
+Selected problem:
+Daily single/list reads checked the Daily row owner but not its originating
+Action/source bindings. Corrupt references/payloads and soft-deleted sources
+could still be returned. ORM identity-map values could also survive re-reads.
+This is a synthetic fault-injection finding, not evidence of an actual incident
+or a claim that an external caller can write arbitrary database rows.
+
+Implementation: agent/daily_life_event_service.py only.
+- Check active owner on single/list reads.
+- Reuse validate_declared_record for the exact Daily Action classification,
+  arguments, owner, nullable source references and active source conversation.
+- Reject invalid single records with the existing not-found error. Omit
+  invalid list candidates without repairing/deleting them or exposing details.
+- Preserve created_at/id descending order and the bounded candidate limit.
+  Rejected candidates may yield fewer returned rows; there is no unbounded
+  scan to refill a page. Default/max limits and public response schema remain.
+- Read current column mappings into untracked ORM-shaped snapshots. This
+  bypasses stale Daily/Action identity-map values without refreshing away
+  pending caller edits. The returned snapshots are not attached for editing.
+- no_autoflush prevents a read from flushing caller writes. A valid domain
+  record remains readable before Action finalize. Reading it is not a claim
+  that an Action receipt finalized or that the event was externally verified.
+
+Scope preserved:
+No new model fields, table, migration, HTTP route, request/response field,
+writer, receipt policy, correction/withdrawal protocol, goal progress, date
+mapping, behavior grammar, recommendation or mobile change.
+Existing nullable provenance is supported, not retroactively forbidden.
+Summary does not have to equal raw Message text: extraction semantics remain.
+Old source content hashes that were never stored are not invented.
+Owner history reads do not grant recommendation/self-analysis permission;
+existing purpose-specific evidence services remain responsible for that use.
+
+Verification:
+- Original baseline reproduced 4 FAIL: wrong Action owner, changed Daily
+  payload, deleted source conversation, deleted owner single read.
+- Intermediate read correction: 12 PASS; additional stale-session contract
+  found 1 FAIL and pending-edit read produced 1 ERROR. Both traces preserved.
+- Final single RAM run: 21 PASS / 0 FAIL / 0 ERROR / 0 NOT_RUN.
+  15 new Daily read/boundary cases and 6 selected existing Daily reuse/cache/
+  nullable/rollback/finalize regressions. Earlier PASS runs are not added.
+- Covers owner switching, no read DML/flush, pending edits retained, current
+  payload validation, nullable references, valid pre-finalize reads, stable
+  ordering, explicit read retry and no implicit Goal/Schedule write.
+- AST/compile for changed service/test source and git diff checks passed.
+- No Native/PostgreSQL, server socket, browser, device or paid call executed.
+
+Evidence root (raw results are not committed):
+C:/Users/qmzx3/AppData/Local/Temp/noie-c-daily-read-safety-20261121-1
+REPORT.txt, EVIDENCE.json, MINIMAL_DIFF.patch, final/results/result.json.
+
+With installed repository dependencies, from this worktree:
+python -I -B backend/evals/c_daily_life/read_safety_tests.py --output <new-empty-output-path>
+The default selects the 15 new tests. Append case IDs from final/results/result.json
+for the exact final 21-case selection. The existing guarded synthetic RAM
+fixtures are reused; the sanitized parent starts one child, with no retries.
+
+Limits and next Daily unit:
+This is not an append-only correction/withdrawal implementation or a calendar
+timezone policy. It does not certify plan/performed/AI inference as persisted
+fact states, or test real PostgreSQL isolation. The next independent Daily
+unit is source-admissibility at the write boundary: trace the existing sensitive
+source/plan/third-person exclusions through the actual writer, reproduce any
+gap, then apply a local existing-policy guard. Do not invent confirmation fields
+or break legacy nullable provenance; new storage/policy requires approval.
+
+Daily Life is not declared complete. Prior GP24 PASS remains scope-limited.
+Frozen7 NOT_RUN / N12 HOLD / B-7 iPhone HOLD / Release BLOCKED.
