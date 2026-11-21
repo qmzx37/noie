@@ -1183,14 +1183,8 @@ def apply_self_relevance_gate(text: str, decision: dict) -> dict:
 
 
 def is_sensitive_memory_text(text: str, summary: str = "") -> bool:
-    source = f"{text} {summary}"
-    return text_matches(
-        source,
-        r"내\s*욕|욕을\s*해|욕했|뒷담|뒤에서|괴롭|싸웠|싸웟|싸움|다퉜|다툼|갈등|차단|상처|배신|"
-        r"헤어졌|이별|손절|실패|실패했|실패햇|떨어졌|떨어졋|탈락|불합격|망했|망쳤|망쳣|망침|"
-        r"거절|거절당|면접\s*떨어|시험\s*망|프로젝트\s*실패|취직\s*실패|불안|무서|악몽|공포|"
-        r"충격|멘붕|긴장돼|숨\s*막혀|우울|힘들|힘들었|힘들엇|지쳤|지침|번아웃|눈물|울었|울엇|화냈",
-    )
+    from agent.daily_write_admission import is_sensitive_event_text
+    return is_sensitive_event_text(text, summary)
 
 
 def resolve_save_decision_policy(text: str, decision: dict, user_view: dict) -> dict:

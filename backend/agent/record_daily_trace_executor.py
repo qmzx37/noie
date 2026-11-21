@@ -7,6 +7,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import SQLAlchemyError
 
 from agent.daily_life_schemas import DailyTraceArguments
+from agent.daily_write_admission import write_snapshot
 from agent.declared_record_binding import validate_declared_record
 from agent.executor_registry import ExecutorContext, ExecutorResult
 from database import SessionLocal
@@ -46,8 +47,12 @@ def record_daily_trace_executor(
                 if message is None or (action.conversation_id is not None and message.conversation_id != action.conversation_id):
                     raise RecordDailyTraceError
             arguments = DailyTraceArguments.model_validate(action.arguments)
+            action, arguments, initial_stamp = write_snapshot(db, context)
             if before_insert is not None:
                 before_insert()
+            action, arguments, current_stamp = write_snapshot(db, context)
+            if current_stamp != initial_stamp:
+                raise RecordDailyTraceError('daily_source_or_action_changed')
             inserted_id = db.scalar(pg_insert(DailyLifeEvent).values(
                 user_id=action.user_id, conversation_id=action.conversation_id, message_id=action.message_id,
                 agent_action_id=action.id, summary=arguments.summary, category=arguments.category,
@@ -62,6 +67,9 @@ def record_daily_trace_executor(
                 raise RecordDailyTraceError from None
             if before_commit is not None:
                 before_commit()
+            _, _, current_stamp = write_snapshot(db, context)
+            if current_stamp != initial_stamp:
+                raise RecordDailyTraceError('daily_source_or_action_changed')
             db.commit()
             return ExecutorResult(outcome="daily_trace_recorded", data={"daily_event_id": str(event.id), "recorded": inserted_id is not None})
     except SQLAlchemyError as error:
