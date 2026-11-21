@@ -1,0 +1,67 @@
+C Behavior purpose-bound source use (2026-11-21)
+
+Parent: eefa0ad772a9f464e17602223a5c1df5b11ae125 (accepted GP24 baseline).
+Scope: direct owned Behavior reads and the existing optional Lv4 reader.
+This is not a new Agent, Activity Recorder, progress writer, or policy.
+
+Contract sources:
+- docs/BEHAVIOR_AGENT_V01.md: six self-reported meanings, read-only analysis.
+- docs/BEHAVIOR_LV4_READ_ADAPTER_V01.md: current owned Message only, optional
+  State/Recommendation context under existing flags and permissions.
+- docs/C_GOAL_DAILY_HANDOFF.txt and agent/goal_daily_evidence.py: owned,
+  purpose-authorized evidence is distinct from saved linkage/progress.
+- memory_use_policy_service.py: SELF_ANALYSIS and RECOMMENDATION restrictions,
+  source_view grants, usage_scope and pre-send revalidation.
+
+Implementation:
+- analyze_owned_behavior defaults to SELF_ANALYSIS. It uses the existing
+  source_view under no_autoflush before interpreting the complete source.
+- Restricted/changed policy anchors and unknown internal purposes produce
+  privacy_restricted with no observations. No raw-text fallback is allowed.
+- The Lv4 reader explicitly requests RECOMMENDATION. Its source grant joins
+  the existing request-local usage_scope for pre-send permission rechecks.
+  Grant registration is in-memory context state, not a domain write.
+- Recommendation-only restriction does not prohibit a SELF_ANALYSIS read.
+- Database errors remain safe 503; optional Lv4 errors remain empty context.
+- No schema, migration, HTTP route, flags, receipts, ledger or approval changes.
+  Recognized performed behavior remains a self-report, not progress consent.
+
+Verification (new local RAM evidence, not Native/HTTP/Web acceptance):
+- Original parent: 2 failing purpose-restriction tests reproduced the gap.
+- Intermediate source tracking check: 1 FAIL; fixed by joining existing grants.
+- Final single run: 27 PASS / 0 FAIL / 0 ERROR / 0 NOT_RUN.
+  Includes 10 new source-use tests and 17 selected existing B/C/adapter tests.
+- Source test binding errors and their traces remain in the external report.
+  Retraction uses the existing quantity 0 contract. Pre-send denial is the
+  existing PrivateModelAccessDenied wrapper, not a new exception contract.
+- Legacy fixture to_metadata loses ddl_if. Only this runner preserves each
+  original dialect guard on its exact copied constraint; no CHECK/FK or
+  existing assertion is removed. Ambiguous copies fail explicitly.
+- Final child: 27 RAM connections, zero attempted network, non-RAM database,
+  environment-file or child-subprocess use, zero paid calls and runner retries.
+  The parent starts one sanitized test child; this is not a zero-process claim.
+- AST/compile for both changed product modules and the test runner passed.
+
+Evidence root (not committed):
+C:/Users/qmzx3/AppData/Local/Temp/noie-c-behavior-source-use-20261121-1
+See REPORT.txt, EVIDENCE.json and final/results/result.json.
+Previous GP24 HTTP/Web and Native evidence is reused, never added to these 27.
+
+Reproduce the 10 new cases with installed repository Python dependencies:
+python -I -B backend/evals/c_goal_progress/source_use_tests.py --output <new-empty-output-path> --label focused
+Exact selected 27 case IDs are in final/results/result.json. Append those IDs
+to the same command to reproduce the focused regression selection. No package
+installation, database server, socket server or browser is required.
+
+Limits / next unit:
+This verifies read-time purpose enforcement and a controlled sequential
+revocation before the existing pre-send check. It is not PostgreSQL concurrent
+revocation or a real-model transmission/quality test. Next use the existing
+Behavior ORM -> State -> Recommendation -> Critic -> Arbitrator Mock/ASGI
+assets to cover purpose-restricted input through the complete output assembly;
+change product code only for a reproduced gap. No automatic action or new
+Activity/Goal storage policy is authorized by this handoff.
+
+GP24 remains PASS in its approved synthetic isolated HTTP/Web scope.
+C as a whole is not declared complete. D is not started.
+Frozen7 NOT_RUN / N12 HOLD / B-7 iPhone HOLD / Release BLOCKED.

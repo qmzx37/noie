@@ -53,7 +53,10 @@ def read_behavior(*, user_id: UUID, message_id: UUID, current_utterance: str) ->
         return []
     try:
         with SessionLocal() as db:
-            analysis = analyze_owned_behavior(db, message_id, AuthPrincipal(user_id), expected_text=current_utterance)
+            analysis = analyze_owned_behavior(
+                db, message_id, AuthPrincipal(user_id), expected_text=current_utterance,
+                purpose="RECOMMENDATION",
+            )
         return project_behavior(analysis, message_id=message_id, current_utterance=current_utterance)
     except Exception:
         # 인증을 대신하지 않습니다. production의 기존 활성 계정/모델 권한 재검사는 유지됩니다.
