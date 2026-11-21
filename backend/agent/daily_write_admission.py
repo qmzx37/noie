@@ -17,6 +17,8 @@ SENSITIVE_EVENT_PATTERN = (
     r"충격|멘붕|긴장돼|숨\s*막혀|우울|힘들|힘들었|힘들엇|지쳤|지침|번아웃|눈물|울었|울엇|화냈"
 )
 PURPOSE = 'PERSONALIZATION_MAINTENANCE'
+REGISTRATION_KEY = 'daily_registration_source_v1'
+REGISTRATION_SCHEMA = 'daily-registration-source-v1'
 _NOT_FACT = re.compile(
     r"내일|모레|다음\s*(?:주|달|월|해)|할\s*(?:거|예정|계획)|하고\s*싶|해야(?:\s|겠|해|함)|"
     r"했으면|했더라면|가능성|추정|추측|추론|아마|것\s*같|듯(?:해|하|싶)|했을\s*(?:지도|수)|"
@@ -44,6 +46,60 @@ def _admissible(text):
 def _columns(model):
     return select(*(getattr(model,f.key).label(f.key) for f in inspect(model).column_attrs))
 
+def registration_binding(values, source):
+    """Server-owned registration values and a fresh owned DB source, never client digests."""
+    if values['message_id'] is None:
+        return None
+    if (source is None or source.id != values['message_id'] or source.user_id != values['user_id']
+            or source.role != 'user' or (values['conversation_id'] is not None
+                and source.conversation_id != values['conversation_id'])):
+        raise DailyAdmissionRejected('daily_registration_source_unavailable')
+    args = DailyTraceArguments.model_validate(values['arguments'])
+    from memory_use_policy_service import content_hash
+    return dict(schema=REGISTRATION_SCHEMA, action_id=str(values['action_id']),
+        user_id=str(values['user_id']), conversation_id=str(values['conversation_id']) if values['conversation_id'] else None,
+        message_id=str(values['message_id']), source_conversation_id=str(source.conversation_id),
+        source_content_sha256=content_hash(source.content), arguments_sha256=digest(args.model_dump(mode='json')))
+
+def validate_registration_identity(action):
+    """Pure check using already-loaded Action data; legacy completed receipts are not backfilled."""
+    metadata = action.metadata_
+    if not isinstance(metadata, dict):
+        raise DailyAdmissionRejected('daily_registration_binding_invalid')
+    if REGISTRATION_KEY not in metadata:
+        if action.message_id is None or action.status == 'completed':
+            return None
+        raise DailyAdmissionRejected('daily_registration_review_required')
+    bound = metadata[REGISTRATION_KEY]
+    fields = {'schema','action_id','user_id','conversation_id','message_id','source_conversation_id',
+        'source_content_sha256','arguments_sha256'}
+    if type(bound) is not dict or set(bound) != fields or action.message_id is None:
+        raise DailyAdmissionRejected('daily_registration_binding_invalid')
+    identity = dict(schema=REGISTRATION_SCHEMA, action_id=str(action.action_id), user_id=str(action.user_id),
+        conversation_id=str(action.conversation_id) if action.conversation_id else None, message_id=str(action.message_id))
+    if any(bound[k] != value for k,value in identity.items()):
+        raise DailyAdmissionRejected('daily_registration_target_changed')
+    for key in ('source_content_sha256','arguments_sha256'):
+        if not isinstance(bound[key],str) or re.fullmatch(r'[0-9a-f]{64}',bound[key]) is None:
+            raise DailyAdmissionRejected('daily_registration_binding_invalid')
+    source_conversation = bound['source_conversation_id']
+    if (not isinstance(source_conversation,str) or str(UUID(source_conversation)) != source_conversation
+            or (action.conversation_id is not None and source_conversation != str(action.conversation_id))):
+        raise DailyAdmissionRejected('daily_registration_target_changed')
+    args = DailyTraceArguments.model_validate(action.arguments)
+    if bound['arguments_sha256'] != digest(args.model_dump(mode='json')):
+        raise DailyAdmissionRejected('daily_registration_arguments_changed')
+    return bound
+
+def validate_registration_binding(action, source, source_stamp):
+    bound = validate_registration_identity(action)
+    if source is None:
+        return
+    # source_view already hashed this fresh source; do not hash/query it a second time.
+    if (bound is None or bound['source_conversation_id'] != str(source.conversation_id)
+            or bound['source_content_sha256'] != source_stamp['content_sha256']):
+        raise DailyAdmissionRejected('daily_registration_review_required')
+
 def write_snapshot(db,context):
     """Caller owns a clean transaction and already holds the existing User share lock."""
     with db.no_autoflush:
@@ -69,6 +125,7 @@ def write_snapshot(db,context):
                 Conversation.deleted_at.is_(None)).with_for_update(read=True)) is None:
             raise DailyAdmissionRejected('daily_conversation_unavailable')
         source_stamp=None
+        source=None
         if action.message_id is not None:
             values=db.execute(_columns(Message).join(Conversation,Message.conversation_id==Conversation.id)
                 .where(Message.id==action.message_id,Message.user_id==uid,Message.role=='user',
@@ -88,6 +145,7 @@ def write_snapshot(db,context):
             if view!=source.content:raise DailyAdmissionRejected('daily_source_use_denied')
             _admissible(source.content)
             source_stamp=grant
+        validate_registration_binding(action, source, source_stamp)
         stamp=digest(dict(action={k:getattr(action,k) for k in ('id','user_id','conversation_id','message_id',
             'action_id','action_type','tool_name','intent','mode','requires_confirmation','confirmation_status',
             'confirmation_id','arguments','attempt_count')},source=source_stamp))

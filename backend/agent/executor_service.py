@@ -111,6 +111,12 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
             if action is None:
                 raise ExecutorNotFoundError
 
+            if action.tool_name == 'record_daily_trace':
+                from agent.daily_write_admission import validate_registration_identity
+                try:
+                    validate_registration_identity(action)
+                except (ValueError, TypeError, KeyError):
+                    raise ExecutorConflictError('daily_registration_review_required') from None
             from memory_use_policy_service import SIDECAR_KEY, validate_sidecar
             if action.metadata_.get(SIDECAR_KEY) is not None:
                 validate_sidecar(db, user_id, action.metadata_[SIDECAR_KEY])

@@ -254,6 +254,174 @@ def child():
                 plan,_=self.prepared();self.assertEqual(self.execute(plan).action.status,'completed')
             finally:event.remove(self.engine,'before_cursor_execute',trap)
             self.assertEqual(forbidden,[])
+        def stored_action(self,db,plan):
+            return db.scalar(select(AgentAction).where(AgentAction.action_id==plan.action_id))
+        def denied_bound_write(self,plan):
+            try:out=self.execute(plan)
+            except fixture.common.ExecutorConflictError:return
+            self.assertEqual(out.action.status,'failed')
+        def test_registration_seal_generated_by_server(self):
+            import hashlib
+            from agent.daily_write_admission import REGISTRATION_KEY,REGISTRATION_SCHEMA
+            plan,mid=self.prepared()
+            with self.factory() as db:
+                a=self.stored_action(db,plan);bound=a.metadata_[REGISTRATION_KEY]
+                self.assertEqual(bound['schema'],REGISTRATION_SCHEMA)
+                self.assertEqual(bound['action_id'],str(plan.action_id));self.assertEqual(bound['user_id'],str(self.uid))
+                self.assertEqual(bound['message_id'],str(mid));self.assertEqual(bound['source_conversation_id'],str(self.cid))
+                self.assertEqual(bound['source_content_sha256'],hashlib.sha256(db.get(Message,mid).content.encode()).hexdigest())
+                self.assertNotIn(db.get(Message,mid).content,json.dumps(bound,ensure_ascii=False))
+            self.assertEqual(self.execute(plan).action.status,'completed');self.assertEqual(len(self.rows()),1)
+        def test_source_changed_reregistration_conflicts_without_rebinding(self):
+            from agent.daily_write_admission import REGISTRATION_KEY
+            plan,mid=self.prepared()
+            with self.factory() as db:
+                before=dict(self.stored_action(db,plan).metadata_[REGISTRATION_KEY]);db.get(Message,mid).content='오늘 독서했어.';db.commit()
+            with self.assertRaises(fixture.ActionConflictError):self.save_state(plan,mid,self.cid)
+            with self.factory() as db:self.assertEqual(self.stored_action(db,plan).metadata_[REGISTRATION_KEY],before)
+            self.denied_bound_write(plan);self.assertEqual(self.rows(),[])
+        def test_missing_damaged_unknown_and_modified_seals_deny(self):
+            from agent.daily_write_admission import REGISTRATION_KEY
+            scenarios=('missing','null','text','version','digest_format','digest_changed','args_digest','owner','extra')
+            for scenario in scenarios:
+                with self.subTest(scenario=scenario):
+                    plan,_=self.prepared()
+                    with self.factory() as db:
+                        a=self.stored_action(db,plan);meta=json.loads(json.dumps(a.metadata_));seal=meta[REGISTRATION_KEY]
+                        if scenario=='missing':meta.pop(REGISTRATION_KEY)
+                        elif scenario=='null':meta[REGISTRATION_KEY]=None
+                        elif scenario=='text':meta[REGISTRATION_KEY]='untrusted'
+                        elif scenario=='version':seal['schema']='unknown-v99'
+                        elif scenario=='digest_format':seal['source_content_sha256']='invalid'
+                        elif scenario=='digest_changed':seal['source_content_sha256']='0'*64
+                        elif scenario=='args_digest':seal['arguments_sha256']='0'*64
+                        elif scenario=='owner':seal['user_id']=str(self.oid)
+                        else:seal['approved']=True
+                        a.metadata_=meta;db.commit()
+                    self.denied_bound_write(plan);self.assertEqual(self.rows(),[])
+                    with self.factory() as db:self.assertEqual(self.stored_action(db,plan).metadata_,meta)
+        def test_whole_metadata_corruption_is_safe_conflict(self):
+            plan,_=self.prepared()
+            with self.factory() as db:self.stored_action(db,plan).metadata_=[];db.commit()
+            with self.assertRaises(fixture.common.ExecutorConflictError):self.execute(plan)
+            self.assertEqual(self.rows(),[])
+        def test_changed_source_id_or_removed_target_denied(self):
+            for target in ('other','none'):
+                plan,_=self.prepared();other=self.message('오늘 독서했어.') if target=='other' else None
+                with self.factory() as db:self.stored_action(db,plan).message_id=other;db.commit()
+                self.denied_bound_write(plan);self.assertEqual(self.rows(),[])
+        def test_legacy_ready_requires_explicit_new_registration(self):
+            from agent.daily_write_admission import REGISTRATION_KEY
+            plan,mid=self.prepared()
+            with self.factory() as db:
+                a=self.stored_action(db,plan);a.metadata_={k:v for k,v in a.metadata_.items() if k!=REGISTRATION_KEY};db.commit()
+            with self.assertRaises(fixture.common.ExecutorConflictError):self.execute(plan)
+            with self.assertRaises(fixture.ActionConflictError):self.save_state(plan,mid,self.cid)
+            with self.factory() as db:self.assertNotIn(REGISTRATION_KEY,self.stored_action(db,plan).metadata_)
+            self.assertEqual(self.rows(),[])
+            fresh=self.c_plan('D',args={'summary':'운동 30분','category':'activity'})
+            self.save_state(fresh,mid,self.cid)
+            self.assertEqual(self.execute(fresh).action.status,'completed');self.assertEqual(len(self.rows()),1)
+        def test_legacy_failed_domain_record_not_repaired_or_duplicated(self):
+            from agent.daily_write_admission import REGISTRATION_KEY
+            plan,mid,(_,lease),ident=self.c_row('D',completed=False)
+            fixture.common._finish_failure(lease,RuntimeError('synthetic old finalize failure'))
+            with self.factory() as db:
+                a=self.stored_action(db,plan);a.metadata_={k:v for k,v in a.metadata_.items() if k!=REGISTRATION_KEY};db.commit()
+            with self.assertRaises(fixture.common.ExecutorConflictError):self.execute(plan)
+            self.assertEqual([r.id for r in self.rows()],[ident])
+            with self.factory() as db:self.assertNotIn(REGISTRATION_KEY,self.stored_action(db,plan).metadata_)
+        def test_legacy_completed_receipt_replay_does_not_backfill(self):
+            from agent.daily_write_admission import REGISTRATION_KEY
+            from sqlalchemy import inspect
+            plan,mid=self.prepared();self.assertEqual(self.execute(plan).action.status,'completed')
+            with self.factory() as db:
+                a=self.stored_action(db,plan);a.metadata_={k:v for k,v in a.metadata_.items() if k!=REGISTRATION_KEY};db.commit()
+                before=fixture.prior.digest({f.key:getattr(a,f.key) for f in inspect(AgentAction).column_attrs})
+            original_ids=[r.id for r in self.rows()]
+            self.assertFalse(self.execute(plan).executor_called);self.save_state(plan,mid,self.cid)
+            with self.factory() as db:
+                a=self.stored_action(db,plan);self.assertNotIn(REGISTRATION_KEY,a.metadata_)
+                self.assertEqual(before,fixture.prior.digest({f.key:getattr(a,f.key) for f in inspect(AgentAction).column_attrs}))
+            self.assertEqual([r.id for r in self.rows()],original_ids)
+        def test_nullable_independent_record_keeps_existing_contract(self):
+            from agent.daily_write_admission import REGISTRATION_KEY
+            plan,_=self.prepared(nullable=True)
+            with self.factory() as db:self.assertNotIn(REGISTRATION_KEY,self.stored_action(db,plan).metadata_)
+            self.assertEqual(self.execute(plan).action.status,'completed');self.assertFalse(self.execute(plan).executor_called)
+            self.assertEqual(len(self.rows()),1)
+        def test_client_cannot_supply_registration_metadata(self):
+            from pydantic import ValidationError
+            from agent.action_schemas import PersistActionPlanRequest
+            plan,mid=self.prepared()
+            with self.assertRaises(ValidationError):
+                PersistActionPlanRequest(user_id=self.uid,conversation_id=self.cid,message_id=mid,plans=[plan],metadata={'daily_registration_source_v1':{'approved':True}})
+        def test_registration_uses_db_source_not_held_orm_text(self):
+            import hashlib
+            from agent.action_service import persist_action_plan
+            from agent.action_schemas import PersistActionPlanRequest
+            from agent.daily_write_admission import REGISTRATION_KEY
+            mid=self.message('오늘 운동했어.');plan=self.c_plan('D',args={'summary':'독서 완료','category':None})
+            with self.factory() as db:
+                held=db.get(Message,mid)
+                with self.factory() as other:other.get(Message,mid).content='오늘 독서했어.';other.commit()
+                row=persist_action_plan(db,PersistActionPlanRequest(user_id=self.uid,conversation_id=self.cid,message_id=mid,plans=[plan]))[0]
+                self.assertEqual(row.metadata_[REGISTRATION_KEY]['source_content_sha256'],hashlib.sha256('오늘 독서했어.'.encode()).hexdigest())
+                self.assertEqual(held.content,'오늘 운동했어.')
+            self.assertEqual(self.execute(plan).action.status,'completed')
+        def test_completed_new_binding_corruption_is_not_validated_as_legacy(self):
+            from agent.daily_write_admission import REGISTRATION_KEY
+            plan,_=self.prepared();self.assertEqual(self.execute(plan).action.status,'completed')
+            ids=[r.id for r in self.rows()]
+            with self.factory() as db:
+                a=self.stored_action(db,plan);meta=json.loads(json.dumps(a.metadata_));meta[REGISTRATION_KEY]['schema']='unknown';a.metadata_=meta;db.commit()
+            with self.assertRaises(fixture.common.ExecutorConflictError):self.execute(plan)
+            self.assertEqual([r.id for r in self.rows()],ids)
+        def test_registration_rejects_foreign_or_non_user_source(self):
+            from agent.action_service import ActionValidationError
+            for change in ('owner','role'):
+                mid=self.message('Reported exercise');plan=self.c_plan('D')
+                with self.factory() as db:
+                    message=db.get(Message,mid)
+                    if change=='owner':message.user_id=self.oid
+                    else:message.role='assistant'
+                    db.commit()
+                with self.assertRaises(ActionValidationError):self.save_state(plan,mid,self.cid)
+                with self.factory() as db:self.assertIsNone(self.stored_action(db,plan))
+            self.assertEqual(self.rows(),[])
+        def test_sealed_action_cannot_be_executed_by_other_owner(self):
+            plan,_=self.prepared()
+            with self.assertRaises(fixture.common.ExecutorNotFoundError):
+                fixture.common.execute_action(plan.action_id,self.oid)
+            self.assertEqual(self.rows(),[])
+            self.assertEqual(self.execute(plan).action.status,'completed')
+        def measure_bound_registration_queries(self):
+            from agent.daily_write_admission import REGISTRATION_KEY
+            plan=self.c_plan('D',args={'summary':'운동 완료','category':'activity'});mid=self.message('오늘 운동했어.')
+            phase=['registration'];counts={}
+            def observe(conn,cursor,statement,params,context,many):
+                verb=statement.lstrip().split()[0].upper();bucket=counts.setdefault(phase[0],{});bucket[verb]=bucket.get(verb,0)+1
+            event.listen(self.engine,'before_cursor_execute',observe)
+            try:self.save_state(plan,mid,self.cid)
+            finally:event.remove(self.engine,'before_cursor_execute',observe)
+            with self.factory() as db:
+                bound=self.stored_action(db,plan).metadata_[REGISTRATION_KEY]
+                self.assertNotIn(db.get(Message,mid).content,json.dumps(bound,ensure_ascii=False))
+                binding_bytes=len(json.dumps(bound,sort_keys=True,separators=(',',':')).encode())
+            original=get_executor('record_daily_trace')
+            def measured(context):
+                phase[0]='domain_writer'
+                try:return original(context)
+                finally:phase[0]='lease_finalize'
+            register_executor('record_daily_trace',measured);event.listen(self.engine,'before_cursor_execute',observe)
+            try:
+                phase[0]='lease_finalize';self.assertEqual(self.execute(plan).action.status,'completed')
+                phase[0]='duplicate';self.assertFalse(self.execute(plan).executor_called)
+            finally:event.remove(self.engine,'before_cursor_execute',observe);register_executor('record_daily_trace',original)
+            self.assertEqual(len(self.rows()),1)
+            (root/'results/bound_query_counts.json').write_text(json.dumps(dict(phases=counts,binding_json_bytes=binding_bytes,
+                statement_events_only=True,source_creation_and_diagnostic_reads_excluded=True,
+                transaction_driver_commit_calls_excluded=True),indent=2),'ascii')
     names=requested or sorted(n for n in Cases.__dict__ if n.startswith('test_'))
     tests={n:Cases(n) for n in names};result=unittest.TestResult();unittest.TestSuite(tests.values()).run(result)
     failed={getattr(t,'test_case',t).id() for t,_ in result.failures};errors={t.id() for t,_ in result.errors};skipped={t.id() for t,_ in result.skipped}

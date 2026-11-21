@@ -1,0 +1,79 @@
+Daily registration-source binding (approved metadata contract)
+============================================================
+Base: 558c356236bc48e1594e76f582003cdee20eb612, direct child of product
+55f56325761f64e0602c09c37806d344a11b804f. Prior diagnostic evidence is retained.
+Scope: Daily only. No schema, migration, API, Agent or consent-policy change.
+
+Persisted contract
+------------------
+AgentAction.metadata_[daily_registration_source_v1] is server-generated:
+  schema: daily-registration-source-v1
+  action_id, user_id, conversation_id (nullable), message_id,
+  source_conversation_id: canonical UUID strings
+  source_content_sha256: existing content_hash over current DB source UTF-8
+  arguments_sha256: existing digest over validated DailyTraceArguments JSON
+The object has exactly these eight keys. No raw source or client consent flag.
+It is inserted atomically with the Action, not filled during execution.
+Existing owner/context checks use a fresh column-mapping source query instead
+of a possibly stale ORM object. Active owned conversation and user role remain
+required. Registration identity is not itself consent or source-use permission:
+the existing writer still rechecks purpose restrictions and admissibility.
+
+Same-ID registration compares the stored seal and does not update/rebind it.
+Daily lease acquisition checks its structure, version, IDs and argument digest
+before metadata-dependent execution. All existing writer snapshots compare
+the current source's already-computed hash, including before insert/commit.
+Current restrictions, deleted owners/sources, record reuse and Receipt checks
+remain in force. Failure uses existing Action validation/conflict/failure paths.
+This is not a signature against a privileged DB writer who can rewrite both
+the source and seal. Clients cannot supply this metadata through plan DTOs.
+
+Legacy compatibility
+--------------------
+* Ready/failed source-based unbound Actions cannot execute or auto-backfill.
+  Same-ID registration conflicts; explicit review and a fresh registration are
+  required. A pre-existing failed domain record is retained, never repaired or
+  duplicated automatically. Do not blindly create another record for it.
+* Completed legacy receipts lacking the key remain historical, unchanged and
+  are not backfilled. Cache replay is not fresh source-use authorization.
+* Independent nullable-source records retain their existing narrower contract;
+  they are not promoted to source-confirmed facts. Malformed/present seals do
+  not become a nullable exception. A valid-looking changed source hash still
+  fails against current source at the write boundary.
+
+Verification (synthetic RAM SQLite, not PostgreSQL Native)
+-------------------------------------------------------
+Evidence root:
+C:\Users\qmzx3\AppData\Local\Temp\noie-c-daily-registration-seal-20261121-1
+REPORT.txt and EVIDENCE.json map cases, source/result hashes and processes.
+Original unchanged probe: before = 1 FAIL; same probe after = PASS.
+Final-product evidence: binding-contracts-1 13, focused-regression 17,
+owner-regression 4, read-regression 5: 39 unique cases across four runs,
+0 FAIL/ERROR/NOT_RUN. Earlier seven repeated cases are not added again.
+Separate query measurements are not new functional contracts.
+Same fixture SQL counts before/after: registration 6/6, first execute 38/38,
+completed replay 8/8; additional statements = 0. Seal JSON measured 491 bytes.
+Counts exclude source setup, diagnostic reads and driver commit/rollback.
+No latency or PostgreSQL locking/concurrency claim follows from these counts.
+
+Focused reproduction using existing installed dependencies (no install):
+  python -I -B backend/evals/c_daily_life/write_safety_tests.py --output <NEW_DIR> probe_registration_history_gap test_registration_seal_generated_by_server test_source_changed_reregistration_conflicts_without_rebinding
+Query measurement, separately:
+  python -I -B backend/evals/c_daily_life/write_safety_tests.py --output <NEW_DIR> measure_bound_registration_queries
+Do not run the baseline-only measure_registration_evidence_and_queries after
+this change: its assertions intentionally describe the old absence of a seal.
+All previous assertion bodies and original diagnostic probe are preserved.
+
+Remaining limits and gates
+-------------------------
+The registration-source defect is fixed within the tested RAM contract.
+Overall Daily write safety remains PARTIAL: explicit sensitive-record Backend
+consent is NOT_IMPLEMENTED. Nullable source provenance and finite linguistic
+rules retain their previous limits; this does not prove all semantic entailment.
+Do not proceed to correction/withdrawal enhancement before remaining write
+safety acceptance is resolved. No correction/withdrawal work was started here.
+PostgreSQL contention, server failure/uncertain COMMIT, real HTTP/UI and device
+verification are NOT_RUN for this change. No network, non-RAM DB or paid call
+was attempted in the guarded test children. Parent-owned test processes ran.
+GP24 scoped PASS unchanged; Frozen7 NOT_RUN, N12/B-7 HOLD, Release BLOCKED.
+No push, merge or deployment authorization.

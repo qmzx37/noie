@@ -58,7 +58,7 @@ class ActionDatabaseError(Exception):
     """DB 내부 정보를 외부에 노출하지 않기 위한 예외입니다."""
 
 
-def _validate_owner_context(db: Session, data: PersistActionPlanRequest) -> None:
+def _validate_owner_context(db: Session, data: PersistActionPlanRequest) -> Message | None:
     # LLM 호출 후의 계획/인자 저장도 개인정보 쓰기이므로 User 잠금을 commit까지 유지합니다.
     try:
         require_active_account_for_write(db, data.user_id)
@@ -79,6 +79,20 @@ def _validate_owner_context(db: Session, data: PersistActionPlanRequest) -> None
             raise ActionValidationError("사용자의 활성 conversation을 찾을 수 없습니다.")
 
     if data.message_id is not None:
+        if any(plan.tool_name == 'record_daily_trace' for plan in data.plans):
+            # Reuse this source query for registration; column mappings cannot return stale ORM text.
+            from agent.daily_write_admission import _columns
+            with db.no_autoflush:
+                values = db.execute(_columns(Message).join(Conversation, Message.conversation_id == Conversation.id)
+                    .where(Message.id == data.message_id, Message.user_id == data.user_id, Message.role == 'user',
+                        Conversation.user_id == data.user_id, Conversation.deleted_at.is_(None))
+                    .with_for_update(read=True)).mappings().one_or_none()
+            if values is None:
+                raise ActionValidationError('daily_registration_source_unavailable')
+            message = Message(**dict(values))
+            if data.conversation_id is not None and message.conversation_id != data.conversation_id:
+                raise ActionValidationError('daily_registration_source_mismatch')
+            return message
         row = db.execute(
             select(Message, Conversation)
             .join(Conversation, Message.conversation_id == Conversation.id)
@@ -143,7 +157,7 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
     """한 Orchestrator 결과의 계획들을 한 transaction으로 저장하거나 재사용합니다."""
 
     try:
-        _validate_owner_context(db, data)
+        daily_source = _validate_owner_context(db, data)
         from chat_request_lifecycle import guard_request, managed
         from agent.recommendation_service import CHAT_DELIVERY_CAPABILITY
         def chat_write_guard():
@@ -164,6 +178,14 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
         saved: list[AgentAction] = []
         for plan in sorted(data.plans, key=lambda item: item.execution_order):
             values = _action_values(data, plan)
+            if plan.tool_name == 'record_daily_trace':
+                from agent.daily_write_admission import REGISTRATION_KEY, registration_binding
+                try:
+                    binding = registration_binding(values, daily_source)
+                except (ValueError, TypeError) as error:
+                    raise ActionValidationError('daily_registration_source_invalid') from error
+                if binding is not None:
+                    values['metadata'][REGISTRATION_KEY] = binding
             from agent import goal_progress_service as progress
             if plan.tool_name == progress.TOOL:
                 if (_goal_progress_capability is not progress.CAPABILITY or _goal_progress_preview is None
@@ -220,6 +242,17 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
                 ):
                     raise ActionConflictError("action_id 또는 idempotency_key가 충돌합니다.")
             saved.append(row)
+            if plan.tool_name == 'record_daily_trace':
+                from agent.daily_write_admission import REGISTRATION_KEY
+                metadata = row.metadata_
+                if not isinstance(metadata, dict):
+                    raise ActionConflictError('daily_registration_binding_invalid')
+                expected_binding = values['metadata'].get(REGISTRATION_KEY)
+                # Never backfill an old source-based Action. Completed legacy receipts stay historical.
+                legacy_completed = row.status == 'completed' and REGISTRATION_KEY not in metadata
+                if not legacy_completed and (metadata.get(REGISTRATION_KEY) != expected_binding
+                        or (expected_binding is None and REGISTRATION_KEY in metadata)):
+                    raise ActionConflictError('daily_registration_review_required')
             if _schedule_preview is not None and row.metadata_.get('schedule_preview')!=_schedule_preview:
                 raise ActionConflictError('schedule_preview_binding_changed')
             if _chat_binding is not None and (row.metadata_.get("chat_delivery") != _chat_binding
