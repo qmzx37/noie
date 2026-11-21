@@ -1,0 +1,103 @@
+Daily Life 6: existing-screen revision binding
+
+Base: 58b5d34dabc1fe2fcffab8984d166a274aaa662f
+Branch: dev/noie-c-daily-revision-ui-20261121
+Evidence: C:/Users/qmzx3/AppData/Local/Temp/noie-c-daily-revision-ui-20261121-1
+
+Flow
+- Existing App dailyTrace branch -> DailyTraceScreen -> DailyTraceCalendar ->
+  DailyRevisionRecords (inside the existing screen, not another management page).
+- AuthGate already keys the parent by account namespace. The Daily record view
+  is also keyed by namespace and checks existing auth generation after requests.
+- Mount/reentry/foreground: GET /account then bounded limit=30 Daily GET.
+- Select: current owner Daily GET; no write. Edit existing summary (max200).
+- Prepare, only on explicit gesture: current Daily GET then existing Action plan,
+  pending_confirmation, server revision preview. Domain revision count stays0.
+- Explicit approve: Action GET -> existing confirm(preview_digest) -> execute ->
+  latest list GET. Explicit decline: Action GET -> reject -> latest list GET.
+- Render, date selection, navigation and foreground never register/confirm/execute.
+  A date change invalidates the old editor/review and re-reads a bounded list.
+- Same-request / completed receipt reuse does not create another revision.
+- Action arguments are intentionally null in API responses. The server preview,
+  owner, Action ID, confirmation ID and original submitted draft are retained
+  only in component memory. Server confirmation revalidates target and sources.
+- COMPLETED, historical receipt and UNKNOWN are distinct. Finalize failure or
+  transport uncertainty never becomes UI success; latest records are read even
+  after an uncertain write, without automatic execution retry.
+
+Privacy and existing contracts
+- No new table, Migration, route, Agent, store, library or persistent cache.
+- Server Daily values are not written to AsyncStorage. Selected content/review
+  clears on account change, navigation, date change or app background.
+- Inflight results are ignored after invalidation; requests are abortable.
+- Offline failure clears current server content. No local fallback or raw server
+  exception text is displayed.
+- Local Daily record copies with UUID sourceMessageId and legacy sensitive_event
+  copies are excluded from this screen's current local list. Local notes/plans
+  remain distinct; unknown IDs are never matched by summary or guessed migrated.
+- One real RAM ASGI test exposed unrevised owner GET/list not applying current
+  maintenance-use restriction. Existing revision sources() is now reused there.
+  Corrected projections already validate it and do not duplicate those checks.
+  Owner, original-source, nullable-source and pending-ORM contracts remain.
+- The UI does not supply a fabricated source for sensitive correction. If
+  existing Backend policy needs a new message source, the operation remains
+  refused with a generic recheck notice. No new source/message API was created.
+- Withdrawal is not schedule cancellation. No Goal progress or Schedule writes.
+  Summary/category are existing fields, not new quantity/date fields.
+- Stored-record calendar placement uses existing created_at/local date; there is
+  no new performed-date/timezone policy. Only the newest30 candidates are loaded,
+  not the entire history or an inferred date backfill. Empty-date text says no
+  loaded record, not proof that the user's entire day has no record.
+
+Verification
+- client-release/results/client.json: 22 PASS /0 FAIL. Existing hook VM and real
+  product callbacks/client; five cases call actual Backend routes through stdio
+  into guarded memory ASGI/RAM SQLite, not an HTTP server or browser.
+- backend-regression/results/result.json: 8 selected existing cases PASS.
+- read-regression/results/result.json: 5 selected existing cases PASS.
+- 35 distinct final contracts across THREE executions; no prior39 or repeated
+  attempts are added. Actual JWT/provider validation is not simulated as proven:
+  existing synthetic Principal dependency overrides are explicit.
+- Read DML0, FK checks active, nonzero approved Goal ledger stays unchanged.
+- TypeScript noEmit PASS; actual App offline Webpack bundle PASS, original
+  Render/Supabase origins absent from that TEST bundle. No browser was started.
+- Backend AST/memory compile368 files,0 errors; Migration0033 unchanged.
+- Intermediate harness/DTO/fixture and privacy failures remain external.
+  Guards and expected outcomes were not relaxed.
+
+Reproduce only with existing dependencies, new output directories and synthetic
+fixtures. No package installation:
+  $env:NOIE_C_TEST_OUTPUT='<NEW_DIRECTORY_WITH_RESULTS_SUBDIR>'
+  $env:NOIE_TEST_PYTHON='<EXISTING_PYTHON_WITH_PROJECT_TEST_DEPENDENCIES>'
+  node tests/dailyRevision.test.cjs
+  node node_modules/typescript/bin/tsc --noEmit --incremental false
+  node tests/offline_gp24_build.cjs daily-revision-web
+Run these from mobile in an isolated worktree. The Node parent starts only the
+dedicated stdio Python fixture, records its exit/timeout and stops its own child.
+The existing Python child audit prohibits sockets, non-RAM DBs, env-file reads
+and further child processes. Synthetic auth transport never calls Supabase.
+
+Cost
+- Initial screen:2 GETs, then re-render adds0 requests. A concurrent list call
+  coalesces while pending; no polling. Account identity is reused in that client.
+- Select1 GET, prepare1 GET+1 Action plan, confirm1 GET+2 POST+1 list GET.
+  Complete explicit correction path:9 requests; the execute POST is sent once.
+- Daily registration/execution/duplicate SQL6/38/8 unchanged.
+- Unrevised source-bound detail/list(one row)5->7 SQL for current source/policy
+  validation; 7.853->11.084 ms and7.260->9.150 ms in one synthetic sample.
+- Nullable source adds no invented source query. Revised detail stays7 SQL.
+- Prior chat-complete20->22 SQL cost is inherited unchanged; Recommendation,
+  Behavior and source-provenance code were not optimized in this UI task.
+- Counts are deterministic fixture counts, not P95/device/network benchmarks.
+
+Remaining
+- Real PostgreSQL Migration0033, source-change/owner-lock concurrency and purge.
+- Approved isolated localhost HTTP/Web lifecycle/accessibility/layout testing.
+- iPhone runtime and actual foreground behavior remain NOT_RUN.
+- All app production auth/other features were not rewritten or certified isolated.
+  Runtime requires an explicit valid Daily origin; absent configuration fails
+  closed. Actual runtime auth/Backend configuration was not verified. This
+  task's bundle uses TEST constants only and must not be deployed.
+- Daily overall PARTIAL; GP24 prior scoped PASS unchanged.
+- Frozen7 NOT_RUN / N12 HOLD / B-7 iPhone HOLD / Release BLOCKED.
+No push, merge, deployment or operational access.

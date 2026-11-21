@@ -50,7 +50,8 @@ fs.writeFileSync(entry, 'import { registerRootComponent } from "expo";\nimport A
   function caches(rules) { for (const rule of rules || []) { for (const use of [].concat(rule.use || [])) {
     if (use && typeof use === 'object' && use.options && 'cacheDirectory' in use.options) use.options.cacheDirectory = false;
   } caches(rule.oneOf); caches(rule.rules); } } caches(config.module.rules);
-  config.plugins.push(new webpack.DefinePlugin({ 'process.env.EXPO_PUBLIC_GP24_API_ORIGIN': JSON.stringify(origin) }));
+  config.plugins.push(new webpack.DefinePlugin({ 'process.env.EXPO_PUBLIC_GP24_API_ORIGIN': JSON.stringify(origin),
+    'process.env.EXPO_PUBLIC_DAILY_API_ORIGIN': JSON.stringify(origin) }));
   const HtmlPlugin = require('html-webpack-plugin');
   config.plugins = config.plugins.filter(p => p.constructor.name !== 'HtmlWebpackPlugin');
   config.plugins.push(new HtmlPlugin({ filename: 'index.html', templateContent: '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOIE</title></head><body><div id="root"></div></body></html>' }));

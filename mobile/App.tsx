@@ -3800,6 +3800,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
               />
             ) : screenMode === "dailyTrace" ? (
               <DailyTraceScreen
+              accountNamespace={accountNamespace}
               styles={styles}
               dailyTraces={dailyTraces}
               dailyLongRecords={dailyLongRecords}

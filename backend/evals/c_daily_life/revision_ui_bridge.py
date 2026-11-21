@@ -1,0 +1,98 @@
+"""Daily-only stdio fixture: real routes on guarded RAM ASGI, never a server."""
+import contextlib,io,json,os,sys,time
+from pathlib import Path
+
+root=Path(os.environ['NOIE_C_TEST_OUTPUT']).resolve(strict=True)
+sys.stdin.reconfigure(encoding='utf-8');sys.stdout.reconfigure(encoding='utf-8')
+sys.argv=[__file__,'daily-revision-ui']
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'c_goal_daily'))
+with contextlib.redirect_stdout(io.StringIO()):
+    import c_regression as fixture
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from sensitive_consent_tests import MemoryLoop
+    from fastapi import FastAPI
+    import asyncio,httpx
+    from auth_context import AuthPrincipal
+    from auth_ownership import require_core_principal
+    from account_router import router as account,require_account_principal
+    from agent.action_router import router as actions
+    from agent.daily_life_event_router import router as reads
+    from agent import daily_revision_executor as writer
+    from database import get_db,Base
+    from models import DailyLifeEventRevision,DailyLifeEvent,AgentAction,Message,Memory,MemoryEvidence
+    from sqlalchemy import select,event
+    from unittest.mock import patch
+    from uuid import uuid4
+
+case=None;requests=[];observations=[];statements=[];principal=None
+def setup():
+    global case,app,principal,source,daily
+    if case is not None:case.tearDown();case.doCleanups()
+    case=fixture.Cases('runTest');case.setUp();Base.metadata.create_all(case.engine)
+    case.stack.enter_context(patch.object(writer,'SessionLocal',case.factory))
+    def fk(connection,record,proxy):assert connection.execute('PRAGMA foreign_keys').fetchone()[0]==1
+    event.listen(case.engine,'checkout',fk);case.addCleanup(lambda:event.remove(case.engine,'checkout',fk))
+    plan=case.c_plan('D',args=dict(summary='오늘 운동 2시간 했어.',category='activity'))
+    source=case.message('오늘 운동 2시간 했어.');case.save_state(plan,source,case.cid)
+    outcome=fixture.common.execute_action(plan.action_id,case.uid);assert outcome.action.status=='completed'
+    from uuid import UUID
+    daily=UUID(outcome.action.result['data']['daily_event_id'])
+    principal=AuthPrincipal(case.uid)
+    app=FastAPI();app.include_router(account);app.include_router(actions);app.include_router(reads)
+    app.dependency_overrides[require_core_principal]=lambda:principal
+    app.dependency_overrides[require_account_principal]=lambda:principal
+    def db():
+        with case.factory() as s:yield s
+    app.dependency_overrides[get_db]=db
+    event.listen(case.engine,'before_cursor_execute',lambda conn,cursor,sql,*args:statements.append(sql.lstrip().split()[0].upper()))
+    return dict(owner=str(case.uid),other=str(case.oid),daily=str(daily),source=str(source))
+
+def handle(command):
+    global principal
+    op=command.get('op')
+    if op=='setup':return setup()
+    if op=='principal':principal=AuthPrincipal(case.oid if command['other'] else case.uid);return True
+    if op=='restrict':
+        from memory_use_policy_service import bind_provenance,update_policy,content_hash
+        from memory_schemas import MemoryUsePolicyRequest
+        case.stack.enter_context(patch.dict(os.environ,NOIE_MEMORY_USE_RESTRICTION_ENABLED='1'))
+        with case.factory() as db:
+            memory=Memory(user_id=case.uid,content=db.get(Message,source).content,kind='fact',metadata_={})
+            db.add(memory);db.flush();db.add(MemoryEvidence(memory_id=memory.id,message_id=source));db.flush();bind_provenance(db,memory);db.commit()
+            update_policy(db,AuthPrincipal(case.uid),memory.id,MemoryUsePolicyRequest(operation_id=uuid4(),
+                expected_use_policy_revision=memory.use_policy_revision,content_version=content_hash(memory.content),
+                action='RESTRICT',policy='PERSONALIZATION_RESTRICTED'))
+        return True
+    if op=='audit':
+        with case.factory() as db:
+            return dict(revisions=len(list(db.scalars(select(DailyLifeEventRevision)))),
+                original_summaries=list(db.scalars(select(DailyLifeEvent.summary))),
+                domain=case.domain_rows(),safety=fixture.prior.SAFE)
+    if op!='request':raise ValueError('unknown_fixture_command')
+    async def invoke():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://synthetic.invalid') as client:
+            return await client.request(command['method'],command['path'],**({'json':command['body']} if 'body' in command else {}))
+    statements.clear()
+    started=time.perf_counter();response=asyncio.run(invoke(),loop_factory=MemoryLoop)
+    entry=dict(method=command['method'],path=command['path'],status=response.status_code,SQL=len(statements),
+        DML=sum(s in ('INSERT','UPDATE','DELETE') for s in statements),milliseconds=round((time.perf_counter()-started)*1000,3))
+    if response.status_code>=400:entry['error']=response.json()
+    requests.append(entry)
+    return dict(status=response.status_code,body=response.json(),observation=entry)
+
+try:
+    for line in sys.stdin:
+        command=json.loads(line)
+        if command.get('op')=='close':break
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):value=handle(command)
+            response=dict(id=command['id'],value=value)
+        except Exception as error:
+            import traceback
+            response=dict(id=command['id'],error=type(error).__name__,trace=traceback.format_exc())
+            with (root/'bridge-errors.jsonl').open('a',encoding='utf-8') as errors:errors.write(json.dumps(response)+'\n')
+        print(json.dumps(response,default=str),flush=True)
+finally:
+    if case is not None:case.tearDown();case.doCleanups()
+    (root/'results'/'asgi-bridge.json').write_text(json.dumps(dict(requests=requests,safety=fixture.prior.SAFE,
+        scope='STDIO_REAL_DAILY_ROUTES_RAM_MEMORY_ASGI_NOT_SOCKET'),indent=2),'ascii')

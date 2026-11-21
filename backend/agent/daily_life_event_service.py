@@ -36,6 +36,16 @@ def _readable_record(db: Session, event: DailyLifeEvent, user_id: UUID) -> bool:
     return True
 
 
+def _current_projection(db, event, revision, actor):
+    from agent.daily_revision_service import projection, sources
+    view = projection(db, event, revision, actor)
+    # Revision projections already validate their source grants. Unrevised rows
+    # must enforce the same existing maintenance-use boundary on current reads.
+    if revision is None:
+        sources(db, event.user_id, [], new_ids=(event.message_id,))
+    return view
+
+
 def get_daily_life_event(db: Session, event_id: UUID, user_id: UUID) -> DailyLifeEvent:
     try:
         with db.no_autoflush:
@@ -50,7 +60,7 @@ def get_daily_life_event(db: Session, event_id: UUID, user_id: UUID) -> DailyLif
             event,revision,actor = unpack(values)
             if not _readable_record(db, event, user_id):
                 raise DailyLifeEventNotFoundError
-            try:return projection(db,event,revision,actor)
+            try:return _current_projection(db,event,revision,actor)
             except (ValueError,TypeError,KeyError):raise DailyLifeEventNotFoundError from None
     except DailyLifeEventNotFoundError: raise
     except SQLAlchemyError as error: raise DailyLifeEventDatabaseError from error
@@ -69,7 +79,7 @@ def list_daily_life_events(db: Session, user_id: UUID, limit: int) -> list[Daily
             result=[]
             for event,revision,actor in events:
                 if _readable_record(db,event,user_id):
-                    try:result.append(projection(db,event,revision,actor))
+                    try:result.append(_current_projection(db,event,revision,actor))
                     except (ValueError,TypeError,KeyError):pass
             return result
     except DailyLifeEventNotFoundError: raise

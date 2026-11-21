@@ -12,6 +12,8 @@ import {
 } from "react-native";
 import type { StyleProp, TextStyle, ViewStyle } from "react-native";
 import type { DailyTraceItem } from "../../noie/types";
+import { visibleLocalDailyTraces } from "../../noie/dailyRevisionApi";
+import { DailyRevisionRecords } from "./DailyRevisionRecords";
 import { TRACE_REMINDER_OPTIONS } from "../../constants/appConstants";
 import {
   addMonths,
@@ -103,6 +105,7 @@ export function DailyTraceFrame({
 }
 
 type DailyTraceScreenProps = {
+  accountNamespace: string;
   styles: DailyTraceSectionStyles;
   dailyTraces: DailyTraceItem[];
   dailyLongRecords: DailyLongRecord[];
@@ -135,6 +138,7 @@ type DailyTraceScreenProps = {
 };
 
 export function DailyTraceScreen({
+  accountNamespace,
   styles,
   dailyTraces,
   dailyLongRecords,
@@ -163,7 +167,8 @@ export function DailyTraceScreen({
     >
       <DailyTraceCalendar
         styles={styles}
-        items={dailyTraces}
+        items={visibleLocalDailyTraces(dailyTraces)}
+        savedRecords={<DailyRevisionRecords key={accountNamespace} selectedDate={selectedTraceDate} />}
         dailyLongRecords={dailyLongRecords}
         selectedDate={selectedTraceDate}
         calendarMonth={calendarMonth}
@@ -181,6 +186,7 @@ export function DailyTraceScreen({
   );
 }
 export function DailyTraceCalendar({
+  savedRecords,
   styles,
   items,
   dailyLongRecords,
@@ -196,6 +202,7 @@ export function DailyTraceCalendar({
   onEndLifeRepeatSchedule,
   onDeleteLifeRepeatSchedule,
 }: {
+  savedRecords?: ReactNode;
   styles: DailyTraceSectionStyles;
   items: DailyTraceItem[];
   dailyLongRecords: DailyLongRecord[];
@@ -768,6 +775,7 @@ export function DailyTraceCalendar({
           </>
         )}
 
+        {savedRecords}
         <View style={styles.traceLongRecordBox}>
           <View style={styles.traceLongRecordHeader}>
             <Text style={styles.traceLongRecordTitle}>
