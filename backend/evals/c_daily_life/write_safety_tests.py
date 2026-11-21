@@ -175,6 +175,66 @@ def child():
             with self.factory() as db:db.get(Message,mid).content='오늘 독서했어.';db.commit()
             self.assertEqual(self.execute(plan).action.status,'failed')
             self.assertEqual(self.rows(),[])
+        def measure_registration_evidence_and_queries(self):
+            # Observation only: hashes below are not new product bindings or approval evidence.
+            import hashlib
+            from sqlalchemy import inspect
+            from models import ChatRequestRecord
+            plan=self.c_plan('D',args={'summary':'운동 완료','category':'activity'})
+            mid=self.message('오늘 운동했어.')
+            phase=['registration'];counts={}
+            def observe(conn,cursor,statement,params,context,many):
+                verb=statement.lstrip().split()[0].upper()
+                bucket=counts.setdefault(phase[0],{})
+                bucket[verb]=bucket.get(verb,0)+1
+            event.listen(self.engine,'before_cursor_execute',observe)
+            try:
+                self.save_state(plan,mid,self.cid)
+            finally:event.remove(self.engine,'before_cursor_execute',observe)
+            with self.factory() as db:
+                action=db.scalar(select(AgentAction).where(AgentAction.action_id==plan.action_id))
+                action_before=fixture.prior.digest({f.key:getattr(action,f.key) for f in inspect(AgentAction).column_attrs})
+                source_before=hashlib.sha256(db.get(Message,mid).content.encode()).hexdigest()
+                table_present=inspect(self.engine).has_table(ChatRequestRecord.__tablename__)
+                requests=list(db.scalars(select(ChatRequestRecord).where(ChatRequestRecord.user_message_id==mid))) if table_present else None
+                self.assertTrue(table_present)
+                self.assertEqual(requests,[])
+                self.assertEqual(set(action.metadata_),{'gateway_implemented','policy_messages'})
+                self.assertEqual(db.get(Message,mid).metadata_,{})
+                evidence=dict(chat_request_table_present=table_present,chat_requests_for_source=None if requests is None else len(requests),
+                    action_metadata_keys=sorted(action.metadata_),message_metadata_keys=sorted(db.get(Message,mid).metadata_),
+                    historical_source_digest_present=bool(requests or db.get(Message,mid).metadata_ or
+                        (set(action.metadata_)-{'gateway_implemented','policy_messages'})),
+                    message_columns=[f.key for f in inspect(Message).column_attrs],
+                    action_columns=[f.key for f in inspect(AgentAction).column_attrs],observed_current_source_sha256=source_before,
+                    observation_is_not_persisted_authority=True)
+                db.get(Message,mid).content='오늘 독서했어.';db.commit()
+                persisted=db.execute(select(*(getattr(AgentAction,f.key).label(f.key) for f in inspect(AgentAction).column_attrs))
+                    .where(AgentAction.action_id==plan.action_id)).mappings().one()
+                self.assertEqual(action_before,fixture.prior.digest(dict(persisted)))
+                current_text=db.scalar(select(Message.content).where(Message.id==mid))
+                self.assertNotEqual(source_before,hashlib.sha256(current_text.encode()).hexdigest())
+                evidence['action_state_unchanged_after_source_edit']=True
+                db.get(Message,mid).content='오늘 운동했어.';db.commit()
+            original=get_executor('record_daily_trace')
+            def measured(context):
+                phase[0]='domain_writer'
+                try:return original(context)
+                finally:phase[0]='lease_finalize'
+            register_executor('record_daily_trace',measured)
+            event.listen(self.engine,'before_cursor_execute',observe)
+            try:
+                phase[0]='lease_finalize';self.assertEqual(self.execute(plan).action.status,'completed')
+                phase[0]='duplicate';self.assertFalse(self.execute(plan).executor_called)
+            finally:
+                event.remove(self.engine,'before_cursor_execute',observe)
+                register_executor('record_daily_trace',original)
+            self.assertEqual(len(self.rows()),1)
+            evidence['measurement_scope']='synthetic direct Daily registration, no authenticated chat hash was created'
+            (root/'results/registration_observation.json').write_text(json.dumps(evidence,indent=2),'ascii')
+            (root/'results/query_counts.json').write_text(json.dumps(dict(phases=counts,
+                statement_events_only=True,transaction_driver_commit_calls_excluded=True,
+                source_creation_and_diagnostic_reads_excluded=True,product_modified=False),indent=2),'ascii')
         def test_rejection_does_not_touch_other_pending_edits(self):
             plan,_=self.prepared('내일 운동할 거야.')
             with self.factory() as caller:

@@ -1,0 +1,72 @@
+Daily registration/source binding review (2026-11-21)
+
+Product baseline: 55f56325761f64e0602c09c37806d344a11b804f, unchanged.
+This branch contains verification/documentation only, not a defect fix.
+Original probe_registration_history_gap reproduced 1 FAIL through the actual
+Daily registration -> Action lease -> writer -> finalize RAM product path.
+Daily write acceptance remains PARTIAL; source-binding implementation HOLD.
+Do not begin Daily correction/withdrawal development before write acceptance PASS.
+
+Existing information:
+- Message retains ID/content/created_at but no registration-time original hash
+  or content revision. Action stores source IDs/current arguments/status/metadata.
+- Generic persist_action_plan metadata contains gateway_implemented/policy_messages,
+  not a registered source snapshot. idempotency_key hashes Action ID/tool, not text.
+- ChatRequestRecord.request_hash is a real persisted original-text hash for
+  request-ID chat flows. Legacy/no-request-ID and direct Daily registration do
+  not necessarily create it. The reproduced source has zero ChatRequest rows.
+- Recommendation delivery receipts and Memory authority sidecars contain hashes
+  for their own bound contexts. They are not mandatory Daily registration evidence.
+- Locks and the attempt-local stamp protect writer-time comparisons, not missing
+  history from before writer entry. Summary is an extraction, not original text.
+
+No safe general fix can compare against information absent on the failing path.
+Hashing current text at writer entry or inventing/backfilling an old seal would
+not fix this. Requiring chat_requests for all Daily writes would break existing
+direct/nullable/no-request-ID contracts and is not authorized.
+
+Minimum proposed decision (NOT ADOPTED, NOT IMPLEMENTED):
+1. Permit one server-owned versioned object in existing Action.metadata_, e.g.
+   daily_registration_source_v1: schema, action_id, owner/conversation/message IDs,
+   source_content_sha256 and exact arguments digest. No raw text or credentials.
+2. Capture it from fresh owned source in the registration transaction; client
+   labels/approved flags cannot supply it. Keep immutable on duplicate/retry and
+   compare to current locked source/arguments before a new domain write.
+3. Define legacy ready/failed Actions without a seal: require explicit new review
+   or a new registration, never silent backfill. Preserve old completed receipts
+   as old evidence; do not rewrite them. Decide nullable-source compatibility
+   separately rather than treating it as source-verified.
+This reuses storage capacity but creates a NEW persistent data contract and needs
+explicit approval under the current request. A new table/Migration is not proven
+necessary. If a dedicated typed field is selected instead, the minimum physical
+option is one nullable versioned JSONB column on agent_actions with shape checks;
+existing Action/source FKs and Action lookup indexes can remain. No DDL was written.
+
+Performance observation (RAM driver statement events, no network timing):
+- Registration: SELECT5 + INSERT1 = 6.
+- First Action execution: lease/finalize SELECT12 + UPDATE2, domain SELECT23 +
+  INSERT1 = 38 total. Registration plus first execution = 44.
+- Completed duplicate replay: SELECT8 = 8.
+- Source creation, diagnostic reads and driver commit/rollback calls excluded.
+Repeated explicit measurements matched. Product is unchanged, added product queries0;
+there is no implemented-fix "after" result. Future binding query cost NOT_MEASURED.
+Existing registration source SELECT and writer snapshots may be reusable, but
+zero extra queries for a future fix is not asserted before implementation.
+
+Reproduce using installed repository Python dependencies:
+python -I -B backend/evals/c_daily_life/write_safety_tests.py --output <new-empty-path> probe_registration_history_gap
+Currently exits1: the unresolved FAIL is intentionally not weakened.
+python -I -B backend/evals/c_daily_life/write_safety_tests.py --output <another-new-empty-path> measure_registration_evidence_and_queries
+The second invocation measures/observes; its PASS is NOT defect-resolution PASS.
+Focused existing regression6 PASS; no repeat of the whole earlier51 PASS suite.
+
+Evidence root:
+C:/Users/qmzx3/AppData/Local/Temp/noie-c-daily-registration-binding-20261121-1
+REPORT.txt and EVIDENCE.json, reproduction/results/result.json,
+measurement-final/results/{registration_observation,query_counts}.json,
+focused-regression/results/result.json. Original inputs/results remain unchanged.
+
+Sensitive-event Backend consent binding remains separate and unimplemented.
+No Agent/service/API/model/Migration/production change; no Native/server/browser/
+device/paid call. GP24 scope PASS / Frozen7 NOT_RUN / N12 HOLD / B-7 HOLD /
+Release BLOCKED. No push, merge or deployment.
