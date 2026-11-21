@@ -96,17 +96,18 @@ class ChatRecommendationReceipt:
     binding: dict
 
 
-def _bound_chat_pairs(db, context):
+def _bound_chat_pairs(db, context, *, _material=False):
     if context.user_message_id is None:
         return []
-    return list(db.execute(select(Recommendation.id, AgentAction.action_id)
+    columns = (Recommendation, AgentAction) if _material else (Recommendation.id, AgentAction.action_id)
+    return list(db.execute(select(*columns)
         .join(AgentAction, AgentAction.id == Recommendation.agent_action_id)
         .where(Recommendation.message_id == context.user_message_id,
             or_(AgentAction.metadata_["chat_recovery"].as_string().is_not(None),
                 Recommendation.metadata_["chat_recovery_sha256"].as_string().is_not(None),
                 AgentAction.metadata_["chat_delivery"].as_string().is_not(None),
                 Recommendation.metadata_["chat_delivery"].as_string().is_not(None)))
-        .limit(2)))
+        .limit(2).execution_options(populate_existing=True)))
 
 
 def require_sealed_chat_receipt(db, context, receipt):
@@ -120,24 +121,32 @@ def require_sealed_chat_receipt(db, context, receipt):
         raise ValueError("sealed_recommendation_receipt_required")
 
 
-def verify_completed_sealed_chat(db, context, assistant, response):
+def verify_completed_sealed_chat(db, context, assistant, response, *, _daily_epoch=None):
     """과거 완료 결과도 봉인·채택·Assistant 연결 없이 신뢰하지 않습니다. 재채택은 아닙니다."""
     from agent.daily_derived_binding import require_metadata
-    require_metadata(db,context.user_id,assistant.metadata_,request_id=context.request_id,response_hash=chat_response_digest(response))
-    pairs = _bound_chat_pairs(db, context)
+    require_metadata(db,context.user_id,assistant.metadata_,known_epoch=_daily_epoch,
+        request_id=context.request_id,response_hash=chat_response_digest(response))
+    pairs = _bound_chat_pairs(db, context, _material=True)
     if not pairs:
+        if assistant.metadata_.get("recommendation_id") is not None:
+            raise ValueError("completed_recommendation_receipt_missing")
         return
     if len(pairs) != 1:
         raise ValueError("completed_recommendation_ambiguous")
-    row = db.get(Recommendation, pairs[0][0], populate_existing=True)
-    action = db.scalar(select(AgentAction).where(AgentAction.action_id == pairs[0][1])
-        .execution_options(populate_existing=True))
+    row, action = pairs[0]
     if (row is None or action is None or row.metadata_.get("assistant_message_id") != str(assistant.id)
             or assistant.metadata_.get("recommendation_id") != str(row.id)
             or db.scalar(select(Recommendation.id).where(Recommendation.id == row.id,
                 Recommendation.user_id == context.user_id, Recommendation.message_id == context.user_message_id,
                 Recommendation.conversation_id == context.conversation_id, _published_chat_recommendation())) is None):
         raise ValueError("completed_recommendation_receipt_changed")
+    binding = row.metadata_.get("chat_delivery")
+    result = action.result.get("data") if isinstance(action.result, dict) else None
+    if (not isinstance(binding, dict) or not isinstance(result, dict)
+            or result.get("recommendation_id") != str(row.id)
+            or action.arguments != binding.get("arguments")
+            or RecommendationArguments.model_validate(row, from_attributes=True).model_dump(mode="json") != binding.get("arguments")):
+        raise ValueError("completed_recommendation_effect_changed")
     if "chat_recovery" in action.metadata_ or row.metadata_.get("chat_recovery_sha256") is not None:
         from agent.chat_recommendation_binding import _validate_sealed_delivery
         _validate_sealed_delivery(db, context, row, action, response=response)

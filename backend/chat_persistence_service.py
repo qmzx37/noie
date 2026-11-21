@@ -221,7 +221,7 @@ def _wait_for_existing_request(
             if record.request_hash != request_hash:
                 raise RequestIdConflictError
             if record.status == "completed" and record.response is not None:
-                _verify_daily_cached_response(db,record)
+                _verify_daily_cached_response(db,record,_verify_receipt=True)
                 return ChatPersistenceStart(
                     context=ChatPersistenceContext(
                         user_id=authenticated_user_id,
@@ -238,7 +238,7 @@ def _wait_for_existing_request(
     raise RequestStillProcessingError
 
 
-def _verify_daily_cached_response(db,record):
+def _verify_daily_cached_response(db,record,*,_verify_receipt=False):
     from agent.daily_revision_service import epoch_count
     from agent.daily_derived_binding import require_metadata
     from agent.recommendation_service import chat_response_digest
@@ -246,14 +246,17 @@ def _verify_daily_cached_response(db,record):
     from sqlalchemy.orm import aliased
     from agent.daily_derived_binding import SCHEMA
     original=aliased(Message)
-    snapshot=db.execute(select(Conversation.user_id,epoch_count(Conversation.user_id),Message.metadata_,Message.content,
-            Message.user_id,original.metadata_,original.content).join(User,User.id==Conversation.user_id).outerjoin(Message,
+    snapshot=db.execute(select(Conversation.user_id,epoch_count(Conversation.user_id),Message,
+            original.metadata_,original.content).join(User,User.id==Conversation.user_id).outerjoin(Message,
             (Message.id==record.assistant_message_id)&(Message.conversation_id==Conversation.id)&(Message.role=='assistant'))
         .outerjoin(original,(original.id==record.user_message_id)&(original.conversation_id==Conversation.id)&
             (original.user_id==Conversation.user_id)&(original.role=='user'))
         .where(Conversation.id==record.conversation_id,Conversation.deleted_at.is_(None),User.deleted_at.is_(None))).first()
     if snapshot is None:raise RequestIdConflictError
-    owner,count,metadata,content,author,source_metadata,source_content=snapshot
+    owner,count,assistant,source_metadata,source_content=snapshot
+    if assistant is None or assistant.user_id not in (None,owner) or assistant.content!=record.response.get('reply'):
+        raise RequestIdConflictError
+    metadata,content,author=assistant.metadata_,assistant.content,assistant.user_id
     authority=metadata.get(SIDECAR_KEY) if isinstance(metadata,dict) else None
     marker=source_metadata.get('daily_provenance_schema') if isinstance(source_metadata,dict) else None
     if marker is not None and (marker!=SCHEMA or not isinstance(authority,dict) or 'daily' not in authority):
@@ -261,7 +264,13 @@ def _verify_daily_cached_response(db,record):
     if isinstance(authority,dict) and 'daily' in authority:
         if (content!=record.response.get('reply') or author not in (None,owner) or source_content is None
                 or hashlib.sha256(source_content.encode()).hexdigest()!=record.request_hash):raise RequestIdConflictError
-    try:require_metadata(db,owner,metadata,known_epoch=count,request_id=record.request_id,response_hash=chat_response_digest(record.response))
+    try:
+        if _verify_receipt:
+            from agent.recommendation_service import verify_completed_sealed_chat
+            verify_completed_sealed_chat(db,ChatPersistenceContext(owner,record.conversation_id,
+                record.request_id,record.user_message_id),assistant,record.response,_daily_epoch=count)
+        else:
+            require_metadata(db,owner,metadata,known_epoch=count,request_id=record.request_id,response_hash=chat_response_digest(record.response))
     except (MemoryUseDenied,ValueError,TypeError,KeyError):raise RequestIdConflictError from None
 
 

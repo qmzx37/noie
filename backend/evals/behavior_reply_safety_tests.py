@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 
-def parent():
+def parent(entrypoint=None):
     p = argparse.ArgumentParser()
     p.add_argument('--output', required=True)
     p.add_argument('--subject-root')
@@ -20,7 +20,7 @@ def parent():
     env.update(DATABASE_URL='', OPENAI_API_KEY='', PYTHON_DOTENV_DISABLED='1', PYTHONDONTWRITEBYTECODE='1', NOIE_C_TEST_OUTPUT=str(out))
     subject = str(Path(args.subject_root).resolve()) if args.subject_root else str(Path(__file__).resolve().parents[2])
     with (out / 'stdout.txt').open('x', encoding='utf8') as stdout, (out / 'stderr.txt').open('x', encoding='utf8') as stderr:
-        child = subprocess.Popen([sys.executable, '-I', '-B', __file__, '--child', str(out), subject, *args.cases], env=env, stdout=stdout, stderr=stderr)
+        child = subprocess.Popen([sys.executable, '-I', '-B', entrypoint or __file__, '--child', str(out), subject, *args.cases], env=env, stdout=stdout, stderr=stderr)
         timeout = False
         try:
             code = child.wait(timeout=180)
@@ -33,8 +33,7 @@ def parent():
     return code or int(timeout)
 
 
-def run():
-    out, subject, requested = Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4:]
+def build_cases(subject):
     sys.argv = [__file__, 'behavior-reply-safety']
     sys.path.insert(0, str(subject / 'backend/evals/c_goal_daily'))
     import c_regression as fixture
@@ -377,6 +376,14 @@ def run():
             self.observations.update(behavior_read=elapsed, behavior_read_DML=0,
                 full_chat_samples=samples)
 
+    return Cases
+
+
+def run():
+    import time
+    import unittest
+    out, subject, requested = Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4:]
+    Cases = build_cases(subject)
     names = requested or [name for name in dir(Cases) if name.startswith('test_BR')]
     results = []
     for name in names:
