@@ -99,7 +99,13 @@ class ChatRecommendationReceipt:
 def _bound_chat_pairs(db, context, *, _material=False):
     if context.user_message_id is None:
         return []
-    columns = (Recommendation, AgentAction) if _material else (Recommendation.id, AgentAction.action_id)
+    # Evaluate the unchanged publication predicate in the same fresh statement
+    # as the bound rows, rather than issuing a second eligibility lookup.
+    if _material:
+        columns = (Recommendation, AgentAction, and_(Recommendation.user_id == context.user_id,
+            Recommendation.conversation_id == context.conversation_id, _published_chat_recommendation()))
+    else:
+        columns = (Recommendation.id, AgentAction.action_id)
     return list(db.execute(select(*columns)
         .join(AgentAction, AgentAction.id == Recommendation.agent_action_id)
         .where(Recommendation.message_id == context.user_message_id,
@@ -133,12 +139,10 @@ def verify_completed_sealed_chat(db, context, assistant, response, *, _daily_epo
         return
     if len(pairs) != 1:
         raise ValueError("completed_recommendation_ambiguous")
-    row, action = pairs[0]
+    row, action, published = pairs[0]
     if (row is None or action is None or row.metadata_.get("assistant_message_id") != str(assistant.id)
             or assistant.metadata_.get("recommendation_id") != str(row.id)
-            or db.scalar(select(Recommendation.id).where(Recommendation.id == row.id,
-                Recommendation.user_id == context.user_id, Recommendation.message_id == context.user_message_id,
-                Recommendation.conversation_id == context.conversation_id, _published_chat_recommendation())) is None):
+            or not published):
         raise ValueError("completed_recommendation_receipt_changed")
     binding = row.metadata_.get("chat_delivery")
     result = action.result.get("data") if isinstance(action.result, dict) else None

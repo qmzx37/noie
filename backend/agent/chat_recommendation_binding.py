@@ -229,15 +229,17 @@ def _validate_sealed_delivery(db, context, row, action, *, response=None, now=No
             or sha256(envelope.response["reply"].encode("utf-8")).hexdigest() != envelope.reply_sha256
             or (response is not None and encoded(jsonable_encoder(response)) != encoded(envelope.response))):
         raise ValueError("binding_changed")
-    original = db.get(Message, context.user_message_id, populate_existing=True)
+    # One current read binds source content and active ownership atomically.
+    original = db.scalar(select(Message).join(Conversation, Conversation.id == Message.conversation_id)
+        .join(User, User.id == Conversation.user_id).where(Message.id == context.user_message_id,
+            Conversation.id == context.conversation_id, Conversation.user_id == context.user_id,
+            Conversation.deleted_at.is_(None), User.deleted_at.is_(None))
+        .execution_options(populate_existing=True))
     if (original is None or original.role != "user" or original.user_id != context.user_id
             or original.conversation_id != context.conversation_id
             or sha256(original.content.encode("utf-8")).hexdigest() != envelope.source_sha256
             or original.created_at.utcoffset() is None or original.created_at != envelope.reported_at
             or envelope.reported_at > now or envelope.captured_at > now):
-        raise ValueError("source_invalid")
-    if db.scalar(select(Conversation.id).join(User).where(Conversation.id == context.conversation_id,
-            Conversation.user_id == context.user_id, Conversation.deleted_at.is_(None), User.deleted_at.is_(None))) is None:
         raise ValueError("source_invalid")
     if any(source.owner_id != context.user_id for source in envelope.evidence):
         raise ValueError("source_invalid")
