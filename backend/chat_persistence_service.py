@@ -217,6 +217,11 @@ def _wait_for_existing_request(
             if record.request_hash != request_hash:
                 raise RequestIdConflictError
             if record.status == "completed" and record.response is not None:
+                from agent.daily_revision_service import unbound_derived_allowed
+                # Stored chat responses do not identify the Daily revision they used.
+                if db.scalar(select(Conversation.id).where(Conversation.id==record.conversation_id,
+                        unbound_derived_allowed(Conversation.user_id))) is None:
+                    raise RequestIdConflictError
                 return ChatPersistenceStart(
                     context=ChatPersistenceContext(
                         user_id=authenticated_user_id,

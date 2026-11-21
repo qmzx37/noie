@@ -87,6 +87,9 @@ def _pair(db, owner, goal_id, daily_id, *, lock=False):
     for model, ident, fields in ((DreamGoal, goal_id, ('statement', 'kind')),
                                 (DailyLifeEvent, daily_id, ('summary', 'category'))):
         query = select(model).where(model.id == ident, model.user_id == owner).execution_options(populate_existing=True)
+        if model is DailyLifeEvent:
+            from agent.daily_revision_service import unchanged_daily
+            query=query.where(unchanged_daily())
         row = db.scalar(query.with_for_update() if lock else query)
         if row is None:
             raise GoalDailyLinkError('evidence_unavailable')

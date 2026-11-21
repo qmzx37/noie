@@ -18,3 +18,7 @@ class DailyLifeEventResponse(BaseModel):
     metadata: dict[str, Any] = Field(validation_alias="metadata_")
     created_at: datetime
     updated_at: datetime
+    revision_id: UUID | None = None
+    revision_sequence: int = 0
+    revision_digest: str | None = None
+    revision_state: str = 'active'

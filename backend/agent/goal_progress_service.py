@@ -51,7 +51,11 @@ def identity(owner, request):
 
 
 def _record(db, owner, model, ident):
-    row = db.scalar(select(model).where(model.id==ident,model.user_id==owner).execution_options(populate_existing=True))
+    query=select(model).where(model.id==ident,model.user_id==owner).execution_options(populate_existing=True)
+    if model is DailyLifeEvent:
+        from agent.daily_revision_service import unchanged_daily
+        query=query.where(unchanged_daily())
+    row = db.scalar(query)
     if row is None: raise GoalProgressError('evidence_unavailable')
     if row.message_id is not None:
         message=db.get(Message,row.message_id)

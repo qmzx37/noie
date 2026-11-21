@@ -41,7 +41,8 @@ class Cases(previous.Cases):
     def setUp(self):
         super().setUp()
         import database
-        database.Base.metadata.create_all(self.engine,tables=[DreamGoal.__table__,DailyLifeEvent.__table__])
+        from models import DailyLifeEventRevision
+        database.Base.metadata.create_all(self.engine,tables=[DreamGoal.__table__,DailyLifeEvent.__table__,DailyLifeEventRevision.__table__])
         for module in (goal,daily):self.stack.enter_context(patch.object(module,'SessionLocal',self.factory))
 
     def fingerprint(self):

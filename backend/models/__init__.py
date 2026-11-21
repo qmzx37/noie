@@ -15,6 +15,7 @@ from models.auth_identity import AuthIdentity
 from models.chat_request import ChatRequestRecord
 from models.conversation import Conversation
 from models.daily_life_event import DailyLifeEvent
+from models.daily_life_event_revision import DailyLifeEventRevision
 from models.dream_goal import DreamGoal
 from models.goal_daily_link import GoalDailyLink
 from models.goal_progress_spec import GoalProgressSpec
@@ -52,6 +53,7 @@ __all__ = [
     "ChatRequestRecord",
     "Conversation",
     "DailyLifeEvent",
+    "DailyLifeEventRevision",
     "DreamGoal",
     "GoalDailyLink",
     "GoalProgressSpec", "GoalProgressEvent",

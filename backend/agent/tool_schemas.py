@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from agent.schemas import ActionMode, AgentType
 from agent.emotion_schemas import EmotionRecordArguments
 from agent.daily_life_schemas import DailyTraceArguments
+from agent.daily_revision_schemas import DailyRevisionArguments
 from agent.dream_goal_schemas import DreamGoalArguments
 from agent.schedule_schemas import CreateScheduleArguments, UpdateScheduleArguments, CancelScheduleArguments, validate_schedule_action
 from agent.schedule_recurrence_schemas import CreateSeriesArguments, UpdateSeriesArguments, CancelSeriesArguments
@@ -53,10 +54,13 @@ class GatewayAction(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     requires_confirmation: bool
     execution_order: int = Field(ge=1)
-    arguments: ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
+    arguments: DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
 
     @model_validator(mode='after')
     def validate_progress_arguments(self):
+        if self.intent == 'revise_daily_life_event' or isinstance(self.arguments,DailyRevisionArguments):
+            if (self.type,self.intent,self.mode,self.requires_confirmation)!=('daily_life','revise_daily_life_event','execute',True) or not isinstance(self.arguments,DailyRevisionArguments):
+                raise ValueError('Explicit confirmed Daily revision required')
         if self.intent == 'update_dream_progress' or isinstance(self.arguments,ProgressArguments):
             if (self.type,self.intent,self.mode,self.requires_confirmation)!=('dream_goal','update_dream_progress','execute',True) or not isinstance(self.arguments,ProgressArguments):
                 raise ValueError('Explicit progress operation required')
@@ -157,7 +161,7 @@ class ToolExecutionPlan(BaseModel):
     implemented: bool
     can_execute: bool = False
     policy_messages: list[str] = Field(default_factory=list)
-    arguments: ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
+    arguments: DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
 
     @model_validator(mode="after")
     def validate_schedule_arguments(self):

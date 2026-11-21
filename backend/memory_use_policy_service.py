@@ -79,9 +79,10 @@ def chat_purpose(text):
 
 
 def use_predicate(purpose=None):
+    from agent.daily_revision_service import unchanged_memory
     bits = purpose_bits(purpose)
-    return or_(Memory.effective_use_deny_mask.op("&")(bits) == 0,
-               Memory.use_policy_rules["approved_views"][str(bits)]["valid"].as_boolean() == True)
+    return and_(unchanged_memory(),or_(Memory.effective_use_deny_mask.op("&")(bits) == 0,
+               Memory.use_policy_rules["approved_views"][str(bits)]["valid"].as_boolean() == True))
 
 
 def _mask(row):
@@ -248,6 +249,7 @@ def register(row, view, purpose=None):
 
 
 def validate_grants(db, user_id, grants):
+    from agent.daily_revision_service import unchanged_memory
     if len(grants) > MAX_EVIDENCE_READ_ITEMS:
         raise MemoryUseDenied("memory_use_budget")
     ids = {UUID(item["memory_id"]) for item in grants}
@@ -255,7 +257,7 @@ def validate_grants(db, user_id, grants):
         return
     rows = {row.id: row for row in db.scalars(select(Memory).join(User).where(Memory.id.in_(ids),
         Memory.user_id == user_id, User.deleted_at.is_(None), Memory.deleted_at.is_(None),
-        Memory.status == "active", owned_memory_evidence()).execution_options(populate_existing=True))}
+        Memory.status == "active", owned_memory_evidence(),unchanged_memory()).execution_options(populate_existing=True))}
     all_anchors={row.id:[a for r in row.use_policy_rules.get("explicit_rules",[]) for a in r.get("anchors",[])] for row in rows.values()}
     source_ids={UUID(a["message_id"]) for anchors in all_anchors.values() for a in anchors}
     source_rows={}
@@ -341,11 +343,14 @@ def validate_sidecar(db, user_id, sidecar, *, request_id=None, response_hash=Non
 
 
 def _policy_fingerprint(db,user_id):
+    from agent.daily_revision_service import epoch_count
     rows=db.execute(select(Memory.id,Memory.use_policy_revision).where(Memory.user_id==user_id,
         Memory.effective_use_deny_mask!=0).order_by(Memory.id).limit(MAX_EVIDENCE_READ_ITEMS+1)).all()
     if len(rows)>MAX_EVIDENCE_READ_ITEMS:
         raise MemoryUseDenied("memory_use_budget")
-    return digest([tuple(r) for r in rows])
+    revisions=db.scalar(select(epoch_count(user_id)))
+    legacy=[tuple(r) for r in rows]
+    return digest(dict(memories=legacy,daily_revision_count=revisions)) if revisions else digest(legacy)
 
 
 def reject_unbound_reuse(db,user_id,material):
@@ -353,7 +358,11 @@ def reject_unbound_reuse(db,user_id,material):
         raise MemoryUseDenied("memory_use_legacy_material_unbound")
 
 
-def source_view(db,user_id,source,purpose=None,*,track=True,_rows=None):
+def source_view(db,user_id,source,purpose=None,*,track=True,_rows=None,_daily_checked=False):
+    if purpose!='PERSONALIZATION_MAINTENANCE' and not _daily_checked:
+        from agent.daily_revision_service import unchanged_source
+        if not db.scalar(select(unchanged_source(user_id,source.id))):
+            raise MemoryUseDenied('daily_source_superseded')
     bits=purpose_bits(purpose)
     rows=_rows if _rows is not None else list(db.scalars(select(Memory).join(MemoryEvidence).where(MemoryEvidence.message_id==source.id,
         Memory.user_id==user_id,Memory.effective_use_deny_mask.op("&")(bits)!=0)
@@ -395,13 +404,18 @@ def source_views(db,user_id,sources,purpose=None,*,track=True):
     sources={source.id:source for source in sources}
     if len(sources)>MAX_EVIDENCE_READ_ITEMS:raise MemoryUseDenied("memory_use_budget")
     if not sources:return {}
+    if purpose!='PERSONALIZATION_MAINTENANCE':
+        from agent.daily_revision_service import unchanged_source
+        changed=db.scalar(select(Message.id).where(Message.id.in_(sources),
+            ~unchanged_source(user_id,Message.id)).limit(1))
+        if changed is not None:raise MemoryUseDenied('daily_source_superseded')
     rows=db.execute(select(MemoryEvidence.message_id,Memory).join(Memory,Memory.id==MemoryEvidence.memory_id)
         .where(MemoryEvidence.message_id.in_(sources),Memory.user_id==user_id,
                Memory.effective_use_deny_mask.op("&")(bits)!=0).limit(MAX_EVIDENCE_READ_ITEMS+1)).all()
     if len(rows)>MAX_EVIDENCE_READ_ITEMS:raise MemoryUseDenied("memory_use_budget")
     grouped={mid:[] for mid in sources}
     for mid,row in rows:grouped[mid].append(row)
-    return {mid:source_view(db,user_id,source,bits,track=track,_rows=grouped[mid]) for mid,source in sources.items()}
+    return {mid:source_view(db,user_id,source,purpose,track=track,_rows=grouped[mid],_daily_checked=True) for mid,source in sources.items()}
 
 
 def validate_source_grants(db,user_id,grants):
@@ -531,6 +545,10 @@ def canonical_source_predicate(model, user_id, reference_time, purpose="RECOMMEN
     }
     if model not in specs:
         raise MemoryUseDenied("canonical_source_type_unknown")
+    daily_current=True
+    if model is DailyLifeEvent:
+        from agent.daily_revision_service import unchanged_daily
+        daily_current=unchanged_daily()
     if reference_time is None or reference_time.utcoffset() is None:
         raise MemoryUseDenied("canonical_source_time_unknown")
     action_type, intent = specs[model]
@@ -550,7 +568,7 @@ def canonical_source_predicate(model, user_id, reference_time, purpose="RECOMMEN
         AgentAction.action_type == action_type, AgentAction.intent == intent,
         AgentAction.tool_name == intent, AgentAction.mode == "record",
         AgentAction.status == "completed", AgentAction.requires_confirmation.is_(False),
-        AgentAction.confirmation_status == "not_required", ~restricted).correlate(model).exists()
+        AgentAction.confirmation_status == "not_required", ~restricted,daily_current).correlate(model).exists()
 
 
 def authorized_canonical_records(db, user_id, rows, model, reference_time, purpose="RECOMMENDATION"):

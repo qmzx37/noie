@@ -153,9 +153,14 @@ def _action_values(data: PersistActionPlanRequest, plan) -> dict:
 def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_capability=None, _chat_binding=None, _chat_lease=None,
                        _schedule_preview=None, _schedule_preview_capability=None,
                        _goal_daily_preview=None, _goal_daily_capability=None,
-                       _goal_progress_preview=None, _goal_progress_capability=None) -> list[AgentAction]:
+                       _goal_progress_preview=None, _goal_progress_capability=None, _daily_principal=None) -> list[AgentAction]:
     """한 Orchestrator 결과의 계획들을 한 transaction으로 저장하거나 재사용합니다."""
 
+    from agent import daily_revision_service as revisions
+    if any(p.tool_name==revisions.TOOL for p in data.plans):
+        if len(data.plans)!=1:raise ActionValidationError('single_daily_revision_required')
+        try:revisions.clean(db);revisions.require_principal(_daily_principal,data.user_id)
+        except ValueError as error:raise ActionConflictError(str(error)) from None
     try:
         daily_source = _validate_owner_context(db, data)
         from chat_request_lifecycle import guard_request, managed
@@ -178,6 +183,9 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
         saved: list[AgentAction] = []
         for plan in sorted(data.plans, key=lambda item: item.execution_order):
             values = _action_values(data, plan)
+            if plan.tool_name==revisions.TOOL:
+                try:revisions.bind_values(db,values,_daily_principal)
+                except (ValueError,TypeError,KeyError):raise ActionConflictError('daily_revision_review_required') from None
             if plan.tool_name == 'record_daily_trace':
                 from agent.daily_write_admission import REGISTRATION_KEY, registration_binding
                 try:
@@ -283,6 +291,11 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
                     validate_plan_reuse(db, row, values)
                 except (ValueError, TypeError, KeyError):
                     raise ActionConflictError('goal_daily_request_binding_changed') from None
+            elif plan.tool_name==revisions.TOOL or row.tool_name==revisions.TOOL:
+                if (plan.tool_name!=row.tool_name or row.arguments!=values['arguments'] or row.user_id!=data.user_id
+                        or row.message_id!=data.message_id or row.conversation_id!=data.conversation_id
+                        or row.metadata_.get(revisions.KEY)!=values['metadata'].get(revisions.KEY)):
+                    raise ActionConflictError('daily_revision_request_changed')
             elif is_declared_record(plan) or is_declared_record(row):
                 try:
                     validate_declared_plan_reuse(row, values)
@@ -318,6 +331,8 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
         db.commit()
         for row in saved:
             db.refresh(row)
+            if row.tool_name==revisions.TOOL and row.status=='pending_confirmation':
+                row._daily_revision_review=revisions.preview(row)
             if row.tool_name == 'record_daily_trace' and row.requires_confirmation and daily_source is not None:
                 # Response-only review text; never duplicate the source in persisted metadata.
                 row._daily_review_source=daily_source.content
@@ -331,11 +346,14 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
 
 
 def get_action(db: Session, action_id: UUID, user_id: UUID) -> AgentAction:
+    from agent.daily_revision_service import public_action_predicate
     try:
         row = db.scalar(
             select(AgentAction).where(
                 AgentAction.action_id == action_id,
                 AgentAction.user_id == user_id,
+                # Revised creator payloads are not current facts; operation receipts are redacted by the DTO.
+                or_(AgentAction.tool_name=='revise_daily_life_event',public_action_predicate()),
             )
         )
         if row is None:
@@ -353,6 +371,7 @@ def get_action(db: Session, action_id: UUID, user_id: UUID) -> AgentAction:
 
 
 def list_user_actions(db: Session, user_id: UUID) -> list[AgentAction]:
+    from agent.daily_revision_service import public_action_predicate
     try:
         active_user = db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None)))
         if active_user is None:
@@ -361,7 +380,8 @@ def list_user_actions(db: Session, user_id: UUID) -> list[AgentAction]:
         return list(
             db.scalars(
                 select(AgentAction)
-                .where(AgentAction.user_id == user_id, public_chat_action())
+                .where(AgentAction.user_id == user_id, public_chat_action(),
+                    public_action_predicate())
                 .order_by(AgentAction.created_at.desc(), AgentAction.execution_order.asc())
             ).all()
         )
@@ -379,6 +399,10 @@ def _transition_confirmation(
     reject: bool,
     principal=None,
 ) -> AgentAction:
+    if db.new or db.dirty or db.deleted:
+        with db.no_autoflush:
+            tool=db.scalar(select(AgentAction.tool_name).where(AgentAction.action_id==action_id,AgentAction.user_id==data.user_id))
+        if tool=='revise_daily_life_event':raise ActionConflictError('daily_revision_clean_session_required')
     try:
         # 승인/거절도 User -> Action 순서를 지켜 purge와 잠금 순서가 뒤집히지 않습니다.
         require_active_account_for_write(db, data.user_id)
@@ -396,6 +420,13 @@ def _transition_confirmation(
         if row.status != "pending_confirmation" or row.confirmation_status != "pending":
             raise ActionConflictError("현재 상태에서는 승인 또는 거절할 수 없습니다.")
         daily_confirmation = row.tool_name == 'record_daily_trace'
+        revision_confirmation = row.tool_name == 'revise_daily_life_event'
+        if revision_confirmation:
+            from agent import daily_revision_service as revisions
+            try:
+                revisions.require_principal(principal,row.user_id)
+                if not reject:revisions.confirm(db,row,principal,data.preview_digest)
+            except (ValueError,TypeError,KeyError):raise ActionConflictError('daily_revision_review_required') from None
         if daily_confirmation:
             if principal is None or principal.user_id != row.user_id:
                 raise ActionConfirmationError('authenticated_daily_confirmation_required')
@@ -447,7 +478,7 @@ def _transition_confirmation(
                 from agent.schedule_preview_service import validate_bound_preview
                 try:validate_bound_preview(db,row)
                 except ValueError:raise ActionConflictError('schedule_preview_stale_or_invalid') from None
-            elif data.preview_digest is not None and not is_link_operation(row) and not progress.is_progress(row) and not daily_confirmation:
+            elif data.preview_digest is not None and not is_link_operation(row) and not progress.is_progress(row) and not daily_confirmation and not revision_confirmation:
                 raise ActionConfirmationError('Action has no bound schedule preview')
 
         from agent.goal_daily_link_service import is_link_operation, validate_operation

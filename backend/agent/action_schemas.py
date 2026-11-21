@@ -43,9 +43,14 @@ class AgentActionResponse(BaseModel):
     @model_validator(mode='before')
     @classmethod
     def daily_review(cls,value):
+        if getattr(value,'tool_name',None)=='revise_daily_life_event':
+            fields={key:getattr(value,key) for key in cls.model_fields if key not in ('daily_confirmation','daily_revision_review')}
+            fields['arguments']=None
+            fields['daily_revision_review']=getattr(value,'_daily_revision_review',None)
+            return fields
         if getattr(value,'tool_name',None)=='record_daily_trace' and getattr(value,'requires_confirmation',False):
             from agent.daily_write_admission import confirmation_preview
-            fields={key:getattr(value,key) for key in cls.model_fields if key!='daily_confirmation'}
+            fields={key:getattr(value,key) for key in cls.model_fields if key not in ('daily_confirmation','daily_revision_review')}
             try:
                 fields['daily_confirmation']=confirmation_preview(value)
                 if hasattr(value,'_daily_review_source'):
@@ -55,6 +60,7 @@ class AgentActionResponse(BaseModel):
         return value
 
     daily_confirmation: dict[str, Any] | None = None
+    daily_revision_review: dict[str, Any] | None = None
 
     id: UUID
     user_id: UUID

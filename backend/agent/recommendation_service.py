@@ -30,6 +30,7 @@ def _same_uuid(column, value):
 
 
 def _published_chat_recommendation():
+    from agent.daily_revision_service import unbound_derived_allowed
     action = aliased(AgentAction)
     committed_action = select(action.id).where(action.id == Recommendation.agent_action_id,
         action.user_id == Recommendation.user_id, action.status == "completed", action.mode == "suggest",
@@ -42,12 +43,13 @@ def _published_chat_recommendation():
         or_(Message.user_id.is_(None), Message.user_id == Recommendation.user_id),
         _same_uuid(Message.id, Recommendation.metadata_["assistant_message_id"].as_string()),
         _same_uuid(Recommendation.id, Message.metadata_["recommendation_id"].as_string())).correlate(Recommendation)
-    return and_(Recommendation.metadata_["delivery"].as_string() == "adopted_not_executed",
+    return and_(unbound_derived_allowed(Recommendation.user_id), Recommendation.metadata_["delivery"].as_string() == "adopted_not_executed",
         Recommendation.metadata_["chat_delivery"]["decision"]["status"].as_string() == "ADOPTED",
         committed_action.exists(), assistant.exists())
 
 
 def _visible_recommendation():
+    from agent.daily_revision_service import unbound_derived_allowed
     delivery = Recommendation.metadata_["delivery"].as_string()
     action_marked = select(AgentAction.id).where(AgentAction.id == Recommendation.agent_action_id,
         or_(AgentAction.metadata_["chat_delivery"].as_string().is_not(None),
@@ -55,18 +57,20 @@ def _visible_recommendation():
     legacy = and_(Recommendation.metadata_["chat_delivery"].as_string().is_(None),
         Recommendation.metadata_["chat_recovery"].as_string().is_(None), ~action_marked,
         or_(delivery.is_(None), delivery == "proposed_not_executed"))
-    return or_(legacy, _published_chat_recommendation())
+    return and_(unbound_derived_allowed(Recommendation.user_id),or_(legacy, _published_chat_recommendation()))
 
 
 def public_chat_action():
+    from agent.daily_revision_service import unbound_derived_allowed
     linked = select(Recommendation.id).where(Recommendation.agent_action_id == AgentAction.id).correlate(AgentAction)
     marked = or_(AgentAction.metadata_["chat_delivery"].as_string().is_not(None),
         AgentAction.metadata_["chat_recovery"].as_string().is_not(None),
         linked.where(or_(Recommendation.metadata_["chat_delivery"].as_string().is_not(None),
             Recommendation.metadata_["chat_recovery"].as_string().is_not(None),
             Recommendation.metadata_["delivery"].as_string().not_in(["proposed_not_executed"]))).exists())
-    return or_(~marked,
-        linked.where(_published_chat_recommendation()).exists())
+    return and_(or_(AgentAction.tool_name!='suggest_recommendation',AgentAction.tool_name.is_(None),
+                    unbound_derived_allowed(AgentAction.user_id)),
+                or_(~marked,linked.where(_published_chat_recommendation()).exists()))
 
 
 def require_public_chat_action(db, action):

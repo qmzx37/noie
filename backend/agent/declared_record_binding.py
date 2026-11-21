@@ -50,7 +50,11 @@ def validate_declared_record(db, action, *, item=None, completed=False):
         if message is None or (action.conversation_id is not None and message.conversation_id != action.conversation_id):
             raise ValueError('declared_message_binding_invalid')
     if item is None:
-        item = db.scalar(select(spec[2]).where(spec[2].agent_action_id == action.id))
+        query=select(spec[2]).where(spec[2].agent_action_id == action.id)
+        if action.tool_name=='record_daily_trace' and completed:
+            from agent.daily_revision_service import unchanged_daily
+            query=query.where(unchanged_daily())
+        item = db.scalar(query)
     if (item is None or (item.user_id, item.conversation_id, item.message_id, item.agent_action_id) !=
             (action.user_id, action.conversation_id, action.message_id, action.id)
             or any(getattr(item, field) != value for field, value in arguments.model_dump().items())):

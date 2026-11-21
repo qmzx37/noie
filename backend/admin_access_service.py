@@ -297,7 +297,9 @@ def read_owner_records(db, user_id, record_type, limit=50, offset=0):
     if record_type not in OWNER_RECORDS:
         raise AdminAccessError(404)
     model, response = OWNER_RECORDS[record_type]
-    rows = db.scalars(select(model).where(model.user_id == user_id)
+    from agent.daily_revision_service import unchanged_daily
+    current = unchanged_daily() if model is DailyLifeEvent else True
+    rows = db.scalars(select(model).where(model.user_id == user_id,current)
         .order_by(model.created_at.desc(), model.id.desc()).limit(min(max(limit, 1), 100)).offset(offset)
         .execution_options(populate_existing=True)).all()
     # legacy의 잘못된 FK 조합으로 타 사용자 근거/작업 ID까지 노출하지 않도록 재검사합니다.

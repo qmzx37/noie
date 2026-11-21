@@ -1,0 +1,109 @@
+Daily Life: minimal persistent corrections and withdrawals
+========================================================
+Parent: 42f7ce5b558e44889e3a21ee0e741359ec1e12fa
+Includes the existing registration seal, sensitive consent and plan-cancel fixes.
+Scope: backend Daily revisions, RAM/ASGI verification only; not Daily/C completion.
+
+Storage and contracts
+---------------------
+New table: daily_life_event_revisions. No existing column, UNIQUE, data conversion
+or backfill is added. Migration 20261121_0033 follows 20261119_0032.
+The immutable base Daily row keeps its creator Action/Receipt and original text.
+Each correction stores only its new summary/category; withdrawal stores neither.
+History uses owner+Daily+Action, a sequence, predecessor, expected projection digest
+and server timestamp. It does not copy source message bodies into revision metadata.
+Existing owner/id UNIQUEs on Daily and Action support composite ownership FKs.
+Unique Action, (Daily,sequence), first revision and predecessor-successor indexes
+protect retries and forks. The owner/Daily/predecessor FK is NO ACTION, deferred,
+so the existing single-transaction owner purge can remove an entire chain.
+No database trigger or universal audit framework was introduced.
+
+Flow using existing Action routes
+--------------------------------
+1. Authenticated owner reads /daily-life-events/{id} for revision_id/digest.
+2. Gateway creates revise_daily_life_event (daily_life / execute / confirmation).
+   Arguments: Daily ID, correct|withdraw, expected_revision_id, expected_digest,
+   and (correct only) summary/category. Only one revision plan per registration.
+3. Existing /agent/actions/plan validates the clean Session, owner and fresh
+   sources, persists a server binding, and returns daily_revision_review.
+   Same-ID registration never silently rebinds the target, content or sources.
+4. Existing /confirm requires matching confirmation_id and preview_digest.
+   The review expires after the existing 15-minute confirmation window.
+5. Existing /execute acquires the existing lease; the executor locks the Daily
+   target, validates the source/policy binding and appends one revision atomically.
+   Action finalize remains a separate existing transaction, not part of domain COMMIT.
+6. Owner GET/list return only the latest permitted projection. Withdrawal is
+   omitted/404. Reads do not flush, rollback or overwrite caller ORM edits.
+   Rejecting an Action is not withdrawal; canceling a plan is not correction.
+
+The existing Principal/Action routes are reused; no new public endpoint is added.
+Confirmation does not convert a plan, inference or third-party event into fact.
+Sensitive corrected text still requires a source and exact explicit approval.
+An old completed receipt returns only a revision ID/sequence, not current content.
+Explicit retry after domain success/finalize loss reuses that immutable receipt,
+including after a later correction or withdrawal; it never appends or resurrects.
+An uncommitted expired review cannot write. Restoring a withdrawn fact is not defined.
+
+Privacy and integration
+-----------------------
+Old creator caches/history and legacy admin Daily views cannot expose a revised
+base row as current fact. Historical revision arguments are redacted in Action DTOs.
+Revision source grants accumulate; deletion/restriction/content changes fail closed.
+Both original and revision-source messages and linked Memory are suppressed from
+legacy analysis/recommendation input. Maintenance-only validation may still inspect
+the owned source to enforce these restrictions; it is not a model-use permission.
+The legacy-history policy fingerprint changes when owner revisions change.
+No Goal quantity, reported state, link or Schedule is automatically modified.
+Existing Goal reads report evaluation_blocked/needs_review for changed Daily evidence.
+
+Important availability limitations
+---------------------------------
+Legacy Recommendation and stored chat responses lack Daily revision provenance.
+After any owner revision, those unbound derived responses are conservatively
+unavailable, even if unrelated or created later; no current provenance is fabricated.
+Latest corrected Daily remains readable, but legacy raw-Daily consumers, including
+Goal target selection and admin raw views, exclude it. Revision-aware regeneration
+and a separately reviewed new Goal approval are not implemented in this change.
+Original raw chat storage is historical, not a current-fact or model-use grant.
+Restricted/unavailable sources also prevent new revisions rather than enabling an
+unapproved alternate consent path. No past-summary/history API or new UI was added.
+Daily has no performed_on/quantity fields; this change edits summary/category only.
+It does not repurpose Goal Progress quantities or created_at as a business date.
+
+Migration and verification
+--------------------------
+0033 must be applied in a separately authorized environment before running this
+code against an existing DB. There is no missing-table fallback to stale records.
+Tests applied the real 0033 upgrade in RAM on the existing ORM test fixture;
+they did not run the full PostgreSQL migration chain. FK checks stay enabled.
+Offline PostgreSQL DDL compilation matches the model; timestamp comparison restores
+the declaration only because the existing RAM fixture installs SQLiteUTC adapters.
+Downgrade refuses populated history: dropping it would resurrect base facts and
+invalidate receipts. Empty-table downgrade still requires coordinated code rollback.
+No actual PostgreSQL upgrade/downgrade, row-lock race, uncertain COMMIT or deployment
+was executed. RAM ordered competing requests prove CAS rejection, not PG concurrency.
+
+Reusable checks (existing dependencies, unique NEW output directory each time):
+python -I -B backend/evals/c_daily_life/revision_tests.py --output <NEW-DIR>
+Existing RAM/ASGI source-use, seal, sensitive-consent, read, B/C and GP24 tests
+were selected for affected boundaries. Local plan-cancel helper tests remain separate.
+No real HTTP server, browser, mobile runtime, Docker, paid API or external DB is used.
+
+Evidence location and counts
+----------------------------
+C:/Users/qmzx3/AppData/Local/Temp/noie-c-daily-revisions-20261121-1/
+REPORT.txt and EVIDENCE.json identify original failures, selected final executions,
+source/result SHA256s, performance and preservation observations.
+Final new cases: focused-final-v3, 26 PASS / 0 FAIL / 0 ERROR.
+Related cases: 46 PASS in seven separate selected executions, not one 72-PASS run.
+Repeated/intermediate executions and old 39/51/GP24/Native evidence are not additive.
+AST and in-memory compile: 365 backend Python files, no product imports.
+Normal SQL counts: registration 6, initial execute 38, duplicate 8, detail/list 5.
+Corrected detail uses 7 statements (two fresh source/policy checks); read DML is 0.
+Single-run timings include SQL compilation/JIT noise and are not performance SLAs.
+
+Remaining: revision-aware derived-output provenance, approved actual PG migration/
+constraints/concurrency verification, and actual confirmation/re-entry UI binding.
+Daily overall PARTIAL. Existing scoped GP24 PASS is preserved.
+Frozen7 NOT_RUN / N12 HOLD / B-7 iPhone HOLD / Release BLOCKED.
+No push, merge, deployment, operation-data access or implicit approval is permitted.

@@ -58,7 +58,9 @@ def record_daily_trace_executor(
                 agent_action_id=action.id, summary=arguments.summary, category=arguments.category,
                 source="orchestrator", metadata={"extractor_version": "daily-life-v1", "pipeline": "orchestrator-record-daily-trace", "record_kind": "daily_life_event"},
             ).on_conflict_do_nothing(index_elements=[DailyLifeEvent.agent_action_id]).returning(DailyLifeEvent.id))
-            event = db.get(DailyLifeEvent, inserted_id) if inserted_id else db.scalar(select(DailyLifeEvent).where(DailyLifeEvent.agent_action_id == action.id))
+            from agent.daily_revision_service import unchanged_daily
+            event = db.get(DailyLifeEvent, inserted_id) if inserted_id else db.scalar(select(DailyLifeEvent).where(
+                DailyLifeEvent.agent_action_id == action.id,unchanged_daily()))
             if event is None:
                 raise RecordDailyTraceError
             try:

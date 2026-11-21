@@ -110,6 +110,15 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
             )
             if action is None:
                 raise ExecutorNotFoundError
+            if action.tool_name=='revise_daily_life_event':
+                from agent import daily_revision_service as revisions
+                try:
+                    revisions.require_principal(_daily_principal,user_id)
+                    committed=False
+                    if action.status in ('failed','processing'):
+                        committed=db.scalar(select(revisions.Revision.id).where(revisions.Revision.agent_action_id==action.id)) is not None
+                    revisions.action_binding(action,fresh=action.status!='completed' and not committed)
+                except (ValueError,TypeError,KeyError):raise ExecutorConflictError('daily_revision_review_required') from None
 
             if action.tool_name == 'record_daily_trace':
                 if action.requires_confirmation and (_daily_principal is None or _daily_principal.user_id != user_id):
@@ -155,6 +164,9 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
                         validate_history(db, action)
                     except (ValueError, TypeError, KeyError):
                         raise ExecutorConflictError('completed_goal_daily_binding_invalid') from None
+                elif action.tool_name=='revise_daily_life_event':
+                    try:revisions.receipt(db,action)
+                    except (ValueError,TypeError,KeyError):raise ExecutorConflictError('daily_revision_receipt_invalid') from None
                 elif is_declared_record(action):
                     try:
                         validate_declared_record(db, action, completed=True)

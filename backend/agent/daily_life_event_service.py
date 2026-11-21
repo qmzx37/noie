@@ -40,15 +40,17 @@ def get_daily_life_event(db: Session, event_id: UUID, user_id: UUID) -> DailyLif
         with db.no_autoflush:
             if db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None))) is None:
                 raise DailyLifeEventNotFoundError
-            values = db.execute(_snapshot_select(DailyLifeEvent).where(
+            from agent.daily_revision_service import select_projection,unpack,projection,DailyRevisionError
+            values = db.execute(select_projection().where(
                 DailyLifeEvent.id == event_id, DailyLifeEvent.user_id == user_id,
             )).mappings().first()
             if values is None:
                 raise DailyLifeEventNotFoundError
-            event = DailyLifeEvent(**dict(values))
+            event,revision,actor = unpack(values)
             if not _readable_record(db, event, user_id):
                 raise DailyLifeEventNotFoundError
-            return event
+            try:return projection(db,event,revision,actor)
+            except (ValueError,TypeError,KeyError):raise DailyLifeEventNotFoundError from None
     except DailyLifeEventNotFoundError: raise
     except SQLAlchemyError as error: raise DailyLifeEventDatabaseError from error
 
@@ -58,10 +60,16 @@ def list_daily_life_events(db: Session, user_id: UUID, limit: int) -> list[Daily
         with db.no_autoflush:
             if db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None))) is None:
                 raise DailyLifeEventNotFoundError
-            values = db.execute(_snapshot_select(DailyLifeEvent).where(DailyLifeEvent.user_id == user_id)
+            from agent.daily_revision_service import select_projection,unpack,projection
+            values = db.execute(select_projection().where(DailyLifeEvent.user_id == user_id)
                 .order_by(DailyLifeEvent.created_at.desc(), DailyLifeEvent.id.desc()).limit(limit)).mappings().all()
-            events = [DailyLifeEvent(**dict(row)) for row in values]
+            events = [unpack(row) for row in values]
             # Keep the bounded candidate window; never repair or expand it to expose rejected rows.
-            return [event for event in events if _readable_record(db, event, user_id)]
+            result=[]
+            for event,revision,actor in events:
+                if _readable_record(db,event,user_id):
+                    try:result.append(projection(db,event,revision,actor))
+                    except (ValueError,TypeError,KeyError):pass
+            return result
     except DailyLifeEventNotFoundError: raise
     except SQLAlchemyError as error: raise DailyLifeEventDatabaseError from error

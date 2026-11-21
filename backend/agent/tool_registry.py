@@ -21,6 +21,7 @@ class ToolDefinition:
 # planning_supported는 v0.1 계획 계약 준비 여부, implemented는 실제 executor 존재 여부입니다.
 # 구현된 Record/Schedule Tool과 미래 planning Tool을 각각 명시적으로 구분합니다.
 TOOL_REGISTRY: tuple[ToolDefinition, ...] = (
+    ToolDefinition('revise_daily_life_event','daily_life',('revise_daily_life_event',),('execute',),True,True,True),
     ToolDefinition('link_goal_daily', 'dream_goal', ('link_goal_daily',), ('execute',), True, True, True),
     ToolDefinition('unlink_goal_daily', 'dream_goal', ('unlink_goal_daily',), ('execute',), True, True, True),
     ToolDefinition("record_emotion", "emotion", ("record_emotion", "record_emotion_event"), ("record",), False, True, True),
