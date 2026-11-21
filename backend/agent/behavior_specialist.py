@@ -31,6 +31,7 @@ _CLAUSE = re.compile(
     + "(?:" + "|".join(f"(?P<{status}>{form})" for status, form in _FORMS.items()) + r")(?=$|[\s,])"
 )
 _SEPARATOR = re.compile(r"(?:\s*,\s*|\s+그리고\s+|\s+)")
+_FORMATTED_QUOTE = re.compile(r"(?m)^[ \t]*(?:`{3,}|~{3,}|>)")
 
 
 class BehaviorSpecialist(SpecialistAgent):
@@ -46,7 +47,8 @@ class BehaviorSpecialist(SpecialistAgent):
         if not automatic_memory_allowed(context.current_utterance):
             return BehaviorAnalysis(source_message_id=context.source_message_id, reason="privacy_restricted")
         # 여러 줄 인용의 내부 문장을 사용자 자신의 보고로 승격하지 않습니다.
-        if any(mark in context.current_utterance for mark in ('"', "'", "“", "”", "‘", "’")):
+        if (any(mark in context.current_utterance for mark in ('"', "'", "“", "”", "‘", "’"))
+                or _FORMATTED_QUOTE.search(context.current_utterance)):
             return BehaviorAnalysis(source_message_id=context.source_message_id, reason="no_explicit_behavior")
 
         observations = []

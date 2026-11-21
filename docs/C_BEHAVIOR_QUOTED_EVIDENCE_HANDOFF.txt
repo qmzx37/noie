@@ -1,0 +1,47 @@
+NOIE Behavior - quoted example boundary
+
+Parent product: 3e2da7933f82e7b43a092220d6096fd353126486.
+This parent already includes 2a3700d7268b13e0658f95c7ed4aef05a19bbd54.
+No branch merge or Daily/Goal/GP24 product change is required.
+
+Existing contract: Behavior v0.1 interprets explicit user self-reports only.
+Quoted text is not the user's performed activity. The module remains read-only;
+there is no Behavior write Tool, Action execution, or Activity Recorder to enable.
+
+Defect: per-sentence parsing skipped Markdown fence/quote marker lines but then
+interpreted their inner/lazy continuation line as performed. The owned GET and
+recommendation read adapter both returned that false self-report.
+
+Minimal product change: behavior_specialist.py adds a bounded-input formatted
+quote detector (backtick/tilde fences and line-leading Markdown blockquotes).
+The existing whole-input quoted-text abstention runs before sentence parsing.
+Output stays no_explicit_behavior with an empty observation list. Existing
+privacy_restricted precedence, six statuses, evidence, limits, and registry stay.
+This deliberately abstains for mixed genuine/quoted content, as the earlier
+whole-input quotation rule already did. It is not a general Markdown parser.
+
+Reusable focused tests:
+backend/evals/c_goal_progress/behavior_quote_tests.py.
+Use the existing isolated local Python environment and --output <new-path>.
+--before is only for reproducing against the unmodified parent product; it is
+not a way to bypass the current guard. Do not reuse an existing result directory.
+RAM SQLite, actual Behavior FastAPI router via in-process ASGI, and read adapter
+are exercised. Existing MemoryLoop/security audit hook are reused without edits.
+No listening HTTP socket, browser, Docker, PostgreSQL, or model call is started.
+
+External evidence:
+C:\Users\qmzx3\AppData\Local\Temp\noie-c-behavior-quoted-evidence-20261121-1
+before-1: 4 FAIL plus one passing performance/control observation.
+after-1: 8 new focused checks and 7 existing regressions PASS.
+purpose-regression: 5 actual source-policy/ownership and 6 status regressions PASS.
+Different runs are not a single-run total; old 27 PASS is not added.
+Service and ASGI SQL: 3 -> 3 per measured read on the same synthetic fixture.
+See external REPORT.txt/EVIDENCE.json for timing samples and source hashes.
+
+Behavior overall remains PARTIAL: restricted grammar, no real model quality or
+physical action verification, and no new Activity Recorder policy is introduced.
+Future work should use only existing contracts; this fix does not authorize
+automatic execution, a new storage engine, or broad C integration.
+Daily HTTP/Web PASS and prior GP24 limited PASS are retained.
+Daily overall PARTIAL / Native HOLD / Frozen7 NOT_RUN / N12 HOLD /
+B-7 iPhone HOLD / Release BLOCKED. No deployment.
