@@ -229,6 +229,9 @@ def _validate_sealed_delivery(db, context, row, action, *, response=None, now=No
             or sha256(envelope.response["reply"].encode("utf-8")).hexdigest() != envelope.reply_sha256
             or (response is not None and encoded(jsonable_encoder(response)) != encoded(envelope.response))):
         raise ValueError("binding_changed")
+    from lv4_production_service import validate_suggest_reply
+    validate_suggest_reply(envelope.response["reply"], binding["arguments"], envelope.reply_source,
+        relationship_bound=binding.get("relationship_source_bound") is True, decision=binding.get("decision"))
     # One current read binds source content and active ownership atomically.
     original = db.scalar(select(Message).join(Conversation, Conversation.id == Message.conversation_id)
         .join(User, User.id == Conversation.user_id).where(Message.id == context.user_message_id,

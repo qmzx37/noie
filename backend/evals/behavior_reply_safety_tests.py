@@ -85,7 +85,7 @@ def build_cases(subject):
             with self.factory() as db:
                 return list(db.scalars(select(model)))
 
-        def send(self, text='오늘 운동했어. 운동할까 개발할까?', *, candidate='개발해볼까요?', request_id=None, during_model=None):
+        def send(self, text='오늘 운동했어. 운동할까 개발할까?', *, candidate='개발해볼까요?', request_id=None, during_model=None, prepare=None):
             request_id = request_id or uuid4()
             view = dict(primary_axis=dict(like='Mid', dislike='Low'), emotion_axis={a: 'Low' for a in 'FADJCGTR'}, state_summary='합성 상태')
             analysis = dict(input=text, user_view=view, admin_view=dict(primary_axis=dict(like=.4, dislike=.1), emotion_axis={a: .1 for a in 'FADJCGTR'}), source='rule_based')
@@ -114,7 +114,8 @@ def build_cases(subject):
                 stack.enter_context(patch.object(main, 'retrieve_relevant_memories_safe', return_value=[]))
                 stack.enter_context(patch.object(main, 'analyze_text', return_value=(analysis, 'rule_based')))
                 stack.enter_context(patch.object(main, 'generate_chat_reply_with_openai', return_value='현재 보고 내용을 확인했어요.'))
-                stack.enter_context(patch.object(main, 'prepare_chat_recommendation', return_value=(None, None)))
+                stack.enter_context(patch.object(main, 'prepare_chat_recommendation',
+                    side_effect=prepare, return_value=(None, None)))
                 stack.enter_context(patch.object(main, 'begin_chat_request', side_effect=begin))
                 stack.enter_context(patch.object(main, 'schedule_shadow', wraps=schedule_shadow))
                 stack.enter_context(patch.object(production, '_make_bridge', side_effect=bridge))

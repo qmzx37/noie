@@ -151,6 +151,10 @@ def verify_completed_sealed_chat(db, context, assistant, response, *, _daily_epo
             or action.arguments != binding.get("arguments")
             or RecommendationArguments.model_validate(row, from_attributes=True).model_dump(mode="json") != binding.get("arguments")):
         raise ValueError("completed_recommendation_effect_changed")
+    if "chat_recovery" not in action.metadata_ and row.metadata_.get("chat_recovery_sha256") is None:
+        from lv4_production_service import validate_suggest_reply
+        validate_suggest_reply(response.get("reply"), binding["arguments"], binding.get("reply_source"),
+            relationship_bound=binding.get("relationship_source_bound") is True, decision=binding.get("decision"))
     if "chat_recovery" in action.metadata_ or row.metadata_.get("chat_recovery_sha256") is not None:
         from agent.chat_recommendation_binding import _validate_sealed_delivery
         _validate_sealed_delivery(db, context, row, action, response=response)
@@ -211,6 +215,9 @@ def verify_chat_receipt(db, context, reply, source, receipt, *, lock=True, check
             or action.arguments != binding.get("arguments")
             or RecommendationArguments.model_validate(row, from_attributes=True).model_dump(mode="json") != binding.get("arguments")):
         raise ValueError("recommendation_delivery_unverified")
+    from lv4_production_service import validate_suggest_reply
+    validate_suggest_reply(reply, binding["arguments"], source,
+        relationship_bound=binding.get("relationship_source_bound") is True, decision=binding.get("decision"))
     return row, action
 
 

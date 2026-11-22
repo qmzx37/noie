@@ -306,6 +306,84 @@ def _claims_execution(text):
     return bool(_EXECUTION_CLAIM.search(text))
 
 
+def _behavior_suggest_operation(text):
+    """완료 표현을 추측하지 않고, 기존 행동 이름과 닫힌 비확정 제안 형식만 허용합니다."""
+    from agent.behavior_schemas import BehaviorContext
+    from agent.behavior_specialist import BehaviorSpecialist
+
+    value = " ".join(text.split())
+    if value in {"쉬어볼까요?", "잠시 쉬어볼까요?", "잠깐 쉬어볼까요?"}:
+        return True
+    # 임의의 절/원문을 문장 안에 삽입하지 않습니다. 전체 문장을 검사합니다.
+    endings = (
+        "해볼까요?",
+        " 실행 여부를 확인해볼까요?",
+        "을 완료하지 않았어요. 먼저 확인해볼까요?",
+        "을 실행하지 않았어요. 직접 선택할 수 있어요.",
+    )
+    for ending in endings:
+        if not value.endswith(ending):
+            continue
+        name = value[:-len(ending)].strip()
+        if ending == "해볼까요?":
+            for prefix in ("먼저 ", "가볍게 ", "짧게 "):
+                name = name.removeprefix(prefix)
+            duration = re.fullmatch(r"[1-9][0-9]*(?:분|시간) (.+)", name)
+            if duration:
+                name = duration[1]
+        # 기존 파서가 전체를 단일 행동 이름으로 인식해야 합니다. 인용/복수 절은 거부합니다.
+        analysis = BehaviorSpecialist().analyze(BehaviorContext(current_utterance=name + "할까?"))
+        if (len(analysis.behaviors) == 1 and analysis.behaviors[0].status == "candidate"
+                and name in {analysis.behaviors[0].action,
+                    analysis.behaviors[0].action + "을", analysis.behaviors[0].action + "를"}
+                and analysis.behaviors[0].evidence.summary == name + "할까"):
+            return True
+    return False
+
+
+def _suggest_reason_supported(reason):
+    """기존 서버 설명의 고정 필드만 읽습니다. 자연어 완료 여부를 분류하지 않습니다."""
+    if reason == "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.":
+        return True
+    fixed = {
+        "현재 개발 목표에 연결된 기존 후보입니다", "현재 공부 목표에 연결된 기존 후보입니다",
+        "현재 과제 목표에 연결된 기존 후보입니다", "과거 선호보다 이번에 명시한 선택을 우선했습니다",
+        "현재 사용이 허용된 선호 근거만 참고했습니다",
+    }
+    for sentence in reason.removesuffix(".").split(". "):
+        if sentence in fixed or re.fullmatch(r"확인된 [0-9]+(?:\.[0-9]+)?분 시간 범위 안에 드는 후보를 골랐습니다", sentence):
+            continue
+        loads = sentence.removeprefix("전달된 상태 근거의 ").removesuffix("을 함께 고려했습니다")
+        if (sentence == "전달된 상태 근거의 " + loads + "을 함께 고려했습니다"
+                and set(loads.split("·")) <= {"신체 부담", "인지 부담", "집중 관련 제약", "정서 부담"}):
+            continue
+        return False
+    return bool(reason)
+
+
+def validate_suggest_reply(reply, arguments, source, *, relationship_bound=False, decision=None):
+    """현재 Receipt를 재사용하되 추천 저장을 활동 완료의 권한으로 확대하지 않습니다."""
+    if source != "lv4" and not (source == "lv3" and isinstance(decision, dict)
+            and decision.get("lv4_status") == "TECHNICAL_FAILURE"):
+        # 기존 Lv3/일반 채팅의 별도 계약을 이 승인된 Lv4 Suggest 규격으로 바꾸지 않습니다.
+        return
+    if relationship_bound:
+        # 관계 후보는 기존 독립적인 구조화/출처 검증을 그대로 사용합니다.
+        return
+    args = RecommendationArguments.model_validate(arguments)
+    operations = [args.primary_action] + ([args.alternative_action] if args.alternative_action else [])
+    if not all(_behavior_suggest_operation(value) for value in operations) or not _suggest_reason_supported(args.rationale):
+        raise ValueError("suggest_reply_authority_unavailable")
+    if source == "lv4":
+        expected = "\n".join([args.rationale, *("- 선택 후보: " + value for value in operations)])
+    elif source == "lv3":
+        expected = "\n".join([*operations, args.rationale])
+    else:
+        raise ValueError("suggest_reply_authority_unavailable")
+    if reply != expected:
+        raise ValueError("suggest_reply_authority_unavailable")
+
+
 def _evidence_complete(result, checked):
     links = tuple(getattr(result, "evidence_read_links", ()))
     evidence = checked.recommendation_opinion.evidence
@@ -402,6 +480,10 @@ def _safe_lv3_fallback(context, candidate):
         return False
     try:
         candidate = RecommendationArguments.model_validate(candidate.model_dump())
+        # Lv3 재시도도 자유 텍스트를 완료 근거로 채택하는 우회 경로가 될 수 없습니다.
+        if not all(_behavior_suggest_operation(value) for value in
+                (candidate.primary_action, *([candidate.alternative_action] if candidate.alternative_action else []))):
+            return False
         if any(_claims_execution(value) for value in
                 (candidate.primary_action, candidate.alternative_action or "", candidate.rationale)):
             return False
@@ -462,6 +544,25 @@ def project_lv4_decision(result, text):
             return deferred_lv4_decision()
         from agent.lv4.relationship_advice import public_clarification
         reply = public_clarification(opinion.conclusion) if relationship_inputs and opinion.result_status == "NEEDS_INPUT" else opinion.conclusion
+        if not relationship_inputs:
+            # 모델의 자유 질문/결론을 완료 권한으로 사용하지 않습니다.
+            safe = {
+                "현재 말씀하신 결정을 존중하며 추가 행동을 제안하지 않습니다.",
+                "추가 추천 없이 현재 선택권을 유지합니다.",
+                "비교하고 있는 두 선택지가 무엇인가요?",
+                "기존 행동 후보를 지지할 근거를 확인해볼까요?",
+                "현재 질문에 연결된 추천 근거를 확인해볼까요?",
+                "충돌한 근거를 확인한 뒤 기존 후보를 다시 비교해볼까요?",
+                "현재 원하시는 선택과 기존 후보의 충돌을 먼저 확인해볼까요?",
+                "현재 의사에 맞는 비강제 후보로 원래 제안을 다시 검토해볼까요?",
+                "기존 후보의 준비·이동·일정 시각 근거를 먼저 확인해볼까요?",
+                "미래 성과를 보장할 근거는 없어 해당 추천은 보류합니다.",
+                "어떤 선택을 조정할지 필요한 의견을 확인해볼까요?",
+                "현재 목표와 시간·상태 제약에 맞는 기존 후보나 소요 시간을 확인해볼까요?",
+                "어느 분에게 연락할지 말씀해 주실래요?",
+            }
+            if reply not in safe:
+                return deferred_lv4_decision()
         if _claims_execution(reply):
             return deferred_lv4_decision()
         return Lv4ProductionDecision(opinion.result_status, reply, confidence=opinion.confidence,
@@ -472,6 +573,8 @@ def project_lv4_decision(result, text):
            for item in opinion.suggested_actions):
         return deferred_lv4_decision()
     summaries = [item.summary.removeprefix("선택 후보: ") for item in opinion.suggested_actions]
+    if not relationship_inputs and not all(_behavior_suggest_operation(summary) for summary in summaries):
+        return deferred_lv4_decision()
     neutral_projection = False
     if relationship_inputs and semantic_selection is None:
         from agent.lv4.relationship_advice import public_operation, public_clarification, project_neutral_operations, neutral_protocol_preserved
@@ -520,6 +623,12 @@ def project_lv4_decision(result, text):
             'draft':'초안 작성만 제안하며 메시지를 보내지는 않아요.',
             'deferred_review':'조건이 확인된 뒤 연락 여부를 다시 판단하는 제안이며, 지금 발송하지 않아요.'}
         reason = ' '.join(dict.fromkeys(reasons[choice.kind] for choice in choices))
+        neutral_projection = True
+    if not relationship_inputs:
+        # Suggest Receipt는 추천 저장만 증명합니다. 모델 결론/과거 수행 문구를 복제하지 않습니다.
+        reason = (reviewed_reason[1] if complete and reviewed_reason is not None
+            and reviewed_reason[0] == _decision_fingerprint(checked, text) else
+            "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.")
         neutral_projection = True
     try:
         arguments = RecommendationArguments(primary_action=summaries[0], alternative_action=summaries[1] if len(summaries) == 2 else None,

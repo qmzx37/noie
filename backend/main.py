@@ -1661,7 +1661,10 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
         except Exception:
             final_decision = deferred_lv4_decision("TECHNICAL_FAILURE")
         if final_decision.status == "TECHNICAL_FAILURE" and final_decision.fallback_approved:
-            args = prepared.arguments
+            # 재검토된 Suggest 후보만 표시하며, 자유 근거 문장을 수행 완료 주장으로 복제하지 않습니다.
+            args = prepared.arguments.model_copy(update={"rationale":
+                "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다."})
+            final_arguments = args
             reply = "\n".join(part for part in (args.primary_action, args.alternative_action, args.rationale) if part)
             reply_source = "lv3"
             decision_audit = dict(status="ADOPTED", source="lv3", lv4_status="TECHNICAL_FAILURE",
