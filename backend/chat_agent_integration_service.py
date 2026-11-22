@@ -179,6 +179,10 @@ def stage_final_chat_recommendation(context, arguments, reply, source, decision,
     """Existing Suggest execution, with publication deferred to assistant commit."""
     from agent.recommendation_service import ChatRecommendationReceipt, CHAT_DELIVERY_CAPABILITY
     arguments = RecommendationArguments.model_validate(arguments.model_dump())
+    from lv4_production_service import validate_suggest_reply
+    validate_suggest_reply(reply, arguments, source, decision=decision,
+        relationship_bound=source == 'lv4' and evidence_complete
+            and any(link.domain == 'relationship' for link in evidence_links))
     message, owner, conversation = _load_user_message(context.user_message_id, expected_user_id=context.user_id)
     if conversation != context.conversation_id:
         raise ValueError("recommendation_source_changed")

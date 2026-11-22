@@ -365,6 +365,9 @@ def get_action(db: Session, action_id: UUID, user_id: UUID) -> AgentAction:
         from agent.recommendation_service import require_public_chat_action
         try:
             require_public_chat_action(db, row)
+            if row.tool_name == 'suggest_recommendation':
+                from agent.recommendation_service import require_suggest_read_authority
+                require_suggest_read_authority(row.arguments, row.metadata_)
         except ValueError:
             raise ActionNotFoundError from None
         return row
@@ -381,7 +384,7 @@ def list_user_actions(db: Session, user_id: UUID) -> list[AgentAction]:
         if active_user is None:
             raise ActionNotFoundError
         from agent.recommendation_service import public_chat_action
-        return list(
+        rows = list(
             db.scalars(
                 select(AgentAction)
                 .where(AgentAction.user_id == user_id, public_chat_action(),
@@ -389,6 +392,14 @@ def list_user_actions(db: Session, user_id: UUID) -> list[AgentAction]:
                 .order_by(AgentAction.created_at.desc(), AgentAction.execution_order.asc())
             ).all()
         )
+        from agent.recommendation_service import require_suggest_read_authority
+        visible = []
+        for row in rows:
+            if row.tool_name == 'suggest_recommendation':
+                try:require_suggest_read_authority(row.arguments, row.metadata_)
+                except ValueError:continue
+            visible.append(row)
+        return visible
     except ActionNotFoundError:
         raise
     except SQLAlchemyError as error:

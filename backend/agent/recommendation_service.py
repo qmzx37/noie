@@ -287,11 +287,20 @@ def list_recommendations(db: Session, user_id: UUID, limit: int) -> list[Recomme
         raise RecommendationDatabaseError from error
 
 
+def require_suggest_read_authority(arguments, metadata):
+    from lv4_production_service import validate_suggest_arguments
+    binding = metadata.get('chat_delivery', {}) if isinstance(metadata, dict) else {}
+    validate_suggest_arguments(arguments,
+        relationship_bound=isinstance(binding, dict) and binding.get('reply_source') == 'lv4'
+            and binding.get('relationship_source_bound') is True)
+
+
 def _require_daily_result(db,item):
     from memory_use_policy_service import SIDECAR_KEY,MemoryUseDenied
     from agent.daily_derived_binding import require_metadata
     try:
         if not isinstance(item.metadata_,dict):raise RecommendationNotFoundError
+        require_suggest_read_authority(RecommendationArguments.model_validate(item, from_attributes=True), item.metadata_)
         require_metadata(db,item.user_id,item.metadata_)
         authority=item.metadata_.get(SIDECAR_KEY)
         if isinstance(authority,dict) and 'daily' in authority:

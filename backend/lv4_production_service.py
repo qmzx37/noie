@@ -355,34 +355,8 @@ def _proposal_claim_text(text):
 
 
 def _future_suggest_operation(text):
-    """어휘 목록이 아닌 문장별 미래 제안 형식입니다. 전체 자연어 의미 검증은 아닙니다."""
-    text = _proposal_claim_text(text)
-    # 파일/버전의 내부 점은 문장 경계가 아닙니다. 완료문 뒤 무공백 제안도 분리합니다.
-    clauses = re.split(r"(?<![A-Za-z0-9_])\.|\.(?![A-Za-z0-9_])|[!?;。！？\n]+", text)
-    ending = r"(?:보(?:세요|는\s*것이\s*좋겠어요|면\s*좋겠어요|면\s*어떨까요)|볼까요|(?:하는|할)\s*것을\s*추천해요|세요)"
-    found = False
-    for clause in clauses:
-        clause = clause.strip()
-        if not clause:
-            continue
-        match = re.fullmatch(r"(?P<body>.+?)\s*" + ending, clause)
-        if match is None:
-            return False
-        body = match['body']
-        # 과거시제의 받침 ㅆ을 가진 절을 미래 어미만 덧붙여 사실로 통과시키지 않습니다.
-        # '있'은 현재/가능 조건에도 쓰이므로 과거 표시로 취급하지 않습니다.
-        for word in re.findall(r"[가-힣]+", body):
-            for index, ch in enumerate(word):
-                if ch != '있' and (ord(ch)-ord('가')) % 28 == 20 and word[index+1:] not in {"으면", "다면"}:
-                    return False
-        if (re.search(r"어요|아요|예요|습니다|니다|(?:이|으)(?:니|므로)|인\s*(?:만큼|것)|인데|이라서", body)
-                # 상태 전제는 제안 어미만으로 입증되지 않습니다. 상태 '조회' 목적어는 막지 않습니다.
-                or re.search(r"상태(?:로|에서|이니|라서)", body)
-                or re.search(r"(?<![\w.])(?:is|are|was|were|have|has|did)(?![\w.])", body, re.I)
-                or any(mark in body for mark in ('`', '"', "'", '“', '”', '‘', '’'))):
-            return False
-        found = True
-    return found
+    """안전 모드: 사실 전제를 검증할 수 없는 일반 자유문장은 자동 공개하지 않습니다."""
+    return False
 
 
 def _owned_report_reply(result, checked, text):
@@ -436,19 +410,28 @@ def _suggest_reason_supported(reason):
     return bool(reason)
 
 
-def validate_suggest_reply(reply, arguments, source, *, relationship_bound=False, decision=None):
-    """현재 Receipt를 재사용하되 추천 저장을 활동 완료의 권한으로 확대하지 않습니다."""
-    if source != "lv4" and not (source == "lv3" and isinstance(decision, dict)
-            and decision.get("lv4_status") == "TECHNICAL_FAILURE"):
-        # 기존 Lv3/일반 채팅의 별도 계약을 이 승인된 Lv4 Suggest 규격으로 바꾸지 않습니다.
-        return
-    if relationship_bound:
-        # 관계 후보는 기존 독립적인 구조화/출처 검증을 그대로 사용합니다.
-        return
+def validate_suggest_arguments(arguments, *, relationship_bound=False):
+    """게시와 추천 조회에 같은 공개 본문 정책을 적용합니다. 추가 DB 조회는 없습니다."""
     args = RecommendationArguments.model_validate(arguments)
+    if relationship_bound:
+        return args
     operations = [args.primary_action] + ([args.alternative_action] if args.alternative_action else [])
     if not all(_behavior_suggest_operation(value) for value in operations) or not _suggest_reason_supported(args.rationale):
         raise ValueError("suggest_reply_authority_unavailable")
+    return args
+
+
+def validate_suggest_reply(reply, arguments, source, *, relationship_bound=False, decision=None):
+    """현재 Receipt를 재사용하되 추천 저장을 활동 완료의 권한으로 확대하지 않습니다."""
+    args = validate_suggest_arguments(arguments, relationship_bound=relationship_bound)
+    if relationship_bound:
+        # 관계 후보는 기존 독립적인 구조화/출처 검증을 그대로 사용합니다.
+        return
+    operations = [args.primary_action] + ([args.alternative_action] if args.alternative_action else [])
+    if source != "lv4" and not (source == "lv3" and isinstance(decision, dict)
+            and decision.get("lv4_status") == "TECHNICAL_FAILURE"):
+        # 이전 origin도 본문 공개 권한은 검사하되 응답 envelope를 소급 변환하지 않습니다.
+        return
     if source == "lv4":
         expected = "\n".join([args.rationale, *("- 선택 후보: " + value for value in operations)])
     elif source == "lv3":

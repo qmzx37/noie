@@ -1675,6 +1675,19 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
             final_arguments = final_decision.recommendation
             decision_audit = final_decision.audit()
 
+    if final_arguments is not None:
+        from lv4_production_service import validate_suggest_reply
+        try:
+            validate_suggest_reply(reply, final_arguments, reply_source, decision=decision_audit,
+                relationship_bound=reply_source == 'lv4' and getattr(final_decision, 'evidence_complete', False)
+                    and any(link.domain == 'relationship' for link in getattr(final_decision, 'evidence_links', ())))
+        except ValueError:
+            # 미검증 후보 대신 기존 중립 보류를 반환하고 추천 저장도 하지 않습니다.
+            final_decision = deferred_lv4_decision()
+            reply, reply_source = final_decision.reply, 'lv4'
+            final_arguments = None
+            decision_audit = final_decision.audit()
+
     response = {
         "reply": reply,
         "state_summary": state_summary,
