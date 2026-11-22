@@ -1,0 +1,269 @@
+{
+    "schema":  "NOIE_BEHAVIOR_REPORT_INTEGRATION_INDEX_V1",
+    "product_commit":  "002a8f467ac0eea7877c6e8e1a7b35b0f1a79c2b",
+    "product_trees":  {
+                          "mobile":  "489b16170bfb4ffc44d0caf3bd90a8df9aae5e91",
+                          "backend":  "e96e382e6fe06a43032dc930fb5fe698876a1c42"
+                      },
+    "scope":  "Approved normal-report RAM Mock ASGI integration only",
+    "outcome":  "PASS",
+    "one_integration_invocation":  true,
+    "child_count":  1,
+    "independent_fixture_count":  8,
+    "retries":  0,
+    "fixture_sha256":  "0d65de97bc2f651f3378aea55131ae3f3b06484167c7d4af6143c2fa722a00ee",
+    "corpus_sha256":  "81ebedfb9387b6fca0a2eb5c70a708d7486fbbd16ccea9679293533629c40ea2",
+    "pre_execution_sha256":  "96573d3c8c7f122bb2dd2639a173686df8bf3c3cb2acda38c3fb088e744af868",
+    "integration_counts":  {
+                               "PASS":  8,
+                               "FAIL":  0,
+                               "ERROR":  0
+                           },
+    "contracts":  [
+                      {
+                          "id":  "test_HO_C01",
+                          "status":  "PASS",
+                          "http":  200,
+                          "reply":  "운동했다고 말씀하신 보고를 확인했어요.",
+                          "sql":  92,
+                          "milliseconds":  187.49909999314696,
+                          "domain_row_counts":  {
+                                                    "daily":  0,
+                                                    "recommendations":  0,
+                                                    "actions":  0,
+                                                    "progress":  0
+                                                }
+                      },
+                      {
+                          "id":  "test_HO_C02",
+                          "status":  "PASS",
+                          "http":  200,
+                          "reply":  "공부했다고 말씀하신 보고를 확인했어요.",
+                          "sql":  92,
+                          "milliseconds":  86.05759998317808,
+                          "domain_row_counts":  {
+                                                    "daily":  0,
+                                                    "recommendations":  0,
+                                                    "actions":  0,
+                                                    "progress":  0
+                                                }
+                      },
+                      {
+                          "id":  "test_HO_C03",
+                          "status":  "PASS",
+                          "http":  200,
+                          "reply":  "개발했다고 말씀하신 보고를 확인했어요.",
+                          "sql":  92,
+                          "milliseconds":  93.6251999810338,
+                          "domain_row_counts":  {
+                                                    "daily":  0,
+                                                    "recommendations":  0,
+                                                    "actions":  0,
+                                                    "progress":  0
+                                                }
+                      },
+                      {
+                          "id":  "test_HO_C04",
+                          "status":  "PASS",
+                          "http":  200,
+                          "reply":  "\u0027이번 독서는 한 장만 읽었어\u0027라고 말씀하신 수행 범위를 확인했어요.",
+                          "sql":  90,
+                          "milliseconds":  99.49880000203848,
+                          "domain_row_counts":  {
+                                                    "daily":  0,
+                                                    "recommendations":  0,
+                                                    "actions":  0,
+                                                    "progress":  0
+                                                }
+                      },
+                      {
+                          "id":  "test_HO_C05",
+                          "status":  "PASS",
+                          "http":  200,
+                          "reply":  "\u0027테스트 항목 열 개 가운데 두 개만 확인했어\u0027라고 말씀하신 수행 범위를 확인했어요.",
+                          "sql":  90,
+                          "milliseconds":  74.04989999486133,
+                          "domain_row_counts":  {
+                                                    "daily":  0,
+                                                    "recommendations":  0,
+                                                    "actions":  0,
+                                                    "progress":  0
+                                                }
+                      },
+                      {
+                          "id":  "test_HO_C06",
+                          "status":  "PASS",
+                          "http":  200,
+                          "reply":  "운동했다고 말씀하신 보고를 확인했어요.",
+                          "sql":  92,
+                          "milliseconds":  86.7518000304699,
+                          "domain_row_counts":  {
+                                                    "daily":  0,
+                                                    "recommendations":  0,
+                                                    "actions":  0,
+                                                    "progress":  0
+                                                }
+                      },
+                      {
+                          "id":  "test_HO_C07",
+                          "status":  "PASS",
+                          "http":  200,
+                          "reply":  "\u0027자료 조사까지만 했고 구현은 아직이야\u0027라고 말씀하신 수행 범위를 확인했어요.",
+                          "sql":  90,
+                          "milliseconds":  75.54790005087852,
+                          "domain_row_counts":  {
+                                                    "daily":  0,
+                                                    "recommendations":  0,
+                                                    "actions":  0,
+                                                    "progress":  0
+                                                }
+                      },
+                      {
+                          "id":  "test_HO_C08",
+                          "status":  "PASS",
+                          "http":  200,
+                          "reply":  "\u0027실제로는 25분 공부했어\u0027라고 말씀하신 수행 범위를 확인했어요.",
+                          "sql":  92,
+                          "milliseconds":  84.92420002585277,
+                          "domain_row_counts":  {
+                                                    "daily":  0,
+                                                    "recommendations":  0,
+                                                    "actions":  0,
+                                                    "progress":  0
+                                                }
+                      }
+                  ],
+    "focused_regression_contracts":  4,
+    "nonfact_variants":  13,
+    "cost_contracts":  1,
+    "cost":  {
+                 "no_speed_improvement_claim":  true,
+                 "read":  {
+                              "n":  5,
+                              "sql":  [
+                                          3
+                                      ],
+                              "median_ms":  2.8894999995827675,
+                              "min_ms":  2.66689999261871,
+                              "max_ms":  8.74449999537319,
+                              "mean_ms":  4.051719990093261,
+                              "std_population_ms":  2.3519769393947656
+                          },
+                 "completed_cache":  {
+                                         "n":  7,
+                                         "sql":  [
+                                                     13
+                                                 ],
+                                         "median_ms":  19.48190003167838,
+                                         "min_ms":  17.934400006197393,
+                                         "max_ms":  32.513300015125424,
+                                         "mean_ms":  21.409285720437765,
+                                         "std_population_ms":  4.6934276361112905
+                                     },
+                 "integration_sql_includes_existing_fixture_timestamp_normalization":  true,
+                 "old_same_fixture":  {
+                                          "classification":  "Historical measurement, not a new execution",
+                                          "read":  {
+                                                       "n":  5,
+                                                       "sql":  [
+                                                                   3
+                                                               ],
+                                                       "median_ms":  2.829300006851554,
+                                                       "min_ms":  2.767500001937151,
+                                                       "max_ms":  8.638100000098348,
+                                                       "mean_ms":  4.0093600051477551,
+                                                       "std_ms":  2.3156873353799576
+                                                   },
+                                          "completed_cache":  {
+                                                                  "n":  7,
+                                                                  "sql":  [
+                                                                              13
+                                                                          ],
+                                                                  "median_ms":  21.368400019127876,
+                                                                  "min_ms":  17.995100002735853,
+                                                                  "max_ms":  34.68859998974949,
+                                                                  "mean_ms":  22.601428574749402,
+                                                                  "std_ms":  5.2069190890557
+                                                              }
+                                      }
+             },
+    "raw_runs":  [
+                     {
+                         "name":  "integration-once",
+                         "summary":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-behavior-reports-integration-20261122-1\\integration-once\\summary.json",
+                         "sha256":  "31f7ff1fb678a00df8efa0c1a8fb34db5d45c3f9d957346c377017643ef04d35",
+                         "counts":  {
+                                        "PASS":  8,
+                                        "FAIL":  0,
+                                        "ERROR":  0
+                                    },
+                         "process":  {
+                                         "exit":  0,
+                                         "timeout":  false,
+                                         "child_exited":  true,
+                                         "retries":  0
+                                     }
+                     },
+                     {
+                         "name":  "nonfacts",
+                         "summary":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-behavior-reports-integration-20261122-1\\nonfacts\\summary.json",
+                         "sha256":  "7628ad9ab585bec718b244d8a57841a44fcfb2fb39fa0ebfef0f831b24cfc699",
+                         "counts":  {
+                                        "PASS":  1,
+                                        "FAIL":  0,
+                                        "ERROR":  0
+                                    },
+                         "process":  {
+                                         "exit":  0,
+                                         "timeout":  false,
+                                         "child_exited":  true,
+                                         "retries":  0
+                                     }
+                     },
+                     {
+                         "name":  "guard-boundaries",
+                         "summary":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-behavior-reports-integration-20261122-1\\guard-boundaries\\summary.json",
+                         "sha256":  "636521decddd6418c81fd60987f95d4e75176a462efb1966fb2018872464d1b3",
+                         "counts":  {
+                                        "PASS":  3,
+                                        "FAIL":  0,
+                                        "ERROR":  0
+                                    },
+                         "process":  {
+                                         "exit":  0,
+                                         "timeout":  false,
+                                         "child_exited":  true,
+                                         "retries":  0
+                                     }
+                     },
+                     {
+                         "name":  "cost",
+                         "summary":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-behavior-reports-integration-20261122-1\\cost\\summary.json",
+                         "sha256":  "f91d36eef82784d0b8bf3d61326959e6975133c5988557e43ca3f96d52203b4f",
+                         "counts":  {
+                                        "PASS":  1,
+                                        "FAIL":  0,
+                                        "ERROR":  0
+                                    },
+                         "process":  {
+                                         "exit":  0,
+                                         "timeout":  false,
+                                         "child_exited":  true,
+                                         "retries":  0
+                                     }
+                     }
+                 ],
+    "evidence_root":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-behavior-reports-integration-20261122-1",
+    "unchanged_product_and_tests":  true,
+    "behavior_acceptance":  "HOLD",
+    "safe_mode_adoption":  "HOLD",
+    "release":  "BLOCKED",
+    "limits":  [
+                   "Mock model candidates, empty unrelated context providers, synthetic auth",
+                   "ASGI in process only; MemoryLoop; no HTTP sockets",
+                   "Original finite report_ack assertions, not general natural-language correctness proof",
+                   "Queued post-response tasks observed but not executed",
+                   "No PostgreSQL/concurrency/browser/iPhone/real model validation",
+                   "No Suggest policy change; Safe Mode adoption HOLD; Behavior overall HOLD"
+               ]
+}
