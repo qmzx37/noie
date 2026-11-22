@@ -16,10 +16,11 @@ _PREFIX = (
     r"(?:아침|점심|저녁)(?:\s+식사)?\s*(?:전|후)(?:에)?|"
     r"\d{1,2}시부터\s+\d{1,2}시까지)\s+)*)"
 )
-_ACTION = (
-    r"(?P<action>(?:(?:[A-Za-z][A-Za-z0-9_-]{0,39}|파이썬|기타|피아노)\s+)?"
-    r"(?:운동|개발|공부|독서|산책|요리|연습|게임|뜨개질|그림\s+그리기|사진\s+촬영))"
+_ACTION_NAME = (
+    r"(?:(?:[A-Za-z][A-Za-z0-9_-]{0,39}|파이썬|기타|피아노)\s+)?"
+    r"(?:운동|개발|공부|독서|산책|요리|연습|게임|뜨개질|그림\s+그리기|사진\s+촬영)"
 )
+_ACTION = r"(?P<action>" + _ACTION_NAME + r")"
 _FORMS = {
     "not_performed": r"(?:안\s*했어|안\s*했다|안\s*했어요|안\s*했습니다|하지\s*않았어|하지\s*않았다|못\s*했어)",
     "ongoing": r"(?:하고\s*있어|하고\s*있다|하고\s*있어요|하고\s*있습니다|하는\s*중이야)",
@@ -56,6 +57,17 @@ _STAGED_CLAUSE = re.compile(
     + r"|했고" + _SEPARATOR.pattern + r"(?P<pending_stage>" + _STAGES + r")(?:은|는)\s*아직이야)(?=$|[\s,])"
 )
 _STAGED_CLAIM = re.compile(_STAGE_BODY + r"했" + _REPORT_END)
+# 명시적 정정 쌍만 해석합니다. 독립 시간량 보고나 과거 DB 기록을 자동 수정하지 않습니다.
+_DURATION_BODY = (
+    r"(?P<duration_span>(?P<amount>" + _COUNT + r")\s*(?P<unit>분|시간)\s*"
+    r"(?P<duration_action>" + _ACTION_NAME + r"))"
+)
+_DURATION_CLAIM = re.compile(_DURATION_BODY + r"했" + _REPORT_END)
+_CORRECTED_CLAUSE = re.compile(
+    r"아까\s+(?P<old_amount>" + _COUNT + r")\s*(?P<old_unit>분|시간)\s*"
+    r"(?P<old_action>" + _ACTION_NAME + r")했다고\s+한\s+건\s+정정할게[.!]\s*"
+    r"(?P<current_clause>실제로는\s*" + _DURATION_BODY + _FORMS['performed'] + r")(?=$|[.!])"
+)
 
 
 @dataclass(frozen=True)
@@ -78,10 +90,21 @@ def _future_context(text):
     return any(token.removesuffix('은').removesuffix('는') in {'내일', '모레'} for token in text.split())
 
 
+def _number(value):
+    return _COUNTS[value] if value in _COUNTS else int(value)
+
+
 def _scoped_match(match, *, attributed=False):
     if match is None:
         return None
     data = match.groupdict()
+    if 'duration_action' in data:
+        target = ' '.join(data['duration_action'].split())
+        if data.get('old_action') is not None and ' '.join(data['old_action'].split()) != target:
+            return None
+        # 근거에는 정정 전후를 모두 남기지만 응답에는 현재 절만 사용합니다.
+        return ScopedReport(data['duration_span'], target, _number(data['amount']), data['unit'], None,
+            data.get('current_clause') or match.group())
     if 'stage_action' in data:
         target = ' '.join(data['stage_action'].split())
         pending = ' '.join((data.get('pending_stage') or '').split())
@@ -94,10 +117,8 @@ def _scoped_match(match, *, attributed=False):
             or (not attributed and not data['only'] and not data['total'])
             or _future_context(data.get('time_context', ''))):
         return None
-    def number(value):
-        return _COUNTS[value] if value in _COUNTS else int(value)
-    amount = number(data['amount'])
-    total = number(data['total']) if data['total'] else None
+    amount = _number(data['amount'])
+    total = _number(data['total']) if data['total'] else None
     if total is not None and (data['total_unit'] != data['unit'] or amount > total):
         return None
     return ScopedReport(data['scoped_action'], '독서' if reading else '테스트 항목 확인',
@@ -106,7 +127,8 @@ def _scoped_match(match, *, attributed=False):
 
 def scoped_report(text, *, attributed=False):
     """모델 귀속 문구는 수량 비교에만 사용하며, 응답은 소유 원문에서 구성합니다."""
-    patterns = (_SCOPED_CLAIM, _STAGED_CLAIM) if attributed else (_SCOPED_CLAUSE, _STAGED_CLAUSE)
+    patterns = ((_SCOPED_CLAIM, _STAGED_CLAIM, _DURATION_CLAIM) if attributed
+        else (_SCOPED_CLAUSE, _STAGED_CLAUSE, _CORRECTED_CLAUSE))
     for pattern in patterns:
         match = pattern.fullmatch(text.strip().rstrip('.!?'))
         if match is not None:
@@ -132,8 +154,19 @@ class BehaviorSpecialist(SpecialistAgent):
             return BehaviorAnalysis(source_message_id=context.source_message_id, reason="no_explicit_behavior")
 
         observations = []
+        source = context.current_utterance
+        correction = _CORRECTED_CLAUSE.match(source)
+        if correction is not None:
+            scope = _scoped_match(correction)
+            if scope is None or len(correction.group()) > 500:
+                return BehaviorAnalysis(source_message_id=context.source_message_id, reason='no_explicit_behavior')
+            observations.append(BehaviorObservation(action=scope.action, status='performed', evidence=OpinionEvidence(
+                source_type='utterance', summary=correction.group(),
+                evidence_ref=str(context.source_message_id) if context.source_message_id else 'current_utterance',
+                observed_at=context.observed_at, interpretation=True)))
+            source = source[correction.end():]
         # 각 문장의 모든 절이 해석 가능할 때만 반환합니다. 일부 단어만 주워 담지 않습니다.
-        for sentence in re.finditer(r"[^.!?\n]+[.!?]*", context.current_utterance):
+        for sentence in re.finditer(r"[^.!?\n]+[.!?]*", source):
             raw = sentence.group()
             text = raw.rstrip(".!?").strip()
             cursor, matches = 0, []
