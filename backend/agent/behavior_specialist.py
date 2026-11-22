@@ -46,7 +46,16 @@ _SCOPED_BODY = (
     r"(?:(?P<read_past>었)|(?P<check_past>했))"
 )
 _SCOPED_CLAUSE = re.compile(_PREFIX + _SCOPED_BODY + r"(?:어|다|어요|습니다)(?=$|[\s,])")
-_SCOPED_CLAIM = re.compile(_SCOPED_BODY + r"다고\s*(?:말씀하셨어요|보고하셨어요)")
+_REPORT_END = r"다고\s*(?:말씀하셨어요|보고하셨어요)"
+_SCOPED_CLAIM = re.compile(_SCOPED_BODY + _REPORT_END)
+# 단계 한정은 수량이 아닙니다. '아직'은 별도 수행/미수행 사실로 확정하지 않습니다.
+_STAGES = r"(?:자료\s+조사|구현)"
+_STAGE_BODY = r"(?P<stage_span>(?P<stage_action>" + _STAGES + r")(?:까지만|만))\s*"
+_STAGED_CLAUSE = re.compile(
+    _PREFIX + _STAGE_BODY + r"(?:" + _FORMS['performed']
+    + r"|했고" + _SEPARATOR.pattern + r"(?P<pending_stage>" + _STAGES + r")(?:은|는)\s*아직이야)(?=$|[\s,])"
+)
+_STAGED_CLAIM = re.compile(_STAGE_BODY + r"했" + _REPORT_END)
 
 
 @dataclass(frozen=True)
@@ -55,8 +64,8 @@ class ScopedReport:
 
     action: str
     target: str
-    amount: int
-    unit: str
+    amount: int | None
+    unit: str | None
     total: int | None
     summary: str
 
@@ -73,6 +82,12 @@ def _scoped_match(match, *, attributed=False):
     if match is None:
         return None
     data = match.groupdict()
+    if 'stage_action' in data:
+        target = ' '.join(data['stage_action'].split())
+        pending = ' '.join((data.get('pending_stage') or '').split())
+        if target == pending or _future_context(data.get('time_context', '')):
+            return None
+        return ScopedReport(data['stage_span'], target, None, None, None, match.group())
     reading = data['verb'] == '읽'
     if (reading != bool(data['read_past']) or reading != (data['unit'] == '장')
             or (data['reading'] and not reading) or (data['checking'] and reading)
@@ -91,8 +106,12 @@ def _scoped_match(match, *, attributed=False):
 
 def scoped_report(text, *, attributed=False):
     """모델 귀속 문구는 수량 비교에만 사용하며, 응답은 소유 원문에서 구성합니다."""
-    pattern = _SCOPED_CLAIM if attributed else _SCOPED_CLAUSE
-    return _scoped_match(pattern.fullmatch(text.strip().rstrip('.!?')), attributed=attributed)
+    patterns = (_SCOPED_CLAIM, _STAGED_CLAIM) if attributed else (_SCOPED_CLAUSE, _STAGED_CLAUSE)
+    for pattern in patterns:
+        match = pattern.fullmatch(text.strip().rstrip('.!?'))
+        if match is not None:
+            return _scoped_match(match, attributed=attributed)
+    return None
 
 
 class BehaviorSpecialist(SpecialistAgent):
@@ -119,7 +138,7 @@ class BehaviorSpecialist(SpecialistAgent):
             text = raw.rstrip(".!?").strip()
             cursor, matches = 0, []
             while cursor < len(text):
-                match = _SCOPED_CLAUSE.match(text, cursor)
+                match = _SCOPED_CLAUSE.match(text, cursor) or _STAGED_CLAUSE.match(text, cursor)
                 if match is not None and _scoped_match(match) is None:
                     matches = []
                     break
@@ -163,7 +182,10 @@ class BehaviorSpecialist(SpecialistAgent):
                     evidence_ref=str(context.source_message_id) if context.source_message_id else "current_utterance",
                     observed_at=context.observed_at, interpretation=True,
                 )
-                action = match.group('scoped_action') if 'scoped_action' in match.groupdict() else match.group('action')
+                if 'stage_span' in match.groupdict():
+                    action = match.group('stage_span')
+                else:
+                    action = match.group('scoped_action') if 'scoped_action' in match.groupdict() else match.group('action')
                 observations.append(BehaviorObservation(action=action, status=status, evidence=evidence))
         return BehaviorAnalysis(
             source_message_id=context.source_message_id, behaviors=observations,
