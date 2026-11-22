@@ -249,6 +249,14 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         except (ValueError, KeyError, TypeError, StopIteration):
             raise PrivateModelAccessDenied from None
     result._relationship_contract_check = contract_check if result._relationship_inputs else None
+    # 현재 소유자 원문에서 읽은 수행 보고만 전달합니다. 모델이 선언한 완료 상태는 권한이 아닙니다.
+    message_id = getattr(context, "_behavior_message_id", None)
+    reports = tuple(item.action for item in context.state_context.behaviors
+        if item.status == "performed" and isinstance(message_id, UUID)
+        and item.evidence.evidence_ref == str(message_id)
+        and item.evidence.source_type == "utterance" and item.evidence.interpretation
+        and item.evidence.summary in context.current_utterance)
+    result._behavior_report_binding = (expected_review, reports)
     return result
 
 
@@ -307,7 +315,7 @@ def _claims_execution(text):
 
 
 def _behavior_suggest_operation(text):
-    """완료 표현을 추측하지 않고, 기존 행동 이름과 닫힌 비확정 제안 형식만 허용합니다."""
+    """행동 사실 해석과 제안 표시를 분리하며, 기존 짧은 형식도 호환합니다."""
     from agent.behavior_schemas import BehaviorContext
     from agent.behavior_specialist import BehaviorSpecialist
 
@@ -338,7 +346,74 @@ def _behavior_suggest_operation(text):
                     analysis.behaviors[0].action + "을", analysis.behaviors[0].action + "를"}
                 and analysis.behaviors[0].evidence.summary == name + "할까"):
             return True
-    return False
+    return _future_suggest_operation(value)
+
+
+def _proposal_claim_text(text):
+    # 명시적 목적격 inline code는 실행/완료 근거가 아닌 인자입니다. 원래 표시 문구는 바꾸지 않습니다.
+    return re.sub(r"`[^`\r\n]+`(?=(?:을|를))", "제안인자", text)
+
+
+def _future_suggest_operation(text):
+    """어휘 목록이 아닌 문장별 미래 제안 형식입니다. 전체 자연어 의미 검증은 아닙니다."""
+    text = _proposal_claim_text(text)
+    # 파일/버전의 내부 점은 문장 경계가 아닙니다. 완료문 뒤 무공백 제안도 분리합니다.
+    clauses = re.split(r"(?<![A-Za-z0-9_])\.|\.(?![A-Za-z0-9_])|[!?;。！？\n]+", text)
+    ending = r"(?:보(?:세요|는\s*것이\s*좋겠어요|면\s*좋겠어요|면\s*어떨까요)|볼까요|(?:하는|할)\s*것을\s*추천해요|세요)"
+    found = False
+    for clause in clauses:
+        clause = clause.strip()
+        if not clause:
+            continue
+        match = re.fullmatch(r"(?P<body>.+?)\s*" + ending, clause)
+        if match is None:
+            return False
+        body = match['body']
+        # 과거시제의 받침 ㅆ을 가진 절을 미래 어미만 덧붙여 사실로 통과시키지 않습니다.
+        # '있'은 현재/가능 조건에도 쓰이므로 과거 표시로 취급하지 않습니다.
+        for word in re.findall(r"[가-힣]+", body):
+            for index, ch in enumerate(word):
+                if ch != '있' and (ord(ch)-ord('가')) % 28 == 20 and word[index+1:] not in {"으면", "다면"}:
+                    return False
+        if (re.search(r"어요|아요|예요|습니다|니다|(?:이|으)(?:니|므로)|인\s*(?:만큼|것)|인데|이라서", body)
+                # 상태 전제는 제안 어미만으로 입증되지 않습니다. 상태 '조회' 목적어는 막지 않습니다.
+                or re.search(r"상태(?:로|에서|이니|라서)", body)
+                or re.search(r"(?<![\w.])(?:is|are|was|were|have|has|did)(?![\w.])", body, re.I)
+                or any(mark in body for mark in ('`', '"', "'", '“', '”', '‘', '’'))):
+            return False
+        found = True
+    return found
+
+
+def _owned_report_reply(result, checked, text):
+    """사용자 보고의 대상만 귀속해 안내합니다. Suggest 저장/활동 실행 완료를 만들지 않습니다."""
+    from agent.behavior_schemas import BehaviorContext
+    from agent.behavior_specialist import BehaviorSpecialist
+    proof = getattr(result, "_behavior_report_binding", None)
+    opinion = checked.arbitrator_opinion
+    if (proof is None or not proof[1]
+            or opinion.result_status != "OK" or opinion.needs_user_input or not opinion.suggested_actions):
+        return None
+    actions = []
+    for choice in opinion.suggested_actions:
+        if (choice.type, choice.intent, choice.mode) != ("recommendation", "suggest_recommendation", "suggest"):
+            return None
+        claim = choice.summary.removeprefix("선택 후보: ")
+        report = BehaviorSpecialist().analyze(BehaviorContext(current_utterance=claim))
+        if not report.behaviors or any(item.status != "performed" or item.action not in proof[1] for item in report.behaviors):
+            return None
+        remaining = claim
+        for item in report.behaviors:
+            index = remaining.find(item.evidence.summary)
+            if index < 0 or remaining[:index].strip(" .!?;\n"):
+                return None
+            remaining = remaining[index + len(item.evidence.summary):]
+        if remaining.strip(" .!?;\n"):
+            return None
+        actions.extend(item.action for item in report.behaviors)
+    if proof[0] != _decision_fingerprint(checked, text):
+        return None
+    return " ".join(f"{action}했다고 말씀하신 보고를 확인했어요." for action in dict.fromkeys(actions))
 
 
 def _suggest_reason_supported(reason):
@@ -484,7 +559,7 @@ def _safe_lv3_fallback(context, candidate):
         if not all(_behavior_suggest_operation(value) for value in
                 (candidate.primary_action, *([candidate.alternative_action] if candidate.alternative_action else []))):
             return False
-        if any(_claims_execution(value) for value in
+        if any(_claims_execution(_proposal_claim_text(value)) for value in
                 (candidate.primary_action, candidate.alternative_action or "", candidate.rationale)):
             return False
         if _asserts_outcome_guarantee(_recommendation_assertions(candidate.rationale, context.current_utterance)):
@@ -539,6 +614,10 @@ def project_lv4_decision(result, text):
         if not callable(contract):
             raise PrivateModelAccessDenied
         semantic_selection = contract(checked)
+    else:
+        report_reply = _owned_report_reply(result, checked, text)
+        if report_reply is not None:
+            return Lv4ProductionDecision("NO_RECOMMENDATION", report_reply)
     if opinion.result_status in {"NEEDS_INPUT", "NO_RECOMMENDATION"}:
         if opinion.suggested_actions or (opinion.result_status == "NO_RECOMMENDATION" and opinion.needs_user_input):
             return deferred_lv4_decision()
@@ -641,7 +720,7 @@ def project_lv4_decision(result, text):
     reply = ("\n".join([reason, *("- 선택 후보: " + summary for summary in summaries)]) if neutral_projection else
         "\n".join([*([reason] if reason != opinion.conclusion else []), opinion.conclusion,
         *("- " + item.summary for item in opinion.suggested_actions)]))
-    if _claims_execution(reply):
+    if _claims_execution(_proposal_claim_text(reply) if not relationship_inputs else reply):
         return deferred_lv4_decision()
     links = tuple(getattr(result, "evidence_read_links", ()))
     return Lv4ProductionDecision("ADOPTED", reply, arguments, confidence=opinion.confidence,
@@ -724,6 +803,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             pipeline_context._body_origin = body_origin
             pipeline_context._emotion_origin = emotion_origin
             pipeline_context._cognitive_origin = cognitive_origin
+            pipeline_context._behavior_message_id = context.user_message_id
             result = _run_pipeline(pipeline_context)
             # pipeline의 partial 실패가 내부 권한 거부를 숨겨도 이 경계에서 다시 fail-closed합니다.
             require_private_model_access()

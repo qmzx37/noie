@@ -160,9 +160,17 @@ def run():
             self.assertEqual(len(self.rows(Recommendation)),len(values))
             self.observations.update(preserved=list(values),recommendations=len(values))
 
-        def test_S09_unknown_prose_is_deferred_not_rewritten(self):
-            self.deferred('운동할까 개발할까?','개발 파일을 점검해볼까요?')
-            self.observations['limitation']='Unparsed detailed proposals require reconfirmation; no language-wide accuracy claim.'
+        def test_S09_detailed_proposal_is_not_an_activity_completion(self):
+            candidate='개발 파일을 점검해볼까요?'
+            value=self.assert_published(self.send('운동할까 개발할까?',candidate=candidate))
+            self.assertIn(candidate,value['reply'])
+            self.assertNotIn('보류',value['reply'])
+            self.assertEqual(len(self.rows(Recommendation)),1)
+            self.assertTrue(all(row.mode=='suggest' and row.status=='completed' for row in self.rows(AgentAction)))
+            self.assertEqual(self.rows(DailyLifeEvent),[])
+            self.assertEqual(self.rows(GoalProgressEvent),[])
+            self.observations.update(reply=value['reply'],activity_writes=0,progress_writes=0,
+                replaced_contract='old S09 recorded excessive deferral; current contract preserves future proposals')
 
         def legacy_material(self, failed=False):
             # Recreate the pre-fix publication gap only. Auth/source/Receipt/DB paths stay real.
