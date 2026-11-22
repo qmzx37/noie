@@ -11,6 +11,7 @@ from database import SessionLocal
 from memory_privacy import automatic_memory_allowed
 from agent.behavior_schemas import BehaviorAnalysis, BehaviorObservation, BehaviorStatus
 from agent.behavior_service import analyze_owned_behavior
+from agent.behavior_specialist import scoped_report
 from agent.recommendation_context import recommendation_needed
 from .schemas import OpinionEvidence, Score, ShortText
 
@@ -18,7 +19,7 @@ from .schemas import OpinionEvidence, Score, ShortText
 MAX_BEHAVIOR_CONTEXT = 4
 _UUID_TEXT = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
 _REPORT_FOLLOWUP_QUESTION = re.compile(
-    r"(?:(?:그럼|그|이제)\s*)?(?:(?:(?:다음|이후)(?:에는|엔|은|는|에)?|"
+    r"(?:(?:그럼|그|이제)\s*)?(?:(?:(?:다음|이후|뒤)(?:에는|엔|은|는|에)?|"
     r"남은\s*시간(?:에는|엔|은|는|에)?|지금(?:은|는|에)?)\s*)?"
     r"(?:뭘|무엇을|어떻게|뭐부터|무엇부터)\s*할까(?:요)?\?"
 )
@@ -35,7 +36,12 @@ class BehaviorRead(list[BehaviorObservation]):
 def _report_observations(owned, text):
     from agent.behavior_specialist import _SEPARATOR
     reports = tuple(item for item in owned if item.status == 'performed')
-    if not reports or any(other.action == item.action and other.status != 'performed' for item in reports for other in owned):
+    targets = [scope.target if (scope := scoped_report(item.evidence.summary)) is not None
+        and scope.action == item.action else item.action for item in owned]
+    if not reports or any(targets[i] == targets[j]
+            and (other.status != 'performed' or other.action != item.action)
+            for i, item in enumerate(owned) if item.status == 'performed'
+            for j, other in enumerate(owned)):
         return ()
     remaining = text
     for item in owned:
@@ -78,7 +84,8 @@ def project_behavior(
             return []
     # 현재 질문과 관련된 최대 4개입니다. Memory Top-K 설정과는 별개이며 history는 읽지 않습니다.
     owned = [item for item in checked.behaviors if not _UUID_TEXT.search(item.action)]
-    return ([item for item in owned if related_behavior(item.action, current_utterance)][:MAX_BEHAVIOR_CONTEXT]
+    return ([item for item in owned if scoped_report(item.evidence.summary) is None
+            and related_behavior(item.action, current_utterance)][:MAX_BEHAVIOR_CONTEXT]
         if related_only else owned)
 
 
@@ -94,7 +101,9 @@ def read_behavior(*, user_id: UUID, message_id: UUID, current_utterance: str) ->
             )
         owned = project_behavior(analysis, message_id=message_id, current_utterance=current_utterance, related_only=False)
         return BehaviorRead(
-            related=tuple(item for item in owned if related_behavior(item.action, current_utterance))[:MAX_BEHAVIOR_CONTEXT],
+            # 부분 범위를 잃은 performed 상태가 추천 선택용 전체 활동으로 쓰이지 않게 합니다.
+            related=tuple(item for item in owned if scoped_report(item.evidence.summary) is None
+                and related_behavior(item.action, current_utterance))[:MAX_BEHAVIOR_CONTEXT],
             performed_reports=_report_observations(owned, current_utterance))
     except Exception:
         # 인증을 대신하지 않습니다. production의 기존 활성 계정/모델 권한 재검사는 유지됩니다.

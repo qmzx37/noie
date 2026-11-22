@@ -251,12 +251,15 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     result._relationship_contract_check = contract_check if result._relationship_inputs else None
     # 현재 소유자 원문에서 읽은 수행 보고만 전달합니다. 모델이 선언한 완료 상태는 권한이 아닙니다.
     message_id = getattr(context, "_behavior_message_id", None)
-    reports = tuple(item.action for item in getattr(context, '_behavior_report_observations', context.state_context.behaviors)
+    reports = tuple(item for item in getattr(context, '_behavior_report_observations', context.state_context.behaviors)
         if item.status == "performed" and isinstance(message_id, UUID)
         and item.evidence.evidence_ref == str(message_id)
         and item.evidence.source_type == "utterance" and item.evidence.interpretation
         and item.evidence.summary in context.current_utterance)
-    result._behavior_report_binding = (expected_review, reports)
+    result._behavior_report_binding = (expected_review, tuple(item.action for item in reports))
+    from agent.behavior_specialist import scoped_report
+    result._behavior_scoped_reports = tuple(scope for item in reports
+        if (scope := scoped_report(item.evidence.summary)) is not None and scope.action == item.action)
     return result
 
 
@@ -362,19 +365,29 @@ def _future_suggest_operation(text):
 def _owned_report_reply(result, checked, text):
     """사용자 보고의 대상만 귀속해 안내합니다. Suggest 저장/활동 실행 완료를 만들지 않습니다."""
     from agent.behavior_schemas import BehaviorContext
-    from agent.behavior_specialist import BehaviorSpecialist
+    from agent.behavior_specialist import BehaviorSpecialist, scoped_report
     proof = getattr(result, "_behavior_report_binding", None)
     opinion = checked.arbitrator_opinion
     if (proof is None or not proof[1]
             or opinion.result_status != "OK" or opinion.needs_user_input or not opinion.suggested_actions):
         return None
-    actions = []
+    actions, scoped_replies = [], []
     for choice in opinion.suggested_actions:
         if (choice.type, choice.intent, choice.mode) != ("recommendation", "suggest_recommendation", "suggest"):
             return None
         claim = choice.summary.removeprefix("선택 후보: ")
+        scope = scoped_report(claim, attributed=True) or scoped_report(claim)
+        if scope is not None:
+            source = next((item for item in getattr(result, '_behavior_scoped_reports', ()) if item.key == scope.key), None)
+            if source is None:
+                return None
+            scoped_replies.append(f"'{source.summary}'라고 말씀하신 수행 범위를 확인했어요.")
+            continue
         report = BehaviorSpecialist().analyze(BehaviorContext(current_utterance=claim))
         if not report.behaviors or any(item.status != "performed" or item.action not in proof[1] for item in report.behaviors):
+            return None
+        # 지원하지 않는 복합 수량 후보를 기존 행동명 전용 응답으로 우회하지 않습니다.
+        if any(scoped_report(item.evidence.summary) is not None for item in report.behaviors):
             return None
         remaining = claim
         for item in report.behaviors:
@@ -387,7 +400,7 @@ def _owned_report_reply(result, checked, text):
         actions.extend(item.action for item in report.behaviors)
     if proof[0] != _decision_fingerprint(checked, text):
         return None
-    return " ".join(f"{action}했다고 말씀하신 보고를 확인했어요." for action in dict.fromkeys(actions))
+    return " ".join(dict.fromkeys([f"{action}했다고 말씀하신 보고를 확인했어요." for action in actions] + scoped_replies))
 
 
 def _suggest_reason_supported(reason):

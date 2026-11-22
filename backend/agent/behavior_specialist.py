@@ -1,6 +1,7 @@
 """명시적인 한국어 행동 문형만 해석하는 보수적인 Behavior Specialist v0.1입니다."""
 
 import re
+from dataclasses import dataclass
 
 from memory_privacy import automatic_memory_allowed
 from agent.behavior_schemas import BehaviorAnalysis, BehaviorContext, BehaviorObservation
@@ -34,6 +35,60 @@ _CLAUSE = re.compile(
 _SEPARATOR = re.compile(r"(?:\s*,\s*|\s+그리고\s+|\s+)")
 _FORMATTED_QUOTE = re.compile(r"(?m)^[ \t]*(?:`{3,}|~{3,}|>)")
 
+# 수량 문법은 읽은 장/확인한 항목만 지원합니다. 불명확한 수량을 추정하지 않습니다.
+_COUNTS = dict(zip(('한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'), range(1, 11)))
+_COUNT = r"(?:" + '|'.join(_COUNTS) + r"|[1-9][0-9]{0,3})"
+_SCOPED_BODY = (
+    r"(?:(?P<reading>(?:이번\s+)?독서는)\s+|(?P<checking>테스트\s+항목)\s+)?"
+    r"(?P<scoped_action>(?:(?P<total>" + _COUNT + r")\s*(?P<total_unit>장|개)\s*(?:중|가운데)\s*)?"
+    r"(?P<amount>" + _COUNT + r")\s*(?P<unit>장|개)(?P<only>만)?\s*(?P<verb>읽|확인))"
+    r"(?:(?P<read_past>었)|(?P<check_past>했))"
+)
+_SCOPED_CLAUSE = re.compile(_PREFIX + _SCOPED_BODY + r"(?:어|다|어요|습니다)(?=$|[\s,])")
+_SCOPED_CLAIM = re.compile(_SCOPED_BODY + r"다고\s*(?:말씀하셨어요|보고하셨어요)")
+
+
+@dataclass(frozen=True)
+class ScopedReport:
+    """기존 action/원문에서만 재구성하는 요청 내부 값입니다. 새 저장/공개 필드가 아닙니다."""
+
+    action: str
+    target: str
+    amount: int
+    unit: str
+    total: int | None
+    summary: str
+
+    @property
+    def key(self):
+        return self.target, self.amount, self.unit, self.total
+
+
+def _scoped_match(match, *, attributed=False):
+    if match is None:
+        return None
+    data = match.groupdict()
+    reading = data['verb'] == '읽'
+    if (reading != bool(data['read_past']) or reading != (data['unit'] == '장')
+            or (data['reading'] and not reading) or (data['checking'] and reading)
+            or (not attributed and not data['only'] and not data['total'])
+            or set(data.get('time_context', '').split()) & {'내일', '모레'}):
+        return None
+    def number(value):
+        return _COUNTS[value] if value in _COUNTS else int(value)
+    amount = number(data['amount'])
+    total = number(data['total']) if data['total'] else None
+    if total is not None and (data['total_unit'] != data['unit'] or amount > total):
+        return None
+    return ScopedReport(data['scoped_action'], '독서' if reading else '테스트 항목 확인',
+        amount, data['unit'], total, match.group())
+
+
+def scoped_report(text, *, attributed=False):
+    """모델 귀속 문구는 수량 비교에만 사용하며, 응답은 소유 원문에서 구성합니다."""
+    pattern = _SCOPED_CLAIM if attributed else _SCOPED_CLAUSE
+    return _scoped_match(pattern.fullmatch(text.strip().rstrip('.!?')), attributed=attributed)
+
 
 class BehaviorSpecialist(SpecialistAgent):
     """공통 run/registry 계약을 유지합니다. DB/OpenAI/Tool 실행 권한은 없습니다."""
@@ -59,11 +114,17 @@ class BehaviorSpecialist(SpecialistAgent):
             text = raw.rstrip(".!?").strip()
             cursor, matches = 0, []
             while cursor < len(text):
-                match = _CLAUSE.match(text, cursor)
+                match = _SCOPED_CLAUSE.match(text, cursor)
+                if match is not None and _scoped_match(match) is None:
+                    matches = []
+                    break
+                scoped = match is not None
+                if match is None:
+                    match = _CLAUSE.match(text, cursor)
                 if match is None:
                     matches = []
                     break
-                status = next(key for key in _FORMS if match.group(key) is not None)
+                status = 'performed' if scoped else next(key for key in _FORMS if match.group(key) is not None)
                 # 상대 시점은 원문에만 보존하며, 미래 날짜를 이미 수행한 사실로 해석하지 않습니다.
                 if (set(match.group('time_context').split()) & {'내일', '모레'}
                         and status in {'performed', 'ongoing', 'not_performed'}):
@@ -92,7 +153,8 @@ class BehaviorSpecialist(SpecialistAgent):
                     evidence_ref=str(context.source_message_id) if context.source_message_id else "current_utterance",
                     observed_at=context.observed_at, interpretation=True,
                 )
-                observations.append(BehaviorObservation(action=match.group("action"), status=status, evidence=evidence))
+                action = match.group('scoped_action') if 'scoped_action' in match.groupdict() else match.group('action')
+                observations.append(BehaviorObservation(action=action, status=status, evidence=evidence))
         return BehaviorAnalysis(
             source_message_id=context.source_message_id, behaviors=observations,
             reason="recognized" if observations else "no_explicit_behavior",
