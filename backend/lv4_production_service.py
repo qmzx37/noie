@@ -251,7 +251,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     result._relationship_contract_check = contract_check if result._relationship_inputs else None
     # 현재 소유자 원문에서 읽은 수행 보고만 전달합니다. 모델이 선언한 완료 상태는 권한이 아닙니다.
     message_id = getattr(context, "_behavior_message_id", None)
-    reports = tuple(item.action for item in context.state_context.behaviors
+    reports = tuple(item.action for item in getattr(context, '_behavior_report_observations', context.state_context.behaviors)
         if item.status == "performed" and isinstance(message_id, UUID)
         and item.evidence.evidence_ref == str(message_id)
         and item.evidence.source_type == "utterance" and item.evidence.interpretation
@@ -761,14 +761,17 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             relationship_sources = tuple(bridge.context.relevant_constraints.relationships)
             bridge = ContextBridgeResult.model_validate(bridge.model_dump())
             pipeline_context = bridge.context
+            behavior_read = []
             try:
                 # 기존 feature flag/추천 gate 안에서만 현재 소유자의 메시지 하나를 읽습니다.
-                behaviors = [] if current_only else read_behavior(user_id=context.user_id, message_id=context.user_message_id, current_utterance=text)
+                behavior_read = [] if current_only else read_behavior(
+                    user_id=context.user_id, message_id=context.user_message_id, current_utterance=text)
+                behaviors = list(behavior_read)
                 state = StateContext.model_validate({**pipeline_context.state_context.model_dump(), "behaviors": behaviors})
                 pipeline_context = Lv4CollaborationContext.model_validate({**pipeline_context.model_dump(), "state_context": state})
             except Exception:
                 # None/invalid/exception은 기존 Lv4 판단과 /chat을 중단하지 않습니다.
-                pass
+                behavior_read = []
             relationships = pipeline_context.relevant_constraints.relationships
             if len(relationships) != len(relationship_sources):
                 raise PrivateModelAccessDenied
@@ -787,6 +790,8 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             pipeline_context._emotion_origin = emotion_origin
             pipeline_context._cognitive_origin = cognitive_origin
             pipeline_context._behavior_message_id = context.user_message_id
+            # 보고 귀속은 추천 선택용 관련성 필터와 분리하되 같은 소유 원문 조회를 재사용합니다.
+            pipeline_context._behavior_report_observations = getattr(behavior_read, 'performed_reports', behavior_read)
             result = _run_pipeline(pipeline_context)
             # pipeline의 partial 실패가 내부 권한 거부를 숨겨도 이 경계에서 다시 fail-closed합니다.
             require_private_model_access()

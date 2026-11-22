@@ -17,6 +17,38 @@ from .schemas import OpinionEvidence, Score, ShortText
 
 MAX_BEHAVIOR_CONTEXT = 4
 _UUID_TEXT = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
+_REPORT_FOLLOWUP_QUESTION = re.compile(
+    r"(?:(?:그럼|그|이제)\s*)?(?:(?:다음|이후)(?:에는|엔|은|는|에)?\s*)?"
+    r"(?:뭘|무엇을|어떻게|뭐부터|무엇부터)\s*할까(?:요)?\?"
+)
+
+
+class BehaviorRead(list[BehaviorObservation]):
+    """기존 list 계약을 유지하며 서버 보고 근거만 직렬화 밖에 보관합니다."""
+
+    def __init__(self, related=(), performed_reports=()):
+        super().__init__(related)
+        self.performed_reports = tuple(performed_reports)
+
+
+def _report_observations(owned, text):
+    from agent.behavior_specialist import _SEPARATOR
+    reports = tuple(item for item in owned if item.status == 'performed')
+    if not reports or any(other.action == item.action and other.status != 'performed' for item in reports for other in owned):
+        return ()
+    remaining = text
+    for item in owned:
+        if item.evidence.summary not in remaining:
+            return ()
+        remaining = remaining.replace(item.evidence.summary, '', 1)
+    # 해석하지 못한 정정/철회 진술을 질문의 일부라는 이유로 버리지 않습니다.
+    for fragment in remaining.translate(str.maketrans({mark: '\n' for mark in '.!'})).splitlines():
+        value = fragment.strip()
+        if not value.strip('?') or _SEPARATOR.fullmatch(fragment) is not None:
+            continue
+        if _REPORT_FOLLOWUP_QUESTION.fullmatch(value) is None:
+            return ()
+    return reports
 
 
 def related_behavior(action: str, question: str) -> bool:
@@ -30,6 +62,7 @@ def related_behavior(action: str, question: str) -> bool:
 
 def project_behavior(
     analysis: BehaviorAnalysis | None, *, message_id: UUID, current_utterance: str,
+    related_only: bool = True,
 ) -> list[BehaviorObservation]:
     """결과를 재검증하며 status/confidence/원문 provenance를 재해석하지 않습니다."""
     if analysis is None or not isinstance(message_id, UUID) or not automatic_memory_allowed(current_utterance):
@@ -43,24 +76,28 @@ def project_behavior(
                 or not evidence.interpretation or evidence.summary not in current_utterance):
             return []
     # 현재 질문과 관련된 최대 4개입니다. Memory Top-K 설정과는 별개이며 history는 읽지 않습니다.
-    return [item for item in checked.behaviors if not _UUID_TEXT.search(item.action)
-            and related_behavior(item.action, current_utterance)][:MAX_BEHAVIOR_CONTEXT]
+    owned = [item for item in checked.behaviors if not _UUID_TEXT.search(item.action)]
+    return ([item for item in owned if related_behavior(item.action, current_utterance)][:MAX_BEHAVIOR_CONTEXT]
+        if related_only else owned)
 
 
 def read_behavior(*, user_id: UUID, message_id: UUID, current_utterance: str) -> list[BehaviorObservation]:
     """세션을 닫은 뒤 반환합니다. optional 조회 실패는 로그/쓰기 없이 context 없음으로 처리합니다."""
     if SessionLocal is None or not isinstance(user_id, UUID) or not isinstance(message_id, UUID):
-        return []
+        return BehaviorRead()
     try:
         with SessionLocal() as db:
             analysis = analyze_owned_behavior(
                 db, message_id, AuthPrincipal(user_id), expected_text=current_utterance,
                 purpose="RECOMMENDATION",
             )
-        return project_behavior(analysis, message_id=message_id, current_utterance=current_utterance)
+        owned = project_behavior(analysis, message_id=message_id, current_utterance=current_utterance, related_only=False)
+        return BehaviorRead(
+            related=tuple(item for item in owned if related_behavior(item.action, current_utterance))[:MAX_BEHAVIOR_CONTEXT],
+            performed_reports=_report_observations(owned, current_utterance))
     except Exception:
         # 인증을 대신하지 않습니다. production의 기존 활성 계정/모델 권한 재검사는 유지됩니다.
-        return []
+        return BehaviorRead()
 
 
 def behavior_fields(item: OpinionEvidence) -> dict | None:
