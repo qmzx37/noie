@@ -11,8 +11,9 @@ from agent.lv4.specialist import SpecialistAgent
 # 문장 전체를 검사합니다. 단순 키워드 검색으로 타인/인용/조건문을 사실로 만들지 않습니다.
 _PREFIX = (
     r"(?:(?:나는|내가|나|저는|제가)\s+)?"
-    r"(?:(?:오늘|어제|방금|지금|내일|모레|저녁에|아침에|오전에|오후에|"
-    r"\d{1,2}시부터\s+\d{1,2}시까지)\s+)*"
+    r"(?P<time_context>(?:(?:오늘|어제|방금|지금|내일|모레|저녁에|아침에|오전에|오후에|"
+    r"(?:아침|점심|저녁)(?:\s+식사)?\s*(?:전|후)(?:에)?|"
+    r"\d{1,2}시부터\s+\d{1,2}시까지)\s+)*)"
 )
 _ACTION = (
     r"(?P<action>(?:(?:[A-Za-z][A-Za-z0-9_-]{0,39}|파이썬|기타|피아노)\s+)?"
@@ -63,6 +64,11 @@ class BehaviorSpecialist(SpecialistAgent):
                     matches = []
                     break
                 status = next(key for key in _FORMS if match.group(key) is not None)
+                # 상대 시점은 원문에만 보존하며, 미래 날짜를 이미 수행한 사실로 해석하지 않습니다.
+                if (set(match.group('time_context').split()) & {'내일', '모레'}
+                        and status in {'performed', 'ongoing', 'not_performed'}):
+                    matches = []
+                    break
                 matches.append((match, status))
                 cursor = match.end()
                 if cursor < len(text):

@@ -18,7 +18,8 @@ from .schemas import OpinionEvidence, Score, ShortText
 MAX_BEHAVIOR_CONTEXT = 4
 _UUID_TEXT = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
 _REPORT_FOLLOWUP_QUESTION = re.compile(
-    r"(?:(?:그럼|그|이제)\s*)?(?:(?:다음|이후)(?:에는|엔|은|는|에)?\s*)?"
+    r"(?:(?:그럼|그|이제)\s*)?(?:(?:(?:다음|이후)(?:에는|엔|은|는|에)?|"
+    r"남은\s*시간(?:에는|엔|은|는|에)?|지금(?:은|는|에)?)\s*)?"
     r"(?:뭘|무엇을|어떻게|뭐부터|무엇부터)\s*할까(?:요)?\?"
 )
 
