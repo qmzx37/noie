@@ -54,6 +54,7 @@ import type {
   ScreenMode,
   StartProjectInput,
 } from "./src/noie/types";
+import { proposalViewForReply } from "./src/noie/proposalView";
 import {
   DEFAULT_FLOW_KEYS,
   MAX_FLOW_KEYS,
@@ -942,6 +943,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
           title: shouldGenerateTitle ? makeFallbackTitle(trimmedText) : session.title,
           messages: session.messages.map((message) => message.id === assistantMessageId ? {
             id: assistantMessageId, role: "assistant", text: chatData.reply, reply: chatData.reply,
+            proposalView: proposalViewForReply(chatData.reply, chatData),
             stateSummary: chatData.state_summary, schedule: chatData.schedule ?? undefined, createdAt: message.createdAt,
           } : message),
           updatedAt: new Date().toISOString(),
@@ -1094,6 +1096,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
                 role: "assistant",
                 text: assistantReply,
                 reply: assistantReply,
+                proposalView: proposalViewForReply(assistantReply, chatData),
                 stateSummary:
                   chatData.state_summary ||
                   analysis.user_view.state_summary,

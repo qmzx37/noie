@@ -1688,6 +1688,10 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
         "user_message_id": persistence_context.user_message_id if persistence_context else None,
     }
 
+    if final_arguments is not None:
+        from agent.recommendation_schemas import ProposalView
+        response["proposal_view"] = ProposalView().model_dump(mode="json")
+
     # 최종 응답과 assistant 원문을 함께 완료해 중복 요청이 같은 결과를 재사용하게 합니다.
     # 삭제/검사 오류로 저장이 거부되면 reply와 checkpoint를 반환하거나 후속 작업을 예약하지 않습니다.
     try:

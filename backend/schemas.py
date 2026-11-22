@@ -11,6 +11,7 @@ from typing import Dict, Literal, Optional, TypedDict
 from uuid import UUID
 
 from pydantic import BaseModel, Field, model_validator, model_serializer
+from agent.recommendation_schemas import ProposalView
 
 
 # 감정축은 프로젝트 전체에서 항상 같은 8개를 사용합니다.
@@ -278,6 +279,7 @@ class ChatResponse(BaseModel):
     request_id: Optional[UUID] = None
     schedule: Optional["ScheduleChatResult"] = None
     analysis_status: Literal['COMPLETE','NOT_RUN'] = 'COMPLETE'
+    proposal_view: Optional[ProposalView] = None
 
     @model_validator(mode='after')
     def validate_schedule_analysis(self):
@@ -290,6 +292,8 @@ class ChatResponse(BaseModel):
     @model_serializer(mode='wrap')
     def preserve_legacy_envelope(self,handler):
         result=handler(self)
+        if self.proposal_view is None:
+            result.pop('proposal_view', None)
         if self.user_message_id is None:
             result.pop('user_message_id',None)
         if self.schedule is None:

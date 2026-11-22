@@ -181,6 +181,12 @@ export type AnalyzeEmotionResponse = {
   selfRelevance?: "direct" | "indirect" | "none" | "explicit_store_request" | "unknown";
 };
 
+export type ProposalView = {
+  readonly content_role: "proposal";
+  readonly activity_evidence: "not_established_by_this_proposal";
+  readonly execution_authority: "none";
+};
+
 export type ChatApiResponse = {
   reply: string;
   state_summary: string;
@@ -192,6 +198,7 @@ export type ChatApiResponse = {
   conversation_id?: string | null;
   user_message_id?: string | null;
   request_id?: string | null;
+  proposal_view?: ProposalView | null;
 };
 
 export type GenerateTitleResponse = {
@@ -324,6 +331,7 @@ export type ChatMessage = {
   role: "user" | "assistant";
   text: string;
   reply?: string;
+  proposalView?: ProposalView;
   stateSummary?: string;
   analysis?: AnalyzeEmotionResponse;
   schedule?: ScheduleChatResult;

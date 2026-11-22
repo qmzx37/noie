@@ -32,6 +32,7 @@ import type {
 } from "../../noie/types";
 import { ProjectSidebarList } from "../projects/ProjectFeature";
 import { scheduleOption } from "../../noie/scheduleChat";
+import { readProposalView } from "../../noie/proposalView";
 import type { ScheduleChatResult, SchedulePhase } from "../../noie/scheduleChat";
 
 type ScheduleAction = (messageId: string, phase: SchedulePhase | "DISMISS", answers?: Record<string, unknown>) => void;
@@ -495,6 +496,12 @@ function ChatBubble({
 
         {!isUser && message.error ? (
           <Text style={styles.errorText}>{message.error}</Text>
+        ) : null}
+
+        {!isUser && !message.isLoading && !message.error && readProposalView(message.proposalView) ? (
+          <Text testID="proposal-authority" style={styles.proposalNotice}>
+            제안 · 활동 완료의 근거가 아니에요
+          </Text>
         ) : null}
 
         {!isUser && !message.isLoading && !message.error && !message.analysis ? (
@@ -1179,6 +1186,7 @@ function levelStyle(value: EmotionLevel) {
 }
 
 const styles = StyleSheet.create({
+  proposalNotice: { color: "#b9d6cb", fontSize: 12, lineHeight: 18, marginBottom: 8 },
   sidebar: {
     backgroundColor: "#0d0d0d",
     borderRightColor: "#242424",

@@ -4,7 +4,16 @@ from datetime import datetime
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator, field_serializer
+from pydantic import BaseModel, ConfigDict, Field, model_validator, field_serializer, computed_field
+
+
+class ProposalView(BaseModel):
+    """Public role of a suggestion, never a certificate for its natural-language claims."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    content_role: Literal["proposal"] = "proposal"
+    activity_evidence: Literal["not_established_by_this_proposal"] = "not_established_by_this_proposal"
+    execution_authority: Literal["none"] = "none"
 
 
 class RecommendationArguments(BaseModel):
@@ -76,12 +85,15 @@ class RecommendationResponse(RecommendationArguments):
     created_at: datetime
     updated_at: datetime
 
+    @computed_field
+    @property
+    def proposal_view(self) -> ProposalView:
+        return ProposalView()
+
     @field_serializer("metadata")
     def public_metadata(self, value):
         # Recovery material belongs to Action metadata; never export a misplaced copy.
         from memory_use_policy_service import SIDECAR_KEY
-        public = {key: item for key, item in value.items() if key not in {"chat_recovery", "chat_recovery_sha256",SIDECAR_KEY}}
-        if isinstance(public.get("chat_delivery"), dict):
-            public["chat_delivery"] = {key: item for key, item in public["chat_delivery"].items()
-                if key not in {"response_sha256", "request_lease"}}
+        public = {key: item for key, item in value.items()
+            if key not in {"chat_delivery", "chat_recovery", "chat_recovery_sha256", SIDECAR_KEY}}
         return public
