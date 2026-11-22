@@ -12,7 +12,7 @@ from agent.lv4.specialist import SpecialistAgent
 # 문장 전체를 검사합니다. 단순 키워드 검색으로 타인/인용/조건문을 사실로 만들지 않습니다.
 _PREFIX = (
     r"(?:(?:나는|내가|나|저는|제가)\s+)?"
-    r"(?P<time_context>(?:(?:오늘|어제|방금|지금|내일|모레|저녁에|아침에|오전에|오후에|"
+    r"(?P<time_context>(?:(?:(?:오늘|어제|방금|지금|내일|모레)(?:은|는)?|저녁에|아침에|오전에|오후에|"
     r"(?:아침|점심|저녁)(?:\s+식사)?\s*(?:전|후)(?:에)?|"
     r"\d{1,2}시부터\s+\d{1,2}시까지)\s+)*)"
 )
@@ -29,8 +29,9 @@ _FORMS = {
     "performed": r"(?:했어|했다|했어요|했습니다)",
 }
 _CLAUSE = re.compile(
-    _PREFIX + _ACTION + r"(?:을|를)?\s*"
-    + "(?:" + "|".join(f"(?P<{status}>{form})" for status, form in _FORMS.items()) + r")(?=$|[\s,])"
+    _PREFIX + _ACTION + r"(?:을|를|은|는)?\s*"
+    + "(?:" + "|".join(f"(?P<{status}>{form})" for status, form in _FORMS.items())
+    + r"|(?P<performed_link>했고))(?=$|[\s,])"
 )
 _SEPARATOR = re.compile(r"(?:\s*,\s*|\s+그리고\s+|\s+)")
 _FORMATTED_QUOTE = re.compile(r"(?m)^[ \t]*(?:`{3,}|~{3,}|>)")
@@ -64,6 +65,10 @@ class ScopedReport:
         return self.target, self.amount, self.unit, self.total
 
 
+def _future_context(text):
+    return any(token.removesuffix('은').removesuffix('는') in {'내일', '모레'} for token in text.split())
+
+
 def _scoped_match(match, *, attributed=False):
     if match is None:
         return None
@@ -72,7 +77,7 @@ def _scoped_match(match, *, attributed=False):
     if (reading != bool(data['read_past']) or reading != (data['unit'] == '장')
             or (data['reading'] and not reading) or (data['checking'] and reading)
             or (not attributed and not data['only'] and not data['total'])
-            or set(data.get('time_context', '').split()) & {'내일', '모레'}):
+            or _future_context(data.get('time_context', ''))):
         return None
     def number(value):
         return _COUNTS[value] if value in _COUNTS else int(value)
@@ -124,9 +129,14 @@ class BehaviorSpecialist(SpecialistAgent):
                 if match is None:
                     matches = []
                     break
-                status = 'performed' if scoped else next(key for key in _FORMS if match.group(key) is not None)
+                linked = match.groupdict().get('performed_link') is not None
+                # 연결형은 뒤 절까지 해석될 때만 인정합니다. 끝난 진술로 바꾸지 않습니다.
+                if linked and match.end() == len(text):
+                    matches = []
+                    break
+                status = 'performed' if scoped or linked else next(key for key in _FORMS if match.group(key) is not None)
                 # 상대 시점은 원문에만 보존하며, 미래 날짜를 이미 수행한 사실로 해석하지 않습니다.
-                if (set(match.group('time_context').split()) & {'내일', '모레'}
+                if (_future_context(match.group('time_context'))
                         and status in {'performed', 'ongoing', 'not_performed'}):
                     matches = []
                     break

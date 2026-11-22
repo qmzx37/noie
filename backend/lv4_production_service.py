@@ -383,6 +383,10 @@ def _owned_report_reply(result, checked, text):
                 return None
             scoped_replies.append(f"'{source.summary}'라고 말씀하신 수행 범위를 확인했어요.")
             continue
+        # 기존 귀속 표현의 인용 종결만 벗깁니다. 아래 분석/현재 소유 보고 결속은 그대로 적용합니다.
+        statement, quote, attribution = claim.strip().rstrip('.!?').rpartition('고 ')
+        if quote and statement.endswith('다') and attribution in {'보고하셨어요', '말씀하셨어요'}:
+            claim = statement
         report = BehaviorSpecialist().analyze(BehaviorContext(current_utterance=claim))
         if not report.behaviors or any(item.status != "performed" or item.action not in proof[1] for item in report.behaviors):
             return None
