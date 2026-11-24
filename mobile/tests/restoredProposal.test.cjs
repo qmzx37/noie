@@ -10,7 +10,7 @@ const get=id=>backend.cases.find(c=>c.id.startsWith(id)).observations;
 const comp=get('test_M01'),short=get('test_M02'),plain=get('test_M03'),report=get('test_M04');
 const formatBytes=fs.readFileSync(process.env.NOIE_HISTORICAL_FORMAT);
 assert.equal(crypto.createHash('sha256').update(formatBytes).digest('hex'),process.env.NOIE_HISTORICAL_FORMAT_SHA256);
-const generations=JSON.parse(formatBytes).generations;
+const format=JSON.parse(formatBytes),generations=format.generations;
 const historical=generations.find(g=>g.ref==='a153223^');
 assert.ok(historical&&historical.cases.COMP01.dailyBackendSource&&!historical.cases.COMP01.proposalView);
 assert.equal(historical.expression,generations.find(g=>g.ref==='d9c789e').expression,'HISTORICAL_STORAGE_FORMAT_CHANGED');
@@ -18,6 +18,18 @@ const blocked=()=>{throw Error('NETWORK_FORBIDDEN');};
 require('node:net').Socket.prototype.connect=blocked;require('node:tls').connect=blocked;global.fetch=blocked;
 const rows=[],observations={},loaded=[];
 const clone=x=>JSON.parse(JSON.stringify(x));
+const requested=new Set((process.env.NOIE_RESTORE_CASES||'').split(',').filter(Boolean));
+const legacyNotice='이전 제안의 출처를 확인할 수 없어 표시를 보류했어요.';
+function legacySessions(){
+ function frozen(suffix){const item=format.sources.find(s=>s.path.replaceAll('\\','/').endsWith(suffix));assert.ok(item,suffix);const bytes=fs.readFileSync(item.path);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),item.sha256);return bytes.toString('utf8');}
+ const source=frozen('/comp01_client.cjs'),old=JSON.parse(frozen('/noie-c-behavior-comp01-reentry-20261124-1/backend-once/summary.json'));
+ assert.equal(old.status,'PASS');
+ const oldShort=JSON.parse(frozen('/test_SM08_supported_short_suggest_preserved.json')).observations.response;
+ const tree=ts.createSourceFile('legacy.cjs',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);let stored;
+ (function visit(n){if(ts.isVariableDeclaration(n)&&n.name.getText(tree)==='oldSession')stored=n.initializer.getText(tree);ts.forEachChild(n,visit);})(tree);assert.ok(stored);
+ function build(data){return clone(runExpression(stored,{original:data,b:{...old.observations,conversation_id:data.conversation_id,input:data.analysis.input}}));}
+ return {comp:build(old.observations.seed.body),short:build(oldShort)};
+}
 const app=fs.readFileSync(path.join(root,'App.tsx'),'utf8');
 loaded.push({path:path.join(root,'App.tsx'),sha256:crypto.createHash('sha256').update(app).digest('hex')});
 const ast=ts.createSourceFile('App.tsx',app,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
@@ -53,8 +65,8 @@ function environment(){
  function message(data){return clone(runExpression(messageConstructor,{chatData:data,analysis:data.analysis,assistantReply:data.reply,assistantMessageId:'assistant',proposalViewForReply:view.proposalViewForReply,
   resolvedTraceCandidate:undefined,dailyTraceStatus:undefined,dailyTraceNotice:undefined,routedMemoryPolicy:{type:'none'},routingResult:{route:'none'},trimmedText:'',isDreamOrGoalType:()=>false,
   getDreamSavePromptKind:()=>{throw Error('UNRELATED');},message:{createdAt:'2026-11-24T00:00:00Z'}}));}
- async function restore(data){const keys=load('src/constants/storageKeys.ts').STORAGE_KEYS,state={};
-  const session={id:'session',title:'COMP01',backendConversationId:data.conversation_id,messages:[message(data)],createdAt:'2026-11-24',updatedAt:'2026-11-24'};
+ async function restore(data,persisted){const keys=load('src/constants/storageKeys.ts').STORAGE_KEYS,state={};
+  const session=persisted?clone(persisted):{id:'session',title:'COMP01',backendConversationId:data.conversation_id,messages:[message(data)],createdAt:'2026-11-24',updatedAt:'2026-11-24'};
   const store=load('src/noie/accountStorage.ts').createAccountStorage('noie_u_'+'a'.repeat(64));
   await store.saveJsonValue(keys.sessions,[session]);await store.saveStringValue(keys.currentChatId,session.id);
   const box={Date,console:{log:()=>{}},STORAGE_KEYS:keys,loadStringValue:store.loadStringValue,saveJsonValue:async()=>{throw Error('UNEXPECTED_STORAGE_WRITE');},
@@ -72,8 +84,54 @@ function environment(){
  return {load,message,restore,text,refresh,helper,calls,events,storageWrites,setLookup:fn=>lookup=fn,changeAccount:()=>generation++};
 }
 function response(r){return {ok:r.status===200,status:r.status,json:async()=>clone(r.body)};}
-async function check(id,fn){try{await fn();rows.push({id,status:'PASS'});}catch(error){rows.push({id,status:'FAIL',error:String(error.stack)});}}
+async function check(id,fn){if(requested.size&&!requested.has(id))return;try{await fn();rows.push({id,status:'PASS'});}catch(error){rows.push({id,status:'FAIL',error:String(error.stack)});}}
 (async()=>{
+ await check('L01_original_IDless_COMP01_notice_only',async()=>{
+  const raw=legacySessions().comp,e=environment(),s=await e.restore(null,raw),before=JSON.stringify(s.session),body=raw.messages.find(m=>m.role==='assistant').reply;
+  const first=e.text(s);observations.legacy_COMP01={first,body,stored_json:s.stored_json};assert.ok(first.includes(legacyNotice));assert.ok(!first.includes(body));
+  await e.refresh(s).done;assert.ok(e.text(s).includes(legacyNotice));assert.ok(!e.text(s).includes(body));assert.equal(e.calls.length,0);assert.equal(e.events.length,0);assert.equal(e.storageWrites.length,s.seedStorageWrites);assert.equal(await s.readCache(),s.stored_json);assert.equal(JSON.stringify(s.session),before);
+  observations.legacy_COMP01={...observations.legacy_COMP01,after:e.text(s),cache_after:await s.readCache(),network_requests:0,automatic_execution:0,storage_delta:0};
+ });
+ await check('L02_legacy_short_same_marker_notice_only',async()=>{
+  const original=legacySessions(),raw=original.short;assert.deepEqual(raw.messages[1].proposalView,original.comp.messages[1].proposalView);
+  const e=environment(),s=await e.restore(null,raw),body=raw.messages[1].reply,first=e.text(s);observations.legacy_short={first,body};assert.ok(first.includes(legacyNotice));assert.ok(!first.includes(body));
+  await e.refresh(s).done;assert.equal(e.calls.length,0);assert.equal(e.events.length,0);assert.equal(e.storageWrites.length,s.seedStorageWrites);assert.equal(await s.readCache(),s.stored_json);
+  observations.legacy_short={...observations.legacy_short,after:e.text(s),network_requests:0,automatic_execution:0,cache_unchanged:true};
+ });
+ await check('L03_unmarked_plain_report_and_old_chat_unchanged',async()=>{
+  observations.legacy_normal=[];
+  for(const data of [plain.seed,report.seed,comp.seed]){const e=environment(),m=e.message(data);delete m.dailyBackendSource;delete m.proposalView;
+   const raw={id:'unmarked',title:'legacy',messages:[m]},s=await e.restore(null,raw),first=e.text(s);assert.ok(first.includes(data.reply));assert.ok(!first.includes(legacyNotice));
+   await e.refresh(s).done;assert.equal(e.calls.length,0);assert.equal(e.events.length,0);assert.equal(e.storageWrites.length,s.seedStorageWrites);assert.equal(await s.readCache(),s.stored_json);observations.legacy_normal.push({reply:data.reply,display:first,network_requests:0});}
+ });
+ await check('L04_new_response_is_not_legacy_restore',async()=>{
+  const raw=legacySessions().comp,e=environment(),s=await e.restore(null,raw),fresh={...clone(raw.messages[1]),id:'new-assistant'};
+  s.session.messages.push(fresh);const newOnly={...s,session:{...s.session,messages:[fresh]}};assert.ok(e.text(newOnly).includes(fresh.reply));assert.ok(!e.text(newOnly).includes(legacyNotice));
+  const empty={...s,keys:new Set(),session:{...s.session,messages:[clone(raw.messages[1])]}};assert.ok(e.text(empty).includes(fresh.reply));assert.ok(!e.text(empty).includes(legacyNotice));
+  await e.refresh(s).done;assert.equal(e.calls.length,0);assert.equal(e.events.length,0);observations.new_response={display:e.text(newOnly),same_body_and_time:true,new_local_id:fresh.id,network_requests:0};
+ });
+ await check('L05_invalid_marker_is_not_legacy_policy',async()=>{
+  for(const marker of [undefined,{content_role:'proposal'},{...legacySessions().comp.messages[1].proposalView,execution_authority:'execute'}]){
+   const raw=legacySessions().comp;raw.messages[1].proposalView=marker;const e=environment(),s=await e.restore(null,raw);assert.ok(e.text(s).includes(raw.messages[1].reply));assert.ok(!e.text(s).includes(legacyNotice));await e.refresh(s).done;assert.equal(e.calls.length,0);assert.equal(await s.readCache(),s.stored_json);}
+ });
+ await check('L06_missing_or_blank_source_id_no_lookup',async()=>{
+  for(const source of [{conversationId:'synthetic'}, {conversationId:'synthetic',messageId:''}, {conversationId:'synthetic',messageId:'   '}]){
+   const raw=legacySessions().comp;raw.messages[1].dailyBackendSource=source;const e=environment(),s=await e.restore(null,raw);assert.ok(e.text(s).includes(legacyNotice));assert.ok(!e.text(s).includes(raw.messages[1].reply));await e.refresh(s).done;assert.equal(e.calls.length,0);assert.equal(e.events.length,0);assert.equal(await s.readCache(),s.stored_json);}
+ });
+ await check('L07_projection_preserves_source_time_and_order',async()=>{
+  const raw=legacySessions().comp,e=environment(),s=await e.restore(null,raw),before=JSON.stringify(s.session);
+  for(let i=0;i<3;i++){assert.ok(e.text(s).includes(legacyNotice));await e.refresh(s).done;assert.equal(JSON.stringify(s.session),before);assert.equal(await s.readCache(),s.stored_json);}
+  assert.equal(e.calls.length,0);assert.equal(e.events.length,0);assert.equal(e.storageWrites.length,s.seedStorageWrites);
+  const other={...s,session:{...s.session,id:'new-session'}};assert.ok(!e.text(other).includes(legacyNotice));assert.ok(e.text(other).includes(raw.messages[1].reply));observations.projection={raw_unchanged:true,cache_unchanged:true,network_requests:0,storage_delta:0};
+ });
+ await check('L08_valid_marker_with_source_uses_existing_server_policy',async()=>{
+  observations.bound_marker=[];
+  for(const fixture of [comp,short]){const e=environment(),m=e.message(fixture.seed);m.proposalView=legacySessions().comp.messages[1].proposalView;
+   const raw={id:'bound-marker',title:'bound',messages:[m]},s=await e.restore(null,raw),first=e.text(s);assert.ok(!first.includes(legacyNotice));assert.ok(!first.includes(fixture.seed.reply));
+   e.setLookup(async()=>response(fixture.lookups[0]));await e.refresh(s).done;const after=e.text(s);assert.equal(e.calls.length,1);assert.equal(e.events.length,0);assert.equal(e.storageWrites.length,s.seedStorageWrites);assert.equal(await s.readCache(),s.stored_json);
+   if(fixture.lookups[0].body.state==='restricted'){assert.ok(after.includes('현재 표시할 수 없는'));assert.ok(!after.includes(fixture.candidate));}else assert.ok(after.includes(fixture.seed.reply));
+   observations.bound_marker.push({state:fixture.lookups[0].body.state,first,after,get_requests:e.calls.length});}
+ });
  await check('C01_bound_COMP01_first_render_server_restricted_and_409',async()=>{
   const e=environment(),s=await e.restore(comp.seed),before=JSON.stringify(s.session);const initial=e.text(s);assert.ok(!initial.includes(comp.candidate));assert.ok(initial.includes('확인'));
   let release;const gate=new Promise(r=>release=r);e.setLookup(async()=>{await gate;return response(comp.lookups[0]);});const pending=e.refresh(s);await Promise.resolve();assert.ok(!e.text(s).includes(comp.candidate));release();await pending.done;
@@ -139,6 +197,7 @@ async function check(id,fn){try{await fn();rows.push({id,status:'PASS'});}catch(
   const ambiguous=get('test_M06').lookups[0];e.setLookup(async()=>response(ambiguous));await e.refresh(s).done;assert.ok(e.text(s).includes('확인하지 못했어요'));assert.ok(!e.text(s).includes(comp.candidate));assert.equal(e.calls.filter(c=>c.method!=='GET').length,0);
   observations.historical={commit:historical.commit,app_blob:historical.app_blob,stored_json:s.stored_json,marker_absent:true,source_present:true};
  });
+ if(requested.size)assert.deepEqual(new Set(rows.map(r=>r.id)),requested,'UNKNOWN_OR_MISSING_SELECTED_CASE');
  const result={cases:rows,observations,loaded_sources:loaded,counts:{PASS:rows.filter(r=>r.status==='PASS').length,FAIL:rows.filter(r=>r.status==='FAIL').length},
   limits:['Exact d9c789e/a153223-parent message object, current JSON storage/restore, effect closure, API and component tree; not full React App mount/browser','Recorded actual RAM ASGI responses; no second Backend run','Unrelated empty Daily normalization ports mocked; auth synthetic; replay UUID test-fixed'],backend_source:path.join(fixture,'summary.json'),backend_sha256:process.env.NOIE_RESTORE_FIXTURE_SHA256,historical_format_sha256:process.env.NOIE_HISTORICAL_FORMAT_SHA256};
  fs.writeFileSync(path.join(out,'results',process.env.NOIE_CLIENT_RESULT||'client-initial.json'),JSON.stringify(result,null,2),{flag:'wx'});console.log(JSON.stringify(result.counts));process.exitCode=result.counts.FAIL?1:0;

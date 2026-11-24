@@ -5,6 +5,14 @@ export type ProposalSource = { conversationId: string; messageId: string };
 export type ProposalDisplay = { state: "pending" | "restricted" | "unavailable" } | { state: "allowed"; reply: string; contentRole?: "proposal" | "response" };
 export type RestoredViews = { sessionId: string; visit?: object; values: Record<string, ProposalDisplay> };
 
+function legacyProposalKey(sessionId: string, message: ChatMessage): string | undefined {
+  const sourceId = message.dailyBackendSource?.messageId;
+  if (message.role !== "assistant" || !readProposalView(message.proposalView) ||
+      (typeof sourceId === "string" && sourceId.trim().length > 0)) return undefined;
+  // 로컬 복원 대상을 식별할 뿐, 서버 출처를 추정하는 키가 아닙니다.
+  return `legacy-proposal:${JSON.stringify([sessionId, message.id])}`;
+}
+
 export function proposalSourceKey(message: ChatMessage): string | undefined {
   const source = message.dailyBackendSource;
   if (message.role !== "assistant" || !source ||
@@ -14,15 +22,17 @@ export function proposalSourceKey(message: ChatMessage): string | undefined {
 
 export function restoredProposalKeys(sessions: ChatSession[]): Set<string> {
   return new Set(sessions.flatMap(s => s.messages.flatMap(m => {
-    const key = proposalSourceKey(m); return key ? [key] : [];
+    const key = legacyProposalKey(s.id, m) ?? proposalSourceKey(m); return key ? [key] : [];
   })));
 }
 
 export function projectRestoredSession(session: ChatSession | undefined, keys: Set<string>, views: RestoredViews, visit: object): ChatSession | undefined {
   if (!session) return session;
   return { ...session, messages: session.messages.map(message => {
+    const legacyKey = legacyProposalKey(session.id, message);
+    if (legacyKey && keys.has(legacyKey)) return { ...message, proposalDisplay: "legacy_unbound" };
     const key = proposalSourceKey(message);
-    if (!key || !keys.has(key)) return message; // ID 없는 legacy는 이번 정책 대상이 아닙니다.
+    if (!key || !keys.has(key)) return message;
     const view = views.sessionId === session.id && views.visit === visit ? views.values[key] : undefined;
     if (view?.state === "allowed") return { ...message, proposalDisplay: undefined,
       proposalView: view.contentRole === "response" ? undefined : view.contentRole === "proposal"
