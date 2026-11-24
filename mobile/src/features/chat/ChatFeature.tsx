@@ -473,9 +473,9 @@ function ChatBubble({
   const isUser = message.role === "user";
 
   if (!isUser && message.proposalDisplay) {
-    const notice = message.proposalDisplay === "restricted" ? "현재 표시할 수 없는 이전 제안이에요."
-      : message.proposalDisplay === "pending" ? "이전 제안의 표시 상태를 확인하고 있어요."
-      : "이전 제안의 표시 상태를 확인하지 못했어요.";
+    const notice = message.proposalDisplay === "restricted" ? "현재 표시할 수 없는 이전 응답이에요."
+      : message.proposalDisplay === "pending" ? "이전 응답의 표시 상태를 확인하고 있어요."
+      : "이전 응답의 표시 상태를 확인하지 못했어요.";
     return <View style={styles.messageRow}><Text testID="restored-proposal-notice" style={styles.assistantText}>{notice}</Text></View>;
   }
 

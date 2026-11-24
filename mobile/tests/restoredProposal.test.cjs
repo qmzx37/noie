@@ -1,13 +1,19 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const ts=require('typescript');
-const root=path.resolve(__dirname,'..'),out=path.resolve(process.env.NOIE_C_TEST_OUTPUT||'');
+const root=path.resolve(process.env.NOIE_CLIENT_SUBJECT||path.resolve(__dirname,'..')),out=path.resolve(process.env.NOIE_C_TEST_OUTPUT||'');
 const fixture=process.env.NOIE_RESTORE_FIXTURE;
 if(!fixture||!process.env.NOIE_C_TEST_OUTPUT)throw Error('ISOLATED_OUTPUT_AND_PRIOR_FIXTURE_REQUIRED');
-const fixtureBytes=fs.readFileSync(path.join(fixture,'backend-initial/summary.json'));
-assert.equal(crypto.createHash('sha256').update(fixtureBytes).digest('hex'),'cfebea93b215295cc4e2ab99cf0fd936da8ebecbbce0886a34752da3e19c5393','FROZEN_RAM_FIXTURE_CHANGED');
+const fixtureBytes=fs.readFileSync(path.join(fixture,'summary.json'));
+assert.equal(crypto.createHash('sha256').update(fixtureBytes).digest('hex'),process.env.NOIE_RESTORE_FIXTURE_SHA256,'FROZEN_RAM_FIXTURE_CHANGED');
 const backend=JSON.parse(fixtureBytes.toString('utf8'));
 const get=id=>backend.cases.find(c=>c.id.startsWith(id)).observations;
-const comp=get('test_B01'),short=get('test_B02'),normal=get('test_B06');
+const comp=get('test_M01'),short=get('test_M02'),plain=get('test_M03'),report=get('test_M04');
+const formatBytes=fs.readFileSync(process.env.NOIE_HISTORICAL_FORMAT);
+assert.equal(crypto.createHash('sha256').update(formatBytes).digest('hex'),process.env.NOIE_HISTORICAL_FORMAT_SHA256);
+const generations=JSON.parse(formatBytes).generations;
+const historical=generations.find(g=>g.ref==='a153223^');
+assert.ok(historical&&historical.cases.COMP01.dailyBackendSource&&!historical.cases.COMP01.proposalView);
+assert.equal(historical.expression,generations.find(g=>g.ref==='d9c789e').expression,'HISTORICAL_STORAGE_FORMAT_CHANGED');
 const blocked=()=>{throw Error('NETWORK_FORBIDDEN');};
 require('node:net').Socket.prototype.connect=blocked;require('node:tls').connect=blocked;global.fetch=blocked;
 const rows=[],observations={},loaded=[];
@@ -21,6 +27,7 @@ let messageConstructor,effect;
 (function visit(n){if(ts.isObjectLiteralExpression(n)&&n.properties.some(p=>ts.isPropertyAssignment(p)&&p.name.getText(ast)==='dailyBackendSource'))messageConstructor=n.getText(ast);
   if(ts.isCallExpression(n)&&n.expression.getText(ast)==='useEffect'&&n.arguments[0]?.getText(ast).includes('readRestoredProposals'))effect=n.arguments[0].getText(ast);ts.forEachChild(n,visit);})(ast);
 assert.ok(messageConstructor&&effect);
+messageConstructor=historical.expression;
 assert.ok(app.includes('activeSession={visibleChatSession}'),'ACTUAL_APP_RENDER_WIRING');
 function environment(){
  const modules=new Map(),calls=[],events=[],disk=new Map(),storageWrites=[];let generation=1,lookup;
@@ -53,7 +60,7 @@ function environment(){
   const box={Date,console:{log:()=>{}},STORAGE_KEYS:keys,loadStringValue:store.loadStringValue,saveJsonValue:async()=>{throw Error('UNEXPECTED_STORAGE_WRITE');},
    normalizeDailyTraces:x=>x,repairRoutineTitlesFromOriginalText:x=>x,normalizeDailyLongRecords:x=>x,createEmptySession:()=>{throw Error('EMPTY');},createId:()=>'',restoredProposalKeys:helper.restoredProposalKeys};
   for(const name of ['Sessions','ActiveSessionId','DailyTraces','DailyLongRecords','DreamTorchId','Projects','ProjectMessages','IsHydrated','RestoredSources'])box['set'+name]=value=>{state[name]=value;};
-  await runExpression(expression('loadSavedData'),box)();return {session:state.Sessions[0],keys:state.RestoredSources,views:{sessionId:'',values:{}},visit:{},stored_json:await store.loadStringValue(keys.sessions),seedStorageWrites:storageWrites.length};}
+  await runExpression(expression('loadSavedData'),box)();return {session:state.Sessions[0],keys:state.RestoredSources,views:{sessionId:'',values:{}},visit:{},stored_json:await store.loadStringValue(keys.sessions),readCache:()=>store.loadStringValue(keys.sessions),seedStorageWrites:storageWrites.length};}
  function render(session){function expand(n){if(!n||typeof n!=='object')return n;if(typeof n.type==='function')return expand(n.type({...n.props,children:n.children}));return {...n,children:n.children.map(expand)};}
   const event=name=>()=>events.push(name);const tree=expand(react.createElement(ui.ChatScreen,{activeSession:session,inputText:'',isHydrated:true,isSending:false,scrollViewRef:{current:null},savingDailyTraceMessageIds:[],displayHelpers:{},
    onChangeInputText:event('input'),onSendMessage:event('send'),onScheduleAction:event('schedule'),onToggleAdminView:event('admin'),onToggleSaveDecisionView:event('debug'),onConfirmDailyTrace:event('daily'),onDismissDailyTrace:event('dismiss'),onContentSizeChange:event('layout')}));
@@ -71,15 +78,17 @@ async function check(id,fn){try{await fn();rows.push({id,status:'PASS'});}catch(
   const e=environment(),s=await e.restore(comp.seed),before=JSON.stringify(s.session);const initial=e.text(s);assert.ok(!initial.includes(comp.candidate));assert.ok(initial.includes('확인'));
   let release;const gate=new Promise(r=>release=r);e.setLookup(async()=>{await gate;return response(comp.lookups[0]);});const pending=e.refresh(s);await Promise.resolve();assert.ok(!e.text(s).includes(comp.candidate));release();await pending.done;
   const restricted=e.text(s);assert.ok(restricted.includes('현재 표시할 수 없는'));assert.ok(!restricted.includes(comp.candidate));assert.equal(JSON.stringify(s.session),before);
+  assert.equal(await s.readCache(),s.stored_json);
   const api=e.load('src/noie/noieApi.ts'),errors=e.load('src/noie/scheduleCompletionError.ts');let state=s.session;
   const box={Date,inputText:comp.input,isSending:false,activeSession:state,createId:k=>k+'-new',updateSession:(id,fn)=>state=fn(state),setInputText:()=>{},setIsSending:()=>{},setScreenMode:()=>{},scrollToBottom:()=>{},
    findFutureOneTimeScheduleRoute:()=>null,scheduleTurn:e.load('src/noie/scheduleChat.ts').scheduleTurn,requestChatReply:(text,messages,options)=>api.requestChatReply(text,[],options),ChatPermissionError:api.ChatPermissionError,ScheduleCompletionError:errors.ScheduleCompletionError};
   await runExpression(expression('sendMessage'),box)();s.session=state;const after=e.text(s);assert.ok(!after.includes(comp.candidate));assert.ok(after.includes('백엔드 서버'));assert.equal(e.calls.filter(c=>c.method==='POST').length,1);assert.equal(e.calls.filter(c=>c.method==='GET').length,1);assert.equal(e.events.length,0);
   assert.equal(e.storageWrites.length,s.seedStorageWrites);
-  observations.COMP01={serialized_source:s.session.messages[0].dailyBackendSource,stored_json:s.stored_json,initial,restricted,after409:after,calls:e.calls,render_writes:0,explicit_user_replay:1,automatic_replays:0};
+  assert.equal(await s.readCache(),s.stored_json);
+  observations.COMP01={serialized_source:s.session.messages[0].dailyBackendSource,stored_json:s.stored_json,cache_after409:await s.readCache(),initial,restricted,after409:after,calls:e.calls,render_writes:0,explicit_user_replay:1,automatic_replays:0};
  });
- await check('C02_allowed_short_preserved_after_read',async()=>{const e=environment(),s=await e.restore(short.seed);e.setLookup(async()=>response(short.lookups[0]));await e.refresh(s).done;assert.ok(e.text(s).includes('개발해볼까요?'));observations.short={text:e.text(s),calls:e.calls.length};});
- await check('C03_plain_and_owned_report_no_lookup',async()=>{for(const data of [normal.plain,normal.report]){const e=environment(),s=await e.restore(data);assert.ok(e.text(s).includes(data.reply));assert.equal(e.calls.length,0);}});
+ await check('C02_allowed_short_preserved_after_read',async()=>{const e=environment(),s=await e.restore(short.seed);e.setLookup(async()=>response(short.lookups[0]));await e.refresh(s).done;assert.ok(e.text(s).includes('개발해볼까요?'));assert.ok(e.text(s).includes('제안 · 활동 완료의 근거가 아니에요'));observations.short={text:e.text(s),calls:e.calls.length};});
+ await check('C03_markerless_plain_and_owned_report_verified',async()=>{observations.normal=[];for(const fixture of [plain,report]){const data=fixture.seed,e=environment(),s=await e.restore(data),before=JSON.stringify(s.session);assert.ok(!e.text(s).includes(data.reply));e.setLookup(async()=>response(fixture.lookups[0]));await e.refresh(s).done;assert.ok(e.text(s).includes(data.reply));assert.ok(!e.text(s).includes('활동 완료의 근거가 아니에요'));assert.equal(e.calls.length,1);assert.equal(JSON.stringify(s.session),before);assert.equal(e.storageWrites.length,s.seedStorageWrites);observations.normal.push({kind:fixture.kind,text:e.text(s),calls:e.calls.length});}});
  await check('C04_lookup_failure_distinct_from_restriction',async()=>{const e=environment(),s=await e.restore(comp.seed);e.setLookup(async()=>response({status:500,body:{detail:'synthetic'}}));await e.refresh(s).done;const text=e.text(s);assert.ok(text.includes('확인하지 못했어요'));assert.ok(!text.includes('현재 표시할 수 없는'));assert.ok(!text.includes(comp.candidate));observations.failure=text;});
  await check('C05_duplicate_source_deduplicated',async()=>{const e=environment(),s=await e.restore(short.seed);s.session.messages.push({...s.session.messages[0],id:'copy'});e.setLookup(async()=>response(short.lookups[0]));await e.refresh(s).done;assert.equal(e.calls.length,1);});
  await check('C06_no_ID_legacy_excluded_not_repaired',async()=>{const e=environment(),s=await e.restore(comp.seed);delete s.session.messages[0].dailyBackendSource;s.keys=e.helper.restoredProposalKeys([s.session]);assert.ok(e.text(s).includes(comp.candidate));observations.legacy={scope:'EXCLUDED_HOLD',old_body_still_visible:true};});
@@ -125,7 +134,12 @@ async function check(id,fn){try{await fn();rows.push({id,status:'PASS'});}catch(
   assert.ok(e.text(s).includes('개발해볼까요?'));assert.ok(!e.text(s).includes(comp.candidate));
   observations.multiple_sources={messages:s.session.messages.length,get_calls:e.calls.length};
  });
+ await check('M10_markerless_serialization_and_ambiguous_lookup',async()=>{
+  const e=environment(),s=await e.restore(comp.seed);assert.ok(s.session.messages[0].dailyBackendSource);assert.ok(!s.session.messages[0].proposalView);assert.equal(s.keys.size,1);
+  const ambiguous=get('test_M06').lookups[0];e.setLookup(async()=>response(ambiguous));await e.refresh(s).done;assert.ok(e.text(s).includes('확인하지 못했어요'));assert.ok(!e.text(s).includes(comp.candidate));assert.equal(e.calls.filter(c=>c.method!=='GET').length,0);
+  observations.historical={commit:historical.commit,app_blob:historical.app_blob,stored_json:s.stored_json,marker_absent:true,source_present:true};
+ });
  const result={cases:rows,observations,loaded_sources:loaded,counts:{PASS:rows.filter(r=>r.status==='PASS').length,FAIL:rows.filter(r=>r.status==='FAIL').length},
-  limits:['Actual TypeScript object creation, JSON storage/restore, effect closure, API and component tree; not full React App mount/browser','Recorded actual RAM ASGI responses; no second Backend run','Unrelated empty Daily normalization ports mocked; auth synthetic; replay UUID test-fixed'],backend_source:path.join(fixture,'backend-initial/summary.json')};
+  limits:['Exact d9c789e/a153223-parent message object, current JSON storage/restore, effect closure, API and component tree; not full React App mount/browser','Recorded actual RAM ASGI responses; no second Backend run','Unrelated empty Daily normalization ports mocked; auth synthetic; replay UUID test-fixed'],backend_source:path.join(fixture,'summary.json'),backend_sha256:process.env.NOIE_RESTORE_FIXTURE_SHA256,historical_format_sha256:process.env.NOIE_HISTORICAL_FORMAT_SHA256};
  fs.writeFileSync(path.join(out,'results',process.env.NOIE_CLIENT_RESULT||'client-initial.json'),JSON.stringify(result,null,2),{flag:'wx'});console.log(JSON.stringify(result.counts));process.exitCode=result.counts.FAIL?1:0;
 })().catch(error=>{fs.writeFileSync(path.join(out,'client-fatal.json'),JSON.stringify({error:String(error.stack)}),{flag:'wx'});process.exitCode=1;});

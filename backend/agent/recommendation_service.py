@@ -291,9 +291,9 @@ def read_source_display(db: Session, user_id: UUID, conversation_id: UUID, messa
     """원문 단위 복원 조회. 복수 후보는 선택하지 않고 기존 공개/봉인 정책을 재사용합니다."""
     from types import SimpleNamespace
     from models.chat_request import ChatRequestRecord
-    from memory_use_policy_service import MemoryUseDenied
+    from memory_use_policy_service import MemoryUseDenied, SIDECAR_KEY
     with db.no_autoflush:
-        owned = db.scalar(select(Message.id).join(Conversation, Conversation.id == Message.conversation_id)
+        owned = db.scalar(select(Message).join(Conversation, Conversation.id == Message.conversation_id)
             .join(User, User.id == Conversation.user_id).where(
             Message.id == message_id, Message.conversation_id == conversation_id,
             Message.role == 'user', Message.user_id == user_id,
@@ -306,18 +306,46 @@ def read_source_display(db: Session, user_id: UUID, conversation_id: UUID, messa
         requests = list(db.scalars(select(ChatRequestRecord).where(
             ChatRequestRecord.user_message_id == message_id,
             ChatRequestRecord.conversation_id == conversation_id).limit(2)))
-        if len(ids) != 1 or len(requests) != 1:
+        if len(ids) > 1 or len(requests) != 1:
             raise ValueError('suggest_display_ambiguous')
         request = requests[0]
         assistant = db.get(Message, request.assistant_message_id) if request.assistant_message_id else None
         if (request.status != 'completed' or not isinstance(request.response, dict) or assistant is None
                 or assistant.role != 'assistant' or assistant.conversation_id != conversation_id
-                or assistant.metadata_.get('recommendation_id') != str(ids[0])
+                or assistant.user_id not in (None, user_id) or not isinstance(assistant.metadata_, dict)
+                or assistant.metadata_.get('request_id') != str(request.request_id)
+                or request.response.get('request_id') != str(request.request_id)
+                or request.response.get('conversation_id') != str(conversation_id)
+                or request.response.get('user_message_id') != str(message_id)
+                or sha256(owned.content.encode()).hexdigest() != request.request_hash
                 or assistant.content != request.response.get('reply')):
             raise ValueError('suggest_display_unavailable')
-        result = dict(conversation_id=conversation_id, message_id=message_id, state='restricted', reply=None)
+        decision = assistant.metadata_.get('recommendation_decision')
+        if not isinstance(decision, dict):
+            raise ValueError('source_display_decision_missing')
+        role = 'proposal' if decision.get('status') == 'ADOPTED' else 'response'
+        if role == 'proposal':
+            if len(ids) != 1 or assistant.metadata_.get('recommendation_id') != str(ids[0]):
+                raise ValueError('suggest_display_unavailable')
+        else:
+            # 후보 0건은 일반 대화의 증거가 아닙니다. 서버가 저장한 비추천 판단도 필요합니다.
+            ordinary = ((decision.get('source') == 'lv3' and decision.get('status') == 'NONE')
+                or (decision.get('source') == 'lv4' and decision.get('status') in
+                    {'NO_RECOMMENDATION', 'NEEDS_INPUT', 'VALIDATION_REJECTED', 'TECHNICAL_FAILURE'}))
+            if (not ordinary or ids or assistant.metadata_.get('recommendation_id') is not None
+                    or not isinstance(assistant.metadata_.get(SIDECAR_KEY), dict)
+                    or request.response.get('proposal_view') is not None):
+                raise ValueError('source_display_decision_unavailable')
+        result = dict(conversation_id=conversation_id, message_id=message_id,
+                      content_role=role, state='restricted', reply=None)
         try:
-            get_recommendation(db, ids[0], user_id)
+            from agent.lv4.relationship_source import validate_semantic_audit
+            validate_semantic_audit(decision)
+            if role == 'proposal':
+                get_recommendation(db, ids[0], user_id)
+            else:
+                from memory_use_policy_service import require_source_use, chat_purpose
+                require_source_use(db, user_id, owned, chat_purpose(owned.content))
             context = SimpleNamespace(user_id=user_id, conversation_id=conversation_id,
                                       user_message_id=message_id, request_id=request.request_id)
             verify_completed_sealed_chat(db, context, assistant, request.response)

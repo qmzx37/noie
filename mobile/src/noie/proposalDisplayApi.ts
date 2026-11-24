@@ -20,7 +20,10 @@ export function createProposalDisplayReader(generation: number, origin = API_BAS
         throw new Error("표시할 대상을 확인하지 못했습니다.");
       }
       if (value.state === "restricted" && value.reply === null) return { state: "restricted" };
-      if (value.state === "allowed" && typeof value.reply === "string" && value.reply.length) return { state: "allowed", reply: value.reply };
+      if (value.state === "allowed" && typeof value.reply === "string" && value.reply.length &&
+          (value.content_role === undefined || value.content_role === "proposal" || value.content_role === "response")) {
+        return { state: "allowed", reply: value.reply, contentRole: value.content_role };
+      }
       throw new Error("표시 상태를 확인하지 못했습니다.");
     } finally { clearTimeout(timer); }
   };
