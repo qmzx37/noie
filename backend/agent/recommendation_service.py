@@ -287,6 +287,45 @@ def list_recommendations(db: Session, user_id: UUID, limit: int) -> list[Recomme
         raise RecommendationDatabaseError from error
 
 
+def read_source_display(db: Session, user_id: UUID, conversation_id: UUID, message_id: UUID):
+    """원문 단위 복원 조회. 복수 후보는 선택하지 않고 기존 공개/봉인 정책을 재사용합니다."""
+    from types import SimpleNamespace
+    from models.chat_request import ChatRequestRecord
+    from memory_use_policy_service import MemoryUseDenied
+    with db.no_autoflush:
+        owned = db.scalar(select(Message.id).join(Conversation, Conversation.id == Message.conversation_id)
+            .join(User, User.id == Conversation.user_id).where(
+            Message.id == message_id, Message.conversation_id == conversation_id,
+            Message.role == 'user', Message.user_id == user_id,
+            Conversation.user_id == user_id, Conversation.deleted_at.is_(None), User.deleted_at.is_(None)))
+        if owned is None:
+            raise RecommendationNotFoundError
+        ids = list(db.scalars(select(Recommendation.id).where(
+            Recommendation.user_id == user_id, Recommendation.conversation_id == conversation_id,
+            Recommendation.message_id == message_id).limit(2)))
+        requests = list(db.scalars(select(ChatRequestRecord).where(
+            ChatRequestRecord.user_message_id == message_id,
+            ChatRequestRecord.conversation_id == conversation_id).limit(2)))
+        if len(ids) != 1 or len(requests) != 1:
+            raise ValueError('suggest_display_ambiguous')
+        request = requests[0]
+        assistant = db.get(Message, request.assistant_message_id) if request.assistant_message_id else None
+        if (request.status != 'completed' or not isinstance(request.response, dict) or assistant is None
+                or assistant.role != 'assistant' or assistant.conversation_id != conversation_id
+                or assistant.metadata_.get('recommendation_id') != str(ids[0])
+                or assistant.content != request.response.get('reply')):
+            raise ValueError('suggest_display_unavailable')
+        result = dict(conversation_id=conversation_id, message_id=message_id, state='restricted', reply=None)
+        try:
+            get_recommendation(db, ids[0], user_id)
+            context = SimpleNamespace(user_id=user_id, conversation_id=conversation_id,
+                                      user_message_id=message_id, request_id=request.request_id)
+            verify_completed_sealed_chat(db, context, assistant, request.response)
+        except (RecommendationNotFoundError, ValueError, MemoryUseDenied):
+            return result
+        return {**result, 'state': 'allowed', 'reply': assistant.content}
+
+
 def require_suggest_read_authority(arguments, metadata):
     from lv4_production_service import validate_suggest_arguments
     binding = metadata.get('chat_delivery', {}) if isinstance(metadata, dict) else {}

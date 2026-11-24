@@ -332,6 +332,8 @@ export type ChatMessage = {
   text: string;
   reply?: string;
   proposalView?: ProposalView;
+  // 복원된 원문 결속 Suggest의 화면 전용 상태입니다. 영속 승인 근거가 아닙니다.
+  proposalDisplay?: "pending" | "restricted" | "unavailable";
   stateSummary?: string;
   analysis?: AnalyzeEmotionResponse;
   schedule?: ScheduleChatResult;

@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from agent.recommendation_schemas import RecommendationResponse
 from agent.recommendation_service import RecommendationDatabaseError, RecommendationNotFoundError, get_recommendation, list_recommendations
 from database import get_db
+from sqlalchemy.exc import SQLAlchemyError
 from auth_context import AuthPrincipal
 from auth_ownership import require_core_principal, require_matching_user_id
 
@@ -13,6 +14,22 @@ from auth_ownership import require_core_principal, require_matching_user_id
 # Principal이 authority이며, path/query UUID는 일치 여부만 확인합니다.
 
 router = APIRouter(tags=["recommendations"])
+
+
+@router.get('/recommendations/display')
+def get_source_display(conversation_id: UUID, message_id: UUID,
+                       principal: AuthPrincipal | None = Depends(require_core_principal), db: Session = Depends(get_db)):
+    if principal is None:
+        raise HTTPException(401, '인증이 필요합니다.')
+    from agent.recommendation_service import read_source_display
+    try:
+        return read_source_display(db, principal.user_id, conversation_id, message_id)
+    except RecommendationNotFoundError:
+        raise HTTPException(404, '표시할 추천을 확인할 수 없습니다.') from None
+    except ValueError:
+        raise HTTPException(409, 'suggest_display_unavailable') from None
+    except (SQLAlchemyError, RecommendationDatabaseError):
+        raise HTTPException(500, '추천 표시 상태를 확인하지 못했습니다.') from None
 
 
 @router.get("/recommendations/{event_id}", response_model=RecommendationResponse)

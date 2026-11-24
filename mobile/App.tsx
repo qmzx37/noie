@@ -55,6 +55,9 @@ import type {
   StartProjectInput,
 } from "./src/noie/types";
 import { proposalViewForReply } from "./src/noie/proposalView";
+import { projectRestoredSession, restoredProposalKeys, readRestoredProposals } from "./src/noie/restoredProposal";
+import type { RestoredViews } from "./src/noie/restoredProposal";
+import { createProposalDisplayReader } from "./src/noie/proposalDisplayApi";
 import {
   DEFAULT_FLOW_KEYS,
   MAX_FLOW_KEYS,
@@ -435,6 +438,8 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   const fallbackSession = useMemo(() => createEmptySession(), []);
 
   const [sessions, setSessions] = useState<ChatSession[]>([fallbackSession]);
+  const [restoredSources, setRestoredSources] = useState<Set<string>>(new Set());
+  const [restoredViews, setRestoredViews] = useState<RestoredViews>({ sessionId: "", values: {} });
   const [activeSessionId, setActiveSessionId] = useState(fallbackSession.id);
   const [dailyTraces, setDailyTraces] = useState<DailyTraceItem[]>([]);
   const [dailyLongRecords, setDailyLongRecords] = useState<DailyLongRecord[]>([]);
@@ -481,6 +486,18 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
 
   const activeSession =
     sessions.find((session) => session.id === activeSessionId) ?? sessions[0];
+  // A→B→A 방문도 새 권한 확인입니다. 이전 A의 결과로 첫 화면을 열지 않습니다.
+  const restoredVisit = useMemo(() => ({}), [activeSession?.id, restoredSources]);
+  const visibleChatSession = projectRestoredSession(activeSession, restoredSources, restoredViews, restoredVisit);
+  useEffect(() => {
+    if (!isHydrated || !activeSession) return;
+    let cancelled = false;
+    const read = createProposalDisplayReader(getAuthSessionGeneration());
+    void readRestoredProposals(activeSession, restoredSources, read).then(value => {
+      if (!cancelled) setRestoredViews({ ...value, visit: restoredVisit });
+    });
+    return () => { cancelled = true; };
+  }, [isHydrated, activeSession?.id, restoredSources, restoredVisit]);
   const activeProject =
     projects.find((project) => project.id === activeProjectId) ?? null;
   const activeProjectMessages = useMemo(
@@ -603,6 +620,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
         : [];
 
       if (Array.isArray(parsedSessions) && parsedSessions.length > 0) {
+        setRestoredSources(restoredProposalKeys(parsedSessions));
         setSessions(parsedSessions);
         setActiveSessionId(
           parsedSessions.some((session) => session.id === savedCurrentChatId)
@@ -3861,7 +3879,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
               />
             ) : (
               <ChatScreen
-              activeSession={activeSession}
+              activeSession={visibleChatSession}
               inputText={inputText}
               isHydrated={isHydrated}
               isSending={isSending}
