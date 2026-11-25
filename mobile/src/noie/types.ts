@@ -242,6 +242,14 @@ export type DailyTraceItem = {
   text?: string;
   originalText?: string;
   sourceMessageId?: string;
+  serverDaily?: {
+    requestId: string;
+    ownerId: string;
+    conversationId: string;
+    messageId: string;
+    status: "pending" | "linked";
+    dailyId?: string;
+  };
   isDone?: boolean;
   memoryType?: MemorySavePolicyType;
   saveTargets?: SaveDecision["saveTargets"];
@@ -333,7 +341,7 @@ export type ChatMessage = {
   reply?: string;
   proposalView?: ProposalView;
   // 복원된 과거 응답의 화면 전용 상태입니다. 영속 승인 근거가 아닙니다.
-  proposalDisplay?: "pending" | "restricted" | "unavailable" | "legacy_unbound";
+  proposalDisplay?: "pending" | "restricted" | "unavailable" | "legacy_unbound" | "unreferenced";
   stateSummary?: string;
   analysis?: AnalyzeEmotionResponse;
   schedule?: ScheduleChatResult;

@@ -6,6 +6,8 @@ import { ChatPermissionError } from "./src/noie/noieApi";
 import { scheduleTurn } from "./src/noie/scheduleChat";
 import { getAuthSessionGeneration } from "./src/auth/authSession";
 import { createDailyConsentClient, newDailyConsentRequestId } from "./src/noie/dailyConsentApi";
+import { createLocalDailyClient, localDailyFingerprint, resolveLocalDailyRecord, type ReviewedDailyRecord } from "./src/noie/localDailyApi";
+import { dailySelectionReply, localDailyChatChoice, selectedDailyRecord, type DailySelection } from "./src/noie/localDailyChatCommand";
 import type { ScheduleChatInput, SchedulePhase } from "./src/noie/scheduleChat";
 import {
   Alert,
@@ -428,6 +430,8 @@ export default function App() {
 
 function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   const dailyConsentInFlight = useRef(new Set<string>());
+  const dailySelection = useRef<DailySelection | null>(null);
+  const dailySelectionSerial = useRef(0);
   // 각 instance는 mount 당시 namespace를 고정합니다. 모든 기존 저장/초기화 호출이 이 경계를 사용합니다.
   const [accountStorage] = useState(() => createAccountStorage(accountNamespace));
   const { loadStringValue, removeStorageValue, saveJsonValue, saveStringValue } = accountStorage;
@@ -441,6 +445,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   const [restoredSources, setRestoredSources] = useState<Set<string>>(new Set());
   const [restoredViews, setRestoredViews] = useState<RestoredViews>({ sessionId: "", values: {} });
   const [activeSessionId, setActiveSessionId] = useState(fallbackSession.id);
+  useEffect(() => { dailySelection.current = null; dailySelectionSerial.current++; }, [activeSessionId]);
   const [dailyTraces, setDailyTraces] = useState<DailyTraceItem[]>([]);
   const [dailyLongRecords, setDailyLongRecords] = useState<DailyLongRecord[]>([]);
   const [dreamTorchId, setDreamTorchId] = useState<string | null>(null);
@@ -949,6 +954,41 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     const earlyScheduleRoute = findFutureOneTimeScheduleRoute(trimmedText);
 
     try {
+      if (!scheduleOverride) {
+        const choice = localDailyChatChoice(trimmedText);
+        if (choice) {
+          const generation = getAuthSessionGeneration();
+          const ticket = ++dailySelectionSerial.current;
+          const selected = choice.kind === "number" ? selectedDailyRecord(dailySelection.current, choice.number,
+            generation, sessionId, activeSession.backendConversationId, dailyTraces, sessions) : null;
+          dailySelection.current = null;
+          let reply = "";
+          if (selected) {
+            try {
+              const saved = await saveDailyTraceToServer(selected.recordId, selected);
+              reply = `서버에 기록했어요. Daily ID: ${saved.serverDaily!.dailyId}`;
+            } catch {
+              reply = "로컬 기록은 유지했어요. 서버 기록 결과를 확인하지 못했어요. 같은 기록으로 다시 요청해 주세요.";
+            }
+          } else {
+            try {
+              const rows = await createLocalDailyClient(generation).reviewList(dailyTraces, sessions, sessionId);
+              if (generation === getAuthSessionGeneration() && ticket === dailySelectionSerial.current) {
+                dailySelection.current = { generation, sessionId, conversationId: activeSession.backendConversationId ?? "",
+                  expiresAt: Date.now() + 5 * 60 * 1000, rows };
+                reply = dailySelectionReply(rows);
+              } else { reply = "대화가 변경되어 목록을 보류했어요. 다시 요청해 주세요."; }
+            } catch { reply = "기록 목록을 확인하지 못했어요. 서버에 저장하지 않았어요."; }
+          }
+          if (getAuthSessionGeneration() === generation) {
+            updateSession(sessionId, session => ({ ...session, messages: session.messages.map(message =>
+              message.id === assistantMessageId ? { id: assistantMessageId, role: "assistant", text: reply, reply,
+                createdAt: message.createdAt } : message) }));
+          }
+          return;
+        }
+      }
+      dailySelection.current = null; dailySelectionSerial.current++;
       const latest = [...activeSession.messages].reverse().find((message) => message.role === "assistant");
       const schedule = scheduleOverride ?? (latest?.scheduleDismissed ? undefined : scheduleTurn(latest?.schedule, "ROUTE"));
       const chatData = await requestChatReply(trimmedText, activeSession.messages, {
@@ -2439,6 +2479,49 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
       setSavingDailyTraceMessageIds((currentIds) =>
         currentIds.filter((id) => id !== messageId)
       );
+    }
+  };
+  const saveDailyTraceToServer = async (recordId: string, expected: ReviewedDailyRecord) => {
+    const target = resolveLocalDailyRecord(recordId, dailyTraces, sessions);
+    const messageId = target.item.sourceMessageId!;
+    if (dailyConsentInFlight.current.has(messageId)) throw new Error("Request in flight");
+    const generation = getAuthSessionGeneration();
+    const sessionId = target.sessionId;
+    const active = () => {
+      if (getAuthSessionGeneration() !== generation) throw new Error("Account changed");
+    };
+    dailyConsentInFlight.current.add(messageId);
+    setSavingDailyTraceMessageIds(ids => [...ids, messageId]);
+    try {
+      const saved = await createLocalDailyClient(generation).save(target.item, sessions, async updated => {
+        active();
+        const raw = await loadStringValue(STORAGE_KEYS.dailyTraces);
+        active();
+        const current: DailyTraceItem[] = raw ? JSON.parse(raw) : [];
+        const found = current.filter(item => item.id === updated.id);
+        if (found.length !== 1 || found[0].sourceMessageId !== updated.sourceMessageId ||
+            found[0].originalText !== updated.originalText ||
+            localDailyFingerprint(found[0], sessions) !== expected.fingerprint) throw new Error("Local record changed");
+        const next = current.map(item => item.id === updated.id ? { ...item, serverDaily: updated.serverDaily } : item);
+        await saveJsonValue(STORAGE_KEYS.dailyTraces, next);
+        active();
+        setDailyTraces(next);
+      }, true, expected);
+      active();
+      updateSession(sessionId, session => ({ ...session, messages: session.messages.map(item =>
+        item.id === messageId ? { ...item, dailyTraceNotice: "서버에도 기록했어요." } : item) }));
+      return saved;
+    } catch {
+      if (getAuthSessionGeneration() === generation) {
+        updateSession(sessionId, session => ({ ...session, messages: session.messages.map(item =>
+          item.id === messageId ? { ...item, dailyTraceNotice: "로컬 기록은 유지했어요. 서버 기록 상태를 다시 확인해 주세요." } : item) }));
+      }
+      throw new Error("Server record unconfirmed");
+    } finally {
+      dailyConsentInFlight.current.delete(messageId);
+      if (getAuthSessionGeneration() === generation) {
+        setSavingDailyTraceMessageIds(ids => ids.filter(id => id !== messageId));
+      }
     }
   };
   const dismissDailyTrace = async (messageId: string) => {

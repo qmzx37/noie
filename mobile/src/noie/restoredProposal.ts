@@ -13,6 +13,13 @@ function legacyProposalKey(sessionId: string, message: ChatMessage): string | un
   return `legacy-proposal:${JSON.stringify([sessionId, message.id])}`;
 }
 
+function unreferencedResponseKey(sessionId: string, message: ChatMessage): string | undefined {
+  const sourceId = message.dailyBackendSource?.messageId;
+  if (message.role !== "assistant" || readProposalView(message.proposalView) ||
+      (typeof sourceId === "string" && sourceId.trim().length > 0)) return undefined;
+  return `unreferenced-response:${JSON.stringify([sessionId, message.id])}`;
+}
+
 export function proposalSourceKey(message: ChatMessage): string | undefined {
   const source = message.dailyBackendSource;
   if (message.role !== "assistant" || !source ||
@@ -22,7 +29,7 @@ export function proposalSourceKey(message: ChatMessage): string | undefined {
 
 export function restoredProposalKeys(sessions: ChatSession[]): Set<string> {
   return new Set(sessions.flatMap(s => s.messages.flatMap(m => {
-    const key = legacyProposalKey(s.id, m) ?? proposalSourceKey(m); return key ? [key] : [];
+    const key = legacyProposalKey(s.id, m) ?? unreferencedResponseKey(s.id, m) ?? proposalSourceKey(m); return key ? [key] : [];
   })));
 }
 
@@ -31,6 +38,8 @@ export function projectRestoredSession(session: ChatSession | undefined, keys: S
   return { ...session, messages: session.messages.map(message => {
     const legacyKey = legacyProposalKey(session.id, message);
     if (legacyKey && keys.has(legacyKey)) return { ...message, proposalDisplay: "legacy_unbound" };
+    const unreferencedKey = unreferencedResponseKey(session.id, message);
+    if (unreferencedKey && keys.has(unreferencedKey)) return { ...message, proposalDisplay: "unreferenced" };
     const key = proposalSourceKey(message);
     if (!key || !keys.has(key)) return message;
     const view = views.sessionId === session.id && views.visit === visit ? views.values[key] : undefined;
