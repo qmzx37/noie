@@ -1,0 +1,52 @@
+{
+  "schema": "noie-c-final-integration-transfer-v1",
+  "date_kst": "2026-11-26",
+  "product_commit": "38c4b3cd3f0f630ba7a3bfdf2d6d113a2613344d",
+  "handoff_commit": "24265ee1e403095d1649ed72b11f649ae2287036",
+  "local_development": "CLOSED_CONFIRMED_APPROVED_LOCAL_SCOPE",
+  "no_new_exit_criteria": true,
+  "no_exit_matrix_research": true,
+  "items": [
+    {
+      "id": "C3-ACTUAL-MODEL",
+      "status": "NOT_RUN",
+      "cases": [
+        "C3-LIVE-GRAPH",
+        "C3-LIVE-TERMINOLOGY",
+        "C3-LIVE-MODULES"
+      ],
+      "observed_blocker": "lms server status: The server is not running.; unknown test isolation of inherited OPENAI_API_KEY",
+      "minimal_prerequisite": "Provide one already-available isolated model connection with confirmed endpoint/model/access or explicitly authorize preparing it. Keep auth/data synthetic and RAM DB isolated; use the adopted existing single recommendation call and actual /chat. This report does not start/install/configure that environment."
+    },
+    {
+      "id": "ORIGINAL-C-WHOLE-EXIT-CRITERIA",
+      "status": "UNCONFIRMED_TRANSFERRED",
+      "note": "Keep the existing recorded gap; no new search, test list, or invented exit criterion."
+    },
+    {
+      "id": "POSTGRESQL-INDEPENDENT-CONCURRENCY",
+      "status": "HOLD",
+      "note": "Existing external verification gate; not rerun."
+    },
+    {
+      "id": "SAFE-MODE-WHOLE-ADOPTION",
+      "status": "HOLD",
+      "note": "Local C3 semantic-expression adoption is retained; global adoption not granted."
+    },
+    {
+      "id": "BEHAVIOR-WHOLE-ACCEPTANCE",
+      "status": "HOLD",
+      "note": "No promotion from finite C3 tests or unavailable real model results."
+    },
+    {
+      "id": "IPHONE",
+      "status": "HOLD/NOT_RUN",
+      "note": "Final integration after A-D, not started here."
+    },
+    {
+      "id": "RELEASE",
+      "status": "BLOCKED",
+      "note": "No push, merge, production deployment."
+    }
+  ]
+}

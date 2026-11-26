@@ -1,0 +1,158 @@
+{
+  "date_kst": "2026-11-26",
+  "decision": {
+    "C_local_development": "CLOSED_CONFIRMED_APPROVED_LOCAL_SCOPE",
+    "product": "38c4b3cd3f0f630ba7a3bfdf2d6d113a2613344d",
+    "documentation": "24265ee1e403095d1649ed72b11f649ae2287036",
+    "C_whole": "ORIGINAL_FULL_EXIT_CRITERIA_UNCONFIRMED_TRANSFERRED_TO_FINAL_INTEGRATION",
+    "C3_actual_model": "NOT_RUN_TRANSFERRED",
+    "product_change_required": false,
+    "caveat": "No real-model product defect was reproduced because generation did not run; this is not proof of defect absence."
+  },
+  "git": {
+    "worktree": "C:/Users/qmzx3/noie-worktrees/c3-future-work-20261126",
+    "branch": "dev/noie-c3-future-work-recovery-web-20261126",
+    "start_HEAD": "24265ee1e403095d1649ed72b11f649ae2287036",
+    "end_HEAD": "24265ee1e403095d1649ed72b11f649ae2287036",
+    "status": "",
+    "new_commit": false
+  },
+  "prior_actual_model_check": {
+    "future": "actual_execution.actual_model=NOT_RUN",
+    "recovery": "web.actualModel=NOT_RUN",
+    "adoption": "retained_status.actual_model=NOT_RUN",
+    "prior_live_generation_PASS_or_FAIL_evidence": "NONE_IN_DESIGNATED_C3_EXECUTION_CHAIN",
+    "sources": [
+      {
+        "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-local-adoption-20261126-1\\REPORT.txt",
+        "sha256": "1c4e566cc52c9b5548b96fcc06aef32d5675ed04d23d88330196ae0ae43c7a11"
+      },
+      {
+        "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-local-adoption-20261126-1\\EVIDENCE.json",
+        "sha256": "b7abae4eb59bebce4b65f01737e2f6c5b1cd2be30327d959d4f1cf19b18c2ced"
+      },
+      {
+        "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-local-adoption-20261126-1\\ACCEPTANCE_MATRIX.json",
+        "sha256": "51b58397b9033c6d2a9fb0aa805e4d930795ad74e6e42a4974a63373a8856b7f"
+      },
+      {
+        "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-future-action-expression-20261126-1\\REPORT.txt",
+        "sha256": "7174f52c82944ca3fd5c16bcc4daf8e535071cea966eefa14913e8a56bcd523f"
+      },
+      {
+        "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-future-action-expression-20261126-1\\EVIDENCE.json",
+        "sha256": "3053b49ff3799f13f36788e8c338c5e8b6e7d82db7f21686f65e344edd242504"
+      },
+      {
+        "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-future-action-expression-20261126-1\\PRE_EXECUTION_FREEZE.json",
+        "sha256": "cabbaf185192534224f5cf8c4ed86567cf6c6a2ad91f3bfa8753fd576c470e3b"
+      },
+      {
+        "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-future-action-expression-20261126-1\\verified\\summary.json",
+        "sha256": "d2f0961e358c408288b3c41dc157a5821881697b95e47ac9018e79524e342d7b"
+      },
+      {
+        "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-future-action-expression-20261126-1\\RESULT_MATRIX.json",
+        "sha256": "e613e77c6e24c4e153212a3343f0b7c88544bdbf5d60f898d3ad64de89eabb7a"
+      },
+      {
+        "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c3-future-work-recovery-web-20261126-1\\REPORT.txt",
+        "sha256": "6764b8a0427d13d308163484ba693959c6ced5504a8f38e720555f7e7331199c"
+      },
+      {
+        "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c3-future-work-recovery-web-20261126-1\\EVIDENCE.json",
+        "sha256": "dfe9225a91e478ec10633c1b2ce60f0bac9cbb91a82dd3cca0184769e879c06e"
+      },
+      {
+        "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c3-future-work-recovery-web-20261126-1\\FINAL_INTEGRITY.json",
+        "sha256": "1e86791e6d96269f44363b32a362efde7b7c63a6a628670f616c122e13b1248b"
+      }
+    ]
+  },
+  "model_preflight": "MODEL_PREFLIGHT.json",
+  "actual_model_cases": [
+    {
+      "id": "C3-LIVE-GRAPH",
+      "action": "dependency graph visualization",
+      "status": "NOT_RUN",
+      "original_input_reference": "작업 순서를 추천해줘.",
+      "executed_input": null,
+      "route": "actual product /chat",
+      "model_output": null,
+      "reply": null,
+      "reason": "No currently confirmed usable isolated model connection: local LM Studio server OFF; process API credential has no confirmed isolated test project/endpoint/model binding. No model/service was started and the unspecified credential was not used.",
+      "transferred_to": "FINAL_INTEGRATION",
+      "expected": "Real model chooses the corresponding supported typed future operation/category; actual /chat preserves that action, canonical Recommendation storage, no completion claim or automatic Daily/Goal progress. Do not inject structured success output or substitute a generic work plan."
+    },
+    {
+      "id": "C3-LIVE-TERMINOLOGY",
+      "action": "design document terminology alignment",
+      "status": "NOT_RUN",
+      "original_input_reference": "작업 순서를 추천해줘.",
+      "executed_input": null,
+      "route": "actual product /chat",
+      "model_output": null,
+      "reply": null,
+      "reason": "No currently confirmed usable isolated model connection: local LM Studio server OFF; process API credential has no confirmed isolated test project/endpoint/model binding. No model/service was started and the unspecified credential was not used.",
+      "transferred_to": "FINAL_INTEGRATION",
+      "expected": "Real model chooses the corresponding supported typed future operation/category; actual /chat preserves that action, canonical Recommendation storage, no completion claim or automatic Daily/Goal progress. Do not inject structured success output or substitute a generic work plan."
+    },
+    {
+      "id": "C3-LIVE-MODULES",
+      "action": "module boundary separation",
+      "status": "NOT_RUN",
+      "original_input_reference": "작업 순서를 추천해줘.",
+      "executed_input": null,
+      "route": "actual product /chat",
+      "model_output": null,
+      "reply": null,
+      "reason": "No currently confirmed usable isolated model connection: local LM Studio server OFF; process API credential has no confirmed isolated test project/endpoint/model binding. No model/service was started and the unspecified credential was not used.",
+      "transferred_to": "FINAL_INTEGRATION",
+      "expected": "Real model chooses the corresponding supported typed future operation/category; actual /chat preserves that action, canonical Recommendation storage, no completion claim or automatic Daily/Goal progress. Do not inject structured success output or substitute a generic work plan."
+    }
+  ],
+  "integration_handoff": "INTEGRATION_HANDOFF.json",
+  "retained_results": {
+    "original_literal": {
+      "FAIL": 3
+    },
+    "approved_semantic_preservation": {
+      "PASS": 3
+    },
+    "source": "Prior frozen inputs/assertions and actual synthetic pipeline results retained unchanged; no new synthetic execution."
+  },
+  "scope_control": {
+    "no_product_import": true,
+    "runtime_ASGI_cases": 0,
+    "model_generation_calls": 0,
+    "paid_calls": 0,
+    "backend_or_browser_starts": 0,
+    "C1_C4_Recovery_Web_GP24_reruns": 0,
+    "no_impact_analysis_repeat": true,
+    "no_exit_criteria_search": true,
+    "no_model_server_start_load_or_install": true,
+    "no_D_or_Place_work": true,
+    "no_push_merge_deploy": true
+  },
+  "preservation": {
+    "tracked_sources": 600,
+    "all_raw_hashes_equal": true,
+    "original_evidence_hashes_equal": true,
+    "source_index": "SOURCE_INDEX.json"
+  },
+  "retained_status": {
+    "PostgreSQL_independent_connections": "HOLD",
+    "Safe_Mode_whole_adoption": "HOLD",
+    "Behavior": "HOLD",
+    "Daily_HTTP_Web": "existing PASS",
+    "Daily_whole": "PARTIAL",
+    "Daily_Native": "HOLD",
+    "GP24": "existing PASS",
+    "Frozen7": "NOT_RUN",
+    "N12": "HOLD",
+    "B7_iPhone": "HOLD",
+    "Release": "BLOCKED",
+    "D_Place": "NOT_STARTED_DEFERRED"
+  },
+  "only_next_model_prerequisite": "A confirmed isolated model endpoint/model and access binding, or separate authorization to prepare one; then run only the three real /chat cases during final integration."
+}

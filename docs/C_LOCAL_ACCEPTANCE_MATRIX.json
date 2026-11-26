@@ -144,6 +144,47 @@
       "configure_rows": 1,
       "manual_reselection": true,
       "scope": "explicit approval before goal effect; same source/Daily/Goal; no whole-C4 exit assertion"
+    },
+    {
+      "id": "C3-LIVE-GRAPH",
+      "result": "NOT_RUN_TRANSFERRED_TO_FINAL_INTEGRATION",
+      "new_run": false,
+      "evidence": "docs/evidence/c-local-final-closure-20261126/ACTUAL_MODEL_CASES.json",
+      "scope": "dependency graph visualization",
+      "reason": "Prior model preflight: local LM Studio server OFF; inherited API credential test isolation unconfirmed; no actual generation. Historical observations, not rechecked in this documentation commit."
+    },
+    {
+      "id": "C3-LIVE-TERMINOLOGY",
+      "result": "NOT_RUN_TRANSFERRED_TO_FINAL_INTEGRATION",
+      "new_run": false,
+      "evidence": "docs/evidence/c-local-final-closure-20261126/ACTUAL_MODEL_CASES.json",
+      "scope": "design document terminology alignment",
+      "reason": "Prior model preflight: local LM Studio server OFF; inherited API credential test isolation unconfirmed; no actual generation. Historical observations, not rechecked in this documentation commit."
+    },
+    {
+      "id": "C3-LIVE-MODULES",
+      "result": "NOT_RUN_TRANSFERRED_TO_FINAL_INTEGRATION",
+      "new_run": false,
+      "evidence": "docs/evidence/c-local-final-closure-20261126/ACTUAL_MODEL_CASES.json",
+      "scope": "module boundary separation",
+      "reason": "Prior model preflight: local LM Studio server OFF; inherited API credential test isolation unconfirmed; no actual generation. Historical observations, not rechecked in this documentation commit."
     }
-  ]
+  ],
+  "local_development": "CLOSED_USER_APPROVED_CONFIRMED_LOCAL_SCOPE",
+  "previous_handoff_commit": "24265ee1e403095d1649ed72b11f649ae2287036",
+  "final_closure": {
+    "approval": "USER_APPROVED",
+    "product_commit": "38c4b3cd3f0f630ba7a3bfdf2d6d113a2613344d",
+    "whole_C_completion_claimed": false,
+    "whole_exit_conditions": "UNCONFIRMED_TRANSFERRED_TO_FINAL_INTEGRATION",
+    "actual_model_cases": "NOT_RUN_3_TRANSFERRED_TO_FINAL_INTEGRATION",
+    "further_C_work": "STOP_ADDITIONAL_AUDITS_REPEAT_TESTS_UNNECESSARY_DOCS_AND_PRODUCT_CHANGES",
+    "D_preparation": "AUTHORIZED_EXISTING_DESIGN_AND_PLAN_ONLY",
+    "D_Place_product_changes": "REQUIRES_SEPARATE_DEVELOPMENT_COMMAND",
+    "remote_push_merge_deploy": "NOT_AUTHORIZED",
+    "runtime_tests_reexecuted": 0,
+    "integration_handoff": "evidence/c-local-final-closure-20261126/INTEGRATION_HANDOFF.json",
+    "actual_model_evidence": "evidence/c-local-final-closure-20261126/ACTUAL_MODEL_CASES.json",
+    "preserved_source_manifest": "evidence/c-local-final-closure-20261126/SOURCE_MANIFEST.json"
+  }
 }

@@ -1,0 +1,90 @@
+{
+  "environment": {
+    "collection": "Read-only PowerShell tool results; booleans only, no secret value or length recorded.",
+    "scopes": [
+      "Process",
+      "User",
+      "Machine"
+    ],
+    "process": {
+      "OPENAI_API_KEY_present": true,
+      "known_fixture_placeholder": false,
+      "OPENAI_BASE_URL_present": false,
+      "OPENAI_API_BASE_present": false,
+      "OPENAI_MODEL_present": false,
+      "OPENAI_AGENT_MODEL_present": false,
+      "NOIE_TEST_MODEL_BASE_URL_present": false,
+      "NOIE_TEST_MODEL_API_KEY_present": false,
+      "NOIE_TEST_MODEL_NAME_present": false,
+      "NOIE_LV4_PRODUCTION_ENABLED_present": false
+    },
+    "user_and_machine": {
+      "all_checked_key_endpoint_model_and_test_settings_present": false
+    },
+    "files_checked": [
+      "backend/.env",
+      "backend/.env.test",
+      "backend/.env.local",
+      "mobile/.env.test",
+      ".env.test",
+      ".env.local"
+    ],
+    "files_present": [],
+    "CLI": {
+      "lms_available": true,
+      "lms_path": "C:/Users/qmzx3/.lmstudio/bin/lms.exe",
+      "ollama_available": false,
+      "llama_server_available": false
+    },
+    "no_credential_values_read_from_files": true,
+    "no_default_external_provider_probe": true,
+    "key_project_isolation": "UNCONFIRMED_NOT_USED"
+  },
+  "CLI_commands": [
+    {
+      "command": "lms --help",
+      "context": "restricted sandbox",
+      "exit": 1,
+      "observed": "EPERM: operation not permitted, lstat C:\\Users\\qmzx3",
+      "model_call": false
+    },
+    {
+      "command": "lms --help",
+      "context": "approved ordinary-user Host",
+      "exit": 0,
+      "observed": "CLI supports status and server status; no start/load invoked",
+      "model_call": false
+    },
+    {
+      "command": "lms server --help",
+      "context": "approved ordinary-user Host",
+      "exit": 0,
+      "observed": "start, stop, status commands documented; only status used",
+      "model_call": false
+    },
+    {
+      "command": "lms status --help",
+      "context": "approved ordinary-user Host",
+      "exit": 0,
+      "observed": "--host localhost default/--port read-only connection options",
+      "model_call": false
+    },
+    {
+      "command": "lms status --host 127.0.0.1",
+      "context": "approved ordinary-user Host",
+      "exit": 0,
+      "stdout": "Server:  OFF \n\n(i) To start the server, run the following command:\n\n    lms server start\n",
+      "model_call": false
+    },
+    {
+      "command": "lms server status",
+      "context": "approved ordinary-user Host",
+      "exit": 0,
+      "stdout": "The server is not running.\n",
+      "model_call": false
+    }
+  ],
+  "network_generation_requests": 0,
+  "service_start_load_install_configure": 0,
+  "read_only_status_confirmation": true
+}

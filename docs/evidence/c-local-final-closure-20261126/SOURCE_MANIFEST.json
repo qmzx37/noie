@@ -1,0 +1,41 @@
+{
+  "schema": "noie-c-closure-preserved-sources-v1",
+  "date_kst": "2026-11-26",
+  "product_commit": "38c4b3cd3f0f630ba7a3bfdf2d6d113a2613344d",
+  "previous_handoff_commit": "24265ee1e403095d1649ed72b11f649ae2287036",
+  "purpose": "Durable snapshots for user-approved local closure and final integration transfer; no new execution or adoption beyond that approval.",
+  "snapshots_are_historical": true,
+  "original_evidence_unchanged": true,
+  "files": [
+    {
+      "file": "REPORT.txt",
+      "source": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-local-final-closure-20261126-1\\REPORT.txt",
+      "sha256": "843e99e22cb99ba78687ee78512e18fe80a96c6ebff103b28618bdaa361f1541",
+      "bytes": 8839
+    },
+    {
+      "file": "EVIDENCE.json",
+      "source": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-local-final-closure-20261126-1\\EVIDENCE.json",
+      "sha256": "d698b1e9783a42f6dc0b8c38051fa234f16ba0354b9fb2a7312fdc7855c5aec5",
+      "bytes": 7925
+    },
+    {
+      "file": "MODEL_PREFLIGHT.json",
+      "source": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-local-final-closure-20261126-1\\MODEL_PREFLIGHT.json",
+      "sha256": "9c0d2539eca2895b94d7532238787330923b976b3f192afa2b2ff87aa1fe6cb8",
+      "bytes": 2755
+    },
+    {
+      "file": "ACTUAL_MODEL_CASES.json",
+      "source": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-local-final-closure-20261126-1\\ACTUAL_MODEL_CASES.json",
+      "sha256": "13581c945f5d9d187b6fac2010b5e86a6e32d1751118c57f27b8fc4d8b9d814d",
+      "bytes": 2674
+    },
+    {
+      "file": "INTEGRATION_HANDOFF.json",
+      "source": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-local-final-closure-20261126-1\\INTEGRATION_HANDOFF.json",
+      "sha256": "d0be33828f51d6b6e2fdd73bd34fc8212d26d3186e8a7346304099c61462e266",
+      "bytes": 1945
+    }
+  ]
+}

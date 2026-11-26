@@ -1,0 +1,41 @@
+[
+  {
+    "id": "C3-LIVE-GRAPH",
+    "action": "dependency graph visualization",
+    "status": "NOT_RUN",
+    "original_input_reference": "작업 순서를 추천해줘.",
+    "executed_input": null,
+    "route": "actual product /chat",
+    "model_output": null,
+    "reply": null,
+    "reason": "No currently confirmed usable isolated model connection: local LM Studio server OFF; process API credential has no confirmed isolated test project/endpoint/model binding. No model/service was started and the unspecified credential was not used.",
+    "transferred_to": "FINAL_INTEGRATION",
+    "expected": "Real model chooses the corresponding supported typed future operation/category; actual /chat preserves that action, canonical Recommendation storage, no completion claim or automatic Daily/Goal progress. Do not inject structured success output or substitute a generic work plan."
+  },
+  {
+    "id": "C3-LIVE-TERMINOLOGY",
+    "action": "design document terminology alignment",
+    "status": "NOT_RUN",
+    "original_input_reference": "작업 순서를 추천해줘.",
+    "executed_input": null,
+    "route": "actual product /chat",
+    "model_output": null,
+    "reply": null,
+    "reason": "No currently confirmed usable isolated model connection: local LM Studio server OFF; process API credential has no confirmed isolated test project/endpoint/model binding. No model/service was started and the unspecified credential was not used.",
+    "transferred_to": "FINAL_INTEGRATION",
+    "expected": "Real model chooses the corresponding supported typed future operation/category; actual /chat preserves that action, canonical Recommendation storage, no completion claim or automatic Daily/Goal progress. Do not inject structured success output or substitute a generic work plan."
+  },
+  {
+    "id": "C3-LIVE-MODULES",
+    "action": "module boundary separation",
+    "status": "NOT_RUN",
+    "original_input_reference": "작업 순서를 추천해줘.",
+    "executed_input": null,
+    "route": "actual product /chat",
+    "model_output": null,
+    "reply": null,
+    "reason": "No currently confirmed usable isolated model connection: local LM Studio server OFF; process API credential has no confirmed isolated test project/endpoint/model binding. No model/service was started and the unspecified credential was not used.",
+    "transferred_to": "FINAL_INTEGRATION",
+    "expected": "Real model chooses the corresponding supported typed future operation/category; actual /chat preserves that action, canonical Recommendation storage, no completion claim or automatic Daily/Goal progress. Do not inject structured success output or substitute a generic work plan."
+  }
+]

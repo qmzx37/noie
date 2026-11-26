@@ -9,9 +9,17 @@
 - 브랜치: `dev/noie-c3-future-work-recovery-web-20261126`.
 - Worktree: `C:\Users\qmzx3\noie-worktrees\c3-future-work-20261126`.
 - 수용 대응표: [C_LOCAL_ACCEPTANCE_MATRIX.json](C_LOCAL_ACCEPTANCE_MATRIX.json).
-- 통합 감사: `C:\Users\qmzx3\AppData\Local\Temp\noie-c-local-adoption-20261126-1\REPORT.txt`, `EVIDENCE.json`, `IMPACT_REVIEW.json`.
+- 기존 인계 커밋: `24265ee1e403095d1649ed72b11f649ae2287036`.
+- 영구 종료 증거: [종료·최종 통합 인계](evidence/c-local-final-closure-20261126/README.md).
+- 이전 정적 영향 검토: `C:\Users\qmzx3\AppData\Local\Temp\noie-c-local-adoption-20261126-1\IMPACT_REVIEW.json` (기존 근거, 재검토하지 않음).
 
-현재 브랜치는 C-4를 상속한다. 다른 브랜치 병합이나 제품 재구현 없이 이 브랜치를 그대로 로컬 기준으로 사용한다. 이 문서를 담은 인계 커밋은 문서-only이며 제품 기준 SHA와 구분한다. 정확한 인계 SHA는 위 외부 REPORT.txt에 기록한다.
+현재 브랜치는 C-4를 상속한다. 다른 브랜치 병합이나 제품 재구현 없이 이 브랜치를 그대로 로컬 기준으로 사용한다. 이번 최종 인계는 문서·종료 증거만 보존하며 제품 기준 SHA는 변경하지 않는다. 최종 인계 커밋은 Git 이력으로 식별하고 제품 커밋과 구분한다.
+
+## Final Closure Approval
+
+정환이 **확인된 C 로컬 개발 및 검증 범위의 종료와 최종 채택을 승인**했다. 실제 모델 3건 NOT_RUN과 미확인 전체 종료 조건은 최종 통합 단계로 이관한다. 이는 C 전체 종료 조건 충족이나 Release 승인이 아니다.
+
+C에 대한 추가 감사·반복 검증·불필요한 문서 작성·제품 수정을 중단한다. D 착수 준비는 기존 D 설계·개발 계획 범위에서 승인됐으며, **D·Place 제품 수정은 별도 개발 명령 전까지 시작하지 않는다.** 원격 push·병합·배포는 승인하지 않는다.
 
 ## Approved C-3 Expression Policy
 
@@ -66,7 +74,7 @@ C-4의 실제 Daily ID는 `352243cf-e273-4f29-a57d-3839da8f4b7a`, Goal ID는 `2b
 | `noie-c-four-web-daily-gp24-20261125-1` | 같은 Daily/목표/원문·명시 승인·정확 수량1회 적용의 실제 Web 증거. |
 | `noie-c-behavior-reports-integration-20261122-1` | C01-C08 단일 통합8 PASS와 원래 Fixture/Assertion 결속. |
 
-각 REPORT/EVIDENCE와 실제 결과 경로는 대응표 및 이번 외부 EVIDENCE에 기록한다. 기존 원본 증거는 읽기 전용으로 유지한다.
+과거 검증의 REPORT/EVIDENCE와 실제 결과 경로는 대응표의 기존 참조를 유지한다. 최종 통합에 필요한 종료 증거 5개는 [저장소 증거 폴더](evidence/c-local-final-closure-20261126/README.md)에 원본 바이트 그대로 보존했으며 [출처·해시 목록](evidence/c-local-final-closure-20261126/SOURCE_MANIFEST.json)으로 연결한다. 기존 원본 증거는 수정하지 않는다.
 
 ## Impact Review and Verification Reuse
 
@@ -77,19 +85,19 @@ C-4의 실제 Daily ID는 `352243cf-e273-4f29-a57d-3839da8f4b7a`, Goal ID는 `2b
 - C-4 출처 조회: `read_source_display`와 일반 응답의 봉인 검사는 AST 동일하다. 기존 대표 흐름은 Recommendation0이고, 일반 응답 분기는 새 typed Recommendation 검증에 들어가지 않는다.
 - 모바일·로컬 번호 선택·서버 Daily·GP24 코드는 그대로다. 이 검토로 구체적인 changed execution path가 확인되지 않아 기존 C-2·C-4 PASS를 재사용했다.
 
-이번 작업의 런타임 테스트는 **0회**다. blob/hash/AST와 호출 분기 검토는 정적 확인이며 새로운 API/Web PASS로 세지 않는다. 제품/Fixture/Assertion 변경, 기존8건·22건·Recovery·Web·GP24 전체 재실행은 없다. 문서-only 작업이므로 DB/모델/브라우저/TypeScript 빌드도 실행하지 않았다.
+이 절은 이전 인계 `24265ee1`의 정적 검토 근거이며 이번에 반복하지 않았다. 이번 종료 문서 반영은 **런타임 테스트0회**, 제품/Fixture/Assertion 변경0이다. 기존8건·22건·Recovery·Web·GP24, 모델 연결 사전 확인, DB/모델/브라우저/TypeScript 빌드를 재실행하지 않았다.
 
 ## Completion and Remaining Gates
 
-**확인된 위 로컬 검증 범위는 완료/PASS이며, C-3 표현 기준은 로컬 채택됐다.**
+**확인된 위 로컬 개발·검증 범위는 최종 채택 및 종료됐으며, C-3 표현 기준의 로컬 채택을 유지한다.**
 
 **원래 C 전체와 C-4 전체 종료 조건은 여전히 미확정이므로 전체 C는 PARTIAL/HOLD다.** 첫 C-0/C-1의 일부 계약·C-4 대표 한 건을 전체 번호별 종료 조건으로 확대하거나 빈 항목을 임의 생성하지 않는다. 이전 수용표에 있던 전체 종료표 원문 공백은 그대로 남는다.
 
-- 실제 모델은 NOT_RUN이다. 합성 생성·인증/추출과 실제 RAM 제품 처리를 구분한다.
+- 실제 모델 3건은 각각 NOT_RUN으로 최종 통합에 이관한다: [그래프·문서 용어·모듈 경계 사례](evidence/c-local-final-closure-20261126/ACTUAL_MODEL_CASES.json). 과거 확인에서 로컬 모델 서버는 OFF였고 상속 API credential의 테스트 격리는 미확인이었다. 이 상태를 이번에 다시 조회하지 않았다. 합성 의미 보존3 PASS를 실제 모델 PASS로 확대하지 않는다.
 - 독립 연결 PostgreSQL 동시성 및 Daily Native는 HOLD다. RAM 재전송·복구 성공으로 덮지 않는다.
 - 이번 C-3 로컬 채택은 Safe Mode 전체 채택이나 Behavior 전체 수용 승인이 아니다. 둘 다 HOLD를 유지한다.
-- D·Place는 보류하며 병합하지 않는다. iPhone은 A-D 개발·로컬/Web 이후 최종 통합 단계다.
+- D 착수 준비만 기존 설계·계획 범위로 승인됐다. D·Place 제품 수정은 별도 명령 전까지 시작하지 않고 병합하지 않는다. iPhone은 A-D 개발·로컬/Web 이후 최종 통합 단계다.
 - Daily HTTP/Web 기존 PASS, Daily 전체 PARTIAL/Native HOLD, GP24 기존 PASS 유지.
 - Frozen7 NOT_RUN, N12 HOLD, B-7 iPhone HOLD, Release BLOCKED. 운영 배포 금지.
 
-다음 최소 작업은 C 전체의 원래 종료 조건 원문/승인 범위를 한 번 확정하는 것이다. 현재 로컬 PASS를 새로 정의한 전체 수용 기준으로 대체하지 않는다. 이번 인계는 로컬 문서 커밋만 허용하며 push·병합·배포는 하지 않는다.
+미확인 전체 종료 조건과 기존 잔여 HOLD는 [최종 통합 인계 목록](evidence/c-local-final-closure-20261126/INTEGRATION_HANDOFF.json)에 보존한다. 이를 이유로 C 로컬 개발을 다시 열거나 새 종료 조건을 임의로 만들지 않는다. 이번 승인 범위는 종료 문서·필요 증거의 영구 보존과 로컬 커밋이며 push·병합·배포는 하지 않는다.
