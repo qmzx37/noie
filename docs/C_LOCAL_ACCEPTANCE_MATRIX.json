@@ -1,0 +1,149 @@
+{
+  "schema": "noie-c-local-acceptance-v1",
+  "date_kst": "2026-11-26",
+  "product_commit": "38c4b3cd3f0f630ba7a3bfdf2d6d113a2613344d",
+  "inherits_c4": "95b46170e9cbcf3973f5f8dbfa0825d9dc6ceee3",
+  "branch": "dev/noie-c3-future-work-recovery-web-20261126",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\c3-future-work-20261126",
+  "adoption": "C3_APPROVED_SEMANTIC_EXPRESSION_ADOPTED_FOR_LOCAL_C_DEVELOPMENT",
+  "local_verified_scope": "COMPLETE_PASS_FOR_ENUMERATED_SCOPES_ONLY",
+  "whole_C": "PARTIAL_HOLD_ORIGINAL_FULL_EXIT_CRITERIA_UNCONFIRMED",
+  "policy": [
+    "Server expression may preserve graph visualization, document terminology alignment and module boundary separation semantically.",
+    "No unverified completion, success or existence of a particular object; generic future categories are not object IDs.",
+    "A generic work-order plan is not a substitute for any of the three actions.",
+    "Original literal3 FAIL retained; new typed semantic3 PASS is the local adoption basis.",
+    "No change to execution/approval/ownership/Daily/Goal progress authority; no deployment or whole-C approval."
+  ],
+  "rows": [
+    {
+      "id": "C-0",
+      "original_numbered_scope": "NOT_RECOVERED",
+      "recovered_contract": "First C Goal/Daily reuse safety + explicit owner-only read-only inspection",
+      "authority": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-goal-daily-evidence-20261119-1\\REPORT.txt",
+      "evidence": "docs/C_GOAL_DAILY_VERIFIED_EVIDENCE.json and original first-slice REPORT",
+      "historical_scope": "55 C/18 B across distinct historical runs plus selected portability; not rerun or new PASS",
+      "status": "PARTIAL_FOR_WHOLE_NUMBERED_UNIT",
+      "reason": "First-slice scope is explicit; full numbered C-0 exit criteria are not recovered. Do not adopt an old unapproved draft as current policy."
+    },
+    {
+      "id": "C-1",
+      "original_numbered_scope": "NOT_RECOVERED_AS_FULL_EXIT_MATRIX",
+      "recovered_contract": "Daily record, ownership/current source, explicit revision/withdrawal and safe read/preview",
+      "evidence": "Daily HTTP/Web final audit9 unique across2 runs; later C2 actual revision readbacks; current C4 user-selected normal Daily flow",
+      "status": "EXISTING_APPROVED_SCOPES_PASS_DAILY_OVERALL_PARTIAL",
+      "reason": "Daily HTTP/Web PASS retained, Native HOLD external; no claim that9 UI cases define all local C-1 completion."
+    },
+    {
+      "id": "C-2",
+      "original_numbered_scope": "Goal/action linkage supported by current request and GP24 adopted contracts",
+      "recovered_contract": "Explicit pair/card approval, distinct confirmations, exact quantity, partial/finalize outcomes, no automatic goal completion; stale source readback",
+      "evidence": "GP24 H01/H02/W01-W12 accepted14 scopes across3 historical runs; C2 revision and withdrawal readback PASS both reused, no new runtime PASS.",
+      "status": "PASS_RECOVERED_LIMITED_LOCAL_CONTRACTS",
+      "not_done": "PostgreSQL independent connection concurrency and all unenumerated integration variants are not promoted"
+    },
+    {
+      "id": "C-3",
+      "recovered_contract": "Behavior report interpretation, Action/Receipt/result alignment, safe Suggest display/storage and normal concrete future proposals",
+      "evidence": "C01-C08 integration8 reused; typed semantic3/3, prior22 safeguards, Recovery3/3 and real Expo Web1/1 reused on bound product38c4b3cd",
+      "status": "ADOPTED_LOCAL_APPROVED_SCOPE_PASS",
+      "reason": "User approves semantic-preserving server expression for local C development. Literal3 FAIL remain original-criterion results, not deleted or relabeled."
+    },
+    {
+      "id": "C-4",
+      "recovered_contract": "Same user/session report -> local save -> explicit server Daily -> same Daily selected -> explicit GP24 quantity apply once",
+      "evidence": "C4-WEB-REPRESENTATIVE-01/subcases01-04 reused;596 source files matched inherited95b; relevant C4 execution path unchanged across C3 product7-file delta.",
+      "status": "PASS_REPRESENTATIVE_WHOLE_EXIT_HOLD",
+      "reason": "Manual same-Daily reselection matches known explicit GP24 UI contract; full C-4 acceptance matrix not recovered, not invented C4 commit95b is direct parent of adopted C3 product38c4b3cd; representative paths reviewed unchanged, no whole-exit inference."
+    }
+  ],
+  "runtime_tests_this_task": 0,
+  "impact_review": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-local-adoption-20261126-1\\IMPACT_REVIEW.json",
+  "retained_limits": [
+    "actual model NOT_RUN",
+    "independent PostgreSQL concurrency HOLD",
+    "Daily Native HOLD",
+    "iPhone final integration after A-D; HOLD/NOT_RUN",
+    "Safe Mode global adoption HOLD",
+    "Behavior whole acceptance HOLD",
+    "full C-0..C-4 exit matrix not recovered",
+    "Release BLOCKED"
+  ],
+  "contracts": [
+    {
+      "id": "C01-C08",
+      "result": "PASS_8_OF_8_SINGLE_HISTORICAL_RAM_ASGI_RUN",
+      "new_run": false,
+      "evidence": "docs/BEHAVIOR_REPORT_INTEGRATION.md and BEHAVIOR_REPORT_INTEGRATION_RESULTS.json",
+      "scope": "8 independent RAM fixtures in one prior child, not8-turn conversation"
+    },
+    {
+      "id": "GP24",
+      "result": "EXISTING_APPROVED_SCOPE_PASS",
+      "new_run": false,
+      "evidence": "prior GP24 audit referenced in closeout;14 unique HTTP/Web contracts across runs, not one14-case run"
+    },
+    {
+      "id": "C2-REVISION-GP24-READBACK-01",
+      "result": "PASS_REUSED",
+      "new_run": false,
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-behavior-gp24-revision-readback-20261125-1\\EVIDENCE.json",
+      "scope": "corrected source redacted; evaluation_blocked/null; GET write0 and ledger preserved"
+    },
+    {
+      "id": "C2-WITHDRAW-GP24-READBACK-01",
+      "result": "PASS_REUSED",
+      "new_run": false,
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-local-closeout-20261126-1\\withdraw-once\\RESULT.json",
+      "scope": "actual withdrawal; old card redaction, blocked/null, read DML0, ledger unchanged"
+    },
+    {
+      "id": "C3-TYPED-MEANING-01..03",
+      "result": "PASS_3_OF_3_ADOPTED_LOCAL",
+      "new_run": false,
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-future-action-expression-20261126-1\\verified\\summary.json",
+      "scope": "three distinct actions through actual /chat/save/exact replay, synthetic Responses JSON"
+    },
+    {
+      "id": "C3-ORIGINAL-LITERAL-01..03",
+      "result": "FAIL_3_RETAINED",
+      "new_run": false,
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-future-action-expression-20261126-1\\RESULT_MATRIX.json",
+      "scope": "original candidate substring/storage equality not satisfied by new server phrasing; never relabeled"
+    },
+    {
+      "id": "C3-SAFETY-22",
+      "result": "EXISTING_FOCUSED_RUN_22_PASS",
+      "new_run": false,
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-future-action-expression-20261126-1\\verified\\summary.json",
+      "scope": "overlaps typed3; false-premise/replay blocked, short suggestion, schema/source controls; do not add counts"
+    },
+    {
+      "id": "C3-RECOVERY-R01..R03",
+      "result": "PASS_3_OF_3_REUSED",
+      "new_run": false,
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c3-future-work-recovery-web-20261126-1\\ram-attempt-01\\summary.json",
+      "scope": "precommit fail-closed; explicit Recovery same IDs/seal; response-loss exact replay"
+    },
+    {
+      "id": "C3-EXPO-W01",
+      "result": "PASS_1_OF_1_REUSED",
+      "new_run": false,
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c3-future-work-recovery-web-20261126-1\\web\\W01.json",
+      "scope": "real Chrome live/proposal notice/source-bound refresh; chat1/automatic0/duplicate0/storage unchanged"
+    },
+    {
+      "id": "C4-WEB-REPRESENTATIVE-01",
+      "result": "PASS_REUSED_REPRESENTATIVE_ONLY",
+      "new_run": false,
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-four-web-daily-gp24-20261125-1\\EVIDENCE.json",
+      "daily_id": "352243cf-e273-4f29-a57d-3839da8f4b7a",
+      "goal_id": "2bc72ae8-9e5c-4ddb-bd17-69a989e0cb44",
+      "quantity": "1.000 count",
+      "apply_rows": 1,
+      "configure_rows": 1,
+      "manual_reselection": true,
+      "scope": "explicit approval before goal effect; same source/Daily/Goal; no whole-C4 exit assertion"
+    }
+  ]
+}

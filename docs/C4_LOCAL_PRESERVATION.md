@@ -2,6 +2,10 @@
 
 This is a local preservation branch, not a merge, release, or production approval.
 
+## Current Local Adoption Note (2026-11-26)
+
+This document preserves the historical C-4 checkpoint at `95b46170e9cbcf3973f5f8dbfa0825d9dc6ceee3`. Its source-preservation facts and representative Web PASS remain unchanged. The descendant `38c4b3cd3f0f630ba7a3bfdf2d6d113a2613344d` is now approved as the local C development product baseline, including the limited C-3 semantic-preserving server expression policy. See [C_LOCAL_ACCEPTANCE.md](C_LOCAL_ACCEPTANCE.md) and [C_LOCAL_ACCEPTANCE_MATRIX.json](C_LOCAL_ACCEPTANCE_MATRIX.json) for the current policy, evidence, and separate whole-C gates. This note does not adopt Safe Mode globally or approve a release.
+
 ## Source Identity
 
 - Base commit: `93bf3b15d042a03823c70a694b4c937225295df8`.
@@ -43,7 +47,7 @@ There is no automatic saved-record-to-GP24 target handoff. The representative PA
 
 **C-4 whole-completion criteria remain unconfirmed.** The representative Web PASS is not a whole C-4 or A/B/C/D completion declaration.
 
-C-3 adoption **HOLD**; PostgreSQL concurrency **HOLD**; Safe Mode adoption **HOLD**; Behavior **HOLD**; Daily overall **PARTIAL**, Native **HOLD**. Existing approved GP24 PASS and Daily HTTP/Web PASS retain only their original scopes.
+C-3 adoption was **HOLD at this historical C-4 checkpoint**; the limited local C-3 adoption recorded above supersedes that adoption decision only. PostgreSQL concurrency **HOLD**; Safe Mode adoption **HOLD**; Behavior **HOLD**; Daily overall **PARTIAL**, Native **HOLD**. Existing approved GP24 PASS and Daily HTTP/Web PASS retain only their original scopes.
 
 Frozen7 **NOT_RUN**; N12 **HOLD**; B-7 iPhone **HOLD**; Release **BLOCKED**. iPhone remains in final integration after A-D implementation and local/Web verification. No production deployment.
 
