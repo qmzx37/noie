@@ -381,7 +381,10 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
                 db.execute(text("SET TRANSACTION READ ONLY"))
                 if place:
                     from memory_use_policy_service import authorized_place_events
+                    situation = resolve_current_situation(db, user_id, reference_time)
                     rows = service(db, user_id, 25, use_purpose="RECOMMENDATION", reference_time=reference_time)
+                    rows = [row for row in rows if row.kind != "context" or (situation is not None
+                        and situation.temporal_status == "current" and row.id == situation.place_event_id)]
                     rows = authorized_place_events(db, user_id, rows, reference_time, "RECOMMENDATION")
                 elif record_model is not None:
                     from memory_use_policy_service import authorized_canonical_records

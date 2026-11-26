@@ -177,8 +177,12 @@ def load_recommendation_context(user_id: UUID, as_of: datetime, question: str = 
         result.dream_goals = [snapshot(row, ("statement", "kind")) for row in goals]
         from agent.daily_derived_binding import snapshot as daily_snapshot
         result.daily_life,result.daily_revision_binding=daily_snapshot(db,user_id,as_of,related,'RECOMMENDATION',reuse_key=topics,known_epoch=owner[1])
-        location = db.scalar(owned(PlaceEvent).where(location_choice, related(PlaceEvent.place_name), PlaceEvent.kind == "context", PlaceEvent.created_at >= cutoff)
-                             .order_by(PlaceEvent.created_at.desc(), PlaceEvent.id.desc()).limit(1))
+        # Resolve currentness before relevance/permission filtering: an old matching
+        # place must not revive after a newer, pending, departed or restricted report.
+        from agent.place_event_service import resolve_current_situation
+        situation = resolve_current_situation(db, user_id, as_of) if location_choice else None
+        location = db.scalar(owned(PlaceEvent).where(PlaceEvent.id == situation.place_event_id,
+            related(PlaceEvent.place_name))) if situation is not None and situation.temporal_status == "current" else None
         preferences = db.scalars(owned(PlaceEvent).where(location_choice, related(PlaceEvent.place_name), PlaceEvent.kind == "preference")
                                  .order_by(PlaceEvent.created_at.desc(), PlaceEvent.id.desc()).limit(3)).all()
         from memory_use_policy_service import authorized_place_events

@@ -57,10 +57,11 @@ def resolve_current_situation(db: Session, user_id: UUID, as_of) -> CurrentSitua
                 .join(Conversation, Conversation.id == Message.conversation_id).join(User, User.id == Conversation.user_id).where(
                     PlaceEvent.user_id == user_id, Message.user_id == user_id, Message.role == "user",
                     Conversation.user_id == user_id, Conversation.deleted_at.is_(None), User.deleted_at.is_(None),
-                    Message.created_at <= as_of, PlaceEvent.metadata_["context_v1"]["version"].as_string() == "context-v1")
+                    Message.created_at <= as_of, PlaceEvent.kind == "context")
                 .order_by(Message.created_at.desc(), Message.id.desc()).limit(1))
             return CurrentSituation(reason="expired" if known.created_at.utcoffset() is not None
-                and known.created_at <= cutoff else "incomplete") if known else None
+                and known.created_at <= cutoff and explicit_context_statement(known.content) is not None
+                else "incomplete") if known else None
         source, report = reports[0]
         if source.created_at.utcoffset() is None:
             return CurrentSituation(reason="incomplete")
@@ -98,12 +99,13 @@ def resolve_current_situation(db: Session, user_id: UUID, as_of) -> CurrentSitua
                 reason="reported", reported_at=source.created_at, place_event_id=row.id)
         # Departure does not prove activity completion or identify a new location.
         last_activity = None
-        for previous, older in reports[1:]:
-            if (older["change"] == "present" and older["activity"] is not None
+        # A departure cannot carry activity across another place or a new stay.
+        if len(reports) > 1:
+            previous, older = reports[1]
+            if (older["place"] == report["place"] and older["change"] == "present" and older["activity"] is not None
                     and previous.created_at.utcoffset() is not None
                     and previous.created_at > as_of - timedelta(minutes=120) and stored(previous, older) is not None):
                 last_activity = older["activity"]
-                break
         return CurrentSituation(reason="departed", last_reported_activity=last_activity, reported_at=source.created_at)
 
 
