@@ -11,6 +11,7 @@ from models.message import Message
 from models.conversation import Conversation
 from models.agent_action import AgentAction
 from agent.place_schemas import CurrentSituation, RecordPlaceEventArguments, explicit_context_statement
+from agent.place_report import parse_place_report, PLACE_REPORT_CUES
 
 
 class PlaceEventNotFoundError(Exception):
@@ -31,17 +32,26 @@ def resolve_current_situation(db: Session, user_id: UUID, as_of) -> CurrentSitua
             Message.user_id == user_id, Message.role == "user", Conversation.user_id == user_id,
             Conversation.deleted_at.is_(None), User.deleted_at.is_(None), Message.created_at <= as_of,
             Message.created_at > cutoff,
-            or_(Message.content.contains("지금", autoescape=True), Message.content.contains("이제", autoescape=True)),
+            or_(*(Message.content.contains(cue, autoescape=True) for cue in PLACE_REPORT_CUES)),
         ).order_by(Message.created_at.desc(), Message.id.desc()).limit(26)))
-        reports = [(source, explicit_context_statement(source.content)) for source in sources]
-        reports = [(source, report) for source, report in reports if report is not None]
-        identities = {source.id for source, report in reports if report["change"] == "present"
-            and report["activity"] is None and not source.content.strip().rstrip(".!").removesuffix("요").endswith("에 있어")}
+        frames = [(source, parse_place_report(source.content)) for source in sources]
+        frames = [(source, frame) for source, frame in frames if frame is not None]
+        reports = [(source, frame.context()) for source, frame in frames if frame.context() is not None]
+        for source, frame in frames:
+            if (frame.temporal == 'current' and not frame.affirmed and (not reports or (
+                    source.created_at >= reports[0][0].created_at and frame.place == reports[0][1]['place']))):
+                return CurrentSituation(reason="pending", reported_at=source.created_at)
+        identities = {source.id for source, frame in frames if frame.classification_required and frame.context() is not None}
         if identities:
             classified = set(db.scalars(select(AgentAction.message_id).where(AgentAction.message_id.in_(identities),
                 AgentAction.user_id == user_id, AgentAction.tool_name == "record_place_event",
                 AgentAction.intent == "record_place_event", AgentAction.mode == "record",
                 AgentAction.arguments["kind"].as_string() == "context")))
+            for source, frame in frames:
+                if source.id in identities - classified and any(
+                        older.created_at <= source.created_at and report['place'] in frame.excluded_places
+                        for older, report in reports if older.id != source.id):
+                    return CurrentSituation(reason="pending", reported_at=source.created_at)
             reports = [(source, report) for source, report in reports if source.id not in identities or source.id in classified]
         if len(sources) == 26:
             return CurrentSituation(reason="incomplete")

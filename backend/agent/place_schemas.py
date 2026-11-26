@@ -1,7 +1,6 @@
 """Place의 방문, 현재 장소, 선호와 읽기 응답 계약입니다."""
 
 from datetime import datetime
-import re
 from typing import Any, Literal
 from uuid import UUID
 
@@ -23,29 +22,10 @@ class CurrentSituation(BaseModel):
 
 
 def explicit_context_statement(source: str) -> dict | None:
-    """Only complete self-report forms; labels remain literal source data."""
-    from memory_privacy import automatic_memory_allowed
-
-    if not automatic_memory_allowed(source):
-        return None
-    label = r"[가-힣A-Za-z0-9][가-힣A-Za-z0-9 _-]{0,59}?"
-    speaker = r"(?:(?:나는|나|저는) +)?"
-    forms = (
-        ("present", speaker + rf"지금 +(?P<place>{label})에서 +(?P<activity>{label}) +중이야[.!]?"),
-        ("left", speaker + rf"이제 +(?P<place>{label})에서 +나왔어(?:요)?[.!]?"),
-        ("present", speaker + rf"지금 +(?P<place>{label})(?:에 있어(?:요)?|이야|야)[.!]?"),
-    )
-    for change, pattern in forms:
-        match = re.fullmatch(pattern, source.strip())
-        if match is None:
-            continue
-        values = {key: value.strip() if value else None for key, value in match.groupdict().items()}
-        # An embedded subject, negation or reported speech is not an implicit self-report.
-        if any(re.search(r"(?:^|\s)(?:안|못|친구|엄마|아빠|그|그녀)(?:\s|$)|(?:이|가|는|은|만|도|의|라고|라는)\s|아니|않|가정|만약", value)
-               for value in values.values() if value):
-            return None
-        return dict(version="context-v1", change=change, place=values["place"], activity=values.get("activity"))
-    return None
+    """Compatibility projection; negative/history clauses are not affirmative facts."""
+    from agent.place_report import parse_place_report
+    report = parse_place_report(source)
+    return report.context() if report is not None else None
 
 
 class RecordPlaceEventArguments(BaseModel):

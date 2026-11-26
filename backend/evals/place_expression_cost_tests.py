@@ -115,12 +115,12 @@ def run():
             self.assertTrue(all(explicit_context_statement(text) is None for text in rejected))
             self.observations['rejected_inputs'] = rejected
 
-        def test_PE05_other_forms_remain_unverified_not_old_facts(self):
+        def test_PE05_generalized_forms_use_current_owned_report(self):
             samples = ['현재 도서관에 있어.', '지금 도서관에 도착했어.', '지금 도서관에 있습니다.']
             for text in samples:
                 self.record(text, '도서관')
-                self.assertEqual((self.state().reason, self.state().place), ('pending', None))
-            self.observations['coverage'] = 'Stored typed context is not sufficient to prove arbitrary natural-language currentness'
+                self.assertEqual((self.state().reason, self.state().place), ('reported', '도서관'))
+            self.observations['coverage'] = 'Approved generalization replaces the earlier pending-only coverage expectation; raw sources remain unchanged'
 
         def test_PE06_chat_polite_source_reaches_followup_context(self):
             text = '저는 지금 연구실에 있어요.'

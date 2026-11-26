@@ -64,6 +64,12 @@ def record_place_event_executor(
             # 저장 시에도 이름을 원문과 대조하여 Memory에서 보충한 장소를 거부합니다.
             if action.message_id is not None and arguments.place_name not in message.content:
                 raise RecordPlaceEventError
+            if action.message_id is not None:
+                from agent.place_report import parse_place_report
+                report = parse_place_report(message.content)
+                if report is not None and (not report.affirmed or report.temporal == "future" or (
+                        arguments.kind == "context" and (report.temporal != "current" or report.place != arguments.place_name))):
+                    raise RecordPlaceEventError
             if before_insert is not None:
                 before_insert()
             inserted_id = db.scalar(pg_insert(PlaceEvent).values(
