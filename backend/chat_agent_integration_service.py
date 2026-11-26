@@ -186,6 +186,8 @@ def stage_final_chat_recommendation(context, arguments, reply, source, decision,
     message, owner, conversation = _load_user_message(context.user_message_id, expected_user_id=context.user_id)
     if conversation != context.conversation_id:
         raise ValueError("recommendation_source_changed")
+    from agent.future_work_suggest import require_source
+    require_source(message, decision)
     if prepared is not None and (prepared.user_id != owner or prepared.conversation_id != conversation
             or prepared.message_id != message.id or prepared.request_id != context.request_id
             or prepared.source_sha256 != sha256(message.content.encode()).hexdigest()):

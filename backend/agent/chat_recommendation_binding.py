@@ -244,6 +244,8 @@ def _validate_sealed_delivery(db, context, row, action, *, response=None, now=No
             or original.created_at.utcoffset() is None or original.created_at != envelope.reported_at
             or envelope.reported_at > now or envelope.captured_at > now):
         raise ValueError("source_invalid")
+    from agent.future_work_suggest import require_source
+    require_source(original, binding.get("decision"))
     if any(source.owner_id != context.user_id for source in envelope.evidence):
         raise ValueError("source_invalid")
     validate_product_provenance(envelope.evidence, binding.get("decision"))

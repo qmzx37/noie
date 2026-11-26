@@ -218,6 +218,8 @@ def verify_chat_receipt(db, context, reply, source, receipt, *, lock=True, check
     from lv4_production_service import validate_suggest_reply
     validate_suggest_reply(reply, binding["arguments"], source,
         relationship_bound=binding.get("relationship_source_bound") is True, decision=binding.get("decision"))
+    from agent.future_work_suggest import require_source
+    require_source(original, binding.get("decision"))
     return row, action
 
 
@@ -359,7 +361,8 @@ def require_suggest_read_authority(arguments, metadata):
     binding = metadata.get('chat_delivery', {}) if isinstance(metadata, dict) else {}
     validate_suggest_arguments(arguments,
         relationship_bound=isinstance(binding, dict) and binding.get('reply_source') == 'lv4'
-            and binding.get('relationship_source_bound') is True)
+            and binding.get('relationship_source_bound') is True,
+        decision=binding.get('decision'))
 
 
 def _require_daily_result(db,item):
@@ -368,6 +371,18 @@ def _require_daily_result(db,item):
     try:
         if not isinstance(item.metadata_,dict):raise RecommendationNotFoundError
         require_suggest_read_authority(RecommendationArguments.model_validate(item, from_attributes=True), item.metadata_)
+        from agent import future_work_suggest
+        binding = item.metadata_.get('chat_delivery', {})
+        if future_work_suggest.marked(binding.get('decision')):
+            original = db.scalar(select(Message).join(Conversation).where(Message.id == item.message_id,
+                Message.user_id == item.user_id, Message.role == 'user',
+                Message.conversation_id == item.conversation_id, Conversation.user_id == item.user_id,
+                Conversation.deleted_at.is_(None)).execution_options(populate_existing=True))
+            future_work_suggest.require_source(original, binding['decision'])
+            if sha256(original.content.encode()).hexdigest() != binding.get('source_sha256'):
+                raise RecommendationNotFoundError
+            from memory_use_policy_service import require_source_use
+            require_source_use(db, item.user_id, original, 'RECOMMENDATION')
         require_metadata(db,item.user_id,item.metadata_)
         authority=item.metadata_.get(SIDECAR_KEY)
         if isinstance(authority,dict) and 'daily' in authority:

@@ -60,7 +60,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     from agent.lv4.recommendation_context import contextual_person_question
     unresolved_reference = contextual_person_question(context.current_utterance) and not context.relevant_constraints.relationships
     adapter = None if unresolved_reference else OpenAIRecommendationAdapter()
-    candidates, diagnostics, semantic_choices = [], [], []
+    candidates, diagnostics, semantic_choices, future_choices = [], [], [], []
     links = ()
     final_check = None
     access_denied = False
@@ -145,6 +145,8 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
             result = adapter(model_request, model_evidence)
             unchanged()
         model_refs = tuple(result.used_evidence_refs)
+        if result.future_work is not None:
+            future_choices.append(result.future_work)
         if result.semantic_profile is not None:
             from agent.lv4.relationship_advice import SEMANTIC_VERSION
             if result.semantic_profile != SEMANTIC_VERSION or any(
@@ -220,6 +222,26 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
             '이전에 이 상대를 소중하게 여긴다고 직접 말한 보고를 참고했어요. 현재의 친밀함이나 상대 마음을 확정한 뜻은 아니에요.')
     # Keep server authority in-process; the persisted audit is covered by the existing receipt hash.
     expected_review = _decision_fingerprint(result, context.current_utterance)
+    def future_check(checked):
+        if not future_choices:
+            return None
+        choice = future_choices[-1]
+        if (_decision_fingerprint(checked, context.current_utterance) != expected_review
+                or final_check is None or model_refs != ("current",)
+                or result._relationship_inputs or not _evidence_complete(result, checked)
+                or checked.critic_opinion is None or checked.critic_opinion.result_status != "OK"
+                or checked.critic_opinion.risks or checked.recommendation_opinion is None
+                or checked.recommendation_opinion.result_status != "OK"
+                or result._recommendation_candidate != choice.arguments()
+                or [a.summary for a in checked.recommendation_opinion.suggested_actions] != [choice.arguments().primary_action]
+                or checked.arbitrator_opinion is None or checked.arbitrator_opinion.result_status != "OK"
+                or checked.arbitrator_opinion.needs_user_input
+                or [a.summary.removeprefix("선택 후보: ") for a in checked.arbitrator_opinion.suggested_actions]
+                    != [choice.arguments().primary_action]):
+            raise PrivateModelAccessDenied
+        final_check()
+        return choice
+    result._future_work_check = future_check
     originals = {choice.candidate_id: choice for choice in semantic_choices}
     def contract_check(checked):
         if _decision_fingerprint(checked, context.current_utterance) != expected_review:
@@ -285,6 +307,7 @@ class Lv4ProductionDecision:
     model_evidence_refs: tuple[str, ...] = field(default=(), repr=False)
     relationship_provenance: dict | None = field(default=None,repr=False)
     semantic_selection: dict | None = field(default=None,repr=False)
+    future_work: dict | None = field(default=None, repr=False)
 
     def audit(self):
         value = dict(status=self.status, source="lv4", confidence=self.confidence,
@@ -296,6 +319,8 @@ class Lv4ProductionDecision:
             value['relationship_provenance'] = self.relationship_provenance
         if self.semantic_selection is not None:
             value['semantic_selection'] = self.semantic_selection
+        if self.future_work is not None:
+            value['future_work'] = self.future_work
         return value
 
 
@@ -427,9 +452,13 @@ def _suggest_reason_supported(reason):
     return bool(reason)
 
 
-def validate_suggest_arguments(arguments, *, relationship_bound=False):
+def validate_suggest_arguments(arguments, *, relationship_bound=False, decision=None):
     """게시와 추천 조회에 같은 공개 본문 정책을 적용합니다. 추가 DB 조회는 없습니다."""
     args = RecommendationArguments.model_validate(arguments)
+    from agent import future_work_suggest
+    if future_work_suggest.marked(decision):
+        future_work_suggest.require_arguments(args, decision)
+        return args
     if relationship_bound:
         return args
     operations = [args.primary_action] + ([args.alternative_action] if args.alternative_action else [])
@@ -440,7 +469,13 @@ def validate_suggest_arguments(arguments, *, relationship_bound=False):
 
 def validate_suggest_reply(reply, arguments, source, *, relationship_bound=False, decision=None):
     """현재 Receipt를 재사용하되 추천 저장을 활동 완료의 권한으로 확대하지 않습니다."""
-    args = validate_suggest_arguments(arguments, relationship_bound=relationship_bound)
+    args = validate_suggest_arguments(arguments, relationship_bound=relationship_bound, decision=decision)
+    from agent import future_work_suggest
+    if future_work_suggest.marked(decision):
+        choice = future_work_suggest.require_arguments(args, decision)
+        if source != "lv4" or reply != choice.reply():
+            raise ValueError("future_work_reply_invalid")
+        return
     if relationship_bound:
         # 관계 후보는 기존 독립적인 구조화/출처 검증을 그대로 사용합니다.
         return
@@ -652,6 +687,15 @@ def project_lv4_decision(result, text):
            for item in opinion.suggested_actions):
         return deferred_lv4_decision()
     summaries = [item.summary.removeprefix("선택 후보: ") for item in opinion.suggested_actions]
+    future_check = getattr(result, "_future_work_check", None)
+    future = future_check(checked) if callable(future_check) else None
+    if future is not None:
+        return Lv4ProductionDecision("ADOPTED", future.reply(), future.arguments(), confidence=opinion.confidence,
+            risk_codes=tuple(item.code for item in opinion.risks),
+            evidence_links=tuple(getattr(result, "evidence_read_links", ())), evidence_complete=True,
+            product_state_refs=tuple(getattr(result, "_product_state_refs", ())),
+            model_evidence_refs=tuple(getattr(result, "_model_evidence_refs", ())),
+            future_work=future.model_dump(mode="json"))
     if not relationship_inputs and not all(_behavior_suggest_operation(summary) for summary in summaries):
         return deferred_lv4_decision()
     neutral_projection = False

@@ -9,6 +9,7 @@ from pydantic import Field, StrictBool, model_validator
 
 from agent.recommendation_context import recommendation_needed, related_memories
 from agent.recommendation_schemas import RecommendationArguments
+from agent.future_work_suggest import FutureWork
 
 from .recommendation_context import RecommendationContext, related_relationship, relationship_choice, relationship_evidence_summary
 from .state_specialist import state_review_issues, fuse_state, with_fusion_summary, StateFusion
@@ -27,6 +28,7 @@ class RecommendationDecision(ContractModel):
     needs_user_input: StrictBool = False
     input_question: ShortText | None = None
     semantic_profile: str | None = None
+    future_work: FutureWork | None = None
     semantic_candidates: tuple[SemanticCandidate, ...] = Field(default=(), max_length=2)
 
     @model_validator(mode="after")
@@ -40,6 +42,10 @@ class RecommendationDecision(ContractModel):
             raise ValueError("질문은 needs_user_input과 함께 반환해야 합니다.")
         if self.semantic_profile not in (None, SEMANTIC_VERSION) or (self.semantic_candidates and self.semantic_profile is None):
             raise ValueError("semantic_profile_invalid")
+        if self.future_work is not None and (self.semantic_profile is not None
+                or self.needs_user_input or self.used_evidence_refs != ["current"]
+                or self.recommendation != self.future_work.arguments()):
+            raise ValueError("future_work_decision_invalid")
         return self
 
 
