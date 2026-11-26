@@ -32,8 +32,8 @@ def explicit_context_statement(source: str) -> dict | None:
     speaker = r"(?:(?:나는|나|저는) +)?"
     forms = (
         ("present", speaker + rf"지금 +(?P<place>{label})에서 +(?P<activity>{label}) +중이야[.!]?"),
-        ("left", speaker + rf"이제 +(?P<place>{label})에서 +나왔어[.!]?"),
-        ("present", speaker + rf"지금 +(?P<place>{label})(?:에 있어|이야|야)[.!]?"),
+        ("left", speaker + rf"이제 +(?P<place>{label})에서 +나왔어(?:요)?[.!]?"),
+        ("present", speaker + rf"지금 +(?P<place>{label})(?:에 있어(?:요)?|이야|야)[.!]?"),
     )
     for change, pattern in forms:
         match = re.fullmatch(pattern, source.strip())

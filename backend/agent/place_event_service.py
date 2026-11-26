@@ -36,7 +36,7 @@ def resolve_current_situation(db: Session, user_id: UUID, as_of) -> CurrentSitua
         reports = [(source, explicit_context_statement(source.content)) for source in sources]
         reports = [(source, report) for source, report in reports if report is not None]
         identities = {source.id for source, report in reports if report["change"] == "present"
-            and report["activity"] is None and not source.content.strip().rstrip(".!").endswith("에 있어")}
+            and report["activity"] is None and not source.content.strip().rstrip(".!").removesuffix("요").endswith("에 있어")}
         if identities:
             classified = set(db.scalars(select(AgentAction.message_id).where(AgentAction.message_id.in_(identities),
                 AgentAction.user_id == user_id, AgentAction.tool_name == "record_place_event",
