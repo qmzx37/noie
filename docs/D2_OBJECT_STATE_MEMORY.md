@@ -1,5 +1,7 @@
 # D-2 Typed Object State, Experience and Revision
 
+Follow-up: [general Object context and model candidate handoff](D2_OBJECT_CONTEXT.md). The original results below remain unchanged.
+
 Date: 2026-11-27 Asia/Seoul.
 
 Latest product: `8a48342d73330131f20a6a8d221731b58b676c94`.
