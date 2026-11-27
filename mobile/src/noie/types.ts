@@ -201,6 +201,7 @@ export type ChatApiResponse = {
   proposal_view?: ProposalView | null;
   place_review?: { version: "place-review-v1"; input_digest: string; action_id: string } | null;
   place_context_available?: boolean;
+  place_dialogue?: boolean;
 };
 
 export type GenerateTitleResponse = {
@@ -357,7 +358,7 @@ export type ChatMessage = {
   dailyTraceNotice?: string;
   dailyMemoryPolicy?: MemorySavePolicy;
   dailyBackendSource?: { conversationId: string; messageId: string };
-  placeMemoryAvailable?: boolean;
+  placeDialogueRequestId?: string;
   dailyConsentRequestId?: string;
   dailyConsent?: import('./dailyConsentApi').DailyConsentAction;
   dreamSavePromptKind?: DreamSavePromptKind;

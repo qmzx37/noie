@@ -465,6 +465,10 @@ def _transition_confirmation(
         daily_confirmation = row.tool_name == 'record_daily_trace'
         revision_confirmation = row.tool_name == 'revise_daily_life_event'
         place_confirmation = row.tool_name == 'manage_place_memory'
+        if place_confirmation:
+            from agent.place_dialogue import validate_approval
+            try:validate_approval(db,row)
+            except (ValueError,KeyError,TypeError):raise ActionConflictError('place_dialogue_approval_required') from None
         if place_confirmation and not reject:
             from agent.place_review import action_review,UI_REQUIRED
             import hmac

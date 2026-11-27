@@ -34,10 +34,6 @@ import { ProjectSidebarList } from "../projects/ProjectFeature";
 import { scheduleOption } from "../../noie/scheduleChat";
 import { readProposalView } from "../../noie/proposalView";
 import type { ScheduleChatResult, SchedulePhase } from "../../noie/scheduleChat";
-import { PlaceMemoryCard } from "./PlaceMemoryCard";
-import type { PlaceReviewInput } from "../../noie/placeReviewApi";
-
-type PlacePrepare = (text: string, input: PlaceReviewInput) => Promise<void>;
 
 type ScheduleAction = (messageId: string, phase: SchedulePhase | "DISMISS", answers?: Record<string, unknown>) => void;
 
@@ -351,7 +347,6 @@ export type ChatScreenProps = {
   onChangeInputText: (text: string) => void;
   onSendMessage: () => void;
   onScheduleAction?: ScheduleAction;
-  onPlacePrepare?: PlacePrepare;
   onToggleAdminView: (messageId: string) => void;
   onToggleSaveDecisionView: (messageId: string) => void;
   onConfirmDailyTrace: (messageId: string, dreamRole?: DreamRole, action?: TraceConfirmAction) => void;
@@ -370,7 +365,6 @@ export function ChatScreen({
   onChangeInputText,
   onSendMessage,
   onScheduleAction,
-  onPlacePrepare,
   onToggleAdminView,
   onToggleSaveDecisionView,
   onConfirmDailyTrace,
@@ -401,8 +395,6 @@ export function ChatScreen({
               key={message.id}
               message={message}
               onScheduleAction={onScheduleAction}
-              onPlacePrepare={onPlacePrepare}
-              placeDisabled={isSending}
               scheduleDisabled={isSending || message.scheduleDismissed || message.id !== [...activeSession.messages].reverse().find((item) => item.role === "assistant")?.id}
               onToggleAdminView={onToggleAdminView}
               onToggleSaveDecisionView={onToggleSaveDecisionView}
@@ -458,8 +450,6 @@ function EmptyChat() {
 type ChatBubbleProps = {
   message: ChatMessage;
   onScheduleAction?: ScheduleAction;
-  onPlacePrepare?: PlacePrepare;
-  placeDisabled?: boolean;
   scheduleDisabled?: boolean;
   onToggleAdminView: (messageId: string) => void;
   onToggleSaveDecisionView: (messageId: string) => void;
@@ -472,8 +462,6 @@ type ChatBubbleProps = {
 function ChatBubble({
   message,
   onScheduleAction,
-  onPlacePrepare,
-  placeDisabled,
   scheduleDisabled,
   onToggleAdminView,
   onToggleSaveDecisionView,
@@ -553,11 +541,6 @@ function ChatBubble({
             isSaving={isSavingDailyTrace}
             displayHelpers={displayHelpers}
           />
-        ) : null}
-        {!isUser && !message.isLoading && !message.error && message.placeMemoryAvailable &&
-          message.dailyBackendSource && onPlacePrepare ? (
-          <PlaceMemoryCard key={`${message.dailyBackendSource.conversationId}:${message.dailyBackendSource.messageId}`}
-            source={message.dailyBackendSource} available disabled={!!placeDisabled} onPrepare={onPlacePrepare} />
         ) : null}
       </View>
     </View>

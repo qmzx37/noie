@@ -60,6 +60,8 @@ def validate_effect(db, row, *, completed=True):
     action=db.get(AgentAction,row.agent_action_id,populate_existing=True)
     if action is None or action.user_id!=row.user_id or action.confirmation_status!='confirmed' or action.confirmed_at is None:
         raise ValueError('place_effect_approval_missing')
+    from agent.place_dialogue import validate_approval
+    validate_approval(db,action)
     args,bound,source=sources_unchanged(db,action)
     if args.place_event_id!=row.place_event_id:raise ValueError('place_effect_target_changed')
     if isinstance(row,Link):
@@ -237,6 +239,9 @@ def bind_plan(db,data,plan,values):
 
 
 def validate_action(db,action,*,confirm=False):
+    if not confirm:
+        from agent.place_dialogue import validate_approval
+        validate_approval(db,action)
     args,bound,_=sources_unchanged(db,action)
     if not confirm and (action.confirmation_status!='confirmed' or action.confirmed_at is None):
         raise ValueError('place_approval_required')
