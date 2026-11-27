@@ -1441,6 +1441,12 @@ def chat(
         ) from error
 
     if persistence_start.cached_response is not None:
+        from agent.thing_transition_schemas import digest
+        saved_place=persistence_start.cached_response.get('place_review')
+        if saved_place is not None or request.place_review is not None:
+            if (not isinstance(saved_place,dict) or request.place_review is None
+                    or saved_place.get('input_digest')!=digest(request.place_review.model_dump(mode='json'))):
+                raise HTTPException(409,'동일 요청의 장소 선택이 변경됐어요. 새 요청이 필요해요.')
         from agent.schedule_chat_service import validate_cached_schedule_turn,ScheduleChatRejected
         try:validate_cached_schedule_turn(request,persistence_start.cached_response)
         except ScheduleChatRejected:
@@ -1508,6 +1514,25 @@ def _schedule_chat_response(request,context):
 
 
 def _chat_with_memory_use_policy(request, background_tasks, principal, original_text, text, persistence_context,*,_daily_reference_time=None):
+    if request.place_review is not None:
+        from agent.place_review import prepare_chat
+        from chat_persistence_service import SessionLocal as factory
+        try:
+            review=prepare_chat(request,persistence_context,principal,factory)
+            response=ChatResponse(reply='장소 기억의 변경 내용을 확인해 주세요. 승인 전에는 적용하지 않아요.',
+                state_summary='장소 변경 검토',analysis=None,analysis_status='NOT_RUN',source='rule_based',
+                place_review=review,conversation_id=persistence_context.conversation_id,
+                place_context_available=True,
+                user_message_id=persistence_context.user_message_id,request_id=request.request_id).model_dump(mode='json')
+            complete_chat_request(persistence_context,response['reply'],'place',response,reject_unsafe_response=True,
+                recommendation_decision=dict(source='lv3',status='NONE'))
+            return response
+        except HTTPException:
+            mark_chat_request_failed(persistence_context)
+            raise
+        except Exception:
+            mark_chat_request_failed(persistence_context)
+            raise HTTPException(409,'장소 변경 내용을 다시 확인해 주세요. 변경은 승인하지 않았어요.') from None
     from agent.schedule_chat_service import schedule_requested
     if schedule_requested(original_text,request.schedule):
         return _schedule_chat_response(request,persistence_context)
@@ -1704,6 +1729,9 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
     if final_arguments is not None:
         from agent.recommendation_schemas import ProposalView
         response["proposal_view"] = ProposalView().model_dump(mode="json")
+    if prepared_routing is not None and any(a.type=='place' and a.intent in
+            {'record_place_event','manage_place_memory'} for a in prepared_routing.actions):
+        response['place_context_available']=True
 
     # 최종 응답과 assistant 원문을 함께 완료해 중복 요청이 같은 결과를 재사용하게 합니다.
     # 삭제/검사 오류로 저장이 거부되면 reply와 checkpoint를 반환하거나 후속 작업을 예약하지 않습니다.

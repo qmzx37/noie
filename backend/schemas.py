@@ -266,6 +266,13 @@ class ChatRequest(BaseModel):
     project_status: Optional[str] = None
     latest_checkpoint: Optional[ProjectCheckpointContext] = None
     schedule: Optional["ScheduleChatInput"] = None
+    place_review: Optional["PlaceReviewInput"] = None
+
+    @model_validator(mode='after')
+    def single_domain_turn(self):
+        if self.schedule is not None and self.place_review is not None:
+            raise ValueError('Only one domain review may be submitted at a time')
+        return self
 
 
 class ChatResponse(BaseModel):
@@ -280,10 +287,12 @@ class ChatResponse(BaseModel):
     schedule: Optional["ScheduleChatResult"] = None
     analysis_status: Literal['COMPLETE','NOT_RUN'] = 'COMPLETE'
     proposal_view: Optional[ProposalView] = None
+    place_review: Optional["PlaceReviewResult"] = None
+    place_context_available: bool = False
 
     @model_validator(mode='after')
     def validate_schedule_analysis(self):
-        if self.analysis is None and (self.schedule is None or self.analysis_status!='NOT_RUN'):
+        if self.analysis is None and ((self.schedule is None and self.place_review is None) or self.analysis_status!='NOT_RUN'):
             raise ValueError('Missing analysis requires an explicit Schedule NOT_RUN result')
         if self.analysis is not None and self.analysis_status!='COMPLETE':
             raise ValueError('Analysis status contradicts the supplied analysis')
@@ -298,7 +307,9 @@ class ChatResponse(BaseModel):
             result.pop('user_message_id',None)
         if self.schedule is None:
             result.pop('schedule',None)
-            result.pop('analysis_status',None)
+            if self.place_review is None:result.pop('analysis_status',None)
+        if self.place_review is None:result.pop('place_review',None)
+        if not self.place_context_available:result.pop('place_context_available',None)
         return result
 
 
@@ -338,6 +349,7 @@ class ExtractDailyTraceResponse(BaseModel):
 
 # Load Agent-linked types only after legacy analysis names are available.
 from agent.schedule_chat_schemas import ScheduleChatInput,ScheduleChatResult
+from agent.place_review import PlaceReviewInput,PlaceReviewResult
 ChatRequest.model_rebuild()
 ChatResponse.model_rebuild()
 

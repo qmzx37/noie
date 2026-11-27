@@ -153,7 +153,8 @@ def _action_values(data: PersistActionPlanRequest, plan) -> dict:
 def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_capability=None, _chat_binding=None, _chat_lease=None,
                        _schedule_preview=None, _schedule_preview_capability=None,
                        _goal_daily_preview=None, _goal_daily_capability=None,
-                       _goal_progress_preview=None, _goal_progress_capability=None, _daily_principal=None) -> list[AgentAction]:
+                       _goal_progress_preview=None, _goal_progress_capability=None, _daily_principal=None,
+                       _place_ui=False) -> list[AgentAction]:
     """한 Orchestrator 결과의 계획들을 한 transaction으로 저장하거나 재사용합니다."""
 
     from agent import daily_revision_service as revisions
@@ -185,6 +186,10 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
         saved: list[AgentAction] = []
         for plan in sorted(data.plans, key=lambda item: item.execution_order):
             values = _action_values(data, plan)
+            if _place_ui:
+                from agent.place_review import UI_REQUIRED
+                if plan.tool_name!='manage_place_memory':raise ActionValidationError('place_tool_required')
+                values['metadata'][UI_REQUIRED]=True
             from agent.object_action_admission import bind_plan
             from fastapi import HTTPException
             try:
@@ -459,6 +464,15 @@ def _transition_confirmation(
                 raise ActionConflictError('Object source changed; new confirmation required') from None
         daily_confirmation = row.tool_name == 'record_daily_trace'
         revision_confirmation = row.tool_name == 'revise_daily_life_event'
+        place_confirmation = row.tool_name == 'manage_place_memory'
+        if place_confirmation and not reject:
+            from agent.place_review import action_review,UI_REQUIRED
+            import hmac
+            review=action_review(db,row)
+            if ((row.metadata_ or {}).get(UI_REQUIRED) or data.preview_digest is not None) and (
+                    principal is None or principal.user_id!=row.user_id or review['state']!='pending_confirmation'
+                    or data.preview_digest is None or not hmac.compare_digest(data.preview_digest,review['preview_digest'])):
+                raise ActionConflictError('place_review_changed')
         if revision_confirmation:
             from agent import daily_revision_service as revisions
             try:
@@ -516,7 +530,7 @@ def _transition_confirmation(
                 from agent.schedule_preview_service import validate_bound_preview
                 try:validate_bound_preview(db,row)
                 except ValueError:raise ActionConflictError('schedule_preview_stale_or_invalid') from None
-            elif data.preview_digest is not None and not is_link_operation(row) and not progress.is_progress(row) and not daily_confirmation and not revision_confirmation:
+            elif data.preview_digest is not None and not is_link_operation(row) and not progress.is_progress(row) and not daily_confirmation and not revision_confirmation and not place_confirmation:
                 raise ActionConfirmationError('Action has no bound schedule preview')
 
         from agent.goal_daily_link_service import is_link_operation, validate_operation

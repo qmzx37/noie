@@ -18,6 +18,15 @@ from agent.place_read_scope import read_scope,prime_histories
 router = APIRouter(tags=["place-events"])
 
 
+@router.get('/place-events/chat-review')
+def get_place_chat_review(conversation_id:UUID,message_id:UUID,
+        principal:AuthPrincipal|None=Depends(require_core_principal),db:Session=Depends(get_db)):
+    from agent.place_review import chat_context
+    try:return chat_context(db,principal,conversation_id,message_id)
+    except MemoryUseDenied:raise HTTPException(403,'장소 근거의 사용이 제한됐어요.') from None
+    except ValueError:raise HTTPException(409,'장소 근거를 다시 확인해 주세요.') from None
+
+
 def _identity_read(operation,db,principal,place_id,request):
     from memory_use_policy_service import MemoryUseDenied
     from sqlalchemy.exc import SQLAlchemyError

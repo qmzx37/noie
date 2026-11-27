@@ -107,6 +107,11 @@ def get_action_by_id(action_id: UUID, user_id: UUID = Query(),
         # 다른 사용자 action은 기존 SQL 소유권 필터가 동일한 404로 차단합니다.
         row = get_action(db, action_id, require_matching_user_id(principal, user_id))
         _protect_goal_daily_read(principal, [row])
+        if row.tool_name=='manage_place_memory':
+            if principal is None or principal.user_id!=row.user_id:
+                raise HTTPException(404,'요청한 action을 찾을 수 없습니다.')
+            from agent.place_review import action_review
+            row._place_review=action_review(db,row)
         return row
     except (ActionNotFoundError, ActionDatabaseError) as error:
         raise _translate(error) from error

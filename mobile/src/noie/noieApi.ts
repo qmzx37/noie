@@ -3,6 +3,7 @@ import { randomUUID } from "expo-crypto";
 import { fetchChatWithAuth } from "../auth/chatAuthFetch";
 import { scheduleCompletionError } from "./scheduleCompletionError";
 import type { ScheduleChatInput } from "./scheduleChat";
+import type { PlaceReviewInput } from "./placeReviewApi";
 import type {
   ChatApiResponse,
   ExtractDailyTraceResponse,
@@ -26,7 +27,7 @@ export class ChatPermissionError extends Error {
 export async function requestChatReply(
   text: string,
   messages: NoieChatHistoryMessage[],
-  options?: { conversationId?: string; schedule?: ScheduleChatInput }
+  options?: { conversationId?: string; schedule?: ScheduleChatInput; placeReview?: PlaceReviewInput }
 ) {
   // 한 번 만든 UUID는 이 HTTP 요청 본문에 고정되어 네트워크 재전송에도 재사용됩니다.
   const requestId = randomUUID();
@@ -39,6 +40,7 @@ export async function requestChatReply(
       request_id: requestId,
       ...(options?.conversationId ? { conversation_id: options.conversationId } : {}),
       ...(options?.schedule ? { schedule: options.schedule } : {}),
+      ...(options?.placeReview ? { place_review: options.placeReview } : {}),
     })
   );
 

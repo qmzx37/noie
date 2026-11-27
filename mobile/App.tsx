@@ -6,6 +6,7 @@ import { ChatPermissionError } from "./src/noie/noieApi";
 import { scheduleTurn } from "./src/noie/scheduleChat";
 import { getAuthSessionGeneration } from "./src/auth/authSession";
 import { createDailyConsentClient, newDailyConsentRequestId } from "./src/noie/dailyConsentApi";
+import type { PlaceReviewInput } from "./src/noie/placeReviewApi";
 import { createLocalDailyClient, localDailyFingerprint, resolveLocalDailyRecord, type ReviewedDailyRecord } from "./src/noie/localDailyApi";
 import { dailySelectionReply, localDailyChatChoice, selectedDailyRecord, type DailySelection } from "./src/noie/localDailyChatCommand";
 import type { ScheduleChatInput, SchedulePhase } from "./src/noie/scheduleChat";
@@ -914,7 +915,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     });
   };
 
-  const sendMessage = async (scheduleOverride?: ScheduleChatInput, textOverride?: string) => {
+  const sendMessage = async (scheduleOverride?: ScheduleChatInput, textOverride?: string, placeReview?: PlaceReviewInput) => {
     const trimmedText = (textOverride ?? inputText).trim();
     if (!trimmedText || isSending || !activeSession) {
       return;
@@ -954,7 +955,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     const earlyScheduleRoute = findFutureOneTimeScheduleRoute(trimmedText);
 
     try {
-      if (!scheduleOverride) {
+      if (!scheduleOverride && !placeReview) {
         const choice = localDailyChatChoice(trimmedText);
         if (choice) {
           const generation = getAuthSessionGeneration();
@@ -990,9 +991,9 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
       }
       dailySelection.current = null; dailySelectionSerial.current++;
       const latest = [...activeSession.messages].reverse().find((message) => message.role === "assistant");
-      const schedule = scheduleOverride ?? (latest?.scheduleDismissed ? undefined : scheduleTurn(latest?.schedule, "ROUTE"));
+      const schedule = placeReview ? undefined : scheduleOverride ?? (latest?.scheduleDismissed ? undefined : scheduleTurn(latest?.schedule, "ROUTE"));
       const chatData = await requestChatReply(trimmedText, activeSession.messages, {
-        conversationId: activeSession.backendConversationId, schedule,
+        conversationId: activeSession.backendConversationId, schedule, placeReview,
       });
       if (chatData.schedule || !chatData.analysis) {
         updateSession(sessionId, (session) => ({
@@ -1002,11 +1003,15 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
           messages: session.messages.map((message) => message.id === assistantMessageId ? {
             id: assistantMessageId, role: "assistant", text: chatData.reply, reply: chatData.reply,
             proposalView: proposalViewForReply(chatData.reply, chatData),
+            placeMemoryAvailable: chatData.place_context_available,
+            dailyBackendSource: chatData.place_review && chatData.conversation_id && chatData.user_message_id ? {
+              conversationId: chatData.conversation_id, messageId: chatData.user_message_id,
+            } : undefined,
             stateSummary: chatData.state_summary, schedule: chatData.schedule ?? undefined, createdAt: message.createdAt,
           } : message),
           updatedAt: new Date().toISOString(),
         }));
-        return;
+        return !!chatData.place_review;
       }
       if (shouldGenerateTitle) {
         generateTitle(trimmedText).then((title) => updateSession(sessionId, (session) =>
@@ -1155,6 +1160,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
                 text: assistantReply,
                 reply: assistantReply,
                 proposalView: proposalViewForReply(assistantReply, chatData),
+                placeMemoryAvailable: chatData.place_context_available,
                 stateSummary:
                   chatData.state_summary ||
                   analysis.user_view.state_summary,
@@ -1345,7 +1351,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     });
   };
 
-  const requestChatReply = async (text: string, messages: ChatMessage[], options?: { conversationId?: string; schedule?: ScheduleChatInput }) => {
+  const requestChatReply = async (text: string, messages: ChatMessage[], options?: { conversationId?: string; schedule?: ScheduleChatInput; placeReview?: PlaceReviewInput }) => {
     return requestNoieChatReply(text, toChatHistory(messages), options);
   };
 
@@ -3970,6 +3976,9 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
               onChangeInputText={setInputText}
               onSendMessage={() => void sendMessage()}
               onScheduleAction={sendScheduleAction}
+              onPlacePrepare={async (text, input) => {
+                if (!await sendMessage(undefined, text, input)) throw new Error("변경 요청의 처리 결과를 확인하지 못했어요.");
+              }}
               onToggleAdminView={toggleAdminView}
               onToggleSaveDecisionView={toggleSaveDecisionView}
               onConfirmDailyTrace={confirmDailyTrace}

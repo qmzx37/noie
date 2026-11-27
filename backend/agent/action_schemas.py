@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator, model_serializer
 
 from agent.schemas import ActionMode, AgentType
 from agent.object_mention_schemas import GatewayActionType
@@ -45,14 +45,20 @@ class AgentActionResponse(BaseModel):
     @model_validator(mode='before')
     @classmethod
     def daily_review(cls,value):
+        if getattr(value,'tool_name',None)=='manage_place_memory':
+            fields={key:getattr(value,key) for key in cls.model_fields
+                if key not in ('daily_confirmation','daily_revision_review','place_review')}
+            fields['arguments']=None
+            fields['place_review']=getattr(value,'_place_review',None)
+            return fields
         if getattr(value,'tool_name',None)=='revise_daily_life_event':
-            fields={key:getattr(value,key) for key in cls.model_fields if key not in ('daily_confirmation','daily_revision_review')}
+            fields={key:getattr(value,key) for key in cls.model_fields if key not in ('daily_confirmation','daily_revision_review','place_review')}
             fields['arguments']=None
             fields['daily_revision_review']=getattr(value,'_daily_revision_review',None)
             return fields
         if getattr(value,'tool_name',None)=='record_daily_trace' and getattr(value,'requires_confirmation',False):
             from agent.daily_write_admission import confirmation_preview
-            fields={key:getattr(value,key) for key in cls.model_fields if key not in ('daily_confirmation','daily_revision_review')}
+            fields={key:getattr(value,key) for key in cls.model_fields if key not in ('daily_confirmation','daily_revision_review','place_review')}
             try:
                 fields['daily_confirmation']=confirmation_preview(value)
                 if hasattr(value,'_daily_review_source'):
@@ -63,6 +69,13 @@ class AgentActionResponse(BaseModel):
 
     daily_confirmation: dict[str, Any] | None = None
     daily_revision_review: dict[str, Any] | None = None
+    place_review: dict[str, Any] | None = None
+
+    @model_serializer(mode='wrap')
+    def preserve_non_place_shape(self,handler):
+        result=handler(self)
+        if self.place_review is None:result.pop('place_review',None)
+        return result
 
     id: UUID
     user_id: UUID

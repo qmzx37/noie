@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 
-def run():
+def run(extend_cases=None):
     out,subject,requested=Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4:]
     sys.path.insert(0,str(subject/'backend/evals'))
     from proposal_view_tests import build
@@ -89,7 +89,7 @@ def run():
                 stack.enter_context(patch.object(main,'schedule_shadow',return_value=None))
                 return self.post('/chat',dict(text=text,conversation_id=str(self.cid),request_id=str(uuid4())))
 
-        def recommend(self, text, args=None, *, reasoner=None, request=None, expected_http=200, operation=None, extra_actions=()):
+        def recommend(self, text, args=None, *, reasoner=None, request=None, expected_http=200, operation=None, extra_actions=(), body_override=None, analysis_override=None):
             import lv4_production_service as production
             from agent.lv4.context_bridge import Lv4ContextBridge
             from agent.lv4.read_providers import make_read_providers
@@ -104,6 +104,7 @@ def run():
             view = dict(primary_axis=dict(like='Mid',dislike='Low'),emotion_axis={a:'Low' for a in 'FADJCGTR'},state_summary='합성 상태')
             analysis = dict(input=text,user_view=view,admin_view=dict(primary_axis=dict(like=.4,dislike=.1),
                 emotion_axis={a:.1 for a in 'FADJCGTR'}),source='rule_based')
+            if analysis_override is not None:analysis=analysis_override
             def bridge(owner, memories):
                 return Lv4ContextBridge(make_read_providers(session_factory=self.factory, memory_provider=lambda *a:[]))
             with ExitStack() as stack:
@@ -120,7 +121,7 @@ def run():
                 if reasoner:
                     stack.enter_context(patch.object(production,'_make_bridge',side_effect=bridge))
                     stack.enter_context(patch.object(production,'OpenAIRecommendationAdapter',return_value=reasoner))
-                response = self.call('POST','/chat',dict(text=text,conversation_id=str(self.cid),request_id=str(request or uuid4())))
+                response = self.call('POST','/chat',body_override or dict(text=text,conversation_id=str(self.cid),request_id=str(request or uuid4())))
             self.observations.append(dict(path='/chat',input=text,args=args,http=response.status_code,response=response.json()))
             self.assertEqual(response.status_code,expected_http,response.text)
             return response.json()
@@ -582,6 +583,7 @@ def run():
         NS03=adapter,NX02=lambda c:adapter(c,True),NB06=restricted,QC02=fresh_scope,NC02=generation_race,NX03=forged_owner,QC03=distinct_cost,
         SQ01=question_regression,NC03=source_changed,NC04=relinked,NR04=storage_race)
 
+    if extend_cases is not None:cases=extend_cases(locals())
     results=[]
     for key in requested or cases:
         c=Fixture('test_PV05_current_user_report_not_relabelled_as_proposal');error=None
