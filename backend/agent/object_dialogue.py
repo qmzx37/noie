@@ -42,7 +42,7 @@ def thing(db,principal,ident):
 
 def action(db,owner,conversation,ident):
     value=db.scalar(select(AgentAction).where(AgentAction.action_id==UUID(str(ident)),AgentAction.user_id==owner,
-        AgentAction.conversation_id==conversation,AgentAction.tool_name.in_((PREPARE_TOOL,APPLY_TOOL,REPORT_REVISE,*ARGUMENTS))))
+        AgentAction.conversation_id==conversation,AgentAction.tool_name.in_((PREPARE_TOOL,APPLY_TOOL,REPORT_RECORD,REPORT_REVISE,*ARGUMENTS))))
     if value is None:raise ValueError('object_action_unavailable')
     return value
 
@@ -156,6 +156,8 @@ def review(db,principal,conversation,row):
     from agent.object_action_admission import confirm_source,validate_execution
     if row.status=='pending_confirmation':confirm_source(db,row)
     else:validate_execution(db,row)
+    if row.tool_name==REPORT_RECORD and row.status in {'ready','failed'}:
+        return '사물 보고 저장의 완료를 확인하지 못했어요. 자동 재시도하지 않아요. “이 사물 변경을 다시 실행해줘”로 같은 보고 저장을 수동 복구할 수 있어요.',dict(phase='review',action=str(row.action_id),stamp=stamp(row),things=[])
     args=row.arguments
     if row.tool_name==PREPARE_TOOL:ids=[args['source_identity_id'],args['target_identity_id']]
     elif row.tool_name==APPLY_TOOL:
@@ -243,7 +245,7 @@ def turn(db,request,context,principal,factory,state,text):
         return '\n'.join(lines)+'\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요.',dict(phase='things',things=entries)
     if text=='사물 변경 요청을 보여줘':
         rows=list(db.scalars(select(AgentAction).where(AgentAction.user_id==owner,AgentAction.conversation_id==conversation,
-            AgentAction.tool_name.in_((PREPARE_TOOL,APPLY_TOOL,REPORT_REVISE,*ARGUMENTS)),AgentAction.status.in_(('pending_confirmation','ready','failed','completed')))
+            AgentAction.tool_name.in_((PREPARE_TOOL,APPLY_TOOL,REPORT_RECORD,REPORT_REVISE,*ARGUMENTS)),AgentAction.status.in_(('pending_confirmation','ready','failed','completed')))
             .order_by(AgentAction.created_at.desc(),AgentAction.id).limit(20)))
         options=[];lines=[];proof=[]
         for row in rows:
@@ -290,6 +292,7 @@ def turn(db,request,context,principal,factory,state,text):
             return '정정 계획을 저장했어요. 연결은 아직 바뀌지 않았어요.\n'+reply,next_state
         if row.status=='completed':
             _,next_state=review(db,principal,conversation,row)
+            if row.tool_name==REPORT_RECORD:return '같은 사물 보고의 저장을 복구했어요. 실제 구매·소유를 외부에서 인증한 뜻은 아니에요.',next_state
             return '승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.',next_state
         return review(db,principal,conversation,row)
     choice=re.fullmatch(r'(\d+)번 사물을 선택할게',text)

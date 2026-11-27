@@ -81,7 +81,7 @@ def turn(db,request,context,principal,factory,state,text):
     from agent.executor_service import execute_action
     outcome=execute_action(UUID(aid),owner,_daily_principal=principal)
     db.expire_all()
-    if outcome.action.status!='completed':return '보고 저장 결과를 확인하지 못했어요. 자동으로 재시도하지 않아요.',{}
+    if outcome.action.status!='completed':return review(db,principal,conversation,action(db,owner,conversation,aid))
     view,ref=entry(ident)
     return '선택한 사물의 사용자 보고로 기억했어요. 실제 구매·소유를 외부에서 인증한 뜻은 아니에요.',dict(phase='thing',things=[ref])
 

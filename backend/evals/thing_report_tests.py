@@ -265,9 +265,25 @@ def cases(previous,env):
         c.assertEqual(c.read(other['identity_id'])['reports'],[])
         request=dict(text='노트북을 샀어.',conversation_id=str(c.cid),request_id=str(uuid4()))
         response=c.request('/chat',request);c.assertIn('어느 사물',response['reply']);c.assertEqual(len(c.rows(Report)),1)
+    def nl_record_recovery(c):
+        ids=seed(c)
+        listing=c.request('/chat',dict(text='사물 목록을 보여줘',conversation_id=str(c.cid),request_id=str(uuid4())))
+        selected=c.request('/chat',dict(text='1번 사물을 선택할게',conversation_id=str(c.cid),request_id=str(uuid4()),object_dialogue_ref=listing['request_id']))
+        from agent import executor_service as common
+        original=common._finish_success
+        def lose(lease,result):
+            if result.outcome=='thing_report_recorded':raise RuntimeError('injected_report_finalization_loss')
+            return original(lease,result)
+        with patch.object(common,'_finish_success',side_effect=lose):
+            failed=c.request('/chat',dict(text='노트북은 발열 때문에 불편했어.',conversation_id=str(c.cid),request_id=str(uuid4()),object_dialogue_ref=selected['request_id']))
+        c.assertIn('수동 복구',failed['reply']);c.assertEqual(len(c.rows(Report)),1)
+        body=dict(text='이 사물 변경을 다시 실행해줘',conversation_id=str(c.cid),request_id=str(uuid4()),object_dialogue_ref=failed['request_id'])
+        done=c.request('/chat',body);c.assertIn('저장을 복구했어요',done['reply']);c.assertEqual(len(c.rows(Report)),1)
+        before=c.fingerprint();c.assertEqual(c.request('/chat',body),done);c.assertEqual(before,c.fingerprint())
+        c.assertEqual(len(c.read(ids['identity_id'])['reports']),1)
     previous.update(T01=basic,T02=chronology,T03=revision,T04=boundaries,T05=correction,T06=nl,
-        T07=stale,T08=contradiction,T09=recovery,T10=migration,T11=cost,T12=temporal,T13=owner_and_restriction,T14=lost_response,T15=duplicated_source,T16=first_conversation,T17=corrected_lifecycle,T18=homonyms)
-    for key in [f'T{i:02}' for i in range(1,19)]:
+        T07=stale,T08=contradiction,T09=recovery,T10=migration,T11=cost,T12=temporal,T13=owner_and_restriction,T14=lost_response,T15=duplicated_source,T16=first_conversation,T17=corrected_lifecycle,T18=homonyms,T19=nl_record_recovery)
+    for key in [f'T{i:02}' for i in range(1,20)]:
         original=previous[key]
         def checked(c,key=key,original=original):
             original(c)
