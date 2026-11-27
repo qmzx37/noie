@@ -1,0 +1,404 @@
+{
+  "schema": "noie-place-natural-chat-20261127-v1",
+  "date": "2026-11-27 Asia/Seoul",
+  "git": {
+    "base": "5cb9dd7fa837ef1aae50bbacd3ebaeefe920662a",
+    "product": "1a0220eadcfb5464dd5a5dafe0320d9933adf22a",
+    "branch": "dev/noie-d1-place-experience-20261127",
+    "worktree": "C:/Users/qmzx3/noie-worktrees/d1-place-experience-20261127"
+  },
+  "policy": {
+    "new_place_buttons_cards_popups_screens": "none; prior PlaceMemoryCard deleted",
+    "interaction": "existing natural chat only; bounded explicit wording, not arbitrary-language approval",
+    "authority": "server-stored completed question plus exact selected Action, natural approval Message, current proofs and digest",
+    "preview_is_permission": false,
+    "multiple_pending": "unqualified approval blocked; explicitly select one stored request and then approve",
+    "ambiguous": "no write; ask for exact pending request",
+    "client_ref": "server-issued prior request ID, not authority; owner/conversation/original response checked",
+    "persistent_dialogue": "existing Message metadata bound to completed ChatRequestRecord response by digest; no new table/Migration",
+    "legacy": "old typed Place backend endpoints and existing API contracts preserved; no app card rendering or direct Place confirm/execute calls",
+    "other_ui": "Daily/Schedule/dream approval UI untouched"
+  },
+  "results": {
+    "backend": [
+      {
+        "id": "PC01",
+        "status": "PASS"
+      },
+      {
+        "id": "PC02",
+        "status": "PASS"
+      },
+      {
+        "id": "PC03",
+        "status": "PASS"
+      },
+      {
+        "id": "PC04",
+        "status": "PASS"
+      },
+      {
+        "id": "PC05",
+        "status": "PASS"
+      },
+      {
+        "id": "PC06",
+        "status": "PASS"
+      },
+      {
+        "id": "PC07",
+        "status": "PASS"
+      },
+      {
+        "id": "PC08",
+        "status": "PASS"
+      },
+      {
+        "id": "PC09",
+        "status": "PASS"
+      },
+      {
+        "id": "PC10",
+        "status": "PASS"
+      },
+      {
+        "id": "PC11",
+        "status": "PASS"
+      },
+      {
+        "id": "PC12",
+        "status": "PASS"
+      },
+      {
+        "id": "PC13",
+        "status": "PASS"
+      },
+      {
+        "id": "PC14",
+        "status": "PASS"
+      },
+      {
+        "id": "PC15",
+        "status": "PASS"
+      },
+      {
+        "id": "PC16",
+        "status": "PASS"
+      },
+      {
+        "id": "PC17",
+        "status": "PASS"
+      },
+      {
+        "id": "PC18",
+        "status": "PASS"
+      },
+      {
+        "id": "PG01",
+        "status": "PASS"
+      },
+      {
+        "id": "PG02",
+        "status": "PASS"
+      }
+    ],
+    "web": [
+      {
+        "id": "PCHAT01",
+        "status": "PASS",
+        "event": "694183a0-0013-48a8-8169-a60de0e21806",
+        "before_link_delta": 0,
+        "after_link_delta": 1,
+        "place_controls": 0
+      },
+      {
+        "id": "PCHAT02",
+        "status": "PASS",
+        "identity": "1573f1a4-aee2-40a6-9246-72d5266a84b1",
+        "active_links": 1,
+        "old_link_preserved": true
+      },
+      {
+        "id": "PCHAT03",
+        "status": "PASS",
+        "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해요.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+        "auto_chat": 0,
+        "stored_sessions_preserved": true,
+        "recommendations": 1
+      },
+      {
+        "id": "PCHAT04",
+        "status": "PASS",
+        "rejection_effect": 0,
+        "failed_effect": 0,
+        "manual_retry_alias_delta": 1,
+        "loss_auto_chat": 0,
+        "duplicate_effect": 0
+      }
+    ],
+    "direct": [
+      {
+        "id": "DUI01",
+        "status": "PASS",
+        "preapproval_daily_delta": 0,
+        "approved_daily_delta": 1,
+        "synthetic_analysis": true
+      },
+      {
+        "id": "SUI01",
+        "status": "PASS",
+        "preapproval_schedule_delta": 0,
+        "approved_schedule_delta": 1
+      }
+    ],
+    "cleanup": {
+      "worker_stopped": true,
+      "servers_stopped": true
+    },
+    "directCleanup": {
+      "worker_stopped": true,
+      "servers_stopped": true
+    },
+    "chatRequests": 34,
+    "chatSQLmin": 110,
+    "chatSQLmax": 2969,
+    "appViolations": 0,
+    "browser": "158.0.8127.38",
+    "finalCounts": {
+      "daily": 0,
+      "aliases": 3,
+      "progress": 0,
+      "links": 5,
+      "schedules": 0,
+      "revisions": 0
+    }
+  },
+  "counting": {
+    "backend_new_unique": 18,
+    "backend_existing_regression": 2,
+    "cache_followup": [
+      "PC01 PASS",
+      "PC11 PASS"
+    ],
+    "client_mock": 6,
+    "web_natural": 4,
+    "web_existing_daily_schedule": 2,
+    "overlap_not_added": true
+  },
+  "sources": [
+    {
+      "path": "backend/agent/action_service.py",
+      "deleted": false,
+      "sha256": "0877191e1a1d8924033f33ff07b60e69ea40dd0eabc84c891c657ed9a648ad2b",
+      "blob": "cdef4285e86439a1502216148bdb3491b86d37f2",
+      "committed_match": true,
+      "web_match": null
+    },
+    {
+      "path": "backend/agent/place_memory_service.py",
+      "deleted": false,
+      "sha256": "859d73b1fc0b3957a8cba2c098eeaf16ddce5edc01fd904f75bd7ad5687b4996",
+      "blob": "2e2e168906ee2e3244042c4db3f78e59a943ad2d",
+      "committed_match": true,
+      "web_match": null
+    },
+    {
+      "path": "backend/agent/recommendation_service.py",
+      "deleted": false,
+      "sha256": "27944e2917a9d2f0ba6d8afcfa66700e9e7876a05c587ffd299186912082f2de",
+      "blob": "9250be1915c35174665af9cba8fb4a9306d47ded",
+      "committed_match": true,
+      "web_match": null
+    },
+    {
+      "path": "backend/main.py",
+      "deleted": false,
+      "sha256": "9da9b68c13db62357fd84451bc54b90ff383ababe6dc38f9bf9f61f38d8f57b5",
+      "blob": "6c2b1a99dbca9fa0090834d9aa0ad058376c81d2",
+      "committed_match": true,
+      "web_match": null
+    },
+    {
+      "path": "backend/schemas.py",
+      "deleted": false,
+      "sha256": "39f43a4e1923d46112afd36a7dc5834f81ef832aac07bc7178e8f4bc36b48d75",
+      "blob": "675816d1114178d19b030c434a5a69c3c90958a4",
+      "committed_match": true,
+      "web_match": null
+    },
+    {
+      "path": "backend/agent/place_dialogue.py",
+      "deleted": false,
+      "sha256": "e42978ea2bf6261b2415a546c8de99bd5e52a06d719ccb4e9f99b4de3feb9aec",
+      "blob": "d69c63f9e8c4254df6ae87e09ef8df132a614de3",
+      "committed_match": true,
+      "web_match": null
+    },
+    {
+      "path": "backend/evals/place_dialogue_tests.py",
+      "deleted": false,
+      "sha256": "1c945af23605a304b4dc5114742a679d2700b1bf77e29e434eed115b6b2ed43f",
+      "blob": "58142c6e46b000bffc06995a62d181ee3f6a53db",
+      "committed_match": true,
+      "web_match": null
+    },
+    {
+      "path": "mobile/App.tsx",
+      "deleted": false,
+      "sha256": "3a8c7da933fdf7287ed49f7df3d09be4ec0515da00d9de6ecf80efc438f4336f",
+      "blob": "5e6a732f663f1e96628c986f7d2e0e24ef5ef5f8",
+      "committed_match": true,
+      "web_match": true
+    },
+    {
+      "path": "mobile/src/features/chat/ChatFeature.tsx",
+      "deleted": false,
+      "sha256": "eb532edb91826e0e37ba99c8ed8208a4f32e188ef21edf72e0033bc32e48bd82",
+      "blob": "16126f99b9e9680f8c9d9a127012df85827129cd",
+      "committed_match": true,
+      "web_match": true
+    },
+    {
+      "path": "mobile/src/features/chat/PlaceMemoryCard.tsx",
+      "deleted": true,
+      "web_absent": true
+    },
+    {
+      "path": "mobile/src/noie/noieApi.ts",
+      "deleted": false,
+      "sha256": "57ebbdfd64b397fceea52d11e0563c9b5a728ba48cc6846bcb79bf9897fedfd6",
+      "blob": "666d17de164e8c05b28ef507651818bbe6b1af54",
+      "committed_match": true,
+      "web_match": true
+    },
+    {
+      "path": "mobile/src/noie/types.ts",
+      "deleted": false,
+      "sha256": "cc8aa049d2ee44eed1911b83ccafcb5cc2f90288004035b59e4897c968a10617",
+      "blob": "02920d8fe2239537cd08c6d24fd265e3e61de9f0",
+      "committed_match": true,
+      "web_match": true
+    },
+    {
+      "path": "mobile/tests/placeDialogueChecks.cjs",
+      "deleted": false,
+      "sha256": "82d243816d7cc9c8ac64dd804ee2a67fc1dd769c1b9473e812546c2faf1abaeb",
+      "blob": "0a524b33b625918c16475541bac4ffa00ade1d68",
+      "committed_match": true,
+      "web_match": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "backend-final-4/EVIDENCE.json",
+      "sha256": "e477b940a1e5cdde51b6a794da8aeb2cbb0d82c95bfdd1f9597e6d80f9867b72"
+    },
+    {
+      "path": "backend-cache-final/EVIDENCE.json",
+      "sha256": "74e038234182f0fa3970fef5e8e5c78c8a19c4e01af4492b78cfebc27527357a"
+    },
+    {
+      "path": "client-final/EVIDENCE.json",
+      "sha256": "d4fa0bf6624349c2662c7e26ea2f30f4a6e2f51513f6915e171802f1b805779b"
+    },
+    {
+      "path": "web-final-3/EVIDENCE.json",
+      "sha256": "8597b1a8b5eb227625b178b26164ac9661531cb74edac8671cd14f0401d63371"
+    },
+    {
+      "path": "web-final-3/BROWSER.json",
+      "sha256": "5f9b7f7eb6a7c01b3413eb8fcf26826c8e38cb57655d93ffd33ce20dab101f80"
+    },
+    {
+      "path": "web-direct-local-final/EVIDENCE.json",
+      "sha256": "f705c1223915f29cee5905eb1087bc04a84f0040f07a64315ce95b4abab0a782"
+    },
+    {
+      "path": "TYPESCRIPT-natural-2.json",
+      "sha256": "598605456dc9651f85e4cd82c15f23bea4aafc89571f4844f0b7b586f2092f39"
+    },
+    {
+      "path": "BUILD_RESULT-v4.json",
+      "sha256": "2099f612067c5fbbc1c434e1d6c6027e6750431ade46abccea0d3eec0c763dab"
+    },
+    {
+      "path": "BUILD_RESULT-local-origin.json",
+      "sha256": "880f95d3072770ad8588bc5377753b335225281b274324861d1ab7179e6cacca"
+    }
+  ],
+  "evidence_root": "C:/Users/qmzx3/AppData/Local/Temp/noie-d1-place-natural-chat-20261127-1",
+  "final_source_note": "After web-final-3 and backend-final-4, the cached dialogue branch gained an explicit conversation echo check and PC11 gained the wrong-conversation test. backend-cache-final PC01/PC11 PASS on final source. No mobile source or live non-cache path changed.",
+  "acceptance": {
+    "bounded_chat_local": "PASS",
+    "Place_overall": "PARTIAL",
+    "arbitrary_natural_approval": "NOT_CLAIMED",
+    "actual_model": "NOT_RUN",
+    "iPhone": "NOT_RUN",
+    "PostgreSQL_online_migration": "NOT_RUN inherited",
+    "PostgreSQL_concurrency": "HOLD",
+    "Safe_Mode_adoption": "HOLD",
+    "Behavior": "HOLD",
+    "Release": "BLOCKED",
+    "D2_D3": "paused"
+  },
+  "checks": {
+    "typescript": "PASS TYPESCRIPT-natural-2.json, final mobile bytes unchanged",
+    "AST": "7 Python files PASS with utf-8-sig (existing BOM retained)",
+    "staged_diff_check": "PASS",
+    "source_blobs": "12 present files match product commit; PlaceMemoryCard deleted",
+    "web_mobile": "5 changed present mobile/test files match compiled source; deleted card absent",
+    "original_fixtures": "unchanged",
+    "old_guard_migrations_styles": "unchanged",
+    "cleanup": "all owned workers and loopback servers stopped; browser contexts closed"
+  },
+  "failures_preserved": [
+    {
+      "path": "backend-attempt-1; backend-debug-1",
+      "cause": "new ChatRequest conversation_id was missing; now explicit optional UUID and exact natural-command context check"
+    },
+    {
+      "path": "backend-attempt-2",
+      "cause": "UUID object passed to UUID constructor; canonicalized with str"
+    },
+    {
+      "path": "TYPESCRIPT-natural-1.json",
+      "cause": "nullable server request_id assigned to optional string; null coalescing fix"
+    },
+    {
+      "path": "web-attempt-1",
+      "cause": "sandbox Playwright driver launch stalled; identified/killed only this driver, finally cleanup, later runs elevated with deny proxy"
+    },
+    {
+      "path": "web-attempt-2",
+      "cause": "synthetic routing skipped ordinary experience after dialogue ref; harness corrected"
+    },
+    {
+      "path": "web-attempt-3",
+      "cause": "invented experience ending was outside existing accepted bounded parser, Record Action failed closed; reused actual previously accepted '겪었어' experience without parser changes; no claim the excluded wording now works"
+    },
+    {
+      "path": "web-direct-final",
+      "cause": "temporary EXPO_PUBLIC_DAILY_API_ORIGIN was invalid-domain, Daily adapter correctly rejected before network. Rebuilt with permitted loopback origin; DUI01/SUI01 both PASS in web-direct-local-final. Product unchanged."
+    }
+  ],
+  "limits": [
+    "This is an explicit conversational protocol with server-guided bounded phrases and quoted names/ordinals; not open-ended Korean intent approval.",
+    "Correction/withdrawal natural flow verified in RAM/ASGI (PC04); not separately executed as a full actual browser scenario. Browser covered link/relink, alias/primary, recommendation, rejection, commit failure, response loss and manual readback.",
+    "Real model understanding, actual Native restart/first-frame and independent PostgreSQL not tested.",
+    "Place dialogue display snapshots, including completion notices, expire after 15 minutes; fresh request-list readback/reselection is needed. Domain history remains. No automatic approval or retry.",
+    "An initial command requires a server-returned conversation ID; a missing/mismatched conversation fails closed.",
+    "Place question/source proof queries are expensive in this growing-history Fixture: 34 chat HTTP requests, SQL 110..2969 per request. Not benchmarked production latency, not SQL3/cache13 rerun or new baseline.",
+    "A denied or stale preview may be hidden by the existing restore policy; a new natural request-list query can retrieve the current authorized result.",
+    "No change to external venue truth/GPS/schedules/world facts or auto Identity merging.",
+    "Legacy typed adapter file remains for compatibility but App has no import/use or direct mutation path.",
+    "Previous E02/PN01 string FAIL, S01/NS01/NS02 meaning PASS, S08 mismatch and rejected parser evidence retained; not rerun or reclassified."
+  ],
+  "safety": {
+    "new_llm_calls": 0,
+    "new_agents": 0,
+    "new_tables": 0,
+    "new_migrations": 0,
+    "operating_connections": 0,
+    "push_merge_deploy": false
+  }
+}

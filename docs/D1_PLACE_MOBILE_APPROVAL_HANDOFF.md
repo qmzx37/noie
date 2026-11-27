@@ -1,5 +1,9 @@
 # D-1 Place Mobile Approval: Bounded Local Acceptance
 
+Historical card-UI checkpoint. The user withdrew the Place control/card direction;
+the [chat-only handoff](D1_PLACE_NATURAL_CHAT_HANDOFF.md) supersedes that UI direction
+while retaining these backend contracts and original verification evidence.
+
 Final product: `7713ea0011d48477e4fdfd88b4e37549e8f83a13`.
 Main implementation: `f2a4a8b2e35393f6700480ef61523d4c5563d98d`.
 Base: `3f9d42ad16a95b48eb3e186ebf46182495d56ad3`.
