@@ -17,6 +17,7 @@ class PlaceEvent(TimestampMixin, Base):
 
     __tablename__ = "place_events"
     __table_args__ = (
+        UniqueConstraint('user_id', 'id', name='uq_place_events_owner_id'),
         UniqueConstraint("agent_action_id", name="uq_place_events_agent_action_id"),
         CheckConstraint("kind IN ('visit', 'context', 'preference')", name="ck_place_events_kind"),
         # SQL NULL의 삼치 논리를 피하도록 선호 분기에서 NOT NULL을 명시합니다.

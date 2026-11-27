@@ -12,6 +12,7 @@ from agent.dream_goal_schemas import DreamGoalArguments
 from agent.schedule_schemas import CreateScheduleArguments, UpdateScheduleArguments, CancelScheduleArguments, validate_schedule_action
 from agent.schedule_recurrence_schemas import CreateSeriesArguments, UpdateSeriesArguments, CancelSeriesArguments
 from agent.place_schemas import RecordPlaceEventArguments
+from agent.place_memory_schemas import PlaceMemoryArguments
 from agent.body_state_schemas import RecordBodyStateArguments
 # Cognitive 인자는 기존 도메인과 합치지 않고 별도 검증합니다.
 from agent.cognitive_state_schemas import COGNITIVE_AXES, RecordCognitiveStateArguments
@@ -65,10 +66,13 @@ class OrchestratorAction(BaseModel):
     requires_confirmation: bool
     execution_order: int = Field(ge=1)
     # Place 인자는 기존 도메인 계약을 변경하지 않고 선택지에만 추가합니다.
-    arguments: EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | None = None
+    arguments: PlaceMemoryArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | None = None
 
     @model_validator(mode="after")
     def validate_confirmation_policy(self) -> "OrchestratorAction":
+        if self.intent == 'manage_place_memory' or isinstance(self.arguments,PlaceMemoryArguments):
+            if (self.type,self.intent,self.mode,self.requires_confirmation)!=('place','manage_place_memory','execute',True) or not isinstance(self.arguments,PlaceMemoryArguments):
+                raise ValueError('Explicit confirmed Place operation required')
         # Relationship는 한 action의 여러 원문 근거를 Record로만 저장합니다.
         if self.intent == "record_relationship_event":
             if self.type != "relationship" or self.mode != "record" or not isinstance(self.arguments, RecordRelationshipArguments):
@@ -121,7 +125,7 @@ class OrchestratorAction(BaseModel):
             raise ValueError("record_dream_goal action에는 statement와 kind가 필요합니다.")
         if is_emotion_record and not isinstance(self.arguments, EmotionRecordArguments):
             raise ValueError("emotion arguments 형식이 올바르지 않습니다.")
-        if not (is_emotion_record or is_daily_record or is_dream_record or is_schedule_create or is_schedule_change or is_place_record or is_body_record or is_cognitive_record or self.intent in {"suggest_recommendation", "record_relationship_event"}) and self.arguments is not None:
+        if not (is_emotion_record or is_daily_record or is_dream_record or is_schedule_create or is_schedule_change or is_place_record or is_body_record or is_cognitive_record or self.intent in {"suggest_recommendation", "record_relationship_event", "manage_place_memory"}) and self.arguments is not None:
             raise ValueError("arguments는 구현된 record action에서만 사용할 수 있습니다.")
         return self
 

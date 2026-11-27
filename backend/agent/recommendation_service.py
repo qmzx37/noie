@@ -129,6 +129,8 @@ def require_sealed_chat_receipt(db, context, receipt):
 
 def verify_completed_sealed_chat(db, context, assistant, response, *, _daily_epoch=None):
     """과거 완료 결과도 봉인·채택·Assistant 연결 없이 신뢰하지 않습니다. 재채택은 아닙니다."""
+    from agent.place_memory_service import reject_superseded_response
+    reject_superseded_response(db,context.user_id,context.user_message_id)
     from agent.place_question_binding import verify_question
     verify_question(db,context,assistant,response)
     from agent.daily_derived_binding import require_metadata
@@ -147,6 +149,8 @@ def verify_completed_sealed_chat(db, context, assistant, response, *, _daily_epo
             or not published):
         raise ValueError("completed_recommendation_receipt_changed")
     binding = row.metadata_.get("chat_delivery")
+    from agent.place_memory_service import validate_recommendation_sources
+    validate_recommendation_sources(db,action)
     result = action.result.get("data") if isinstance(action.result, dict) else None
     if (not isinstance(binding, dict) or not isinstance(result, dict)
             or result.get("recommendation_id") != str(row.id)
@@ -388,6 +392,11 @@ def _require_daily_result(db,item):
             from memory_use_policy_service import require_source_use
             require_source_use(db, item.user_id, original, 'RECOMMENDATION')
         require_metadata(db,item.user_id,item.metadata_)
+        if item.metadata_.get('chat_recovery_sha256') is not None:
+            from agent.place_memory_service import validate_recommendation_sources
+            actor=db.scalar(select(AgentAction).where(AgentAction.id==item.agent_action_id,AgentAction.user_id==item.user_id))
+            if actor is None:raise RecommendationNotFoundError
+            validate_recommendation_sources(db,actor)
         authority=item.metadata_.get(SIDECAR_KEY)
         if isinstance(authority,dict) and 'daily' in authority:
             data=db.execute(_record_snapshot(AgentAction).where(AgentAction.id==item.agent_action_id,AgentAction.user_id==item.user_id)).mappings().first()

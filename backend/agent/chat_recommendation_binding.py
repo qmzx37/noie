@@ -160,10 +160,14 @@ def _source_snapshot(db, source, now, *, question=None):
                 raise ValueError("source_invalid")
         return row.content, row.updated_at, tuple((m.id, m.content, m.created_at) for m in messages)
     place = db.get(PlaceEvent, source.record_id, populate_existing=True)
-    if place is not None and place.kind != 'context':
+    from models.place_memory import PlaceEventIdentityLink, PlaceReportRevision
+    changed=place is not None and place.kind=='context' and (db.scalar(select(PlaceEventIdentityLink.id).where(PlaceEventIdentityLink.place_event_id==place.id,
+        PlaceEventIdentityLink.user_id==source.owner_id).limit(1)) is not None or db.scalar(select(PlaceReportRevision.id).where(
+            PlaceReportRevision.place_event_id==place.id,PlaceReportRevision.user_id==source.owner_id).limit(1)) is not None)
+    if place is not None and (place.kind != 'context' or changed):
         from agent.place_experience_service import read_place_source
         origin = read_place_source(db, source.owner_id, source.record_id, now, question)
-        if (origin.message_id,) != source.message_ids:
+        if (origin.source_ids or (origin.message_id,)) != source.message_ids:
             raise ValueError('source_invalid')
         return origin.snapshot
     state = resolve_current_situation(db, source.owner_id, now)

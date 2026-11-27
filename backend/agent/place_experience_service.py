@@ -87,12 +87,13 @@ class PlaceOrigin:
     summary: str
     observed_at: object
     snapshot: tuple
+    source_ids: tuple = ()
 
 
 def report_rows(db, user_id, now, question):
     """허용된 25개 보고 내에서만 충돌을 보존합니다. 이름이 같은 장소를 Identity로 병합하지 않습니다."""
     from agent.place_event_service import list_place_events, resolve_current_situation
-    from memory_use_policy_service import authorized_place_events
+    from memory_use_policy_service import authorized_place_events,MemoryUseDenied
     from agent.lv4.place_context import PlaceContext, related_place, place_summary
     situation = resolve_current_situation(db, user_id, now)
     rows = list_place_events(db, user_id, 25, use_purpose='RECOMMENDATION', reference_time=now)
@@ -103,12 +104,14 @@ def report_rows(db, user_id, now, question):
                 or situation.place_event_id != row.id):
             continue
         try:
-            metadata, source = record_report(db, row)
-        except (ValueError, TypeError, KeyError):
+            from agent.place_memory_service import project
+            row = project(db,row)
+            metadata, source = row._effective_metadata, row._effective_source
+        except (ValueError, TypeError, KeyError, MemoryUseDenied):
             continue
         report = metadata['report'] if metadata else None
         data = dict(place_name=row.place_name, kind=row.kind, preference=row.preference,
-            occurred_at=row.occurred_at, created_at=row.created_at, report=report)
+            occurred_at=row.occurred_at, created_at=row.created_at, report=report,confirmed_place_label=row.identity_label)
         item = PlaceContext(**data, relevance=1)
         if related_place(item, question):
             checked.append((row, source, metadata, item))
@@ -116,19 +119,21 @@ def report_rows(db, user_id, now, question):
     directions = {}
     for row, _, _, _ in checked:
         if row.kind == 'preference':
-            directions.setdefault(row.place_name, set()).add(row.preference)
+            directions.setdefault(('identity',row.identity_id) if row.identity_id else ('unlinked',row.place_name), set()).add(row.preference)
     history = tuple((str(r.id), sha256(s.content.encode()).hexdigest(), r.updated_at,
-        json.dumps(r.metadata_, sort_keys=True), r.kind, r.preference) for r, s, _, _ in checked)
+        json.dumps(r.metadata_, sort_keys=True), r.kind, r.preference) +
+        ((r._place_epoch,) if r.report_revision or r.identity_link_revision else ()) for r, s, _, _ in checked)
     result = []
     for row, source, metadata, item in checked:
-        if row.kind == 'preference' and len(directions[row.place_name]) > 1:
+        if row.kind == 'preference' and len(directions[('identity',row.identity_id) if row.identity_id else ('unlinked',row.place_name)]) > 1:
             item = item.model_copy(update={'preference_status':'conflict'})
         data = item.model_dump(exclude={'confidence','relevance'})
-        if metadata is not None and row.kind != 'context':
+        if metadata is not None and (row.kind!='context' or row.report_revision or row.identity_link_revision):
             snapshot = ('place-report-v1', row.id, source.id, source.content, source.created_at,
                 row.updated_at, json.dumps(row.metadata_, sort_keys=True), history)
+            if row.report_revision or row.identity_link_revision:snapshot += (row._place_epoch,)
             data['_place_origin'] = PlaceOrigin(user_id, row.id, source.id, place_summary(item),
-                row.occurred_at or row.created_at, snapshot)
+                row.occurred_at or row.created_at, snapshot, tuple(dict.fromkeys((row.message_id,source.id))))
         result.append(data)
     return result
 

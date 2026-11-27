@@ -12,6 +12,7 @@ from auth_ownership import require_core_principal, require_matching_user_id
 from agent.place_schemas import PlaceEventResponse
 from agent.place_event_service import PlaceEventDatabaseError, PlaceEventNotFoundError, get_place_event, list_place_events
 from agent.place_identity_read import CandidateRequest, PreviewRequest, CandidatesView, PreviewView, identity_candidates, identity_preview
+from memory_use_policy_service import MemoryUseDenied
 
 router = APIRouter(tags=["place-events"])
 
@@ -47,7 +48,13 @@ def get_identity_preview(place_event_id:UUID,request:PreviewRequest,
 def get_place_event_by_id(place_event_id: UUID, user_id: UUID = Query(), principal: AuthPrincipal | None = Depends(require_core_principal), db: Session = Depends(get_db)):
     """다른 소유자와 없는 기록은 동일한 404로 처리합니다."""
     try:
-        return get_place_event(db, place_event_id, require_matching_user_id(principal, user_id))
+        from agent.place_memory_service import project
+        try:
+            return project(db,get_place_event(db, place_event_id, require_matching_user_id(principal, user_id)),include_withdrawn=True)
+        except ValueError:
+            raise HTTPException(409,'장소 근거를 다시 확인해 주세요.') from None
+        except MemoryUseDenied:
+            raise HTTPException(403,'장소 근거의 사용이 제한됐어요.') from None
     except PlaceEventNotFoundError as error:
         raise HTTPException(status_code=404, detail="Place 기록을 찾을 수 없습니다.") from error
     except PlaceEventDatabaseError as error:
@@ -58,7 +65,12 @@ def get_place_event_by_id(place_event_id: UUID, user_id: UUID = Query(), princip
 def get_user_place_events(user_id: UUID, limit: int = Query(default=50, ge=1, le=100), principal: AuthPrincipal | None = Depends(require_core_principal), db: Session = Depends(get_db)):
     """목록은 기본 50개, 최대 100개로 제한합니다."""
     try:
-        return list_place_events(db, require_matching_user_id(principal, user_id), limit)
+        from agent.place_memory_service import project
+        rows=[]
+        for row in list_place_events(db, require_matching_user_id(principal, user_id), limit):
+            try:rows.append(project(db,row))
+            except (ValueError,MemoryUseDenied):continue
+        return rows
     except PlaceEventNotFoundError as error:
         raise HTTPException(status_code=404, detail="사용자를 찾을 수 없습니다.") from error
     except PlaceEventDatabaseError as error:

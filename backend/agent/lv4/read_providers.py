@@ -317,9 +317,10 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
                         current = read_place_source(db, user_id, origin.record_id, reference_time, question)
                         if current != origin or item.summary != current.summary or item.observed_at != current.observed_at:
                             raise PermissionError('place_origin_changed')
-                        account([db.get(Message, current.message_id)])
+                        ids=current.source_ids or (current.message_id,)
+                        account([db.get(Message, ident) for ident in ids])
                         result.append(EvidenceReadLink('place', item.evidence_ref, user_id, current.record_id,
-                            (current.message_id,), 'VERIFIED_SOURCE', snapshot=current.snapshot))
+                            ids, 'VERIFIED_SOURCE', snapshot=current.snapshot))
                         continue
                     if payload.get("kind") != "context":
                         if payload.get('report') is not None:

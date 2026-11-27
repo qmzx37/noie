@@ -80,3 +80,8 @@ class PlaceEventResponse(BaseModel):
     metadata: dict[str, Any] = Field(validation_alias="metadata_")
     created_at: datetime
     updated_at: datetime
+    report_revision: int = 0
+    identity_link_revision: int = 0
+    identity_id: UUID | None = None
+    identity_label: str | None = None
+    revision_state: Literal['active','withdrawn'] = 'active'

@@ -335,21 +335,28 @@ def _run_chat_agent_with_memory_policy(message_id, request_id=None, prepared_rou
             and plan.implemented
             and not plan.requires_confirmation
         ]
-        if not executable_plans:
+        # Place mutations may be proposed here, but only the existing explicit
+        # confirmation/Executor API can apply them. Never add them to AUTO_EXECUTE_TOOLS.
+        place_review_plans=[plan for plan in gateway_result.plans
+            if plan.tool_name=='manage_place_memory' and plan.mode=='execute'
+            and plan.status=='pending_confirmation' and plan.implemented and plan.requires_confirmation]
+        if not executable_plans and not place_review_plans:
             return
 
         if SessionLocal is None:
             raise RuntimeError("database_not_configured")
-        with SessionLocal() as db:
-            saved_actions = persist_action_plan(
-                db,
-                PersistActionPlanRequest(
-                    user_id=user_id,
-                    conversation_id=conversation_id,
-                    message_id=message_id,
-                    plans=sorted(executable_plans, key=lambda plan: plan.execution_order),
-                ),
-            )
+        saved_actions=[]
+        if executable_plans:
+            with SessionLocal() as db:
+                saved_actions = persist_action_plan(
+                    db,
+                    PersistActionPlanRequest(
+                        user_id=user_id,
+                        conversation_id=conversation_id,
+                        message_id=message_id,
+                        plans=sorted(executable_plans, key=lambda plan: plan.execution_order),
+                    ),
+                )
 
         # 각 Tool은 독립 transaction이므로 하나의 실패가 다른 성공을 되돌리지 않습니다.
         for action in saved_actions:
@@ -362,6 +369,14 @@ def _run_chat_agent_with_memory_policy(message_id, request_id=None, prepared_rou
                     "[noie] chat agent executor failed: "
                     f"tool={action.tool_name} error={type(error).__name__}"
                 )
+        # An invalid optional Place proposal cannot roll back unrelated valid Record actions.
+        for plan in place_review_plans:
+            try:
+                with SessionLocal() as db:
+                    persist_action_plan(db,PersistActionPlanRequest(user_id=user_id,conversation_id=conversation_id,
+                        message_id=message_id,plans=[plan]))
+            except Exception as error:
+                print(f'[noie] Place review proposal unavailable: error={type(error).__name__}')
     except Exception as error:
         # 내부 메시지, API key, DB URL은 로그에 포함하지 않고 오류 종류만 남깁니다.
         print(

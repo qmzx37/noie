@@ -124,69 +124,43 @@ def _permitted(db,owner,messages):
 
 
 def _identity(db,owner,identity_id):
-    if not object_identities_enabled():
-        raise HTTPException(503,'장소 Identity 조회가 활성화되지 않았습니다.')
-    identity=db.scalar(select(ObjectIdentity).where(ObjectIdentity.id==identity_id,ObjectIdentity.user_id==owner,
-        ObjectIdentity.kind=='place',ObjectIdentity.status=='active',ObjectIdentity.deleted_at.is_(None))
-        .execution_options(populate_existing=True))
-    if identity is None:
-        raise HTTPException(404,'장소 Identity를 확인할 수 없습니다.')
-    action=db.scalar(select(AgentAction).where(AgentAction.id==identity.agent_action_id,
-        AgentAction.user_id==owner,AgentAction.status=='completed',owned_action_context()).execution_options(populate_existing=True))
-    if action is None:
-        raise ValueError('place_identity_action_unavailable')
-    try:
-        _,mention,bundle=validate_identity_action(db,action,require_result=True)
-    except HTTPException as error:
-        # 소유한 대상의 출처 손상만 충돌로 분류합니다. 위의 타 사용자/없는 ID 404는 그대로입니다.
-        if error.status_code in {404,409,422}:
-            raise ValueError('place_identity_origin_changed') from None
-        raise
-    if not isinstance(action.result,dict) or not isinstance(action.result.get('data'),dict):
-        raise ValueError('place_identity_receipt_missing')
-    data=action.result['data']
-    if (mention.kind!='place' or identity.revision!=1 or bundle['identity_id']!=str(identity.id)
-            or any(data.get(k)!=v for k,v in bundle.items())):
-        raise ValueError('place_identity_receipt_changed')
-    alias=db.get(ObjectAlias,UUID(bundle['alias_id']),populate_existing=True)
-    link=db.get(ObjectMentionIdentityLink,UUID(bundle['link_id']),populate_existing=True)
-    original=db.get(Message,action.message_id,populate_existing=True)
-    _permitted(db,owner,[original])
-    value=dict(identity_id=str(identity.id),revision=identity.revision,alias_id=str(alias.id),label=alias.label,source_label=mention.label)
-    snapshot=dict(candidate=value,action_id=str(action.id),arguments=action.arguments,
-        source_binding=action.metadata_['object_identity_source_binding'],result=action.result,
-        confirmation_id=str(action.confirmation_id),confirmed_at=action.confirmed_at.isoformat(),
-        source_message_id=str(original.id),source_content=original.content,alias_updated_at=alias.updated_at.isoformat(),
-        identity_updated_at=identity.updated_at.isoformat(),link_updated_at=link.updated_at.isoformat())
-    return value,digest(snapshot),bundle
+    from agent.place_memory_service import identity_view
+    identity,aliases,stamp=identity_view(db,owner,identity_id)
+    primary=next(a for a in aliases if a.is_primary)
+    origin=db.get(AgentAction,identity.agent_action_id,populate_existing=True)
+    source_label=origin.arguments.get('alias',primary.label)
+    if origin.tool_name!='manage_place_memory':
+        from agent.object_identity_schemas import bound_object_identity_arguments
+        mention=db.get(ObjectMention,bound_object_identity_arguments(origin).mention_id)
+        source_label=mention.label
+    return dict(identity_id=str(identity.id),revision=identity.revision,alias_id=str(primary.id),
+        label=primary.label,source_label=source_label),stamp,{}
 
 
 def identity_candidates(db,principal,place_id,request):
     from memory_use_policy_service import MemoryUseDenied
     with db.no_autoflush:
-        row,source_digest=_source(db,principal,place_id,request.request_message_id)
+        row,source_digest=_selection_source(db,principal,place_id,request.request_message_id)
         if not object_identities_enabled():
             raise HTTPException(503,'장소 Identity 조회가 활성화되지 않았습니다.')
-        rows=db.execute(select(ObjectIdentity.id,ObjectAlias.id,ObjectMentionIdentityLink.id)
-            .join(ObjectAlias,ObjectAlias.identity_id==ObjectIdentity.id)
-            .join(ObjectMentionIdentityLink,ObjectMentionIdentityLink.identity_id==ObjectIdentity.id)
-            .join(ObjectMention,ObjectMention.id==ObjectMentionIdentityLink.mention_id).where(
-            ObjectIdentity.user_id==principal.user_id,ObjectIdentity.kind=='place',ObjectIdentity.status=='active',
-            ObjectIdentity.deleted_at.is_(None),ObjectAlias.user_id==principal.user_id,ObjectAlias.status=='active',
-            ObjectAlias.deleted_at.is_(None),ObjectMentionIdentityLink.user_id==principal.user_id,
-            ObjectMentionIdentityLink.status=='active',ObjectMentionIdentityLink.deleted_at.is_(None),
-            ObjectMentionIdentityLink.basis=='user_confirmed',ObjectMention.user_id==principal.user_id,
-            ObjectMention.kind=='place',ObjectMention.status=='active',ObjectMention.deleted_at.is_(None),
-            or_(ObjectAlias.label.contains(request.query,autoescape=True),ObjectMention.label.contains(request.query,autoescape=True)))
-            .order_by(ObjectIdentity.id,ObjectAlias.id,ObjectMentionIdentityLink.id).limit(26)).all()
+        origin_label=select(ObjectMention.id).join(ObjectMentionIdentityLink,ObjectMentionIdentityLink.mention_id==ObjectMention.id).where(
+            ObjectMentionIdentityLink.identity_id==ObjectIdentity.id,ObjectMentionIdentityLink.agent_action_id==ObjectIdentity.agent_action_id,
+            ObjectMentionIdentityLink.user_id==principal.user_id,ObjectMentionIdentityLink.status=='active',
+            ObjectMentionIdentityLink.deleted_at.is_(None),ObjectMention.user_id==principal.user_id,ObjectMention.kind=='place',
+            ObjectMention.status=='active',ObjectMention.deleted_at.is_(None),ObjectMention.label.contains(request.query,autoescape=True)).exists()
+        rows=list(db.scalars(select(ObjectIdentity.id).join(ObjectAlias,ObjectAlias.identity_id==ObjectIdentity.id)
+            .where(ObjectIdentity.user_id==principal.user_id,ObjectIdentity.kind=='place',ObjectIdentity.status=='active',
+                ObjectIdentity.deleted_at.is_(None),ObjectAlias.user_id==principal.user_id,
+                ObjectAlias.status=='active',ObjectAlias.deleted_at.is_(None),
+                or_(ObjectAlias.label.contains(request.query,autoescape=True),origin_label))
+            .distinct().order_by(ObjectIdentity.id).limit(26)))
         candidates=[]
-        for identity_id,alias_id,link_id in rows[:25]:
+        for identity_id in rows[:25]:
             try:
-                value,target_digest,bundle=_identity(db,principal.user_id,identity_id)
+                value,target_digest,_=_identity(db,principal.user_id,identity_id)
             except (ValueError,HTTPException,MemoryUseDenied):
                 continue
-            if value['alias_id']==str(alias_id) and bundle['link_id']==str(link_id):
-                candidates.append({**value,'target_digest':target_digest})
+            candidates.append({**value,'target_digest':target_digest})
         return dict(place_event_id=str(row.id),request_message_id=str(request.request_message_id),
             source_digest=source_digest,candidates=candidates,search_complete=len(rows)<26,
             state='selection_required' if candidates else 'no_verified_candidates',
@@ -195,7 +169,7 @@ def identity_candidates(db,principal,place_id,request):
 
 def identity_preview(db,principal,place_id,request):
     with db.no_autoflush:
-        row,source_digest=_source(db,principal,place_id,request.request_message_id)
+        row,source_digest=_selection_source(db,principal,place_id,request.request_message_id)
         if request.expected_source_digest!=source_digest:
             raise ValueError('place_identity_source_changed')
         value,target_digest,_=_identity(db,principal.user_id,request.identity_id)
@@ -207,3 +181,10 @@ def identity_preview(db,principal,place_id,request):
         return dict(place_event_id=str(row.id),request_message_id=str(request.request_message_id),candidate=value,
             source_digest=source_digest,target_digest=target_digest,preview_digest=preview_digest,
             state='preview_only',approval_required=True,can_execute=False,persisted_link=False)
+
+
+def _selection_source(db,principal,place_id,request_id):
+    from agent.place_memory_service import project
+    row,original=_source(db,principal,place_id,request_id)
+    view=project(db,row)
+    return row,digest(dict(original=original,effective=view._place_epoch))

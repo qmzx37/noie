@@ -254,6 +254,9 @@ def _verify_daily_cached_response(db,record,*,_verify_receipt=False):
         .where(Conversation.id==record.conversation_id,Conversation.deleted_at.is_(None),User.deleted_at.is_(None))).first()
     if snapshot is None:raise RequestIdConflictError
     owner,count,assistant,source_metadata,source_content=snapshot
+    from agent.place_memory_service import reject_superseded_response
+    try:reject_superseded_response(db,owner,record.user_message_id)
+    except ValueError:raise RequestIdConflictError from None
     if assistant is None or assistant.user_id not in (None,owner) or assistant.content!=record.response.get('reply'):
         raise RequestIdConflictError
     metadata,content,author=assistant.metadata_,assistant.content,assistant.user_id

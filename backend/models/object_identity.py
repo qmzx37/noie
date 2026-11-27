@@ -13,6 +13,7 @@ from models.common import SoftDeleteMixin, TimestampMixin
 class ObjectIdentity(SoftDeleteMixin, TimestampMixin, Base):
     __tablename__ = "object_identities"
     __table_args__ = (
+        UniqueConstraint('user_id', 'id', 'kind', name='uq_object_identities_owner_kind'),
         UniqueConstraint("agent_action_id", name="uq_object_identities_action"),
         CheckConstraint("kind IN ('person','place','thing','project')", name="ck_object_identities_kind"),
         CheckConstraint("status IN ('active','archived')", name="ck_object_identities_status"),

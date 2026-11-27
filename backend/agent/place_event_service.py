@@ -27,6 +27,7 @@ def resolve_current_situation(db: Session, user_id: UUID, as_of) -> CurrentSitua
     if as_of.utcoffset() is None:
         raise ValueError("aware_reference_time_required")
     cutoff = as_of - timedelta(minutes=120)
+    from memory_use_policy_service import MemoryUseDenied
     with db.no_autoflush:
         sources = list(db.scalars(select(Message).join(Conversation).join(User, User.id == Conversation.user_id).where(
             Message.user_id == user_id, Message.role == "user", Conversation.user_id == user_id,
@@ -37,6 +38,25 @@ def resolve_current_situation(db: Session, user_id: UUID, as_of) -> CurrentSitua
         frames = [(source, parse_place_report(source.content)) for source in sources]
         frames = [(source, frame) for source, frame in frames if frame is not None]
         reports = [(source, frame.context()) for source, frame in frames if frame.context() is not None]
+        from models.place_memory import PlaceReportRevision
+        replaced_sources=set(db.scalars(select(PlaceEvent.message_id).join(PlaceReportRevision,
+            PlaceReportRevision.place_event_id==PlaceEvent.id).where(PlaceEvent.user_id==user_id,
+                PlaceReportRevision.user_id==user_id,PlaceEvent.kind=='context',
+                PlaceEvent.message_id.in_([source.id for source in sources]))))
+        # Removal is a temporal barrier, not evidence that an older location became current again.
+        # Include pending/failed corrections too: until recovered, the latest assertion is unknown.
+        remaining_reports=[(source,report) for source,report in reports if source.id not in replaced_sources]
+        for changed,frame in frames:
+            if (changed.id not in replaced_sources or frame.context() is None
+                    or (remaining_reports and changed.created_at<remaining_reports[0][0].created_at)):
+                continue
+            from agent.place_memory_service import project
+            candidate=db.scalar(select(PlaceEvent).where(PlaceEvent.user_id==user_id,PlaceEvent.message_id==changed.id,PlaceEvent.kind=='context'))
+            try:view=project(db,candidate)
+            except (ValueError,TypeError,MemoryUseDenied):return CurrentSituation(reason='pending')
+            if view.report_revision and view._effective_source.id not in {source.id for source,_ in remaining_reports}:
+                return CurrentSituation(reason='pending')
+        reports=[(source,report) for source,report in reports if source.id not in replaced_sources]
         for source, frame in frames:
             if (frame.temporal == 'current' and not frame.affirmed and (not reports or (
                     source.created_at >= reports[0][0].created_at and frame.place == reports[0][1]['place']))):
@@ -60,7 +80,7 @@ def resolve_current_situation(db: Session, user_id: UUID, as_of) -> CurrentSitua
             Message.created_at > cutoff,
             Message.created_at >= reports[0][0].created_at if reports else True,
         ).order_by(Message.created_at.desc(), Message.id.desc()).limit(1))
-        if latest_source_id is not None and latest_source_id not in {source.id for source, _ in reports}:
+        if latest_source_id is not None and latest_source_id not in ({source.id for source, _ in reports} | replaced_sources):
             return CurrentSituation(reason="pending")
         if not reports:
             known = db.scalar(select(Message).join(PlaceEvent, Message.id == PlaceEvent.message_id)
@@ -81,16 +101,31 @@ def resolve_current_situation(db: Session, user_id: UUID, as_of) -> CurrentSitua
             return CurrentSituation(reason="expired", reported_at=source.created_at)
 
         def stored(message, expected):
+            from models.place_memory import PlaceReportRevision
+            from sqlalchemy.orm import aliased
+            revision_actor=aliased(AgentAction)
+            corrected=select(PlaceReportRevision.place_event_id).join(revision_actor,
+                revision_actor.id==PlaceReportRevision.agent_action_id).where(
+                    PlaceReportRevision.user_id==user_id,revision_actor.user_id==user_id,
+                    revision_actor.message_id==message.id)
             rows = db.execute(select(PlaceEvent, AgentAction).join(AgentAction, AgentAction.id == PlaceEvent.agent_action_id).where(
-                PlaceEvent.user_id == user_id, PlaceEvent.message_id == message.id, PlaceEvent.kind == "context",
-                PlaceEvent.conversation_id == message.conversation_id, AgentAction.user_id == user_id,
-                AgentAction.message_id == message.id, AgentAction.conversation_id == message.conversation_id,
+                PlaceEvent.user_id == user_id, or_(PlaceEvent.message_id == message.id,PlaceEvent.id.in_(corrected)), PlaceEvent.kind == "context",
+                AgentAction.user_id == user_id,
                 AgentAction.tool_name == "record_place_event", AgentAction.intent == "record_place_event",
                 AgentAction.mode == "record", AgentAction.status == "completed", AgentAction.requires_confirmation.is_(False),
             )).all()
             if len(rows) != 1:
                 return None
             row, action = rows[0]
+            try:
+                from agent.place_memory_service import project
+                view=project(db,row)
+                if view.report_revision:
+                    if (view._effective_source.id!=message.id or view.place_name!=expected['place']
+                            or explicit_context_statement(view._effective_source.content)!=expected):
+                        return None
+                    return view
+            except (ValueError,MemoryUseDenied):return None
             try:
                 args = RecordPlaceEventArguments.model_validate(action.arguments)
             except ValueError:

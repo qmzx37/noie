@@ -27,6 +27,7 @@ class PlaceContext(ContractModel):
     relevance: Score
     report: ReportedPlaceMeaning | None = None
     preference_status: Literal['conflict'] | None = None
+    confirmed_place_label: Annotated[str, Field(strict=True,min_length=1,max_length=500)] | None = None
     _source_origin: object | None = PrivateAttr(default=None)
 
     @model_validator(mode="after")

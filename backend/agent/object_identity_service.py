@@ -135,7 +135,7 @@ def _saved_bundle(db, action, arguments, preview):
     identity, alias, link = rows
     if (any(row["user_id"] != action.user_id or row["deleted_at"] is not None or row["status"] != "active" for row in rows)
             or identity["kind"] != preview.kind
-            or (identity["kind"] != "thing" and identity["revision"] != 1)
+            or (identity["kind"] not in {"thing","place"} and identity["revision"] != 1)
             or alias["identity_id"] != identity["id"] or link["identity_id"] != identity["id"]
             or alias["label"] != arguments.alias or alias["naming_basis"] != arguments.naming_basis
             or alias["supersedes_alias_id"] is not None
@@ -145,6 +145,9 @@ def _saved_bundle(db, action, arguments, preview):
     if identity["kind"] == "thing":
         from agent.thing_management_service import validate_thing_history
         validate_thing_history(db, identity, alias, link, action)
+    elif identity["kind"] == "place" and identity["revision"] > 1:
+        from agent.place_memory_service import identity_view
+        identity_view(db,action.user_id,identity['id'])
     elif alias["is_primary"] is not True:
         raise ObjectIdentityError
     return {"identity_id": str(identity["id"]), "alias_id": str(alias["id"]), "link_id": str(link["id"])}

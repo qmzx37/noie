@@ -10,7 +10,9 @@ from agent.object_identity_service import TOOL_NAME, validate_identity_source, v
 from agent.thing_management_schemas import ARGUMENTS, thing_operation_binding, bound_thing_operation_arguments
 from agent.thing_management_service import validate_thing_source, validate_thing_action, request_source_binding
 
-TOOLS = ('save_object_mention', TOOL_NAME, *ARGUMENTS)
+from agent.place_memory_schemas import TOOL as PLACE_TOOL, KEY as PLACE_KEY
+from memory_use_policy_service import MemoryUseDenied
+TOOLS = ('save_object_mention', TOOL_NAME, *ARGUMENTS, PLACE_TOOL)
 
 
 def owned_object_action_context():
@@ -20,6 +22,11 @@ def owned_object_action_context():
 
 
 def bind_plan(db, data, plan, values):
+    if plan.tool_name == PLACE_TOOL:
+        from agent.place_memory_service import bind_plan as bind_place
+        try:bind_place(db,data,plan,values)
+        except MemoryUseDenied:raise ValueError('Place source use denied') from None
+        return
     if plan.tool_name not in TOOLS:
         return
     validate_object_plan(plan)
@@ -46,6 +53,10 @@ def bind_plan(db, data, plan, values):
 
 
 def check_reuse(row, values):
+    if row.tool_name == PLACE_TOOL or values['tool_name'] == PLACE_TOOL:
+        if any(getattr(row,key)!=values[key] for key in ('tool_name','action_type','intent','mode','user_id','conversation_id','message_id','arguments')) or row.metadata_.get(PLACE_KEY)!=values['metadata'].get(PLACE_KEY):
+            raise ValueError('Place request changed')
+        return
     if row.tool_name not in TOOLS and values['tool_name'] not in TOOLS:
         return
     if any(getattr(row, key) != values[key] for key in
@@ -65,6 +76,11 @@ def check_reuse(row, values):
 
 
 def confirm_source(db, row):
+    if row.tool_name == PLACE_TOOL:
+        from agent.place_memory_service import validate_action
+        try:validate_action(db,row,confirm=True)
+        except MemoryUseDenied:raise ValueError('Place source use denied') from None
+        return
     if row.tool_name == 'save_object_mention':
         if not object_mentions_enabled():
             raise ValueError('Object mentions disabled')
@@ -77,6 +93,11 @@ def confirm_source(db, row):
 
 
 def validate_execution(db, action):
+    if action.tool_name == PLACE_TOOL:
+        from agent.place_memory_service import validate_action
+        try:validate_action(db,action)
+        except MemoryUseDenied:raise ValueError('Place source use denied') from None
+        return
     if action.tool_name == 'save_object_mention':
         if not object_mentions_enabled():
             raise ValueError('Object mentions disabled')

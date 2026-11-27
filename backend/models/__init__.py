@@ -35,7 +35,10 @@ from models.cognitive_state_event import CognitiveStateEvent
 from models.recommendation import Recommendation
 from models.relationship_event import RelationshipEvent
 
+from models.place_memory import PlaceEventIdentityLink, PlaceReportRevision
+
 __all__ = [
+    "PlaceEventIdentityLink", "PlaceReportRevision",
     "Activity",
     "ObjectMention",
     "ObjectIdentity",

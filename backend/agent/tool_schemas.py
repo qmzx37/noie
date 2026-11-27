@@ -23,6 +23,7 @@ from agent.schedule_schemas import CreateScheduleArguments, UpdateScheduleArgume
 from agent.schedule_recurrence_schemas import CreateSeriesArguments, UpdateSeriesArguments, CancelSeriesArguments
 from agent.schedule_contract import SCHEDULE_ARGUMENTS
 from agent.place_schemas import RecordPlaceEventArguments
+from agent.place_memory_schemas import PlaceMemoryArguments
 from agent.body_state_schemas import RecordBodyStateArguments
 # 인지 인자는 다른 도메인과 분리해 검증합니다.
 from agent.cognitive_state_schemas import RecordCognitiveStateArguments
@@ -60,7 +61,7 @@ class GatewayAction(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     requires_confirmation: bool
     execution_order: int = Field(ge=1)
-    arguments: LinkThingMentionArguments | AddThingAliasArguments | SetThingPrimaryAliasArguments | RecordThingDetailArguments | LinkThingUsageArguments | ActivityObjectReferenceRequest | CreateObjectIdentityArguments | DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
+    arguments: PlaceMemoryArguments | LinkThingMentionArguments | AddThingAliasArguments | SetThingPrimaryAliasArguments | RecordThingDetailArguments | LinkThingUsageArguments | ActivityObjectReferenceRequest | CreateObjectIdentityArguments | DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
 
     @model_validator(mode='after')
     def validate_object_arguments(self):
@@ -153,6 +154,10 @@ class GatewayAction(BaseModel):
 
     @model_validator(mode="after")
     def validate_place_arguments(self) -> "GatewayAction":
+        if self.intent == 'manage_place_memory' or isinstance(self.arguments, PlaceMemoryArguments):
+            if (self.type,self.intent,self.mode,self.requires_confirmation)!=('place','manage_place_memory','execute',True) or not isinstance(self.arguments,PlaceMemoryArguments):
+                raise ValueError('Explicit confirmed Place operation required')
+            return self
         """Gateway 직접 호출에서도 Place의 type, mode, 인자를 재검증합니다."""
         if self.intent == "record_place_event":
             if self.type != "place" or self.mode != "record" or not isinstance(self.arguments, RecordPlaceEventArguments):
@@ -187,7 +192,7 @@ class ToolExecutionPlan(BaseModel):
     implemented: bool
     can_execute: bool = False
     policy_messages: list[str] = Field(default_factory=list)
-    arguments: LinkThingMentionArguments | AddThingAliasArguments | SetThingPrimaryAliasArguments | RecordThingDetailArguments | LinkThingUsageArguments | ActivityObjectReferenceRequest | CreateObjectIdentityArguments | DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
+    arguments: PlaceMemoryArguments | LinkThingMentionArguments | AddThingAliasArguments | SetThingPrimaryAliasArguments | RecordThingDetailArguments | LinkThingUsageArguments | ActivityObjectReferenceRequest | CreateObjectIdentityArguments | DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
 
     @model_validator(mode="after")
     def validate_schedule_arguments(self):
