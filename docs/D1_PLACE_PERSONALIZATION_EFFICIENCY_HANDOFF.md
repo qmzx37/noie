@@ -1,5 +1,9 @@
 # D-1 Place Personalization And Read Efficiency: Partial Checkpoint
 
+This is the retained Phase5 checkpoint. The later
+[mobile approval handoff](D1_PLACE_MOBILE_APPROVAL_HANDOFF.md) resolves its local
+app-connection HOLD; overall Place/model/Native/PG limits remain separate.
+
 Product: `1df6eb67962c6d07ee3049136ddbb6c8d1f734e4`.
 Base handoff: `2daf9c1b73272a756065f336ab9aa1f5511f032b`.
 Prior product: `c4298ac1194e97c6bc88299e966c8fc109c0a952`.

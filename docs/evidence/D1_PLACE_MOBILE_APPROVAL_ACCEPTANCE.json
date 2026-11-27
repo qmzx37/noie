@@ -1,0 +1,747 @@
+{
+  "schema": "noie-d1-place-mobile-approval-v6-1",
+  "date": "2026-11-27 Asia/Seoul",
+  "git": {
+    "base": "3f9d42ad16a95b48eb3e186ebf46182495d56ad3",
+    "prior_product": "1df6eb67962c6d07ee3049136ddbb6c8d1f734e4",
+    "main_product": "f2a4a8b2e35393f6700480ef61523d4c5563d98d",
+    "final_product": "7713ea0011d48477e4fdfd88b4e37549e8f83a13",
+    "branch": "dev/noie-d1-place-experience-20261127",
+    "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d1-place-experience-20261127"
+  },
+  "acceptance": {
+    "mobile_local_bounded": "PASS",
+    "PWEB": "4/4 PASS in one final-core execution",
+    "forms": "PFORM01 PASS; PALIAS01 final wording/effect distinction PASS separately",
+    "Place_overall": "PARTIAL",
+    "local_closure": "Confirmed bounded local product scope can be closed; this is not all-language/intelligence/Native completion",
+    "mandatory_reproduced_defects_in_approved_scope": "none left unresolved",
+    "actual_model": "NOT_RUN common final integration",
+    "online_PostgreSQL_Migration0034": "NOT_RUN inherited",
+    "independent_PostgreSQL_concurrency": "HOLD",
+    "Safe_Mode_adoption": "HOLD",
+    "Behavior": "HOLD",
+    "Release": "BLOCKED",
+    "D2_D3": "paused",
+    "iPhone": "NOT_RUN final A-D integration"
+  },
+  "contracts": [
+    {
+      "id": "RV01",
+      "status": "PASS",
+      "meaning": "Server-issued review, mandatory UI digest, preapproval Link0, exact Link1 and duplicate execute reuse."
+    },
+    {
+      "id": "RV02",
+      "status": "PASS",
+      "meaning": "Current record relinks to selected owned Identity; only one active link for that event."
+    },
+    {
+      "id": "RV03",
+      "status": "PASS",
+      "meaning": "Alias add and explicit primary-name change; no preapproval alias effect, primary unchanged by alias add."
+    },
+    {
+      "id": "RV04",
+      "status": "PASS",
+      "meaning": "Report correction and withdrawal; original event preserved, corrected report loses automatic Identity inheritance."
+    },
+    {
+      "id": "RV05",
+      "status": "PASS",
+      "meaning": "Rejection/expiry write no Link; old approval hidden but current valid record remains reviewable."
+    },
+    {
+      "id": "RV06",
+      "status": "PASS",
+      "meaning": "Read-only pending restore, same-key reuse, changed structured input409, sealed ordinary review notice display allowed."
+    },
+    {
+      "id": "RV07",
+      "status": "PASS",
+      "meaning": "Other user/action/source access denied."
+    },
+    {
+      "id": "RV08",
+      "status": "PASS",
+      "meaning": "Unrelated origin Message cannot authorize the event."
+    },
+    {
+      "id": "RV09",
+      "status": "PASS",
+      "meaning": "Precommit failure rolls back; explicit same-Action retry creates exactly one relation."
+    },
+    {
+      "id": "RV10",
+      "status": "PASS",
+      "meaning": "Missing authenticated principal cannot read Place review text."
+    },
+    {
+      "id": "RV11",
+      "status": "PASS",
+      "meaning": "Context correction reuses existing context grammar without experience/preference spans."
+    },
+    {
+      "id": "RV12",
+      "status": "PASS",
+      "meaning": "Changed original Message redacts review and blocks old approval."
+    },
+    {
+      "id": "RV13",
+      "status": "PASS",
+      "meaning": "Recommendation-purpose restriction redacts review and blocks old approval."
+    },
+    {
+      "id": "RV14",
+      "status": "PASS",
+      "meaning": "Equal names remain separate Identity candidates; explicit selected ID only."
+    },
+    {
+      "id": "RG01",
+      "status": "PASS",
+      "meaning": "Reused corrected-Identity structured suggestion/save/replay positive regression."
+    },
+    {
+      "id": "RG02",
+      "status": "PASS",
+      "meaning": "Reused server-owned Place question/replay positive regression."
+    }
+  ],
+  "runs": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-mobile-20261127-1\\backend-final-5\\EVIDENCE.json",
+      "sha256": "e975a95571909c506fb6dc7fa5db0697e2ddae21984236246a42c14d19f625ef",
+      "results": [
+        {
+          "id": "RV01",
+          "status": "PASS"
+        },
+        {
+          "id": "RV02",
+          "status": "PASS"
+        },
+        {
+          "id": "RV03",
+          "status": "PASS"
+        },
+        {
+          "id": "RV04",
+          "status": "PASS"
+        },
+        {
+          "id": "RV05",
+          "status": "PASS"
+        },
+        {
+          "id": "RV06",
+          "status": "PASS"
+        },
+        {
+          "id": "RV07",
+          "status": "PASS"
+        },
+        {
+          "id": "RV08",
+          "status": "PASS"
+        },
+        {
+          "id": "RV09",
+          "status": "PASS"
+        },
+        {
+          "id": "RV10",
+          "status": "PASS"
+        },
+        {
+          "id": "RV11",
+          "status": "PASS"
+        },
+        {
+          "id": "RV12",
+          "status": "PASS"
+        },
+        {
+          "id": "RV13",
+          "status": "PASS"
+        },
+        {
+          "id": "RV14",
+          "status": "PASS"
+        },
+        {
+          "id": "RG01",
+          "status": "PASS"
+        },
+        {
+          "id": "RG02",
+          "status": "PASS"
+        }
+      ],
+      "cleanup": null,
+      "contracts": []
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-mobile-20261127-1\\backend-scope-final\\EVIDENCE.json",
+      "sha256": "e150123f46ae80777a6692f82c6d1b7d6d31a2c6eac77ef8b8ed4308446111fc",
+      "results": [
+        {
+          "id": "RV03",
+          "status": "PASS"
+        },
+        {
+          "id": "RV04",
+          "status": "PASS"
+        },
+        {
+          "id": "RV06",
+          "status": "PASS"
+        }
+      ],
+      "cleanup": null,
+      "contracts": []
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-mobile-20261127-1\\client-final\\EVIDENCE.json",
+      "sha256": "7fb360867274379b3a84e3de6c7e81b4b977b788c88c522be4ae2b225fbd140b",
+      "results": [
+        {
+          "id": "offsets_match_trimmed_chat_wire",
+          "status": "PASS"
+        },
+        {
+          "id": "context_correction_uses_existing_context_contract",
+          "status": "PASS"
+        },
+        {
+          "id": "source_offsets_are_codepoints",
+          "status": "PASS"
+        },
+        {
+          "id": "read_context_is_GET",
+          "status": "PASS"
+        },
+        {
+          "id": "wrong_source_rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "explicit_snapshot_order",
+          "status": "PASS"
+        },
+        {
+          "id": "completed_is_read_only",
+          "status": "PASS"
+        },
+        {
+          "id": "decline_never_executes",
+          "status": "PASS"
+        },
+        {
+          "id": "changed_snapshot_never_confirms",
+          "status": "PASS"
+        },
+        {
+          "id": "expired_never_confirms",
+          "status": "PASS"
+        },
+        {
+          "id": "account_switch_before_send",
+          "status": "PASS"
+        },
+        {
+          "id": "account_switch_during_read",
+          "status": "PASS"
+        },
+        {
+          "id": "loss_has_no_automatic_retry",
+          "status": "PASS"
+        },
+        {
+          "id": "invalid_origin_no_auth",
+          "status": "PASS"
+        }
+      ],
+      "cleanup": null,
+      "contracts": []
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-mobile-20261127-1\\web-final-core\\EVIDENCE.json",
+      "sha256": "f070cfc6579bff938e81ddadba2c39de6934c67a16d1c683fd5f89aec6cc0983",
+      "results": [
+        {
+          "id": "PWEB01",
+          "status": "PASS"
+        },
+        {
+          "id": "PWEB02",
+          "status": "PASS"
+        },
+        {
+          "id": "PWEB03",
+          "status": "PASS"
+        },
+        {
+          "id": "PWEB04",
+          "status": "PASS"
+        },
+        {
+          "id": "PFORM01",
+          "status": "PASS"
+        }
+      ],
+      "cleanup": {
+        "worker_stopped": true,
+        "servers_stopped": true
+      },
+      "contracts": [
+        {
+          "id": "PWEB01",
+          "status": "PASS",
+          "event": "e1ec68eb-c6ab-4fb5-abbd-4d666f604c52",
+          "approval_delta": 1,
+          "preapproval_delta": 0
+        },
+        {
+          "id": "PWEB02",
+          "status": "PASS",
+          "event": "e1ec68eb-c6ab-4fb5-abbd-4d666f604c52",
+          "old_identity": "d7b851af-8be9-4060-85b5-37295d927a2f",
+          "corrected_identity": "a73121cb-4895-4889-83f0-256447a72890",
+          "active_links": 1
+        },
+        {
+          "id": "PWEB03",
+          "status": "PASS",
+          "recommendation": {
+            "id": "304b929c-4005-4720-9d87-24296bac97f0",
+            "primary_action": "\"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+            "rationale": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요."
+          },
+          "automatic_chat_posts_on_refresh": 0,
+          "storage_preserved": true
+        },
+        {
+          "id": "PWEB04",
+          "status": "PASS",
+          "rejected_writes": 0,
+          "expired_writes": 0,
+          "failed_commit_writes": 0,
+          "manual_retry_effects": 1,
+          "loss_after_commit_restored": true,
+          "automatic_execute_on_refresh": 0
+        },
+        {
+          "id": "PFORM01",
+          "status": "PASS",
+          "alias_and_primary": true,
+          "experience_correction": true,
+          "withdraw": true,
+          "old_recommendation_hidden_on_restore": true
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-mobile-20261127-1\\web-direct-regressions-final\\EVIDENCE.json",
+      "sha256": "27943bb902f38a6be391d0b04876789e71364987bdef139786868b1057001241",
+      "results": [
+        {
+          "id": "DUI01",
+          "status": "PASS"
+        },
+        {
+          "id": "SUI01",
+          "status": "PASS"
+        }
+      ],
+      "contracts": [
+        {
+          "id": "DUI01",
+          "status": "PASS",
+          "preapproval_daily_delta": 0,
+          "approved_daily_delta": 1,
+          "synthetic_analysis": true
+        },
+        {
+          "id": "SUI01",
+          "status": "PASS",
+          "preapproval_schedule_delta": 0,
+          "approved_schedule_delta": 1
+        }
+      ],
+      "cleanup": {
+        "worker_stopped": true,
+        "servers_stopped": true
+      }
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-mobile-20261127-1\\daily-backend-regression\\results\\result.json",
+      "sha256": "df3758a82c6b9c129f4d7882299ff75e4ae3c8eca063174a370f81710314a2d7",
+      "results": [
+        {
+          "case_id": "test_confirmed_sensitive_storage_and_receipt",
+          "status": "PASS"
+        }
+      ],
+      "cleanup": null,
+      "contracts": []
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-mobile-20261127-1\\daily-client-regression\\result.json",
+      "sha256": "d9bc0fb86b307d53538bbedab7b1add1e2a86203d9c5944d52e2af2d0a3f74f7",
+      "results": [
+        {
+          "case_id": "missing_origin_fail_closed",
+          "status": "PASS"
+        },
+        {
+          "case_id": "production_origin_fail_closed",
+          "status": "PASS"
+        },
+        {
+          "case_id": "preparation_is_not_approval",
+          "status": "PASS"
+        },
+        {
+          "case_id": "explicit_confirm_execute_order",
+          "status": "PASS"
+        },
+        {
+          "case_id": "confirm_failure_is_not_retried",
+          "status": "PASS"
+        },
+        {
+          "case_id": "account_switch_before_send",
+          "status": "PASS"
+        },
+        {
+          "case_id": "changed_review_never_executes",
+          "status": "PASS"
+        },
+        {
+          "case_id": "decline_never_executes",
+          "status": "PASS"
+        },
+        {
+          "case_id": "completed_receipt_is_read_only",
+          "status": "PASS"
+        },
+        {
+          "case_id": "transport_error_has_no_automatic_replay",
+          "status": "PASS"
+        }
+      ],
+      "cleanup": null,
+      "contracts": []
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-mobile-20261127-1\\backend-alias-scope-final\\EVIDENCE.json",
+      "sha256": "ed2b3de066b74978ccf2a963aad93af84f083d3050285ad3d343e454bf0c85a4",
+      "results": [
+        {
+          "id": "RV03",
+          "status": "PASS"
+        }
+      ],
+      "cleanup": null,
+      "contracts": []
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-mobile-20261127-1\\web-alias-scope-final\\EVIDENCE.json",
+      "sha256": "0d88c2852d73d748281136d36e578fd6e6c582590271047d57d7ad9e99999c26",
+      "results": [
+        {
+          "id": "PALIAS01",
+          "status": "PASS"
+        }
+      ],
+      "cleanup": {
+        "worker_stopped": true,
+        "servers_stopped": true
+      },
+      "contracts": [
+        {
+          "id": "PALIAS01",
+          "status": "PASS",
+          "alias_does_not_change_primary": true,
+          "primary_change_explicit": true,
+          "preapproval_alias_writes": 0,
+          "alias_delta": 1
+        }
+      ]
+    }
+  ],
+  "counting": {
+    "new_RAM_contracts": "14 RV unique PASS; latest full14+RG2 passed, later scope3 and alias-RV03 retests are not extra unique contracts",
+    "old_RAM_positive_regression": "2 RG PASS",
+    "new_client_mock": "14 PASS, including 2 source-span/context checks plus wire-trim check and 11 transport checks",
+    "actual_Chrome": "PWEB4 + PFORM1 same execution; final PALIAS1 separate; Daily1/Schedule1 separate",
+    "old_Daily_backend": "1 PASS",
+    "old_Daily_client": "10 PASS",
+    "prior_Place24_Guard10_question3_SQL": "reused prior evidence, not rerun/new PASS",
+    "original_PN01_E02_S08": "preserved, not relabelled"
+  },
+  "flow": {
+    "read": "GET /place-events/chat-review scoped to authenticated owner/conversation/user Message, <=10 source events + <=12 source-bound actions",
+    "prepare": "existing /chat with strict place_review input -> real user Message -> Gateway -> pending Action; no domain effect, no model/background mutation",
+    "approve": "existing Action GET -> confirm with server digest -> fresh GET -> execute -> current GET",
+    "restore": "stored source IDs and availability hint only; current review is fetched, not trusted from local JSON; no automatic confirm/execute",
+    "recommendation": "existing place-suggestion-v1 and proposal_view unchanged; no visit/booking/Daily/progress authority"
+  },
+  "privacy": {
+    "public_place_action_arguments": "redacted; proof metadata not exposed",
+    "review_text": "only fresh authenticated owner GET; unavailable review has no before/after quote",
+    "record_access": "separate current owned report for expired/rejected request, never resurrected old approval",
+    "owner_source_snapshot": "original + current request Message, conversation, event/report/link revisions, target Identity and aliases",
+    "client": "generation and mounted-visit fencing, lock token, no automatic mutation retry"
+  },
+  "web": {
+    "browser": "158.0.8127.38",
+    "page_errors": [],
+    "proxy_denials": 34,
+    "app_unapproved": 0,
+    "context_get_count": 47,
+    "context_get_SQL_min": 16,
+    "context_get_SQL_max": 273,
+    "context_get_DML": 0,
+    "core_cleanup": {
+      "worker_stopped": true,
+      "servers_stopped": true
+    },
+    "run_results": [
+      {
+        "id": "PWEB01",
+        "status": "PASS",
+        "event": "e1ec68eb-c6ab-4fb5-abbd-4d666f604c52",
+        "approval_delta": 1,
+        "preapproval_delta": 0
+      },
+      {
+        "id": "PWEB02",
+        "status": "PASS",
+        "event": "e1ec68eb-c6ab-4fb5-abbd-4d666f604c52",
+        "old_identity": "d7b851af-8be9-4060-85b5-37295d927a2f",
+        "corrected_identity": "a73121cb-4895-4889-83f0-256447a72890",
+        "active_links": 1
+      },
+      {
+        "id": "PWEB03",
+        "status": "PASS",
+        "recommendation": {
+          "id": "304b929c-4005-4720-9d87-24296bac97f0",
+          "primary_action": "\"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+          "rationale": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요."
+        },
+        "automatic_chat_posts_on_refresh": 0,
+        "storage_preserved": true
+      },
+      {
+        "id": "PWEB04",
+        "status": "PASS",
+        "rejected_writes": 0,
+        "expired_writes": 0,
+        "failed_commit_writes": 0,
+        "manual_retry_effects": 1,
+        "loss_after_commit_restored": true,
+        "automatic_execute_on_refresh": 0
+      },
+      {
+        "id": "PFORM01",
+        "status": "PASS",
+        "alias_and_primary": true,
+        "experience_correction": true,
+        "withdraw": true,
+        "old_recommendation_hidden_on_restore": true
+      }
+    ]
+  },
+  "source_manifest": [
+    {
+      "path": "backend/agent/action_router.py",
+      "sha256": "c4abbdaa10f93c17f2afc1ac0ed5b36fb1ce8aa690f69a84ed9605a677cad68a",
+      "working_blob": "0a34bcb21d95946052986175afa6d36eca70d7dc",
+      "committed_blob": "0a34bcb21d95946052986175afa6d36eca70d7dc",
+      "web_copy_match": null
+    },
+    {
+      "path": "backend/agent/action_schemas.py",
+      "sha256": "b9fbd36cd64f203dd8a320a3e09b611382d17db4d1dab9ae344151c5e23dee2a",
+      "working_blob": "00767dc3dc35068498b6bf5a4a78d8b163f667d1",
+      "committed_blob": "00767dc3dc35068498b6bf5a4a78d8b163f667d1",
+      "web_copy_match": null
+    },
+    {
+      "path": "backend/agent/action_service.py",
+      "sha256": "b6ca7cdaaf9a389013641348d32b9a669a8d792cc7c2590764e5be0635f0cf6f",
+      "working_blob": "b66399f7cf24926351d9b1211b038ec44b053b4d",
+      "committed_blob": "b66399f7cf24926351d9b1211b038ec44b053b4d",
+      "web_copy_match": null
+    },
+    {
+      "path": "backend/agent/place_event_router.py",
+      "sha256": "b31e9aa09d281fc0c41149e60c6eb4fe471ab021d03affcdaa856c65780232fa",
+      "working_blob": "2933cb47915dd2ae68348c043f2f455d09bcd5ca",
+      "committed_blob": "2933cb47915dd2ae68348c043f2f455d09bcd5ca",
+      "web_copy_match": null
+    },
+    {
+      "path": "backend/agent/place_review.py",
+      "sha256": "0b28720112f4c58a99273ebba5467f6936e36536f9b6aa4e105bcdf14f30bb47",
+      "working_blob": "d797e51bcea105a68fc8d42582e6615253c171ae",
+      "committed_blob": "d797e51bcea105a68fc8d42582e6615253c171ae",
+      "web_copy_match": null
+    },
+    {
+      "path": "backend/main.py",
+      "sha256": "0b5f9b8707c9a1cb652e968a8319cb7221d425c6791b8416c1875e00d54bbb3d",
+      "working_blob": "4f0e7382acbaffc3377245ebdf5d4abf5904f9ff",
+      "committed_blob": "4f0e7382acbaffc3377245ebdf5d4abf5904f9ff",
+      "web_copy_match": null
+    },
+    {
+      "path": "backend/schemas.py",
+      "sha256": "7d44156fa13398a2ed26b85745ab025bb09c39d6a648d4dbc9a3f8a6a3227647",
+      "working_blob": "6412c8de3769580b748f01a612d61654d2104330",
+      "committed_blob": "6412c8de3769580b748f01a612d61654d2104330",
+      "web_copy_match": null
+    },
+    {
+      "path": "backend/evals/place_suggestion_tests.py",
+      "sha256": "9bd9e19e07edd6bbdc9c6a5148161f7686334902ec3731707c3f0fb02d0ec530",
+      "working_blob": "24c05fd9e4aeb929b4d384c02b992b15a2cec75e",
+      "committed_blob": "24c05fd9e4aeb929b4d384c02b992b15a2cec75e",
+      "web_copy_match": null
+    },
+    {
+      "path": "backend/evals/place_review_tests.py",
+      "sha256": "7baf466618c8a92f40483bf6c09ef1a6c400e32b116d2bd2e876ce2df476a811",
+      "working_blob": "e93dc898fa59561d92d8db2427065bc59aa89faa",
+      "committed_blob": "e93dc898fa59561d92d8db2427065bc59aa89faa",
+      "web_copy_match": null
+    },
+    {
+      "path": "mobile/App.tsx",
+      "sha256": "0a9f690914be70d9a1ee3a01e298ed52c0e29f51f3d538db58ad66507f049595",
+      "working_blob": "7b157e8afd1369749b740c34ca61a9993b65103c",
+      "committed_blob": "7b157e8afd1369749b740c34ca61a9993b65103c",
+      "web_copy_match": true
+    },
+    {
+      "path": "mobile/src/features/chat/ChatFeature.tsx",
+      "sha256": "e44cf140dd352273b222951fd49bf30d3af5c53bc9573b2151b5ee5591be55c2",
+      "working_blob": "f9b73274372a546083ad95de21abe606b3e85193",
+      "committed_blob": "f9b73274372a546083ad95de21abe606b3e85193",
+      "web_copy_match": true
+    },
+    {
+      "path": "mobile/src/features/chat/PlaceMemoryCard.tsx",
+      "sha256": "1a7c720606ff7b75d9b04744bc93ef5ee837108c798e7b558df56e1fcba55a51",
+      "working_blob": "739ba319da9c04a9dd0e3bdd4d919298effafca5",
+      "committed_blob": "739ba319da9c04a9dd0e3bdd4d919298effafca5",
+      "web_copy_match": true
+    },
+    {
+      "path": "mobile/src/noie/noieApi.ts",
+      "sha256": "4c3f8ba912e71221ab86a60ff16b6e3d2fedc54b5a13a4cd1d11a2196f589a43",
+      "working_blob": "66b553c49cb52872080610016ac16afecb9cb356",
+      "committed_blob": "66b553c49cb52872080610016ac16afecb9cb356",
+      "web_copy_match": true
+    },
+    {
+      "path": "mobile/src/noie/types.ts",
+      "sha256": "59a718d0dd97eb9f14f5f86dc82bcea68d24e9973b5313eb5e4222a76078fa3b",
+      "working_blob": "80f6377be35731498430cbec7c01495762c0cdae",
+      "committed_blob": "80f6377be35731498430cbec7c01495762c0cdae",
+      "web_copy_match": true
+    },
+    {
+      "path": "mobile/src/noie/placeReviewApi.ts",
+      "sha256": "ab89a0da2129adacdff0dde3b67d5e84fae5ed5c36d8aae38765e82396d83de2",
+      "working_blob": "7ab2c025bd9cf84115bcafa278be603ac98bd6ed",
+      "committed_blob": "7ab2c025bd9cf84115bcafa278be603ac98bd6ed",
+      "web_copy_match": true
+    },
+    {
+      "path": "mobile/tests/placeReviewChecks.cjs",
+      "sha256": "c4c8fc0eefb981f4f71fd52eef1fdc1a509594956fec47914423daa2c0bf3693",
+      "working_blob": "1ccb24fa1f5e8e5215520e34c033dd54e9caf2da",
+      "committed_blob": "1ccb24fa1f5e8e5215520e34c033dd54e9caf2da",
+      "web_copy_match": true
+    }
+  ],
+  "checks": {
+    "TypeScript": "PASS noEmit on final v4 full mobile copy",
+    "Python_AST": "9 PASS",
+    "diff_check": "working and staged PASS",
+    "committed_blob_match": "16/16",
+    "mobile_web_copy_match": "7/7 changed mobile/test files; final v4 full manifest contains94 files",
+    "new_Migration_or_tables": 0,
+    "product_style_file_changed": false,
+    "new_runtime_dependencies": 0
+  },
+  "failures_preserved": [
+    {
+      "scope": "intermediate product",
+      "cause": "Review /chat reply lacked explicit non-recommendation decision; display409 on refresh after response loss",
+      "fix": "Server constant review notice sealed with ordinary lv3/NONE decision; no free-text Guard bypass",
+      "before": "web-attempt-7",
+      "after": "web-final-core PWEB04; RV06 allowed response display"
+    },
+    {
+      "scope": "intermediate product connection",
+      "cause": "Rejected/expired action returned no current record for another review",
+      "fix": "Return only currently authorized record, keep old approval before/after hidden",
+      "proof": "RV05, PWEB04"
+    },
+    {
+      "scope": "approval wording",
+      "cause": "Shared alias/primary scope incorrectly implied alias add changes primary display",
+      "fix": "Distinct add_alias/set_primary explanations, same execution semantics",
+      "proof": "backend-alias-scope-final RV03 and web-alias-scope-final PALIAS01"
+    },
+    {
+      "scope": "review-only findings",
+      "cause": "Empty/stale selection could return without a request yet show sent; whitespace/span and dirty asynchronous lock/reset risks",
+      "fix": "Throw on missing selection, explicit prepare-result acknowledgement, reset target-specific fields, wire/codepoint spans, generation/epoch/token fencing",
+      "proof": "TypeScript/client-final and final-core forms"
+    },
+    {
+      "scope": "development integration",
+      "cause": "Early eager import cycle and non-JSON UUID digest gave unavailable review",
+      "fix": "Lazy service imports and canonical string IDs",
+      "proof": "All latest RV contracts"
+    },
+    {
+      "scope": "test harness/Fixture",
+      "cause": "Missing child module/results setup; alias absent in seeded request; RN editable is readOnly not disabled; send button lacks button role; Daily save label varies",
+      "fix": "Reuse actual helpers/source request and match real UI readiness/labels; original product assertions untouched",
+      "proof": "intermediate folders retained; final executions passed"
+    },
+    {
+      "scope": "test network guard",
+      "cause": "Initial assert rejected Chrome's own denied CONNECT attempts after app cases passed",
+      "fix": "Keep reject proxy; assert no unapproved app requests; record denied browser background requests distinctly",
+      "proof": "web-final-core app_unapproved0, proxy_denials34, no external data transfer"
+    }
+  ],
+  "limits": [
+    "All model routing/analysis/Recommendation candidates in these checks are synthetic. Actual model understanding is NOT_RUN.",
+    "RAM SQLite single-process, serialized broker; no independent PostgreSQL connections or online migration/concurrency claim.",
+    "Expo Web Chrome158.0.8127.38 headless desktop1365x1000 and390x844 layout. Not iPhone or native process restart; full first-frame Native visibility not tested.",
+    "Form corrections remain bounded by existing source grammar, kind and quote budget; ambiguous/multiple targets fail closed. No unlimited NLP/pronoun support.",
+    "Read views are query snapshots, not live subscribed location facts. Terminal receipts are labelled historical.",
+    "Known Action/source restoration and execute-response loss are verified. Losing a preparation response before the client knows its user_message_id/Action ID is not a durable automatic recovery feature; no auto-execution occurs.",
+    "Account-switch late-response transport is Mock-tested and fenced in component code; real-browser cross-account switching is not a separate executed case.",
+    "Background Place admission may finish after /chat body; availability hint grants no authority, empty read can be manually refreshed.",
+    "Review GETs add reads. Final-core observed47 context GETs, SQL16..273 per request, DML0; not a production latency benchmark. Prior optimization fixture not rerun.",
+    "Normal new reports/preference changes retain existing automatic Record behavior; explicit old-record corrections alone require this approval.",
+    "No current venue hours, crowding, distance, suitability, physical visit verification, bookings or Goal writes are inferred."
+  ],
+  "integration_handoff": {
+    "model": "C model3 NOT_RUN; D1 original N01 pre-classification FAIL and model13 NOT_RUN remain distinct",
+    "PG": "Online0034 and independent-connection proof retained in final integration",
+    "native": "iPhone after A-D integration",
+    "D3": "Aggregate State/Schedule/Memory/Recommendation collaboration not implemented here",
+    "followup_expansion": "Unbounded language, new maps/world facts, automatic merge and separate management screen excluded"
+  },
+  "safety": "Original A-C/D1/D2 code history/evidence preserved. No operating account/API/DB, operating Migration, model download, paid API, remote push, merge or deployment."
+}
