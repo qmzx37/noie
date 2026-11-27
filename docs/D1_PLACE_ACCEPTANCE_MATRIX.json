@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-27 KST",
+  "product_commit": "f5a2416f46c0499b741aed1f5b7cdbd4373d1e0a",
+  "verification_commit": "795ed04e567c77811aefbf0624e4c56e5cb32baa",
+  "local_bounded_acceptance": "PASS; confirmed local development may close",
+  "whole_D1_including_live_model": "NOT_DECLARED_PASS; final integration pending",
+  "counting": "Historical overlapping groups and two residual executions are not summed as unique or single-run totals",
+  "evidence_root": "evidence/d1-local-acceptance-20261127/",
+  "contracts": [
+    {"id":"D1-SOURCE-RECORD","status":"PASS","implementation":"backend/chat_agent_integration_service.py; backend/agent/record_place_event_executor.py","evidence":["BASE_ACCEPTANCE.json:C01,C02,T14","GENERALIZATION_ACCEPTANCE.json:Q01"],"scope":"Actual RAM/ASGI path with typed model replay; source/owner/action-bound insert and rollback"},
+    {"id":"D1-READ-OWNERSHIP","status":"PASS","implementation":"backend/agent/place_event_service.py:get_place_event/list_place_events","evidence":["BASE_ACCEPTANCE.json:T07,T12"],"scope":"Owner read, foreign/invalid rejection before disclosure and read-only behavior"},
+    {"id":"D1-TIME-CONTEXT","status":"PASS","implementation":"backend/agent/place_report.py; backend/agent/place_event_service.py:resolve_current_situation","evidence":["BASE_ACCEPTANCE.json:T01,T02,T03,T04,T05,T09,T13","GENERALIZATION_ACCEPTANCE.json:G01..G06,G08,G09,P01,P03,P06,P07,P08"],"scope":"Bounded explicit current/past/future, arrival/departure, scope of negative reports, expiry and pending; no universal NLP claim"},
+    {"id":"D1-MULTI-PLACE","status":"PASS","implementation":"backend/agent/place_report.py:parse_place_report","evidence":["RESIDUAL_L01_PROBE.json:test_L01_multiple_past_places_bind_only_current_source","RESIDUAL_INITIAL.json:test_L02_past_visit_and_future_plan_do_not_move_current_place"],"scope":"Three clauses with two past places; separate past visit/future plan, exact current source; synthetic routing"},
+    {"id":"D1-NONFACT-REFERENCE","status":"PASS","implementation":"backend/agent/place_schemas.py:explicit_context_statement; backend/agent/place_event_service.py","evidence":["GENERALIZATION_ACCEPTANCE.json:P04,P05","RESIDUAL_INITIAL.json:test_L03_followup_reference_does_not_invent_a_new_report"],"scope":"Bounded parser exclusions and no-action replay for questions/conditions/third-party/quotes/deictics; not live classification or proof against arbitrary malformed model output"},
+    {"id":"D1-PREFERENCE","status":"PASS","implementation":"backend/agent/recommendation_context.py; backend/agent/lv4/read_providers.py","evidence":["BASE_ACCEPTANCE.json:T06","RESIDUAL_INITIAL.json:test_L04_preference_followup_is_not_current_location"],"scope":"Like/dislike and visits are not current position; no visit-to-preference inference"},
+    {"id":"D1-EVIDENCE-PURPOSE","status":"PASS","implementation":"backend/agent/lv4/read_providers.py:read_evidence_links; backend/agent/chat_recommendation_binding.py:_source_snapshot","evidence":["BASE_ACCEPTANCE.json:T10,T11,T12","GENERALIZATION_ACCEPTANCE.json:impact_runs.final-impact"],"scope":"Exact owned source, changed/restricted source invalidation; source validity not semantic certainty"},
+    {"id":"D1-RECOMMENDATION-LV4","status":"PASS","implementation":"backend/agent/recommendation_context.py; backend/agent/lv4/read_providers.py","evidence":["BASE_ACCEPTANCE.json:T16,R01","GENERALIZATION_ACCEPTANCE.json:G01..G06,G08,G09","RESIDUAL_L01_PROBE.json:test_L01_multiple_past_places_bind_only_current_source"],"scope":"Read-only minimized evidence to deterministic reasoner under existing request matcher; actual recommendation model NOT_RUN"},
+    {"id":"D1-REPLAY-RECOVERY","status":"PASS","implementation":"backend/agent/record_place_event_executor.py; existing common Action executor","evidence":["BASE_ACCEPTANCE.json:C01,T08,T14"],"scope":"RAM action/source row reuse, rollback and retry; not independent PostgreSQL concurrency"},
+    {"id":"D1-EXISTING-INTEGRATION","status":"PASS","implementation":"Existing Gateway/Action/Executor; Schedule location string unchanged","evidence":["BASE_ACCEPTANCE.json:R01,V01","GENERALIZATION_ACCEPTANCE.json:impact_runs"],"scope":"Direct Place boundary regression; no new Schedule identity, Agent or mobile API requirement"},
+    {"id":"D1-L01-INITIAL-PROBE","status":"FAIL","classification":"Test premise mismatch; not a reproduced product defect","evidence":["RESIDUAL_INITIAL.json:test_L01_multiple_past_places_bind_only_current_source"],"resolution":"Keep original FAIL. Final probe verifies existing unsupported question skips reads and supported choice question receives current place; product unchanged"},
+    {"id":"D1-REAL-MODEL-N01-ATTEMPT","status":"FAIL","evidence":["MODEL_ACCEPTANCE.json","LIVE_RESULTS.json"],"scope":"Actual /chat N01 expected Place1, observed0; upstream rejects 9201 input tokens against effective8192 slot before semantics"},
+    {"id":"D1-REAL-MODEL-13","status":"NOT_RUN","evidence":["MODEL_ACCEPTANCE.json","MODEL_INTEGRATION_HANDOFF.json"],"scope":"N01..N13 semantic classification never reached; endpoint/context final integration prerequisite"},
+    {"id":"D1-LIVE-GENERALIZATION-RECOMMENDATION","status":"NOT_RUN","evidence":["MODEL_ACCEPTANCE.json"],"scope":"Generalized expressions, subsequent context and recommendation meaning require compatible approved endpoint"},
+    {"id":"D1-EXTENSIONS","status":"OUT_OF_CONFIRMED_REQUIRED_SCOPE","scope":"Independent Specialist, dedicated UI, Object Identity merge, new correction/withdrawal API and Schedule Place ID; no new mandatory requirements inferred"}
+  ],
+  "integration_transfer": {
+    "C_live_model": "3 NOT_RUN; existing C handoff, separate from D1",
+    "D1_live_model": "13 NOT_RUN; raw N01 expectation FAIL preserved",
+    "PostgreSQL_concurrency": "HOLD",
+    "iPhone": "Final A-D integration; NOT_RUN here",
+    "Safe_Mode_adoption": "HOLD",
+    "Behavior": "HOLD",
+    "Release": "BLOCKED"
+  }
+}

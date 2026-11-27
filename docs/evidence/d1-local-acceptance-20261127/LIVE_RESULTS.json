@@ -1,0 +1,89 @@
+{
+  "results": [
+    {
+      "id": "N01",
+      "text": "어제 도서관에 다녀왔어.",
+      "expected": {
+        "place_name": "도서관",
+        "kind": "visit",
+        "preference": null,
+        "occurred_at": null
+      },
+      "status": "FAIL",
+      "http": 200,
+      "response": {
+        "reply": "말씀하신 내용을 확인했어요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "어제 도서관에 다녀왔어.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "c74e24ac-340b-4e33-a9e9-9cd65ec16cb6",
+        "user_message_id": "dd72efd8-e309-4e6b-8b12-19b026e8a798",
+        "request_id": "ca1460fb-06de-40e8-ac87-8b3dcd86ef70"
+      },
+      "actual": [],
+      "actions": [],
+      "state": null,
+      "model_calls": [
+        0,
+        1
+      ],
+      "seconds": 0.5514246999991883
+    }
+  ],
+  "guards": {
+    "local_connects": 2,
+    "forbidden_network": 0,
+    "non_ram_db": 0,
+    "env_files": 0,
+    "subprocesses": 0
+  },
+  "actual_model": true,
+  "reply_model": "SYNTHETIC; Place routing model is real",
+  "protocol_bridge": true
+}

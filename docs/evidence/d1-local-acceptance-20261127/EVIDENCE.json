@@ -1,0 +1,206 @@
+{
+    "date":  "2026-11-27 KST",
+    "product_commit":  "f5a2416f46c0499b741aed1f5b7cdbd4373d1e0a",
+    "verification_commit":  "795ed04e567c77811aefbf0624e4c56e5cb32baa",
+    "local_bounded_acceptance":  "PASS; confirmed development may close",
+    "overall_D1":  "NOT declared PASS",
+    "product_changes":  [
+
+                        ],
+    "committed_backend_changes":  [
+                                      "backend/evals/place_context_acceptance_tests.py"
+                                  ],
+    "uncommitted_backend_mobile_changes":  [
+
+                                           ],
+    "sources":  [
+                    {
+                        "path":  "backend/agent/place_report.py",
+                        "product_blob":  "9f806879261459052ba697b6abd523c6dadcb152",
+                        "worktree_blob":  "9f806879261459052ba697b6abd523c6dadcb152",
+                        "match":  true
+                    },
+                    {
+                        "path":  "backend/agent/place_schemas.py",
+                        "product_blob":  "341010fa091bab8263a82c5c96c3ce06073c1913",
+                        "worktree_blob":  "341010fa091bab8263a82c5c96c3ce06073c1913",
+                        "match":  true
+                    },
+                    {
+                        "path":  "backend/agent/place_event_service.py",
+                        "product_blob":  "f9e14e4e02d64e19f9c1ac69eaef87cb2e8e8692",
+                        "worktree_blob":  "f9e14e4e02d64e19f9c1ac69eaef87cb2e8e8692",
+                        "match":  true
+                    },
+                    {
+                        "path":  "backend/agent/record_place_event_executor.py",
+                        "product_blob":  "38297f7f0a52f315b9192e604399a4ce5deee3a1",
+                        "worktree_blob":  "38297f7f0a52f315b9192e604399a4ce5deee3a1",
+                        "match":  true
+                    },
+                    {
+                        "path":  "backend/agent/recommendation_context.py",
+                        "product_blob":  "efe899f11ebdde4657486167a752bcb51041db21",
+                        "worktree_blob":  "efe899f11ebdde4657486167a752bcb51041db21",
+                        "match":  true
+                    },
+                    {
+                        "path":  "backend/agent/lv4/read_providers.py",
+                        "product_blob":  "48d1ad77f4470d29cf470db7b809b5f341cd85d3",
+                        "worktree_blob":  "48d1ad77f4470d29cf470db7b809b5f341cd85d3",
+                        "match":  true
+                    },
+                    {
+                        "path":  "backend/agent/chat_recommendation_binding.py",
+                        "product_blob":  "177f3ca9d14c6241e1bc80c6093c7705c5abeac8",
+                        "worktree_blob":  "177f3ca9d14c6241e1bc80c6093c7705c5abeac8",
+                        "match":  true
+                    },
+                    {
+                        "path":  "backend/chat_agent_integration_service.py",
+                        "product_blob":  "8be9a5e740b1c702d1158f0ffb9bc3d9efc8340e",
+                        "worktree_blob":  "8be9a5e740b1c702d1158f0ffb9bc3d9efc8340e",
+                        "match":  true
+                    }
+                ],
+    "prior_evidence":  "Copied byte-identical summaries; historical PASS groups not rerun or summed",
+    "new_runs":  [
+                     {
+                         "file":  "RESIDUAL_INITIAL.json",
+                         "results":  [
+                                         {
+                                             "id":  "test_L01_multiple_past_places_bind_only_current_source",
+                                             "status":  "FAIL",
+                                             "error":  "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 505, in run\n    getattr(case, name)()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 435, in test_L01_multiple_past_places_bind_only_current_source\n    self.assertEqual([r[\u0027place_name\u0027] if isinstance(r, dict) else r.place_name for r in places], [\u0027도서관\u0027])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1131, in assertListEqual\n    self.assertSequenceEqual(list1, list2, msg, seq_type=list)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1113, in assertSequenceEqual\n    self.fail(msg)\n    ~~~~~~~~~^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Lists differ: [] != [\u0027도서관\u0027]\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n\u0027도서관\u0027\n\n- []\n+ [\u0027도서관\u0027]\n"
+                                         },
+                                         {
+                                             "id":  "test_L02_past_visit_and_future_plan_do_not_move_current_place",
+                                             "status":  "PASS",
+                                             "error":  null
+                                         },
+                                         {
+                                             "id":  "test_L03_followup_reference_does_not_invent_a_new_report",
+                                             "status":  "PASS",
+                                             "error":  null
+                                         },
+                                         {
+                                             "id":  "test_L04_preference_followup_is_not_current_location",
+                                             "status":  "PASS",
+                                             "error":  null
+                                         }
+                                     ],
+                         "guards":  {
+                                        "network_attempts":  0,
+                                        "subprocess_attempts":  0,
+                                        "non_ram_database_attempts":  0,
+                                        "environment_file_attempts":  0,
+                                        "ram_connections":  4,
+                                        "paid_calls":  0,
+                                        "runner_retries":  0
+                                    }
+                     },
+                     {
+                         "file":  "RESIDUAL_L01_PROBE.json",
+                         "results":  [
+                                         {
+                                             "id":  "test_L01_multiple_past_places_bind_only_current_source",
+                                             "status":  "PASS",
+                                             "error":  null
+                                         }
+                                     ],
+                         "guards":  {
+                                        "network_attempts":  0,
+                                        "subprocess_attempts":  0,
+                                        "non_ram_database_attempts":  0,
+                                        "environment_file_attempts":  0,
+                                        "ram_connections":  1,
+                                        "paid_calls":  0,
+                                        "runner_retries":  0
+                                    }
+                     }
+                 ],
+    "accepted_residual":  [
+                              {
+                                  "id":  "test_L01_multiple_past_places_bind_only_current_source",
+                                  "status":  "PASS"
+                              },
+                              {
+                                  "id":  "test_L02_past_visit_and_future_plan_do_not_move_current_place",
+                                  "status":  "PASS"
+                              },
+                              {
+                                  "id":  "test_L03_followup_reference_does_not_invent_a_new_report",
+                                  "status":  "PASS"
+                              },
+                              {
+                                  "id":  "test_L04_preference_followup_is_not_current_location",
+                                  "status":  "PASS"
+                              }
+                          ],
+    "initial_failure_classification":  "L01 test premise mismatch: unsupported recommendation intent skips provider. Initial FAIL retained; subsequent probe distinguishes skip and supported choice, product unchanged",
+    "live_model":  "NOT_RUN this task; old raw N01 FAIL and semantic13 NOT_RUN preserved separately",
+    "read_observations":  [
+                              {
+                                  "contract":  "test_L01_multiple_past_places_bind_only_current_source",
+                                  "reader":  "recommendation_context",
+                                  "SQL":  0,
+                                  "DML":  0,
+                                  "milliseconds":  0.052,
+                                  "samples":  1
+                              },
+                              {
+                                  "contract":  "test_L01_multiple_past_places_bind_only_current_source",
+                                  "reader":  "lv4_context",
+                                  "SQL":  0,
+                                  "DML":  0,
+                                  "milliseconds":  1.384,
+                                  "samples":  1
+                              },
+                              {
+                                  "contract":  "test_L01_multiple_past_places_bind_only_current_source",
+                                  "reader":  "recommendation_context",
+                                  "SQL":  12,
+                                  "DML":  0,
+                                  "milliseconds":  37.406,
+                                  "samples":  1
+                              },
+                              {
+                                  "contract":  "test_L01_multiple_past_places_bind_only_current_source",
+                                  "reader":  "lv4_context",
+                                  "SQL":  21,
+                                  "DML":  0,
+                                  "milliseconds":  25.263,
+                                  "samples":  1
+                              },
+                              {
+                                  "contract":  "test_L04_preference_followup_is_not_current_location",
+                                  "reader":  "recommendation_context",
+                                  "SQL":  12,
+                                  "DML":  0,
+                                  "milliseconds":  71.643,
+                                  "samples":  1
+                              },
+                              {
+                                  "contract":  "test_L04_preference_followup_is_not_current_location",
+                                  "reader":  "lv4_context",
+                                  "SQL":  21,
+                                  "DML":  0,
+                                  "milliseconds":  23.051,
+                                  "samples":  1
+                              }
+                          ],
+    "performance":  "No new SQL audit, no before/after timing or speed claim; product calls unchanged",
+    "source_checks":  [
+                          "AST PASS on changed eval",
+                          "git diff --check PASS",
+                          "staged diff check PASS"
+                      ],
+    "remaining_required_local_product_defects":  "None reproduced in scoped checks; not a universal language safety claim",
+    "limits":  [
+                   "bounded parser",
+                   "typed replay not live semantics",
+                   "SQLite RAM not native PostgreSQL",
+                   "unparsed source is not universal semantic rejection",
+                   "no iPhone or final integration executed"
+               ]
+}

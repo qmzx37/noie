@@ -1,0 +1,97 @@
+NOIE LAB 6.0 D-1: residual product acceptance and final integration handoff
+2026-11-27 KST
+
+1. Decision
+Adopted product: f5a2416f46c0499b741aed1f5b7cdbd4373d1e0a.
+Start HEAD matches; git status --short was empty.
+Branch: dev/noie-d1-place-20261126.
+Worktree: C:\Users\qmzx3\noie-worktrees\d1-place-20261126.
+Confirmed bounded Place local development/RAM-ASGI acceptance: PASS, may close.
+Whole D-1 including actual model and final integration: NOT declared PASS.
+No additional required product defect reproduced in this limited review. No product change made.
+This conclusion uses the user's explicit transfer of model prerequisites to final integration.
+
+2. Existing contracts and evidence
+PLACE_V1, LV3_BASELINE and LV4_SPEC distinguish own visit, current context and like/dislike.
+PlaceEvent is a fallible interpretation linked to the unchanged user Message, not GPS or Object Identity.
+Route: /chat -> saved Message -> Orchestrator typed replay -> Gateway -> Action -> Executor -> PlaceEvent.
+Readers: temporal resolver -> purpose/owner-filtered Recommendation and Lv4 -> Evidence/SourceBinding.
+User-approved evidence reused, not rerun or summed:
+- e4a: base12 PASS/8 FAIL -> 20 PASS, initial temporal/currentness defects corrected.
+- c7: polite focused7 PASS and impact10 PASS; approved retention of session freshness queries.
+- f5a: new13 1 PASS/12 FAIL -> 13 PASS; final focused17 PASS.
+- f5a direct impacts10 PASS and5 PASS, migrated PE05 1 PASS.
+- final-impact5 overlaps impact-old10; not an extra unique count.
+Source/owner, invalid read, replay, rollback, departure, expiry, pending and purpose limits already covered.
+No repeated all-case run, model audit, SQL audit or C regression.
+
+3. Only newly unproven combinations executed
+L01: three places/two past clauses/current library. Actual /chat saves one library context,
+exact user_message_id; resolver library. Supported explicit choice receives library only in both readers.
+L02: current laboratory plus historical library and future cafe. Only historical library visit added,
+current laboratory retained; future cafe absent; no invented occurred_at or preference.
+L03: after an explicit library report, five deictic/question/conditional/third-party/quoted messages.
+No new PlaceEvent; previous exact source/id/time unchanged. Previous state is not a new inferred visit.
+L04: library current report followed by cafe like. Only preference/like added; library remains current.
+Legacy/Lv4 readers preserve current-place vs preference kinds.
+All groups: Recommendation, DailyLifeEvent, GoalProgressEvent new rows0.
+Messages and authorized Place record Actions are expected writes, not claimed0.
+Reader DB fingerprint unchanged and reader DML0 observed.
+
+Initial residual execution: L02/L03/L04 PASS, L01 FAIL (raw preserved).
+L01 failure was a test premise error: '작업실 카페 도서관 중 어디에 있을까?' does not enter the
+existing recommendation_needed request matcher; both providers correctly skipped.
+Stored Place/current source were already correct. Product unchanged.
+Final L01 probe explicitly checks that unsupported question returns empty context, then uses the
+existing supported question '카페 갈까 도서관 갈까?' and checks only current library is supplied.
+Final L01 probe PASS. Four accepted groups come from two executions, NOT one integrated4 PASS run.
+Initial FAIL is not erased or relabelled. No claim that the unsupported question is now understood.
+
+4. Actual versus synthetic
+All new tests use guarded SQLite RAM/main.app ASGI and real Place persistence/read paths.
+Orchestrator, analysis and base response callbacks are synthetic; this is not actual model NLP PASS.
+Existing actual model GGUF exists and loaded; loopback JSON smoke succeeded.
+Native /v1/responses404; complete product input9201 tokens exceeded effective slot8192 (upstream400).
+Raw actual /chat N01 expectation FAIL: expected Place1, actual0, despite chatHTTP200.
+No semantic model result: N01..N13 classification NOT_RUN, not a Place/model misclassification.
+Generalized expressions, temporal followup and Recommendation actual-model semantics NOT_RUN.
+Separate transfer: C actual-model3 NOT_RUN, D-1 actual-model13 NOT_RUN. Do not sum or substitute.
+No endpoint, adapter, model metadata, prompt/schema or credentials changed this task.
+
+5. Product boundaries and remaining limits
+parse_place_report handles bounded time/target/predicate/negation/contrast; context projection only
+affirmative/current. resolve_current_situation uses owner/exact completed Action/source/currentness.
+Executor retains attempt/source/owner guards, checks conflicts when source frame is parseable.
+Unparsed arbitrary language is not universally semantically validated by Executor. Correct typed
+replay does not prove that every wrong model candidate is rejected. Real model coverage remains pending.
+Maximum4 clauses, target60chars, candidate26 and current120min remain. Complex free syntax/typos/
+metaphor/unverified alias resolution are not universal supported contracts.
+Unsupported recommendation intents can skip Place context; this review does not extend that policy.
+Independent Place Specialist/UI, new correction API, Object integration or Schedule ID are not
+confirmed mandatory D-1 requirements. No invented implementation or completion condition.
+Existing background durability and pipeline exactly-once limitations remain, not new D-1 changes.
+
+6. Cost and validation
+SQL audit is closed and was not rerun. Existing PC01 totalSQL200->200, six separate ORM sessions
+and reference times is a distinct prior fixture, not Behavior generalSQL3/cache13.
+No product DB/LLM calls added. New read measurements are observational only, no speed claim.
+AST of changed eval source PASS. git diff --check and staged diff checks PASS.
+Product backend/agent, models, migrations, chat integration/main and mobile unchanged against f5a.
+Only backend/evals/place_context_acceptance_tests.py changed in verification commit:
+795ed04e567c77811aefbf0624e4c56e5cb32baa.
+Separate documents/evidence handoff commit is identified in Git and final COMMIT.json.
+
+7. Durable handoff and next step
+docs/D1_PLACE_LOCAL_ACCEPTANCE.md and docs/D1_PLACE_ACCEPTANCE_MATRIX.json record current scope.
+docs/evidence/d1-local-acceptance-20261127 preserves selected previous summary/report bytes,
+raw residual initial failure and final probe, actual N01 result, model acceptance and original13 inputs.
+SOURCE_MANIFEST verifies copies; EVIDENCE carries source alignment, guards and case references.
+Original Temp evidence and all existing A-C/D-1 evidence preserved. No product rewrite.
+Highest-priority followup: final integration obtains an approved endpoint compatible with the full
+unchanged product prompt/schema/output budget, then executes original D-1 thirteen semantics.
+No new local D-1 product fix required by the scoped evidence. No D-2/D-3 development begun.
+
+C local closure, C literal3 FAIL/meaning3 PASS/model3 NOT_RUN preserved.
+PostgreSQL concurrency HOLD / Safe Mode adoption HOLD / Behavior HOLD / Release BLOCKED.
+iPhone final A-D integration NOT_RUN here. No external DB, model call, paid API, push, merge,
+deploy, migration or mobile changes this task. Final worktree state recorded after handoff commit.

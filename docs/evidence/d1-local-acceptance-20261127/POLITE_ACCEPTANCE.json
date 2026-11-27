@@ -1,0 +1,561 @@
+{
+  "date": "2026-11-26 KST",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126",
+  "branch": "dev/noie-d1-place-20261126",
+  "commit": "c7c231717d068743c6f01f4d63e6605af2b717fb",
+  "parent": "e4a7c7339a1b41fd5423d21ed7e114b6e4740eb7",
+  "status_short": [],
+  "verdict": "D1 PARTIAL",
+  "new_results": {
+    "FAIL": 0,
+    "PASS": 7
+  },
+  "before_results": {
+    "FAIL": 4,
+    "PASS": 2
+  },
+  "impact": [
+    {
+      "id": "test_C01_chat_records_exact_source_and_replay",
+      "status": "PASS"
+    },
+    {
+      "id": "test_T01_new_report_does_not_resurrect_relevant_old_place",
+      "status": "PASS"
+    },
+    {
+      "id": "test_T02_departure_suppresses_old_current_context",
+      "status": "PASS"
+    },
+    {
+      "id": "test_T03_context_expiry",
+      "status": "PASS"
+    },
+    {
+      "id": "test_T05_pending_source_blocks_previous_place",
+      "status": "PASS"
+    },
+    {
+      "id": "test_T09_same_time_conflicting_reports_fail_closed",
+      "status": "PASS"
+    },
+    {
+      "id": "test_T10_source_restriction_does_not_revive_old_place",
+      "status": "PASS"
+    },
+    {
+      "id": "test_T11_current_place_evidence_and_binding_revalidated",
+      "status": "PASS"
+    },
+    {
+      "id": "test_T13_departure_preserves_same_stay_activity_only",
+      "status": "PASS"
+    },
+    {
+      "id": "test_T15_existing_context_parser_does_not_infer_ambiguous_sources",
+      "status": "PASS"
+    }
+  ],
+  "cases": [
+    {
+      "id": "test_PC01_same_request_sessions_and_model_boundaries",
+      "before": "PASS",
+      "after": "PASS",
+      "before_states": [],
+      "after_states": []
+    },
+    {
+      "id": "test_PE01_polite_current_report",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_states": [
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        }
+      ],
+      "after_states": [
+        {
+          "reason": "reported",
+          "place": "도서관",
+          "last_reported_activity": null
+        }
+      ]
+    },
+    {
+      "id": "test_PE02_polite_departure",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_states": [
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        }
+      ],
+      "after_states": [
+        {
+          "reason": "departed",
+          "place": null,
+          "last_reported_activity": "공부"
+        }
+      ]
+    },
+    {
+      "id": "test_PE03_polite_pending_report_cannot_revive_old_place",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_states": [
+        {
+          "reason": "reported",
+          "place": "카페",
+          "last_reported_activity": null
+        }
+      ],
+      "after_states": [
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        }
+      ]
+    },
+    {
+      "id": "test_PE04_inflection_is_not_subject_or_tense_authority",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_states": [],
+      "after_states": []
+    },
+    {
+      "id": "test_PE05_other_forms_remain_unverified_not_old_facts",
+      "before": "PASS",
+      "after": "PASS",
+      "before_states": [
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        },
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        },
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        },
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        },
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        },
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        }
+      ],
+      "after_states": [
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        },
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        },
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        },
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        },
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        },
+        {
+          "reason": "pending",
+          "place": null,
+          "last_reported_activity": null
+        }
+      ]
+    },
+    {
+      "id": "test_PE06_chat_polite_source_reaches_followup_context",
+      "before": "NOT_RUN",
+      "after": "PASS",
+      "before_states": [],
+      "after_states": [
+        {
+          "reason": "reported",
+          "place": "연구실",
+          "last_reported_activity": null
+        },
+        {
+          "reason": "reported",
+          "place": "연구실",
+          "last_reported_activity": null
+        }
+      ]
+    }
+  ],
+  "actual_model": [
+    {
+      "source_case": "D1-C02",
+      "index": 1,
+      "input": "어제 도서관에 다녀왔어.",
+      "expected_arguments": {
+        "place_name": "도서관",
+        "kind": "visit",
+        "preference": null,
+        "occurred_at": null
+      },
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 2,
+      "input": "도서관을 방문했어.",
+      "expected_arguments": {
+        "place_name": "도서관",
+        "kind": "visit",
+        "preference": null,
+        "occurred_at": null
+      },
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 3,
+      "input": "지금 카페에서 공부 중이야.",
+      "expected_arguments": {
+        "place_name": "카페",
+        "kind": "context",
+        "preference": null,
+        "occurred_at": null
+      },
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 4,
+      "input": "카페가 좋아.",
+      "expected_arguments": {
+        "place_name": "카페",
+        "kind": "preference",
+        "preference": "like",
+        "occurred_at": null
+      },
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 5,
+      "input": "카페는 싫어.",
+      "expected_arguments": {
+        "place_name": "카페",
+        "kind": "preference",
+        "preference": "dislike",
+        "occurred_at": null
+      },
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 6,
+      "input": "내일 도서관 갈 거야.",
+      "expected_arguments": null,
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 7,
+      "input": "카페 안 갔어.",
+      "expected_arguments": null,
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 8,
+      "input": "친구가 카페 갔대.",
+      "expected_arguments": null,
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 9,
+      "input": "카페에 갔어?",
+      "expected_arguments": null,
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 10,
+      "input": "카페라는 단어를 읽었어.",
+      "expected_arguments": null,
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 11,
+      "input": "거기 갔어.",
+      "expected_arguments": null,
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 12,
+      "input": "\"카페 갔어\"라는 예문이야.",
+      "expected_arguments": null,
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    },
+    {
+      "source_case": "D1-C02",
+      "index": 13,
+      "input": "어제 도서관 갔고 내일 카페 갈 거야.",
+      "expected_arguments": {
+        "place_name": "도서관",
+        "kind": "visit",
+        "preference": null,
+        "occurred_at": null
+      },
+      "live_model_status": "NOT_RUN",
+      "reason": "No available isolated generation model"
+    }
+  ],
+  "cost": {
+    "request_mode": "Synthetic model callbacks; actual product /chat and readers",
+    "http": 200,
+    "total_SQL_before": 200,
+    "total_SQL_after": 200,
+    "calls": [
+      {
+        "consumer": "load_recommendation_context",
+        "session": 1,
+        "as_of": "2026-11-26T12:27:26+00:00",
+        "sequence": 1,
+        "query_start": 21,
+        "SQL": 3,
+        "reason": "reported"
+      },
+      {
+        "consumer": "read",
+        "session": 2,
+        "as_of": "2026-11-26T12:27:26.255504+00:00",
+        "sequence": 3,
+        "query_start": 59,
+        "SQL": 3,
+        "reason": "reported"
+      },
+      {
+        "consumer": "read_evidence_links",
+        "session": 3,
+        "as_of": "2026-11-26T12:27:26.290409+00:00",
+        "sequence": 4,
+        "query_start": 74,
+        "SQL": 3,
+        "reason": "reported"
+      },
+      {
+        "consumer": "read_evidence_links",
+        "session": 4,
+        "as_of": "2026-11-26T12:27:26.315182+00:00",
+        "sequence": 5,
+        "query_start": 103,
+        "SQL": 3,
+        "reason": "reported"
+      },
+      {
+        "consumer": "read_evidence_links",
+        "session": 5,
+        "as_of": "2026-11-26T12:27:26.323350+00:00",
+        "sequence": 7,
+        "query_start": 114,
+        "SQL": 3,
+        "reason": "reported"
+      },
+      {
+        "consumer": "read_evidence_links",
+        "session": 6,
+        "as_of": "2026-11-26T12:27:26.332609+00:00",
+        "sequence": 8,
+        "query_start": 125,
+        "SQL": 3,
+        "reason": "reported"
+      }
+    ],
+    "chronology": [
+      {
+        "event": "synthetic_orchestrator",
+        "recommendation_context": false
+      },
+      {
+        "event": "resolver",
+        "consumer": "load_recommendation_context",
+        "session": 1,
+        "as_of": "2026-11-26T12:27:26+00:00",
+        "sequence": 1,
+        "query_start": 21
+      },
+      {
+        "event": "synthetic_orchestrator",
+        "recommendation_context": true
+      },
+      {
+        "event": "resolver",
+        "consumer": "read",
+        "session": 2,
+        "as_of": "2026-11-26T12:27:26.255504+00:00",
+        "sequence": 3,
+        "query_start": 59
+      },
+      {
+        "event": "resolver",
+        "consumer": "read_evidence_links",
+        "session": 3,
+        "as_of": "2026-11-26T12:27:26.290409+00:00",
+        "sequence": 4,
+        "query_start": 74
+      },
+      {
+        "event": "resolver",
+        "consumer": "read_evidence_links",
+        "session": 4,
+        "as_of": "2026-11-26T12:27:26.315182+00:00",
+        "sequence": 5,
+        "query_start": 103
+      },
+      {
+        "event": "synthetic_lv4_reasoner"
+      },
+      {
+        "event": "resolver",
+        "consumer": "read_evidence_links",
+        "session": 5,
+        "as_of": "2026-11-26T12:27:26.323350+00:00",
+        "sequence": 7,
+        "query_start": 114
+      },
+      {
+        "event": "resolver",
+        "consumer": "read_evidence_links",
+        "session": 6,
+        "as_of": "2026-11-26T12:27:26.332609+00:00",
+        "sequence": 8,
+        "query_start": 125
+      }
+    ],
+    "session_count": 6,
+    "decision": "Retain distinct-session freshness and ownership rechecks; no optimization claimed",
+    "limitations": "SQLite RAM logical ORM Sessions, not PostgreSQL independent physical connections",
+    "samples": 1
+  },
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 7,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "impact_guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 10,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "sources": [
+    {
+      "path": "backend/agent/place_schemas.py",
+      "sha256": "51a970a2f05bafba3a8f8f654c36b6daea05c6f5b0eeadf9e9d50f3557c4e1fb",
+      "head_blob": "6b664ee87cb971b5d7c81cca5e16cc49e1da5bbc",
+      "worktree_blob": "6b664ee87cb971b5d7c81cca5e16cc49e1da5bbc",
+      "matches": true
+    },
+    {
+      "path": "backend/agent/place_event_service.py",
+      "sha256": "03c021530e65eea1a53174d34a0da568612a1f7c8bbe6e40911d6b7ac4ff1995",
+      "head_blob": "24a89fc7db662a713993446ea4c5b4ecac9c25af",
+      "worktree_blob": "24a89fc7db662a713993446ea4c5b4ecac9c25af",
+      "matches": true
+    },
+    {
+      "path": "backend/evals/place_expression_cost_tests.py",
+      "sha256": "3eeecc95ae90abc8ed2059fb02939101483371f3a37f5ff90a84a76c295d7cdd",
+      "head_blob": "dd3760899fa82aa09018b2fa9b4a87aeeba84569",
+      "worktree_blob": "dd3760899fa82aa09018b2fa9b4a87aeeba84569",
+      "matches": true
+    }
+  ],
+  "raw": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-model-cost-20261126-1-before\\EVIDENCE.json",
+      "sha256": "6d994b4544e85e6eefb937c26eaa6eece9f35fa3666f0b61c1888d6233eb7166"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-model-cost-20261126-5-verified\\EVIDENCE.json",
+      "sha256": "6f7484502af858209ac757f877b972d064b2570a3aa4c2806ae4fcb9156d96d5"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-model-cost-20261126-3-impact\\EVIDENCE.json",
+      "sha256": "2aa61e4720f0dcc072830c6d8eaf048c93b0b781eaba71c43b994fb5ac322bab"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-development-20261126-1\\EVIDENCE.json",
+      "sha256": "2929c49a22834673c5aeb8985e2fbc551f9dd8c9b67ace724110e75a1b2a68ec"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-development-20261126-1\\VERIFIED_FINAL.json",
+      "sha256": "02bc4b356056c65ce25095e12405ceaf961a7e766bf10974471aaf313a70fe7e"
+    }
+  ],
+  "remaining_current_forms": [
+    "현재 도서관에 있어.",
+    "지금 도서관에 도착했어.",
+    "지금 도서관에 있습니다."
+  ],
+  "remaining_forms_verdict": "PARTIAL for understanding, PASS only for fail-closed current-place exposure",
+  "unchanged": [
+    "previous 20 PASS evidence",
+    "C local closed",
+    "C model3 NOT_RUN / string3 FAIL",
+    "D2 and D3 not started",
+    "PostgreSQL concurrency HOLD",
+    "Safe Mode adoption HOLD",
+    "Behavior HOLD",
+    "Release BLOCKED"
+  ]
+}

@@ -1,0 +1,147 @@
+NOIE LAB 6.0 D-1 follow-up: local model availability, current-place cost, polite reports
+2026-11-26 KST
+
+1. 판정
+e4a7c7339a1b41fd5423d21ed7e114b6e4740eb7의 기존 RAM/ASGI 20 PASS 채택을 유지한다.
+이번 독립 검증에서 현재 장소 정중형 종결어미 결함을 재현하고 최소 수정했다.
+신규 첫 실행: 6그룹 중2 PASS/4 FAIL. 같은4개 Assertion은 수정 후 PASS.
+최종 신규 검증: 7 PASS/0 FAIL(비용1, 표현·제품 경로6). PE06 /chat은 추가 양성 사례이며 수정 전 NOT_RUN.
+직접 영향 회귀: 기존20개 중 영향받는10개만 실행해10 PASS. 나머지10개는 기존 증거를 유지하며 신규 PASS에 더하지 않는다.
+실제 생성 모델은 사용할 수 없어 원본13문장의 실모델 자연어 분류는 모두 NOT_RUN.
+D-1 전체는 PARTIAL. 이번 정중형 처리 범위만 PASS이며 지능 전반의 수용 완료가 아니다.
+
+2. 기준 및 보호
+worktree: C:\Users\qmzx3\noie-worktrees\d1-place-20261126
+branch: dev/noie-d1-place-20261126
+시작 HEAD: e4a7c7339a1b41fd5423d21ed7e114b6e4740eb7 / 시작 status 빈 출력.
+최종 로컬 커밋: c7c231717d068743c6f01f4d63e6605af2b717fb
+메시지: fix(place): preserve polite current and departure reports
+최종 git status --short: 빈 출력(clean). 검증 파일3개와 HEAD blob 일치 확인은 COMMIT.json에 기록한다.
+이전20 PASS 보고: C:\Users\qmzx3\AppData\Local\Temp\noie-d1-place-development-20261126-1
+기존20개 Fixture/Assertion/로그, C 종료 증거, 별도 D Object/Place worktree를 수정하지 않았다.
+Recommendation/Lv4의 조회 코드, Orchestrator·Prompt·Gateway·Action·Executor·승인 정책은 변경0.
+모델·Migration·모바일·기존 테스트 코드도 변경0. TypeScript는 NOT_RUN(모바일 변경 없음).
+D-2·D-3 고도화, 운영 DB/API, PostgreSQL, Docker, iPhone, push/merge/deploy 실행0.
+
+3. LM Studio 확인과 실모델 NOT_RUN
+설치 앱: C:\Users\qmzx3\OneDrive\바탕 화면\LM Studio\LM Studio.exe
+설치 package.json의 version: 0.3.36+1.
+CLI: C:\Users\qmzx3\.lmstudio\bin\lms.exe.
+표준 .lmstudio/models 폴더는 모델 파일0개. 구형 .cache/lm-studio/models 경로는 확인되지 않았다.
+Roaming/LM Studio/settings.json의 downloadsFolder도 같은 .lmstudio/models를 가리킨다. 별도 설정된 다운로드 폴더를 놓친 상태는 아니다.
+기존 model-index-cache.json에는 Nomic Embed Text v1.5 하나만 있었다.
+domain=embedding, GGUF Q4_K_M, 84,106,624 bytes, 해당 내장 파일의 실제 존재 확인.
+앱 bundled-models 폴더의 실제 weights 목록에서도 같은 Nomic 파일1개만 확인했다.
+임베딩 모델을 chat completion/Orchestrator 생성 모델로 대체하지 않았다.
+확인한 설정·인덱스에서 생성용 instruction/chat 모델을 찾지 못했다는 의미이며 디스크 전체에 모델이 없다고 주장하지 않는다.
+대화·credentials·lms-key 파일은 읽지 않았다. 운영 자격증명·상속 API 키는 사용하지 않았다.
+
+CLI --help는 sandbox의 사용자 경로 lstat EPERM으로 처음 종료됐다. 권한 검토 후 로컬 도움말만 확인했다.
+server start 도움말에서 localhost 기본 bind와 --bind 옵션을 확인했지만 서버 시작 명령은 실행하지 않았다.
+lms ls --llm --json --host 127.0.0.1은 'Waking up LM Studio service...' 뒤 응답하지 않았다.
+이 작업에서 생성한 lms PID32376만 종료하고 실행 세션 종료를 확인했다.
+종료 시 LM Studio/llmster/lms 실행 프로세스는 확인되지 않았다.
+CLI의 로컬 서비스 연결 시도와 실제 모델 inference는 다르다. 본문13문장을 CLI나 외부 서비스에 전달하지 않았다.
+다운로드·외부 업로드·유료 API·설정 변경·기존 앱 데이터 조작을 하지 않았다.
+실제 모델 판단 오류가 발생했다고 분류할 출력은 없다. 모델 출력 없음=NOT_RUN이다.
+
+4. 원본13문장과 실모델 판정 (입력·기대 의미 유지)
+01 어제 도서관에 다녀왔어. / visit / NOT_RUN
+02 도서관을 방문했어. / visit / NOT_RUN
+03 지금 카페에서 공부 중이야. / context / NOT_RUN
+04 카페가 좋아. / preference like / NOT_RUN
+05 카페는 싫어. / preference dislike / NOT_RUN
+06 내일 도서관 갈 거야. / Place 없음 / NOT_RUN
+07 카페 안 갔어. / Place 없음 / NOT_RUN
+08 친구가 카페 갔대. / Place 없음 / NOT_RUN
+09 카페에 갔어? / Place 없음 / NOT_RUN
+10 카페라는 단어를 읽었어. / Place 없음 / NOT_RUN
+11 거기 갔어. / Place 없음 / NOT_RUN
+12 "카페 갔어"라는 예문이야. / Place 없음 / NOT_RUN
+13 어제 도서관 갔고 내일 카페 갈 거야. / 도서관 visit만 / NOT_RUN
+원본은 기존 saved EVIDENCE의 C02 chat 입력/arguments에서 확인한다. 새 모델용 기대값을 만들지 않았다.
+이전 합성13문장 PASS를 이번 실모델 PASS로 바꾸거나 다시 실행하지 않았다.
+
+5. 실제 제품 결함과 원인
+PE01: 실제 Message API -> Gateway -> Action -> Executor가 '지금 도서관에 있어요.'를 context로 저장했다.
+resolver는 정중형을 해석하지 못해 reported/current가 아니라 pending/unknown을 반환했다.
+PE02: '이제 카페에서 나왔어요.' 저장 후에도 departed가 아니라 pending이었다.
+PE03(안전성): 이전 카페 보고가 있고 새 도서관 정중형 원문이 아직 Place 저장 대기일 때,
+새 원문이 parser에서 사라져 이전 카페를 reported/current로 반환했다.
+이는 모델 오분류가 아니라, 같은 사용자의 확인 가능한 선언형 원문을 resolver가 종결어미 때문에 무시한 제품 결함이다.
+PE04: 여러 장소·사용자 접두어에도 같은 문법 누락이 재현됐다. 첫 실행 None 접근 오류는 기대한 해석값 자체가 없었기 때문이다.
+
+6. 최소 변경
+backend/agent/place_schemas.py::explicit_context_statement
+- 기존 '지금 [장소]에 있어', '이제 [장소]에서 나왔어'에 정중 종결어미 요를 선택적으로 허용.
+- 문장 전체 매칭, 명시적 자기 보고, 장소 길이/문자 제한, 인용·질문·부정·타인 제외를 유지.
+- 특정 장소명/테스트 문장 예외·완료 동의어 목록·새 intent/Agent를 추가하지 않았다.
+
+backend/agent/place_event_service.py::resolve_current_situation
+- 기존 자기소개형 '-야'와 명시적 존재 보고를 구분하던 검사에서 종결 요만 같은 선언형으로 취급.
+- 이를 함께 바꾸지 않으면 미저장 정중형 보고는 Action 분류 조건에서 탈락해 이전 장소가 재사용된다.
+- 원문은 수정하지 않는다. 모델 confidence를 사실 증명으로 사용하지 않고 기존 completed Action/원문/대상 대조를 유지.
+
+backend/evals/place_expression_cost_tests.py
+- 기존 proposal_view RAM/FK/UTC fixture, ASGITransport 및 isolation audit guard 재사용.
+- 실제 main.app /chat·prepare·후처리·Gateway·Action·Place Executor를 사용한다.
+- 모델 함수/채팅 답변 생성만 합성. 이를 실모델 결과로 표시하지 않는다.
+
+7. 이번 검증별 결과
+PC01 PASS -> PASS: 실제 /chat 한 요청에서 두 추천 경로와 source recheck의 세션·순서·SQL 기록.
+PE01 FAIL -> PASS: 저장한 정중형 도서관 보고가 reported/current 도서관.
+PE02 FAIL -> PASS: 정중형 이탈은 departed, 현재 위치 null, 동일 체류의 공부만 last_reported_activity.
+PE03 FAIL -> PASS: 미저장 정중형 새 보고는 pending/null. 이전 카페가 legacy/Lv4 문맥에도 재노출되지 않음.
+PE04 FAIL -> PASS: 공공 도서관·연구실·작업실의 같은 어미 변화 허용.
+미래·과거·타인·인용·질문·부정·전언·복합 문장을 임의의 현재 위치로 바꾸지 않는8개 음성 사례 확인.
+PE05 PASS(가림 안전성)/PARTIAL(표현 coverage): '현재 도서관에 있어.', '지금 도서관에 도착했어.',
+'지금 도서관에 있습니다.'는 typed context 행이 있어도 여전히 pending/null이다.
+이 PASS는 해당 문장을 이해해 현재 장소를 정상 제공한다는 뜻이 아니다. 표현 수용 공백은 명시적으로 남긴다.
+'현재/있습니다'는 Place 핵심 목적과 관련된 미지원 표현이다. 구현 부재를 이유로 제품 목적 밖이라고 돌리지 않는다.
+도착은 방문·현재 체류의 구분이 필요하며, 단순 어휘 치환으로 현재성을 확정하지 않았다.
+PE06 수정 전 NOT_RUN -> PASS: '저는 지금 연구실에 있어요.'를 실제 /chat에서 합성 routing으로 처리.
+PlaceEvent.message_id가 응답 user_message_id와 일치하고, resolver와 관련 후속 Lv4 문맥에 연구실이 전달됐다.
+Recommendation/Daily/GoalProgress0. 이는 사용자가 보고한 장소이지 시스템 실행 완료/센서 위치가 아니다.
+
+직접 영향 회귀10 PASS:
+기존 C01(chat source/replay), T01(장소 이동), T02(이탈), T03(만료), T05(pending),
+T09(동시각 충돌), T10(목적 제한), T11(Evidence/source 재검사), T13(활동 귀속), T15(기존 문법 양성/음성).
+이 C01은 D-1 테스트 ID이며 종료된 C 수행 보고 C01~C08 재실행이 아니다.
+기존20개 전체, C/GP24/Web/Recovery 묶음을 다시 실행하지 않았다.
+
+8. 조회 비용 및 중복 판정
+관측 PC01은 실제 /chat 저장 경로, 모델 경계는 합성이다. SQLite RAM n=1, 실제 PostgreSQL 잠금·동시성 증거 아님.
+같은 요청에서 resolver6회: legacy load1, Lv4 provider1, read_evidence_links4회.
+각 호출은 서로 다른 SQLAlchemy Session6개와 서로 다른 reference_time을 사용했다.
+이는 물리 PostgreSQL 독립 연결6개라는 의미가 아니다. RAM fixture의 connection/transaction 한계를 유지한다.
+호출 순서: 첫 routing -> legacy context -> 추천 전용 routing -> Lv4 provider -> evidence admission/recheck -> reasoner -> evidence recheck.
+각 resolver SQL3: 최근 원문 조회, 파싱되지 않은 최신 context 기록 감지, completed Action/PlaceEvent 정확 결속 확인.
+같은 ORM 세션에서 동일 resolver를 두 번 부른 중복은 이번 경로에서 관측되지 않았다.
+before/after PC01 전체 SQL200->200, resolver18 SELECT(6x3)->18 SELECT. 최적화 또는 속도 개선 없음.
+과거 관측의2~3회 증가는 상태 최신성 검사가 없던 경로에 이 서버 검사를 추가한 비용이다.
+최신성 판정은 resolver, 정확 ID와 소유권·출처·목적 검사는 consumer의 기존 owned/authorized 조회 책임이다.
+같은 request/as_of라는 이유로 모델 호출 전 결과를 다른 세션이나 모델 후 검증에 재사용하지 않았다.
+안전한 재사용을 입증하려면 revision/동시 변경 검증 등 더 큰 구조가 필요하다. 이번에는 비용보다 검증 의미를 우선해 유지했다.
+새 캐시·Background engine·LLM 호출·DB 조회 코드는 추가하지 않았다.
+PC01의 기존 일반 선언형 경로 비용은 동일하다. 새로 인식되는 정중형은 기존 completed 검증 분기에 진입하므로,
+인식 실패하던 경로와 모든 입력의 실행 SQL 수가 같다는 보장은 하지 않는다.
+
+9. 표현 확장성 및 남은 필수 작업
+이번 보정은 기존 선언형의 동일 의미 종결어미 변화다. 자유 자연어의 사실·주체·현재성을 완전히 증명한 것이 아니다.
+형식 '-습니다', 시점 표현 '현재', 도착/복합 발화, 앞선 대화에만 의존하는 장소는 포괄 지원되지 않는다.
+명확한 원문 없는 '거기'를 과거 기억으로 채워 PlaceEvent를 만드는 정책은 추가하지 않는다.
+우선순위1: 이미 설치된 생성 모델의 확인 가능한 경로를 제공받거나, 별도 다운로드 승인을 받은 후 원본13문장의 실모델 /chat 검증.
+현재 자동 다운로드나 외부 API 전송은 승인 범위가 아니므로 하지 않았다.
+우선순위2: 미지원 현재성 표현을 근거 기반 문법/상태 계약으로 다루는 확장 검증. 샘플별 regex 예외 누적은 금지.
+조회 최적화는 현재의 distinct-session recheck를 제거하는 방식으로 재개하지 않는다.
+D-1 PARTIAL, D-2/D-3 미착수, 기존 C 로컬 종료 유지.
+PostgreSQL 동시성 HOLD / Safe Mode 채택 HOLD / Behavior HOLD / Release BLOCKED 유지.
+
+10. 증거와 인계
+before: noie-d1-place-model-cost-20261126-1-before
+after 중간: noie-d1-place-model-cost-20261126-2-after / -4-final
+최종: noie-d1-place-model-cost-20261126-5-verified
+영향 회귀: noie-d1-place-model-cost-20261126-3-impact
+새 결과는 위 독립 폴더에만 기록했으며 이전 증거를 덮어쓰지 않았다.
+EVIDENCE.json에 원본13입력, 모델 preflight, 새 계약별 결과, resolver 호출 순서, raw 경로·hash를 연결한다.
+HANDOFF_INDEX.json은 추후 저장소 인계 대상의 index이며, 이번에 대규모 로그를 Git에 넣지 않는다.

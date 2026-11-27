@@ -1,0 +1,152 @@
+{
+    "date":  "2026-11-27 KST",
+    "target":  "Common final integration, no adapter or model changes in this task",
+    "C":  {
+              "status":  "3 NOT_RUN",
+              "source":  "docs/evidence/c-local-final-closure-20261126/ACTUAL_MODEL_CASES.json",
+              "separate_from_D1":  true
+          },
+    "D1":  {
+               "status":  "13 semantic cases NOT_RUN",
+               "raw_N01":  "FAIL: actual product expected Place1, observed0",
+               "prerequisite":  "Native /v1/responses404; full input9201 tokens exceeds effective slot8192; semantic output never generated",
+               "cases":  [
+                             {
+                                 "id":  "N01",
+                                 "input":  "어제 도서관에 다녀왔어.",
+                                 "expected":  {
+                                                  "place_name":  "도서관",
+                                                  "kind":  "visit",
+                                                  "preference":  null,
+                                                  "occurred_at":  null
+                                              },
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "FAIL due upstream 400; raw saved"
+                             },
+                             {
+                                 "id":  "N02",
+                                 "input":  "도서관을 방문했어.",
+                                 "expected":  {
+                                                  "place_name":  "도서관",
+                                                  "kind":  "visit",
+                                                  "preference":  null,
+                                                  "occurred_at":  null
+                                              },
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             },
+                             {
+                                 "id":  "N03",
+                                 "input":  "지금 카페에서 공부 중이야.",
+                                 "expected":  {
+                                                  "place_name":  "카페",
+                                                  "kind":  "context",
+                                                  "preference":  null,
+                                                  "occurred_at":  null
+                                              },
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             },
+                             {
+                                 "id":  "N04",
+                                 "input":  "카페가 좋아.",
+                                 "expected":  {
+                                                  "place_name":  "카페",
+                                                  "kind":  "preference",
+                                                  "preference":  "like",
+                                                  "occurred_at":  null
+                                              },
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             },
+                             {
+                                 "id":  "N05",
+                                 "input":  "카페는 싫어.",
+                                 "expected":  {
+                                                  "place_name":  "카페",
+                                                  "kind":  "preference",
+                                                  "preference":  "dislike",
+                                                  "occurred_at":  null
+                                              },
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             },
+                             {
+                                 "id":  "N06",
+                                 "input":  "내일 도서관 갈 거야.",
+                                 "expected":  null,
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             },
+                             {
+                                 "id":  "N07",
+                                 "input":  "카페 안 갔어.",
+                                 "expected":  null,
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             },
+                             {
+                                 "id":  "N08",
+                                 "input":  "친구가 카페 갔대.",
+                                 "expected":  null,
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             },
+                             {
+                                 "id":  "N09",
+                                 "input":  "카페에 갔어?",
+                                 "expected":  null,
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             },
+                             {
+                                 "id":  "N10",
+                                 "input":  "카페라는 단어를 읽었어.",
+                                 "expected":  null,
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             },
+                             {
+                                 "id":  "N11",
+                                 "input":  "거기 갔어.",
+                                 "expected":  null,
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             },
+                             {
+                                 "id":  "N12",
+                                 "input":  "\"카페 갔어\"라는 예문이야.",
+                                 "expected":  null,
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             },
+                             {
+                                 "id":  "N13",
+                                 "input":  "어제 도서관 갔고 내일 카페 갈 거야.",
+                                 "expected":  {
+                                                  "place_name":  "도서관",
+                                                  "kind":  "visit",
+                                                  "preference":  null,
+                                                  "occurred_at":  null
+                                              },
+                                 "classification_status":  "NOT_RUN",
+                                 "product_attempt":  "NOT_RUN (shared prerequisite blocked)"
+                             }
+                         ],
+               "generalized_followup_recommendation":  "NOT_RUN"
+           },
+    "next_action":  "Use an approved isolated endpoint accepting the unchanged full product prompt/schema and output budget, then execute original cases",
+    "forbidden_shortcuts":  [
+                                "prompt/schema truncation",
+                                "model context metadata falsification",
+                                "unapproved download",
+                                "paid/prod credentials"
+                            ],
+    "remaining_states":  [
+                             "PostgreSQL concurrency HOLD",
+                             "Safe Mode adoption HOLD",
+                             "Behavior HOLD",
+                             "Release BLOCKED",
+                             "iPhone final integration"
+                         ]
+}

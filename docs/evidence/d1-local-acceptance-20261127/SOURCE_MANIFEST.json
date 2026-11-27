@@ -1,0 +1,96 @@
+{
+    "date":  "2026-11-27 KST",
+    "copied":  [
+                   {
+                       "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-development-20261126-1\\EVIDENCE.json",
+                       "repository_path":  "docs/evidence/d1-local-acceptance-20261127/BASE_ACCEPTANCE.json",
+                       "sha256":  "2929c49a22834673c5aeb8985e2fbc551f9dd8c9b67ace724110e75a1b2a68ec",
+                       "bytes":  17614,
+                       "byte_equal":  true
+                   },
+                   {
+                       "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-development-20261126-1\\REPORT.txt",
+                       "repository_path":  "docs/evidence/d1-local-acceptance-20261127/BASE_REPORT.txt",
+                       "sha256":  "536a1cd6f94275412a260093d8e382cc6205bae188df7e349c729d96819232d1",
+                       "bytes":  15801,
+                       "byte_equal":  true
+                   },
+                   {
+                       "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-model-cost-review-20261126-1\\EVIDENCE.json",
+                       "repository_path":  "docs/evidence/d1-local-acceptance-20261127/POLITE_ACCEPTANCE.json",
+                       "sha256":  "7f5a9ba5ca2f8d07e9c151b2d6e67fb50c016ff0e5c2b0ea7fd5332525069ba9",
+                       "bytes":  15304,
+                       "byte_equal":  true
+                   },
+                   {
+                       "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-model-cost-review-20261126-1\\REPORT.txt",
+                       "repository_path":  "docs/evidence/d1-local-acceptance-20261127/POLITE_REPORT.txt",
+                       "sha256":  "e4a5274a3ef78a079ab3a728926fcf3ce431ac2255477c49e5dcadc98b99f73b",
+                       "bytes":  12969,
+                       "byte_equal":  true
+                   },
+                   {
+                       "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\EVIDENCE.json",
+                       "repository_path":  "docs/evidence/d1-local-acceptance-20261127/GENERALIZATION_ACCEPTANCE.json",
+                       "sha256":  "3690c897a54bafec9c38fa5aa7b91bac16b38a905c2d6257b4783a0733b6c3df",
+                       "bytes":  19834,
+                       "byte_equal":  true
+                   },
+                   {
+                       "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\REPORT.txt",
+                       "repository_path":  "docs/evidence/d1-local-acceptance-20261127/GENERALIZATION_REPORT.txt",
+                       "sha256":  "7244e92a3f382d7233f43ab0fcc05cc4fd25c5335b23df334fa8349be1f5b8fb",
+                       "bytes":  15760,
+                       "byte_equal":  true
+                   },
+                   {
+                       "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\MODEL_ACCEPTANCE.json",
+                       "repository_path":  "docs/evidence/d1-local-acceptance-20261127/MODEL_ACCEPTANCE.json",
+                       "sha256":  "9cdf8accf998baac817e4a9973e37e4c1b7dbeadb3f18e924bb094482871125d",
+                       "bytes":  1960,
+                       "byte_equal":  true
+                   },
+                   {
+                       "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\LIVE_RESULTS.json",
+                       "repository_path":  "docs/evidence/d1-local-acceptance-20261127/LIVE_RESULTS.json",
+                       "sha256":  "a56b74d01111f55664405c2308ef6732f49ccbdbdddec1b38b3c0a306f0fa7c6",
+                       "bytes":  2418,
+                       "byte_equal":  true
+                   },
+                   {
+                       "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-local-acceptance-20261127-1-focused\\EVIDENCE.json",
+                       "repository_path":  "docs/evidence/d1-local-acceptance-20261127/RESIDUAL_INITIAL.json",
+                       "sha256":  "23f973b41a2a76ace515b333ac395e68f7ccb64284142b7c219e500226bc9db5",
+                       "bytes":  70120,
+                       "byte_equal":  true
+                   },
+                   {
+                       "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-local-acceptance-20261127-1-l01-probe\\EVIDENCE.json",
+                       "repository_path":  "docs/evidence/d1-local-acceptance-20261127/RESIDUAL_L01_PROBE.json",
+                       "sha256":  "fc14a9efac1d16f1aef1842b70610106ef146d5ee467baf7c5a6e0bfa6d8e9f3",
+                       "bytes":  40895,
+                       "byte_equal":  true
+                   },
+                   {
+                       "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-local-acceptance-20261127-1\\REPORT.txt",
+                       "repository_path":  "docs/evidence/d1-local-acceptance-20261127/REPORT.txt",
+                       "sha256":  "42397aa1c09d1b22508d257c9552d370a6b0b73f44ec711f3db091652f7e4377",
+                       "bytes":  7253,
+                       "byte_equal":  true
+                   }
+               ],
+    "raw_references":  [
+                           {
+                               "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\MODEL_CALLS.json",
+                               "sha256":  "e8cb59f717b169100d55468601ca28978d14e532e6e0292db6099d9750223a9d",
+                               "copied":  false,
+                               "reason":  "Large original log retained in Temp; compact accepted error/result copied above"
+                           },
+                           {
+                               "source":  "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\llama-stderr.txt",
+                               "sha256":  "a99b492d31e9e0c1c74361c4994f5f553b2c17ea082899752bb539c4fa9706ef",
+                               "copied":  false,
+                               "reason":  "Large original log retained in Temp; compact accepted error/result copied above"
+                           }
+                       ]
+}

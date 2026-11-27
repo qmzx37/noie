@@ -1,0 +1,87 @@
+{
+  "model_file": "C:\\llm\\models\\llama3-8b-instruct.Q4_K_M.gguf",
+  "model_sha256": "8ba9baf3a7345f705a11878397500fb25174034f0fd784e83aa4a96aaa47735f",
+  "loaded_model_endpoint": "PASS; loopback/offline",
+  "simple_schema_completion": {
+    "status": "PASS",
+    "content": {
+      "ok": true
+    },
+    "finish_reason": "stop",
+    "prompt_tokens": 18,
+    "completion_tokens": 8,
+    "provenance": "Observed terminal HTTP response; server log retained"
+  },
+  "native_responses": {
+    "status": "FAIL",
+    "http": 404
+  },
+  "product_attempt": {
+    "id": "N01",
+    "http_chat": 200,
+    "expected_place_rows": 1,
+    "observed_place_rows": 0,
+    "raw_assertion": "FAIL",
+    "upstream_http": 400,
+    "reason": "9201 prompt tokens > 8192 effective slot; no semantic result"
+  },
+  "original_13_semantic_classification": [
+    {
+      "id": "N01",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N02",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N03",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N04",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N05",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N06",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N07",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N08",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N09",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N10",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N11",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N12",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "N13",
+      "status": "NOT_RUN"
+    }
+  ],
+  "generalized_6_live": "NOT_RUN (same integration prerequisite)",
+  "recommendation_live": "NOT_RUN",
+  "bounded_product_replay": "PASS; separate RAM evidence",
+  "cleanup": "PID and Listen port absent, checked",
+  "next_requirement": "Approved endpoint accepting the entire product prompt/schema and output reservation without trimming or falsifying model metadata"
+}

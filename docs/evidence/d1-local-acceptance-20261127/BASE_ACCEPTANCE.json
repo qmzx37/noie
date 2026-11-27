@@ -1,0 +1,454 @@
+{
+  "date": "2026-11-26 KST",
+  "base_commit": "b30731798265b14246a6d2dd25f5390deab161db",
+  "commit": "e4a7c7339a1b41fd5423d21ed7e114b6e4740eb7",
+  "branch": "dev/noie-d1-place-20261126",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126",
+  "status_short": [],
+  "verdict": "PARTIAL",
+  "bounded_ram_asgi": "PASS",
+  "actual_model": "NOT_RUN",
+  "model_reason": "No verified isolated endpoint; inherited credential not used",
+  "baseline": {
+    "FAIL": 8,
+    "PASS": 12
+  },
+  "final": {
+    "FAIL": 0,
+    "PASS": 20
+  },
+  "scope": "20 D1 groups; nested assertions and synthetic sentences not additive",
+  "sources": [
+    {
+      "path": "backend/agent/place_event_service.py",
+      "sha256": "5bc95f38513f997c1bb63bfb8747a8226cd0a71870e20d071f8e452c28d40b84",
+      "head_blob": "1839bfb1d0d4677a723828afa245eb4302c03a25",
+      "worktree_blob": "1839bfb1d0d4677a723828afa245eb4302c03a25",
+      "match": true
+    },
+    {
+      "path": "backend/agent/recommendation_context.py",
+      "sha256": "47f4e82515cb3f859e2e5597acdc9e778aa25a1933f65ff3073d02b0d9e50fed",
+      "head_blob": "efe899f11ebdde4657486167a752bcb51041db21",
+      "worktree_blob": "efe899f11ebdde4657486167a752bcb51041db21",
+      "match": true
+    },
+    {
+      "path": "backend/agent/lv4/read_providers.py",
+      "sha256": "372a578c8d317d12635c1d14a8948c7bcbf124232e930c8d682882e69e9626b9",
+      "head_blob": "48d1ad77f4470d29cf470db7b809b5f341cd85d3",
+      "worktree_blob": "48d1ad77f4470d29cf470db7b809b5f341cd85d3",
+      "match": true
+    },
+    {
+      "path": "backend/evals/place_context_acceptance_tests.py",
+      "sha256": "c6347c12f4d91470a274d46d24256ad63bafd9c0e13cb1fd8b9805dc785a6947",
+      "head_blob": "f34c5617deec0c462d07ecac39ca0515b56b2985",
+      "worktree_blob": "f34c5617deec0c462d07ecac39ca0515b56b2985",
+      "match": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "test_C01_chat_records_exact_source_and_replay",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [],
+      "after_costs": []
+    },
+    {
+      "id": "test_C02_semantic_replay_matrix_not_model_classification",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [],
+      "after_costs": []
+    },
+    {
+      "id": "test_R01_existing_place_bridge_and_critic_regressions",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [],
+      "after_costs": []
+    },
+    {
+      "id": "test_T01_new_report_does_not_resurrect_relevant_old_place",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 445, in run\n    getattr(case, name)()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 156, in test_T01_new_report_does_not_resurrect_relevant_old_place\n    self.assertFalse(any((r.get('place_name') if isinstance(r, dict) else r.place_name) == '카페' for r in rows))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 756, in assertFalse\n    raise self.failureException(msg)\nAssertionError: True is not false\n",
+      "before_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 9,
+          "DML": 0,
+          "milliseconds": 27.54
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 18,
+          "DML": 0,
+          "milliseconds": 22.136
+        }
+      ],
+      "after_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 9,
+          "DML": 0,
+          "milliseconds": 21.766
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 21,
+          "DML": 0,
+          "milliseconds": 25.508
+        }
+      ]
+    },
+    {
+      "id": "test_T02_departure_suppresses_old_current_context",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 445, in run\n    getattr(case, name)()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 163, in test_T02_departure_suppresses_old_current_context\n    self.assertFalse(rows)\n    ~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 756, in assertFalse\n    raise self.failureException(msg)\nAssertionError: [{'created_at': '2026-11-26T12:15:10+00:00', 'place_name': '카페', 'kind': 'context', 'preference': None}] is not false\n",
+      "before_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 9,
+          "DML": 0,
+          "milliseconds": 25.902
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 18,
+          "DML": 0,
+          "milliseconds": 20.623
+        }
+      ],
+      "after_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 9,
+          "DML": 0,
+          "milliseconds": 20.547
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 18,
+          "DML": 0,
+          "milliseconds": 20.089
+        }
+      ]
+    },
+    {
+      "id": "test_T03_context_expiry",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 445, in run\n    getattr(case, name)()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 167, in test_T03_context_expiry\n    self.assertIsNotNone(self.state())\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n",
+      "before_costs": [],
+      "after_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 8,
+          "DML": 0,
+          "milliseconds": 15.697
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 17,
+          "DML": 0,
+          "milliseconds": 16.501
+        }
+      ]
+    },
+    {
+      "id": "test_T04_departure_does_not_attribute_other_place_activity",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 445, in run\n    getattr(case, name)()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 178, in test_T04_departure_does_not_attribute_other_place_activity\n    self.assertIsNone(state.last_reported_activity)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1321, in assertIsNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: '공부' is not None\n",
+      "before_costs": [],
+      "after_costs": []
+    },
+    {
+      "id": "test_T05_pending_source_blocks_previous_place",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 445, in run\n    getattr(case, name)()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 188, in test_T05_pending_source_blocks_previous_place\n    self.assertFalse(rows)\n    ~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 756, in assertFalse\n    raise self.failureException(msg)\nAssertionError: [{'created_at': '2026-11-26T12:15:10+00:00', 'place_name': '카페', 'kind': 'context', 'preference': None}] is not false\n",
+      "before_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 9,
+          "DML": 0,
+          "milliseconds": 25.153
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 18,
+          "DML": 0,
+          "milliseconds": 79.832
+        }
+      ],
+      "after_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 8,
+          "DML": 0,
+          "milliseconds": 19.983
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 17,
+          "DML": 0,
+          "milliseconds": 20.383
+        }
+      ]
+    },
+    {
+      "id": "test_T06_preference_is_not_visit_or_current_position",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 9,
+          "DML": 0,
+          "milliseconds": 27.118
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 18,
+          "DML": 0,
+          "milliseconds": 21.308
+        }
+      ],
+      "after_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 11,
+          "DML": 0,
+          "milliseconds": 24.213
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 21,
+          "DML": 0,
+          "milliseconds": 21.815
+        }
+      ]
+    },
+    {
+      "id": "test_T07_owner_and_invalid_read_no_writes",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [],
+      "after_costs": []
+    },
+    {
+      "id": "test_T08_replay_preserves_row_and_source",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [
+        {
+          "name": "completed_replay",
+          "SQL": 5,
+          "DML": 0,
+          "milliseconds": 9.023
+        }
+      ],
+      "after_costs": [
+        {
+          "name": "completed_replay",
+          "SQL": 5,
+          "DML": 0,
+          "milliseconds": 8.889
+        }
+      ]
+    },
+    {
+      "id": "test_T09_same_time_conflicting_reports_fail_closed",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 445, in run\n    getattr(case, name)()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 235, in test_T09_same_time_conflicting_reports_fail_closed\n    self.assertFalse(rows)\n    ~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 756, in assertFalse\n    raise self.failureException(msg)\nAssertionError: [{'created_at': '2026-11-26T12:15:11+00:00', 'place_name': '카페', 'kind': 'context', 'preference': None}] is not false\n",
+      "before_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 9,
+          "DML": 0,
+          "milliseconds": 26.282
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 18,
+          "DML": 0,
+          "milliseconds": 19.855
+        }
+      ],
+      "after_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 7,
+          "DML": 0,
+          "milliseconds": 15.753
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 16,
+          "DML": 0,
+          "milliseconds": 16.107
+        }
+      ]
+    },
+    {
+      "id": "test_T10_source_restriction_does_not_revive_old_place",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 445, in run\n    getattr(case, name)()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 253, in test_T10_source_restriction_does_not_revive_old_place\n    self.assertFalse(rows)\n    ~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 756, in assertFalse\n    raise self.failureException(msg)\nAssertionError: [{'created_at': '2026-11-26T12:15:11+00:00', 'place_name': '카페', 'kind': 'context', 'preference': None}] is not false\n",
+      "before_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 9,
+          "DML": 0,
+          "milliseconds": 25.38
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 18,
+          "DML": 0,
+          "milliseconds": 20.854
+        }
+      ],
+      "after_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 9,
+          "DML": 0,
+          "milliseconds": 21.273
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 17,
+          "DML": 0,
+          "milliseconds": 16.873
+        }
+      ]
+    },
+    {
+      "id": "test_T11_current_place_evidence_and_binding_revalidated",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [],
+      "after_costs": []
+    },
+    {
+      "id": "test_T12_changed_source_and_foreign_context_fail_closed",
+      "before": "FAIL",
+      "after": "PASS",
+      "before_error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 445, in run\n    getattr(case, name)()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 292, in test_T12_changed_source_and_foreign_context_fail_closed\n    self.assertFalse(rows)\n    ~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 756, in assertFalse\n    raise self.failureException(msg)\nAssertionError: [{'created_at': '2026-11-26T12:15:12+00:00', 'place_name': '카페', 'kind': 'context', 'preference': None}] is not false\n",
+      "before_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 9,
+          "DML": 0,
+          "milliseconds": 25.224
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 18,
+          "DML": 0,
+          "milliseconds": 20.473
+        }
+      ],
+      "after_costs": [
+        {
+          "name": "recommendation_context",
+          "SQL": 8,
+          "DML": 0,
+          "milliseconds": 18.112
+        },
+        {
+          "name": "lv4_context",
+          "SQL": 17,
+          "DML": 0,
+          "milliseconds": 18.244
+        }
+      ]
+    },
+    {
+      "id": "test_T13_departure_preserves_same_stay_activity_only",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [],
+      "after_costs": []
+    },
+    {
+      "id": "test_T14_place_failure_is_rolled_back_and_retry_reuses_action",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [],
+      "after_costs": []
+    },
+    {
+      "id": "test_T15_existing_context_parser_does_not_infer_ambiguous_sources",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [],
+      "after_costs": []
+    },
+    {
+      "id": "test_T16_recommendation_reasoner_receives_place_evidence",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [],
+      "after_costs": []
+    },
+    {
+      "id": "test_V01_existing_place_argument_contract",
+      "before": "PASS",
+      "after": "PASS",
+      "before_error": null,
+      "before_costs": [],
+      "after_costs": []
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 20,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "raw": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-development-20261126-1\\BASELINE_FINAL.json",
+      "sha256": "f119f9410a72e700949a1321ab8dd5d100714f73feeb4e8fb7f859b6c43ad9b3"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-development-20261126-1\\VERIFIED_FINAL.json",
+      "sha256": "02bc4b356056c65ce25095e12405ceaf961a7e766bf10974471aaf313a70fe7e"
+    }
+  ],
+  "baseline_run": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-acceptance-20261126-13-baseline",
+  "final_run": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-acceptance-20261126-12-final",
+  "initial_runner_error": "trial1 selected inherited cases (52 executions); excluded from D1 acceptance and preserved",
+  "policy": "No new NLP grammar, identity merge, schema, approval, mobile or runtime-service changes",
+  "preserved_states": [
+    "C local closed",
+    "C actual-model 3 NOT_RUN",
+    "C string 3 FAIL / semantic 3 PASS",
+    "PostgreSQL concurrency HOLD",
+    "Safe Mode adoption HOLD",
+    "Behavior HOLD",
+    "Release BLOCKED"
+  ]
+}

@@ -1,0 +1,179 @@
+NOIE LAB 6.0 D-1: bounded place-clause generalization and existing LLaMA integration
+2026-11-26 KST
+
+1. 결론
+기준 c7c231717d068743c6f01f4d63e6605af2b717fb에서 시작(status clean).
+사용자 승인 여섯 표현을 절 단위의 시점·장소 대상·서술·부정/대조로 분리하는 도메인 처리로 보정했다.
+원래 신규13그룹: 수정 전1 PASS/12 FAIL -> 수정 후13 PASS.
+추가 반례 P06은 중간 후보에서 FAIL -> 수정 후 PASS. 추가 실제 /chat 합성 재생 Q01 PASS.
+최종 일반화17 PASS/0 FAIL, 영향 회귀10+5 PASS, 승인 기대 변경 PE05 1 PASS.
+리뷰 중 추가한 P07·P08 반례도 수정 전 실패를 보존하고 수정 후 통과했다.
+이는 별도 실행들이다. 기존20 PASS 및 추가17 PASS를 신규 결과에 합산하지 않는다.
+
+기존 LLaMA GGUF는 실제로 존재하며 로컬 서버 로드·JSON 생성 smoke는 PASS다.
+그러나 현재 NOIE의 전체 Orchestrator 입력9201 tokens가 설치된 서버 슬롯8192 tokens를 초과했다.
+N01 제품 /chat의 저장 기대 Assertion은 실제로 FAIL이다(Place0, 기대 visit1).
+원인은 모델의 분류 결과가 아니라 모델 호출 전 context 길이400 거부다. 이 원본 FAIL을 보존했다.
+의미 분류 자체는 N01 포함13건 NOT_RUN. 나머지12건은 같은 전제가 없어 반복 실행하지 않았다.
+일반화 표현·후속 장소·Recommendation의 실제 모델 의미 검증도 NOT_RUN으로 구분한다.
+실행한 RAM/ASGI 도메인 경계는 PASS, D-1 전체 로컬 수용 PARTIAL 유지.
+
+2. 기존 모델·실행 환경
+모델: C:\llm\models\llama3-8b-instruct.Q4_K_M.gguf
+실제 크기: 4,920,734,272 bytes.
+SHA256: 8ba9baf3a7345f705a11878397500fb25174034f0fd784e83aa4a96aaa47735f
+이전 'LM Studio 설정 폴더에서 생성 모델을 찾지 못함'은 이 파일의 부재를 뜻하지 않았다.
+기존 실행 기록 C:\llm\라마 바로가기 실행코드.txt도 같은 모델의 llama-cli 실행을 가리켰다.
+실행 binary: C:\llm\llama.cpp\build\bin\Release\llama-server.exe
+version7492, commit ddcb75dd8, MSVC19.50 x64 CPU build.
+가용 RAM12,868,236KiB를 확인한 뒤 기존 파일만 로드했다. 모델 다운로드·운영 계정·유료 API 사용0.
+
+작업 소유 PID26168, --offline --host127.0.0.1 --port18361 --no-webui --no-slots,
+CPU6threads, parallel1, context32768, no-context-shift, device none, synthetic API credential.
+/health200과 실제 Listening 주소127.0.0.1만 확인했다. 외부 bind는 없었다.
+간단한 schema JSON chat completion은 실제 모델 출력 {ok:true}, finish_reason stop으로 성공했다.
+실제 /chat 차단 근거를 확보한 뒤 PID/path 일치 확인 후 이 서버만 종료했다.
+종료 후 해당 PID와18361 Listening 부재를 확인했다. 기존 서버·사용자 프로세스를 종료하지 않았다.
+
+3. adapter 호환성 및 실제 제품 실행
+현재 제품은 OpenAI Responses API의 input/text.format.json_schema를 사용한다.
+기존 llama.cpp의 /v1/responses는404다. /v1/chat/completions의 json_schema는 동작했다.
+임시 live_probe.py는 동일 input messages와 JSON schema를 chat-completions로 전달하는 테스트 전용 프로토콜 bridge다.
+프롬프트/기대 분류/제품 Pydantic/Gateway/승인 계약을 바꾸지 않았다. bridge는 제품 코드에 포함하지 않는다.
+사용 모델 alias는 noie-d1-llama3-local, 전송 endpoint는 고정된 loopback뿐이다.
+bridge는 응답 내용을 교정하지 않으며 stop 외 종료는 incomplete로 취급한다. 입력을 자르지 않는다.
+시험 출력 상한1024는 bridge 설정이며 실제 Responses 서비스 호환성이 확보됐다는 뜻이 아니다.
+
+전체 기존 prompt warmup은9172tokens >8192로 HTTP400이었다(분류 결과로 계산하지 않음).
+실제 main.app /chat N01 '어제 도서관에 다녀왔어.'에서도9201tokens >8192로400.
+응답 전 Orchestrator 호출과 기존 background 재시도2회 모두 같은 길이 거부였다.
+제품은 기본 채팅 응답200을 저장했지만 PlaceEvent/Action은 생성되지 않았다.
+고정 기본 답변과 Emotion 분석은 합성이므로 모델 최종 답변 품질 PASS가 아니다.
+raw LIVE_RESULTS.json의 N01 FAIL 및 MODEL_CALLS.json의400 응답을 보존한다.
+
+차단의 코드 근거: 기존 llama.cpp/tools/server/server-context.cpp 734~748에서
+슬롯 context를 min(llama_n_ctx_seq, llama_model_n_ctx_train)으로 제한한다.
+서버 로그에는 global32768, training8192, slot8192가 각각 기록됐다.
+따라서 -c32768만으로 해결되지 않는다. full product prompt를 줄이거나 모델 metadata를 위장하지 않았다.
+이 차단을 'LLaMA가 잘못 분류했다'거나 '모든 로컬 모델이 불가능하다'고 확대하지 않는다.
+LM Studio 대체 offline 실행은 확보되지 않았으며 기존 설정/모델을 import·변경하지 않았다.
+다음 실모델 전제는 전체 제품 입력과 출력 여유를 수용하는 endpoint다. 추가 다운로드는 별도 승인 대상이다.
+
+4. 구현 구조와 실제 결함
+기존 explicit_context_statement는 시간·서술·어미를 세 개의 문장 전체 정규식에 결합했다.
+현재/격식체/대조/도착 표현은 거부됐고, 저장 대기 중 새 보고가 무시되면 옛 장소가 되살아날 수 있었다.
+또한 이름이 원문에 포함된다는 검사만으로는 부정한 장소를 실제 context 대상으로 저장하는 것을 막지 못했다.
+
+신규 backend/agent/place_report.py
+- 요청 내부의 immutable PlaceReport: 명시 장소, change, activity, temporal, affirmed, classification_required.
+- 자기 발화와 시점 frame을 먼저 읽고 locative case와 서술 predicate를 결속한다.
+- 서술 형태는 존재/부재/도착/이탈/진행/서술격과 과거·미래로 나뉜 bounded grammar다.
+- '-어/-어요/-다/-습니다' 같은 종결 형태를 predicate와 분리한다. 장소명 사전이나 문장 예외는 없다.
+- 대조문의 부정 대상과 긍정 대상을 분리한다. 명시 과거 절은 현재 사실로 투영하지 않는다.
+- 복수의 서로 충돌하는 현재 절, 인용·질문·조건·타인 문맥은 추정하지 않는다.
+- 생략한 장소는 이전 대화로 채우지 않는다. GPS/거리/실제 센서 관측을 생성하지 않는다.
+- 기존 context-v1 dict projection은 그대로 유지한다. 새 영속/public 상태 필드가 아니다.
+
+place_schemas.py::explicit_context_statement
+- 새 frame의 affirmative/current context만 기존 dict로 투영하는 호환 wrapper.
+- 기존 RecordPlaceEventArguments·DTO·place_name 제한·지시어 거부·kind/preference 계약은 유지.
+
+place_event_service.py::resolve_current_situation
+- 후보 검색은 문장 전체 예외가 아닌 기존 시간/locative predicate 후보 cue를 사용한다.
+  cue는 DB의 bounded 발견 조건일 뿐 사실 판정이 아니다. 실제 frame과 소유자/Action 검사를 거쳐야 한다.
+- 시점 없는 명시 도착과 현재 보고도 같은 원문 순서에서 발견한다.
+- 최신 명시 부재는 현재 위치를 불확실(pending/null)로 만들며 방문/이탈 완료 행을 자동 생성하지 않는다.
+- 자기소개와 장소가 혼동 가능한 서술격에는 기존 context Action 분류가 필요하다.
+- 현재 위치 확정에는 기존 completed Action·같은 사용자/원문/대상·nullable 시각 검증을 유지한다.
+- SourceBinding의 원문 문자열/ID/reported_at과 저장 데이터는 변경하지 않는다.
+
+record_place_event_executor.py
+- 기존 소유권·lease·attempt·원문 포함 검사를 모두 먼저 유지한다.
+- 검증 가능한 frame이 있다면 부정된 사실, 미래 사실 또는 다른 context 대상을 저장하려는 후보는 거부한다.
+- 거부 시 기존 Action 실패·rollback 계약을 사용한다. 실행 효과를 대신 생성하거나 자동 승인하지 않는다.
+
+이 작업은 bounded clause parser의 일반화이지, 모든 한국어의 의미를 확실히 판별하는 범용 NLP 엔진이 아니다.
+새 Agent/API/테이블/Migration/LLM 호출·새 Identity 연결은 추가하지 않았다.
+D-2 및 D-3 전체 Orchestrator 고도화도 하지 않았다.
+
+5. 원래 사례별 제품 결과
+G01 '현재 도서관에 있어.' -> 도서관 reported/current, Place1.
+G02 '지금 도서관에 있습니다.' -> 도서관 reported/current, Place1.
+G03 '도서관에 도착했어.' -> 명시 도착 보고의 도서관 reported/current, Place1. 센서 위치 증명 아님.
+G04 '이제 도서관에서 나왔습니다.' -> departed/null, 이전 동일 장소 활동 독서만 보존.
+G05 '지금은 카페가 아니라 도서관에 있어요.' -> 도서관만 새 context, 카페를 새 사실로 만들지 않음.
+G06 '아까는 카페에 있었는데 지금은 도서관이야.' -> 현재 도서관만 새 context, 과거 절을 현재로 바꾸지 않음.
+위6개 모두 원본 입력·Assertion 유지, c7 기준 FAIL -> 수정 PASS.
+G08 '현재 작업실에 있다.', G09 '저는 연구실에 도착했습니다.'도 같은 문법/다른 장소로 PASS.
+대상명/테스트 ID는 제품 코드에 넣지 않았다.
+
+P01 미저장 명시 도착 원문 -> pending/null, 이전 카페 재사용 금지.
+P02 대조문에서 카페를 저장하라는 잘못된 typed 후보 -> Action failed/Place0.
+P03 최신 현재 부재 보고 -> pending/null, 새 Place행 없이 이전 현재 위치 재사용 금지.
+P04 '도착했어.' -> 이전 도서관을 후보에 강제로 넣어도 실패, 새 Place0, 이전 보고 시각·원문은 보존.
+P05 과거·미래·타인·인용·질문·조건·전언·복수 현재 장소10개는 affirmative/current projection 없음.
+P06 '내일 연구실에 있어.'를 context로 저장하라는 잘못된 후보 -> 실패/Place0.
+P07 도서관에 있다는 보고 후 '카페에 없다'는 무관한 부정은 도서관 보고를 가리지 않음.
+P08 '아까 카페...지금 도서관' 원문이 저장 대기일 때도 옛 카페를 되살리지 않고 pending/null.
+과거·부정으로 제외된 대상은 내부 frame에만 보존하며, 다른 장소나 확인 전 새 위치를 사실로 확정하지 않는다.
+Q01 실제 main.app /chat의 과거/현재 복합문 -> 합성 routing을 받아 현재 도서관1개 저장,
+  응답 user_message_id==PlaceEvent.message_id, resolver도 도서관. Recommendation/Daily/GoalProgress0.
+Q01은 실제 모델 실행 PASS가 아닌 실제 제품 경로의 모델 출력 재생 PASS다.
+
+G01~G06/G08/G09는 실제 Message->Gateway->Action->Executor->PlaceEvent를 거쳤고
+후속 Lv4/Recommendation evidence가 정확한 원문 ID의 VERIFIED_SOURCE인지 확인했다.
+실제 모델 Recommendation 판단은 이와 별개 NOT_RUN이다.
+
+6. 기대값과 영향 회귀
+기존20개 중 직접 영향10개만 재실행해PASS. 정중형 관련5개 재실행PASS.
+기존 PE05의 입력3개는 그대로다. 과거 'pending 유지' 기대는 당시 미지원 coverage를 기록한 계약이었다.
+이번 사용자가 현재/격식/도착 표현 처리를 승인했으므로 reported/도서관을 요구하는 검사로 이관했다.
+메서드명도 generalized_forms_use_current_owned_report로 바꿨다. 이는 묵시적 기대 완화가 아니라 더 강한 정상 수용 요구다.
+이전 PE05 raw 결과와 c7 코드/증거를 보존하고 새 결과migrated-pe05에 별도 기록했다.
+원래13개 모델 분류 입력·기대값, 기존20 PASS Assertion은 수정하지 않았다.
+SQL 비용 PC01과 기존 전체 묶음은 재실행하지 않았다. 장소 후보 발견 조건만 바꿨으며 SQL 최적화/속도 개선을 주장하지 않는다.
+
+7. 실행기·실패 보존
+before: 기준 c7의 신규13그룹 1 PASS/12 FAIL.
+after1: 첫 후보13 PASS.
+counterexample: 추가P06 FAIL/Q01 PASS. 미래 frame 정보를 잃던 반례였다.
+이를 single-clause temporal frame 보존과 Executor의 미래 context 거부로 고쳤다.
+negative-scope-before의 P07 FAIL은 첫 후보의 과도한 부정 범위였다. 부정 대상과 기존 장소를 결속해 수정했다.
+pending-transition-before의 P08 FAIL은 서술격 분류 대기 중 과거 장소가 되살아나는 경계였다.
+검증할 새 위치는 보류하면서 명시적으로 과거/부정 처리된 이전 장소를 재사용하지 않도록 수정했다.
+최종 final17 PASS. final-impact에서 출처/최신성 관련5개를 다시 확인했다(이전 회귀와 중복 합산하지 않음).
+영향 실행: impact-old10 / impact-polite5 / migrated-pe05 1.
+원본 로그·기존 증거를 덮지 않고 각 폴더에 저장했다.
+실모델 임시 harness의 첫 import 경로 오류와 RAM fixture가 지운 synthetic key 설정 오류도 실행기 오류로 분리했다.
+HARNESS_ENV_FAILURE.json은 모델 호출 전 실패이며 모델 분류 오류가 아니다.
+원래 warmup400은 WARMUP_REJECTED_CALLS.json, 실제 /chat400은 MODEL_CALLS.json에 남는다.
+제품의 background 재시도2회가 발생한 것은 raw 순서대로 기록했고, 성공할 때까지 모델 테스트를 반복하지 않았다.
+
+8. 안전 경계와 한계
+RAM 검증은 기존 네트워크 차단·외부DB 차단·dotenv 차단 guard를 재사용했다.
+실모델 전용 임시 harness는 127.0.0.1:18361만 허용하고 다른 network/DB/subprocess를 차단했다.
+실제 운영 credential·운영 DB·유료 모델·다운로드·외부 업로드0. 소스/모델 원본은 보존했다.
+모바일·Migration·기존 A~C 제품을 수정하지 않았다. TypeScript NOT_RUN(모바일 변경 없음).
+새 parser는 최대4절/장소60자/현재 후보 원문26개 등의 bounded 처리다. 긴 대화/자유 구문·오탈자·복잡한 수식·비유는 포괄 지원하지 않는다.
+후보 cue가 늘어 관련성 없는 발화도 발견 상한을 소비할 수 있다. 상한 초과 시 incomplete로 보류하며 Guard를 완화하지 않았다.
+과거 장소를 자동 현재 사실로 사용하는 것보다 unknown을 우선한다. 모든 자연어 처리 완료나 실제 모델 성능 개선을 주장하지 않는다.
+
+9. D-1 수용과 잔여
+이번 여섯 표현과 반례의 bounded 도메인 처리 PASS, 출처/소유권/현재성 직접 영향 회귀 PASS.
+실제 생성 모델 서버 기동은 PASS, 현재 full-product 모델 호환성은 FAIL/HOLD.
+실제 모델13건의 의미 분류 및 Recommendation 의미 판단은 NOT_RUN.
+D-1 전체 PARTIAL. 기존 설계의 실제 모델 의미 수용·확장 표현 coverage와 환경 차이는 남아 있다.
+최우선 다음 한 건: 전체 product prompt/스키마/출력 여유를 수용하는 승인된 로컬 모델 endpoint 확보.
+현재 모델의 학습 metadata 위장이나 제품 prompt 축소로 이를 통과시키지 않는다. 추가 모델 다운로드/설치는 별도 승인 대상이다.
+그 뒤 같은13문장·일반화·후속 문맥·Recommendation을 실모델로 실행해야 한다.
+
+10. Git/인계/유지 상태
+최종 로컬 커밋: f5a2416f46c0499b741aed1f5b7cdbd4373d1e0a
+메시지: fix(place): resolve source-bound temporal place clauses
+브랜치: dev/noie-d1-place-20261126
+worktree: C:\Users\qmzx3\noie-worktrees\d1-place-20261126
+최종 git status --short: 빈 출력(clean). AST6파일·diff check·staged diff check PASS.
+검증 소스와 HEAD blob의 일치 근거는 COMMIT.json에 기록한다.
+원격 push/병합/배포0. C 로컬 종료·A~C 증거·이전D-1 20+17 PASS는 유지한다.
+C 실제모델3 NOT_RUN/문자열3 FAIL, PostgreSQL 동시성 HOLD, Safe Mode 채택 HOLD, Behavior HOLD, Release BLOCKED 유지.
+iPhone은 A~D 최종 통합으로 유지. D-2/D-3는 시작하지 않았다.

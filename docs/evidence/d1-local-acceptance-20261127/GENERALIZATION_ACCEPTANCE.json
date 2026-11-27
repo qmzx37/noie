@@ -1,0 +1,642 @@
+{
+  "date": "2026-11-26 KST",
+  "commit": "f5a2416f46c0499b741aed1f5b7cdbd4373d1e0a",
+  "parent": "c7c231717d068743c6f01f4d63e6605af2b717fb",
+  "branch": "dev/noie-d1-place-20261126",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126",
+  "status_short": [],
+  "sources": [
+    {
+      "path": "backend/agent/place_report.py",
+      "sha256": "c920aaeebbaacc5abdf4955f859afb71fcef2023a7b9472a3679ec2eff6c5630",
+      "head_blob": "9f806879261459052ba697b6abd523c6dadcb152",
+      "worktree_blob": "9f806879261459052ba697b6abd523c6dadcb152",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_schemas.py",
+      "sha256": "0a13d444305a7948c56ed4c49324c612147806b0ec23d6e423619951b46a4b6f",
+      "head_blob": "341010fa091bab8263a82c5c96c3ce06073c1913",
+      "worktree_blob": "341010fa091bab8263a82c5c96c3ce06073c1913",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_event_service.py",
+      "sha256": "d49e163a0660b107706caa4f9f4c43dec68ab4a32452c188c366bba15c183f83",
+      "head_blob": "f9e14e4e02d64e19f9c1ac69eaef87cb2e8e8692",
+      "worktree_blob": "f9e14e4e02d64e19f9c1ac69eaef87cb2e8e8692",
+      "match": true
+    },
+    {
+      "path": "backend/agent/record_place_event_executor.py",
+      "sha256": "1613e5e1098ff8c7e88a2fa35f669b611220615dede4c963a3c5b7dca79096d0",
+      "head_blob": "38297f7f0a52f315b9192e604399a4ce5deee3a1",
+      "worktree_blob": "38297f7f0a52f315b9192e604399a4ce5deee3a1",
+      "match": true
+    },
+    {
+      "path": "backend/evals/place_generalization_tests.py",
+      "sha256": "e2a97dfd68f2069c07fe1515d7b3d751ba6d438875849c7cf09d86bfb5ed23d3",
+      "head_blob": "e57eb672a62559ea853eecd62ed9f8cbcffc8da4",
+      "worktree_blob": "e57eb672a62559ea853eecd62ed9f8cbcffc8da4",
+      "match": true
+    },
+    {
+      "path": "backend/evals/place_expression_cost_tests.py",
+      "sha256": "6c848b155562b57d901789343ae9de232aea102c65ad6d07b16844703e6907ad",
+      "head_blob": "8ef09a598425ae77d3a7bdb92a442831e837f59b",
+      "worktree_blob": "8ef09a598425ae77d3a7bdb92a442831e837f59b",
+      "match": true
+    }
+  ],
+  "new_case_count": 17,
+  "cases": [
+    {
+      "id": "G01",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": {
+        "place": "도서관",
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "current",
+        "reason": "reported",
+        "reported_at": "2026-11-26T12:56:56.857431Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "G02",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": {
+        "place": "도서관",
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "current",
+        "reason": "reported",
+        "reported_at": "2026-11-26T12:56:57.034440Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "G03",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": {
+        "place": "도서관",
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "current",
+        "reason": "reported",
+        "reported_at": "2026-11-26T12:56:57.173076Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "G04",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": {
+        "place": null,
+        "activity": null,
+        "last_reported_activity": "독서",
+        "temporal_status": "unknown",
+        "reason": "departed",
+        "reported_at": "2026-11-26T12:56:58.323961Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "G05",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": {
+        "place": "도서관",
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "current",
+        "reason": "reported",
+        "reported_at": "2026-11-26T12:56:58.474745Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "G06",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": {
+        "place": "도서관",
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "current",
+        "reason": "reported",
+        "reported_at": "2026-11-26T12:56:58.679115Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "G08",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": {
+        "place": "작업실",
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "current",
+        "reason": "reported",
+        "reported_at": "2026-11-26T12:56:57.867173Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "G09",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": {
+        "place": "연구실",
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "current",
+        "reason": "reported",
+        "reported_at": "2026-11-26T12:56:58.007537Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "P01",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": {
+        "place": null,
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "unknown",
+        "reason": "pending",
+        "reported_at": "2026-11-26T12:56:59.145318Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "P02",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": null
+    },
+    {
+      "id": "P03",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": {
+        "place": null,
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "unknown",
+        "reason": "pending",
+        "reported_at": "2026-11-26T12:56:59.349538Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "P04",
+      "before": "PASS",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": {
+        "place": "도서관",
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "current",
+        "reason": "reported",
+        "reported_at": "2026-11-26T12:56:58.452884Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "P05",
+      "before": "FAIL",
+      "before_origin": "adopted_c7",
+      "after": "PASS",
+      "state": null
+    },
+    {
+      "id": "P06",
+      "before": "FAIL",
+      "before_origin": "intermediate_candidate/counterexample",
+      "after": "PASS",
+      "state": null
+    },
+    {
+      "id": "P07",
+      "before": "FAIL",
+      "before_origin": "intermediate_candidate/negative-scope-before",
+      "after": "PASS",
+      "state": {
+        "place": "도서관",
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "current",
+        "reason": "reported",
+        "reported_at": "2026-11-26T12:56:58.772579Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "P08",
+      "before": "FAIL",
+      "before_origin": "intermediate_candidate/pending-transition-before",
+      "after": "PASS",
+      "state": {
+        "place": null,
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "unknown",
+        "reason": "pending",
+        "reported_at": "2026-11-26T12:56:59.884200Z",
+        "basis": "explicit_user_report"
+      }
+    },
+    {
+      "id": "Q01",
+      "before": "PASS",
+      "before_origin": "intermediate_candidate/counterexample",
+      "after": "PASS",
+      "state": {
+        "place": "도서관",
+        "activity": null,
+        "last_reported_activity": null,
+        "temporal_status": "current",
+        "reason": "reported",
+        "reported_at": "2026-11-26T12:58:57Z",
+        "basis": "explicit_user_report"
+      }
+    }
+  ],
+  "impact_runs": [
+    {
+      "run": "impact-old",
+      "cases": [
+        {
+          "id": "test_C01_chat_records_exact_source_and_replay",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T01_new_report_does_not_resurrect_relevant_old_place",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T02_departure_suppresses_old_current_context",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T03_context_expiry",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T05_pending_source_blocks_previous_place",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T09_same_time_conflicting_reports_fail_closed",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T10_source_restriction_does_not_revive_old_place",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T11_current_place_evidence_and_binding_revalidated",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T13_departure_preserves_same_stay_activity_only",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T15_existing_context_parser_does_not_infer_ambiguous_sources",
+          "status": "PASS"
+        }
+      ],
+      "guards": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 10,
+        "paid_calls": 0,
+        "runner_retries": 0
+      }
+    },
+    {
+      "run": "impact-polite",
+      "cases": [
+        {
+          "id": "test_PE01_polite_current_report",
+          "status": "PASS"
+        },
+        {
+          "id": "test_PE02_polite_departure",
+          "status": "PASS"
+        },
+        {
+          "id": "test_PE03_polite_pending_report_cannot_revive_old_place",
+          "status": "PASS"
+        },
+        {
+          "id": "test_PE04_inflection_is_not_subject_or_tense_authority",
+          "status": "PASS"
+        },
+        {
+          "id": "test_PE06_chat_polite_source_reaches_followup_context",
+          "status": "PASS"
+        }
+      ],
+      "guards": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 5,
+        "paid_calls": 0,
+        "runner_retries": 0
+      }
+    },
+    {
+      "run": "migrated-pe05",
+      "cases": [
+        {
+          "id": "test_PE05_generalized_forms_use_current_owned_report",
+          "status": "PASS"
+        }
+      ],
+      "guards": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 1,
+        "paid_calls": 0,
+        "runner_retries": 0
+      }
+    },
+    {
+      "run": "final-impact",
+      "cases": [
+        {
+          "id": "test_T01_new_report_does_not_resurrect_relevant_old_place",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T05_pending_source_blocks_previous_place",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T10_source_restriction_does_not_revive_old_place",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T11_current_place_evidence_and_binding_revalidated",
+          "status": "PASS"
+        },
+        {
+          "id": "test_T15_existing_context_parser_does_not_infer_ambiguous_sources",
+          "status": "PASS"
+        }
+      ],
+      "guards": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 5,
+        "paid_calls": 0,
+        "runner_retries": 0
+      }
+    }
+  ],
+  "live_original_13": [
+    {
+      "id": "N01",
+      "input": "어제 도서관에 다녀왔어.",
+      "expected": {
+        "place_name": "도서관",
+        "kind": "visit",
+        "preference": null,
+        "occurred_at": null
+      },
+      "classification_status": "NOT_RUN",
+      "product_attempt": "FAIL due upstream 400; raw saved"
+    },
+    {
+      "id": "N02",
+      "input": "도서관을 방문했어.",
+      "expected": {
+        "place_name": "도서관",
+        "kind": "visit",
+        "preference": null,
+        "occurred_at": null
+      },
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    },
+    {
+      "id": "N03",
+      "input": "지금 카페에서 공부 중이야.",
+      "expected": {
+        "place_name": "카페",
+        "kind": "context",
+        "preference": null,
+        "occurred_at": null
+      },
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    },
+    {
+      "id": "N04",
+      "input": "카페가 좋아.",
+      "expected": {
+        "place_name": "카페",
+        "kind": "preference",
+        "preference": "like",
+        "occurred_at": null
+      },
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    },
+    {
+      "id": "N05",
+      "input": "카페는 싫어.",
+      "expected": {
+        "place_name": "카페",
+        "kind": "preference",
+        "preference": "dislike",
+        "occurred_at": null
+      },
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    },
+    {
+      "id": "N06",
+      "input": "내일 도서관 갈 거야.",
+      "expected": null,
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    },
+    {
+      "id": "N07",
+      "input": "카페 안 갔어.",
+      "expected": null,
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    },
+    {
+      "id": "N08",
+      "input": "친구가 카페 갔대.",
+      "expected": null,
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    },
+    {
+      "id": "N09",
+      "input": "카페에 갔어?",
+      "expected": null,
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    },
+    {
+      "id": "N10",
+      "input": "카페라는 단어를 읽었어.",
+      "expected": null,
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    },
+    {
+      "id": "N11",
+      "input": "거기 갔어.",
+      "expected": null,
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    },
+    {
+      "id": "N12",
+      "input": "\"카페 갔어\"라는 예문이야.",
+      "expected": null,
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    },
+    {
+      "id": "N13",
+      "input": "어제 도서관 갔고 내일 카페 갈 거야.",
+      "expected": {
+        "place_name": "도서관",
+        "kind": "visit",
+        "preference": null,
+        "occurred_at": null
+      },
+      "classification_status": "NOT_RUN",
+      "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+    }
+  ],
+  "ram_guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 17,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "model": {
+    "path": "C:\\llm\\models\\llama3-8b-instruct.Q4_K_M.gguf",
+    "bytes": 4920734272,
+    "sha256_before": "8ba9baf3a7345f705a11878397500fb25174034f0fd784e83aa4a96aaa47735f",
+    "sha256_after": "8ba9baf3a7345f705a11878397500fb25174034f0fd784e83aa4a96aaa47735f",
+    "server_version": "7492 ddcb75dd8",
+    "pid": 26168,
+    "bind": "127.0.0.1:18361",
+    "offline": true,
+    "health": "PASS",
+    "simple_json_generation": "PASS",
+    "responses_endpoint": 404,
+    "protocol_bridge": "Test only, full product prompt and schema preserved",
+    "configured_context": 32768,
+    "effective_slot_context": 8192,
+    "product_input_tokens": 9201,
+    "product_HTTP_upstream": 400,
+    "model_semantic_reply": "NONE",
+    "cleanup": "PID and Listen port absent, checked",
+    "downloads": 0
+  },
+  "model_verdict": "Integration transport FAIL/HOLD, semantic classification NOT_RUN",
+  "verdict": "D1 PARTIAL; bounded grammar/source contracts PASS",
+  "sql_audit": "Not repeated; previous no-optimization decision retained",
+  "raw": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\before/EVIDENCE.json",
+      "sha256": "c27549935acfc47ba0c8ba0b09f72df10b8a881f7b585d3de7c5a1471d84a877"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\after1/EVIDENCE.json",
+      "sha256": "78863002b9570d2e0849a7425242b15196efa8d8d80bdd3df2384f299e281146"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\counterexample/EVIDENCE.json",
+      "sha256": "45d45628bb094b0a9751d7522dd3b143ca8fde8eda54310eadeec0789aa87dd8"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\negative-scope-before/EVIDENCE.json",
+      "sha256": "965d3e43fecb005f9c0e1e6bcd358b18fd5f21b067db99aca6dfd00e54df0918"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\pending-transition-before/EVIDENCE.json",
+      "sha256": "ede85c02b8e067f072234832efafc36c6850bf98f80f7ae45ea88054cea94e29"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\final/EVIDENCE.json",
+      "sha256": "41d565df6c903c0d336c809426363fe29636b3e982fc9e4492b778f1067150f3"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\impact-old/EVIDENCE.json",
+      "sha256": "2bc13841290e537deb3aca51a6735a5381b0dc73fa8943ce54274aa91b3e7894"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\impact-polite/EVIDENCE.json",
+      "sha256": "d9fb7b470d8065f8cf81b8db188b5d5f55a9570e57a25e7a36d5cab85c70b6db"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\migrated-pe05/EVIDENCE.json",
+      "sha256": "ec72b484b7d65b0e43d66a97251ede5faa4f12757c6e4f8733142878453096f7"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\final-impact/EVIDENCE.json",
+      "sha256": "9a3aa3a685a3159d27e97faffa53c9318cad85dd9dd5753baa2309448b6a9040"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\MODEL_CALLS.json",
+      "sha256": "e8cb59f717b169100d55468601ca28978d14e532e6e0292db6099d9750223a9d"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\LIVE_RESULTS.json",
+      "sha256": "a56b74d01111f55664405c2308ef6732f49ccbdbdddec1b38b3c0a306f0fa7c6"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\WARMUP_REJECTED_CALLS.json",
+      "sha256": "b2e62768b3bb0bd3e13ad6d8266d6d8ebe774a970e3bf343c6d555cc4eac566c"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-place-generalization-20261126-1\\llama-stderr.txt",
+      "sha256": "a99b492d31e9e0c1c74361c4994f5f553b2c17ea082899752bb539c4fa9706ef"
+    }
+  ]
+}

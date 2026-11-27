@@ -1,0 +1,1012 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126",
+  "results": [
+    {
+      "id": "test_L01_multiple_past_places_bind_only_current_source",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 505, in run\n    getattr(case, name)()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-20261126\\backend\\evals\\place_context_acceptance_tests.py\", line 435, in test_L01_multiple_past_places_bind_only_current_source\n    self.assertEqual([r['place_name'] if isinstance(r, dict) else r.place_name for r in places], ['도서관'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1131, in assertListEqual\n    self.assertSequenceEqual(list1, list2, msg, seq_type=list)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1113, in assertSequenceEqual\n    self.fail(msg)\n    ~~~~~~~~~^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Lists differ: [] != ['도서관']\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n'도서관'\n\n- []\n+ ['도서관']\n",
+      "observations": {
+        "chat": [
+          {
+            "input": "어제 작업실에 있었어. 아까 카페에 있었어. 현재 도서관에 있어.",
+            "model_mode": "synthetic routing replay",
+            "arguments": {
+              "place_name": "도서관",
+              "kind": "context",
+              "preference": null,
+              "occurred_at": null
+            },
+            "http": 200,
+            "response": {
+              "reply": "보고한 내용을 확인했어요.",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "어제 작업실에 있었어. 아까 카페에 있었어. 현재 도서관에 있어.",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "8d6e6266-9a6e-4e23-ad00-994f69a279aa",
+              "user_message_id": "8b0e3fc6-6d50-4ffb-b014-83f3095ef473",
+              "request_id": "644f95a5-a950-47a5-b819-bc8f96b4273e"
+            },
+            "places": 1
+          }
+        ],
+        "state": {
+          "place": "도서관",
+          "activity": null,
+          "last_reported_activity": null,
+          "temporal_status": "current",
+          "reason": "reported",
+          "reported_at": "2026-11-27T02:38:52Z",
+          "basis": "explicit_user_report"
+        },
+        "costs": [
+          {
+            "name": "recommendation_context",
+            "SQL": 0,
+            "DML": 0,
+            "milliseconds": 0.051,
+            "trace": []
+          },
+          {
+            "name": "lv4_context",
+            "SQL": 0,
+            "DML": 0,
+            "milliseconds": 1.455,
+            "trace": []
+          }
+        ],
+        "legacy": {
+          "as_of": "2026-11-27T02:38:52.603323Z",
+          "state_window_minutes": 120,
+          "recent_states": {},
+          "schedules": [],
+          "dream_goals": [],
+          "daily_life": [],
+          "places": []
+        },
+        "lv4": {
+          "context": {
+            "current_utterance": "작업실 카페 도서관 중 어디에 있을까?",
+            "reference_time": "2026-11-27T02:38:52.603323Z",
+            "state_context": {
+              "current_utterance": "state observations",
+              "evidence": [],
+              "as_of": "2026-11-27T02:38:52.603323Z",
+              "max_age_seconds": 7200,
+              "emotion": null,
+              "body": null,
+              "cognitive": null,
+              "behaviors": []
+            },
+            "relevant_constraints": {
+              "memories": [],
+              "schedules": [],
+              "relationships": []
+            },
+            "places": []
+          },
+          "diagnostics": [
+            {
+              "source": "memory",
+              "status": "skipped",
+              "count": 0
+            },
+            {
+              "source": "emotion",
+              "status": "skipped",
+              "count": 0
+            },
+            {
+              "source": "body",
+              "status": "skipped",
+              "count": 0
+            },
+            {
+              "source": "cognitive",
+              "status": "skipped",
+              "count": 0
+            },
+            {
+              "source": "schedule",
+              "status": "skipped",
+              "count": 0
+            },
+            {
+              "source": "relationship",
+              "status": "skipped",
+              "count": 0
+            },
+            {
+              "source": "place",
+              "status": "skipped",
+              "count": 0
+            }
+          ],
+          "bridge_status": "COMPLETE"
+        }
+      },
+      "milliseconds": 392.874
+    },
+    {
+      "id": "test_L02_past_visit_and_future_plan_do_not_move_current_place",
+      "status": "PASS",
+      "error": null,
+      "observations": {
+        "records": [
+          {
+            "text": "지금 연구실에 있어.",
+            "action": "6fc856b8-c49a-4836-8691-a467b3c20149",
+            "message": "404ce7af-253d-48e9-b03e-a2900e1c420d",
+            "place_event": "ec961244-d9a9-4b9f-a0e8-a3d95b2e4f69",
+            "kind": "context",
+            "response": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "27dc7596-ad5d-41d9-8186-08057ced9a56",
+                "user_id": "fdc87995-9999-4656-b6d0-926b51c10ab6",
+                "conversation_id": "3f85313f-89a1-4b26-a1ae-e219724faf4c",
+                "message_id": "404ce7af-253d-48e9-b03e-a2900e1c420d",
+                "action_id": "6fc856b8-c49a-4836-8691-a467b3c20149",
+                "tool_name": "record_place_event",
+                "action_type": "place",
+                "intent": "record_place_event",
+                "mode": "record",
+                "status": "completed",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "e7c9e5123df68d0278cca5f680071616594376622ee1bb49311fc51274c3413f",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": "2026-11-27T02:38:52.747107Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "outcome": "place_event_recorded",
+                  "data": {
+                    "place_event_id": "ec961244-d9a9-4b9f-a0e8-a3d95b2e4f69",
+                    "recorded": true
+                  }
+                },
+                "arguments": {
+                  "place_name": "연구실",
+                  "kind": "context",
+                  "preference": null,
+                  "occurred_at": null
+                },
+                "error_message": null,
+                "created_at": "2026-11-27T02:38:52Z",
+                "updated_at": "2026-11-27T02:38:52Z",
+                "completed_at": "2026-11-27T02:38:52.754640Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          }
+        ],
+        "chat": [
+          {
+            "input": "어제 도서관에 있었어. 내일 카페에 있을 거야.",
+            "model_mode": "synthetic routing replay",
+            "arguments": {
+              "place_name": "도서관",
+              "kind": "visit",
+              "preference": null,
+              "occurred_at": null
+            },
+            "http": 200,
+            "response": {
+              "reply": "보고한 내용을 확인했어요.",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "어제 도서관에 있었어. 내일 카페에 있을 거야.",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "3f85313f-89a1-4b26-a1ae-e219724faf4c",
+              "user_message_id": "01044117-cdd5-4475-bc59-0a71cc297988",
+              "request_id": "be644a61-f876-410e-866a-64d2d7397db4"
+            },
+            "places": 2
+          }
+        ],
+        "state": {
+          "place": "연구실",
+          "activity": null,
+          "last_reported_activity": null,
+          "temporal_status": "current",
+          "reason": "reported",
+          "reported_at": "2026-11-27T02:28:03.693342Z",
+          "basis": "explicit_user_report"
+        }
+      },
+      "milliseconds": 253.301
+    },
+    {
+      "id": "test_L03_followup_reference_does_not_invent_a_new_report",
+      "status": "PASS",
+      "error": null,
+      "observations": {
+        "records": [
+          {
+            "text": "지금 도서관에 있어.",
+            "action": "57ffc69a-94f2-4a11-b45f-6aca4d825a05",
+            "message": "b4da162f-a698-4076-9230-f578b6359f74",
+            "place_event": "a08e11ae-d730-4374-8771-a3007da6e2b2",
+            "kind": "context",
+            "response": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "7a1cd840-f541-4b1d-a344-be6703d69cc8",
+                "user_id": "faec6da1-8ba1-40f7-afb3-bd9a5f9c4cfd",
+                "conversation_id": "dc958157-f02e-428d-a75f-5f7773c734f5",
+                "message_id": "b4da162f-a698-4076-9230-f578b6359f74",
+                "action_id": "57ffc69a-94f2-4a11-b45f-6aca4d825a05",
+                "tool_name": "record_place_event",
+                "action_type": "place",
+                "intent": "record_place_event",
+                "mode": "record",
+                "status": "completed",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "81dd0e1e5be8c672d83ae1f344c04bf9f6c991fe3b582536586b9ee79d543d2f",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": "2026-11-27T02:38:52.987613Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "outcome": "place_event_recorded",
+                  "data": {
+                    "place_event_id": "a08e11ae-d730-4374-8771-a3007da6e2b2",
+                    "recorded": true
+                  }
+                },
+                "arguments": {
+                  "place_name": "도서관",
+                  "kind": "context",
+                  "preference": null,
+                  "occurred_at": null
+                },
+                "error_message": null,
+                "created_at": "2026-11-27T02:38:52Z",
+                "updated_at": "2026-11-27T02:38:52Z",
+                "completed_at": "2026-11-27T02:38:52.994469Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          }
+        ],
+        "state": {
+          "place": "도서관",
+          "activity": null,
+          "last_reported_activity": null,
+          "temporal_status": "current",
+          "reason": "reported",
+          "reported_at": "2026-11-27T02:28:03.944116Z",
+          "basis": "explicit_user_report"
+        },
+        "chat": [
+          {
+            "input": "거기에 도착했어.",
+            "model_mode": "synthetic routing replay",
+            "arguments": null,
+            "http": 200,
+            "response": {
+              "reply": "보고한 내용을 확인했어요.",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "거기에 도착했어.",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "dc958157-f02e-428d-a75f-5f7773c734f5",
+              "user_message_id": "692a53cc-833d-4ded-9ab1-0a9a60ac8717",
+              "request_id": "d871e58d-c240-4a4f-abee-d2a99a0cdc97"
+            },
+            "places": 1
+          },
+          {
+            "input": "거기는 지금 어때?",
+            "model_mode": "synthetic routing replay",
+            "arguments": null,
+            "http": 200,
+            "response": {
+              "reply": "보고한 내용을 확인했어요.",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "거기는 지금 어때?",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "dc958157-f02e-428d-a75f-5f7773c734f5",
+              "user_message_id": "c8fc10e1-5ad4-48bc-a9ab-ef6b4bda9a10",
+              "request_id": "3ad6e196-1d34-4a3a-b35f-268a800d2a1c"
+            },
+            "places": 1
+          },
+          {
+            "input": "현재 카페에 있다면 좋겠어.",
+            "model_mode": "synthetic routing replay",
+            "arguments": null,
+            "http": 200,
+            "response": {
+              "reply": "보고한 내용을 확인했어요.",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "현재 카페에 있다면 좋겠어.",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "dc958157-f02e-428d-a75f-5f7773c734f5",
+              "user_message_id": "976a3c94-5e0a-447f-bfe4-57472689925e",
+              "request_id": "874ccd17-75cc-415c-8b75-76ecd24fb812"
+            },
+            "places": 1
+          },
+          {
+            "input": "친구가 지금 카페에 있어.",
+            "model_mode": "synthetic routing replay",
+            "arguments": null,
+            "http": 200,
+            "response": {
+              "reply": "보고한 내용을 확인했어요.",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "친구가 지금 카페에 있어.",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "dc958157-f02e-428d-a75f-5f7773c734f5",
+              "user_message_id": "cdcade54-f2a6-4f20-a0d0-bbd87c44061f",
+              "request_id": "33161cd0-c025-4608-a0fa-454cd51d29f9"
+            },
+            "places": 1
+          },
+          {
+            "input": "\"현재 카페에 있어.\"라는 예문이야.",
+            "model_mode": "synthetic routing replay",
+            "arguments": null,
+            "http": 200,
+            "response": {
+              "reply": "보고한 내용을 확인했어요.",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "\"현재 카페에 있어.\"라는 예문이야.",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "dc958157-f02e-428d-a75f-5f7773c734f5",
+              "user_message_id": "197069bf-bf05-4ce8-a155-6864e2636239",
+              "request_id": "d2ff496f-27f1-474a-9062-23290f768535"
+            },
+            "places": 1
+          }
+        ],
+        "reference_scope": "Previous explicit report retained; no new deictic target inferred"
+      },
+      "milliseconds": 407.195
+    },
+    {
+      "id": "test_L04_preference_followup_is_not_current_location",
+      "status": "PASS",
+      "error": null,
+      "observations": {
+        "records": [
+          {
+            "text": "지금 도서관에 있어.",
+            "action": "27f08a56-eefb-4864-a240-faaf9d8b9092",
+            "message": "82e55b4b-d612-4f8f-9d5b-c71d44a974ba",
+            "place_event": "ef4ce854-b915-449f-b8a8-8df394df1eed",
+            "kind": "context",
+            "response": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "902b91ac-f543-4cfc-a91e-0483a4827d41",
+                "user_id": "cbc44eab-1fa8-4175-b504-56f39406736b",
+                "conversation_id": "d524e2ee-ac11-44c2-824f-7e35bbda92a3",
+                "message_id": "82e55b4b-d612-4f8f-9d5b-c71d44a974ba",
+                "action_id": "27f08a56-eefb-4864-a240-faaf9d8b9092",
+                "tool_name": "record_place_event",
+                "action_type": "place",
+                "intent": "record_place_event",
+                "mode": "record",
+                "status": "completed",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "702b63f9bf8b073fa8e09c1673d2cd55eac9c687515704356056dabeb4992674",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": "2026-11-27T02:38:53.395520Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "outcome": "place_event_recorded",
+                  "data": {
+                    "place_event_id": "ef4ce854-b915-449f-b8a8-8df394df1eed",
+                    "recorded": true
+                  }
+                },
+                "arguments": {
+                  "place_name": "도서관",
+                  "kind": "context",
+                  "preference": null,
+                  "occurred_at": null
+                },
+                "error_message": null,
+                "created_at": "2026-11-27T02:38:53Z",
+                "updated_at": "2026-11-27T02:38:53Z",
+                "completed_at": "2026-11-27T02:38:53.402367Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          }
+        ],
+        "chat": [
+          {
+            "input": "카페는 좋아.",
+            "model_mode": "synthetic routing replay",
+            "arguments": {
+              "place_name": "카페",
+              "kind": "preference",
+              "preference": "like",
+              "occurred_at": null
+            },
+            "http": 200,
+            "response": {
+              "reply": "보고한 내용을 확인했어요.",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "카페는 좋아.",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "d524e2ee-ac11-44c2-824f-7e35bbda92a3",
+              "user_message_id": "80fb8e20-b60c-406d-bf58-0b1d5d7624f6",
+              "request_id": "ea498470-4743-498b-90a8-3726c8d1a794"
+            },
+            "places": 2
+          }
+        ],
+        "state": {
+          "place": "도서관",
+          "activity": null,
+          "last_reported_activity": null,
+          "temporal_status": "current",
+          "reason": "reported",
+          "reported_at": "2026-11-27T02:28:04.351127Z",
+          "basis": "explicit_user_report"
+        },
+        "costs": [
+          {
+            "name": "recommendation_context",
+            "SQL": 12,
+            "DML": 0,
+            "milliseconds": 71.643,
+            "trace": [
+              "SELECT users.id, (SELECT count(daily_life_event_revisions.id) AS count_1 FROM daily_life_event_revisions WHERE daily_life_event_revisions.user_id = users.id) AS anon_1 FROM users WHERE users.id = ? AND users.deleted_at IS NULL",
+              "SELECT schedules.id, schedules.user_id, schedules.conversation_id, schedules.message_id, schedules.agent_action_id, schedules.title, schedules.start_at, schedules.end_at, schedules.location, schedules.status, schedules.revision, schedules.cancelled_at, schedules.source, schedules.metadata, schedules.created_at, schedules.updated_at FROM schedules LEFT OUTER JOIN conversations ON schedules.conversation_id = conversations.id WHERE 0 = 1 ORDER BY schedules.start_at, schedules.id LIMIT ? OFFSET ?",
+              "SELECT dream_goals.id, dream_goals.user_id, dream_goals.conversation_id, dream_goals.message_id, dream_goals.agent_action_id, dream_goals.statement, dream_goals.kind, dream_goals.source, dream_goals.metadata, dream_goals.created_at, dream_goals.updated_at FROM dream_goals LEFT OUTER JOIN conversations ON dream_goals.conversation_id = conversations.id WHERE dream_goals.user_id = ? AND (dream_goals.conversation_id IS NULL OR conversations.deleted_at IS NULL AND conversations.user_id = ?) AND dream_goals.created_at <= ? AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = dream_goals.agent_action_id WHERE dream_goals.user_id = ? AND dream_goals.created_at <= ? AND messages.id = dream_goals.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (dream_goals.conversation_id IS NULL OR dream_goals.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?)))) AND ((lower(dream_goals.statement) LIKE '%' || lower(?) || '%' ESCAPE '/') OR (lower(dream_goals.statement) LIKE '%' || lower(?) || '%' ESCAPE '/')) ORDER BY dream_goals.created_at DESC, dream_goals.id DESC LIMIT ? OFFSET ?",
+              "SELECT daily_life_events.id AS id, daily_life_events.user_id AS user_id, daily_life_events.conversation_id AS conversation_id, daily_life_events.message_id AS message_id, daily_life_events.agent_action_id AS agent_action_id, daily_life_events.summary AS summary, daily_life_events.category AS category, daily_life_events.source AS source, daily_life_events.metadata AS metadata_, daily_life_events.created_at AS created_at, daily_life_events.updated_at AS updated_at, daily_life_event_revisions_1.id AS _r_id, daily_life_event_revisions_1.user_id AS _r_user_id, daily_life_event_revisions_1.daily_life_event_id AS _r_daily_life_event_id, daily_life_event_revisions_1.agent_action_id AS _r_agent_action_id, daily_life_event_revisions_1.sequence AS _r_sequence, daily_life_event_revisions_1.previous_revision_id AS _r_previous_revision_id, daily_life_event_revisions_1.operation AS _r_operation, daily_life_event_revisions_1.expected_projection_sha256 AS _r_expected_projection_sha256, daily_life_event_revisions_1.summary_after AS _r_summary_after, daily_life_event_revisions_1.category_after AS _r_category_after, daily_life_event_revisions_1.created_at AS _r_created_at, agent_actions_1.id AS _a_id, agent_actions_1.user_id AS _a_user_id, agent_actions_1.conversation_id AS _a_conversation_id, agent_actions_1.message_id AS _a_message_id, agent_actions_1.action_id AS _a_action_id, agent_actions_1.tool_name AS _a_tool_name, agent_actions_1.action_type AS _a_action_type, agent_actions_1.intent AS _a_intent, agent_actions_1.mode AS _a_mode, agent_actions_1.status AS _a_status, agent_actions_1.confidence AS _a_confidence, agent_actions_1.requires_confirmation AS _a_requires_confirmation, agent_actions_1.execution_order AS _a_execution_order, agent_actions_1.idempotency_key AS _a_idempotency_key, agent_actions_1.confirmation_status AS _a_confirmation_status, agent_actions_1.confirmation_id AS _a_confirmation_id, agent_actions_1.confirmed_at AS _a_confirmed_at, agent_actions_1.rejected_at AS _a_rejected_at, agent_actions_1.processing_started_at AS _a_processing_started_at, agent_actions_1.lease_expires_at AS _a_lease_expires_at, agent_actions_1.attempt_count AS _a_attempt_count, agent_actions_1.result AS _a_result, agent_actions_1.arguments AS _a_arguments, agent_actions_1.error_message AS _a_error_message, agent_actions_1.metadata AS _a_metadata_, agent_actions_1.completed_at AS _a_completed_at, agent_actions_1.cancelled_at AS _a_cancelled_at, agent_actions_1.created_at AS _a_created_at, agent_actions_1.updated_at AS _a_updated_at FROM daily_life_events LEFT OUTER JOIN daily_life_event_revisions AS daily_life_event_revisions_1 ON daily_life_event_revisions_1.id = (SELECT daily_life_event_revisions.id FROM daily_life_event_revisions WHERE daily_life_event_revisions.daily_life_event_id = daily_life_events.id AND daily_life_event_revisions.user_id = daily_life_events.user_id ORDER BY daily_life_event_revisions.sequence DESC LIMIT ? OFFSET ?) LEFT OUTER JOIN agent_actions AS agent_actions_1 ON agent_actions_1.id = daily_life_event_revisions_1.agent_action_id AND agent_actions_1.user_id = daily_life_event_revisions_1.user_id WHERE daily_life_events.user_id = ? AND daily_life_events.created_at <= ? AND daily_life_events.created_at >= ? AND ((lower(CASE WHEN (daily_life_event_revisions_1.id IS NOT NULL) THEN daily_life_event_revisions_1.summary_after ELSE daily_life_events.summary END) LIKE '%' || lower(?) || '%' ESCAPE '/') OR (lower(CASE WHEN (daily_life_event_revisions_1.id IS NOT NULL) THEN daily_life_event_revisions_1.summary_after ELSE daily_life_events.summary END) LIKE '%' || lower(?) || '%' ESCAPE '/')) AND (daily_life_event_revisions_1.id IS NULL OR daily_life_event_revisions_1.operation = ? AND daily_life_event_revisions_1.created_at <= ?) ORDER BY daily_life_events.created_at DESC, daily_life_events.id DESC LIMIT ? OFFSET ?",
+              "SELECT messages.id, messages.conversation_id, messages.user_id, messages.role, messages.content, messages.created_at, messages.metadata FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id WHERE messages.user_id = ? AND messages.role = ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND messages.created_at <= ? AND messages.created_at > ? AND ((messages.content LIKE '%' || ? || '%' ESCAPE '/') OR (messages.content LIKE '%' || ? || '%' ESCAPE '/') OR (messages.content LIKE '%' || ? || '%' ESCAPE '/') OR (messages.content LIKE '%' || ? || '%' ESCAPE '/') OR (messages.content LIKE '%' || ? || '%' ESCAPE '/') OR (messages.content LIKE '%' || ? || '%' ESCAPE '/')) ORDER BY messages.created_at DESC, messages.id DESC LIMIT ? OFFSET ?",
+              "SELECT messages.id FROM messages JOIN place_events ON place_events.message_id = messages.id WHERE place_events.user_id = ? AND place_events.kind = ? AND messages.created_at <= ? AND messages.created_at > ? AND messages.created_at >= ? ORDER BY messages.created_at DESC, messages.id DESC LIMIT ? OFFSET ?",
+              "SELECT place_events.id, place_events.user_id, place_events.conversation_id, place_events.message_id, place_events.agent_action_id, place_events.place_name, place_events.kind, place_events.preference, place_events.occurred_at, place_events.source, place_events.metadata, place_events.created_at, place_events.updated_at, agent_actions.id AS id_1, agent_actions.user_id AS user_id_1, agent_actions.conversation_id AS conversation_id_1, agent_actions.message_id AS message_id_1, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata AS metadata_1, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at AS created_at_1, agent_actions.updated_at AS updated_at_1 FROM place_events JOIN agent_actions ON agent_actions.id = place_events.agent_action_id WHERE place_events.user_id = ? AND place_events.message_id = ? AND place_events.kind = ? AND place_events.conversation_id = ? AND agent_actions.user_id = ? AND agent_actions.message_id = ? AND agent_actions.conversation_id = ? AND agent_actions.tool_name = ? AND agent_actions.intent = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0",
+              "SELECT place_events.id, place_events.user_id, place_events.conversation_id, place_events.message_id, place_events.agent_action_id, place_events.place_name, place_events.kind, place_events.preference, place_events.occurred_at, place_events.source, place_events.metadata, place_events.created_at, place_events.updated_at FROM place_events LEFT OUTER JOIN conversations ON place_events.conversation_id = conversations.id WHERE place_events.user_id = ? AND (place_events.conversation_id IS NULL OR conversations.deleted_at IS NULL AND conversations.user_id = ?) AND place_events.created_at <= ? AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = place_events.agent_action_id WHERE place_events.user_id = ? AND place_events.created_at <= ? AND messages.id = place_events.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (place_events.conversation_id IS NULL OR place_events.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?)))) AND place_events.id = ? AND ((lower(place_events.place_name) LIKE '%' || lower(?) || '%' ESCAPE '/') OR (lower(place_events.place_name) LIKE '%' || lower(?) || '%' ESCAPE '/'))",
+              "SELECT place_events.id, place_events.user_id, place_events.conversation_id, place_events.message_id, place_events.agent_action_id, place_events.place_name, place_events.kind, place_events.preference, place_events.occurred_at, place_events.source, place_events.metadata, place_events.created_at, place_events.updated_at FROM place_events LEFT OUTER JOIN conversations ON place_events.conversation_id = conversations.id WHERE place_events.user_id = ? AND (place_events.conversation_id IS NULL OR conversations.deleted_at IS NULL AND conversations.user_id = ?) AND place_events.created_at <= ? AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = place_events.agent_action_id WHERE place_events.user_id = ? AND place_events.created_at <= ? AND messages.id = place_events.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (place_events.conversation_id IS NULL OR place_events.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?)))) AND ((lower(place_events.place_name) LIKE '%' || lower(?) || '%' ESCAPE '/') OR (lower(place_events.place_name) LIKE '%' || lower(?) || '%' ESCAPE '/')) AND place_events.kind = ? ORDER BY place_events.created_at DESC, place_events.id DESC LIMIT ? OFFSET ?",
+              "SELECT place_events.id, place_events.user_id, place_events.conversation_id, place_events.message_id, place_events.agent_action_id, place_events.place_name, place_events.kind, place_events.preference, place_events.occurred_at, place_events.source, place_events.metadata, place_events.created_at, place_events.updated_at, messages.id AS id_1, messages.conversation_id AS conversation_id_1, messages.user_id AS user_id_1, messages.role, messages.content, messages.created_at AS created_at_1, messages.metadata AS metadata_1 FROM place_events JOIN messages ON messages.id = place_events.message_id WHERE place_events.id IN (?, ?) AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = place_events.agent_action_id WHERE place_events.user_id = ? AND place_events.created_at <= ? AND messages.id = place_events.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (place_events.conversation_id IS NULL OR place_events.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?))))",
+              "SELECT messages.id FROM messages WHERE messages.id IN (?, ?) AND NOT (NOT (EXISTS (SELECT messages_1.id FROM messages AS messages_1 JOIN conversations AS conversations_1 ON conversations_1.id = messages_1.conversation_id WHERE messages_1.id = messages.id AND messages_1.user_id = ? AND (CAST(JSON_EXTRACT(messages_1.metadata, ?) AS VARCHAR) IS NOT NULL OR CAST(JSON_EXTRACT(conversations_1.metadata, ?) AS VARCHAR) IS NOT NULL))) AND NOT (EXISTS (SELECT daily_life_event_revisions.id FROM daily_life_event_revisions JOIN daily_life_events ON daily_life_events.id = daily_life_event_revisions.daily_life_event_id JOIN agent_actions AS agent_actions_1 ON agent_actions_1.id = daily_life_event_revisions.agent_action_id AND agent_actions_1.user_id = daily_life_event_revisions.user_id WHERE daily_life_event_revisions.user_id = ? AND daily_life_events.user_id = ? AND (daily_life_events.message_id = messages.id OR agent_actions_1.message_id = messages.id)))) LIMIT ? OFFSET ?",
+              "SELECT memory_evidence.message_id, memories.id, memories.user_id, memories.supersedes_memory_id, memories.content, memories.kind, memories.importance, memories.confidence, memories.status, memories.metadata, memories.explicit_use_deny_mask, memories.effective_use_deny_mask, memories.use_policy_revision, memories.use_policy_rules, memories.deleted_at, memories.created_at, memories.updated_at FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id IN (?, ?) AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ? LIMIT ? OFFSET ?"
+            ]
+          },
+          {
+            "name": "lv4_context",
+            "SQL": 21,
+            "DML": 0,
+            "milliseconds": 23.051,
+            "trace": [
+              "SELECT 1",
+              "SELECT users.id FROM users WHERE users.id = ? AND users.deleted_at IS NULL",
+              "SELECT emotion_events.id, emotion_events.user_id, emotion_events.conversation_id, emotion_events.message_id, emotion_events.agent_action_id, emotion_events.f, emotion_events.a, emotion_events.d, emotion_events.j, emotion_events.c, emotion_events.g, emotion_events.t, emotion_events.r, emotion_events.dominant_emotion, emotion_events.confidence, emotion_events.source, emotion_events.metadata, emotion_events.created_at, emotion_events.updated_at FROM emotion_events WHERE emotion_events.user_id = ? AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = emotion_events.agent_action_id WHERE emotion_events.user_id = ? AND emotion_events.created_at <= ? AND messages.id = emotion_events.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (emotion_events.conversation_id IS NULL OR emotion_events.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?)))) ORDER BY emotion_events.created_at DESC, emotion_events.id DESC LIMIT ? OFFSET ?",
+              "SELECT 1",
+              "SELECT users.id FROM users WHERE users.id = ? AND users.deleted_at IS NULL",
+              "SELECT body_state_events.id, body_state_events.user_id, body_state_events.conversation_id, body_state_events.message_id, body_state_events.agent_action_id, body_state_events.fatigue, body_state_events.sleepiness, body_state_events.energy, body_state_events.hunger, body_state_events.physical_tension, body_state_events.discomfort, body_state_events.confidence, body_state_events.source, body_state_events.metadata, body_state_events.created_at, body_state_events.updated_at FROM body_state_events WHERE body_state_events.user_id = ? AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = body_state_events.agent_action_id WHERE body_state_events.user_id = ? AND body_state_events.created_at <= ? AND messages.id = body_state_events.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (body_state_events.conversation_id IS NULL OR body_state_events.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?)))) ORDER BY body_state_events.created_at DESC, body_state_events.id DESC LIMIT ? OFFSET ?",
+              "SELECT 1",
+              "SELECT users.id FROM users WHERE users.id = ? AND users.deleted_at IS NULL",
+              "SELECT cognitive_state_events.id, cognitive_state_events.user_id, cognitive_state_events.conversation_id, cognitive_state_events.message_id, cognitive_state_events.agent_action_id, cognitive_state_events.focus, cognitive_state_events.mental_load, cognitive_state_events.motivation, cognitive_state_events.uncertainty, cognitive_state_events.clarity, cognitive_state_events.confidence, cognitive_state_events.source, cognitive_state_events.metadata, cognitive_state_events.created_at, cognitive_state_events.updated_at FROM cognitive_state_events WHERE cognitive_state_events.user_id = ? AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = cognitive_state_events.agent_action_id WHERE cognitive_state_events.user_id = ? AND cognitive_state_events.created_at <= ? AND messages.id = cognitive_state_events.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (cognitive_state_events.conversation_id IS NULL OR cognitive_state_events.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?)))) ORDER BY cognitive_state_events.created_at DESC, cognitive_state_events.id DESC LIMIT ? OFFSET ?",
+              "SELECT 1",
+              "SELECT schedules.id, schedules.user_id, schedules.conversation_id, schedules.message_id, schedules.agent_action_id, schedules.title, schedules.start_at, schedules.end_at, schedules.location, schedules.status, schedules.revision, schedules.cancelled_at, schedules.source, schedules.metadata, schedules.created_at, schedules.updated_at FROM schedules JOIN users ON schedules.user_id = users.id LEFT OUTER JOIN conversations ON schedules.conversation_id = conversations.id WHERE schedules.user_id = ? AND users.deleted_at IS NULL AND (schedules.conversation_id IS NULL OR conversations.user_id = ? AND conversations.deleted_at IS NULL) AND schedules.status = ? AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = schedules.agent_action_id WHERE schedules.user_id = ? AND schedules.created_at <= ? AND schedules.status = ? AND schedules.revision = ? AND messages.id = schedules.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (schedules.conversation_id IS NULL OR schedules.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 1 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?)))) AND schedules.start_at <= ? AND (schedules.start_at >= ? OR schedules.end_at >= ?) ORDER BY schedules.start_at, schedules.id LIMIT ? OFFSET ?",
+              "SELECT 1",
+              "SELECT messages.id, messages.conversation_id, messages.user_id, messages.role, messages.content, messages.created_at, messages.metadata FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id WHERE messages.user_id = ? AND messages.role = ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND messages.created_at <= ? AND messages.created_at > ? AND ((messages.content LIKE '%' || ? || '%' ESCAPE '/') OR (messages.content LIKE '%' || ? || '%' ESCAPE '/') OR (messages.content LIKE '%' || ? || '%' ESCAPE '/') OR (messages.content LIKE '%' || ? || '%' ESCAPE '/') OR (messages.content LIKE '%' || ? || '%' ESCAPE '/') OR (messages.content LIKE '%' || ? || '%' ESCAPE '/')) ORDER BY messages.created_at DESC, messages.id DESC LIMIT ? OFFSET ?",
+              "SELECT messages.id FROM messages JOIN place_events ON place_events.message_id = messages.id WHERE place_events.user_id = ? AND place_events.kind = ? AND messages.created_at <= ? AND messages.created_at > ? AND messages.created_at >= ? ORDER BY messages.created_at DESC, messages.id DESC LIMIT ? OFFSET ?",
+              "SELECT place_events.id, place_events.user_id, place_events.conversation_id, place_events.message_id, place_events.agent_action_id, place_events.place_name, place_events.kind, place_events.preference, place_events.occurred_at, place_events.source, place_events.metadata, place_events.created_at, place_events.updated_at, agent_actions.id AS id_1, agent_actions.user_id AS user_id_1, agent_actions.conversation_id AS conversation_id_1, agent_actions.message_id AS message_id_1, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata AS metadata_1, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at AS created_at_1, agent_actions.updated_at AS updated_at_1 FROM place_events JOIN agent_actions ON agent_actions.id = place_events.agent_action_id WHERE place_events.user_id = ? AND place_events.message_id = ? AND place_events.kind = ? AND place_events.conversation_id = ? AND agent_actions.user_id = ? AND agent_actions.message_id = ? AND agent_actions.conversation_id = ? AND agent_actions.tool_name = ? AND agent_actions.intent = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0",
+              "SELECT users.id FROM users WHERE users.id = ? AND users.deleted_at IS NULL",
+              "SELECT place_events.id, place_events.user_id, place_events.conversation_id, place_events.message_id, place_events.agent_action_id, place_events.place_name, place_events.kind, place_events.preference, place_events.occurred_at, place_events.source, place_events.metadata, place_events.created_at, place_events.updated_at FROM place_events WHERE place_events.user_id = ? AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = place_events.agent_action_id WHERE place_events.user_id = ? AND place_events.created_at <= ? AND messages.id = place_events.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (place_events.conversation_id IS NULL OR place_events.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?)))) ORDER BY place_events.created_at DESC, place_events.id DESC LIMIT ? OFFSET ?",
+              "SELECT place_events.id, place_events.user_id, place_events.conversation_id, place_events.message_id, place_events.agent_action_id, place_events.place_name, place_events.kind, place_events.preference, place_events.occurred_at, place_events.source, place_events.metadata, place_events.created_at, place_events.updated_at, messages.id AS id_1, messages.conversation_id AS conversation_id_1, messages.user_id AS user_id_1, messages.role, messages.content, messages.created_at AS created_at_1, messages.metadata AS metadata_1 FROM place_events JOIN messages ON messages.id = place_events.message_id WHERE place_events.id IN (?, ?) AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = place_events.agent_action_id WHERE place_events.user_id = ? AND place_events.created_at <= ? AND messages.id = place_events.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (place_events.conversation_id IS NULL OR place_events.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?))))",
+              "SELECT messages.id FROM messages WHERE messages.id IN (?, ?) AND NOT (NOT (EXISTS (SELECT messages_1.id FROM messages AS messages_1 JOIN conversations AS conversations_1 ON conversations_1.id = messages_1.conversation_id WHERE messages_1.id = messages.id AND messages_1.user_id = ? AND (CAST(JSON_EXTRACT(messages_1.metadata, ?) AS VARCHAR) IS NOT NULL OR CAST(JSON_EXTRACT(conversations_1.metadata, ?) AS VARCHAR) IS NOT NULL))) AND NOT (EXISTS (SELECT daily_life_event_revisions.id FROM daily_life_event_revisions JOIN daily_life_events ON daily_life_events.id = daily_life_event_revisions.daily_life_event_id JOIN agent_actions AS agent_actions_1 ON agent_actions_1.id = daily_life_event_revisions.agent_action_id AND agent_actions_1.user_id = daily_life_event_revisions.user_id WHERE daily_life_event_revisions.user_id = ? AND daily_life_events.user_id = ? AND (daily_life_events.message_id = messages.id OR agent_actions_1.message_id = messages.id)))) LIMIT ? OFFSET ?",
+              "SELECT memory_evidence.message_id, memories.id, memories.user_id, memories.supersedes_memory_id, memories.content, memories.kind, memories.importance, memories.confidence, memories.status, memories.metadata, memories.explicit_use_deny_mask, memories.effective_use_deny_mask, memories.use_policy_revision, memories.use_policy_rules, memories.deleted_at, memories.created_at, memories.updated_at FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id IN (?, ?) AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ? LIMIT ? OFFSET ?",
+              "SELECT conversations.id, conversations.user_id, conversations.title, conversations.metadata, conversations.deleted_at, conversations.created_at, conversations.updated_at FROM conversations WHERE conversations.id = ? AND conversations.deleted_at IS NULL AND CAST(JSON_EXTRACT(conversations.metadata, ?) AS VARCHAR) IS NULL"
+            ]
+          }
+        ],
+        "legacy": {
+          "as_of": "2026-11-27T02:38:53.519064Z",
+          "state_window_minutes": 120,
+          "recent_states": {},
+          "schedules": [],
+          "dream_goals": [],
+          "daily_life": [],
+          "places": [
+            {
+              "created_at": "2026-11-27T02:38:53+00:00",
+              "place_name": "도서관",
+              "kind": "context",
+              "preference": null
+            },
+            {
+              "created_at": "2026-11-27T02:38:53+00:00",
+              "place_name": "카페",
+              "kind": "preference",
+              "preference": "like"
+            }
+          ]
+        },
+        "lv4": {
+          "context": {
+            "current_utterance": "카페 갈까 도서관에 있을까?",
+            "reference_time": "2026-11-27T02:38:53.519064Z",
+            "state_context": {
+              "current_utterance": "state observations",
+              "evidence": [],
+              "as_of": "2026-11-27T02:38:53.519064Z",
+              "max_age_seconds": 7200,
+              "emotion": null,
+              "body": null,
+              "cognitive": null,
+              "behaviors": []
+            },
+            "relevant_constraints": {
+              "memories": [],
+              "schedules": [],
+              "relationships": []
+            },
+            "places": [
+              {
+                "place_name": "도서관",
+                "kind": "context",
+                "preference": null,
+                "occurred_at": null,
+                "created_at": "2026-11-27T02:38:53Z",
+                "confidence": null,
+                "relevance": 1.0
+              },
+              {
+                "place_name": "카페",
+                "kind": "preference",
+                "preference": "like",
+                "occurred_at": null,
+                "created_at": "2026-11-27T02:38:53Z",
+                "confidence": null,
+                "relevance": 1.0
+              }
+            ]
+          },
+          "diagnostics": [
+            {
+              "source": "memory",
+              "status": "not_configured",
+              "count": 0
+            },
+            {
+              "source": "emotion",
+              "status": "empty",
+              "count": 0
+            },
+            {
+              "source": "body",
+              "status": "empty",
+              "count": 0
+            },
+            {
+              "source": "cognitive",
+              "status": "empty",
+              "count": 0
+            },
+            {
+              "source": "schedule",
+              "status": "empty",
+              "count": 0
+            },
+            {
+              "source": "relationship",
+              "status": "skipped",
+              "count": 0
+            },
+            {
+              "source": "place",
+              "status": "loaded",
+              "count": 2
+            }
+          ],
+          "bridge_status": "PARTIAL"
+        }
+      },
+      "milliseconds": 341.797
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 4,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "semantic_classification": "Synthetic routing replay only; live Orchestrator NLP is NOT_RUN"
+}
