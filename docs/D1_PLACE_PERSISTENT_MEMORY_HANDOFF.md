@@ -1,5 +1,9 @@
 # D-1 Persistent Place Memory: Partial Local Checkpoint
 
+This is the retained Phase4 checkpoint. For the subsequent bounded suggestion
+and read-cost work, see [Phase5 handoff](D1_PLACE_PERSONALIZATION_EFFICIENCY_HANDOFF.md).
+Original PN01 remains FAIL; the follow-up records new meaning contracts separately.
+
 Product: `c4298ac1194e97c6bc88299e966c8fc109c0a952`.
 Parent handoff: `66f4f25065bbe935deaa8b85392fd11d78311c79`.
 Worktree: `C:\Users\qmzx3\noie-worktrees\d1-place-experience-20261127`.

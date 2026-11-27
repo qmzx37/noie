@@ -1,0 +1,1022 @@
+{
+  "schema": "noie-place-personalization-efficiency-v5-1",
+  "date": "2026-11-27 Asia/Seoul",
+  "git": {
+    "base": "2daf9c1b73272a756065f336ab9aa1f5511f032b",
+    "prior_product": "c4298ac1194e97c6bc88299e966c8fc109c0a952",
+    "product": "1df6eb67962c6d07ee3049136ddbb6c8d1f734e4",
+    "branch": "dev/noie-d1-place-experience-20261127",
+    "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d1-place-experience-20261127"
+  },
+  "decision": {
+    "bounded_backend": "PASS within synthetic RAM/ASGI scope",
+    "Place": "PARTIAL",
+    "original_PN01": "FAIL preserved; free-text candidate is still deferred",
+    "new_NS01_NS02": "PASS concrete meaning; not original string assertion",
+    "mobile_place_approval": "HOLD missing scoped Place review DTO/client connection",
+    "actual_model": "NOT_RUN common integration",
+    "online_PostgreSQL_migration": "NOT_RUN/HOLD no verified isolated instance",
+    "independent_PostgreSQL_concurrency": "HOLD",
+    "Safe_Mode_adoption": "HOLD",
+    "Behavior": "HOLD",
+    "Release": "BLOCKED"
+  },
+  "contract_results": [
+    {
+      "id": "NS01",
+      "status": "PASS",
+      "contract": "Corrected Identity: concrete attributed purpose-specific suggestion, Recommendation stored once, exact sealed replay and allowed display.",
+      "notes": [
+        {
+          "original_PN01_string": "FAIL preserved in original file",
+          "new_meaning": "corrected identity + purpose + attributed preference + uncertainty + no execution",
+          "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"를 참고한 후보예요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요."
+        }
+      ]
+    },
+    {
+      "id": "QC01",
+      "status": "PASS",
+      "contract": "Same-Identity detail/list SQL scaling; whole DB fingerprint unchanged, DML0.",
+      "notes": [
+        {
+          "scope": "same-identity linked detail + list",
+          "records": 1,
+          "SQL": 47,
+          "DML": 0
+        },
+        {
+          "scope": "same-identity linked detail + list",
+          "records": 3,
+          "SQL": 75,
+          "DML": 0
+        },
+        {
+          "scope": "same-identity linked detail + list",
+          "records": 5,
+          "SQL": 103,
+          "DML": 0
+        }
+      ]
+    },
+    {
+      "id": "NS02",
+      "status": "PASS",
+      "contract": "Actual /chat report -> explicit links -> wrong visit link corrected -> explicit preference and negative experience quoted in concrete conditional venue candidate.",
+      "notes": [
+        {
+          "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+          "preference": "062630a3-1aae-457a-9eb1-14109476ffe7",
+          "experience": "70a53029-2ce9-4020-bf5a-775ca8f9bd38",
+          "correct_identity": "85ae0c88-86c0-41ef-afc4-4f3bb2ec79f0",
+          "meaning": "concrete conditional revisit candidate, attributed preference and discomfort reason, no current venue facts"
+        }
+      ]
+    },
+    {
+      "id": "NB01",
+      "status": "PASS",
+      "contract": "Unrelated current purpose refuses selected preference.",
+      "notes": [
+        {
+          "rejected": "unrelated",
+          "response": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+        }
+      ]
+    },
+    {
+      "id": "NB02",
+      "status": "PASS",
+      "contract": "Current explicit negative preference overrides historic like.",
+      "notes": [
+        {
+          "rejected": "denied",
+          "response": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+        }
+      ]
+    },
+    {
+      "id": "NB03",
+      "status": "PASS",
+      "contract": "Withdrawn preference cannot authorize suggestion.",
+      "notes": [
+        {
+          "rejected": "withdraw",
+          "response": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+        }
+      ]
+    },
+    {
+      "id": "NB04",
+      "status": "PASS",
+      "contract": "Equal display names on different Identity IDs cannot mix reports.",
+      "notes": [
+        {
+          "rejected": "same_name",
+          "response": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+        }
+      ]
+    },
+    {
+      "id": "NB05",
+      "status": "PASS",
+      "contract": "Conflicting explicit preferences block concrete candidate.",
+      "notes": [
+        {
+          "rejected": "conflict",
+          "response": "충돌한 근거를 확인한 뒤 기존 후보를 다시 비교해볼까요?"
+        }
+      ]
+    },
+    {
+      "id": "NC01",
+      "status": "PASS",
+      "contract": "Withdrawn experience invalidates old replay (409), detail (404), display (restricted/null); new request excludes old quote.",
+      "notes": []
+    },
+    {
+      "id": "NR01",
+      "status": "PASS",
+      "contract": "Recommendation precommit failure: 503, no Recommendation; ordinary duplicate retry409, no silent rerun.",
+      "notes": []
+    },
+    {
+      "id": "NR02",
+      "status": "PASS",
+      "contract": "Recommendation persisted then assistant failure403; explicit Recovery200 reuses same Recommendation and Action; exact replay, one assistant.",
+      "notes": []
+    },
+    {
+      "id": "NR03",
+      "status": "PASS",
+      "contract": "HTTP response lost after final commit: sealed replay200, one Recommendation and request-bound assistant, no model reexecution.",
+      "notes": []
+    },
+    {
+      "id": "NX01",
+      "status": "PASS",
+      "contract": "Extra claimed effects/hours/Identity/public-text fields rejected by strict model schema.",
+      "notes": []
+    },
+    {
+      "id": "NS03",
+      "status": "PASS",
+      "contract": "Existing adapter's structured schema and one Fake SDK response; not a real model.",
+      "notes": []
+    },
+    {
+      "id": "NX02",
+      "status": "PASS",
+      "contract": "Injected Fake SDK external-hours payload rejected before concrete publication/storage.",
+      "notes": []
+    },
+    {
+      "id": "NB06",
+      "status": "PASS",
+      "contract": "Recommendation-restricted evidence excluded.",
+      "notes": []
+    },
+    {
+      "id": "QC02",
+      "status": "PASS",
+      "contract": "Next read scopes observe alias, revision and original-source changes.",
+      "notes": []
+    },
+    {
+      "id": "NC02",
+      "status": "PASS",
+      "contract": "Message changes inside synthetic model callback: 403, no Recommendation.",
+      "notes": []
+    },
+    {
+      "id": "NX03",
+      "status": "PASS",
+      "contract": "Other-owner SourceBinding refused.",
+      "notes": []
+    },
+    {
+      "id": "QC03",
+      "status": "PASS",
+      "contract": "Distinct-Identity current-source uncached control vs scoped projection; exact DTO and DB equivalence, DML0.",
+      "notes": [
+        {
+          "scope": "distinct identities, identical data/DTO, read-scope disabled control vs enabled",
+          "records": 1,
+          "baseline_SQL": 109,
+          "optimized_SQL": 47,
+          "DML": 0
+        },
+        {
+          "scope": "distinct identities, identical data/DTO, read-scope disabled control vs enabled",
+          "records": 3,
+          "baseline_SQL": 215,
+          "optimized_SQL": 87,
+          "DML": 0
+        },
+        {
+          "scope": "distinct identities, identical data/DTO, read-scope disabled control vs enabled",
+          "records": 5,
+          "baseline_SQL": 321,
+          "optimized_SQL": 127,
+          "DML": 0
+        }
+      ]
+    },
+    {
+      "id": "SQ01",
+      "status": "PASS",
+      "contract": "Previously adopted server-owned Place clarification remains a question and exact replay, no Recommendation.",
+      "notes": []
+    },
+    {
+      "id": "NC03",
+      "status": "PASS",
+      "contract": "Original Message changes after save: stale replay/detail rejected.",
+      "notes": []
+    },
+    {
+      "id": "NC04",
+      "status": "PASS",
+      "contract": "Identity relink after save: stale replay/detail rejected.",
+      "notes": []
+    },
+    {
+      "id": "NR04",
+      "status": "PASS",
+      "contract": "Original proof changed at preinsert hook:503 and no Recommendation.",
+      "notes": []
+    }
+  ],
+  "runs": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-v5-final-20261127-2\\EVIDENCE.json",
+      "sha256": "1843c40fabe886ca5b358bd7647c37374d9063a8b207e1394688ce705e8358d8",
+      "results": [
+        {
+          "id": "NS01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "QC01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NS02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NB01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NB02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NB03",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NB04",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NB05",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NC01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NR01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NR02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NR03",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NX01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NS03",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NX02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NB06",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "QC02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NC02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NX03",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "QC03",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "SQ01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NC03",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NC04",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NR04",
+          "status": "PASS",
+          "error": null
+        }
+      ],
+      "selected_notes": [
+        {
+          "id": "NS01",
+          "notes": [
+            {
+              "original_PN01_string": "FAIL preserved in original file",
+              "new_meaning": "corrected identity + purpose + attributed preference + uncertainty + no execution",
+              "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"를 참고한 후보예요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요."
+            }
+          ]
+        },
+        {
+          "id": "QC01",
+          "notes": [
+            {
+              "scope": "same-identity linked detail + list",
+              "records": 1,
+              "SQL": 47,
+              "DML": 0
+            },
+            {
+              "scope": "same-identity linked detail + list",
+              "records": 3,
+              "SQL": 75,
+              "DML": 0
+            },
+            {
+              "scope": "same-identity linked detail + list",
+              "records": 5,
+              "SQL": 103,
+              "DML": 0
+            }
+          ]
+        },
+        {
+          "id": "NS02",
+          "notes": [
+            {
+              "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+              "preference": "062630a3-1aae-457a-9eb1-14109476ffe7",
+              "experience": "70a53029-2ce9-4020-bf5a-775ca8f9bd38",
+              "correct_identity": "85ae0c88-86c0-41ef-afc4-4f3bb2ec79f0",
+              "meaning": "concrete conditional revisit candidate, attributed preference and discomfort reason, no current venue facts"
+            }
+          ]
+        },
+        {
+          "id": "NB01",
+          "notes": [
+            {
+              "rejected": "unrelated",
+              "response": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+            }
+          ]
+        },
+        {
+          "id": "NB02",
+          "notes": [
+            {
+              "rejected": "denied",
+              "response": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+            }
+          ]
+        },
+        {
+          "id": "NB03",
+          "notes": [
+            {
+              "rejected": "withdraw",
+              "response": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+            }
+          ]
+        },
+        {
+          "id": "NB04",
+          "notes": [
+            {
+              "rejected": "same_name",
+              "response": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+            }
+          ]
+        },
+        {
+          "id": "NB05",
+          "notes": [
+            {
+              "rejected": "conflict",
+              "response": "충돌한 근거를 확인한 뒤 기존 후보를 다시 비교해볼까요?"
+            }
+          ]
+        },
+        {
+          "id": "QC03",
+          "notes": [
+            {
+              "scope": "distinct identities, identical data/DTO, read-scope disabled control vs enabled",
+              "records": 1,
+              "baseline_SQL": 109,
+              "optimized_SQL": 47,
+              "DML": 0
+            },
+            {
+              "scope": "distinct identities, identical data/DTO, read-scope disabled control vs enabled",
+              "records": 3,
+              "baseline_SQL": 215,
+              "optimized_SQL": 87,
+              "DML": 0
+            },
+            {
+              "scope": "distinct identities, identical data/DTO, read-scope disabled control vs enabled",
+              "records": 5,
+              "baseline_SQL": 321,
+              "optimized_SQL": 127,
+              "DML": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-v5-last-20261127-1\\EVIDENCE.json",
+      "sha256": "13a193e64efb3cb004341a2a7e6fe8f6fe32ead33424a6ce078350d4158904c8",
+      "results": [
+        {
+          "id": "NC04",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NR04",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "QC02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NS02",
+          "status": "PASS",
+          "error": null
+        }
+      ],
+      "selected_notes": [
+        {
+          "id": "NS02",
+          "notes": [
+            {
+              "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 과거 경험의 불편 사항도 고려해 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+              "preference": "a302b3cf-2385-43e6-91ed-1a1596907994",
+              "experience": "f8f740ae-dca1-4c8d-b622-248c9586447e",
+              "correct_identity": "d616444e-a15e-4e40-ac1c-9f7014d9dcf0",
+              "meaning": "concrete conditional revisit candidate, attributed preference and discomfort reason, no current venue facts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-v5-restore-20261127-1\\EVIDENCE.json",
+      "sha256": "3df80142b2e37ff4825109e3e53996ccc0fbfa62afa48f67eda887b8861eb0c6",
+      "results": [
+        {
+          "id": "NS01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NC01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NR02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NR03",
+          "status": "PASS",
+          "error": null
+        }
+      ],
+      "selected_notes": [
+        {
+          "id": "NS01",
+          "notes": [
+            {
+              "original_PN01_string": "FAIL preserved in original file",
+              "new_meaning": "corrected identity + purpose + attributed preference + uncertainty + no execution",
+              "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"를 참고한 후보예요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-v5-final-scoped-20261127-1\\EVIDENCE.json",
+      "sha256": "2da2b41e57cda907d93b9e7607ff7e9d8651f16a7f178666f7e9de26d89cc46a",
+      "results": [
+        {
+          "id": "NS01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NS02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NC01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NR02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NR03",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "QC03",
+          "status": "PASS",
+          "error": null
+        }
+      ],
+      "selected_notes": [
+        {
+          "id": "NS01",
+          "notes": [
+            {
+              "original_PN01_string": "FAIL preserved in original file",
+              "new_meaning": "corrected identity + purpose + attributed preference + uncertainty + no execution",
+              "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"를 참고한 후보예요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요."
+            }
+          ]
+        },
+        {
+          "id": "NS02",
+          "notes": [
+            {
+              "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+              "preference": "fd4e611c-f852-4a97-b0a8-8004e803640e",
+              "experience": "571a0103-5076-40b6-9944-3d20e3fa21af",
+              "correct_identity": "d100fa97-10fc-43c2-a725-7f36b3bc40c2",
+              "meaning": "concrete conditional revisit candidate, attributed preference and discomfort reason, no current venue facts"
+            }
+          ]
+        },
+        {
+          "id": "QC03",
+          "notes": [
+            {
+              "scope": "distinct identities, identical data/DTO, read-scope disabled control vs enabled",
+              "records": 1,
+              "baseline_SQL": 109,
+              "optimized_SQL": 47,
+              "DML": 0
+            },
+            {
+              "scope": "distinct identities, identical data/DTO, read-scope disabled control vs enabled",
+              "records": 3,
+              "baseline_SQL": 215,
+              "optimized_SQL": 87,
+              "DML": 0
+            },
+            {
+              "scope": "distinct identities, identical data/DTO, read-scope disabled control vs enabled",
+              "records": 5,
+              "baseline_SQL": 321,
+              "optimized_SQL": 127,
+              "DML": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-v5-final-scope-guard-20261127-1\\EVIDENCE.json",
+      "sha256": "c78cc80be53b46bb7cbcce820b19b3aa1c5801bd0c60c68ccad48dafb5e740ee",
+      "results": [
+        {
+          "id": "NS02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "QC02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "NR02",
+          "status": "PASS",
+          "error": null
+        }
+      ],
+      "selected_notes": [
+        {
+          "id": "NS02",
+          "notes": [
+            {
+              "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+              "preference": "ba8f10ef-9435-478a-b40a-88b39dfdf6c8",
+              "experience": "73d5187d-e48b-4822-b0d5-113b1d69e81c",
+              "correct_identity": "c5c6995a-88b9-4607-b707-ded982b0dc23",
+              "meaning": "concrete conditional revisit candidate, attributed preference and discomfort reason, no current venue facts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-v5-regression-persistent-20261127-1\\EVIDENCE.json",
+      "sha256": "fc35aa92b90292925b31b8e220655cf80a765da99fef1ab2bebae2acb95177ff",
+      "results": [
+        {
+          "id": "PF04",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PC02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PS04",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "OR02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PN01",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-experience-20261127\\backend\\evals\\place_memory_tests.py\", line 707, in run\n    c.setUp();cases[key](c)\n              ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-experience-20261127\\backend\\evals\\place_memory_tests.py\", line 696, in personalized\n    c.assertIn(proposal,response['reply'])\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1192, in assertIn\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: 'Atlas 별관에서 독서해 보는 것을 제안해요.' not found in '추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.'\n"
+        }
+      ],
+      "selected_notes": []
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-v5-regression-question-20261127-1\\EVIDENCE.json",
+      "sha256": "5b982bfb38e2f4578263d14112b03450d6df56e1f4229d2008c717bf5e0720cf",
+      "results": [
+        {
+          "id": "S01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "S02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "S09",
+          "status": "PASS",
+          "error": null
+        }
+      ],
+      "selected_notes": []
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-query-v5-before-20261127-1\\EVIDENCE.json",
+      "sha256": "a2d6bef729ba6a93c300317e6653ed9fb3362748e75746c01b31ee683cf06415",
+      "results": [
+        {
+          "id": "QC01",
+          "status": "PASS",
+          "error": null
+        }
+      ],
+      "selected_notes": [
+        {
+          "id": "QC01",
+          "notes": [
+            {
+              "scope": "same-identity linked detail + list",
+              "records": 1,
+              "SQL": 109,
+              "DML": 0
+            },
+            {
+              "scope": "same-identity linked detail + list",
+              "records": 3,
+              "SQL": 301,
+              "DML": 0
+            },
+            {
+              "scope": "same-identity linked detail + list",
+              "records": 5,
+              "SQL": 581,
+              "DML": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extra_guard_run": {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-v5-regression-short-20261127-1\\summary.json",
+    "sha256": "23610384190f6da1cb28d7a63e9e6f68dd75c26757c1cf8d484301da7bd648ce",
+    "results": [
+      {
+        "id": "test_BR04_pending_never_published_as_completed",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "test_BR05_failed_never_published_as_completed",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "test_BR06_unknown_never_published_as_completed",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "test_BR07_domain_success_finalize_failure_is_not_global_success",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "test_BR08_partial_pipeline_is_deferred_not_whole_success",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "test_BR10_restricted_source_after_generation_is_not_published",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "test_BR11_restricted_completed_cache_is_not_reexposed",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "test_BR12_other_user_cannot_reuse_response",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "test_BR13_changed_receipt_before_publication_is_rejected",
+        "status": "PASS",
+        "errors": []
+      },
+      {
+        "id": "test_BR14_changed_source_before_publication_is_rejected",
+        "status": "PASS",
+        "errors": []
+      }
+    ]
+  },
+  "counting": {
+    "new_unique_contracts": 24,
+    "new_pass": 24,
+    "new_fail": 0,
+    "full_new_suite": "24 PASS in one execution; later narrow subsets after final boundary guards are separate repeat confirmations, not additional unique contracts",
+    "direct_old_persistent_regression": "4 PASS; original PN01 FAIL separately",
+    "old_question_regression": "3 PASS",
+    "additional_old_guard_regression": "10 PASS; PV01 was passed as a group name, not case selector; unrecognized group ran default Guard set",
+    "short_suggestion": "PC02 in the 4 old persistent regressions; not an extra new PASS",
+    "do_not_sum_repeated_runs": true
+  },
+  "sql": {
+    "workload": "one owned detail GET plus list GET after explicit API report/link setup; setup not included",
+    "same_identity_records": [
+      1,
+      3,
+      5
+    ],
+    "historical_before": [
+      109,
+      301,
+      581
+    ],
+    "final": [
+      47,
+      75,
+      103
+    ],
+    "distinct_identity_records": [
+      1,
+      3,
+      5
+    ],
+    "current_source_scope_disabled_control": [
+      109,
+      215,
+      321
+    ],
+    "current_source_scope_enabled": [
+      47,
+      87,
+      127
+    ],
+    "DML": 0,
+    "DTO_equal_in_current_source_control": true,
+    "db_fingerprint_unchanged": true,
+    "limits": "One sample/count/shape. No production latency improvement claimed. General SQL3/cache13 fixtures not rerun or relabelled. New /chat paths have mandatory proof checks; their full cost is not inferred from these read measurements."
+  },
+  "source_manifest": [
+    {
+      "path": "backend/agent/chat_recommendation_binding.py",
+      "sha256": "ee97dc80ed0bcfeb83bf032973aaa0a9145b639aefaf9a8470daee27cec6c0cf",
+      "working_blob": "04b8a34bb354b9f8ab86f2e17829d00d2f1b5bfe",
+      "committed_blob": "04b8a34bb354b9f8ab86f2e17829d00d2f1b5bfe",
+      "match": true
+    },
+    {
+      "path": "backend/agent/lv4/read_providers.py",
+      "sha256": "5d2f49bec5bc8c9a1c432bafcfdc1cfc294fe4f31a79a8b10ba6544d87534c1a",
+      "working_blob": "e38e097e1876e0b7bcbdc4fd1b5a79e3f54b1e36",
+      "committed_blob": "e38e097e1876e0b7bcbdc4fd1b5a79e3f54b1e36",
+      "match": true
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_adapter.py",
+      "sha256": "5514bfbee23f420906b1016f20001edf815f56b730f1cfd151a1b163aaf63c9a",
+      "working_blob": "7ad980a026d4b8f7529a3455f7bf8b07a4a2590e",
+      "committed_blob": "7ad980a026d4b8f7529a3455f7bf8b07a4a2590e",
+      "match": true
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_specialist.py",
+      "sha256": "da60d809d9409d7f52bba1c29478305432065c4b93ff7ac29aaa52295ee5fc23",
+      "working_blob": "8fc3a66473c7318dbf3d6d59bc664db3acbcf053",
+      "committed_blob": "8fc3a66473c7318dbf3d6d59bc664db3acbcf053",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_event_router.py",
+      "sha256": "688dcdef77e8369eb2426f26be0bab5283ce006d6e2d845f29f9d5c0278beb33",
+      "working_blob": "9dfeac75b8419b463af1f7ae9fb1994761f14363",
+      "committed_blob": "9dfeac75b8419b463af1f7ae9fb1994761f14363",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_experience_service.py",
+      "sha256": "f901eeab8a5ad8283b0aa2ee74c7f1118ba96a89f340a7ad6e9abcab2c41af4f",
+      "working_blob": "7e4dd853d80f0cbaff3ab4d0604694744634bef2",
+      "committed_blob": "7e4dd853d80f0cbaff3ab4d0604694744634bef2",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_identity_read.py",
+      "sha256": "58b3c919c78e53dfe8e251dd904a7a7c5cc6574ef3cac2c9497772f44ab6615c",
+      "working_blob": "497d72b1c5b52ba35488d1e8493984c5c6d99ec9",
+      "committed_blob": "497d72b1c5b52ba35488d1e8493984c5c6d99ec9",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_memory_service.py",
+      "sha256": "2cadd79090079599028dce1b538162aee6aaafd1a34475feb81676f22643939e",
+      "working_blob": "301a40b797552411eff398dc647b6ac47697abc2",
+      "committed_blob": "301a40b797552411eff398dc647b6ac47697abc2",
+      "match": true
+    },
+    {
+      "path": "backend/agent/suggest_recommendation_executor.py",
+      "sha256": "6fa292a60e95d0cec6d15d5f106eefd6e942be9b066830abf17aa6c0a81f1c6d",
+      "working_blob": "62f81c25e45168a7f1c93e534b365b820e44afef",
+      "committed_blob": "62f81c25e45168a7f1c93e534b365b820e44afef",
+      "match": true
+    },
+    {
+      "path": "backend/chat_persistence_service.py",
+      "sha256": "a79af871ccc6f852001fac4484df8b567e0ff5b3590eb5710f4dca5d21b91387",
+      "working_blob": "182870128ebfda2cf0611dc378733803d76786ff",
+      "committed_blob": "182870128ebfda2cf0611dc378733803d76786ff",
+      "match": true
+    },
+    {
+      "path": "backend/lv4_production_service.py",
+      "sha256": "6b4d6aa38ec1ce912eff0e6aceef8c137e6bf373253fda79334f97a5cab427c4",
+      "working_blob": "93c8b5d83c10c2fc60867f45d89281e4afa34da7",
+      "committed_blob": "93c8b5d83c10c2fc60867f45d89281e4afa34da7",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_read_scope.py",
+      "sha256": "a7b8516aacf0d03151457321bd9c95f2ef1baddc3e91a7f7d98f229edb6a25dd",
+      "working_blob": "272d3c21ce930c22014ede27c002483704f31866",
+      "committed_blob": "272d3c21ce930c22014ede27c002483704f31866",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_suggestion.py",
+      "sha256": "644ba72995e0544716e8ca5d7f01b62e61cd4b0f24583f976ae1dcf54d9df1d7",
+      "working_blob": "903810e134eb3efd5f6c6925c90fb8294fea20e1",
+      "committed_blob": "903810e134eb3efd5f6c6925c90fb8294fea20e1",
+      "match": true
+    },
+    {
+      "path": "backend/evals/place_suggestion_tests.py",
+      "sha256": "f0e6297fa466a8f338c87d0189ec3c6f20af2acca40e7292cb88ccd1814f71af",
+      "working_blob": "4cfafeb38e5a0fa74e790686b2ba47021dca47cb",
+      "committed_blob": "4cfafeb38e5a0fa74e790686b2ba47021dca47cb",
+      "match": true
+    }
+  ],
+  "verification": {
+    "AST": "14 Python files PASS",
+    "diff_check": "working and staged PASS",
+    "mobile_source_changes": 0,
+    "migrations_changed": 0,
+    "new_LLM_calls": 0,
+    "real_network_model_or_production_calls": 0,
+    "actual_browser": "NOT_RUN",
+    "iPhone": "NOT_RUN"
+  },
+  "limitations": [
+    "Only place-suggestion-v1 with reading/study/rest, a positive explicit nonpast preference and up to two supplied same-Identity visit experiences; no free text plan or external facts.",
+    "Purpose relevance is bounded to existing place_question helper and an explicit matching purpose word, not an arbitrary-language purpose/negation interpreter. Complex or implicit purpose support is not established.",
+    "Current direct preference and conflicting supplied reports reject the candidate. Source universe remains existing authorized/relevant bounded 25-report provider, not exhaustive lifetime memory.",
+    "Conditional revisit candidate preserves quoted preference and discomfort reason. It is not proof of objective suitability, optimal ranking, current crowding, available alternatives or model understanding.",
+    "No new execution authority: proposal_view execution_authority=none. Recommendation save Action/Receipt is not a visit/reservation/Daily/Goal effect.",
+    "Backend approval API seed flows are real; the app does not yet expose a Place review DTO/card. Existing Daily/Schedule review shapes cannot be reused as Place authorization.",
+    "Clean read-scope cache lives only inside one synchronous projection/verification transaction and is reset between model, storage and replay boundaries. Cross-connection PostgreSQL safety remains unproven.",
+    "Original E02/S08/PN01 failures, rejected parser examples, C model3 NOT_RUN, D1 original N01 pre-classification FAIL and model13 NOT_RUN remain unchanged."
+  ],
+  "intermediate_failures": {
+    "preserved": true,
+    "folders_prefix": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-suggestion-v5-",
+    "notes": [
+      "Missing review dependencies caused initial access denial; fixed by distinct server-reviewed supplied-source dependencies, not falsifying MODEL_REPORTED_USED.",
+      "Dirty receipt/assistant ORM sessions blocked clean verification; bounded in-transaction flushes retain rollback and do not commit early.",
+      "A run6 SQLite InterfaceError/bind error was not conclusively diagnosed; preserved, not labelled model misclassification.",
+      "Runner case-dictionary KeyErrors and same-name fixture accidentally creating a legitimate preference were fixture errors, preserved separately.",
+      "NR02 initial503 expectation corrected to actual existing403 assistant writer failure contract; original product assertions untouched."
+    ]
+  },
+  "next_priority": "Implement a minimal server-issued Place review DTO plus scoped adapter in the existing chat approval surface, binding original/request/event/Identity/snapshot and account/session; no separate management screen.",
+  "safety": "No operating connection/Migration/push/merge/deploy. D2/D3 paused; A-C and earlier D checkpoints/evidence retained."
+}
