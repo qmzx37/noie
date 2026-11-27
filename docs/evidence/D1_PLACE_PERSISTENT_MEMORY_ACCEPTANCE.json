@@ -1,0 +1,383 @@
+{
+  "product_commit": "c4298ac1194e97c6bc88299e966c8fc109c0a952",
+  "source_check": {"files":26,"committed_working_blobs_equal":true,"AST":"PASS","diff_check":"PASS","mobile_changes":0},
+  "final_source_followups": ["PR02/PR04/PS04 after denied-source normalization: 3 PASS", "OR01/OR02 after independent Place admission transactions: 2 PASS", "Trailing empty test-file line removed after execution: nonsemantic only"],
+  "baseline": "66f4f25065bbe935deaa8b85392fd11d78311c79",
+  "branch": "dev/noie-d1-place-experience-20261127",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d1-place-experience-20261127",
+  "scope": "D-1 phase 4 persistent Place memory; synthetic routing, actual RAM/ASGI APIs; not model understanding",
+  "verdict": "PARTIAL",
+  "new_contracts": [
+    {
+      "id": "PL01",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PL02",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PL03",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PR01",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PS01",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PF01",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PO01",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PF02",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PF03",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PR02",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-2\\EVIDENCE.json",
+      "evidence_sha256": "d1027ce7577ea4a62fcd3ae183b750c8960d7ee32a36a5afa49fe2c4ec48ffd5"
+    },
+    {
+      "id": "PC01",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PD01",
+      "status": "PASS",
+      "error": null,
+      "notes": [
+        {
+          "database": "FK-enabled SQLite RAM",
+          "cross_owner_rejected": true,
+          "nonplace_rejected": true
+        }
+      ],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PM01",
+      "status": "PASS",
+      "error": null,
+      "notes": [
+        {
+          "migration": "0033 parent metadata -> 0034 -> empty-history downgrade -> 0034",
+          "database": "disposable SQLite RAM, parent table rebuild with FK check",
+          "existing_place_event_preserved": true,
+          "populated_downgrade_refused": true,
+          "postgresql": "NOT_RUN"
+        }
+      ],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PS02",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PR03",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PS03",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PL04",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PS04",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-2\\EVIDENCE.json",
+      "evidence_sha256": "d1027ce7577ea4a62fcd3ae183b750c8960d7ee32a36a5afa49fe2c4ec48ffd5"
+    },
+    {
+      "id": "PD02",
+      "status": "PASS",
+      "error": null,
+      "notes": [
+        {
+          "scope": "linked detail + listing",
+          "SQL": 109,
+          "baseline_raw_get_SQL": 1,
+          "comparison_limit": "raw owner lookup is not equivalent to effective projection + list; no speed claim",
+          "DML": 0,
+          "whole_db_unchanged": true
+        }
+      ],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PN01",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-experience-20261127\\backend\\evals\\place_memory_tests.py\", line 694, in run\n    c.setUp();cases[key](c)\n              ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d1-place-experience-20261127\\backend\\evals\\place_memory_tests.py\", line 683, in personalized\n    c.assertIn(proposal,response['reply'])\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1192, in assertIn\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: 'Atlas 별관에서 독서해 보는 것을 제안해요.' not found in '추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.'\n",
+      "notes": [
+        {
+          "proposed": "Atlas 별관에서 독서해 보는 것을 제안해요.",
+          "received": [
+            {
+              "place_name": "Atlas",
+              "kind": "preference",
+              "preference": "like",
+              "created_at": "2026-11-27T07:40:56Z",
+              "report": {
+                "quote": "나는 독서할 때 Atlas를 좋아해.",
+                "purpose": "독서",
+                "scope": "current",
+                "basis": "USER_REPORTED",
+                "kind": "preference"
+              },
+              "confirmed_place_label": "Atlas 별관"
+            },
+            {
+              "place_name": "Atlas",
+              "kind": "preference",
+              "preference": "like",
+              "created_at": "2026-11-27T07:40:55Z",
+              "report": {
+                "quote": "나는 독서할 때 Atlas를 좋아해.",
+                "purpose": "독서",
+                "scope": "current",
+                "basis": "USER_REPORTED",
+                "kind": "preference"
+              },
+              "confirmed_place_label": "Atlas 별관"
+            }
+          ],
+          "actual_reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+          "expectation": "Concrete corrected-identity suggestion, not fallback or a confirmation question",
+          "actual_model": "NOT_RUN"
+        }
+      ],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PF04",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PR04",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-2\\EVIDENCE.json",
+      "evidence_sha256": "d1027ce7577ea4a62fcd3ae183b750c8960d7ee32a36a5afa49fe2c4ec48ffd5"
+    },
+    {
+      "id": "PC02",
+      "status": "PASS",
+      "error": null,
+      "notes": [
+        {
+          "dependent_request": "c7d955e1-5dd8-4e88-a149-c1ed9200210c",
+          "recommendation": "ae26c686-ada0-48cb-a231-a802f2746b61",
+          "stale_cache": 409,
+          "stale_detail": 404
+        }
+      ],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "OR01",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-3\\EVIDENCE.json",
+      "evidence_sha256": "150c30d307ee71797e123a269f3a97866e0081ad9d06a4bce5553e4893433072"
+    },
+    {
+      "id": "PO02",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PM02",
+      "status": "PASS",
+      "error": null,
+      "notes": [
+        {
+          "scope": "PostgreSQL offline DDL compilation ONLY, no connection",
+          "sql_sha256": "c61b480b102d47c90d0a391006d69bc85dcd07c39ea9f6e3a338e3920c3f5e39",
+          "sql": "ALTER TABLE place_events ADD CONSTRAINT uq_place_events_owner_id UNIQUE (user_id, id);\n\nALTER TABLE object_identities ADD CONSTRAINT uq_object_identities_owner_kind UNIQUE (user_id, id, kind);\n\nCREATE TABLE place_event_identity_links (\n    id UUID NOT NULL, \n    user_id UUID NOT NULL, \n    place_event_id UUID NOT NULL, \n    agent_action_id UUID NOT NULL, \n    revision INTEGER NOT NULL, \n    previous_id UUID, \n    previous_revision INTEGER NOT NULL, \n    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, \n    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, \n    identity_id UUID NOT NULL, \n    identity_kind VARCHAR(20) NOT NULL, \n    status VARCHAR(16) NOT NULL, \n    basis VARCHAR(20) NOT NULL, \n    PRIMARY KEY (id), \n    CONSTRAINT fk_peil_event FOREIGN KEY(user_id, place_event_id) REFERENCES place_events (user_id, id) ON DELETE RESTRICT, \n    CONSTRAINT fk_peil_action FOREIGN KEY(user_id, agent_action_id) REFERENCES agent_actions (user_id, id) ON DELETE RESTRICT, \n    CONSTRAINT uq_peil_action UNIQUE (agent_action_id), \n    CONSTRAINT uq_peil_revision UNIQUE (place_event_id, revision), \n    CONSTRAINT uq_peil_parent UNIQUE (user_id, place_event_id, id, revision), \n    CONSTRAINT fk_peil_parent FOREIGN KEY(user_id, place_event_id, previous_id, previous_revision) REFERENCES place_event_identity_links (user_id, place_event_id, id, revision) ON DELETE RESTRICT, \n    CONSTRAINT uq_peil_successor UNIQUE (previous_id), \n    CONSTRAINT ck_peil_chain CHECK (revision = previous_revision + 1 AND ((revision = 1 AND previous_id IS NULL) OR (revision > 1 AND previous_id IS NOT NULL))), \n    CONSTRAINT fk_peil_identity FOREIGN KEY(user_id, identity_id, identity_kind) REFERENCES object_identities (user_id, id, kind) ON DELETE RESTRICT, \n    CONSTRAINT ck_peil_kind_basis CHECK (identity_kind = 'place' AND basis = 'user_confirmed'), \n    CONSTRAINT ck_peil_status CHECK (status IN ('active','superseded'))\n);\n\nCREATE INDEX ix_peil_head ON place_event_identity_links (user_id, place_event_id, revision);\n\nCREATE UNIQUE INDEX uq_peil_current ON place_event_identity_links (place_event_id) WHERE status = 'active';\n\nCREATE TABLE place_report_revisions (\n    id UUID NOT NULL, \n    user_id UUID NOT NULL, \n    place_event_id UUID NOT NULL, \n    agent_action_id UUID NOT NULL, \n    revision INTEGER NOT NULL, \n    previous_id UUID, \n    previous_revision INTEGER NOT NULL, \n    created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, \n    updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, \n    operation VARCHAR(24) NOT NULL, \n    projection JSONB, \n    PRIMARY KEY (id), \n    CONSTRAINT fk_prr_event FOREIGN KEY(user_id, place_event_id) REFERENCES place_events (user_id, id) ON DELETE RESTRICT, \n    CONSTRAINT fk_prr_action FOREIGN KEY(user_id, agent_action_id) REFERENCES agent_actions (user_id, id) ON DELETE RESTRICT, \n    CONSTRAINT uq_prr_action UNIQUE (agent_action_id), \n    CONSTRAINT uq_prr_revision UNIQUE (place_event_id, revision), \n    CONSTRAINT uq_prr_parent UNIQUE (user_id, place_event_id, id, revision), \n    CONSTRAINT fk_prr_parent FOREIGN KEY(user_id, place_event_id, previous_id, previous_revision) REFERENCES place_report_revisions (user_id, place_event_id, id, revision) ON DELETE RESTRICT, \n    CONSTRAINT uq_prr_successor UNIQUE (previous_id), \n    CONSTRAINT ck_prr_chain CHECK (revision = previous_revision + 1 AND ((revision = 1 AND previous_id IS NULL) OR (revision > 1 AND previous_id IS NOT NULL))), \n    CONSTRAINT ck_prr_operation CHECK (operation IN ('correct_report','change_preference','withdraw')), \n    CONSTRAINT ck_prr_projection CHECK ((operation = 'withdraw' AND projection IS NULL) OR (operation != 'withdraw' AND projection IS NOT NULL))\n);\n\nCREATE INDEX ix_prr_head ON place_report_revisions (user_id, place_event_id, revision);\n\n"
+        }
+      ],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "PR05",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-1\\EVIDENCE.json",
+      "evidence_sha256": "7b10b7959a96d5a338c7d264d3cb107603f29e0a13c85f4f896dcd17a530dcb2"
+    },
+    {
+      "id": "OR02",
+      "status": "PASS",
+      "error": null,
+      "notes": [],
+      "evidence": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-final-20261127-3\\EVIDENCE.json",
+      "evidence_sha256": "150c30d307ee71797e123a269f3a97866e0081ad9d06a4bce5553e4893433072"
+    }
+  ],
+  "counts": {
+    "unique": 28,
+    "pass": 27,
+    "fail": 1
+  },
+  "regressions": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-preview-20261127-2\\EVIDENCE.json",
+      "sha256": "9b3e634d9db9b4aa823f0f85c495a34ca96088fd4f40adf979b3947d5f2e9108",
+      "results": [
+        {
+          "id": "PV03",
+          "status": "PASS",
+          "error": null,
+          "notes": []
+        },
+        {
+          "id": "PV06",
+          "status": "PASS",
+          "error": null,
+          "notes": []
+        },
+        {
+          "id": "PV11",
+          "status": "PASS",
+          "error": null,
+          "notes": []
+        },
+        {
+          "id": "PV19",
+          "status": "PASS",
+          "error": null,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d1-persistent-experience-20261127-2\\EVIDENCE.json",
+      "sha256": "b531c02c3ce2036ddd365ca8720aa970d41bdeed21629ef5a2bf58bab881c364",
+      "results": [
+        {
+          "id": "S01",
+          "status": "PASS",
+          "error": null,
+          "notes": []
+        },
+        {
+          "id": "S02",
+          "status": "PASS",
+          "error": null,
+          "notes": []
+        },
+        {
+          "id": "S09",
+          "status": "PASS",
+          "error": null,
+          "notes": []
+        }
+      ]
+    }
+  ],
+  "actual_model": "NOT_RUN (previous common endpoint/context-limit handoff unchanged)",
+  "postgresql_online_migration": "NOT_RUN",
+  "postgresql_concurrency": "HOLD",
+  "safe_mode_adoption": "HOLD",
+  "behavior": "HOLD",
+  "release": "BLOCKED",
+  "preserved": [
+    "E02 original string FAIL",
+    "S01 semantic PASS, not concrete venue recommendation PASS",
+    "S08 legacy adapter test contract mismatch",
+    "rejected Activity parser counterexamples",
+    "A-C and original D-1/D-2 worktrees and evidence"
+  ]
+}
