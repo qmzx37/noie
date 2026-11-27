@@ -8,7 +8,7 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
-from sqlalchemy import JSON, DefaultClause, MetaData, Table, Column, Integer, create_engine, event, func, insert, select, text
+from sqlalchemy import JSON, CheckConstraint, DefaultClause, MetaData, Table, Column, Integer, create_engine, event, func, insert, select, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -76,6 +76,13 @@ class AccountDeletionTests(unittest.TestCase):
         schema = MetaData()
         for original in Base.metadata.sorted_tables:
             table = original.to_metadata(schema)
+            # to_metadata drops dialect gates; preserve the existing PG/SQLite alternatives.
+            checks = {str(c.sqltext): c for c in original.constraints if isinstance(c, CheckConstraint)}
+            for copied in table.constraints:
+                if isinstance(copied, CheckConstraint):
+                    rule = getattr(checks[str(copied.sqltext)], '_ddl_if', None)
+                    if rule is not None:
+                        copied.ddl_if(dialect=rule.dialect, callable_=rule.callable_, state=rule.state)
             for column in table.columns:
                 if isinstance(column.type, JSONB):
                     column.type = JSON(); column.server_default = None

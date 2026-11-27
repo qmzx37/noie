@@ -103,9 +103,11 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
             guard_schedule_chat(db,user_id)
             status = db.scalar(select(AgentAction.status).where(AgentAction.action_id == action_id, AgentAction.user_id == user_id))
             guard_action(db, action_id, user_id, _chat_lease, write=status != "completed")
+            from agent.object_action_admission import owned_object_action_context
             action = db.scalar(
                 select(AgentAction)
-                .where(AgentAction.action_id == action_id, AgentAction.user_id == user_id)
+                .where(AgentAction.action_id == action_id, AgentAction.user_id == user_id,
+                       owned_object_action_context())
                 .with_for_update()
             )
             if action is None:
@@ -144,6 +146,12 @@ def _acquire_lease(action_id: UUID, user_id: UUID, *, _chat_capability=None, _ch
                 except ValueError:
                     raise ExecutorNotFoundError from None
 
+            from agent.object_action_admission import validate_execution
+            from fastapi import HTTPException
+            try:
+                validate_execution(db, action)
+            except (ValueError, HTTPException):
+                raise ExecutorConflictError('Object approval/source unavailable') from None
             now = datetime.now(timezone.utc)
             from agent import goal_progress_service as progress
             if progress.is_progress(action):

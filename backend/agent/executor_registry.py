@@ -130,3 +130,12 @@ register_executor("suggest_recommendation", suggest_recommendation_executor)
 from agent.record_relationship_event_executor import record_relationship_event_executor  # noqa: E402
 
 register_executor("record_relationship_event", record_relationship_event_executor)
+
+from agent.save_object_mention_executor import save_object_mention_executor
+from agent.create_object_identity_executor import create_object_identity_executor
+from agent.thing_management_executor import thing_management_executor
+from agent.thing_management_schemas import ARGUMENTS as THING_ARGUMENTS
+for _thing_tool in THING_ARGUMENTS:
+    register_executor(_thing_tool, thing_management_executor)
+register_executor('save_object_mention', save_object_mention_executor)
+register_executor('create_object_identity_from_mention', create_object_identity_executor)

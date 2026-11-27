@@ -1,0 +1,87 @@
+"""D approval hooks without replacing the C-4 Action/Receipt guards."""
+from fastapi import HTTPException
+from sqlalchemy import or_
+from agent.action_ownership import owned_action_context
+from models.agent_action import AgentAction
+from agent.object_mention_schemas import object_mention_binding, bound_object_mention_arguments
+from agent.object_mention_service import object_mentions_enabled, validate_object_plan, validate_object_source, validate_object_action
+from agent.object_identity_schemas import object_identity_binding, bound_object_identity_arguments
+from agent.object_identity_service import TOOL_NAME, validate_identity_source, validate_identity_action
+from agent.thing_management_schemas import ARGUMENTS, thing_operation_binding, bound_thing_operation_arguments
+from agent.thing_management_service import validate_thing_source, validate_thing_action, request_source_binding
+
+TOOLS = ('save_object_mention', TOOL_NAME, *ARGUMENTS)
+
+
+def owned_object_action_context():
+    """Keep other Tools unchanged; hide Object Actions with unavailable parents."""
+    return or_(AgentAction.tool_name.is_(None), AgentAction.tool_name.not_in(TOOLS),
+               owned_action_context())
+
+
+def bind_plan(db, data, plan, values):
+    if plan.tool_name not in TOOLS:
+        return
+    validate_object_plan(plan)
+    if not object_mentions_enabled():
+        raise ValueError('Object mentions disabled')
+    if plan.tool_name == 'save_object_mention':
+        values['metadata']['object_mention_binding'] = object_mention_binding(
+            values['arguments'], user_id=data.user_id, conversation_id=data.conversation_id, message_id=data.message_id)
+        validate_object_source(db, data.user_id, plan.arguments,
+            conversation_id=data.conversation_id, message_id=data.message_id)
+    elif plan.tool_name == TOOL_NAME:
+        values['metadata']['object_identity_binding'] = object_identity_binding(
+            values['arguments'], user_id=data.user_id, conversation_id=data.conversation_id, message_id=data.message_id)
+        _, source_hash = validate_identity_source(db, data.user_id, plan.arguments,
+            conversation_id=data.conversation_id, message_id=data.message_id, action_id=plan.action_id)
+        values['metadata']['object_identity_source_binding'] = source_hash
+    else:
+        values['metadata']['thing_binding'] = thing_operation_binding(plan.tool_name,
+            values['arguments'], user_id=data.user_id, conversation_id=data.conversation_id, message_id=data.message_id)
+        values['metadata']['thing_source_binding'] = validate_thing_source(db, data.user_id, plan.arguments,
+            tool=plan.tool_name, conversation_id=data.conversation_id, message_id=data.message_id, action_id=plan.action_id)
+        values['metadata']['thing_request_source_binding'] = request_source_binding(
+            db, data.user_id, data.conversation_id, data.message_id)
+
+
+def check_reuse(row, values):
+    if row.tool_name not in TOOLS and values['tool_name'] not in TOOLS:
+        return
+    if any(getattr(row, key) != values[key] for key in
+           ('tool_name', 'action_type', 'intent', 'mode', 'user_id', 'conversation_id', 'message_id', 'arguments')):
+        raise ValueError('Object request changed')
+    if row.tool_name == 'save_object_mention':
+        bound_object_mention_arguments(row)
+        keys = ('object_mention_binding',)
+    elif row.tool_name == TOOL_NAME:
+        bound_object_identity_arguments(row)
+        keys = ('object_identity_binding', 'object_identity_source_binding')
+    else:
+        bound_thing_operation_arguments(row)
+        keys = ('thing_binding', 'thing_source_binding', 'thing_request_source_binding')
+    if any(row.metadata_.get(key) != values['metadata'].get(key) for key in keys):
+        raise ValueError('Object approval changed')
+
+
+def confirm_source(db, row):
+    if row.tool_name == 'save_object_mention':
+        if not object_mentions_enabled():
+            raise ValueError('Object mentions disabled')
+        args = bound_object_mention_arguments(row)
+        validate_object_source(db, row.user_id, args, conversation_id=row.conversation_id, message_id=row.message_id)
+    elif row.tool_name == TOOL_NAME:
+        validate_identity_action(db, row, require_confirmation=False)
+    elif row.tool_name in ARGUMENTS:
+        validate_thing_action(db, row, require_confirmation=False)
+
+
+def validate_execution(db, action):
+    if action.tool_name == 'save_object_mention':
+        if not object_mentions_enabled():
+            raise ValueError('Object mentions disabled')
+        validate_object_action(db, action, require_mention=action.status == 'completed')
+    elif action.tool_name == TOOL_NAME:
+        validate_identity_action(db, action, require_result=action.status == 'completed')
+    elif action.tool_name in ARGUMENTS:
+        validate_thing_action(db, action, require_result=action.status == 'completed')

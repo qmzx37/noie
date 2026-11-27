@@ -185,6 +185,12 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
         saved: list[AgentAction] = []
         for plan in sorted(data.plans, key=lambda item: item.execution_order):
             values = _action_values(data, plan)
+            from agent.object_action_admission import bind_plan
+            from fastapi import HTTPException
+            try:
+                bind_plan(db, data, plan, values)
+            except (ValueError, HTTPException):
+                raise ActionValidationError('Object approval/source unavailable') from None
             if plan.tool_name==revisions.TOOL:
                 try:revisions.bind_values(db,values,_daily_principal,input_text=data.daily_revision_input)
                 except (ValueError,TypeError,KeyError) as error:
@@ -263,6 +269,11 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
                 ):
                     raise ActionConflictError("action_id 또는 idempotency_key가 충돌합니다.")
             saved.append(row)
+            from agent.object_action_admission import check_reuse
+            try:
+                check_reuse(row, values)
+            except (ValueError, KeyError, TypeError):
+                raise ActionConflictError('Object source changed; new confirmation required') from None
             if plan.tool_name == 'record_daily_trace':
                 from agent.daily_write_admission import REGISTRATION_KEY
                 metadata = row.metadata_
@@ -351,11 +362,13 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
 
 def get_action(db: Session, action_id: UUID, user_id: UUID) -> AgentAction:
     from agent.daily_revision_service import public_action_predicate
+    from agent.object_action_admission import owned_object_action_context
     try:
         row = db.scalar(
             select(AgentAction).where(
                 AgentAction.action_id == action_id,
                 AgentAction.user_id == user_id,
+                owned_object_action_context(),
                 # Revised creator payloads are not current facts; operation receipts are redacted by the DTO.
                 or_(AgentAction.tool_name=='revise_daily_life_event',public_action_predicate()),
             )
@@ -379,6 +392,7 @@ def get_action(db: Session, action_id: UUID, user_id: UUID) -> AgentAction:
 
 def list_user_actions(db: Session, user_id: UUID) -> list[AgentAction]:
     from agent.daily_revision_service import public_action_predicate
+    from agent.object_action_admission import owned_object_action_context
     try:
         active_user = db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None)))
         if active_user is None:
@@ -387,7 +401,7 @@ def list_user_actions(db: Session, user_id: UUID) -> list[AgentAction]:
         rows = list(
             db.scalars(
                 select(AgentAction)
-                .where(AgentAction.user_id == user_id, public_chat_action(),
+                .where(AgentAction.user_id == user_id, owned_object_action_context(), public_chat_action(),
                     public_action_predicate())
                 .order_by(AgentAction.created_at.desc(), AgentAction.execution_order.asc())
             ).all()
@@ -423,9 +437,11 @@ def _transition_confirmation(
         require_active_account_for_write(db, data.user_id)
         from agent.schedule_chat_guard import guard_schedule_chat
         guard_schedule_chat(db,data.user_id)
+        from agent.object_action_admission import owned_object_action_context
         row = db.scalar(
             select(AgentAction)
-            .where(AgentAction.action_id == action_id, AgentAction.user_id == data.user_id)
+            .where(AgentAction.action_id == action_id, AgentAction.user_id == data.user_id,
+                   owned_object_action_context())
             .with_for_update()
         )
         if row is None:
@@ -434,6 +450,13 @@ def _transition_confirmation(
             raise ActionConfirmationError
         if row.status != "pending_confirmation" or row.confirmation_status != "pending":
             raise ActionConflictError("현재 상태에서는 승인 또는 거절할 수 없습니다.")
+        if not reject:
+            from agent.object_action_admission import confirm_source
+            from fastapi import HTTPException
+            try:
+                confirm_source(db, row)
+            except (ValueError, HTTPException):
+                raise ActionConflictError('Object source changed; new confirmation required') from None
         daily_confirmation = row.tool_name == 'record_daily_trace'
         revision_confirmation = row.tool_name == 'revise_daily_life_event'
         if revision_confirmation:

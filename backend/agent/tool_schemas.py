@@ -9,6 +9,12 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from agent.schemas import ActionMode, AgentType
+from agent.object_mention_schemas import GatewayActionType
+from agent.object_reference_schemas import ActivityObjectReferenceRequest
+from agent.object_identity_schemas import CreateObjectIdentityArguments
+from agent.thing_management_schemas import (ARGUMENTS as THING_ARGUMENTS, ThingOperationArguments,
+    LinkThingMentionArguments, AddThingAliasArguments, SetThingPrimaryAliasArguments,
+    RecordThingDetailArguments, LinkThingUsageArguments)
 from agent.emotion_schemas import EmotionRecordArguments
 from agent.daily_life_schemas import DailyTraceArguments
 from agent.daily_revision_schemas import DailyRevisionArguments
@@ -47,14 +53,34 @@ class GatewayAction(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     action_id: UUID | None = None
-    type: AgentType
+    type: GatewayActionType
     intent: str = Field(min_length=1, max_length=100)
     mode: ActionMode
     reason: str = Field(min_length=1)
     confidence: float = Field(ge=0.0, le=1.0)
     requires_confirmation: bool
     execution_order: int = Field(ge=1)
-    arguments: DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
+    arguments: LinkThingMentionArguments | AddThingAliasArguments | SetThingPrimaryAliasArguments | RecordThingDetailArguments | LinkThingUsageArguments | ActivityObjectReferenceRequest | CreateObjectIdentityArguments | DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
+
+    @model_validator(mode='after')
+    def validate_object_arguments(self):
+        if self.intent in THING_ARGUMENTS:
+            if self.type != 'object' or self.mode != 'execute' or not isinstance(self.arguments, THING_ARGUMENTS[self.intent]):
+                raise ValueError('Thing operation requires its exact arguments and Execute mode')
+            return self
+        if isinstance(self.arguments, ThingOperationArguments):
+            raise ValueError('Thing arguments require an explicit Thing operation')
+        if self.intent == 'create_object_identity_from_mention':
+            if self.type != 'object' or self.mode != 'execute' or not isinstance(self.arguments, CreateObjectIdentityArguments):
+                raise ValueError('Object identity requires explicit naming and Execute mode')
+        elif isinstance(self.arguments, CreateObjectIdentityArguments):
+            raise ValueError('Object identity arguments require the explicit creation tool')
+        elif self.type == 'object' or self.intent == 'save_object_mention':
+            if self.type != 'object' or self.intent != 'save_object_mention' or self.mode != 'execute' or not isinstance(self.arguments, ActivityObjectReferenceRequest):
+                raise ValueError('Object mention requires an explicit source and Execute mode')
+        elif isinstance(self.arguments, ActivityObjectReferenceRequest):
+            raise ValueError('Object source is restricted to save_object_mention')
+        return self
 
     @model_validator(mode='after')
     def validate_progress_arguments(self):
@@ -146,7 +172,7 @@ class ToolExecutionPlan(BaseModel):
     """아직 실행되지 않은 정책 검증 결과입니다."""
 
     action_id: UUID
-    action_type: AgentType
+    action_type: GatewayActionType
     intent: str
     tool_name: str | None
     mode: ActionMode
@@ -161,7 +187,7 @@ class ToolExecutionPlan(BaseModel):
     implemented: bool
     can_execute: bool = False
     policy_messages: list[str] = Field(default_factory=list)
-    arguments: DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
+    arguments: LinkThingMentionArguments | AddThingAliasArguments | SetThingPrimaryAliasArguments | RecordThingDetailArguments | LinkThingUsageArguments | ActivityObjectReferenceRequest | CreateObjectIdentityArguments | DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
 
     @model_validator(mode="after")
     def validate_schedule_arguments(self):

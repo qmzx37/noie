@@ -4,13 +4,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from agent.schemas import ActionMode, AgentType
+from agent.schemas import ActionMode
+from agent.object_mention_schemas import GatewayActionType
+from agent.thing_management_schemas import ARGUMENTS as THING_ARGUMENTS
 
 
 @dataclass(frozen=True)
 class ToolDefinition:
     tool_name: str
-    action_type: AgentType
+    action_type: GatewayActionType
     allowed_intents: tuple[str, ...]
     allowed_modes: tuple[ActionMode, ...]
     requires_confirmation: bool
@@ -21,6 +23,9 @@ class ToolDefinition:
 # planning_supported는 v0.1 계획 계약 준비 여부, implemented는 실제 executor 존재 여부입니다.
 # 구현된 Record/Schedule Tool과 미래 planning Tool을 각각 명시적으로 구분합니다.
 TOOL_REGISTRY: tuple[ToolDefinition, ...] = (
+    *(ToolDefinition(name, 'object', (name,), ('execute',), True, True, True) for name in THING_ARGUMENTS),
+    ToolDefinition('save_object_mention','object',('save_object_mention',),('execute',),True,True,True),
+    ToolDefinition('create_object_identity_from_mention','object',('create_object_identity_from_mention',),('execute',),True,True,True),
     ToolDefinition('revise_daily_life_event','daily_life',('revise_daily_life_event',),('execute',),True,True,True),
     ToolDefinition('link_goal_daily', 'dream_goal', ('link_goal_daily',), ('execute',), True, True, True),
     ToolDefinition('unlink_goal_daily', 'dream_goal', ('unlink_goal_daily',), ('execute',), True, True, True),
@@ -55,7 +60,7 @@ TOOL_REGISTRY: tuple[ToolDefinition, ...] = (
 )
 
 
-def find_tool(action_type: AgentType, intent: str) -> ToolDefinition | None:
+def find_tool(action_type: GatewayActionType, intent: str) -> ToolDefinition | None:
     """type과 intent가 모두 일치하는 Tool만 반환합니다."""
 
     return next(
