@@ -1,5 +1,7 @@
 # D-2 Object Deepening Checkpoint
 
+Later approved state/experience/revision work is recorded separately in [D2_OBJECT_STATE_MEMORY.md](D2_OBJECT_STATE_MEMORY.md). The results and unresolved scope below describe this earlier checkpoint and are not retroactively relabelled.
+
 ## Product and Scope
 
 Date: 2026-11-27 (Asia/Seoul).

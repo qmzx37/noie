@@ -1,0 +1,2315 @@
+{
+  "base": "e09e20cf95aba985fdf5d738859acb86748ec3a7",
+  "branch": "dev/noie-d2-object-deepening-20261127",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127",
+  "product_commit": "d3340efe86843b384e5cebbe81381aea5ee17af2",
+  "original_failures": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-experience-20261127-1\\EVIDENCE.json",
+      "sha256": "c073719add1d6ea658dd419aeddb4d495ecceb8ddcd2775e69669c6442230e5c",
+      "failures": [
+        {
+          "id": "T02",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 49, in chronology\n    c.assertEqual(len(values),4);c.assertEqual([f['value'] for v in values for f in v['facts']],['bought','broken','working','repaired','disposed'])\n                                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1131, in assertListEqual\n    self.assertSequenceEqual(list1, list2, msg, seq_type=list)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1113, in assertSequenceEqual\n    self.fail(msg)\n    ~~~~~~~~~^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Lists differ: ['bought', 'disposed', 'broken', 'repaired', 'working'] != ['bought', 'broken', 'working', 'repaired', 'disposed']\n\nFirst differing element 1:\n'disposed'\n'broken'\n\n- ['bought', 'disposed', 'broken', 'repaired', 'working']\n+ ['bought', 'broken', 'working', 'repaired', 'disposed']\n"
+        },
+        {
+          "id": "T03",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 53, in revision\n    revised(c,ids,rid,'withdraw');v=view(c,rid);c.assertTrue(v['withdrawn']);c.assertEqual(v['revision'],2)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 36, in revised\n    approved=c.request(f\"/agent/actions/{pending['action_id']}/confirm\",dict(user_id=str(c.uid),confirmation_id=pending['confirmation_id'],preview_digest=snap))\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 403 != 200 : {\"detail\":\"confirmation 정보가 일치하지 않습니다.\"}\n"
+        },
+        {
+          "id": "T04",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 57, in boundaries\n    c.assertIsNone(parse(text),text)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1321, in assertIsNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: ReportPayload(facts=(Fact(facet='purchase', value='bought', subject='self', basis='direct', temporal='past', span=SourceSpan(start=0, end=15), reason=None, purpose=None),)) is not None : 노트북을 구매했으면 좋겠어.\n"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-experience-20261127-2\\EVIDENCE.json",
+      "sha256": "186981b031cd0dcc2a4f5c83d63230d3506b92bd0dc6bf93e6717013c30c3c91",
+      "failures": [
+        {
+          "id": "T03",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 53, in revision\n    revised(c,ids,rid,'withdraw');v=view(c,rid);c.assertTrue(v['withdrawn']);c.assertEqual(v['revision'],2)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 37, in revised\n    return c.execute(approved)['action']\n           ~~~~~~~~~^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 108, in execute\n    self.assertEqual(result['action']['status'], expected, result)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1291, in assertMultiLineEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: 'failed' != 'completed'\n- failed\n+ completed\n : {'action': {'daily_confirmation': None, 'daily_revision_review': None, 'id': '8d3787b3-c70d-40e2-a3ea-91c461190a3f', 'user_id': '727c12d8-7ca8-4cfc-91c7-c741411f71e1', 'conversation_id': '3ef8cb77-1cbe-4e48-b3b8-a6fbfe873826', 'message_id': '04f7fb90-ae34-4251-97aa-d23805ca015c', 'action_id': 'b373bfea-fb8d-4b95-a76f-f8b4766efdf9', 'tool_name': 'revise_thing_report', 'action_type': 'object', 'intent': 'revise_thing_report', 'mode': 'execute', 'status': 'failed', 'confidence': 0.95, 'requires_confirmation': True, 'execution_order': 1, 'idempotency_key': '17333427b0b0a6dd89e2b2bc5bd4c866dde86de27f7e51c4819b1edee540c879', 'confirmation_status': 'confirmed', 'confirmation_id': 'db8cee02-f64d-43fc-92d9-b114f93e6ea7', 'confirmed_at': '2026-11-27T12:01:57.064593Z', 'rejected_at': None, 'processing_started_at': '2026-11-27T12:01:57.106792Z', 'lease_expires_at': None, 'attempt_count': 1, 'result': None, 'arguments': {'report_id': '1d0efbe3-07ec-48e3-9df1-47687bac8c61', 'identity_id': '0b1a97ca-6d91-4f51-84d4-1dbc78dc9232', 'expected_revision': 1, 'expected_digest': 'ef8670fc774e402c125475b2481b23ed2df4fb2c1dc10dd0c4fb806df8a9359b', 'operation': 'withdraw', 'target_identity_id': None, 'target_identity_revision': None, 'replacement': None}, 'error_message': 'executor_failed:ValueError', 'created_at': '2026-11-27T12:01:56Z', 'updated_at': '2026-11-27T12:01:57Z', 'completed_at': None, 'cancelled_at': None}, 'executor_called': True, 'fenced': False, 'can_retry': True}\n"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-experience-20261127-3\\EVIDENCE.json",
+      "sha256": "8fc757836b629f669a2ecd9f0baabf4f3a0d5d20d88f5fc14716c7c3085e9d2d",
+      "failures": [
+        {
+          "id": "T03",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 59, in revision\n    revised(c,ids,rid,'withdraw');v=view(c,rid);c.assertTrue(v['withdrawn']);c.assertEqual(v['revision'],2)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 43, in revised\n    with patch.object(executor_service,'get_executor',return_value=observed):return c.execute(approved)['action']\n                                                                                    ~~~~~~~~~^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 108, in execute\n    self.assertEqual(result['action']['status'], expected, result)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1291, in assertMultiLineEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: 'failed' != 'completed'\n- failed\n+ completed\n : {'action': {'daily_confirmation': None, 'daily_revision_review': None, 'id': '265d4040-c49d-4f2d-813d-0ac9e4039c96', 'user_id': '6c0e0aff-553e-4e9b-9a3a-14acd0de1bce', 'conversation_id': '14c78234-c4d2-485f-8b3d-c9a41b9ba56b', 'message_id': '8d8994ff-f5cc-4df9-9b6c-2df652688c30', 'action_id': 'cfd769f7-196f-46fc-a15f-f0c4b2e37f0d', 'tool_name': 'revise_thing_report', 'action_type': 'object', 'intent': 'revise_thing_report', 'mode': 'execute', 'status': 'failed', 'confidence': 0.95, 'requires_confirmation': True, 'execution_order': 1, 'idempotency_key': 'dbed0dfbd7b2e8cd6f4b37e610239b40dc6cbad1b95b63ff9c864a723c770edb', 'confirmation_status': 'confirmed', 'confirmation_id': 'f1cf1a7f-a638-437e-b873-1bafe6aebb21', 'confirmed_at': '2026-11-27T12:03:06.495461Z', 'rejected_at': None, 'processing_started_at': '2026-11-27T12:03:06.539975Z', 'lease_expires_at': None, 'attempt_count': 1, 'result': None, 'arguments': {'report_id': 'a1516004-2531-4f27-b6cd-86b48477442d', 'identity_id': '7f4db44b-531a-4c43-bb3e-f8dd3fe491f8', 'expected_revision': 1, 'expected_digest': '74f0cfbd516a2fede5c62346edf5b8945901ab0643cd26eef60066296b236009', 'operation': 'withdraw', 'target_identity_id': None, 'target_identity_revision': None, 'replacement': None}, 'error_message': 'executor_failed:ValueError', 'created_at': '2026-11-27T12:03:06Z', 'updated_at': '2026-11-27T12:03:06Z', 'completed_at': None, 'cancelled_at': None}, 'executor_called': True, 'fenced': False, 'can_retry': True}\n"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-experience-20261127-4\\EVIDENCE.json",
+      "sha256": "901ce2c139ccfa6b631c69abe748824d0465743190c586d3252cea4c830abe3b",
+      "failures": [
+        {
+          "id": "T01",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 48, in basic\n    before=c.fingerprint();c.execute(a);c.assertEqual(c.fingerprint(),before);c.assertEqual(len(c.rows(Report)),1)\n                                                                              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 2 != 1\n"
+        },
+        {
+          "id": "T02",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 55, in chronology\n    c.assertEqual(len(values),4);c.assertCountEqual([f['value'] for v in values for f in v['facts']],['bought','broken','working','repaired','disposed'])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 8 != 4\n"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-experience-20261127-5\\EVIDENCE.json",
+      "sha256": "caa7189d31e1aa4d21ad178dc1f14dde2f1a3046d04dab697393f8007c6f7cb9",
+      "failures": [
+        {
+          "id": "T06",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 87, in nl\n    question,_=say('기억을 정정할게. 노트북은 소음 때문에 불편했어.')\n               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 82, in say\n    value=c.request('/chat',body);prior=value;return value,body\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 503 != 200 : {\"detail\":\"사물 변경의 처리 결과를 확인하지 못했어요. 자동으로 다시 실행하지 않아요.\"}\n"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-experience-20261127-6\\EVIDENCE.json",
+      "sha256": "7de3f387f6f7dcd683cb5fbdc14472d5a77b305dca9218a9ac02a0b9617dda3f",
+      "failures": [
+        {
+          "id": "T06",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 91, in nl\n    question,_=say('기억을 정정할게. 노트북은 소음 때문에 불편했어.')\n               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 86, in say\n    value=c.request('/chat',body);prior=value;return value,body\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 503 != 200 : {\"detail\":\"사물 변경의 처리 결과를 확인하지 못했어요. 자동으로 다시 실행하지 않아요.\"}\n"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-experience-20261127-7\\EVIDENCE.json",
+      "sha256": "926e7f69c9dfe1386e8b2121ab47872d0fe101b75ee8c97ddbdda88f27bcb737",
+      "failures": [
+        {
+          "id": "T06",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 97, in nl\n    question,_=say('기억을 정정할게. 노트북은 소음 때문에 불편했어.')\n               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 92, in say\n    value=c.request('/chat',body);prior=value;return value,body\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 503 != 200 : {\"detail\":\"사물 변경의 처리 결과를 확인하지 못했어요. 자동으로 다시 실행하지 않아요.\"}\n"
+        }
+      ]
+    }
+  ],
+  "additional_original_failures": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-accepted-20261127-1\\EVIDENCE.json",
+      "sha256": "6361e53d3c90440d66d6e2fa1829cef176b0789c2c6129087968ae9ddc138917",
+      "failures": [
+        {
+          "id": "T01",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 47, in basic\n    c.assertEqual([(f['facet'],f['value']) for f in v['facts']],[('purchase_intent','wish'),('ownership','not_owns')])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1131, in assertListEqual\n    self.assertSequenceEqual(list1, list2, msg, seq_type=list)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1113, in assertSequenceEqual\n    self.fail(msg)\n    ~~~~~~~~~^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Lists differ: [('purchase_intent', 'wish')] != [('purchase_intent', 'wish'), ('ownership', 'not_owns')]\n\nSecond list contains 1 additional elements.\nFirst extra element 1:\n('ownership', 'not_owns')\n\n- [('purchase_intent', 'wish')]\n+ [('purchase_intent', 'wish'), ('ownership', 'not_owns')]\n",
+          "observations": [
+            {
+              "path": "/chat",
+              "request": {
+                "text": "기타 연습했어",
+                "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                "request_id": "235591df-9831-4b29-9c27-693287a2d3af"
+              },
+              "http": 200,
+              "response": {
+                "reply": "말씀하신 내용을 확인했어요.",
+                "state_summary": "합성 상태",
+                "analysis": {
+                  "input": "기타 연습했어",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "합성 상태",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                "user_message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                "request_id": "235591df-9831-4b29-9c27-693287a2d3af"
+              },
+              "SQL": 59,
+              "DML": 6,
+              "elapsed_ms": 102.81
+            },
+            {
+              "path": "/agent/tool-plan",
+              "request": {
+                "actions": [
+                  {
+                    "type": "daily_life",
+                    "intent": "record_daily_trace",
+                    "mode": "record",
+                    "reason": "Explicit synthetic user selection",
+                    "confidence": 0.95,
+                    "requires_confirmation": false,
+                    "execution_order": 1,
+                    "arguments": {
+                      "summary": "기타 연습했어",
+                      "category": null
+                    }
+                  }
+                ]
+              },
+              "http": 200,
+              "response": {
+                "plans": [
+                  {
+                    "action_id": "3a7fb542-2a7d-4415-a633-62582c7a10b4",
+                    "action_type": "daily_life",
+                    "intent": "record_daily_trace",
+                    "tool_name": "record_daily_trace",
+                    "mode": "record",
+                    "status": "ready",
+                    "confidence": 0.95,
+                    "requires_confirmation": false,
+                    "confirmation_status": "not_required",
+                    "confirmation_id": null,
+                    "confirmed_at": null,
+                    "execution_order": 1,
+                    "idempotency_key": "dc1eac9b57a6aeb78b45dfc4cced049cef8b5999b2efd4d69a57b2f3f53c47a6",
+                    "implemented": true,
+                    "can_execute": false,
+                    "policy_messages": [],
+                    "arguments": {
+                      "summary": "기타 연습했어",
+                      "category": null
+                    }
+                  }
+                ],
+                "all_valid": true,
+                "execution_enabled": false
+              },
+              "SQL": 0,
+              "DML": 0,
+              "elapsed_ms": 5.61
+            },
+            {
+              "path": "/agent/actions/plan",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                "message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                "plans": [
+                  {
+                    "action_id": "3a7fb542-2a7d-4415-a633-62582c7a10b4",
+                    "action_type": "daily_life",
+                    "intent": "record_daily_trace",
+                    "tool_name": "record_daily_trace",
+                    "mode": "record",
+                    "status": "ready",
+                    "confidence": 0.95,
+                    "requires_confirmation": false,
+                    "confirmation_status": "not_required",
+                    "confirmation_id": null,
+                    "confirmed_at": null,
+                    "execution_order": 1,
+                    "idempotency_key": "dc1eac9b57a6aeb78b45dfc4cced049cef8b5999b2efd4d69a57b2f3f53c47a6",
+                    "implemented": true,
+                    "can_execute": false,
+                    "policy_messages": [],
+                    "arguments": {
+                      "summary": "기타 연습했어",
+                      "category": null
+                    }
+                  }
+                ]
+              },
+              "http": 201,
+              "response": [
+                {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "2dae7977-081a-4930-87e2-03e6864fa237",
+                  "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                  "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                  "message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                  "action_id": "3a7fb542-2a7d-4415-a633-62582c7a10b4",
+                  "tool_name": "record_daily_trace",
+                  "action_type": "daily_life",
+                  "intent": "record_daily_trace",
+                  "mode": "record",
+                  "status": "ready",
+                  "confidence": 0.95,
+                  "requires_confirmation": false,
+                  "execution_order": 1,
+                  "idempotency_key": "dc1eac9b57a6aeb78b45dfc4cced049cef8b5999b2efd4d69a57b2f3f53c47a6",
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "rejected_at": null,
+                  "processing_started_at": null,
+                  "lease_expires_at": null,
+                  "attempt_count": 0,
+                  "result": null,
+                  "arguments": {
+                    "summary": "기타 연습했어",
+                    "category": null
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T12:22:31Z",
+                  "updated_at": "2026-11-27T12:22:31Z",
+                  "completed_at": null,
+                  "cancelled_at": null
+                }
+              ],
+              "SQL": 6,
+              "DML": 1,
+              "elapsed_ms": 16.54
+            },
+            {
+              "path": "/agent/actions/3a7fb542-2a7d-4415-a633-62582c7a10b4/execute",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2"
+              },
+              "http": 200,
+              "response": {
+                "action": {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "2dae7977-081a-4930-87e2-03e6864fa237",
+                  "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                  "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                  "message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                  "action_id": "3a7fb542-2a7d-4415-a633-62582c7a10b4",
+                  "tool_name": "record_daily_trace",
+                  "action_type": "daily_life",
+                  "intent": "record_daily_trace",
+                  "mode": "record",
+                  "status": "completed",
+                  "confidence": 0.95,
+                  "requires_confirmation": false,
+                  "execution_order": 1,
+                  "idempotency_key": "dc1eac9b57a6aeb78b45dfc4cced049cef8b5999b2efd4d69a57b2f3f53c47a6",
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "rejected_at": null,
+                  "processing_started_at": "2026-11-27T12:22:31.233671Z",
+                  "lease_expires_at": null,
+                  "attempt_count": 1,
+                  "result": {
+                    "outcome": "daily_trace_recorded",
+                    "data": {
+                      "daily_event_id": "9710a8a0-b68f-416f-a590-e061a07c3bcf",
+                      "recorded": true
+                    }
+                  },
+                  "arguments": {
+                    "summary": "기타 연습했어",
+                    "category": null
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T12:22:31Z",
+                  "updated_at": "2026-11-27T12:22:31Z",
+                  "completed_at": "2026-11-27T12:22:31.259068Z",
+                  "cancelled_at": null
+                },
+                "executor_called": true,
+                "fenced": false,
+                "can_retry": false
+              },
+              "SQL": 42,
+              "DML": 4,
+              "elapsed_ms": 41.42
+            },
+            {
+              "path": "/agent/tool-plan",
+              "request": {
+                "actions": [
+                  {
+                    "type": "object",
+                    "intent": "save_object_mention",
+                    "mode": "execute",
+                    "reason": "Explicit synthetic user selection",
+                    "confidence": 0.95,
+                    "requires_confirmation": false,
+                    "execution_order": 1,
+                    "arguments": {
+                      "activity_id": "419bb434-0b21-4790-9b03-39b641ee25fc",
+                      "kind": "thing",
+                      "label": "기타",
+                      "source_span": {
+                        "start": 0,
+                        "end": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              "http": 200,
+              "response": {
+                "plans": [
+                  {
+                    "action_id": "61027de5-be70-411f-ad24-c362addd3cf0",
+                    "action_type": "object",
+                    "intent": "save_object_mention",
+                    "tool_name": "save_object_mention",
+                    "mode": "execute",
+                    "status": "pending_confirmation",
+                    "confidence": 0.95,
+                    "requires_confirmation": true,
+                    "confirmation_status": "pending",
+                    "confirmation_id": "4691cdf9-7d0f-4ac0-accb-0cfb6dec3c47",
+                    "confirmed_at": null,
+                    "execution_order": 1,
+                    "idempotency_key": "c5b04d6cfdbdcb63cf743d64a2adcc0aab9fda1573655808b94219f5ba85d9d9",
+                    "implemented": true,
+                    "can_execute": false,
+                    "policy_messages": [
+                      "confirmation_forced_by_gateway"
+                    ],
+                    "arguments": {
+                      "activity_id": "419bb434-0b21-4790-9b03-39b641ee25fc",
+                      "kind": "thing",
+                      "label": "기타",
+                      "source_span": {
+                        "start": 0,
+                        "end": 2
+                      }
+                    }
+                  }
+                ],
+                "all_valid": true,
+                "execution_enabled": false
+              },
+              "SQL": 0,
+              "DML": 0,
+              "elapsed_ms": 6.11
+            },
+            {
+              "path": "/agent/actions/plan",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                "message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                "plans": [
+                  {
+                    "action_id": "61027de5-be70-411f-ad24-c362addd3cf0",
+                    "action_type": "object",
+                    "intent": "save_object_mention",
+                    "tool_name": "save_object_mention",
+                    "mode": "execute",
+                    "status": "pending_confirmation",
+                    "confidence": 0.95,
+                    "requires_confirmation": true,
+                    "confirmation_status": "pending",
+                    "confirmation_id": "4691cdf9-7d0f-4ac0-accb-0cfb6dec3c47",
+                    "confirmed_at": null,
+                    "execution_order": 1,
+                    "idempotency_key": "c5b04d6cfdbdcb63cf743d64a2adcc0aab9fda1573655808b94219f5ba85d9d9",
+                    "implemented": true,
+                    "can_execute": false,
+                    "policy_messages": [
+                      "confirmation_forced_by_gateway"
+                    ],
+                    "arguments": {
+                      "activity_id": "419bb434-0b21-4790-9b03-39b641ee25fc",
+                      "kind": "thing",
+                      "label": "기타",
+                      "source_span": {
+                        "start": 0,
+                        "end": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              "http": 201,
+              "response": [
+                {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "9fd4196c-2f74-44f9-8d9d-b1527938458e",
+                  "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                  "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                  "message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                  "action_id": "61027de5-be70-411f-ad24-c362addd3cf0",
+                  "tool_name": "save_object_mention",
+                  "action_type": "object",
+                  "intent": "save_object_mention",
+                  "mode": "execute",
+                  "status": "pending_confirmation",
+                  "confidence": 0.95,
+                  "requires_confirmation": true,
+                  "execution_order": 1,
+                  "idempotency_key": "c5b04d6cfdbdcb63cf743d64a2adcc0aab9fda1573655808b94219f5ba85d9d9",
+                  "confirmation_status": "pending",
+                  "confirmation_id": "3c90e690-4fa0-4895-ab45-3c0bf638cb02",
+                  "confirmed_at": null,
+                  "rejected_at": null,
+                  "processing_started_at": null,
+                  "lease_expires_at": null,
+                  "attempt_count": 0,
+                  "result": null,
+                  "arguments": {
+                    "activity_id": "419bb434-0b21-4790-9b03-39b641ee25fc",
+                    "kind": "thing",
+                    "label": "기타",
+                    "source_span": {
+                      "start": 0,
+                      "end": 2
+                    }
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T12:22:31Z",
+                  "updated_at": "2026-11-27T12:22:31Z",
+                  "completed_at": null,
+                  "cancelled_at": null
+                }
+              ],
+              "SQL": 8,
+              "DML": 1,
+              "elapsed_ms": 17.35
+            },
+            {
+              "path": "/agent/actions/61027de5-be70-411f-ad24-c362addd3cf0/execute",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object approval/source unavailable"
+              },
+              "SQL": 5,
+              "DML": 0,
+              "elapsed_ms": 7.67
+            },
+            {
+              "path": "/agent/actions/61027de5-be70-411f-ad24-c362addd3cf0/confirm",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                "confirmation_id": "3c90e690-4fa0-4895-ab45-3c0bf638cb02"
+              },
+              "http": 200,
+              "response": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "9fd4196c-2f74-44f9-8d9d-b1527938458e",
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                "message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                "action_id": "61027de5-be70-411f-ad24-c362addd3cf0",
+                "tool_name": "save_object_mention",
+                "action_type": "object",
+                "intent": "save_object_mention",
+                "mode": "execute",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "c5b04d6cfdbdcb63cf743d64a2adcc0aab9fda1573655808b94219f5ba85d9d9",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "3c90e690-4fa0-4895-ab45-3c0bf638cb02",
+                "confirmed_at": "2026-11-27T12:22:31.350774Z",
+                "rejected_at": null,
+                "processing_started_at": null,
+                "lease_expires_at": null,
+                "attempt_count": 0,
+                "result": null,
+                "arguments": {
+                  "activity_id": "419bb434-0b21-4790-9b03-39b641ee25fc",
+                  "kind": "thing",
+                  "label": "기타",
+                  "source_span": {
+                    "start": 0,
+                    "end": 2
+                  }
+                },
+                "error_message": null,
+                "created_at": "2026-11-27T12:22:31Z",
+                "updated_at": "2026-11-27T12:22:31Z",
+                "completed_at": null,
+                "cancelled_at": null
+              },
+              "SQL": 6,
+              "DML": 1,
+              "elapsed_ms": 13.98
+            },
+            {
+              "path": "/agent/actions/61027de5-be70-411f-ad24-c362addd3cf0/execute",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2"
+              },
+              "http": 200,
+              "response": {
+                "action": {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "9fd4196c-2f74-44f9-8d9d-b1527938458e",
+                  "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                  "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                  "message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                  "action_id": "61027de5-be70-411f-ad24-c362addd3cf0",
+                  "tool_name": "save_object_mention",
+                  "action_type": "object",
+                  "intent": "save_object_mention",
+                  "mode": "execute",
+                  "status": "completed",
+                  "confidence": 0.95,
+                  "requires_confirmation": true,
+                  "execution_order": 1,
+                  "idempotency_key": "c5b04d6cfdbdcb63cf743d64a2adcc0aab9fda1573655808b94219f5ba85d9d9",
+                  "confirmation_status": "confirmed",
+                  "confirmation_id": "3c90e690-4fa0-4895-ab45-3c0bf638cb02",
+                  "confirmed_at": "2026-11-27T12:22:31.350774Z",
+                  "rejected_at": null,
+                  "processing_started_at": "2026-11-27T12:22:31.366398Z",
+                  "lease_expires_at": null,
+                  "attempt_count": 1,
+                  "result": {
+                    "outcome": "object_mention_saved",
+                    "data": {
+                      "mention_id": "0e0e0c75-616f-4d4e-90bf-fe7e566fea95",
+                      "reused": false
+                    }
+                  },
+                  "arguments": {
+                    "activity_id": "419bb434-0b21-4790-9b03-39b641ee25fc",
+                    "kind": "thing",
+                    "label": "기타",
+                    "source_span": {
+                      "start": 0,
+                      "end": 2
+                    }
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T12:22:31Z",
+                  "updated_at": "2026-11-27T12:22:31Z",
+                  "completed_at": "2026-11-27T12:22:31.377972Z",
+                  "cancelled_at": null
+                },
+                "executor_called": true,
+                "fenced": false,
+                "can_retry": false
+              },
+              "SQL": 25,
+              "DML": 3,
+              "elapsed_ms": 25.81
+            },
+            {
+              "path": "/agent/tool-plan",
+              "request": {
+                "actions": [
+                  {
+                    "type": "object",
+                    "intent": "create_object_identity_from_mention",
+                    "mode": "execute",
+                    "reason": "Explicit synthetic user selection",
+                    "confidence": 0.95,
+                    "requires_confirmation": false,
+                    "execution_order": 1,
+                    "arguments": {
+                      "mention_id": "0e0e0c75-616f-4d4e-90bf-fe7e566fea95",
+                      "alias": "노트북",
+                      "naming_basis": "user_label"
+                    }
+                  }
+                ]
+              },
+              "http": 200,
+              "response": {
+                "plans": [
+                  {
+                    "action_id": "cb41f22a-fb1e-414f-b7ba-eec590987832",
+                    "action_type": "object",
+                    "intent": "create_object_identity_from_mention",
+                    "tool_name": "create_object_identity_from_mention",
+                    "mode": "execute",
+                    "status": "pending_confirmation",
+                    "confidence": 0.95,
+                    "requires_confirmation": true,
+                    "confirmation_status": "pending",
+                    "confirmation_id": "2349eb02-8353-4dc7-bec3-7456e96f9890",
+                    "confirmed_at": null,
+                    "execution_order": 1,
+                    "idempotency_key": "bf4a0b74079d2b01ec8817db7e220f725c5573c7d9441f7436310f5e28f50351",
+                    "implemented": true,
+                    "can_execute": false,
+                    "policy_messages": [
+                      "confirmation_forced_by_gateway"
+                    ],
+                    "arguments": {
+                      "mention_id": "0e0e0c75-616f-4d4e-90bf-fe7e566fea95",
+                      "alias": "노트북",
+                      "naming_basis": "user_label"
+                    }
+                  }
+                ],
+                "all_valid": true,
+                "execution_enabled": false
+              },
+              "SQL": 0,
+              "DML": 0,
+              "elapsed_ms": 5.72
+            },
+            {
+              "path": "/agent/actions/plan",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                "message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                "plans": [
+                  {
+                    "action_id": "cb41f22a-fb1e-414f-b7ba-eec590987832",
+                    "action_type": "object",
+                    "intent": "create_object_identity_from_mention",
+                    "tool_name": "create_object_identity_from_mention",
+                    "mode": "execute",
+                    "status": "pending_confirmation",
+                    "confidence": 0.95,
+                    "requires_confirmation": true,
+                    "confirmation_status": "pending",
+                    "confirmation_id": "2349eb02-8353-4dc7-bec3-7456e96f9890",
+                    "confirmed_at": null,
+                    "execution_order": 1,
+                    "idempotency_key": "bf4a0b74079d2b01ec8817db7e220f725c5573c7d9441f7436310f5e28f50351",
+                    "implemented": true,
+                    "can_execute": false,
+                    "policy_messages": [
+                      "confirmation_forced_by_gateway"
+                    ],
+                    "arguments": {
+                      "mention_id": "0e0e0c75-616f-4d4e-90bf-fe7e566fea95",
+                      "alias": "노트북",
+                      "naming_basis": "user_label"
+                    }
+                  }
+                ]
+              },
+              "http": 201,
+              "response": [
+                {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "e255e55d-c74f-454b-9945-0f0d539dd96f",
+                  "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                  "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                  "message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                  "action_id": "cb41f22a-fb1e-414f-b7ba-eec590987832",
+                  "tool_name": "create_object_identity_from_mention",
+                  "action_type": "object",
+                  "intent": "create_object_identity_from_mention",
+                  "mode": "execute",
+                  "status": "pending_confirmation",
+                  "confidence": 0.95,
+                  "requires_confirmation": true,
+                  "execution_order": 1,
+                  "idempotency_key": "bf4a0b74079d2b01ec8817db7e220f725c5573c7d9441f7436310f5e28f50351",
+                  "confirmation_status": "pending",
+                  "confirmation_id": "4dea2d78-fc75-4103-a6ba-646b1bc993d5",
+                  "confirmed_at": null,
+                  "rejected_at": null,
+                  "processing_started_at": null,
+                  "lease_expires_at": null,
+                  "attempt_count": 0,
+                  "result": null,
+                  "arguments": {
+                    "mention_id": "0e0e0c75-616f-4d4e-90bf-fe7e566fea95",
+                    "alias": "노트북",
+                    "naming_basis": "user_label"
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T12:22:31Z",
+                  "updated_at": "2026-11-27T12:22:31Z",
+                  "completed_at": null,
+                  "cancelled_at": null
+                }
+              ],
+              "SQL": 15,
+              "DML": 1,
+              "elapsed_ms": 22.69
+            },
+            {
+              "path": "/agent/actions/cb41f22a-fb1e-414f-b7ba-eec590987832/execute",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object approval/source unavailable"
+              },
+              "SQL": 6,
+              "DML": 0,
+              "elapsed_ms": 8.68
+            },
+            {
+              "path": "/agent/actions/cb41f22a-fb1e-414f-b7ba-eec590987832/confirm",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                "confirmation_id": "4dea2d78-fc75-4103-a6ba-646b1bc993d5"
+              },
+              "http": 200,
+              "response": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "e255e55d-c74f-454b-9945-0f0d539dd96f",
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                "message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                "action_id": "cb41f22a-fb1e-414f-b7ba-eec590987832",
+                "tool_name": "create_object_identity_from_mention",
+                "action_type": "object",
+                "intent": "create_object_identity_from_mention",
+                "mode": "execute",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "bf4a0b74079d2b01ec8817db7e220f725c5573c7d9441f7436310f5e28f50351",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "4dea2d78-fc75-4103-a6ba-646b1bc993d5",
+                "confirmed_at": "2026-11-27T12:22:31.484984Z",
+                "rejected_at": null,
+                "processing_started_at": null,
+                "lease_expires_at": null,
+                "attempt_count": 0,
+                "result": null,
+                "arguments": {
+                  "mention_id": "0e0e0c75-616f-4d4e-90bf-fe7e566fea95",
+                  "alias": "노트북",
+                  "naming_basis": "user_label"
+                },
+                "error_message": null,
+                "created_at": "2026-11-27T12:22:31Z",
+                "updated_at": "2026-11-27T12:22:31Z",
+                "completed_at": null,
+                "cancelled_at": null
+              },
+              "SQL": 17,
+              "DML": 1,
+              "elapsed_ms": 20.45
+            },
+            {
+              "path": "/agent/actions/cb41f22a-fb1e-414f-b7ba-eec590987832/execute",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2"
+              },
+              "http": 200,
+              "response": {
+                "action": {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "e255e55d-c74f-454b-9945-0f0d539dd96f",
+                  "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                  "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                  "message_id": "b0b306d5-19f5-46a3-9c2c-648cf1d71641",
+                  "action_id": "cb41f22a-fb1e-414f-b7ba-eec590987832",
+                  "tool_name": "create_object_identity_from_mention",
+                  "action_type": "object",
+                  "intent": "create_object_identity_from_mention",
+                  "mode": "execute",
+                  "status": "completed",
+                  "confidence": 0.95,
+                  "requires_confirmation": true,
+                  "execution_order": 1,
+                  "idempotency_key": "bf4a0b74079d2b01ec8817db7e220f725c5573c7d9441f7436310f5e28f50351",
+                  "confirmation_status": "confirmed",
+                  "confirmation_id": "4dea2d78-fc75-4103-a6ba-646b1bc993d5",
+                  "confirmed_at": "2026-11-27T12:22:31.484984Z",
+                  "rejected_at": null,
+                  "processing_started_at": "2026-11-27T12:22:31.505781Z",
+                  "lease_expires_at": null,
+                  "attempt_count": 1,
+                  "result": {
+                    "outcome": "object_identity_created",
+                    "data": {
+                      "identity_id": "38f572ad-ccbc-4fdd-831b-9dfeb24f947f",
+                      "alias_id": "0b2c9f2b-1783-482f-ac92-201c7211122a",
+                      "link_id": "84cb7e1f-7548-4b42-8f5f-60740d783571",
+                      "reused": false
+                    }
+                  },
+                  "arguments": {
+                    "mention_id": "0e0e0c75-616f-4d4e-90bf-fe7e566fea95",
+                    "alias": "노트북",
+                    "naming_basis": "user_label"
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T12:22:31Z",
+                  "updated_at": "2026-11-27T12:22:31Z",
+                  "completed_at": "2026-11-27T12:22:31.526731Z",
+                  "cancelled_at": null
+                },
+                "executor_called": true,
+                "fenced": false,
+                "can_retry": false
+              },
+              "SQL": 57,
+              "DML": 5,
+              "elapsed_ms": 39.96
+            },
+            {
+              "path": "/agent/tool-plan",
+              "request": {
+                "actions": [
+                  {
+                    "type": "object",
+                    "intent": "record_thing_report",
+                    "mode": "record",
+                    "reason": "Synthetic typed report",
+                    "confidence": 1,
+                    "requires_confirmation": false,
+                    "execution_order": 1,
+                    "arguments": {
+                      "identity_id": "38f572ad-ccbc-4fdd-831b-9dfeb24f947f",
+                      "identity_revision": 1,
+                      "target_span": {
+                        "start": 0,
+                        "end": 3
+                      },
+                      "payload": {
+                        "facts": [
+                          {
+                            "facet": "purchase_intent",
+                            "value": "wish",
+                            "subject": "self",
+                            "basis": "direct",
+                            "temporal": "future",
+                            "span": {
+                              "start": 0,
+                              "end": 11
+                            },
+                            "reason": null,
+                            "purpose": null
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "http": 200,
+              "response": {
+                "plans": [
+                  {
+                    "action_id": "67c4e38b-c9ea-423a-8b27-2560734664de",
+                    "action_type": "object",
+                    "intent": "record_thing_report",
+                    "tool_name": "record_thing_report",
+                    "mode": "record",
+                    "status": "ready",
+                    "confidence": 1.0,
+                    "requires_confirmation": false,
+                    "confirmation_status": "not_required",
+                    "confirmation_id": null,
+                    "confirmed_at": null,
+                    "execution_order": 1,
+                    "idempotency_key": "410445c160c7ed752781db42ee57e7fa4bd118ceca642cad339ebfac2709a6d8",
+                    "implemented": true,
+                    "can_execute": false,
+                    "policy_messages": [],
+                    "arguments": {
+                      "identity_id": "38f572ad-ccbc-4fdd-831b-9dfeb24f947f",
+                      "identity_revision": 1,
+                      "target_span": {
+                        "start": 0,
+                        "end": 3
+                      },
+                      "selection_ref": null,
+                      "payload": {
+                        "facts": [
+                          {
+                            "facet": "purchase_intent",
+                            "value": "wish",
+                            "subject": "self",
+                            "basis": "direct",
+                            "temporal": "future",
+                            "span": {
+                              "start": 0,
+                              "end": 11
+                            },
+                            "reason": null,
+                            "purpose": null
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "all_valid": true,
+                "execution_enabled": false
+              },
+              "SQL": 0,
+              "DML": 0,
+              "elapsed_ms": 5.81
+            },
+            {
+              "path": "/agent/actions/plan",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                "message_id": "60b71d39-7a3e-4d7a-8e68-ff61443097dc",
+                "plans": [
+                  {
+                    "action_id": "67c4e38b-c9ea-423a-8b27-2560734664de",
+                    "action_type": "object",
+                    "intent": "record_thing_report",
+                    "tool_name": "record_thing_report",
+                    "mode": "record",
+                    "status": "ready",
+                    "confidence": 1.0,
+                    "requires_confirmation": false,
+                    "confirmation_status": "not_required",
+                    "confirmation_id": null,
+                    "confirmed_at": null,
+                    "execution_order": 1,
+                    "idempotency_key": "410445c160c7ed752781db42ee57e7fa4bd118ceca642cad339ebfac2709a6d8",
+                    "implemented": true,
+                    "can_execute": false,
+                    "policy_messages": [],
+                    "arguments": {
+                      "identity_id": "38f572ad-ccbc-4fdd-831b-9dfeb24f947f",
+                      "identity_revision": 1,
+                      "target_span": {
+                        "start": 0,
+                        "end": 3
+                      },
+                      "selection_ref": null,
+                      "payload": {
+                        "facts": [
+                          {
+                            "facet": "purchase_intent",
+                            "value": "wish",
+                            "subject": "self",
+                            "basis": "direct",
+                            "temporal": "future",
+                            "span": {
+                              "start": 0,
+                              "end": 11
+                            },
+                            "reason": null,
+                            "purpose": null
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "http": 201,
+              "response": [
+                {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "1ff3ee30-5dd7-4760-8522-bb6ea8f8888e",
+                  "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                  "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                  "message_id": "60b71d39-7a3e-4d7a-8e68-ff61443097dc",
+                  "action_id": "67c4e38b-c9ea-423a-8b27-2560734664de",
+                  "tool_name": "record_thing_report",
+                  "action_type": "object",
+                  "intent": "record_thing_report",
+                  "mode": "record",
+                  "status": "ready",
+                  "confidence": 1.0,
+                  "requires_confirmation": false,
+                  "execution_order": 1,
+                  "idempotency_key": "410445c160c7ed752781db42ee57e7fa4bd118ceca642cad339ebfac2709a6d8",
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "rejected_at": null,
+                  "processing_started_at": null,
+                  "lease_expires_at": null,
+                  "attempt_count": 0,
+                  "result": null,
+                  "arguments": {
+                    "identity_id": "38f572ad-ccbc-4fdd-831b-9dfeb24f947f",
+                    "identity_revision": 1,
+                    "target_span": {
+                      "start": 0,
+                      "end": 3
+                    },
+                    "selection_ref": null,
+                    "payload": {
+                      "facts": [
+                        {
+                          "facet": "purchase_intent",
+                          "value": "wish",
+                          "subject": "self",
+                          "basis": "direct",
+                          "temporal": "future",
+                          "span": {
+                            "start": 0,
+                            "end": 11
+                          },
+                          "reason": null,
+                          "purpose": null
+                        }
+                      ]
+                    }
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T12:22:31Z",
+                  "updated_at": "2026-11-27T12:22:31Z",
+                  "completed_at": null,
+                  "cancelled_at": null
+                }
+              ],
+              "SQL": 47,
+              "DML": 1,
+              "elapsed_ms": 41.53
+            },
+            {
+              "path": "/agent/actions/67c4e38b-c9ea-423a-8b27-2560734664de/execute",
+              "request": {
+                "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2"
+              },
+              "http": 200,
+              "response": {
+                "action": {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "1ff3ee30-5dd7-4760-8522-bb6ea8f8888e",
+                  "user_id": "15f6810f-800a-4e07-968f-3c4553a59ef2",
+                  "conversation_id": "8328c2a8-a07c-4c20-913b-edf1a873f95e",
+                  "message_id": "60b71d39-7a3e-4d7a-8e68-ff61443097dc",
+                  "action_id": "67c4e38b-c9ea-423a-8b27-2560734664de",
+                  "tool_name": "record_thing_report",
+                  "action_type": "object",
+                  "intent": "record_thing_report",
+                  "mode": "record",
+                  "status": "completed",
+                  "confidence": 1.0,
+                  "requires_confirmation": false,
+                  "execution_order": 1,
+                  "idempotency_key": "410445c160c7ed752781db42ee57e7fa4bd118ceca642cad339ebfac2709a6d8",
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "rejected_at": null,
+                  "processing_started_at": "2026-11-27T12:22:31.613553Z",
+                  "lease_expires_at": null,
+                  "attempt_count": 1,
+                  "result": {
+                    "outcome": "thing_report_recorded",
+                    "data": {
+                      "report_id": "ad70c469-a4f6-46bd-9997-31b6dd0bb9b4",
+                      "revision": 1,
+                      "record_id": "ad70c469-a4f6-46bd-9997-31b6dd0bb9b4",
+                      "recorded_at": "2026-11-27T12:22:31.640081+00:00",
+                      "stored": true
+                    }
+                  },
+                  "arguments": {
+                    "identity_id": "38f572ad-ccbc-4fdd-831b-9dfeb24f947f",
+                    "identity_revision": 1,
+                    "target_span": {
+                      "start": 0,
+                      "end": 3
+                    },
+                    "selection_ref": null,
+                    "payload": {
+                      "facts": [
+                        {
+                          "facet": "purchase_intent",
+                          "value": "wish",
+                          "subject": "self",
+                          "basis": "direct",
+                          "temporal": "future",
+                          "span": {
+                            "start": 0,
+                            "end": 11
+                          },
+                          "reason": null,
+                          "purpose": null
+                        }
+                      ]
+                    }
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T12:22:31Z",
+                  "updated_at": "2026-11-27T12:22:31Z",
+                  "completed_at": "2026-11-27T12:22:31.669009Z",
+                  "cancelled_at": null
+                },
+                "executor_called": true,
+                "fenced": false,
+                "can_retry": false
+              },
+              "SQL": 142,
+              "DML": 4,
+              "elapsed_ms": 93.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\EVIDENCE.json",
+      "sha256": "aa2dd9ac73486447e971c3ac6ebecf7537ffc5210dffae52213430cb6bd45169",
+      "failures": [
+        {
+          "id": "INIT",
+          "status": "FAIL",
+          "error": "BrowserType.launch_persistent_context: Timeout 180000ms exceeded.\nCall log:\n  - <launching> C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --proxy-server=http://127.0.0.1:63873 --proxy-bypass-list=127.0.0.1 --user-data-dir=C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile --remote-debugging-pipe about:blank\n  - <launched> pid=26508\n  - [pid=26508][err] [26508:20952:1127/211544.333:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\n  - [pid=26508][err] [26508:27020:1127/211544.430:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:20952:1127/211544.430:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다. (0x20)\n  - [pid=26508][err] [26508:27020:1127/211544.439:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:18272:1127/211544.454:ERROR:services\\device\\public\\cpp\\geolocation\\system_geolocation_source_win.cc:124] Failed to create IAppCapability: 액세스가 거부되었습니다. (0x80070005)\n  - [pid=26508][err] [26508:27020:1127/211544.472:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:20952:1127/211544.472:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다. (0x20)\n  - [pid=26508][err] [26508:27020:1127/211544.472:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:27020:1127/211544.487:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:20952:1127/211544.487:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다. (0x20)\n  - [pid=26508][err] [26508:27020:1127/211544.487:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:27020:1127/211544.500:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:20952:1127/211544.500:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다. (0x20)\n  2 × [pid=26508][err] [26508:27020:1127/211544.505:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:27020:1127/211544.505:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\n  2 × [pid=26508][err] [26508:20952:1127/211544.621:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다. (0x20)\n  - [pid=26508] <process did exit: exitCode=2147483651, signal=null>\n  - [pid=26508] starting temporary directories cleanup\n  - [pid=26508] finished temporary directories cleanup\n",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\run_web.py\", line 58, in main\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-b-step5-b6-playwright-offline-recovery-20261117-1\\.venv\\Lib\\site-packages\\playwright\\sync_api\\_generated.py\", line 4412, in launch_persistent_context\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.launch_persistent_context(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<52 lines>...\n        )\n        ^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-b-step5-b6-playwright-offline-recovery-20261117-1\\.venv\\Lib\\site-packages\\playwright\\_impl\\_sync_base.py\", line 111, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-b-step5-b6-playwright-offline-recovery-20261117-1\\.venv\\Lib\\site-packages\\playwright\\_impl\\_browser_type.py\", line 170, in launch_persistent_context\n    result = await self._channel.send_return_as_dict(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"launchPersistentContext\", TimeoutSettings.launch_timeout, params\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-b-step5-b6-playwright-offline-recovery-20261117-1\\.venv\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 105, in send_return_as_dict\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-b-step5-b6-playwright-offline-recovery-20261117-1\\.venv\\Lib\\site-packages\\playwright\\_impl\\_connection.py\", line 636, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: BrowserType.launch_persistent_context: Timeout 180000ms exceeded.\nCall log:\n  - <launching> C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --proxy-server=http://127.0.0.1:63873 --proxy-bypass-list=127.0.0.1 --user-data-dir=C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile --remote-debugging-pipe about:blank\n  - <launched> pid=26508\n  - [pid=26508][err] [26508:20952:1127/211544.333:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\n  - [pid=26508][err] [26508:27020:1127/211544.430:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:20952:1127/211544.430:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다. (0x20)\n  - [pid=26508][err] [26508:27020:1127/211544.439:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:18272:1127/211544.454:ERROR:services\\device\\public\\cpp\\geolocation\\system_geolocation_source_win.cc:124] Failed to create IAppCapability: 액세스가 거부되었습니다. (0x80070005)\n  - [pid=26508][err] [26508:27020:1127/211544.472:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:20952:1127/211544.472:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다. (0x20)\n  - [pid=26508][err] [26508:27020:1127/211544.472:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:27020:1127/211544.487:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:20952:1127/211544.487:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다. (0x20)\n  - [pid=26508][err] [26508:27020:1127/211544.487:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:27020:1127/211544.500:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:20952:1127/211544.500:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다. (0x20)\n  2 × [pid=26508][err] [26508:27020:1127/211544.505:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\n  - [pid=26508][err] [26508:27020:1127/211544.505:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\n  2 × [pid=26508][err] [26508:20952:1127/211544.621:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-first\\profile\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다. (0x20)\n  - [pid=26508] <process did exit: exitCode=2147483651, signal=null>\n  - [pid=26508] starting temporary directories cleanup\n  - [pid=26508] finished temporary directories cleanup\n\n"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-host\\EVIDENCE.json",
+      "sha256": "c70b566111b4fd6e9881035edfe7189d4d7e0899362fcd352e8bbd5f0cd22c9f",
+      "failures": [
+        {
+          "id": "OWEB01",
+          "status": "FAIL",
+          "error": "{'detail': '사물 변경의 처리 결과를 확인하지 못했어요. 자동으로 다시 실행하지 않아요.'}",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\run_web.py\", line 114, in main\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\run_web.py\", line 98, in send\nAssertionError: {'detail': '사물 변경의 처리 결과를 확인하지 못했어요. 자동으로 다시 실행하지 않아요.'}\n"
+        }
+      ]
+    }
+  ],
+  "source_manifest_sha256": "be54ac19dbde5ee4fd201528826c4e1c0393532c777493f106d763d04f37efc5",
+  "source_files": 26,
+  "model": "NOT_RUN; deterministic server policy / synthetic typed candidates, no endpoint audit",
+  "PostgreSQL": "NOT_RUN; SQLite Migration is not PostgreSQL execution",
+  "Web": {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-report-web-20261127-1\\web-commit-source\\EVIDENCE.json",
+    "sha256": "45cea6b9a44a56aaff26ec6f2d23aa88dd8ad34bf64f81777929072c49b955aa",
+    "results": [
+      {
+        "id": "OWEB01",
+        "status": "PASS",
+        "reply": "사용자가 지정한 노트북의 직접 보고 “ 노트북은 소음 때문에 불편했어.”를 참고했어요. 현재 소유·사용 상태를 이 기록만으로 확정하지 않아요. 명시적인 기억 정정 이력을 반영했으며 원래 보고 문구는 그대로 인용했어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 교체를 결정하기 전에 보고한 불편 이유와 사용 목적을 비교 기준으로 정리하고, 수리 후 계속 사용할지 새 구매 후보와 비교해 보세요.",
+        "approval_before_delta": 0,
+        "revision_after": 1,
+        "auto_chat": 0,
+        "stored_sessions_preserved": true
+      }
+    ]
+  },
+  "states": {
+    "D2": "PARTIAL",
+    "D1": "local closure preserved; Place overall PARTIAL",
+    "PostgreSQL_concurrency": "HOLD",
+    "Safe_Mode": "HOLD",
+    "Behavior": "HOLD",
+    "Release": "BLOCKED"
+  },
+  "runs": {
+    "noie-d2-state-contracts-final-20261127-1": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-contracts-final-20261127-1\\EVIDENCE.json",
+      "sha256": "c7505b15ec27cd639cccda3e5c0bb0da6281f2e01d12e1b77c680dcaa86c8810",
+      "results": [
+        {
+          "id": "T01",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "report": {
+                "id": "db7f567c-b45e-4952-8d14-fc5c748e484c",
+                "identity_id": "26e444d6-7dd2-45a8-b48c-d3b77fcf3afd",
+                "revision": 1,
+                "withdrawn": false,
+                "facts": [
+                  {
+                    "facet": "purchase_intent",
+                    "value": "wish",
+                    "subject": "self",
+                    "basis": "direct",
+                    "temporal": "future",
+                    "span": {
+                      "start": 0,
+                      "end": 11
+                    },
+                    "reason": null,
+                    "purpose": null,
+                    "quote": "노트북을 사고 싶어.",
+                    "reason_text": null,
+                    "purpose_text": null
+                  },
+                  {
+                    "facet": "ownership",
+                    "value": "not_owns",
+                    "subject": "self",
+                    "basis": "direct",
+                    "temporal": "current",
+                    "span": {
+                      "start": 11,
+                      "end": 29
+                    },
+                    "reason": null,
+                    "purpose": null,
+                    "quote": " 지금 노트북은 내 것이 아니야.",
+                    "reason_text": null,
+                    "purpose_text": null
+                  }
+                ],
+                "message_id": "3aa88d0d-739f-4500-82d1-1c9952d4a604",
+                "reported_at": "2026-11-27T12:28:33+00:00",
+                "recorded_at": "2026-11-27T12:28:33.537111+00:00",
+                "history": [],
+                "source_hash": "71470f7ae32c103099ff38995dbe25802982c12a5d6e94e6efd403f2184bd794",
+                "digest": "167ca17677b9c66a3981322ad80d92b937cab638b52e40dd404bc930b44f113d",
+                "identity_name": "노트북"
+              }
+            },
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T02",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T03",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T04",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 0,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T05",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T06",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "personalized": "사용자가 지정한 노트북의 직접 보고 “ 노트북은 소음 때문에 불편했어.”를 참고했어요. 현재 소유·사용 상태를 이 기록만으로 확정하지 않아요. 명시적인 기억 정정 이력을 반영했으며 원래 보고 문구는 그대로 인용했어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 교체를 결정하기 전에 보고한 불편 이유와 사용 목적을 비교 기준으로 정리하고, 수리 후 계속 사용할지 새 구매 후보와 비교해 보세요.",
+              "after_withdrawal": {
+                "conversation_id": "95d37e7d-0bfb-4317-955d-60259becc8fb",
+                "message_id": "eda07965-e066-4788-99f1-efc6714799f7",
+                "content_role": "proposal",
+                "state": "restricted",
+                "reply": null
+              }
+            },
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T07",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T08",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T09",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T10",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T11",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "cost": [
+                {
+                  "records": 1,
+                  "reference_repeated_SQL": 46,
+                  "batched_SQL": 41
+                },
+                {
+                  "records": 5,
+                  "reference_repeated_SQL": 66,
+                  "batched_SQL": 41
+                },
+                {
+                  "records": 10,
+                  "reference_repeated_SQL": 91,
+                  "batched_SQL": 41
+                }
+              ],
+              "reference": "Same read with redundant per-source material lookups; not historic Place SQL4571 fixture"
+            },
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T12",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T13",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T14",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T15",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T16",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T17",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "lifecycle_reply": "사용자가 지정한 작업기기의 직접 보고 “ 노트북은 발열 때문에 불편했어.”를 참고했어요. 현재 정상 작동한다는 사용자 보고가 있어요. 명시적인 기억 정정 이력을 반영했으며 원래 보고 문구는 그대로 인용했어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 교체를 결정하기 전에 보고한 불편 이유와 사용 목적을 비교 기준으로 정리하고, 수리 후 계속 사용할지 새 구매 후보와 비교해 보세요.",
+              "report_id": "7c753b40-0094-4b20-92bf-7099cd1a26c6",
+              "target": "b8929c37-7c11-46e9-a097-27a8c9e4d0e2",
+              "automatic_daily": 0,
+              "automatic_progress": 0
+            },
+            {
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T18",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        }
+      ]
+    },
+    "noie-d2-state-gateway-final-20261127-1": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-gateway-final-20261127-1\\EVIDENCE.json",
+      "sha256": "751371fb35fe1686a1e88621c2305f3a83475fb478fae690d8bf3a23c05d378f",
+      "results": [
+        {
+          "id": "T01",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "report": {
+                "id": "a653d804-aa69-40c6-9da0-e063c6be7259",
+                "identity_id": "fe66b6bf-0fe8-4735-9372-a13eed980ce6",
+                "revision": 1,
+                "withdrawn": false,
+                "facts": [
+                  {
+                    "facet": "purchase_intent",
+                    "value": "wish",
+                    "subject": "self",
+                    "basis": "direct",
+                    "temporal": "future",
+                    "span": {
+                      "start": 0,
+                      "end": 11
+                    },
+                    "reason": null,
+                    "purpose": null,
+                    "quote": "노트북을 사고 싶어.",
+                    "reason_text": null,
+                    "purpose_text": null
+                  },
+                  {
+                    "facet": "ownership",
+                    "value": "not_owns",
+                    "subject": "self",
+                    "basis": "direct",
+                    "temporal": "current",
+                    "span": {
+                      "start": 11,
+                      "end": 29
+                    },
+                    "reason": null,
+                    "purpose": null,
+                    "quote": " 지금 노트북은 내 것이 아니야.",
+                    "reason_text": null,
+                    "purpose_text": null
+                  }
+                ],
+                "message_id": "7357682b-9470-46c6-b01a-c0e88ea51ab2",
+                "reported_at": "2026-11-27T12:29:48+00:00",
+                "recorded_at": "2026-11-27T12:29:48.765466+00:00",
+                "history": [],
+                "source_hash": "71470f7ae32c103099ff38995dbe25802982c12a5d6e94e6efd403f2184bd794",
+                "digest": "147a953322781f4ec9fd16cae3778646a02de9d4f1543c2eb3ef5972d39bbf53",
+                "identity_name": "노트북"
+              }
+            },
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T06",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "personalized": "사용자가 지정한 노트북의 직접 보고 “ 노트북은 소음 때문에 불편했어.”를 참고했어요. 현재 소유·사용 상태를 이 기록만으로 확정하지 않아요. 명시적인 기억 정정 이력을 반영했으며 원래 보고 문구는 그대로 인용했어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 교체를 결정하기 전에 보고한 불편 이유와 사용 목적을 비교 기준으로 정리하고, 수리 후 계속 사용할지 새 구매 후보와 비교해 보세요.",
+              "after_withdrawal": {
+                "conversation_id": "15926e5e-e044-4a6f-b558-df23e6132d1c",
+                "message_id": "65518b1d-90ab-41ae-80d0-a17ab8ee7308",
+                "content_role": "proposal",
+                "state": "restricted",
+                "reply": null
+              }
+            },
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T08",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T09",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T10",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T14",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T18",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        }
+      ]
+    },
+    "noie-d2-state-actor-final-20261127-1": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-actor-final-20261127-1\\EVIDENCE.json",
+      "sha256": "36793f6090bd2bf2bc00f129cb10d6bd226f39f1ffcc7590313b8a866bb8475c",
+      "results": [
+        {
+          "id": "T01",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "report": {
+                "id": "38fde4d1-c6b2-4750-960a-7be7322d73e7",
+                "identity_id": "9117a2ce-ecc0-4bae-9cfc-113f53634c86",
+                "revision": 1,
+                "withdrawn": false,
+                "facts": [
+                  {
+                    "facet": "purchase_intent",
+                    "value": "wish",
+                    "subject": "self",
+                    "basis": "direct",
+                    "temporal": "future",
+                    "span": {
+                      "start": 0,
+                      "end": 11
+                    },
+                    "reason": null,
+                    "purpose": null,
+                    "quote": "노트북을 사고 싶어.",
+                    "reason_text": null,
+                    "purpose_text": null
+                  },
+                  {
+                    "facet": "ownership",
+                    "value": "not_owns",
+                    "subject": "self",
+                    "basis": "direct",
+                    "temporal": "current",
+                    "span": {
+                      "start": 11,
+                      "end": 29
+                    },
+                    "reason": null,
+                    "purpose": null,
+                    "quote": " 지금 노트북은 내 것이 아니야.",
+                    "reason_text": null,
+                    "purpose_text": null
+                  }
+                ],
+                "message_id": "429950a7-b88f-4c82-ae65-2097e19364af",
+                "reported_at": "2026-11-27T12:31:27+00:00",
+                "recorded_at": "2026-11-27T12:31:27.396357+00:00",
+                "history": [],
+                "source_hash": "71470f7ae32c103099ff38995dbe25802982c12a5d6e94e6efd403f2184bd794",
+                "digest": "834b9ebc65a8bd6a1a988f406f8bb99f0fa485a94e8a3ac18d2c04ff92de09a6",
+                "identity_name": "노트북"
+              }
+            },
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T02",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T05",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T06",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "personalized": "사용자가 지정한 노트북의 직접 보고 “ 노트북은 소음 때문에 불편했어.”를 참고했어요. 현재 소유·사용 상태를 이 기록만으로 확정하지 않아요. 명시적인 기억 정정 이력을 반영했으며 원래 보고 문구는 그대로 인용했어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 교체를 결정하기 전에 보고한 불편 이유와 사용 목적을 비교 기준으로 정리하고, 수리 후 계속 사용할지 새 구매 후보와 비교해 보세요.",
+              "after_withdrawal": {
+                "conversation_id": "a593a27d-92d1-409c-8a36-f651d3282b7f",
+                "message_id": "13a03a8c-de42-44b1-8753-2f1f04257655",
+                "content_role": "proposal",
+                "state": "restricted",
+                "reply": null
+              }
+            },
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T08",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T12",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T17",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "lifecycle_reply": "사용자가 지정한 작업기기의 직접 보고 “ 노트북은 발열 때문에 불편했어.”를 참고했어요. 현재 정상 작동한다는 사용자 보고가 있어요. 명시적인 기억 정정 이력을 반영했으며 원래 보고 문구는 그대로 인용했어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 교체를 결정하기 전에 보고한 불편 이유와 사용 목적을 비교 기준으로 정리하고, 수리 후 계속 사용할지 새 구매 후보와 비교해 보세요.",
+              "report_id": "bac472c5-c6b1-492f-8df0-868929f1eb5e",
+              "target": "a6806a47-6863-4192-840f-1c420faa6d6b",
+              "automatic_daily": 0,
+              "automatic_progress": 0
+            },
+            {
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T18",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        }
+      ]
+    },
+    "noie-d2-state-personal-final-20261127-1": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-personal-final-20261127-1\\EVIDENCE.json",
+      "sha256": "fdba8cdeba44b361cbccec8cb470625c18ef55b3335ad72cadd7b692b0054c01",
+      "results": [
+        {
+          "id": "T06",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "personalized": "사용자가 지정한 노트북의 직접 보고 “ 노트북은 소음 때문에 불편했어.”를 참고했어요. 현재 소유·사용 상태를 이 기록만으로 확정하지 않아요. 명시적인 기억 정정 이력을 반영했으며 원래 보고 문구는 그대로 인용했어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 교체를 결정하기 전에 보고한 불편 이유와 사용 목적을 비교 기준으로 정리하고, 수리 후 계속 사용할지 새 구매 후보와 비교해 보세요.",
+              "after_withdrawal": {
+                "conversation_id": "dc0fc7f9-5586-4838-8756-15c22a3d09ae",
+                "message_id": "61ae3722-041d-47fe-b28c-2a786bc73cb5",
+                "content_role": "proposal",
+                "state": "restricted",
+                "reply": null
+              }
+            },
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T12",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T14",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T17",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "lifecycle_reply": "사용자가 지정한 작업기기의 직접 보고 “ 노트북은 발열 때문에 불편했어.”를 참고했어요. 현재 정상 작동한다는 사용자 보고가 있어요. 명시적인 기억 정정 이력을 반영했으며 원래 보고 문구는 그대로 인용했어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 현재 정상 작동한다는 보고를 바탕으로 불편이 계속되는지 먼저 확인하고, 실제 사용 목적과 교체 후보를 비교해 보세요.",
+              "report_id": "2abbd55c-c5de-4081-a447-095f74ab3442",
+              "target": "afea00e0-852b-4e19-856f-566dbc254a7d",
+              "automatic_daily": 0,
+              "automatic_progress": 0
+            },
+            {
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        }
+      ]
+    },
+    "noie-d2-state-ownership-time-final-20261127-1": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-ownership-time-final-20261127-1\\EVIDENCE.json",
+      "sha256": "028163548c024e58154eac0e41cf33ab111218dba6e5e6e2c4a4e2450c2362a0",
+      "results": [
+        {
+          "id": "T01",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "report": {
+                "id": "f9c17d79-ee23-428f-a803-432e3c1976c8",
+                "identity_id": "aa4d3de0-a195-4c7e-b736-f25e52ae4e59",
+                "revision": 1,
+                "withdrawn": false,
+                "facts": [
+                  {
+                    "facet": "purchase_intent",
+                    "value": "wish",
+                    "subject": "self",
+                    "basis": "direct",
+                    "temporal": "future",
+                    "span": {
+                      "start": 0,
+                      "end": 11
+                    },
+                    "reason": null,
+                    "purpose": null,
+                    "quote": "노트북을 사고 싶어.",
+                    "reason_text": null,
+                    "purpose_text": null
+                  },
+                  {
+                    "facet": "ownership",
+                    "value": "not_owns",
+                    "subject": "self",
+                    "basis": "direct",
+                    "temporal": "current",
+                    "span": {
+                      "start": 11,
+                      "end": 29
+                    },
+                    "reason": null,
+                    "purpose": null,
+                    "quote": " 지금 노트북은 내 것이 아니야.",
+                    "reason_text": null,
+                    "purpose_text": null
+                  }
+                ],
+                "message_id": "a9196a17-c424-4c99-8753-140f090bbb56",
+                "reported_at": "2026-11-27T12:34:01+00:00",
+                "recorded_at": "2026-11-27T12:34:02.072243+00:00",
+                "history": [],
+                "source_hash": "71470f7ae32c103099ff38995dbe25802982c12a5d6e94e6efd403f2184bd794",
+                "digest": "f1f0a74538936d54877d0f30a1322516785529f495c52f899afca7ded8dde341",
+                "identity_name": "노트북"
+              }
+            },
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T04",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 0,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T12",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        }
+      ]
+    },
+    "noie-d2-state-impact-accepted-20261127-1": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-impact-accepted-20261127-1\\EVIDENCE.json",
+      "sha256": "4af2e49edd9cf650e14e2d297ae68a9effe2a94504bd284d6b6eea0ab5f6887a",
+      "results": [
+        {
+          "id": "X01",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ]
+        },
+        {
+          "id": "X07",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "current_restoration": {
+                "conversation_id": "85199c0b-3b1b-417e-b8f3-12bccd5a3853",
+                "message_id": "e0898ff4-13b6-48f3-8467-9a728035626c",
+                "content_role": "response",
+                "state": "allowed",
+                "reply": "승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요."
+              },
+              "old_preview_restoration": {
+                "conversation_id": "85199c0b-3b1b-417e-b8f3-12bccd5a3853",
+                "message_id": "bb0efd57-82ee-4b0b-91fd-d0c0801a5a3a",
+                "content_role": "response",
+                "state": "restricted",
+                "reply": null
+              },
+              "read_net_storage_delta": 0
+            },
+            {
+              "final_reply": "승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.",
+              "synthetic_model": "NOT_USED: deterministic server dialogue"
+            },
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ]
+        },
+        {
+          "id": "X13",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "domain_counts": {
+                "Daily": 1,
+                "Activity": 1,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ]
+        },
+        {
+          "id": "X17",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "domain_counts": {
+                "Daily": 1,
+                "Activity": 1,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ]
+        },
+        {
+          "id": "D03",
+          "status": "PASS",
+          "error": null,
+          "facts": []
+        },
+        {
+          "id": "D05",
+          "status": "PASS",
+          "error": null,
+          "facts": []
+        },
+        {
+          "id": "D09",
+          "status": "PASS",
+          "error": null,
+          "facts": []
+        },
+        {
+          "id": "R02",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "common_impact": [
+                {
+                  "domain": "D",
+                  "scenario": "plan_normal",
+                  "status": "PASS"
+                },
+                {
+                  "domain": "D",
+                  "scenario": "plan_message",
+                  "status": "PASS"
+                },
+                {
+                  "domain": "D",
+                  "scenario": "cache_normal",
+                  "status": "PASS"
+                },
+                {
+                  "domain": "G",
+                  "scenario": "cache_normal",
+                  "status": "PASS"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "validated_sources": {
+    "backend/agent/action_service.py": {
+      "sha256": "4fc6062b951dc8c06ffccbc30b20e5034b3fd723472c80183a53f3b107b62f36",
+      "blob": "9d3bc2b9ada3254d763f6b92bee33a0511df3325"
+    },
+    "backend/agent/chat_recommendation_binding.py": {
+      "sha256": "dc508880bbb9b6aa04c8680d89b87b116759a89ce0c9fd7ab588c8f43c47ed04",
+      "blob": "f97d1cd86e0941df2da6da8081ad1d0f3cd47979"
+    },
+    "backend/agent/executor_registry.py": {
+      "sha256": "1364437e34472d64df163027e7743ad9a4d262f924d2aa318f05d8d15c1bbbdc",
+      "blob": "a06e2049d2ba7b3d3a91291b826b6d12bf2471a4"
+    },
+    "backend/agent/object_action_admission.py": {
+      "sha256": "758b3eea5a2ac4dbf8a82fb795d3bde446e757dc666c4c0436ec04f8f7899db5",
+      "blob": "3206051a56027a20bc0b4d78e196b81c06697071"
+    },
+    "backend/agent/object_dialogue.py": {
+      "sha256": "43f1632ad484709d88af6754c611a7a77bccf11f357f71bfbe024fb93d2cde47",
+      "blob": "c4058ab651f747e7fa423758d0ae056cd8beb704"
+    },
+    "backend/agent/recommendation_service.py": {
+      "sha256": "564e295f48b3a4d324e1de828e89aeecbc1742403fbb6c3d61748f64091a6aa6",
+      "blob": "ec6a0dea8e1ac8b84ddb7dceb2e268e4dc0b432e"
+    },
+    "backend/agent/suggest_recommendation_executor.py": {
+      "sha256": "38968f51d1693da54df140f5c8bc308531956869daaed95d10ee00dc64cb62ce",
+      "blob": "a95de1409c134c9d38560d9deee76cf54b454493"
+    },
+    "backend/agent/thing_app_schemas.py": {
+      "sha256": "f2f0fe7c885cf6ef6bcad6c39d0b1f7eeb716d1cfb6d559aa0991f612c227358",
+      "blob": "27e853d69eda6d2407a8bfd48fce4cac094afe2f"
+    },
+    "backend/agent/thing_app_service.py": {
+      "sha256": "bca211668d0996bfd9b02458d0a0dff7cd5c7f274a0bb267cf7c4e5d65bbc1b8",
+      "blob": "2e6259334dfd2502f44bb59b16d3bac4c153c9e5"
+    },
+    "backend/agent/thing_correction_service.py": {
+      "sha256": "3429da01e6f2dff3a4e8f0f55d02bfe2b71700d5e6daf7afcbe4ecefda3250be",
+      "blob": "8a418e80ef9c8bba692a3aa4cf85f69223734d5a"
+    },
+    "backend/agent/thing_report_dialogue.py": {
+      "sha256": "3c2743c8f34cb10e1a4040df900ec3d127aa7f90446f99a555818e91e581c39c",
+      "blob": "7816704fd6530328f5b836651a315442e674b619"
+    },
+    "backend/agent/thing_report_executor.py": {
+      "sha256": "b181216937262ee7db9bcb38e5954990957651744584ab82bd70c4d136c7dfad",
+      "blob": "b1cdbc950fa42bf1a561a95e92ec344f69fd8859"
+    },
+    "backend/agent/thing_report_parser.py": {
+      "sha256": "a8b7e0c3e22183a57fac8a136a6a37256196220e9d42b7be355e34ffa23b4446",
+      "blob": "91eb2bd0271fa14b39e9418ee68eb0170bcc8b9b"
+    },
+    "backend/agent/thing_report_schemas.py": {
+      "sha256": "7f0bfcf04ccfbc592ee7769c5c757725e2f9856ac8d28affc8207115d5b44fe0",
+      "blob": "c44e1504d1d722f21dd723adee76c1b706c083f4"
+    },
+    "backend/agent/thing_report_service.py": {
+      "sha256": "dde22db2a42bb9c4139b9330518f8cf214735dfbcea7a73c7b6e98811a3a006f",
+      "blob": "8065748195ac3c05d473d25d7225bc7f7ea003a6"
+    },
+    "backend/agent/thing_suggestion.py": {
+      "sha256": "9679359d1d3b29d177c414cb95c770e66913042f26b19ab4720694c30b47a317",
+      "blob": "71756b6a9a5933a38a6ec0fa1a16e77c667afbcd"
+    },
+    "backend/agent/tool_registry.py": {
+      "sha256": "b28ebed6f411a37944078810bcb0b6aac78d837ce4ce1b7fdee60acec84df0fb",
+      "blob": "318d1029feb1562b1c1dd5f782b84464c713d2a8"
+    },
+    "backend/agent/tool_schemas.py": {
+      "sha256": "2e50a11da2e8616631dd8b8470f77b5765458962363466227ea9cd3e091489ac",
+      "blob": "b21fcfb65fb842706ff8a46ebbf49adf3e99c760"
+    },
+    "backend/chat_agent_integration_service.py": {
+      "sha256": "9e6891d9070c055ac1d963db283ea9c9a1c77c3315d267ca4dad38fcbbe56cf6",
+      "blob": "dd45b91b9c0b9015c1d6b9d5fe4422c0df1774bc"
+    },
+    "backend/evals/d2_object_acceptance_tests.py": {
+      "sha256": "dc96dba9247614ded085213a368ab9690324ea5edc0a54deda8f1c00f941075f",
+      "blob": "503eb44cd57a08e3f60990abf5fa031762579ef1"
+    },
+    "backend/evals/thing_report_tests.py": {
+      "sha256": "2d6229ecddbf0ebb08ca6f7d63c27064025e4033337de4d80b4824387fa5a7a7",
+      "blob": "f6e36662c9f3badc43ff5413922c11ace386516c"
+    },
+    "backend/lv4_production_service.py": {
+      "sha256": "56867461fb6b497b8a513ed37077a5fbfc396fd4819c2b39fea4800b30a14cd5",
+      "blob": "bdf1521d1359dc35b004aecfc59673647c387663"
+    },
+    "backend/main.py": {
+      "sha256": "44daadf983e50ca319030797336ffeab56ef80acd42a235b1a922701dec71211",
+      "blob": "b6e1cdac2744aad9985df7d97595a0612d7b5ee7"
+    },
+    "backend/migrations/versions/20261127_0035_thing_reports.py": {
+      "sha256": "9ff106430a4a6a1c3ede59e4b1e6b7d52f0ee61fb347702b66e283259fee728a",
+      "blob": "7a8f5be5d3f7aaa81b3a67c3c13bc40159582101"
+    },
+    "backend/models/__init__.py": {
+      "sha256": "9b067a4a47b859d2cdddb7f182ddc22c1726132435f2e63cc4497c0338a6a5f1",
+      "blob": "5aba55c837c6f3d0aba91155888c092c9b14917d"
+    },
+    "backend/models/thing_report.py": {
+      "sha256": "8f8acaaf4be456bf706f1993c2df962f7851cec507c46d370246e6cd4bcfb0b1",
+      "blob": "78cac0caf244eaf16a31dec0592ac2d84dc922fa"
+    }
+  },
+  "code_checks": {
+    "AST": "26 PASS",
+    "TypeScript": "PASS",
+    "diff_check": "PASS",
+    "alembic_head": "20261127_0035",
+    "mobile_product_diff": "EMPTY"
+  },
+  "source_match": "26/26 raw SHA256 and normalized Git blobs match committed product",
+  "compatibility": "Missing original Object source hashes HOLD; no backfill; old Object reviews can fail closed after new projection fields"
+}
