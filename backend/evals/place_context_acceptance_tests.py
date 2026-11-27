@@ -418,6 +418,69 @@ def run():
             from run_place_tests import run_validation
             run_validation()
 
+        def assert_no_other_domain_writes(self):
+            for model in (Recommendation, DailyLifeEvent, GoalProgressEvent):
+                self.assertEqual(self.rows(model), [])
+
+        def test_L01_multiple_past_places_bind_only_current_source(self):
+            text = '어제 작업실에 있었어. 아까 카페에 있었어. 현재 도서관에 있어.'
+            response = self.chat(text, dict(place_name='도서관', kind='context', preference=None, occurred_at=None))
+            rows = self.rows(PlaceEvent)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual((rows[0].place_name, rows[0].kind, str(rows[0].message_id)),
+                             ('도서관', 'context', response['user_message_id']))
+            self.now = datetime.now(timezone.utc)
+            self.assertEqual(self.state().place, '도서관')
+            # A location mention alone does not authorize recommendation context reads.
+            for places in self.contexts('작업실 카페 도서관 중 어디에 있을까?'):
+                self.assertEqual(places, [])
+            for places in self.contexts('카페 갈까 도서관 갈까?'):
+                self.assertEqual([r['place_name'] if isinstance(r, dict) else r.place_name for r in places], ['도서관'])
+            self.assert_no_other_domain_writes()
+
+        def test_L02_past_visit_and_future_plan_do_not_move_current_place(self):
+            self.record('지금 연구실에 있어.', '연구실')
+            text = '어제 도서관에 있었어. 내일 카페에 있을 거야.'
+            response = self.chat(text, dict(place_name='도서관', kind='visit', preference=None, occurred_at=None))
+            self.now = datetime.now(timezone.utc)
+            self.assertEqual(self.state().place, '연구실')
+            rows = self.rows(PlaceEvent)
+            self.assertEqual(sorted((r.place_name, r.kind) for r in rows), [('도서관', 'visit'), ('연구실', 'context')])
+            visit = next(r for r in rows if r.kind == 'visit')
+            self.assertEqual(str(visit.message_id), response['user_message_id'])
+            self.assertIsNone(visit.occurred_at)
+            self.assertIsNone(visit.preference)
+            self.assert_no_other_domain_writes()
+
+        def test_L03_followup_reference_does_not_invent_a_new_report(self):
+            original, _, mid = self.record('지금 도서관에 있어.', '도서관')
+            before = self.state().model_dump(mode='json')
+            texts = ['거기에 도착했어.', '거기는 지금 어때?', '현재 카페에 있다면 좋겠어.',
+                     '친구가 지금 카페에 있어.', '"현재 카페에 있어."라는 예문이야.']
+            for text in texts:
+                self.chat(text)
+                self.now = datetime.now(timezone.utc)
+                self.assertEqual(self.state().model_dump(mode='json'), before, text)
+                self.assertEqual([(r.id, r.message_id) for r in self.rows(PlaceEvent)], [(original.id, mid)])
+            self.observations['reference_scope'] = 'Previous explicit report retained; no new deictic target inferred'
+            self.assert_no_other_domain_writes()
+
+        def test_L04_preference_followup_is_not_current_location(self):
+            self.record('지금 도서관에 있어.', '도서관')
+            response = self.chat('카페는 좋아.', dict(place_name='카페', kind='preference', preference='like', occurred_at=None))
+            self.now = datetime.now(timezone.utc)
+            self.assertEqual(self.state().place, '도서관')
+            rows = self.rows(PlaceEvent)
+            self.assertEqual(len(rows), 2)
+            preference = next(r for r in rows if r.kind == 'preference')
+            self.assertEqual((preference.place_name, preference.preference, str(preference.message_id)),
+                             ('카페', 'like', response['user_message_id']))
+            for places in self.contexts('카페 갈까 도서관에 있을까?'):
+                values = [r if isinstance(r, dict) else r.model_dump() for r in places]
+                self.assertTrue(any(r['kind'] == 'preference' and r['place_name'] == '카페' and r['preference'] == 'like' for r in values))
+                self.assertTrue(any(r['kind'] == 'context' and r['place_name'] == '도서관' for r in values))
+            self.assert_no_other_domain_writes()
+
         def test_R01_existing_place_bridge_and_critic_regressions(self):
             from run_context_bridge_tests import BridgeTests
             names = ['test_empty_place', 'test_place_limit', 'test_non_place_question_skips_provider',
