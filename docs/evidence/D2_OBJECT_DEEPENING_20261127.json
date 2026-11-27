@@ -1,0 +1,2403 @@
+{
+  "product_commit": "37209ecb42006601708e455fd41a2a41bf017456",
+  "parent": "754db460b75ca5425b6377ca0250374d76b5faf2",
+  "branch": "dev/noie-d2-object-deepening-20261127",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127",
+  "exact_validated_sources": {
+    "backend/agent/action_service.py": "81c157801b4203fc668c7f547394d1447e2eca7ccb3951f069296eeba61041e6",
+    "backend/agent/executor_registry.py": "aca773ae0a5159d6ff476430d1785d4d05b2246a12dcd0736bfcfbe97d2eab90",
+    "backend/agent/object_action_admission.py": "854b3cb95ef13d3f9f56a06a2704b3e9a87731d9a135002a08390b6bf3b0c9b2",
+    "backend/agent/object_dialogue.py": "f3986bfa292f685160cb2ad698b2898c68c8a767472b28edf1c12095a1af8736",
+    "backend/agent/recommendation_service.py": "2b0e4426b7341d6275badffb800e0a926b4ee3a160cc811bdafb815d2a89dc6e",
+    "backend/agent/thing_apply_schemas.py": "f359796777386b8ad3e0763ca86d114b4fc5c8a7191e71c9e7d7c3b36fd20caa",
+    "backend/agent/thing_correction_service.py": "b97cf395b4a72c910cec62e558b42595b33f9d47e7a5b886c39b5099173d7f43",
+    "backend/agent/thing_effective_service.py": "d8773d0d673866e1412fd865ec353097040da6652ea051030129f93120be7443",
+    "backend/agent/thing_information_service.py": "fd3c0d12f3ae789a2746a897f3f1eb5846632f08dc8e3c833b2d3b7499c6f562",
+    "backend/agent/thing_management_service.py": "18ffe948655dac1e2d003216d9b39c8ecd1b75ff4b0d1d0e88b540901c10383e",
+    "backend/agent/thing_transition_executor.py": "a9fbe8bd3632d07bea74623f49848375daa221f82c719abe9335efbdd0fd138c",
+    "backend/agent/thing_transition_service.py": "ec888194fbe8fb45d63719ba523fc6617fc40a095b37b7717502024d7de1935a",
+    "backend/agent/tool_registry.py": "d2328cbbb0dc2259fd3552be1034647144c3e21ba5de6f6099229c7b8fbb291e",
+    "backend/agent/tool_schemas.py": "98e85dfd9992926a55280e78390fa74966d5aa96fe8209a35b99be23727eb5d7",
+    "backend/evals/d2_cross_identity_tests.py": "be7cfd14247c4e87b0ccc57c4ccb7e3c4429fcd9f53890e5da68b15b84e1b1ef",
+    "backend/evals/d2_object_acceptance_tests.py": "e1dbf7c1589b460482533d7b58b5ab864efb33eb3f0eea5ac97b232f70fd8954",
+    "backend/main.py": "0b371df3f979bf7562f55922c3f5074e4481a883e8c02cb6935894bbbbf4435f",
+    "backend/schemas.py": "26762ba50a495794883edaadd92e3af128c4965eaea5c7ff801635b31bb40c01",
+    "mobile/App.tsx": "e41f56b5ce373a4e6442283b0a3b1487758de69ca4e47eb75311394a24f8bb2e",
+    "mobile/src/noie/noieApi.ts": "b6ff8d80a5271b005387d1c3b47d1b08bec85dc7eeea07b04810487477d8e9a8",
+    "mobile/src/noie/types.ts": "f248c378810711e1642439cad7d92e7a9fef6b77ed1fffd300b2f646d55bf19d",
+    "mobile/tests/objectDialogueChecks.cjs": "b5a7afb724721d25b4bbd8ef00f1aa9293226d810a7a05e24782b770fa774306"
+  },
+  "source_match": "22 raw SHA256 and normalized Git blobs match",
+  "actual_model": "NOT_RUN",
+  "browser": "NOT_RUN for D2",
+  "native": "NOT_RUN",
+  "D2": "PARTIAL",
+  "PostgreSQL_concurrency": "HOLD",
+  "Safe_Mode": "HOLD",
+  "Behavior": "HOLD",
+  "Release": "BLOCKED",
+  "cost": {
+    "same_fixture_D02_before": [
+      {
+        "path": "/objects/things/read",
+        "text": null,
+        "http": 200,
+        "SQL": 149,
+        "DML": 0,
+        "elapsed_ms": 445.99
+      },
+      {
+        "path": "/objects/things/read",
+        "text": null,
+        "http": 200,
+        "SQL": 149,
+        "DML": 0,
+        "elapsed_ms": 441.13
+      }
+    ],
+    "same_fixture_D02_after": [
+      {
+        "path": "/objects/things/read",
+        "text": null,
+        "http": 200,
+        "SQL": 150,
+        "DML": 0,
+        "elapsed_ms": 452.55
+      },
+      {
+        "path": "/objects/things/read",
+        "text": null,
+        "http": 200,
+        "SQL": 150,
+        "DML": 0,
+        "elapsed_ms": 681.96
+      }
+    ],
+    "new_X07": [
+      {
+        "path": "/chat",
+        "text": "기타 연습했어",
+        "http": 200,
+        "SQL": 59,
+        "DML": 6,
+        "elapsed_ms": 62.22
+      },
+      {
+        "path": "/chat",
+        "text": "기타 연습했어",
+        "http": 200,
+        "SQL": 59,
+        "DML": 6,
+        "elapsed_ms": 85.8
+      },
+      {
+        "path": "/chat",
+        "text": "잘못 연결한 사물 한 건을 다른 대상으로 정정할게.",
+        "http": 200,
+        "SQL": 59,
+        "DML": 6,
+        "elapsed_ms": 51.3
+      },
+      {
+        "path": "/chat",
+        "text": "사물 목록을 보여줘",
+        "http": 200,
+        "SQL": 1015,
+        "DML": 7,
+        "elapsed_ms": 620.66
+      },
+      {
+        "path": "/chat",
+        "text": "2번 사물을 선택할게",
+        "http": 200,
+        "SQL": 533,
+        "DML": 7,
+        "elapsed_ms": 471.81
+      },
+      {
+        "path": "/chat",
+        "text": "이 사물의 연결을 정정할게",
+        "http": 200,
+        "SQL": 412,
+        "DML": 7,
+        "elapsed_ms": 286.92
+      },
+      {
+        "path": "/chat",
+        "text": "1번 연결을 정정할게",
+        "http": 200,
+        "SQL": 1186,
+        "DML": 7,
+        "elapsed_ms": 847.81
+      },
+      {
+        "path": "/chat",
+        "text": "1번 대상으로 옮겨줘",
+        "http": 200,
+        "SQL": 1180,
+        "DML": 9,
+        "elapsed_ms": 736.63
+      },
+      {
+        "path": "/chat",
+        "text": "응",
+        "http": 200,
+        "SQL": 463,
+        "DML": 7,
+        "elapsed_ms": 285.03
+      },
+      {
+        "path": "/chat",
+        "text": "이 사물 변경을 승인할게",
+        "http": 200,
+        "SQL": 2272,
+        "DML": 15,
+        "elapsed_ms": 1621.16
+      },
+      {
+        "path": "/chat",
+        "text": "이 사물 변경을 승인할게",
+        "http": 200,
+        "SQL": 4571,
+        "DML": 17,
+        "elapsed_ms": 3675.44
+      },
+      {
+        "path": "/chat",
+        "text": "이 사물 변경을 승인할게",
+        "http": 200,
+        "SQL": 2723,
+        "DML": 1,
+        "elapsed_ms": 2698.08
+      },
+      {
+        "path": "/chat",
+        "text": "이 사물 변경을 승인할게",
+        "http": 200,
+        "SQL": 1322,
+        "DML": 7,
+        "elapsed_ms": 1161.6
+      }
+    ]
+  },
+  "runs": {
+    "before": {
+      "original": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-deepening-20261127-1\\before\\EVIDENCE.json",
+      "sha256": "b948026003cbfd2d22c868e6ec665b312f4d1870ffe324552e4404c5618636e4",
+      "results": [
+        {
+          "id": "X01",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_cross_identity_tests.py\", line 66, in contract\n    def contract(c):applied(c)\n                    ~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_cross_identity_tests.py\", line 52, in applied\n    left,right,mid,args,prep=prepared(c)\n                             ~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_cross_identity_tests.py\", line 38, in prepared\n    pending=c.plan(PREPARE_TOOL,args,mid)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 95, in plan\n    plans = self.request('/agent/tool-plan', dict(actions=[dict(type='daily_life' if daily else 'object',\n            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        intent=intent, mode='record' if daily else 'execute', reason='Explicit synthetic user selection',\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        confidence=.95, requires_confirmation=False, execution_order=1, arguments=arguments)]))['plans']\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 422 != 200 : {\"detail\":\"요청 형식이 올바르지 않습니다.\"}\n",
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/agent/tool-plan",
+              "request": {
+                "actions": [
+                  {
+                    "type": "object",
+                    "intent": "prepare_thing_identity_transition",
+                    "mode": "execute",
+                    "reason": "Explicit synthetic user selection",
+                    "confidence": 0.95,
+                    "requires_confirmation": false,
+                    "execution_order": 1,
+                    "arguments": {
+                      "transition_type": "correct_link",
+                      "source_identity_id": "eeb5312f-cb23-4ace-a180-a75037ba2fcc",
+                      "source_revision": 1,
+                      "target_identity_id": "f38ba980-355e-43d6-aed9-e82fb3d6adb9",
+                      "target_revision": 1,
+                      "items": [
+                        {
+                          "record_type": "link",
+                          "record_id": "e9e1dd0a-bdc2-48b7-8503-2e26a1c3002c",
+                          "before_identity_id": "eeb5312f-cb23-4ace-a180-a75037ba2fcc",
+                          "proposed_identity_id": "f38ba980-355e-43d6-aed9-e82fb3d6adb9",
+                          "evidence_action_id": "4537a62a-36dc-4912-8d2e-2f839214d47c",
+                          "reason_code": "user_correction"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "http": 422,
+              "response": {
+                "detail": "요청 형식이 올바르지 않습니다."
+              },
+              "SQL": 0,
+              "DML": 0,
+              "elapsed_ms": 8.03
+            }
+          ]
+        },
+        {
+          "id": "D02",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "22c7d62c-3125-4a36-be0c-10d4507e2578"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "22c7d62c-3125-4a36-be0c-10d4507e2578",
+                  "kind": "thing",
+                  "primary_alias": "연습용",
+                  "naming_basis": "user_label"
+                },
+                "revision": 1,
+                "information": {
+                  "details": [],
+                  "experiences": []
+                },
+                "links": [
+                  {
+                    "link_id": "0fe994bd-52ed-47f0-be1f-d92da5a48bf7",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 149,
+              "DML": 0,
+              "elapsed_ms": 441.13
+            }
+          ]
+        }
+      ]
+    },
+    "usage-restriction-before": {
+      "original": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-deepening-20261127-1\\usage-restriction-before\\EVIDENCE.json",
+      "sha256": "bd1fc43c2a72f66ba0bf3a7640c485c136373a9e3ef84dd4d1b0bf18a68bc94a",
+      "results": [
+        {
+          "id": "X17",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_cross_identity_tests.py\", line 280, in restricted_usage\n    before=c.fingerprint();c.request('/objects/things/read',dict(identity_id=ids['identity_id']),404)\n                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 200 != 404 : {\"reference\":{\"identity_id\":\"29dcaff7-a19b-47fb-b96e-960ca9062056\",\"kind\":\"thing\",\"primary_alias\":\"기타\",\"naming_basis\":\"user_label\"},\"revision\":2,\"information\":{\"details\":[],\"experiences\":[{\"action\":\"연습\",\"basis\":\"user_reported\"}]},\"links\":[{\"link_id\":\"f2bfd278-91b7-4dc6-b5ad-71bd8be72447\",\"label\":\"기타\"}],\"links_truncated\":false}\n",
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "29dcaff7-a19b-47fb-b96e-960ca9062056"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "29dcaff7-a19b-47fb-b96e-960ca9062056",
+                  "kind": "thing",
+                  "primary_alias": "기타",
+                  "naming_basis": "user_label"
+                },
+                "revision": 2,
+                "information": {
+                  "details": [],
+                  "experiences": [
+                    {
+                      "action": "연습",
+                      "basis": "user_reported"
+                    }
+                  ]
+                },
+                "links": [
+                  {
+                    "link_id": "f2bfd278-91b7-4dc6-b5ad-71bd8be72447",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 194,
+              "DML": 0,
+              "elapsed_ms": 137.24
+            }
+          ]
+        }
+      ]
+    },
+    "accepted-contracts": {
+      "original": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-deepening-20261127-1\\accepted-contracts\\EVIDENCE.json",
+      "sha256": "35cc586508911a2f46115f1ec248d90008a4199d9a2f627c4a4dfce67f28629d",
+      "results": [
+        {
+          "id": "X01",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/agent/actions/9f825fc0-ab88-4e92-b080-22678edab1fe/execute",
+              "request": {
+                "user_id": "1e28fc6a-924b-45c0-b181-5d2688e0c788"
+              },
+              "http": 200,
+              "response": {
+                "action": {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "0ca2ddbe-32f8-4d45-a7f0-d11cb8b39129",
+                  "user_id": "1e28fc6a-924b-45c0-b181-5d2688e0c788",
+                  "conversation_id": "94c6eca3-d7a4-420d-9b41-709eadfef777",
+                  "message_id": "82876f2d-88db-49d0-bcdd-e8b4ca0b6653",
+                  "action_id": "9f825fc0-ab88-4e92-b080-22678edab1fe",
+                  "tool_name": "prepare_thing_identity_transition",
+                  "action_type": "object",
+                  "intent": "prepare_thing_identity_transition",
+                  "mode": "execute",
+                  "status": "completed",
+                  "confidence": 0.95,
+                  "requires_confirmation": true,
+                  "execution_order": 1,
+                  "idempotency_key": "a7c3aad5eff096f5163b762710605697a0ef42354a655f05e63f8a15fa7d60c4",
+                  "confirmation_status": "confirmed",
+                  "confirmation_id": "58d8c679-6d9b-4c58-bf00-f3bed45f7907",
+                  "confirmed_at": "2026-11-27T11:43:27.156026Z",
+                  "rejected_at": null,
+                  "processing_started_at": "2026-11-27T11:43:27.220277Z",
+                  "lease_expires_at": null,
+                  "attempt_count": 1,
+                  "result": {
+                    "outcome": "thing_transition_prepared",
+                    "data": {
+                      "transition_id": "40498ae2-3b54-4a0e-b1c4-0b4a3c188b5e",
+                      "status": "prepared",
+                      "contract_revision": 1,
+                      "affected_records": 1,
+                      "domain_applied": false
+                    }
+                  },
+                  "arguments": {
+                    "transition_type": "correct_link",
+                    "source_identity_id": "97ac36db-0e0a-4d67-9552-8f27806daf70",
+                    "source_revision": 1,
+                    "target_identity_id": "99a8040a-60fe-4ff9-9d92-774a1707329e",
+                    "target_revision": 1,
+                    "items": [
+                      {
+                        "record_type": "link",
+                        "record_id": "68543c4d-fd34-4fbe-9e3a-eac38d49f401",
+                        "before_identity_id": "97ac36db-0e0a-4d67-9552-8f27806daf70",
+                        "proposed_identity_id": "99a8040a-60fe-4ff9-9d92-774a1707329e",
+                        "evidence_action_id": "e9b924c3-5b8d-4cfb-bfe7-fd43b246e835",
+                        "reason_code": "user_correction"
+                      }
+                    ]
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T11:43:27Z",
+                  "updated_at": "2026-11-27T11:43:27Z",
+                  "completed_at": "2026-11-27T11:43:27.326244Z",
+                  "cancelled_at": null
+                },
+                "executor_called": false,
+                "fenced": false,
+                "can_retry": false
+              },
+              "SQL": 94,
+              "DML": 0,
+              "elapsed_ms": 75.21
+            }
+          ]
+        },
+        {
+          "id": "X02",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/agent/actions/81d0ddab-669e-4995-af60-5b410707ddbc/confirm",
+              "request": {
+                "user_id": "41bd6d1d-ecfd-4281-a3e4-b24f5e53aa91",
+                "confirmation_id": "d7f30c9a-43d9-4661-9f76-1ac175c473fe",
+                "preview_digest": "70d6ffca0b622f225d63cdd214f2b05b165f1fd65a164ea86e346dff91c9ce47"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object source changed; new confirmation required"
+              },
+              "SQL": 85,
+              "DML": 0,
+              "elapsed_ms": 56.44
+            }
+          ]
+        },
+        {
+          "id": "X03",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/agent/actions/b01f2509-f66e-4d1c-a191-54004d970980/confirm",
+              "request": {
+                "user_id": "5d34c1e7-e4d8-4a19-b179-87c56bdc693a",
+                "confirmation_id": "b83ff0e0-0e41-4a3a-a8db-37d62b71394f",
+                "preview_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object source changed; new confirmation required"
+              },
+              "SQL": 85,
+              "DML": 0,
+              "elapsed_ms": 62.16
+            }
+          ]
+        },
+        {
+          "id": "X04",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/agent/actions/plan",
+              "request": {
+                "user_id": "8dfef9cc-b87b-49dd-85ef-7b1489ef7c60",
+                "conversation_id": "431485ab-ef4e-4819-a1a0-a46ce6dde3d5",
+                "message_id": "4164b2ec-39a9-4f4a-9ce6-ecec21baefd9",
+                "plans": [
+                  {
+                    "action_id": "6ab1966b-1b97-47b6-ae69-c4224c98b28b",
+                    "action_type": "object",
+                    "intent": "prepare_thing_identity_transition",
+                    "tool_name": "prepare_thing_identity_transition",
+                    "mode": "execute",
+                    "status": "pending_confirmation",
+                    "confidence": 0.95,
+                    "requires_confirmation": true,
+                    "confirmation_status": "pending",
+                    "confirmation_id": "49c9035d-f95b-4b93-b4bb-2996c9c5a16f",
+                    "confirmed_at": null,
+                    "execution_order": 1,
+                    "idempotency_key": "d008e2ef3adc3463e3f027b1f167eea101f882c8ab4b10681022bbd0b8485d63",
+                    "implemented": true,
+                    "can_execute": false,
+                    "policy_messages": [
+                      "confirmation_forced_by_gateway"
+                    ],
+                    "arguments": {
+                      "transition_type": "correct_link",
+                      "source_identity_id": "86e8ce58-ec20-4159-8355-33306fa60dc7",
+                      "source_revision": 1,
+                      "target_identity_id": "b84b0dca-8f20-4d56-9474-9f8958db1d94",
+                      "target_revision": 1,
+                      "items": [
+                        {
+                          "record_type": "link",
+                          "record_id": "eebeccaf-355c-4d78-9cbe-16abcdb72329",
+                          "before_identity_id": "86e8ce58-ec20-4159-8355-33306fa60dc7",
+                          "proposed_identity_id": "b84b0dca-8f20-4d56-9474-9f8958db1d94",
+                          "evidence_action_id": "c151019a-7e4d-4f3d-b069-e4cd63388f51",
+                          "reason_code": "user_correction"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "http": 400,
+              "response": {
+                "detail": "Object approval/source unavailable"
+              },
+              "SQL": 43,
+              "DML": 0,
+              "elapsed_ms": 39.54
+            }
+          ]
+        },
+        {
+          "id": "X05",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/agent/actions/097679b4-1870-4968-b233-89716ff905b4/execute",
+              "request": {
+                "user_id": "f23ffb3a-ed71-4da3-9751-d83630fae3a0"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object approval/source unavailable"
+              },
+              "SQL": 57,
+              "DML": 0,
+              "elapsed_ms": 49.4
+            }
+          ]
+        },
+        {
+          "id": "X06",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/agent/actions/798803e7-87af-4235-84b3-d9cafe0e06c8/execute",
+              "request": {
+                "user_id": "4b5b7136-44e7-41a0-a7d1-e6349020dcb7"
+              },
+              "http": 200,
+              "response": {
+                "action": {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "f4f642ea-0535-47b2-8cc4-94ac5633e7b6",
+                  "user_id": "4b5b7136-44e7-41a0-a7d1-e6349020dcb7",
+                  "conversation_id": "1a26859b-e39c-4119-a86b-310dfbbb03ea",
+                  "message_id": "e1a56224-232b-4f7f-8d99-fa655f85fd05",
+                  "action_id": "798803e7-87af-4235-84b3-d9cafe0e06c8",
+                  "tool_name": "apply_thing_link_correction",
+                  "action_type": "object",
+                  "intent": "apply_thing_link_correction",
+                  "mode": "execute",
+                  "status": "completed",
+                  "confidence": 0.95,
+                  "requires_confirmation": true,
+                  "execution_order": 1,
+                  "idempotency_key": "6fa7b0ea1a5d8c7eaa95d8ec753512135cda547fa0df82a63490cfd45c483f40",
+                  "confirmation_status": "confirmed",
+                  "confirmation_id": "94084a9b-af25-44b3-a0cf-64acbdf64865",
+                  "confirmed_at": "2026-11-27T11:43:39.686566Z",
+                  "rejected_at": null,
+                  "processing_started_at": "2026-11-27T11:43:40.085988Z",
+                  "lease_expires_at": null,
+                  "attempt_count": 2,
+                  "result": {
+                    "outcome": "thing_link_corrected",
+                    "data": {
+                      "application_id": "d0602485-6776-45ad-8dc2-e553ed758ff3",
+                      "transition_id": "223e1160-964b-4fe7-8ab4-68a8fa8cab15",
+                      "source_identity_id": "a5ff578f-5d1f-49ad-9ea0-631d6145fb4a",
+                      "target_identity_id": "f888253c-4ead-49db-bb67-1306b80a12ea",
+                      "source_before_revision": 1,
+                      "source_after_revision": 2,
+                      "target_before_revision": 1,
+                      "target_after_revision": 2,
+                      "affected_records": 1,
+                      "contract_revision": 1,
+                      "domain_applied": true,
+                      "reused": false
+                    }
+                  },
+                  "arguments": {
+                    "transition_id": "223e1160-964b-4fe7-8ab4-68a8fa8cab15",
+                    "plan_digest": "67b18081bf16d8c8a75cc7b5d111cc22224c484fe57fb411f858fa9bc94a5a31",
+                    "source_revision": 1,
+                    "target_revision": 1
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T11:43:39Z",
+                  "updated_at": "2026-11-27T11:43:40Z",
+                  "completed_at": "2026-11-27T11:43:40.209119Z",
+                  "cancelled_at": null
+                },
+                "executor_called": true,
+                "fenced": false,
+                "can_retry": false
+              },
+              "SQL": 294,
+              "DML": 8,
+              "elapsed_ms": 329.78
+            }
+          ]
+        },
+        {
+          "id": "X07",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "current_restoration": {
+                "conversation_id": "4f546056-3a35-4604-ba91-e385cfa41d8e",
+                "message_id": "2af9584d-3f6d-4f66-bbae-8908b252a316",
+                "content_role": "response",
+                "state": "allowed",
+                "reply": "승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요."
+              },
+              "old_preview_restoration": {
+                "conversation_id": "4f546056-3a35-4604-ba91-e385cfa41d8e",
+                "message_id": "1a6461b8-c9d2-426a-a4ad-d572b0b21bd2",
+                "content_role": "response",
+                "state": "restricted",
+                "reply": null
+              },
+              "read_writes": 0
+            },
+            {
+              "final_reply": "승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.",
+              "synthetic_model": "NOT_USED: deterministic server dialogue"
+            },
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/chat",
+              "request": {
+                "text": "이 사물 변경을 승인할게",
+                "conversation_id": "4f546056-3a35-4604-ba91-e385cfa41d8e",
+                "request_id": "269b3ba3-4c7b-40f2-b78f-71ba34f6479a",
+                "object_dialogue_ref": "e8c2daef-26b9-48fe-8ae5-15f0641853ee"
+              },
+              "http": 200,
+              "response": {
+                "reply": "사물 변경의 대상·원문·승인 상태를 확인할 수 없어 실행하지 않았어요. “사물 목록을 보여줘” 또는 “사물 변경 요청을 보여줘”로 다시 확인해 주세요.",
+                "state_summary": "사물 기억 대화",
+                "analysis": null,
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "4f546056-3a35-4604-ba91-e385cfa41d8e",
+                "user_message_id": "b966f69d-a4d8-44bf-93e6-35ae6105c41a",
+                "request_id": "269b3ba3-4c7b-40f2-b78f-71ba34f6479a",
+                "analysis_status": "NOT_RUN",
+                "object_dialogue": true,
+                "object_dialogue_digest": "a8e935c704860c5ea508e6aae6f87bb20bdee66e06b914642b6a01a36d1a0a53"
+              },
+              "SQL": 1322,
+              "DML": 7,
+              "elapsed_ms": 1161.6
+            }
+          ]
+        },
+        {
+          "id": "X08",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/agent/actions/737539ff-b6a2-45ec-a094-a3ebb818f1b9/execute",
+              "request": {
+                "user_id": "75f7a5e4-64f8-4ab3-858d-2ad859ce51c5"
+              },
+              "http": 200,
+              "response": {
+                "action": {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "dd597bc1-3762-440d-895c-ea250f48b25e",
+                  "user_id": "75f7a5e4-64f8-4ab3-858d-2ad859ce51c5",
+                  "conversation_id": "d0fd9ed0-f95d-47d1-a717-1224680d355e",
+                  "message_id": "b761458c-ee0c-41d2-a23d-1ab47db17c6b",
+                  "action_id": "737539ff-b6a2-45ec-a094-a3ebb818f1b9",
+                  "tool_name": "apply_thing_link_correction",
+                  "action_type": "object",
+                  "intent": "apply_thing_link_correction",
+                  "mode": "execute",
+                  "status": "completed",
+                  "confidence": 0.95,
+                  "requires_confirmation": true,
+                  "execution_order": 1,
+                  "idempotency_key": "5a646977e6371e227d2f2d15522401c5211bcb87197c141f00e51a0d52cba4ff",
+                  "confirmation_status": "confirmed",
+                  "confirmation_id": "220a4095-7a5e-4d56-b82d-1f0852398127",
+                  "confirmed_at": "2026-11-27T11:43:59.537449Z",
+                  "rejected_at": null,
+                  "processing_started_at": "2026-11-27T11:43:59.836300Z",
+                  "lease_expires_at": null,
+                  "attempt_count": 2,
+                  "result": {
+                    "outcome": "thing_link_corrected",
+                    "data": {
+                      "application_id": "e5d7d6a7-5f09-447a-b403-55097cf47024",
+                      "transition_id": "6ed752f3-2504-4f71-90aa-282e8ad77b61",
+                      "source_identity_id": "63c548b2-194d-456b-9cbd-74dfac50c504",
+                      "target_identity_id": "236fefea-9b8b-4422-ac16-a9c43045fc1e",
+                      "source_before_revision": 1,
+                      "source_after_revision": 2,
+                      "target_before_revision": 1,
+                      "target_after_revision": 2,
+                      "affected_records": 1,
+                      "contract_revision": 1,
+                      "domain_applied": true,
+                      "reused": true
+                    }
+                  },
+                  "arguments": {
+                    "transition_id": "6ed752f3-2504-4f71-90aa-282e8ad77b61",
+                    "plan_digest": "e00735eceaa1e928d34ab099c40b593918545586d98439b7331f00b456548727",
+                    "source_revision": 1,
+                    "target_revision": 1
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T11:43:59Z",
+                  "updated_at": "2026-11-27T11:43:59Z",
+                  "completed_at": "2026-11-27T11:43:59.902363Z",
+                  "cancelled_at": null
+                },
+                "executor_called": false,
+                "fenced": false,
+                "can_retry": false
+              },
+              "SQL": 93,
+              "DML": 0,
+              "elapsed_ms": 89.71
+            }
+          ]
+        },
+        {
+          "id": "X09",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "46f58255-41e5-48e1-a3b3-6c50fa9e2761"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "46f58255-41e5-48e1-a3b3-6c50fa9e2761",
+                  "kind": "thing",
+                  "primary_alias": "다른 기타",
+                  "naming_basis": "user_label"
+                },
+                "revision": 2,
+                "information": {
+                  "details": [],
+                  "experiences": []
+                },
+                "links": [
+                  {
+                    "link_id": "69d5c194-e338-4ed2-81c9-7601cd979e25",
+                    "label": "기타"
+                  },
+                  {
+                    "link_id": "7f8d2f15-0f4b-4fbd-9948-1db8d732b5bf",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 1184,
+              "DML": 0,
+              "elapsed_ms": 1417.58
+            }
+          ]
+        },
+        {
+          "id": "X10",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/agent/actions/93676831-d584-411f-8d7b-9da6b716199a/confirm",
+              "request": {
+                "user_id": "5e08f8d8-6e3d-4876-9d50-4f3cb1e35641",
+                "confirmation_id": "5d9605fe-8d0d-4e47-890c-30ce71d435d1",
+                "preview_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object source changed; new confirmation required"
+              },
+              "SQL": 90,
+              "DML": 0,
+              "elapsed_ms": 60.58
+            }
+          ]
+        },
+        {
+          "id": "X11",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/agent/tool-plan",
+              "request": {
+                "actions": [
+                  {
+                    "type": "object",
+                    "intent": "prepare_thing_identity_transition",
+                    "mode": "execute",
+                    "reason": "not a link correction",
+                    "confidence": 1,
+                    "requires_confirmation": true,
+                    "execution_order": 1,
+                    "arguments": {
+                      "transition_type": "merge",
+                      "source_identity_id": "ace1a5a3-e324-4930-b8e0-68195be9850c",
+                      "source_revision": 1,
+                      "target_identity_id": "75a26b70-5790-4ef2-8c5c-2c5b72a19e3e",
+                      "target_revision": 1,
+                      "items": [
+                        {
+                          "record_type": "link",
+                          "record_id": "11cbd9aa-28a8-4387-97a8-c02fff96f008",
+                          "before_identity_id": "ace1a5a3-e324-4930-b8e0-68195be9850c",
+                          "proposed_identity_id": "75a26b70-5790-4ef2-8c5c-2c5b72a19e3e",
+                          "evidence_action_id": "2138ccc5-0a50-498e-89ed-df36ede1a2b3",
+                          "reason_code": "user_grouping"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "http": 422,
+              "response": {
+                "detail": "요청 형식이 올바르지 않습니다."
+              },
+              "SQL": 0,
+              "DML": 0,
+              "elapsed_ms": 2.57
+            }
+          ]
+        },
+        {
+          "id": "X12",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/chat",
+              "request": {
+                "text": "1번 사물을 선택할게",
+                "conversation_id": "7350d879-16f0-49ae-b546-93c8751b0a68",
+                "request_id": "1523878c-1206-46da-8e4c-eeaf8b03a9a3",
+                "object_dialogue_ref": "601ec0e6-87ec-41b2-a072-09698aa566f2"
+              },
+              "http": 200,
+              "response": {
+                "reply": "사물 변경의 대상·원문·승인 상태를 확인할 수 없어 실행하지 않았어요. “사물 목록을 보여줘” 또는 “사물 변경 요청을 보여줘”로 다시 확인해 주세요.",
+                "state_summary": "사물 기억 대화",
+                "analysis": null,
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "7350d879-16f0-49ae-b546-93c8751b0a68",
+                "user_message_id": "f90470f8-d2eb-46f2-88ef-d396c5580f06",
+                "request_id": "1523878c-1206-46da-8e4c-eeaf8b03a9a3",
+                "analysis_status": "NOT_RUN",
+                "object_dialogue": true,
+                "object_dialogue_digest": "5fb7ccb22ffd44ba711f450160bd2214eb433d799cc161888bd0e194231d84e7"
+              },
+              "SQL": 51,
+              "DML": 7,
+              "elapsed_ms": 36.32
+            }
+          ]
+        },
+        {
+          "id": "X13",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 1,
+                "Activity": 1,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "197d3a27-19b9-41b7-b418-4519d2951c0e"
+              },
+              "http": 404,
+              "response": {
+                "detail": "Thing identity reference not found"
+              },
+              "SQL": 35,
+              "DML": 0,
+              "elapsed_ms": 30.19
+            }
+          ]
+        },
+        {
+          "id": "X14",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/chat",
+              "request": {
+                "text": "이 사물 변경을 승인할게",
+                "conversation_id": "66f1c162-b362-4ed7-b4cf-b6b8f3d8d2cf",
+                "request_id": "d1e134d8-29d7-4881-9b9c-623110528392",
+                "object_dialogue_ref": "bf1684d2-0c21-4d2c-b743-43f4c2f03d0d"
+              },
+              "http": 200,
+              "response": {
+                "reply": "정정 계획을 저장했어요. 연결은 아직 바뀌지 않았어요.\n노트북에서 노트북로 선택한 Mention 연결 한 건만 실제로 옮겨요. 별칭·다른 경험을 합치거나 이동하지 않고 원본과 정정 이력을 보존해요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요.",
+                "state_summary": "사물 기억 대화",
+                "analysis": null,
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "66f1c162-b362-4ed7-b4cf-b6b8f3d8d2cf",
+                "user_message_id": "b5c5d7fc-7be1-41d9-a312-bc168c924821",
+                "request_id": "d1e134d8-29d7-4881-9b9c-623110528392",
+                "analysis_status": "NOT_RUN",
+                "object_dialogue": true,
+                "object_dialogue_digest": "d1ee6ed33bd18aea6bce923b5e0e17210aad3d356752603834f26328584dd237"
+              },
+              "SQL": 2271,
+              "DML": 15,
+              "elapsed_ms": 1477.03
+            }
+          ]
+        },
+        {
+          "id": "X15",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/agent/actions/0d9603c1-9922-40d9-873e-d073fd99220d/confirm",
+              "request": {
+                "user_id": "2abb1c4f-89d8-4053-bc66-5583b883b871",
+                "confirmation_id": "ef05c5c1-2806-4851-9dca-4ce633623280",
+                "preview_digest": "ce14090594037d119b811bd8ee2e76e892d742f509f0102d60b4ba77e8eeea1a"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object source changed; new confirmation required"
+              },
+              "SQL": 4,
+              "DML": 0,
+              "elapsed_ms": 8.14
+            }
+          ]
+        },
+        {
+          "id": "X16",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 2,
+                "Activity": 2,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 2,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/agent/actions/966c95cf-1398-46ba-8e40-be89f012ba3c/execute",
+              "request": {
+                "user_id": "c7d3ba0c-16a7-4b9e-aee3-34ee3794389f"
+              },
+              "http": 200,
+              "response": {
+                "action": {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "5e820d5b-58b2-4f76-908d-93a3215072f6",
+                  "user_id": "c7d3ba0c-16a7-4b9e-aee3-34ee3794389f",
+                  "conversation_id": "33c5d8d7-6ae7-4e01-9617-35befc55d0f8",
+                  "message_id": "f80acfe8-210e-4b98-97fb-79d544ee1c72",
+                  "action_id": "966c95cf-1398-46ba-8e40-be89f012ba3c",
+                  "tool_name": "prepare_thing_identity_transition",
+                  "action_type": "object",
+                  "intent": "prepare_thing_identity_transition",
+                  "mode": "execute",
+                  "status": "completed",
+                  "confidence": 0.95,
+                  "requires_confirmation": true,
+                  "execution_order": 1,
+                  "idempotency_key": "66b33edaf7bf1a1f7795dcfd3c5477bac433b51dffac52f31954597d9a56e289",
+                  "confirmation_status": "confirmed",
+                  "confirmation_id": "1e784451-3ad0-46d7-8606-148fc683e81b",
+                  "confirmed_at": "2026-11-27T11:44:20.755619Z",
+                  "rejected_at": null,
+                  "processing_started_at": "2026-11-27T11:44:21.458082Z",
+                  "lease_expires_at": null,
+                  "attempt_count": 3,
+                  "result": {
+                    "outcome": "thing_transition_prepared",
+                    "data": {
+                      "transition_id": "41bd74aa-84b0-4304-ab79-3625f4ad4cbd",
+                      "status": "prepared",
+                      "contract_revision": 1,
+                      "affected_records": 1,
+                      "domain_applied": false
+                    }
+                  },
+                  "arguments": {
+                    "transition_type": "correct_link",
+                    "source_identity_id": "42bec05e-241e-4e7d-b42f-71ee72cea84c",
+                    "source_revision": 1,
+                    "target_identity_id": "06595c17-bdf1-4421-8e66-2506bad1316d",
+                    "target_revision": 1,
+                    "items": [
+                      {
+                        "record_type": "link",
+                        "record_id": "483614d4-d977-4f80-9156-00c02bfdebee",
+                        "before_identity_id": "42bec05e-241e-4e7d-b42f-71ee72cea84c",
+                        "proposed_identity_id": "06595c17-bdf1-4421-8e66-2506bad1316d",
+                        "evidence_action_id": "b6cd56b1-c4c0-46ad-b39f-5d36edac0dec",
+                        "reason_code": "user_correction"
+                      }
+                    ]
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T11:44:20Z",
+                  "updated_at": "2026-11-27T11:44:21Z",
+                  "completed_at": "2026-11-27T11:44:21.657865Z",
+                  "cancelled_at": null
+                },
+                "executor_called": false,
+                "fenced": false,
+                "can_retry": false
+              },
+              "SQL": 173,
+              "DML": 0,
+              "elapsed_ms": 127.13
+            }
+          ]
+        },
+        {
+          "id": "X17",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "domain_counts": {
+                "Daily": 1,
+                "Activity": 1,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "9b6e6583-3089-4912-ae3f-f43912d5f872"
+              },
+              "http": 404,
+              "response": {
+                "detail": "Thing identity reference not found"
+              },
+              "SQL": 26,
+              "DML": 0,
+              "elapsed_ms": 27.09
+            }
+          ]
+        }
+      ]
+    },
+    "current-detail": {
+      "original": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-deepening-20261127-1\\current-detail\\EVIDENCE.json",
+      "sha256": "016ff6ecc944abeac1326a7c71ffdc85c009bc18e788847be9464f26d44c38f1",
+      "results": [
+        {
+          "id": "X18",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "current_detail_reply": "사용자가 명명한 대상: 기기\n모델: G2 (사용자 보고)\n이전 정정 값은 현재 값으로 표시하지 않아요. 실제 소유·현재 고장·처분 상태를 이 정보만으로 확정하지 않아요.",
+              "automatic_domain_writes": 0
+            },
+            {
+              "domain_counts": {
+                "Daily": 1,
+                "Activity": 1,
+                "Recommendation": 0,
+                "GoalProgress": 0
+              },
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0
+            }
+          ],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "fa80256f-fc13-4dc9-8ef1-698d5da4eb4f"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "fa80256f-fc13-4dc9-8ef1-698d5da4eb4f",
+                  "kind": "thing",
+                  "primary_alias": "기기",
+                  "naming_basis": "user_label"
+                },
+                "revision": 3,
+                "information": {
+                  "details": [
+                    {
+                      "field": "model",
+                      "value": "G1",
+                      "knowledge_status": "user_reported",
+                      "is_current": false
+                    },
+                    {
+                      "field": "model",
+                      "value": "G2",
+                      "knowledge_status": "user_reported",
+                      "is_current": true
+                    }
+                  ],
+                  "experiences": []
+                },
+                "links": [
+                  {
+                    "link_id": "4c4d8acd-ebc0-4bb2-b6f3-c517856a7266",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 250,
+              "DML": 0,
+              "elapsed_ms": 253.19
+            }
+          ]
+        }
+      ]
+    },
+    "regression-01": {
+      "original": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-deepening-20261127-1\\regression-01\\EVIDENCE.json",
+      "sha256": "550104d00d5afbb8576fc2d42abafb2eaddb0e34f681a499d34747f2d7d93659",
+      "results": [
+        {
+          "id": "D02",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "5df7c26e-94e7-4861-8a45-17d577747dde"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "5df7c26e-94e7-4861-8a45-17d577747dde",
+                  "kind": "thing",
+                  "primary_alias": "연습용",
+                  "naming_basis": "user_label"
+                },
+                "revision": 1,
+                "information": {
+                  "details": [],
+                  "experiences": []
+                },
+                "links": [
+                  {
+                    "link_id": "161d52f5-5ee4-4823-8e43-ffe81c725780",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 150,
+              "DML": 0,
+              "elapsed_ms": 681.96
+            }
+          ]
+        },
+        {
+          "id": "D03",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/agent/actions/13503c5c-9924-488d-9bb8-63b1ef49f8d3/execute",
+              "request": {
+                "user_id": "de9188fb-6d89-4cee-98c5-a32feb3703b9"
+              },
+              "http": 200,
+              "response": {
+                "action": {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "d5102b71-948a-4dad-a0a2-9a187cbf1ad2",
+                  "user_id": "de9188fb-6d89-4cee-98c5-a32feb3703b9",
+                  "conversation_id": "4b603d55-c827-4562-beae-9998a64336cb",
+                  "message_id": "69ff14e4-0686-41e8-a858-f801b1222ebd",
+                  "action_id": "13503c5c-9924-488d-9bb8-63b1ef49f8d3",
+                  "tool_name": "create_object_identity_from_mention",
+                  "action_type": "object",
+                  "intent": "create_object_identity_from_mention",
+                  "mode": "execute",
+                  "status": "completed",
+                  "confidence": 0.95,
+                  "requires_confirmation": true,
+                  "execution_order": 1,
+                  "idempotency_key": "2b5efde0f4a22b66a32499de1dd10d3ab4924217b2c625e8a3b3ef44de81f198",
+                  "confirmation_status": "confirmed",
+                  "confirmation_id": "1f1db13e-3ffe-433f-bb9f-132231bb56e9",
+                  "confirmed_at": "2026-11-27T11:37:24.005558Z",
+                  "rejected_at": null,
+                  "processing_started_at": "2026-11-27T11:37:24.085226Z",
+                  "lease_expires_at": null,
+                  "attempt_count": 1,
+                  "result": {
+                    "outcome": "object_identity_created",
+                    "data": {
+                      "identity_id": "acf1c885-0664-41e6-8278-bd412f62326a",
+                      "alias_id": "8c556d20-80a1-4da7-88fa-28ffdb5705fe",
+                      "link_id": "155454f4-0572-4fa1-9592-f502070981d7",
+                      "reused": false
+                    }
+                  },
+                  "arguments": {
+                    "mention_id": "77df0537-e593-4d9e-b27b-fc5fc551fbda",
+                    "alias": "연습용 기타",
+                    "naming_basis": "user_label"
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T11:37:23Z",
+                  "updated_at": "2026-11-27T11:37:24Z",
+                  "completed_at": "2026-11-27T11:37:24.185692Z",
+                  "cancelled_at": null
+                },
+                "executor_called": false,
+                "fenced": false,
+                "can_retry": false
+              },
+              "SQL": 29,
+              "DML": 0,
+              "elapsed_ms": 93.99
+            }
+          ]
+        },
+        {
+          "id": "D04",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "fd33c807-c971-4bc0-b6f2-535d896ec494"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "fd33c807-c971-4bc0-b6f2-535d896ec494",
+                  "kind": "thing",
+                  "primary_alias": "연습용 기타",
+                  "naming_basis": "user_label"
+                },
+                "revision": 2,
+                "information": {
+                  "details": [],
+                  "experiences": []
+                },
+                "links": [
+                  {
+                    "link_id": "47d890da-fb65-4875-88a2-01b6e284c0d1",
+                    "label": "기타"
+                  },
+                  {
+                    "link_id": "77bb6025-0995-4de5-81e4-ee37ce64935d",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 248,
+              "DML": 0,
+              "elapsed_ms": 907.04
+            }
+          ]
+        },
+        {
+          "id": "D05",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "738ce45d-2ebe-4f29-a6ba-927d19ed41e1"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "738ce45d-2ebe-4f29-a6ba-927d19ed41e1",
+                  "kind": "thing",
+                  "primary_alias": "연습용 기타",
+                  "naming_basis": "user_label"
+                },
+                "revision": 3,
+                "information": {
+                  "details": [
+                    {
+                      "field": "model",
+                      "value": "G1",
+                      "knowledge_status": "user_reported",
+                      "is_current": false
+                    },
+                    {
+                      "field": "model",
+                      "value": "G2",
+                      "knowledge_status": "user_reported",
+                      "is_current": true
+                    }
+                  ],
+                  "experiences": []
+                },
+                "links": [
+                  {
+                    "link_id": "a35ce1b4-9525-4f54-8d33-d63b16b7e9c5",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 202,
+              "DML": 0,
+              "elapsed_ms": 641.66
+            }
+          ]
+        },
+        {
+          "id": "D06",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "7652dfd1-753b-4930-a3ef-5411468c5ebb"
+              },
+              "http": 404,
+              "response": {
+                "detail": "Thing identity reference not found"
+              },
+              "SQL": 2,
+              "DML": 0,
+              "elapsed_ms": 24.71
+            }
+          ]
+        },
+        {
+          "id": "D08",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "7f5e97e3-d1a5-42f8-8934-112f0627f8d7"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "7f5e97e3-d1a5-42f8-8934-112f0627f8d7",
+                  "kind": "thing",
+                  "primary_alias": "연습용 기타",
+                  "naming_basis": "user_label"
+                },
+                "revision": 3,
+                "information": {
+                  "details": [],
+                  "experiences": []
+                },
+                "links": [
+                  {
+                    "link_id": "d9ca84af-dbde-4ae1-b7a8-410e5f25be2e",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 184,
+              "DML": 0,
+              "elapsed_ms": 547.29
+            }
+          ]
+        },
+        {
+          "id": "D09",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "9bee7da2-ff2e-4d27-abee-33149781fd51"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "9bee7da2-ff2e-4d27-abee-33149781fd51",
+                  "kind": "thing",
+                  "primary_alias": "기타",
+                  "naming_basis": "user_label"
+                },
+                "revision": 2,
+                "information": {
+                  "details": [],
+                  "experiences": [
+                    {
+                      "action": "연습",
+                      "basis": "user_reported"
+                    }
+                  ]
+                },
+                "links": [
+                  {
+                    "link_id": "58cec898-c2c7-413c-898e-34c6c8a9f2d5",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 203,
+              "DML": 0,
+              "elapsed_ms": 736.2
+            }
+          ]
+        },
+        {
+          "id": "D11",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/agent/actions/6c523f91-5073-4165-89c5-c9cf766d4835/confirm",
+              "request": {
+                "user_id": "55cc7837-5298-49d9-a41d-3de94edbe58d",
+                "confirmation_id": "4060b5df-ee4c-48c9-8e25-a806f4ec722d"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object source changed; new confirmation required"
+              },
+              "SQL": 3,
+              "DML": 0,
+              "elapsed_ms": 17.76
+            }
+          ]
+        },
+        {
+          "id": "D12",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/agent/actions/a4f9a8ef-fcf3-4b8c-a990-1c500abf7a24/execute",
+              "request": {
+                "user_id": "04fe5374-763a-45e2-bf1d-32d419658685"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object approval/source unavailable"
+              },
+              "SQL": 6,
+              "DML": 0,
+              "elapsed_ms": 31.76
+            }
+          ]
+        },
+        {
+          "id": "R02",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "common_impact": [
+                {
+                  "domain": "D",
+                  "scenario": "plan_normal",
+                  "status": "PASS"
+                },
+                {
+                  "domain": "D",
+                  "scenario": "plan_message",
+                  "status": "PASS"
+                },
+                {
+                  "domain": "D",
+                  "scenario": "cache_normal",
+                  "status": "PASS"
+                },
+                {
+                  "domain": "G",
+                  "scenario": "cache_normal",
+                  "status": "PASS"
+                }
+              ]
+            }
+          ],
+          "final_responses": []
+        }
+      ]
+    },
+    "permission-after": {
+      "original": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-deepening-20261127-1\\permission-after\\EVIDENCE.json",
+      "sha256": "ab0a717f488fb1070d4cc6036e96e8333deff3d743ed31a5a67a3f52e7fbc8f5",
+      "results": [
+        {
+          "id": "X17",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "3637f46a-0d49-4c9c-8608-be53497b7419"
+              },
+              "http": 404,
+              "response": {
+                "detail": "Thing identity reference not found"
+              },
+              "SQL": 26,
+              "DML": 0,
+              "elapsed_ms": 25.5
+            }
+          ]
+        },
+        {
+          "id": "X01",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/agent/actions/1946544b-e742-48fa-8fb8-c3aad27a0721/execute",
+              "request": {
+                "user_id": "e770bb1f-689f-4718-8c1c-4b735fca3346"
+              },
+              "http": 200,
+              "response": {
+                "action": {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "d951c670-204a-4b1d-b3ad-f8eb380060e8",
+                  "user_id": "e770bb1f-689f-4718-8c1c-4b735fca3346",
+                  "conversation_id": "97bbffde-5b6a-4440-ad50-45b6d7c41d20",
+                  "message_id": "e2cad9d9-0bef-477c-be44-7623992a12bf",
+                  "action_id": "1946544b-e742-48fa-8fb8-c3aad27a0721",
+                  "tool_name": "prepare_thing_identity_transition",
+                  "action_type": "object",
+                  "intent": "prepare_thing_identity_transition",
+                  "mode": "execute",
+                  "status": "completed",
+                  "confidence": 0.95,
+                  "requires_confirmation": true,
+                  "execution_order": 1,
+                  "idempotency_key": "a11b265531a66e5a821a6fe144b2cfe7443f18aa4deac57f6c1a599f7a64d847",
+                  "confirmation_status": "confirmed",
+                  "confirmation_id": "90d74302-4e10-4412-b463-451936a43612",
+                  "confirmed_at": "2026-11-27T11:41:42.527478Z",
+                  "rejected_at": null,
+                  "processing_started_at": "2026-11-27T11:41:42.591536Z",
+                  "lease_expires_at": null,
+                  "attempt_count": 1,
+                  "result": {
+                    "outcome": "thing_transition_prepared",
+                    "data": {
+                      "transition_id": "1140c531-a568-46d7-a3cd-c3e38b705e71",
+                      "status": "prepared",
+                      "contract_revision": 1,
+                      "affected_records": 1,
+                      "domain_applied": false
+                    }
+                  },
+                  "arguments": {
+                    "transition_type": "correct_link",
+                    "source_identity_id": "0a1aaf87-845a-44c3-8757-8c0cf6721f7c",
+                    "source_revision": 1,
+                    "target_identity_id": "2e5f0fe9-65e1-4832-ad95-bb8ce894ba60",
+                    "target_revision": 1,
+                    "items": [
+                      {
+                        "record_type": "link",
+                        "record_id": "a761d4b0-c8d1-47a9-9e66-9343221ff602",
+                        "before_identity_id": "0a1aaf87-845a-44c3-8757-8c0cf6721f7c",
+                        "proposed_identity_id": "2e5f0fe9-65e1-4832-ad95-bb8ce894ba60",
+                        "evidence_action_id": "4ba88817-c0b4-43a7-b924-bfde5931eb24",
+                        "reason_code": "user_correction"
+                      }
+                    ]
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T11:41:42Z",
+                  "updated_at": "2026-11-27T11:41:42Z",
+                  "completed_at": "2026-11-27T11:41:42.698338Z",
+                  "cancelled_at": null
+                },
+                "executor_called": false,
+                "fenced": false,
+                "can_retry": false
+              },
+              "SQL": 94,
+              "DML": 0,
+              "elapsed_ms": 214.8
+            }
+          ]
+        },
+        {
+          "id": "X09",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "04455751-37f4-4b42-98c7-4d88d6bd45b7"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "04455751-37f4-4b42-98c7-4d88d6bd45b7",
+                  "kind": "thing",
+                  "primary_alias": "다른 기타",
+                  "naming_basis": "user_label"
+                },
+                "revision": 2,
+                "information": {
+                  "details": [],
+                  "experiences": []
+                },
+                "links": [
+                  {
+                    "link_id": "dfb61302-bde6-4e24-8205-ed58a3e779de",
+                    "label": "기타"
+                  },
+                  {
+                    "link_id": "fbc7ea05-fc08-424a-bcff-ab2a02d0c60a",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 1184,
+              "DML": 0,
+              "elapsed_ms": 1080.35
+            }
+          ]
+        },
+        {
+          "id": "X10",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/agent/actions/e49eba54-c897-43d5-9a85-795ae72c14cf/confirm",
+              "request": {
+                "user_id": "5f8c1e3a-e2cf-44e5-99eb-75e6c4067ab3",
+                "confirmation_id": "37e2a40d-ab48-466a-84c2-4edf8a348899",
+                "preview_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object source changed; new confirmation required"
+              },
+              "SQL": 90,
+              "DML": 0,
+              "elapsed_ms": 63.03
+            }
+          ]
+        },
+        {
+          "id": "D03",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/agent/actions/45e3ccfc-acc2-48fa-8409-6373702a845b/execute",
+              "request": {
+                "user_id": "36473011-baf7-410e-996f-17092ba950b2"
+              },
+              "http": 200,
+              "response": {
+                "action": {
+                  "daily_confirmation": null,
+                  "daily_revision_review": null,
+                  "id": "afc51ce4-ab53-49a1-8bae-cf15848f192c",
+                  "user_id": "36473011-baf7-410e-996f-17092ba950b2",
+                  "conversation_id": "fb6756f0-679d-46fc-babd-64faa53e3eb1",
+                  "message_id": "4c161fc9-6518-4369-af3d-cfa0e0c80332",
+                  "action_id": "45e3ccfc-acc2-48fa-8409-6373702a845b",
+                  "tool_name": "create_object_identity_from_mention",
+                  "action_type": "object",
+                  "intent": "create_object_identity_from_mention",
+                  "mode": "execute",
+                  "status": "completed",
+                  "confidence": 0.95,
+                  "requires_confirmation": true,
+                  "execution_order": 1,
+                  "idempotency_key": "e605cd8cbfe33f04c17df0580e5ae968565eab9b9db99922c0397fceb0d691f6",
+                  "confirmation_status": "confirmed",
+                  "confirmation_id": "f565ea51-e17c-4e13-84fd-fa3d4115309e",
+                  "confirmed_at": "2026-11-27T11:41:52.002202Z",
+                  "rejected_at": null,
+                  "processing_started_at": "2026-11-27T11:41:52.021942Z",
+                  "lease_expires_at": null,
+                  "attempt_count": 1,
+                  "result": {
+                    "outcome": "object_identity_created",
+                    "data": {
+                      "identity_id": "1ed96bf7-cec9-4d17-bdbc-812af13ff25e",
+                      "alias_id": "75c6082f-15c0-48dd-911e-a5047ea22192",
+                      "link_id": "0c95ec04-8c31-4cce-a396-85656b4e83e8",
+                      "reused": false
+                    }
+                  },
+                  "arguments": {
+                    "mention_id": "b2c895d0-ef20-40bc-97ac-164a3b794a42",
+                    "alias": "연습용 기타",
+                    "naming_basis": "user_label"
+                  },
+                  "error_message": null,
+                  "created_at": "2026-11-27T11:41:51Z",
+                  "updated_at": "2026-11-27T11:41:52Z",
+                  "completed_at": "2026-11-27T11:41:52.043063Z",
+                  "cancelled_at": null
+                },
+                "executor_called": false,
+                "fenced": false,
+                "can_retry": false
+              },
+              "SQL": 35,
+              "DML": 0,
+              "elapsed_ms": 31.6
+            }
+          ]
+        },
+        {
+          "id": "D05",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "4f442f54-cd2e-419b-9178-ea7cadee9a7a"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "4f442f54-cd2e-419b-9178-ea7cadee9a7a",
+                  "kind": "thing",
+                  "primary_alias": "연습용 기타",
+                  "naming_basis": "user_label"
+                },
+                "revision": 3,
+                "information": {
+                  "details": [
+                    {
+                      "field": "model",
+                      "value": "G1",
+                      "knowledge_status": "user_reported",
+                      "is_current": false
+                    },
+                    {
+                      "field": "model",
+                      "value": "G2",
+                      "knowledge_status": "user_reported",
+                      "is_current": true
+                    }
+                  ],
+                  "experiences": []
+                },
+                "links": [
+                  {
+                    "link_id": "03e9fac8-e5a7-4831-9775-cd19864699a2",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 250,
+              "DML": 0,
+              "elapsed_ms": 202.94
+            }
+          ]
+        },
+        {
+          "id": "D09",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/objects/things/read",
+              "request": {
+                "identity_id": "9509796d-60f6-48d6-b574-30b536e228b1"
+              },
+              "http": 200,
+              "response": {
+                "reference": {
+                  "identity_id": "9509796d-60f6-48d6-b574-30b536e228b1",
+                  "kind": "thing",
+                  "primary_alias": "기타",
+                  "naming_basis": "user_label"
+                },
+                "revision": 2,
+                "information": {
+                  "details": [],
+                  "experiences": [
+                    {
+                      "action": "연습",
+                      "basis": "user_reported"
+                    }
+                  ]
+                },
+                "links": [
+                  {
+                    "link_id": "e4c1224a-9fa9-4f22-9e58-e252c118f868",
+                    "label": "기타"
+                  }
+                ],
+                "links_truncated": false
+              },
+              "SQL": 227,
+              "DML": 0,
+              "elapsed_ms": 179.29
+            }
+          ]
+        },
+        {
+          "id": "D11",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/agent/actions/315422bd-da39-4160-8baf-e09a45fe056d/confirm",
+              "request": {
+                "user_id": "316adf68-27d8-4460-901b-6ec8da9e82c5",
+                "confirmation_id": "811dab09-19b7-4323-b522-1527db68d700"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object source changed; new confirmation required"
+              },
+              "SQL": 3,
+              "DML": 0,
+              "elapsed_ms": 7.46
+            }
+          ]
+        },
+        {
+          "id": "D12",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/agent/actions/d43214bd-fe53-4761-8e65-a3cc97b22f41/execute",
+              "request": {
+                "user_id": "6c62419a-22b4-4ad8-979c-3c6e5e579fe7"
+              },
+              "http": 409,
+              "response": {
+                "detail": "Object approval/source unavailable"
+              },
+              "SQL": 6,
+              "DML": 0,
+              "elapsed_ms": 7.71
+            }
+          ]
+        }
+      ]
+    },
+    "common-security-regression": {
+      "original": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-deepening-20261127-1\\common-security-regression\\EVIDENCE.json",
+      "sha256": "c4f82582737283a4e83b016cf75dd3b42b1e6f7b2d6b5fd1c47a0618f02b2ef8",
+      "results": [
+        {
+          "id": "R01",
+          "status": "PASS",
+          "error": null,
+          "observations": [
+            {
+              "existing_tests": [
+                {
+                  "id": "run_security_object_action_scope_tests.ObjectActionScopeTests.test_rebound_source_owner_hides_action_detail",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_object_action_scope_tests.ObjectActionScopeTests.test_rebound_source_owner_hides_action_list",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_object_action_scope_tests.ObjectActionScopeTests.test_rebound_source_owner_denies_confirmation_as_missing",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_management_tests.ThingManagementTests.test_gateway_denies_wrong_domain_mode_and_argument_tool",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_management_tests.ThingManagementTests.test_mention_linked_elsewhere_is_not_moved",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_management_tests.ThingManagementTests.test_foreign_alias_cannot_become_primary",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_management_tests.ThingManagementTests.test_same_revision_different_actions_require_new_confirmation",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_management_tests.ThingManagementTests.test_changed_arguments_after_confirmation_is_denied",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_management_tests.ThingManagementTests.test_flag_off_denies_all_new_tools",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_management_tests.ThingManagementTests.test_stale_attempt_cannot_write_all_tools",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_management_tests.ThingManagementTests.test_corrupt_history_receipt_is_denied",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_management_tests.ThingManagementTests.test_source_content_changed_after_approval_is_denied",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_management_tests.ThingManagementTests.test_primary_mid_switch_failure_restores_previous_primary",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_unknown_is_not_inferred",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_missing_predecessor_is_rejected",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_wrong_predecessor_is_rejected",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_other_field_predecessor_is_rejected",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_detail_outside_evidence_is_rejected",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_usage_wrong_activity_is_rejected",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_cross_account_read_is_rejected",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_private_input_is_rejected_without_log",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_changed_saved_source_blocks_read",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_read_contains_no_raw_source_or_metadata",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_finalize_loss_is_hidden_until_safe_receipt_retry",
+                  "status": "PASS",
+                  "errors": []
+                },
+                {
+                  "id": "run_security_thing_information_tests.ThingInformationTests.test_before_commit_rollback_and_retry_both_tools",
+                  "status": "PASS",
+                  "errors": []
+                }
+              ]
+            }
+          ],
+          "final_responses": []
+        }
+      ]
+    },
+    "place-direct-regression": {
+      "original": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-deepening-20261127-1\\place-direct-regression\\EVIDENCE.json",
+      "sha256": "39378a5c33f29ce2213279535dafa88546f12710eff2be15de6192ab49bb8f48",
+      "results": [
+        {
+          "id": "PC01",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/chat",
+              "http": 200,
+              "request": {
+                "text": "이 장소 변경을 승인할게.",
+                "request_id": "6f1a3e60-3d4b-4b7c-b27d-a45ac7609154",
+                "conversation_id": "6dbd2c0d-3f59-4c27-b655-73ea125b8568",
+                "place_dialogue_ref": "ce6ae0b4-39d9-4071-9761-7a490884cc24"
+              },
+              "response": {
+                "reply": "승인한 장소 기억 변경을 적용했어요. 실제 방문이나 예약을 실행한 뜻은 아니에요.",
+                "state_summary": "장소 기억 대화",
+                "analysis": null,
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "6dbd2c0d-3f59-4c27-b655-73ea125b8568",
+                "user_message_id": "57769630-f87e-4552-8862-d6f13b6d7e0b",
+                "request_id": "6f1a3e60-3d4b-4b7c-b27d-a45ac7609154",
+                "analysis_status": "NOT_RUN",
+                "place_dialogue": true,
+                "place_dialogue_digest": "fa5d176fa77a471051d443110bf60c5d472acebaeaeaeefcf24c6ec989bd202f"
+              },
+              "SQL": 56,
+              "DML": 1,
+              "readonly": false,
+              "elapsed_ms": 49.39159999776166
+            }
+          ]
+        },
+        {
+          "id": "PC05",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": [
+            {
+              "path": "/chat",
+              "input": "이 장소 변경을 승인할게.",
+              "args": null,
+              "http": 200,
+              "response": {
+                "reply": "장소 변경의 원문·대상·승인 기한을 확인할 수 없어 실행하지 않았어요. “장소 기록을 보여줘” 또는 “장소 변경 요청을 보여줘”로 다시 확인해 주세요.",
+                "state_summary": "장소 기억 대화",
+                "analysis": null,
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "929e52dc-4200-437e-b220-067cb3a84b7d",
+                "user_message_id": "5d224c3d-9917-462a-b5ab-3c6fdb174775",
+                "request_id": "b3595194-15e4-4549-9efb-d59613d0de0f",
+                "analysis_status": "NOT_RUN",
+                "place_dialogue": true,
+                "place_dialogue_digest": "568483a04934b9f7aea975fae6b5eb608b1e689217e79ae140c771d230fa3b07"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "client-final": {
+      "original": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-deepening-20261127-1\\client-final\\EVIDENCE.json",
+      "sha256": "aa8d3e9247c5a2311be95db7f3995944cf31ea692091cb22a1fb4cd132a682ed",
+      "results": [
+        {
+          "id": "ordinary_no_object_reference",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": []
+        },
+        {
+          "id": "exact_server_reference_only",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": []
+        },
+        {
+          "id": "only_one_chat_no_direct_execute",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": []
+        },
+        {
+          "id": "response_preserves_source_fields",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": []
+        },
+        {
+          "id": "loss_no_automatic_retry",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": []
+        },
+        {
+          "id": "conflict_not_success",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": []
+        },
+        {
+          "id": "app_binding_static_check",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": []
+        },
+        {
+          "id": "no_new_object_ui_static_check",
+          "status": "PASS",
+          "error": null,
+          "observations": [],
+          "final_responses": []
+        }
+      ]
+    }
+  },
+  "preserved_debug_failures": {
+    "correction-01": {
+      "original": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-deepening-20261127-1\\correction-01\\EVIDENCE.json",
+      "sha256": "fa6f916a597cff0f2310cee6f5466eb5d68f61a438dd06d01d40939dc298b3dd",
+      "failed": [
+        {
+          "id": "X04",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\engine\\base.py\", line 1943, in _exec_single_context\n    self.dialect.do_execute(\n    ~~~~~~~~~~~~~~~~~~~~~~~^\n        cursor, str_statement, effective_parameters, context\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\engine\\default.py\", line 1180, in do_execute\n    cursor.execute(statement, parameters)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.IntegrityError: FOREIGN KEY constraint failed\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_cross_identity_tests.py\", line 85, in foreign\n    with c.factory() as db:db.get(ObjectIdentity,UUID(args['target_identity_id'])).user_id=uuid4();db.commit()\n                                                                                                   ~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\session.py\", line 2095, in commit\n    trans.commit(_to_root=True)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>\", line 2, in commit\n    return target(fn, self, _to_root=_to_root)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\state_changes.py\", line 137, in _go\n    ret_value = fn(self, *arg, **kw)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\session.py\", line 1330, in commit\n    self._prepare_impl()\n    ~~~~~~~~~~~~~~~~~~^^\n  File \"<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>\", line 2, in _prepare_impl\n    return target(fn, self)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\state_changes.py\", line 137, in _go\n    ret_value = fn(self, *arg, **kw)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\session.py\", line 1292, in _prepare_impl\n    self.session.dispatch.before_commit(self.session)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\event\\attr.py\", line 388, in __call__\n    fn(*args, **kw)\n    ~~^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\chat_completion_guard.py\", line 74, in _before_commit\n    db.flush()\n    ~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\session.py\", line 4536, in flush\n    self._flush(objects)\n    ~~~~~~~~~~~^^^^^^^^^\n  File \"<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>\", line 2, in _flush\n    return target(fn, self, objects=objects)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\util\\deprecations.py\", line 281, in warned\n    return fn(*args, **kwargs)  # type: ignore[no-any-return]\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\session.py\", line 4679, in _flush\n    with util.safe_reraise():\n         ~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\util\\langhelpers.py\", line 166, in __exit__\n    raise exc_value.with_traceback(exc_tb)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\session.py\", line 4640, in _flush\n    flush_context.execute()\n    ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\unitofwork.py\", line 467, in execute\n    rec.execute(self)\n    ~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\unitofwork.py\", line 643, in execute\n    util.preloaded.orm_persistence._save_obj(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        self.mapper,\n        ^^^^^^^^^^^^\n        uow.states_for_mapper_hierarchy(self.mapper, False, False),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        uow,\n        ^^^^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\persistence.py\", line 84, in _save_obj\n    _emit_update_statements(\n    ~~~~~~~~~~~~~~~~~~~~~~~^\n        base_mapper,\n        ^^^^^^^^^^^^\n    ...<3 lines>...\n        update,\n        ^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\persistence.py\", line 916, in _emit_update_statements\n    c = connection.execute(\n        statement, multiparams, execution_options=execution_options\n    )\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\engine\\base.py\", line 1448, in execute\n    return meth(\n        self,\n        distilled_parameters,\n        execution_options or NO_OPTIONS,\n    )\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\sql\\elements.py\", line 533, in _execute_on_connection\n    return connection._execute_clauseelement(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        self, distilled_params, execution_options\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\engine\\base.py\", line 1668, in _execute_clauseelement\n    ret = self._execute_context(\n        dialect,\n    ...<9 lines>...\n        param_dict=param_dict,\n    )\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\engine\\base.py\", line 1822, in _execute_context\n    return self._exec_single_context(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        dialect, context, statement, parameters\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\engine\\base.py\", line 1962, in _exec_single_context\n    self._handle_dbapi_exception(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        e, str_statement, effective_parameters, cursor, context\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\engine\\base.py\", line 2332, in _handle_dbapi_exception\n    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\engine\\base.py\", line 1943, in _exec_single_context\n    self.dialect.do_execute(\n    ~~~~~~~~~~~~~~~~~~~~~~~^\n        cursor, str_statement, effective_parameters, context\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\engine\\default.py\", line 1180, in do_execute\n    cursor.execute(statement, parameters)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nsqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) FOREIGN KEY constraint failed\n[SQL: UPDATE object_identities SET user_id=?, updated_at=CURRENT_TIMESTAMP WHERE object_identities.id = ?]\n[parameters: ('262759c481c548e69c75aab1810cc9da', '305034bf33694b75a20a987b94ccead1')]\n(Background on this error at: https://sqlalche.me/e/21/gkpj)\n"
+        }
+      ]
+    },
+    "final-dialogue": {
+      "original": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-deepening-20261127-1\\final-dialogue\\EVIDENCE.json",
+      "sha256": "195a9cadbba74f23c57a3a8fea1e0892f1dd906ad5b39483f336b3a345f5eddd",
+      "failed": [
+        {
+          "id": "X07",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\d2_cross_identity_tests.py\", line 136, in dialogue\n    c.assertEqual(old.status_code,409,old.text)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 200 != 409 : {\"conversation_id\":\"ad60893e-4258-4b1b-a3a7-e1aa0b6385ca\",\"message_id\":\"f3b225e3-3c39-48fa-8725-7be0a36e7395\",\"content_role\":\"response\",\"state\":\"restricted\",\"reply\":null}\n"
+        }
+      ]
+    }
+  }
+}
