@@ -61,6 +61,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     unresolved_reference = contextual_person_question(context.current_utterance) and not context.relevant_constraints.relationships
     adapter = None if unresolved_reference else OpenAIRecommendationAdapter()
     candidates, diagnostics, semantic_choices, future_choices = [], [], [], []
+    place_choices = []
     links = ()
     final_check = None
     access_denied = False
@@ -148,6 +149,15 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         model_refs = tuple(result.used_evidence_refs)
         if result.future_work is not None:
             future_choices.append(result.future_work)
+        if result.place_question is not None:
+            choice = result.place_question
+            if (set(model_refs) != {'current', *choice.refs()}
+                    or any(not any(link.domain == 'place' and link.evidence_ref == ref
+                        and link.validity == 'VERIFIED_SOURCE' for link in prepared) for ref in choice.refs())
+                    or any(e.source_type not in {'utterance','place'} for e in evidence)):
+                raise PrivateModelAccessDenied
+            reply = choice.render(context.current_utterance,{e.evidence_ref:e.summary for e in evidence})
+            place_choices.append((choice,reply))
         if result.semantic_profile is not None:
             from agent.lv4.relationship_advice import SEMANTIC_VERSION
             if result.semantic_profile != SEMANTIC_VERSION or any(
@@ -243,6 +253,22 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         final_check()
         return choice
     result._future_work_check = future_check
+    def place_question_check(checked):
+        if not place_choices:
+            return None
+        choice, reply = place_choices[-1]
+        if (_decision_fingerprint(checked,context.current_utterance) != expected_review
+                or final_check is None or result._relationship_inputs
+                or not _evidence_complete(result,checked)
+                or checked.recommendation_opinion.result_status != 'NEEDS_INPUT'
+                or checked.arbitrator_opinion.result_status != 'NEEDS_INPUT'
+                or checked.arbitrator_opinion.suggested_actions
+                or checked.arbitrator_opinion.conclusion != reply):
+            raise PrivateModelAccessDenied
+        final_check()
+        from agent.place_question_binding import make_receipt
+        return reply, make_receipt(choice,links,context.current_utterance,reply)
+    result._place_question_check = place_question_check
     originals = {choice.candidate_id: choice for choice in semantic_choices}
     def contract_check(checked):
         if _decision_fingerprint(checked, context.current_utterance) != expected_review:
@@ -309,6 +335,7 @@ class Lv4ProductionDecision:
     relationship_provenance: dict | None = field(default=None,repr=False)
     semantic_selection: dict | None = field(default=None,repr=False)
     future_work: dict | None = field(default=None, repr=False)
+    place_question: dict | None = field(default=None, repr=False)
 
     def audit(self):
         value = dict(status=self.status, source="lv4", confidence=self.confidence,
@@ -322,6 +349,8 @@ class Lv4ProductionDecision:
             value['semantic_selection'] = self.semantic_selection
         if self.future_work is not None:
             value['future_work'] = self.future_work
+        if self.place_question is not None:
+            value['place_question'] = self.place_question
         return value
 
 
@@ -657,6 +686,10 @@ def project_lv4_decision(result, text):
     if opinion.result_status in {"NEEDS_INPUT", "NO_RECOMMENDATION"}:
         if opinion.suggested_actions or (opinion.result_status == "NO_RECOMMENDATION" and opinion.needs_user_input):
             return deferred_lv4_decision()
+        place_check = getattr(result,'_place_question_check',None)
+        place_reply = place_check(checked) if callable(place_check) else None
+        if place_reply is not None:
+            return Lv4ProductionDecision('NEEDS_INPUT',place_reply[0],place_question=place_reply[1])
         from agent.lv4.relationship_advice import public_clarification
         reply = public_clarification(opinion.conclusion) if relationship_inputs and opinion.result_status == "NEEDS_INPUT" else opinion.conclusion
         if not relationship_inputs:

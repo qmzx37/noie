@@ -119,7 +119,7 @@ def run():
         with c.factory() as db:
             c.assertEqual(digest(_source_snapshot(db,binding,datetime.now(timezone.utc),question=context.current_utterance)),binding.snapshot_sha256)
 
-    def representative(c, *, approved_question=False):
+    def representative(c, *, approved_question=False, structured=False):
         preference=c.record('나는 독서할 때 조용한 카페를 좋아해.','조용한 카페',detailed=True,purpose='독서')
         visit=c.record('나는 독서할 때 큰카페에서 사람이 많아 불편한 경험을 겪었어.','큰카페','visit',detailed=True,purpose='독서')
         question='독서할 장소를 추천해줘.'
@@ -135,11 +135,25 @@ def run():
             c.assertTrue(any('사람이 많아 불편' in p.get('report',{}).get('quote','') for p in received[-1]))
             c.assertTrue(any(p['kind']=='preference' and p['preference']=='like' for p in received[-1]))
             c.assertTrue(all(p['report']['basis']=='USER_REPORTED' for p in received[-1]))
+            if structured:
+                from agent.lv4.place_question import PlaceQuestion
+                refs={json.loads(e.summary)['kind']:e.evidence_ref for e in evidence if e.source_type=='place'}
+                return RecommendationDecision(recommendation=None,needs_user_input=True,
+                    place_question=PlaceQuestion(purpose='reading',preference_ref=refs['preference'],experience_ref=refs['visit']),
+                    used_evidence_refs=['current',refs['preference'],refs['visit']])
             return RecommendationDecision(recommendation=None,needs_user_input=True,input_question=clarification,
                 used_evidence_refs=[e.evidence_ref for e in evidence])
         response=c.chat(question,reasoner=fake)
         c.assertTrue(received,'Actual product reasoner callback not reached')
-        c.assertEqual(response['reply'],clarification,response)
+        if structured:
+            expected=('독서 장소를 고를 때, 직접 보고하신 선호 "나는 독서할 때 조용한 카페를 좋아해."'
+                '와 경험 "나는 독서할 때 큰카페에서 사람이 많아 불편한 경험을 겪었어."'
+                '를 참고했어요. 과거 보고가 현재 장소의 상태를 증명하지는 않아요. 지금도 이 선호를 적용하고 현재 조건을 확인한 뒤 고를까요?')
+            c.assertEqual(response['reply'],expected)
+            c.observations.append(dict(original_E02_assertion='PASS' if response['reply']==clarification else 'FAIL',
+                new_contract='Attribution and purpose preserved; wording differs'))
+        else:
+            c.assertEqual(response['reply'],clarification,response)
         c.assertEqual(c.context('개발할 장소를 추천해줘.').places,[])
         c.observations.append(dict(model_input=received,decision='Historical crowded experience leads to asking about current quietness; not a current crowd/venue fact'))
 
@@ -274,9 +288,153 @@ def run():
             c.assertEqual(len(context.places),1)
             c.observations.append(dict(reader_ms=(perf_counter()-started)*1000))
 
+    def question_replay(c, *, restricted=False):
+        from agent.lv4.place_question import PlaceQuestion
+        row=c.record('나는 공부할 때 조용한 카페를 좋아해.','조용한 카페',detailed=True,purpose='공부')
+        calls=[]
+        def fake(request,evidence):
+            calls.append(1)
+            ref=next(e.evidence_ref for e in evidence if e.source_type=='place')
+            return RecommendationDecision(recommendation=None,needs_user_input=True,
+                place_question=PlaceQuestion(purpose='study',preference_ref=ref),used_evidence_refs=['current',ref])
+        request=uuid4()
+        first=c.chat('공부할 장소를 추천해줘.',reasoner=fake,request=request)
+        c.assertIn('직접 보고하신 선호 "나는 공부할 때 조용한 카페를 좋아해."',first['reply'])
+        c.assertNotIn('proposal_view',first)
+        c.assertEqual(c.chat('공부할 장소를 추천해줘.',reasoner=fake,request=request),first)
+        c.assertEqual(len(calls),1)
+        if restricted:
+            from models import Memory,MemoryEvidence
+            from memory_use_policy_service import update_policy,bind_provenance,content_hash
+            from memory_schemas import MemoryUsePolicyRequest
+            c.stack.enter_context(patch.dict(os.environ,NOIE_MEMORY_USE_RESTRICTION_ENABLED='1'))
+            with c.factory() as db:
+                memory=Memory(user_id=c.uid,kind='fact',content=db.get(Message,row.message_id).content,metadata_={})
+                db.add(memory);db.flush()
+                db.add(MemoryEvidence(memory_id=memory.id,message_id=row.message_id));db.flush()
+                bind_provenance(db,memory);db.commit()
+                update_policy(db,c.principal,memory.id,MemoryUsePolicyRequest(operation_id=uuid4(),
+                    expected_use_policy_revision=memory.use_policy_revision,content_version=content_hash(memory.content),
+                    action='RESTRICT',policy='PERSONALIZATION_RESTRICTED'))
+        else:
+            with c.factory() as db:
+                db.get(Message,row.message_id).content='이전 선호 보고를 철회할게.'
+                db.commit()
+        c.chat('공부할 장소를 추천해줘.',reasoner=fake,request=request,expected_http=409)
+        c.assertEqual(len(calls),1)
+
+    def wrong_question(c):
+        from agent.lv4.place_question import PlaceQuestion
+        c.record('나는 독서할 때 조용한 카페를 좋아해.','조용한 카페',detailed=True,purpose='독서')
+        def fake(request,evidence):
+            ref=next(e.evidence_ref for e in evidence if e.source_type=='place')
+            return RecommendationDecision(recommendation=None,needs_user_input=True,
+                place_question=PlaceQuestion(purpose='rest',preference_ref=ref),used_evidence_refs=['current',ref])
+        response=c.chat('독서할 장소를 추천해줘.',reasoner=fake)
+        c.assertNotIn('직접 보고하신 선호',response['reply'])
+        with c.assertRaises(ValueError):
+            PlaceQuestion.model_validate(dict(purpose='reading',preference_ref='place_0',verified=True))
+
+    def rest_question(c):
+        from agent.lv4.place_question import PlaceQuestion
+        c.record('나는 휴식할 때 공원을 좋아해.','공원',detailed=True,purpose='휴식')
+        def fake(request,evidence):
+            ref=next(e.evidence_ref for e in evidence if e.source_type=='place')
+            return RecommendationDecision(recommendation=None,needs_user_input=True,
+                place_question=PlaceQuestion(purpose='rest',preference_ref=ref),used_evidence_refs=['current',ref])
+        response=c.chat('휴식할 장소를 추천해줘.',reasoner=fake)
+        c.assertIn('휴식 장소를 고를 때, 직접 보고하신 선호 "나는 휴식할 때 공원을 좋아해."',response['reply'])
+
+    def missing_question_receipt(c):
+        from agent.lv4.place_question import PlaceQuestion
+        from agent.place_question_binding import KEY
+        from models.chat_request import ChatRequestRecord
+        c.record('나는 독서할 때 카페를 좋아해.','카페',detailed=True,purpose='독서')
+        calls=[]
+        def fake(request,evidence):
+            calls.append(1)
+            ref=next(e.evidence_ref for e in evidence if e.source_type=='place')
+            return RecommendationDecision(recommendation=None,needs_user_input=True,
+                place_question=PlaceQuestion(purpose='reading',preference_ref=ref),used_evidence_refs=['current',ref])
+        request=uuid4()
+        response=c.chat('독서할 장소를 추천해줘.',reasoner=fake,request=request)
+        with c.factory() as db:
+            saved=db.scalar(select(ChatRequestRecord).where(ChatRequestRecord.request_id==request))
+            assistant=db.get(Message,saved.assistant_message_id)
+            metadata=dict(assistant.metadata_)
+            metadata.pop(KEY)
+            metadata['recommendation_decision']={k:v for k,v in metadata['recommendation_decision'].items() if k!='place_question'}
+            assistant.metadata_=metadata;db.commit()
+        c.chat('독서할 장소를 추천해줘.',reasoner=fake,request=request,expected_http=409)
+        c.assertEqual(len(calls),1)
+        display=c.call('GET',f"/recommendations/display?conversation_id={c.cid}&message_id={response['user_message_id']}")
+        c.assertEqual(display.status_code,200,display.text)
+        c.assertEqual(display.json()['state'],'restricted')
+        c.observations.append(dict(display=display.json()))
+
+    def actual_adapter_contract(c):
+        from agent.lv4.recommendation_adapter import OpenAIRecommendationAdapter
+        from types import SimpleNamespace
+        c.record('나는 독서할 때 카페를 좋아해.','카페',detailed=True,purpose='독서')
+        calls=[]
+        def create(**kwargs):
+            calls.append(kwargs)
+            payload=json.loads(kwargs['input'][1]['content'])
+            ref=next(e['evidence_ref'] for e in payload['recommendation_evidence'] if e['source_type']=='place')
+            output=dict(needs_action=False,actions=[],needs_user_input=True,input_question=None,
+                future_work=None,place_question=dict(purpose='reading',preference_ref=ref,experience_ref=None),used_evidence_refs=['current',ref])
+            return SimpleNamespace(output_text=json.dumps(output),status='completed')
+        adapter=OpenAIRecommendationAdapter(SimpleNamespace(responses=SimpleNamespace(create=create)))
+        response=c.chat('독서할 장소를 추천해줘.',reasoner=adapter)
+        c.assertIn('직접 보고하신 선호',response['reply'])
+        c.assertEqual(len(calls),1)
+        schema=calls[0]['text']['format']['schema']['properties']['place_question']['anyOf'][0]
+        c.assertEqual(set(schema['required']),set(schema['properties']))
+        c.observations.append(dict(sdk='Fake responses.create; actual adapter parser, not actual model',calls=len(calls)))
+
+    def question_response_loss(c):
+        from agent.lv4.place_question import PlaceQuestion
+        from models.chat_request import ChatRequestRecord
+        c.record('나는 독서할 때 카페를 좋아해.','카페',detailed=True,purpose='독서')
+        calls=[]
+        def fake(request,evidence):
+            calls.append(1)
+            ref=next(e.evidence_ref for e in evidence if e.source_type=='place')
+            return RecommendationDecision(recommendation=None,needs_user_input=True,
+                place_question=PlaceQuestion(purpose='reading',preference_ref=ref),used_evidence_refs=['current',ref])
+        complete=main.complete_chat_request
+        def lost(*args,**kwargs):
+            result=complete(*args,**kwargs)
+            c.assertTrue(result)
+            raise RuntimeError('synthetic_response_lost_after_commit')
+        request=uuid4()
+        with patch.object(main,'complete_chat_request',side_effect=lost),c.assertRaisesRegex(RuntimeError,'synthetic_response_lost_after_commit'):
+            c.chat('독서할 장소를 추천해줘.',reasoner=fake,request=request)
+        with c.factory() as db:
+            saved=db.scalar(select(ChatRequestRecord).where(ChatRequestRecord.request_id==request))
+            c.assertEqual(saved.status,'completed')
+            expected=saved.response
+        before=len(c.rows(Message))
+        c.assertEqual(c.chat('독서할 장소를 추천해줘.',reasoner=fake,request=request),expected)
+        c.assertEqual(len(c.rows(Message)),before)
+        c.assertEqual(len(calls),1)
+        c.observations.append(dict(after_commit_loss='reused sealed completed question',model_calls=len(calls)))
+
+    def old_adapter_impact(c):
+        import unittest
+        from run_recommendation_specialist_tests import AdapterTests
+        names=['test_fake_client_schema_and_prompt_reuse','test_empty_output','test_needs_input','test_needs_input_contract']
+        result=unittest.TestResult()
+        unittest.TestSuite(AdapterTests(name) for name in names).run(result)
+        c.observations.append(dict(legacy_adapter_cases=names,failures=[str(x) for x in result.failures],errors=[str(x) for x in result.errors]))
+        c.assertTrue(result.wasSuccessful(),str(result.failures+result.errors))
+
     cases=dict(E01=source_proof,E02=representative,E03=conflicts,E04=changed_source,E05=wrong_subject,
         E06=source_restriction,E07=lambda c:representative(c,approved_question=True),E08=current_over_history,
-        E09=foreign_evidence,E10=sealed_replay,E11=binding_and_time,P01=reader_cost)
+        E09=foreign_evidence,E10=sealed_replay,E11=binding_and_time,P01=reader_cost,
+        S01=lambda c:representative(c,structured=True),S02=question_replay,S03=wrong_question,S04=rest_question,
+        S05=missing_question_receipt,S06=actual_adapter_contract,S07=question_response_loss,S08=old_adapter_impact,
+        S09=lambda c:question_replay(c,restricted=True))
     results=[]
     for key in requested or cases:
         c=Fixture('test_PV05_current_user_report_not_relabelled_as_proposal')

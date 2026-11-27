@@ -129,6 +129,8 @@ def require_sealed_chat_receipt(db, context, receipt):
 
 def verify_completed_sealed_chat(db, context, assistant, response, *, _daily_epoch=None):
     """과거 완료 결과도 봉인·채택·Assistant 연결 없이 신뢰하지 않습니다. 재채택은 아닙니다."""
+    from agent.place_question_binding import verify_question
+    verify_question(db,context,assistant,response)
     from agent.daily_derived_binding import require_metadata
     require_metadata(db,context.user_id,assistant.metadata_,known_epoch=_daily_epoch,
         request_id=context.request_id,response_hash=chat_response_digest(response))
@@ -343,6 +345,8 @@ def read_source_display(db: Session, user_id: UUID, conversation_id: UUID, messa
         try:
             from agent.lv4.relationship_source import validate_semantic_audit
             validate_semantic_audit(decision)
+            from agent.place_question_binding import require_marker
+            require_marker(owned.metadata_,assistant.metadata_)
             if role == 'proposal':
                 get_recommendation(db, ids[0], user_id)
             else:

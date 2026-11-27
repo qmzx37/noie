@@ -257,6 +257,11 @@ def _verify_daily_cached_response(db,record,*,_verify_receipt=False):
     if assistant is None or assistant.user_id not in (None,owner) or assistant.content!=record.response.get('reply'):
         raise RequestIdConflictError
     metadata,content,author=assistant.metadata_,assistant.content,assistant.user_id
+    from agent.place_question_binding import require_marker
+    try:
+        require_marker(source_metadata,metadata)
+    except ValueError:
+        raise RequestIdConflictError from None
     authority=metadata.get(SIDECAR_KEY) if isinstance(metadata,dict) else None
     marker=source_metadata.get('daily_provenance_schema') if isinstance(source_metadata,dict) else None
     if marker is not None and (marker!=SCHEMA or not isinstance(authority,dict) or 'daily' not in authority):
@@ -512,6 +517,8 @@ def complete_chat_request(
                 if assistant_memory_grounding is not None:
                     from memory_service import bind_assistant_memory_grounding
                     bind_assistant_memory_grounding(db, context, assistant, response, assistant_memory_grounding)
+                from agent.place_question_binding import bind_question
+                bind_question(db,context,assistant,response,recommendation_decision)
                 verify_usage(db)
                 db.commit()
                 return True
@@ -580,6 +587,8 @@ def complete_chat_request(
             if assistant_memory_grounding is not None:
                 from memory_service import bind_assistant_memory_grounding
                 bind_assistant_memory_grounding(db, context, assistant_message, response, assistant_memory_grounding)
+            from agent.place_question_binding import bind_question
+            bind_question(db,context,assistant_message,response,recommendation_decision)
             if managed(record):
                 transition_started = True
                 _transition_managed_request(db, context, record, status="completed",

@@ -10,6 +10,7 @@ from pydantic import Field, StrictBool, model_validator
 from agent.recommendation_context import recommendation_needed, related_memories
 from agent.recommendation_schemas import RecommendationArguments
 from agent.future_work_suggest import FutureWork
+from .place_question import PlaceQuestion
 
 from .recommendation_context import RecommendationContext, related_relationship, relationship_choice, relationship_evidence_summary
 from .state_specialist import state_review_issues, fuse_state, with_fusion_summary, StateFusion
@@ -29,6 +30,7 @@ class RecommendationDecision(ContractModel):
     input_question: ShortText | None = None
     semantic_profile: str | None = None
     future_work: FutureWork | None = None
+    place_question: PlaceQuestion | None = None
     semantic_candidates: tuple[SemanticCandidate, ...] = Field(default=(), max_length=2)
 
     @model_validator(mode="after")
@@ -36,10 +38,14 @@ class RecommendationDecision(ContractModel):
         """같은 근거를 부풀려 중복 출력하지 않습니다."""
         if len(set(self.used_evidence_refs)) != len(self.used_evidence_refs):
             raise ValueError("근거 참조는 중복될 수 없습니다.")
-        if self.needs_user_input and (self.recommendation is not None or self.input_question is None):
+        if self.needs_user_input and (self.recommendation is not None or (self.input_question is None and self.place_question is None)):
             raise ValueError("필수 정보 질문은 추천 없이 명확한 질문으로 반환해야 합니다.")
         if not self.needs_user_input and self.input_question is not None:
             raise ValueError("질문은 needs_user_input과 함께 반환해야 합니다.")
+        if self.place_question is not None and (not self.needs_user_input or self.input_question is not None
+                or self.future_work is not None or self.semantic_profile is not None
+                or set(self.used_evidence_refs) != {'current', *self.place_question.refs()}):
+            raise ValueError('place_question_decision_invalid')
         if self.semantic_profile not in (None, SEMANTIC_VERSION) or (self.semantic_candidates and self.semantic_profile is None):
             raise ValueError("semantic_profile_invalid")
         if self.future_work is not None and (self.semantic_profile is not None
@@ -408,9 +414,11 @@ class RecommendationSpecialist(SpecialistAgent):
         if decision.needs_user_input:
             if "current" not in decision.used_evidence_refs:
                 raise ValueError("필수 정보 질문도 현재 발화에 근거해야 합니다.")
-            if any(marker in decision.input_question for marker in ("무조건", "너는 항상", "반드시 해야", "이번 주 못 했으니", "그래도 개발해")):
+            question = (decision.place_question.render(request.current_utterance,{ref:available[ref].summary for ref in decision.place_question.refs()})
+                if decision.place_question is not None else decision.input_question)
+            if any(marker in question for marker in ("무조건", "너는 항상", "반드시 해야", "이번 주 못 했으니", "그래도 개발해")):
                 raise ValueError("강제 질문은 반환하지 않습니다.")
-            return AgentOpinion(agent_name="recommendation", conclusion=single_clarification(decision.input_question), confidence=None, evidence=[available[ref] for ref in decision.used_evidence_refs], risks=[OpinionRisk(code="insufficient_context", summary="선택 제안 전에 필수 정보가 필요합니다.")], needs_user_input=True, result_status="NEEDS_INPUT")
+            return AgentOpinion(agent_name="recommendation", conclusion=single_clarification(question), confidence=None, evidence=[available[ref] for ref in decision.used_evidence_refs], risks=[OpinionRisk(code="insufficient_context", summary="선택 제안 전에 필수 정보가 필요합니다.")], needs_user_input=True, result_status="NEEDS_INPUT")
         if decision.recommendation is None:
             return AgentOpinion(agent_name="recommendation", conclusion="현재 입력에는 추가 추천을 제시하지 않습니다.", confidence=None, result_status="NO_RECOMMENDATION")
         recommendation = decision.recommendation
