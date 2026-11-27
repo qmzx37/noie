@@ -290,7 +290,9 @@ def run():
 
     def question_replay(c, *, restricted=False):
         from agent.lv4.place_question import PlaceQuestion
+        from models.agent_action import AgentAction
         row=c.record('나는 공부할 때 조용한 카페를 좋아해.','조용한 카페',detailed=True,purpose='공부')
+        action_count=len(c.rows(AgentAction))
         calls=[]
         def fake(request,evidence):
             calls.append(1)
@@ -322,6 +324,9 @@ def run():
                 db.commit()
         c.chat('공부할 장소를 추천해줘.',reasoner=fake,request=request,expected_http=409)
         c.assertEqual(len(calls),1)
+        c.assertEqual(len(c.rows(AgentAction)),action_count)
+        c.observations.append(dict(question_new_actions=0,recommendations=len(c.rows(Recommendation)),
+            daily=len(c.rows(DailyLifeEvent)),goal_progress=len(c.rows(GoalProgressEvent))))
 
     def wrong_question(c):
         from agent.lv4.place_question import PlaceQuestion
@@ -429,19 +434,90 @@ def run():
         c.observations.append(dict(legacy_adapter_cases=names,failures=[str(x) for x in result.failures],errors=[str(x) for x in result.errors]))
         c.assertTrue(result.wasSuccessful(),str(result.failures+result.errors))
 
+    def daily_source_withdrawal(c):
+        from agent.lv4.place_question import PlaceQuestion
+        from agent import daily_revision_executor as writer
+        c.stack.enter_context(patch.object(writer,'SessionLocal',c.factory))
+        row=c.record('나는 독서할 때 카페를 좋아해.','카페',detailed=True,purpose='독서')
+        def request(method,path,body=None,expected=200):
+            result=c.call(method,path,body)
+            c.observations.append(dict(path=path,http=result.status_code,response=result.json()))
+            c.assertEqual(result.status_code,expected,result.text)
+            return result.json()
+        def plan(intent,args,mid=None):
+            plans=request('POST','/agent/tool-plan',dict(actions=[dict(type='daily_life',intent=intent,
+                mode='record' if intent=='record_daily_trace' else 'execute',requires_confirmation=intent!='record_daily_trace',
+                reason='Explicit synthetic user source withdrawal',confidence=.95,execution_order=1,arguments=args)]))['plans']
+            return request('POST','/agent/actions/plan',dict(user_id=str(c.uid),conversation_id=str(c.cid),
+                message_id=mid,plans=plans),201)[0]
+        action=plan('record_daily_trace',dict(summary='나는 독서할 때 카페를 좋아해.',category=None),str(row.message_id))
+        saved=request('POST',f"/agent/actions/{action['action_id']}/execute",dict(user_id=str(c.uid)))
+        ident=saved['action']['result']['data']['daily_event_id']
+        calls=[]
+        def fake(request,evidence):
+            calls.append(1)
+            ref=next(e.evidence_ref for e in evidence if e.source_type=='place')
+            return RecommendationDecision(recommendation=None,needs_user_input=True,
+                place_question=PlaceQuestion(purpose='reading',preference_ref=ref),used_evidence_refs=['current',ref])
+        rid=uuid4()
+        first=c.chat('독서할 장소를 추천해줘.',reasoner=fake,request=rid)
+        c.assertIn('직접 보고하신 선호',first['reply'])
+        current=request('GET',f'/daily-life-events/{ident}?user_id={c.uid}')
+        revision=plan('revise_daily_life_event',dict(daily_life_event_id=ident,operation='withdraw',
+            expected_revision_id=current['revision_id'],expected_digest=current['revision_digest'],summary=None,category=None))
+        request('POST',f"/agent/actions/{revision['action_id']}/execute",dict(user_id=str(c.uid)),409)
+        unchanged=request('GET',f'/daily-life-events/{ident}?user_id={c.uid}')
+        c.assertEqual(unchanged['revision_id'],current['revision_id'])
+        request('POST',f"/agent/actions/{revision['action_id']}/confirm",dict(user_id=str(c.uid),
+            confirmation_id=revision['confirmation_id'],preview_digest=revision['daily_revision_review']['preview_digest']))
+        result=request('POST',f"/agent/actions/{revision['action_id']}/execute",dict(user_id=str(c.uid)))
+        c.assertEqual(result['action']['status'],'completed')
+        c.assertEqual(c.context('독서할 장소를 추천해줘.').places,[])
+        c.chat('독서할 장소를 추천해줘.',reasoner=fake,request=rid,expected_http=409)
+        c.assertEqual(len(calls),1)
+        c.assertEqual(len(c.rows(PlaceEvent)),1)
+        with c.factory() as db:c.assertEqual(db.get(Message,row.message_id).content,'나는 독서할 때 카페를 좋아해.')
+        c.observations.append(dict(original_place_preserved=True,original_message_preserved=True,
+            scope='Existing Daily source withdrawal, not a new Place correction API'))
+
+
+    def rejected_identity_candidate_guard(c):
+        from agent.activity_recorder import analyze_activity
+        from agent.behavior_schemas import BehaviorContext
+        for text in ('친구가카페에서 독서했어.','저는 친구가카페에서 독서했어요.'):
+            result=analyze_activity(BehaviorContext(current_utterance=text,observed_at=datetime.now(timezone.utc)))
+            c.assertEqual(result.activities,[])
+            c.observations.append(dict(input=text,activities=0,scope='Final original Activity source, rejected candidate not applied'))
+
+    def current_report_authority(c):
+        from agent.lv4.place_question import PlaceQuestion
+        c.record('나는 독서할 때 카페를 좋아해.','카페',detailed=True,purpose='독서')
+        def fake(request,evidence):
+            ref=next(e.evidence_ref for e in evidence if e.source_type=='place')
+            return RecommendationDecision(recommendation=None,needs_user_input=True,
+                place_question=PlaceQuestion(purpose='reading',preference_ref=ref),used_evidence_refs=['current',ref])
+        for text in ('나는 카페를 싫어해. 독서할 장소를 추천해줘.','나는 카페를 좋아하지 않아. 독서할 장소를 추천해줘.'):
+            result=c.chat(text,reasoner=fake)
+            c.assertNotIn('지금도 이 선호를 적용',result['reply'])
+            c.assertNotIn('직접 보고하신 선호 "나는 독서할 때 카페를 좋아해."',result['reply'])
+        c.observations.append(dict(scope='Safety rejection, not personalized recommendation quality PASS'))
+
     cases=dict(E01=source_proof,E02=representative,E03=conflicts,E04=changed_source,E05=wrong_subject,
         E06=source_restriction,E07=lambda c:representative(c,approved_question=True),E08=current_over_history,
         E09=foreign_evidence,E10=sealed_replay,E11=binding_and_time,P01=reader_cost,
         S01=lambda c:representative(c,structured=True),S02=question_replay,S03=wrong_question,S04=rest_question,
         S05=missing_question_receipt,S06=actual_adapter_contract,S07=question_response_loss,S08=old_adapter_impact,
-        S09=lambda c:question_replay(c,restricted=True))
+        S09=lambda c:question_replay(c,restricted=True),S10=current_report_authority,
+        R01=daily_source_withdrawal,R02=rejected_identity_candidate_guard)
     results=[]
     for key in requested or cases:
         c=Fixture('test_PV05_current_user_report_not_relabelled_as_proposal')
         error=None
         try:
             c.setUp();cases[key](c)
-            for model in (DailyLifeEvent,GoalProgressEvent):c.assertEqual(c.rows(model),[])
+            for model in (DailyLifeEvent,GoalProgressEvent):
+                if key!='R01' or model!=DailyLifeEvent:c.assertEqual(c.rows(model),[])
+            if key=='R01':c.assertEqual(len(c.rows(DailyLifeEvent)),1)
             if key!='E10':c.assertEqual(c.rows(Recommendation),[])
         except Exception:error=traceback.format_exc()
         finally:

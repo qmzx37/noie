@@ -22,13 +22,15 @@ class PlaceQuestion(ContractModel):
         return [self.preference_ref] + ([self.experience_ref] if self.experience_ref else [])
 
     def render(self, question, summaries):
-        from .place_context import PlaceContext, place_question
+        from .place_context import PlaceContext, place_question, current_preference_report
         purpose = PURPOSES[self.purpose]
         if not place_question(question) or purpose not in question:
             raise ValueError('place_question_purpose_unconfirmed')
         reports = []
         for ref, expected in zip(self.refs(), ['preference', 'visit']):
             item = PlaceContext.model_validate({**json.loads(summaries[ref]), 'relevance': 1})
+            if expected == 'preference' and current_preference_report(item,question):
+                raise ValueError('place_question_current_report_precedes_history')
             if (item.kind != expected or item.report is None or item.preference_status is not None
                     or item.report.purpose != purpose or item.report.basis != 'USER_REPORTED'
                     or (expected == 'preference' and item.report.scope == 'past')

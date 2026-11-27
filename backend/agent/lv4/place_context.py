@@ -59,5 +59,6 @@ def place_summary(item):
 def current_preference_report(item, question):
     """현재 직접 발화를 우선하되 과거 동명 기록과 같은 Identity라고 연결하지 않습니다."""
     from agent.semantic_grounding import _source_propositions, _norm
-    return any(claim[0] == 'preference' and claim[1] != 'past' and not claim[4]
+    # 부정 보고도 현재 발화입니다. 이를 반대 방향의 확정 선호로 바꾸지는 않습니다.
+    return any(claim[0] == 'preference' and claim[1] != 'past'
         and claim[2] == _norm(item.place_name) for claim in _source_propositions(question))
