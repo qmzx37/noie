@@ -2,7 +2,8 @@
 
 Date: 2026-11-27 Asia/Seoul.
 
-Product: `d3340efe86843b384e5cebbe81381aea5ee17af2`.
+Latest product: `8a48342d73330131f20a6a8d221731b58b676c94`.
+Typed report/personalization feature: `d3340efe86843b384e5cebbe81381aea5ee17af2`.
 Parent handoff: `e09e20cf95aba985fdf5d738859acb86748ec3a7`.
 Branch: `dev/noie-d2-object-deepening-20261127`.
 Worktree: `C:\Users\qmzx3\noie-worktrees\d2-object-deepening-20261127`.
@@ -80,10 +81,12 @@ T17 joins purchase/negative experience -> explicit wrong-Identity report correct
 Raw package: `C:\Users\qmzx3\AppData\Local\Temp\noie-d2-object-state-memory-20261127-1` (`REPORT.txt`, `EVIDENCE.json`, `SOURCE_MANIFEST.json`, `CANDIDATE.diff`). Permanent compact evidence: [D2_OBJECT_STATE_MEMORY_20261127.json](evidence/D2_OBJECT_STATE_MEMORY_20261127.json).
 
 - T01-T18: 18 PASS in the accepted contract execution; later affected subsets rechecked after admission, actor and time hardening. Do not add reruns into a unique PASS total. T04 is parser scope; T10 is migration scope, not 18 full browser journeys.
+- T19: separate 1 PASS for natural Record finalization-loss recovery; same input/assertion FAIL on isolated d3340ef before the follow-up. T06/T09/T14 direct impact PASS. A committed-but-unfinalized Record now returns a specific manual recovery request without exposing partial facts; explicit retry reuses the original report/Action and exact cached replay adds no record. It does not add approval to normal reports.
 - Real product API coverage includes `/chat`, Gateway, Action confirm/execute, storage, current read, source display and sealed replay. Tests use controlled accounts/RAM/synthetic routing, not an actual model.
 - Direct impact: X01/X07/X13/X17 and D03/D05/D09 PASS; R02 contains four common Daily/GP24 scenarios PASS. Existing unrelated X and Place suites were not rerun wholesale.
 - Each new case verifies no Activity/Daily beyond the explicitly approved Identity fixture seeding and zero automatic Goal Progress. Recommendation-producing cases declare exactly one; no other case may silently create one.
 - OWEB01: actual Chrome 158.0.8127.38 headless Expo Web PASS. Natural report -> correction preview -> natural approval -> personalized proposal -> same-profile reload preserves response/storage and makes zero automatic `/chat` calls. Screenshot visually checked. This is not an iPhone restart test.
+- That Web result covers the feature's normal path. The later Record-failure-only recovery branch was verified in RAM/ASGI, **not separately in Web**; normal Web inputs do not enter the changed failure/retry branch, and mobile sources are unchanged.
 - Sandbox Chrome GPU/profile startup FAIL retained as environment failure; the first Host attempt exposed the real first-conversation 503. Both failures are retained separately from the corrected Host PASS.
 - TypeScript, Python AST/import via product tests, `git diff --check`, Alembic single head and committed source/hash match: PASS. New product/test files: 26; no mobile product source change.
 

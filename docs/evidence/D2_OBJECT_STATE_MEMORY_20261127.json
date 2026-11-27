@@ -2,7 +2,8 @@
   "base": "e09e20cf95aba985fdf5d738859acb86748ec3a7",
   "branch": "dev/noie-d2-object-deepening-20261127",
   "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127",
-  "product_commit": "d3340efe86843b384e5cebbe81381aea5ee17af2",
+  "product_commit": "8a48342d73330131f20a6a8d221731b58b676c94",
+  "feature_commit": "d3340efe86843b384e5cebbe81381aea5ee17af2",
   "original_failures": [
     {
       "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-experience-20261127-1\\EVIDENCE.json",
@@ -1193,7 +1194,7 @@
       ]
     }
   ],
-  "source_manifest_sha256": "be54ac19dbde5ee4fd201528826c4e1c0393532c777493f106d763d04f37efc5",
+  "source_manifest_sha256": "51ef05371272faea37a284e412bce265e28d8cb46297aaa2fc417270c5759ec9",
   "source_files": 26,
   "model": "NOT_RUN; deterministic server policy / synthetic typed candidates, no endpoint audit",
   "PostgreSQL": "NOT_RUN; SQLite Migration is not PostgreSQL execution",
@@ -2195,6 +2196,86 @@
           ]
         }
       ]
+    },
+    "noie-d2-state-record-recovery-final-20261127-1": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-state-record-recovery-final-20261127-1\\EVIDENCE.json",
+      "sha256": "a922731508b1922d9b60d268c1263742639f41f01876739e1d20d02156bc4486",
+      "results": [
+        {
+          "id": "T19",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T06",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "personalized": "사용자가 지정한 노트북의 직접 보고 “ 노트북은 소음 때문에 불편했어.”를 참고했어요. 현재 소유·사용 상태를 이 기록만으로 확정하지 않아요. 명시적인 기억 정정 이력을 반영했으며 원래 보고 문구는 그대로 인용했어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 교체를 결정하기 전에 보고한 불편 이유와 사용 목적을 비교 기준으로 정리하고, 수리 후 계속 사용할지 새 구매 후보와 비교해 보세요.",
+              "after_withdrawal": {
+                "conversation_id": "a02414a9-ff5a-465f-814e-223b3d9fbee8",
+                "message_id": "9d173f5b-fad2-4fa4-98b0-3ccb1c91d6b5",
+                "content_role": "proposal",
+                "state": "restricted",
+                "reply": null
+              }
+            },
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T09",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        },
+        {
+          "id": "T14",
+          "status": "PASS",
+          "error": null,
+          "facts": [
+            {
+              "explicit_fixture_daily": 1,
+              "automatic_daily": 0,
+              "automatic_activity": 0,
+              "automatic_goal_progress": 0
+            }
+          ]
+        }
+      ]
+    },
+    "noie-d2-record-recovery-before-20261127-1": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-record-recovery-before-20261127-1\\EVIDENCE.json",
+      "sha256": "0f30482756d12ae4cbf87d1fe87bbaa9abd8310fc46edda5d4a92bbf7c445557",
+      "results": [
+        {
+          "id": "T19",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d2-object-state-memory-20261127-1\\before-record-recovery\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 289, in checked\n    original(c)\n    ~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d2-object-deepening-20261127\\backend\\evals\\thing_report_tests.py\", line 279, in nl_record_recovery\n    c.assertIn('수동 복구',failed['reply']);c.assertEqual(len(c.rows(Report)),1)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1192, in assertIn\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: '수동 복구' not found in '보고 저장 결과를 확인하지 못했어요. 자동으로 재시도하지 않아요.'\n",
+          "facts": []
+        }
+      ]
     }
   },
   "validated_sources": {
@@ -2215,8 +2296,8 @@
       "blob": "3206051a56027a20bc0b4d78e196b81c06697071"
     },
     "backend/agent/object_dialogue.py": {
-      "sha256": "43f1632ad484709d88af6754c611a7a77bccf11f357f71bfbe024fb93d2cde47",
-      "blob": "c4058ab651f747e7fa423758d0ae056cd8beb704"
+      "sha256": "679dc2c8970a6d38c1eed4139603efe9c5ffc27c4685fd123631a856ea09f9f6",
+      "blob": "ceed217f81f8bf37cad00e23410a0cc8b3c0f6de"
     },
     "backend/agent/recommendation_service.py": {
       "sha256": "564e295f48b3a4d324e1de828e89aeecbc1742403fbb6c3d61748f64091a6aa6",
@@ -2239,8 +2320,8 @@
       "blob": "8a418e80ef9c8bba692a3aa4cf85f69223734d5a"
     },
     "backend/agent/thing_report_dialogue.py": {
-      "sha256": "3c2743c8f34cb10e1a4040df900ec3d127aa7f90446f99a555818e91e581c39c",
-      "blob": "7816704fd6530328f5b836651a315442e674b619"
+      "sha256": "9abb51dc9e219bd828899c0e092c897034541862c28d683b4f520f4672450645",
+      "blob": "5cfb82e8d9a6653dbca54cf6f61b7af18a73a2e8"
     },
     "backend/agent/thing_report_executor.py": {
       "sha256": "b181216937262ee7db9bcb38e5954990957651744584ab82bd70c4d136c7dfad",
@@ -2279,8 +2360,8 @@
       "blob": "503eb44cd57a08e3f60990abf5fa031762579ef1"
     },
     "backend/evals/thing_report_tests.py": {
-      "sha256": "2d6229ecddbf0ebb08ca6f7d63c27064025e4033337de4d80b4824387fa5a7a7",
-      "blob": "f6e36662c9f3badc43ff5413922c11ace386516c"
+      "sha256": "1807ffce91dffdbb71e90a6738a0d6db7e4ec116d100fe661487513f86c7ffbe",
+      "blob": "43c53662afb2cb52c058dfc1febf668e1f8072fe"
     },
     "backend/lv4_production_service.py": {
       "sha256": "56867461fb6b497b8a513ed37077a5fbfc396fd4819c2b39fea4800b30a14cd5",
