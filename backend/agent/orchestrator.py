@@ -265,9 +265,16 @@ ORCHESTRATOR_OUTPUT_SCHEMA["properties"]["actions"]["items"]["properties"]["argu
 })
 
 
+from agent.thing_candidate_adapter import ObjectCandidate
+ORCHESTRATOR_OUTPUT_SCHEMA['properties']['object_candidate']={'anyOf':[_schedule_output_schema(ObjectCandidate),{'type':'null'}]}
+ORCHESTRATOR_OUTPUT_SCHEMA['required'].append('object_candidate')
+
+
 def relationship_output_schema() -> dict:
     """개인 Memory 없이 현재 발화의 Relationship만 재판단하는 계약입니다."""
     schema = deepcopy(ORCHESTRATOR_OUTPUT_SCHEMA)
+    schema['properties'].pop('object_candidate')
+    schema['required'].remove('object_candidate')
     actions = schema["properties"]["actions"]
     actions["maxItems"] = 1
     fields = actions["items"]["properties"]
@@ -317,6 +324,8 @@ def isolate_relationship_candidates(payload: dict, text: str) -> dict:
 def recommendation_output_schema() -> dict:
     """공통 계약을 복사해 추천만 허용하며 기존 Record 스키마는 변경하지 않습니다."""
     schema = deepcopy(ORCHESTRATOR_OUTPUT_SCHEMA)
+    schema['properties'].pop('object_candidate')
+    schema['required'].remove('object_candidate')
     actions = schema["properties"]["actions"]
     actions["maxItems"] = 1
     fields = actions["items"]["properties"]
@@ -478,7 +487,10 @@ def orchestrate_with_openai(
         purpose = "\n이번 호출은 현재 문장의 Relationship 근거만 판단한다. 다른 action은 금지다. 근거 없으면 actions=[]이다. 한 action records[]에 모든 명시적 관계를 모은다."
         output_schema = relationship_output_schema()
     else:
-        purpose = ""
+        purpose = (" Object reports may use object_candidate with operation=record/correct/withdraw, exact target_span and typed payload from the CURRENT utterance only. "
+            "Never generate IDs, revisions, ownership from usage, or approval. Questions/hypotheticals are not events. "
+            "Correction/withdrawal is only a proposal requiring server-selected report and explicit approval. Otherwise object_candidate=null. "
+            "Object candidates are not actions and must not be duplicated as Daily or other domain actions.")
         output_schema = ORCHESTRATOR_OUTPUT_SCHEMA
     model = os.getenv(
         "OPENAI_AGENT_MODEL",
@@ -510,6 +522,8 @@ def orchestrate_with_openai(
             },
         )
         payload = json.loads(extract_output_text(response))
+        if (recommendation_context is not None or relationship_only) and payload.get('object_candidate') is not None:
+            raise ValueError('object_candidate_purpose_violation')
         if recommendation_context is not None and any(
             item.get("type") != "recommendation" or item.get("intent") != "suggest_recommendation"
             or item.get("mode") != "suggest" for item in payload.get("actions", [])

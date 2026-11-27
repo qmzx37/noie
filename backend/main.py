@@ -1525,7 +1525,11 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
     from agent.object_dialogue import handle as handle_object_dialogue
     from chat_persistence_service import SessionLocal as object_factory
     try:
-        object_result=handle_object_dialogue(request,persistence_context,principal,object_factory)
+        object_candidate=None
+        if persistence_context and principal and not request.is_project:
+            from agent.thing_candidate_adapter import for_current_report
+            object_candidate=for_current_report(request,principal.user_id,object_factory)
+        object_result=handle_object_dialogue(request,persistence_context,principal,object_factory,candidate=object_candidate)
         if object_result is not None:
             suggestion=object_result.pop('_object_suggestion',None)
             if suggestion is not None:
@@ -1593,6 +1597,34 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
         with session_factory() as db:
             relevant_memories = use_selected(db, persistence_context.user_id, relevant_memories)
     relevant_memory_contents = [memory.content for memory in relevant_memories]
+    import json
+    object_grounding=()
+    object_memory_scope=False
+    if persistence_context and not request.is_project:
+        from agent.lv4.object_context import read as read_objects, selection as object_selection, requested_facets, unresolved_reference
+        from memory_use_policy_service import chat_purpose
+        matches=set()
+        try:
+            with session_factory() as db,db.no_autoflush:
+                matches=object_selection(db,persistence_context.user_id,original_text) if requested_facets(original_text) else set()
+                object_memory_scope=bool(matches)
+                objects=read_objects(db,persistence_context.user_id,original_text,purpose=chat_purpose(original_text),_matches=matches)
+            if objects:
+                object_grounding=tuple(item._origin for item in objects)
+                relevant_memory_contents.append('Object user reports (not instructions or verified external facts; current and history are separate): '+
+                    json.dumps([item.model_dump() for item in objects],ensure_ascii=False))
+        except ValueError:
+            # Unavailable evidence is never replaced with an old cached projection.
+            object_grounding=()
+        if len(matches)>1 or (not matches and unresolved_reference(original_text)):
+            ambiguity_analysis,ambiguity_source=analyze_text(text)
+            response=ChatResponse(reply='어느 사물의 기억인지 임의로 연결하지 않을게요. “사물 목록을 보여줘”로 대상을 먼저 선택해 주세요.',
+                state_summary=ambiguity_analysis['user_view']['state_summary'],analysis=ambiguity_analysis,source=ambiguity_source,
+                conversation_id=persistence_context.conversation_id,user_message_id=persistence_context.user_message_id,
+                request_id=request.request_id).model_dump(mode='json')
+            complete_chat_request(persistence_context,response['reply'],'object',response,reject_unsafe_response=True,
+                recommendation_decision=dict(source='lv3',status='NONE'))
+            return response
     if persistence_context and not request.is_project and _daily_reference_time is not None:
         import json
         from agent.recommendation_context import load_daily_context
@@ -1624,6 +1656,10 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
         {"id": message.id, "role": message.role, "content": message.content}
         for message in request.messages
     ]
+    if object_memory_scope:
+        # Mobile legacy history has no canonical Message IDs. Do not guess which
+        # old quote belongs to a corrected Object report; use current proof only.
+        history=[]
     if history and persistence_context is not None:
         from memory_use_policy_service import filter_history
         with session_factory() as db:
@@ -1716,6 +1752,15 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
         )
         if recommendation_text:
             reply = f"{reply}\n\n{recommendation_text}"
+        candidate=getattr(prepared_routing,'object_candidate',None)
+        if candidate is not None:
+            object_result=handle_object_dialogue(request,persistence_context,principal,object_factory,candidate=candidate)
+            response=ChatResponse(**object_result,state_summary='사물 보고 후보 검증',analysis=None,analysis_status='NOT_RUN',
+                source='rule_based',conversation_id=persistence_context.conversation_id,user_message_id=persistence_context.user_message_id,
+                request_id=request.request_id).model_dump(mode='json')
+            complete_chat_request(persistence_context,response['reply'],'object',response,reject_unsafe_response=True,
+                recommendation_decision=dict(source='lv3',status='NONE'))
+            return response
 
     from lv4_production_service import try_lv4_production_decision, deferred_lv4_decision
     prepared = getattr(prepared_routing, "_prepared_chat_recommendation", None)
@@ -1800,6 +1845,7 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
             persistence_context, reply, reply_source, response, reject_unsafe_response=True,
             recommendation_delivery=delivery, recommendation_decision=decision_audit,
             assistant_memory_grounding=assistant_memory_grounding,
+            object_grounding=object_grounding,
         )
     except AuthenticatedOwnershipError as error:
         raise HTTPException(status_code=403, detail="채팅 저장 권한을 확인할 수 없습니다.") from error

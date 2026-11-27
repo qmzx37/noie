@@ -18,8 +18,9 @@ from .recommendation_context import MemoryContext, RecommendationContext, Relati
 from .recommendation_specialist import prepare_evidence, current_only_request
 from .schemas import ContractModel, ShortText
 from .state_context import BodyState, CognitiveState, EmotionState, StateContext
+from .object_context import ObjectContext
 
-SOURCES = ("memory", "emotion", "body", "cognitive", "schedule", "relationship", "place")
+SOURCES = ("memory", "emotion", "body", "cognitive", "schedule", "relationship", "place", "object")
 Provider = Callable[[UUID, str, datetime], list]
 
 
@@ -34,12 +35,13 @@ class ContextProviders:
     schedule: Provider | None = None
     relationship: Provider | None = None
     place: Provider | None = None
+    object: Provider | None = None
 
 
 class ProviderDiagnostic(ContractModel):
     """빈 결과/제외/미설정/실패를 구분하고 내부 예외와 ID를 노출하지 않습니다."""
 
-    source: Literal["memory", "emotion", "body", "cognitive", "schedule", "relationship", "place"]
+    source: Literal["memory", "emotion", "body", "cognitive", "schedule", "relationship", "place", "object"]
     status: Literal["loaded", "empty", "filtered", "failed", "not_configured", "skipped"]
     count: int = Field(ge=0, le=4)
 
@@ -48,7 +50,7 @@ class ContextBridgeResult(ContractModel):
     """provider 장애는 partial로 추적하고 context만 기존 pipeline에 전달할 수 있습니다."""
 
     context: Lv4CollaborationContext
-    diagnostics: list[ProviderDiagnostic] = Field(min_length=7, max_length=7)
+    diagnostics: list[ProviderDiagnostic] = Field(min_length=8, max_length=8)
     bridge_status: Literal["COMPLETE", "PARTIAL"]
 
 
@@ -74,7 +76,7 @@ class Lv4ContextBridge:
         for source in SOURCES:
             provider = getattr(self._providers, source)
             unrelated_relationship = source == "relationship" and not relationship_context_requested(question)
-            if current_only or unrelated_relationship or (not recommendation_needed(question) and not (source == "relationship" and relationship_history_question(question))) or (source == "place" and not place_question(question)):
+            if current_only or unrelated_relationship or (not recommendation_needed(question) and source != 'object' and not (source == "relationship" and relationship_history_question(question))) or (source == "place" and not place_question(question)):
                 status, selected = "skipped", []
             elif provider is None:
                 status, selected = "not_configured", []
@@ -99,7 +101,7 @@ class Lv4ContextBridge:
             diagnostics.append(ProviderDiagnostic(source=source, status=status, count=len(selected)))
         state = StateContext(as_of=now, max_age_seconds=7200, **{name: values[name][0] if values[name] else None for name in ("emotion", "body", "cognitive")})
         context = Lv4CollaborationContext(current_utterance=question, reference_time=now, state_context=state,
-            relevant_constraints=CriticConstraints(memories=values["memory"], schedules=values["schedule"], relationships=values["relationship"]), places=values["place"])
+            relevant_constraints=CriticConstraints(memories=values["memory"], schedules=values["schedule"], relationships=values["relationship"]), places=values["place"], objects=values['object'])
         context._current_only = current_only
         if state.body is not None and state.body.source_ref == "body_source":
             context._body_origin = state.body._body_origin
@@ -112,6 +114,13 @@ class Lv4ContextBridge:
     @staticmethod
     def _project(source: str, rows: list[Mapping], question: str, now: datetime) -> list:
         """기존 schema/관련성 helper를 재사용하고 ID/metadata는 허용 필드에 포함하지 않습니다."""
+        if source == 'object':
+            items=[]
+            for row in rows[:1]:
+                item=ObjectContext(label=row['label'],summary=row['summary'])
+                item._origin=row.get('_object_origin')
+                items.append(item)
+            return items
         if source in {"emotion", "body", "cognitive"}:
             model = {"emotion": EmotionState, "body": BodyState, "cognitive": CognitiveState}[source]
             observations = []

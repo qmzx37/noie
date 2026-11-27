@@ -45,7 +45,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     if context._current_only:
         if (not current_only_request(context.current_utterance, context.reference_time)
                 or any(getattr(context.state_context, domain) is not None for domain in ("body", "emotion", "cognitive"))
-                or context.state_context.behaviors or context.places or context._evidence_memories
+                or context.state_context.behaviors or context.places or context.objects or context._evidence_memories
                 or any(getattr(context.relevant_constraints, name) for name in ("memories", "schedules", "relationships"))
                 or any(getattr(context, "_" + domain + "_origin") is not None for domain in ("body", "emotion", "cognitive"))):
             raise PrivateModelAccessDenied
@@ -54,7 +54,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     state_domains = ("body", "emotion", "cognitive")
     present = [domain for domain in state_domains if getattr(context.state_context, domain) is not None]
     product_mode = (candidate_state_evaluation and not context._current_only and bool(present)
-        and not context.state_context.behaviors and not context.places and not context._evidence_memories
+        and not context.state_context.behaviors and not context.places and not context.objects and not context._evidence_memories
         and not any(getattr(context.relevant_constraints, name) for name in ("memories", "schedules", "relationships"))
         and all(getattr(context.state_context, domain).source_ref == domain + "_source" for domain in present))
     from agent.lv4.recommendation_context import contextual_person_question
@@ -104,7 +104,8 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
                 body_origin=context._body_origin, emotion_origin=context._emotion_origin,
                 cognitive_origin=context._cognitive_origin,
                 relationship_origins=tuple(item._source_origin for item in relationships),
-                place_origins=tuple(item._source_origin for item in context.places))
+                place_origins=tuple(item._source_origin for item in context.places),
+                object_origins=tuple(item._origin for item in context.objects))
         try:
             prepared = read()
         except Exception:
@@ -923,6 +924,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             cognitive_origin = bridge.context._cognitive_origin
             relationship_sources = tuple(bridge.context.relevant_constraints.relationships)
             place_sources = tuple(bridge.context.places)
+            object_sources = tuple(bridge.context.objects)
             bridge = ContextBridgeResult.model_validate(bridge.model_dump())
             pipeline_context = bridge.context
             behavior_read = []
@@ -955,6 +957,10 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
                     raise PrivateModelAccessDenied
                 item._source_origin = original._source_origin
             pipeline_context._evidence_memories = () if current_only else tuple(memories[:4])
+            if len(pipeline_context.objects)!=len(object_sources):raise PrivateModelAccessDenied
+            for item,original in zip(pipeline_context.objects,object_sources):
+                if item.model_dump()!=original.model_dump():raise PrivateModelAccessDenied
+                item._origin=original._origin
             pipeline_context._current_only = current_only
             pipeline_context._body_origin = body_origin
             pipeline_context._emotion_origin = emotion_origin

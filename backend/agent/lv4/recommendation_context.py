@@ -9,6 +9,7 @@ from pydantic import AwareDatetime, Field, PrivateAttr, model_validator
 
 from .schemas import AgentOpinion, ContractModel, OpinionEvidence, Score, ShortText, SpecialistInput
 from .place_context import PlaceContext
+from .object_context import ObjectContext
 from .behavior_adapter import behavior_provenance_allowed
 from agent.relationship_temporal import implicit_subject
 
@@ -194,6 +195,7 @@ class RecommendationContext(SpecialistInput):
     schedules: list[ScheduleContext] = Field(default_factory=list, max_length=3)
     relationships: list[RelationshipContext] = Field(default_factory=list, max_length=3)
     places: list[PlaceContext] = Field(default_factory=list, max_length=3)
+    objects: list[ObjectContext] = Field(default_factory=list, max_length=1)
 
     @model_validator(mode="after")
     def validate_state(self) -> "RecommendationContext":

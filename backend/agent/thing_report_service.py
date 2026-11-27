@@ -73,7 +73,7 @@ def utc_time(value):
     return (value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)).isoformat()
 
 
-def reports(db,owner,*,report_id=None,identity_id=None,purpose=None,allow_pending=False):
+def reports(db,owner,*,report_id=None,identity_id=None,purpose=None,allow_pending=False,_identity_proofs=None):
     """Bounded bulk read. Action/Message/revision lookup is not per-report N+1."""
     query=select(Report).where(Report.user_id==owner)
     if report_id:query=query.where(Report.id==report_id)
@@ -101,6 +101,7 @@ def reports(db,owner,*,report_id=None,identity_id=None,purpose=None,allow_pendin
             value=views[m.id][0]
             if value!=m.content:raise ValueError('thing_report_use_denied')
     except MemoryUseDenied:raise ValueError('thing_report_use_denied') from None
+    # Optional output collector belongs to this read only, never an input cache.
     proof_cache={};results=[]
     def proof(ident):
         if ident not in proof_cache:proof_cache[ident]=identity(db,owner,ident)
@@ -140,6 +141,7 @@ def reports(db,owner,*,report_id=None,identity_id=None,purpose=None,allow_pendin
         result=make_view(db,root.id,ident,payload,messages[mid],rev,withdrawn,history,root.created_at)
         result['identity_name']=proof(ident)['alias']
         if identity_id is None or ident==identity_id:results.append(result)
+    if _identity_proofs is not None:_identity_proofs.update(proof_cache)
     return results
 
 

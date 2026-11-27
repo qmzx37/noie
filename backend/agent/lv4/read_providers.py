@@ -181,10 +181,10 @@ def read_cognitive_source(db, user_id, record_id, now):
     return CognitiveOrigin(user_id, row.id, source.id, row.created_at, values, snapshot)
 
 
-def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None, relationship_origins=(), place_origins=()):
+def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None, relationship_origins=(), place_origins=(), object_origins=()):
     """선택한 근거와 현재/보고된 Place를 원문으로 역추적합니다. 식별자는 모델에 보내지 않습니다."""
     selected = tuple(memories)[:4]
-    targets = [item for item in evidence if item.source_type in {"memory", "place", "relationship"}
+    targets = [item for item in evidence if item.source_type in {"memory", "place", "relationship", "object"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"})]
     if not targets:
         return ()
@@ -209,7 +209,15 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
                     raise ResourceBudgetExceeded()
             for item in targets:
                 link = unknown(item)
-                if item.source_type == "relationship":
+                if item.source_type == 'object':
+                    from .object_context import revalidate
+                    origins={f'object_{i}':o for i,o in enumerate(object_origins)}
+                    origin=origins.get(item.evidence_ref)
+                    current=revalidate(db,user_id,origin)
+                    if current.summary!=item.summary or origin['question']!=question:raise PermissionError('object_evidence_changed')
+                    link=EvidenceReadLink('object',item.evidence_ref,user_id,UUID(origin['identity']),
+                        tuple(UUID(x) for x in origin['messages']),'VERIFIED_SOURCE',snapshot=(origin,))
+                elif item.source_type == "relationship":
                     from .relationship_source import RelationshipOrigin, read_relationship_source
                     origins = {f'relationship_{i}':origin for i,origin in enumerate(relationship_origins)}
                     origin = origins.get(item.evidence_ref)
@@ -378,6 +386,7 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
     """세션과 엄격한 retrieval callback을 주입합니다. safe retrieval의 빈 fallback은 사용하지 않습니다."""
     if not callable(session_factory):
         raise TypeError("명시적 session_factory가 필요합니다.")
+    from .object_context import provider as object_provider
 
     def nearby_schedules(db, user_id, limit, reference_time):
         """기존 활성 데이터 조회식을 재사용하고 오래된 일정이 후보 한도를 차지하지 않게 합니다."""
@@ -498,6 +507,7 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
         record_model={"emotion": EmotionEvent, "body": BodyStateEvent, "cognitive": CognitiveStateEvent}[name]) for name, service in (
         ("emotion", list_emotion_events), ("body", list_body_state_events), ("cognitive", list_cognitive_state_events))}
     return ContextProviders(memory=memory_provider, **states,
+        object=object_provider(session_factory),
         schedule=provider(nearby_schedules, {"title": "title", "start_at": "start_at", "end_at": "end_at"}, schedule=True),
         relationship=provider(list_relationship_events, {"person_label": "person_label", "identity_kind": "identity_kind", "relationship_statement": "relationship_statement", "record_kind": "record_kind", "temporal_scope": "temporal_scope", "confidence": "confidence"}, record_model=RelationshipEvent),
         place=provider(list_place_events, {"place_name": "place_name", "kind": "kind", "preference": "preference", "occurred_at": "occurred_at"}, place=True))

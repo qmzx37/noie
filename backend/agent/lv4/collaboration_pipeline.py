@@ -56,7 +56,7 @@ class Lv4CollaborationPipeline:
                     constraints = root.relevant_constraints
                     recommendation_context = RecommendationContext(current_utterance=root.current_utterance,
                         reference_time=root.reference_time, state_opinion=opinions["state_opinion"],
-                        memories=constraints.memories, schedules=constraints.schedules, relationships=constraints.relationships, places=root.places)
+                        memories=constraints.memories, schedules=constraints.schedules, relationships=constraints.relationships, places=root.places, objects=root.objects)
                     context = recommendation_context
                 elif stage == "critic":
                     context = CriticContext(current_utterance=root.current_utterance, reference_time=root.reference_time,

@@ -191,10 +191,10 @@ def review(db,principal,conversation,row):
     return detail+'\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요.',state
 
 
-def handle(request,context,principal,factory):
+def handle(request,context,principal,factory,*,candidate=None):
     from agent.thing_report_dialogue import requested as report_requested
     text=norm(request.text);ref=request.object_dialogue_ref
-    if not command(text):
+    if candidate is None and not command(text):
         if ref and text in {'응','네','좋아','승인해'}:text='ambiguous'
         elif not report_requested(text):return None
         elif not ref:
@@ -210,7 +210,22 @@ def handle(request,context,principal,factory):
     with factory() as db:
         try:
             state=previous(db,principal,context,ref) if ref and text not in ROOT else {}
-            reply,next_state=turn(db,request,context,principal,factory,state,text)
+            if candidate is None:
+                reply,next_state=turn(db,request,context,principal,factory,state,text)
+            else:
+                from agent.thing_candidate_adapter import adapt
+                tool,args=adapt(db,request,principal,state,candidate)
+                aid=prepare(request,context,principal,factory,tool,args);db.expire_all()
+                if tool==REPORT_RECORD:
+                    from agent.executor_service import execute_action
+                    execute_action(UUID(aid),principal.user_id,_daily_principal=principal);db.expire_all()
+                    row=action(db,principal.user_id,context.conversation_id,aid)
+                    if row.status=='completed':
+                        _,stamp_value=thing(db,principal,args['identity_id'])
+                        reply='사용자 원문에서 확인한 사물 보고를 기억했어요. 독립적인 수행 인증은 아니에요.'
+                        next_state=dict(phase='thing',things=[dict(id=args['identity_id'],stamp=stamp_value)])
+                    else:reply,next_state=review(db,principal,context.conversation_id,row)
+                else:reply,next_state=review(db,principal,context.conversation_id,action(db,principal.user_id,context.conversation_id,aid))
         except (ValueError,KeyError,TypeError,HTTPException):
             db.rollback()
             reply='사물 변경의 대상·원문·승인 상태를 확인할 수 없어 실행하지 않았어요. “사물 목록을 보여줘” 또는 “사물 변경 요청을 보여줘”로 다시 확인해 주세요.';next_state={}

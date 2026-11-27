@@ -15,7 +15,7 @@ Score = Annotated[float, Field(strict=True, ge=0.0, le=1.0, allow_inf_nan=False)
 class EvidenceReadLink:
     """서버 내부 역추적 결과입니다. 원문 연결은 주체나 의미의 검증이 아닙니다."""
 
-    domain: Literal["memory", "place", "body", "emotion", "cognitive", "relationship"]
+    domain: Literal["memory", "place", "body", "emotion", "cognitive", "relationship", "object"]
     evidence_ref: str
     owner_id: UUID | None = field(repr=False)
     record_id: UUID | None = field(default=None, repr=False)
@@ -38,7 +38,7 @@ class ContractModel(BaseModel):
 class OpinionEvidence(ContractModel):
     """DB row 대신 출처와 최소 근거를 전달합니다. 소유권 확인은 후속 adapter 책임입니다."""
 
-    source_type: Literal["utterance", "state", "memory", "schedule", "relationship", "place", "opinion"]
+    source_type: Literal["utterance", "state", "memory", "schedule", "relationship", "place", "opinion", "object"]
     summary: ShortText
     evidence_ref: Annotated[str, StringConstraints(strict=True, min_length=1, max_length=100, pattern=r"\S")] | None = None
     observed_at: AwareDatetime | None = None

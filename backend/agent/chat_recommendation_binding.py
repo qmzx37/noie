@@ -98,6 +98,12 @@ class RecoveryReadiness(BaseModel):
 
 def _source_snapshot(db, source, now, *, question=None):
     if source.domain=='object':
+        if source.evidence_ref=='object_0':
+            from agent.lv4.object_context import read
+            rows=read(db,source.owner_id,question,purpose='RECOMMENDATION')
+            if len(rows)!=1 or rows[0]._origin['identity']!=str(source.record_id) or source.message_ids!=tuple(UUID(x) for x in rows[0]._origin['messages']):
+                raise ValueError('object_context_source_changed')
+            return (rows[0]._origin,)
         from agent.thing_suggestion import build
         raw=build(db,source.owner_id,source.record_id,question)
         if source.evidence_ref!='object_reports' or source.message_ids!=tuple(UUID(x) for x in raw['message_ids']):raise ValueError('thing_suggestion_source_changed')

@@ -9,6 +9,7 @@ from .critic_context import CriticConstraints
 from .schemas import AgentOpinion, ContractModel, EvidenceReadLink, ShortText
 from .state_context import StateContext
 from .place_context import PlaceContext
+from .object_context import ObjectContext
 
 STAGES = ("state", "recommendation", "critic", "arbitrator")
 Stage = Literal["state", "recommendation", "critic", "arbitrator"]
@@ -22,6 +23,7 @@ class Lv4CollaborationContext(ContractModel):
     state_context: StateContext
     relevant_constraints: CriticConstraints = Field(default_factory=CriticConstraints)
     places: list[PlaceContext] = Field(default_factory=list, max_length=3)
+    objects: list[ObjectContext] = Field(default_factory=list, max_length=1)
     _evidence_owner: UUID | None = PrivateAttr(default=None)
     _evidence_memories: tuple = PrivateAttr(default=())
     _body_origin: object | None = PrivateAttr(default=None)

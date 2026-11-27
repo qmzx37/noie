@@ -446,6 +446,7 @@ def complete_chat_request(
     recommendation_decision=None,
     assistant_memory_grounding=None,
     schedule_delivery=None,
+    object_grounding=(),
 ) -> bool:
     """최종 assistant 원문과 재사용할 API 응답을 한 transaction으로 완료합니다."""
 
@@ -524,6 +525,9 @@ def complete_chat_request(
                 if isinstance(recommendation_decision,dict) and recommendation_decision.get('place_question') is not None:
                     db.flush()
                 bind_question(db,context,assistant,response,recommendation_decision)
+                if object_grounding:
+                    from agent.lv4.object_context import bind
+                    bind(db,context,content,object_grounding)
                 verify_usage(db)
                 db.commit()
                 return True
@@ -610,6 +614,9 @@ def complete_chat_request(
             if isinstance(recommendation_decision,dict) and recommendation_decision.get('place_question') is not None:
                 db.flush()
             bind_question(db,context,assistant_message,response,recommendation_decision)
+            if object_grounding:
+                from agent.lv4.object_context import bind
+                bind(db,context,content,object_grounding)
             if managed(record):
                 transition_started = True
                 _transition_managed_request(db, context, record, status="completed",
