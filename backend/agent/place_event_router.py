@@ -11,8 +11,36 @@ from auth_ownership import require_core_principal, require_matching_user_id
 # Principal이 authority이며, path/query UUID는 일치 여부만 확인합니다.
 from agent.place_schemas import PlaceEventResponse
 from agent.place_event_service import PlaceEventDatabaseError, PlaceEventNotFoundError, get_place_event, list_place_events
+from agent.place_identity_read import CandidateRequest, PreviewRequest, CandidatesView, PreviewView, identity_candidates, identity_preview
 
 router = APIRouter(tags=["place-events"])
+
+
+def _identity_read(operation,db,principal,place_id,request):
+    from memory_use_policy_service import MemoryUseDenied
+    from sqlalchemy.exc import SQLAlchemyError
+    try:
+        return operation(db,principal,place_id,request)
+    except PlaceEventNotFoundError:
+        raise HTTPException(404,'Place 기록을 찾을 수 없습니다.') from None
+    except MemoryUseDenied:
+        raise HTTPException(403,'장소 근거의 사용 권한을 확인할 수 없습니다.') from None
+    except ValueError:
+        raise HTTPException(409,'장소 선택 근거를 다시 확인해 주세요.') from None
+    except (SQLAlchemyError,PlaceEventDatabaseError):
+        raise HTTPException(500,'장소 선택 조회에 실패했습니다.') from None
+
+
+@router.post('/place-events/{place_event_id}/identity-candidates',response_model=CandidatesView)
+def get_identity_candidates(place_event_id:UUID,request:CandidateRequest,
+        principal:AuthPrincipal|None=Depends(require_core_principal),db:Session=Depends(get_db)):
+    return _identity_read(identity_candidates,db,principal,place_event_id,request)
+
+
+@router.post('/place-events/{place_event_id}/identity-preview',response_model=PreviewView)
+def get_identity_preview(place_event_id:UUID,request:PreviewRequest,
+        principal:AuthPrincipal|None=Depends(require_core_principal),db:Session=Depends(get_db)):
+    return _identity_read(identity_preview,db,principal,place_event_id,request)
 
 
 @router.get("/place-events/{place_event_id}", response_model=PlaceEventResponse)

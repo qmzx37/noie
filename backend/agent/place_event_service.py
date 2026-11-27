@@ -124,7 +124,7 @@ def get_place_event(db: Session, place_event_id: UUID, user_id: UUID) -> PlaceEv
     try:
         item = db.scalar(select(PlaceEvent).join(User).where(
             PlaceEvent.id == place_event_id, PlaceEvent.user_id == user_id, User.deleted_at.is_(None),
-        ))
+        ).execution_options(populate_existing=True))
         if item is None:
             raise PlaceEventNotFoundError
         return item
