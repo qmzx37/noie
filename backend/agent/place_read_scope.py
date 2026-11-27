@@ -37,6 +37,15 @@ def read_scope(db):
     finally:_current.reset(token)
 
 
+def readonly(fn):
+    """한 동기 읽기 함수 동안만 재사용하며 호출자의 쓰기 경계로 넘기지 않습니다."""
+    @wraps(fn)
+    def wrapped(db,*args,**kwargs):
+        with read_scope(db):
+            return fn(db,*args,**kwargs)
+    return wrapped
+
+
 def memo(name,key):
     def decorate(fn):
         @wraps(fn)

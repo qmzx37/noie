@@ -11,15 +11,18 @@ from models import AgentAction, ChatRequestRecord, Message, PlaceEvent
 from agent.place_review import report_view, action_review, prepare_chat, PlaceReviewInput, require_owner
 from agent.thing_transition_schemas import digest
 from memory_use_policy_service import MemoryUseDenied
+from agent.place_read_scope import readonly,memo,prime_histories
 
 KEY = 'place_dialogue_v1'
 APPROVAL = 'place_dialogue_approval_v1'
 LIST = {'장소 기록을 보여줘', '장소 기억을 보여줘'}
 PENDING = {'장소 변경 요청을 보여줘'}
-APPROVE = {'이 장소 변경을 승인할게', '이 장소 변경을 승인해줘'}
-DECLINE = {'이 장소 변경을 거절할게', '이 장소 변경을 취소해줘'}
+APPROVE = {'이 장소 변경을 승인할게', '이 장소 변경을 승인해줘', '이 내용으로 변경해줘'}
+DECLINE = {'이 장소 변경을 거절할게', '이 장소 변경을 취소해줘', '이 변경은 안 할게'}
 RETRY = {'이 장소 변경을 다시 실행해줘'}
 CHECK = {'이 장소 변경 결과를 확인해줘'}
+CORRECT = {'이 장소 기록을 정정할게','이 기록을 정정할게'}
+WITHDRAW = {'이 장소 기억을 철회해줘','이 기록은 잊어줘'}
 
 
 def normalized(text):
@@ -32,7 +35,7 @@ def command(text):
     return bool(re.fullmatch(r'\d+번 장소 (?:기록을 선택할게|변경을 확인할게)',value)
         or re.fullmatch(r'\d+번 장소로 연결해줘',value)
         or value.startswith(('장소 후보를 ', '장소 이름을 ', '장소 별칭을 ', '장소 대표명을 ', '정정할 장소는 '))
-        or value in {'이 장소 기록을 정정할게','이 장소 기억을 철회해줘'})
+        or value in CORRECT|WITHDRAW|{'연결할 장소를 찾을게'})
 
 
 def _action(db,owner,conversation,ident):
@@ -44,9 +47,14 @@ def _action(db,owner,conversation,ident):
 
 def _stamp_report(db,owner,conversation,ident):
     view=report_view(db,owner,conversation,UUID(str(ident)))
+    return _view_stamp(view)
+
+
+def _view_stamp(view):
     return dict(id=view['id'],stamp=view['record_digest'],origin=view['original_message_id'])
 
 
+@readonly
 def _validate_state(db,owner,conversation,state):
     from agent.place_identity_read import _identity
     at=datetime.fromisoformat(state['at'])
@@ -64,6 +72,7 @@ def _validate_state(db,owner,conversation,state):
     return state
 
 
+@readonly
 def verify_dialogue(db,context,assistant,response):
     """캐시와 복원에서도 원문·공개 본문·현재 근거를 함께 재검증합니다."""
     from agent.place_memory_service import request_source
@@ -83,6 +92,7 @@ def verify_dialogue(db,context,assistant,response):
     _validate_state(db,context.user_id,context.conversation_id,material['state'])
 
 
+@readonly
 def _previous(db,principal,context,ref):
     from agent.recommendation_service import verify_completed_sealed_chat
     row=db.get(ChatRequestRecord,ref)
@@ -119,8 +129,8 @@ def _review_text(review):
     replacement=after.get('report')
     detail=('\n정정 보고: '+review['request_text']) if replacement else ''
     return (f'사용자 보고: {before["current_text"]}\n기존 장소: {label}\n변경할 내용: {proposed}{detail}\n'
-        f'{review["scope"]}\n아직 적용하지 않았어요. 이 내용이 맞으면 “이 장소 변경을 승인할게”, '
-        '원하지 않으면 “이 장소 변경을 거절할게”라고 답해 주세요.')
+        f'{review["scope"]}\n아직 적용하지 않았어요. 이 내용이 맞으면 “이 내용으로 변경해줘”, '
+        '원하지 않으면 “이 변경은 안 할게”라고 답해 주세요.')
 
 
 def _replacement(view,target,text):
@@ -135,8 +145,11 @@ def _replacement(view,target,text):
     claims=tuple(_source_propositions(text))
     if len(claims)!=1:raise ValueError('place_dialogue_report_ambiguous')
     direction={'좋아':'like','선호':'like','싫어':'dislike'}.get(claims[0][3]) if claims[0][0]=='preference' else None
+    # 검증할 새 자기 보고의 앞부분에 직접 적은 목적만 결속합니다. 과거 목적은 복사하지 않습니다.
+    purpose=re.match(r'(?:나는\s+)?(?P<purpose>[^\n"?.]{1,40}?)할\s*때\s+'+re.escape(target)+r'(?:에서|[을를])',text)
+    purpose_span=dict(start=purpose.start('purpose'),end=purpose.end('purpose')) if purpose else None
     value=RecordPlaceEventArguments(place_name=target,kind=view['kind'],preference=direction,occurred_at=None,
-        report_spans=dict(statement=dict(start=0,end=len(text)),target=dict(start=text.index(target),end=text.index(target)+len(target)),purpose=None))
+        report_spans=dict(statement=dict(start=0,end=len(text)),target=dict(start=text.index(target),end=text.index(target)+len(target)),purpose=purpose_span))
     report_metadata(value,SimpleNamespace(content=text))
     return value
 
@@ -158,7 +171,7 @@ def handle_dialogue(request,context,principal,factory):
             # 무관한 새 발화는 만료된 Place 대화 때문에 차단하지 않습니다.
             prior=db.get(ChatRequestRecord,ref) if ref else None
             source=db.get(Message,prior.user_message_id) if prior and prior.conversation_id==context.conversation_id else None
-            expects_report=source is not None and source.user_id==owner and (source.metadata_ or {}).get(KEY,{}).get('state',{}).get('phase')=='correction'
+            expects_report=source is not None and source.user_id==owner and (source.metadata_ or {}).get(KEY,{}).get('state',{}).get('phase') in {'correction','search'}
             if not expects_report:return None
         try:
             if ref and text not in LIST|PENDING:state=_previous(db,principal,context,ref)
@@ -188,32 +201,11 @@ def validate_cached_input(request,response,principal,factory):
 
 
 def _turn(db,request,context,principal,factory,state,text):
-    from agent.place_identity_read import identity_candidates,CandidateRequest
     owner=principal.user_id;conversation=context.conversation_id
     if text in LIST:
-        rows=list(db.scalars(select(PlaceEvent).where(PlaceEvent.user_id==owner,PlaceEvent.conversation_id==conversation)
-            .order_by(PlaceEvent.created_at.desc(),PlaceEvent.id).limit(21)))
-        reports=[];lines=[]
-        for row in rows[:20]:
-            try:
-                view=report_view(db,owner,conversation,row.id)
-                if view['state']!='active':continue
-                reports.append(_stamp_report(db,owner,conversation,row.id))
-                lines.append(f'{len(reports)}번: {view["place_name"]} / 사용자 보고: {view["current_text"]}')
-            except (ValueError,HTTPException,MemoryUseDenied):continue
-        return ('\n'.join(lines)+'\n변경할 기록을 “1번 장소 기록을 선택할게”처럼 알려 주세요. 아직 변경하지 않았어요.'
-            if reports else '이 대화에서 확인 가능한 장소 기록이 없어요.'),dict(phase='records',reports=reports)
+        return _list_reports(db,owner,conversation)
     if text in PENDING:
-        rows=list(db.scalars(select(AgentAction).where(AgentAction.user_id==owner,AgentAction.conversation_id==conversation,
-            AgentAction.tool_name=='manage_place_memory',AgentAction.status.in_(('pending_confirmation','ready','failed','completed')))
-            .order_by(AgentAction.created_at.desc(),AgentAction.id).limit(21)))
-        options=[];lines=[]
-        for row in rows[:20]:
-            review=action_review(db,row)
-            if not review.get('record') or review['state'] in {'expired','unavailable'}:continue
-            options.append(str(row.action_id));lines.append(f'{len(options)}번: {review["request_text"] if review.get("request_text") else "기존 요청"} / {review["state"]}')
-        return ('\n'.join(lines)+'\n“1번 장소 변경을 확인할게”처럼 특정 요청을 골라 주세요. 이 목록만으로 승인하지 않아요.'
-            if options else '확인 가능한 장소 변경 요청이 없어요.'),dict(phase='actions',options=options)
+        return _list_actions(db,owner,conversation)
     match=re.fullmatch(r'(\d+)번 장소 변경을 확인할게',text)
     if match:
         if state.get('phase')!='actions':raise ValueError('place_dialogue_no_action_list')
@@ -230,23 +222,23 @@ def _turn(db,request,context,principal,factory,state,text):
         if not 0<=index<len(state['reports']):raise ValueError('place_dialogue_invalid_choice')
         item=state['reports'][index];view=report_view(db,owner,conversation,UUID(item['id']))
         return (f'선택한 사용자 보고: {view["current_text"]}\n장소 후보 검색, 새 이름 연결, 별칭·대표명 변경, '
-            '이 기록 정정 또는 철회 중 원하는 변경을 말해 주세요. 아직 변경하지 않았어요.'),dict(phase='record',reports=[item])
+            '이 기록 정정 또는 철회 중 원하는 변경을 말해 주세요. '
+            '“연결할 장소를 찾을게”, “이 기록을 정정할게”, “이 기록은 잊어줘” 중 원하는 뜻으로 답해 주세요. '
+            '아직 변경하지 않았어요.'),dict(phase='record',reports=[item])
     if len(state.get('reports',[]))!=1:raise ValueError('place_dialogue_record_required')
     item=state['reports'][0];view=report_view(db,owner,conversation,UUID(item['id']))
-    if text=='이 장소 기록을 정정할게':
+    if text in CORRECT:
         return ('정정할 장소가 같다면 새 보고를 본인의 말로 한 문장으로 알려 주세요. 대상이 바뀌면 '
             '먼저 “정정할 장소는 "장소명"이야”라고 알려 주세요. 새 보고를 검토한 뒤 따로 승인을 받을게요.'),dict(phase='correction',reports=[item],target=view['place_name'])
     target_match=re.fullmatch(r'정정할 장소는 "([^"\n]{1,100})"(?:이야|야)',text)
     if target_match:
         if state.get('phase')!='correction':raise ValueError('place_dialogue_correction_required')
         return '그 장소에 대한 정정 보고를 본인의 말로 한 문장으로 알려 주세요. 아직 변경하지 않았어요.',{**state,'target':target_match[1]}
+    if text=='연결할 장소를 찾을게':
+        return '어떤 이름으로 장소를 찾을까요? 장소 이름만 알려 주세요. 아직 연결하지 않았어요.',dict(phase='search',reports=[item])
     match=re.fullmatch(r'장소 후보를 "([^"\n]{1,100})"(?:로|으로) 찾아줘',text)
-    if match:
-        found=identity_candidates(db,principal,UUID(item['id']),CandidateRequest(request_message_id=context.user_message_id,query=match[1]))
-        candidates=found['candidates']
-        lines=[f'{i}번: {c["label"]} / 사용자 지정 원래 이름: {c["source_label"]}' for i,c in enumerate(candidates,1)]
-        return ('\n'.join(lines)+'\n같은 이름도 서로 다른 장소예요. “1번 장소로 연결해줘”처럼 선택해 주세요. 아직 연결하지 않았어요.'
-            if candidates else '검증된 장소 후보가 없어요. 새 장소 이름을 명시하거나 검색어를 다시 알려 주세요.'),dict(phase='candidates',reports=[item],candidates=candidates)
+    if match or state.get('phase')=='search':
+        return _candidate_list(db,principal,item,context.user_message_id,match[1] if match else request.text.strip())
     value=dict(version='place-review-v1',origin_message_id=item['origin'],place_event_id=item['id'],expected_event_digest=item['stamp'])
     match=re.fullmatch(r'(\d+)번 장소로 연결해줘',text)
     if match:
@@ -255,7 +247,7 @@ def _turn(db,request,context,principal,factory,state,text):
         if not 0<=index<len(state['candidates']):raise ValueError('place_dialogue_invalid_choice')
         choice=state['candidates'][index]
         value.update(operation='link',identity_id=choice['identity_id'],expected_target_digest=choice['target_digest'])
-    elif text=='이 장소 기억을 철회해줘':value['operation']='withdraw'
+    elif text in WITHDRAW:value['operation']='withdraw'
     elif state.get('phase')=='correction':
         value.update(operation='correct_report',replacement=_replacement(view,state['target'],request.text).model_dump(mode='json'))
     else:
@@ -279,6 +271,48 @@ def _turn(db,request,context,principal,factory,state,text):
     return _action_state(db,owner,conversation,action,review,explicit=False)
 
 
+@readonly
+def _list_reports(db,owner,conversation):
+    rows=list(db.scalars(select(PlaceEvent).where(PlaceEvent.user_id==owner,PlaceEvent.conversation_id==conversation)
+        .order_by(PlaceEvent.created_at.desc(),PlaceEvent.id).limit(21)))
+    prime_histories(db,rows[:20])
+    reports=[];lines=[]
+    for row in rows[:20]:
+        try:
+            view=report_view(db,owner,conversation,row.id)
+            if view['state']!='active':continue
+            reports.append(_view_stamp(view))
+            lines.append(f'{len(reports)}번: {view["place_name"]} / 사용자 보고: {view["current_text"]}')
+        except (ValueError,HTTPException,MemoryUseDenied):continue
+    return ('\n'.join(lines)+'\n변경할 기록을 “1번 장소 기록을 선택할게”처럼 알려 주세요. 아직 변경하지 않았어요.'
+        if reports else '이 대화에서 확인 가능한 장소 기록이 없어요.'),dict(phase='records',reports=reports)
+
+
+@readonly
+def _list_actions(db,owner,conversation):
+    rows=list(db.scalars(select(AgentAction).where(AgentAction.user_id==owner,AgentAction.conversation_id==conversation,
+        AgentAction.tool_name=='manage_place_memory',AgentAction.status.in_(('pending_confirmation','ready','failed','completed')))
+        .order_by(AgentAction.created_at.desc(),AgentAction.id).limit(21)))
+    options=[];lines=[]
+    for row in rows[:20]:
+        review=action_review(db,row)
+        if not review.get('record') or review['state'] in {'expired','unavailable'}:continue
+        options.append(str(row.action_id));lines.append(f'{len(options)}번: {review["request_text"] if review.get("request_text") else "기존 요청"} / {review["state"]}')
+    return ('\n'.join(lines)+'\n“1번 장소 변경을 확인할게”처럼 특정 요청을 골라 주세요. 이 목록만으로 승인하지 않아요.'
+        if options else '확인 가능한 장소 변경 요청이 없어요.'),dict(phase='actions',options=options)
+
+
+@readonly
+def _candidate_list(db,principal,item,message,query):
+    from agent.place_identity_read import identity_candidates,CandidateRequest
+    found=identity_candidates(db,principal,UUID(item['id']),CandidateRequest(request_message_id=message,query=query))
+    candidates=found['candidates']
+    lines=[f'{i}번: {c["label"]} / 사용자 지정 원래 이름: {c["source_label"]}' for i,c in enumerate(candidates,1)]
+    return ('\n'.join(lines)+'\n같은 이름도 서로 다른 장소예요. “1번 장소로 연결해줘”처럼 선택해 주세요. 아직 연결하지 않았어요.'
+        if candidates else '검증된 장소 후보가 없어요. 새 장소 이름을 명시하거나 검색어를 다시 알려 주세요.'),dict(phase='candidates',reports=[item],candidates=candidates)
+
+
+@readonly
 def _action_state(db,owner,conversation,action,review,explicit):
     if review['state'] in {'expired','unavailable','rejected'}:raise ValueError('place_dialogue_no_current_review')
     stamp=_stamp_report(db,owner,conversation,review['record']['id'])
@@ -340,6 +374,7 @@ def _decide(db,request,context,principal,state,text):
     return reply,next_state
 
 
+@memo('place_dialogue_approval',lambda db,action:action.id)
 def validate_approval(db,action):
     """모델 metadata나 클라이언트 승인 해석은 이 원문 결속을 대체하지 못합니다."""
     from agent.place_memory_service import request_source

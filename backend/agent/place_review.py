@@ -13,6 +13,7 @@ from agent.place_schemas import RecordPlaceEventArguments
 from agent.thing_transition_schemas import digest
 from memory_use_policy_service import MemoryUseDenied
 from models import AgentAction, PlaceEvent
+from agent.place_read_scope import readonly,memo
 
 VERSION = 'place-review-v1'
 UI_REQUIRED = 'place_ui_review_required_v1'
@@ -44,6 +45,8 @@ def require_owner(principal):
     return principal.user_id
 
 
+@readonly
+@memo('report_view',lambda db,owner,conversation,event_id:(owner,conversation,event_id))
 def report_view(db,owner,conversation,event_id):
     from agent.place_memory_service import project,identity_view,request_source
     from agent.place_event_service import get_place_event
@@ -63,6 +66,7 @@ def report_view(db,owner,conversation,event_id):
         record_digest=view._place_epoch)
 
 
+@readonly
 def action_review(db,action):
     """검토 불가능한 Action의 예전 본문/대상을 공개하지 않습니다."""
     from agent.place_memory_service import sources_unchanged,validate_action,identity_view

@@ -9,7 +9,7 @@ from models.place_memory import PlaceEventIdentityLink as Link, PlaceReportRevis
 from agent.place_memory_schemas import TOOL, KEY, PlaceMemoryArguments
 from memory_use_policy_service import digest
 from agent.place_identity_read import _permitted
-from agent.place_read_scope import memo,history,primed_history
+from agent.place_read_scope import memo,history,primed_history,readonly
 
 
 def head(db, model, row):
@@ -355,6 +355,7 @@ def reject_superseded_response(db,owner,message_id):
     if db.scalar(changed.limit(1)) is not None:raise ValueError('place_report_response_superseded')
 
 
+@readonly
 def validate_recommendation_sources(db,action):
     from agent.place_suggestion import validate_saved
     validate_saved(db,action)
@@ -363,10 +364,11 @@ def validate_recommendation_sources(db,action):
     envelope=_read_binding(action)
     if not any(source.domain=='place' for source in envelope.evidence):return
     original=request_source(db,action.user_id,action.conversation_id,action.message_id)
+    now=datetime.now(timezone.utc)
     for source in envelope.evidence:
         if source.domain!='place':continue
         try:
-            current=_source_snapshot(db,source,datetime.now(timezone.utc),question=original.content)
+            current=_source_snapshot(db,source,now,question=original.content)
         except PermissionError:raise ValueError('place_recommendation_source_superseded') from None
         if source.owner_id!=action.user_id or source_digest(current)!=source.snapshot_sha256:
             raise ValueError('place_recommendation_source_superseded')
