@@ -85,8 +85,10 @@ def action_review(db,action):
         created=action.created_at.replace(tzinfo=timezone.utc) if action.created_at.tzinfo is None else action.created_at
         return {**base,'state':action.status,'record':before,
             'before':None if action.status=='completed' else before,'after':after,'request_text':source.content,
-            'scope':('선택한 장소의 명칭을 변경해요. 이 장소에 연결된 기록의 표시명에도 적용되며 경험 원문은 바꾸지 않아요.'
-                if args.operation in {'add_alias','set_primary'} else
+            'scope':('선택한 장소를 찾을 별칭을 추가해요. 대표명과 경험 원문은 바꾸지 않아요.'
+                if args.operation=='add_alias' else
+                '선택한 장소의 대표명을 변경해요. 이 장소에 연결된 기록의 표시명에도 적용되며 경험 원문은 바꾸지 않아요.'
+                if args.operation=='set_primary' else
                 '이 장소 기록만 정정해요. 원문은 보존하고 정정한 보고의 장소 연결은 다시 선택해야 해요.'
                 if args.operation in {'correct_report','change_preference'} else
                 '이 장소 기록만 이후 장소 판단에서 제외해요. 원문과 이력은 보존해요.'

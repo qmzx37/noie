@@ -79,12 +79,13 @@ def cases(env):
         review,_=prepare(c,row,'add_alias','Atlas 조용한방이라는 별칭을 추가해줘.',
             dict(identity_id=str(ident),expected_target_digest=data['target_digest'],alias='Atlas 조용한방'))
         c.assertEqual(len(c.rows(ObjectAlias)),1)
-        c.assertIn('연결된 기록의 표시명',review['scope'])
+        c.assertIn('대표명과 경험 원문은 바꾸지 않아요',review['scope'])
         approve(c,review)
         data=view(c,row)['identity'];chosen=next(a for a in data['aliases'] if not a['primary'])
         review,_=prepare(c,row,'set_primary',chosen['label']+'을 대표명으로 변경해줘.',
             dict(identity_id=str(ident),expected_target_digest=data['target_digest'],alias_id=chosen['id']))
         c.assertEqual(view(c,row)['identity']['label'],'Atlas 본점')
+        c.assertIn('연결된 기록의 표시명',review['scope'])
         approve(c,review)
         c.assertEqual(view(c,row)['identity']['label'],chosen['label'])
         c.assertEqual(len(c.rows(ObjectAlias)),2)
