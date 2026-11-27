@@ -465,6 +465,17 @@ def _transition_confirmation(
         daily_confirmation = row.tool_name == 'record_daily_trace'
         revision_confirmation = row.tool_name == 'revise_daily_life_event'
         place_confirmation = row.tool_name == 'manage_place_memory'
+        object_confirmation = row.tool_name in ('prepare_thing_identity_transition','apply_thing_link_correction') or bool((row.metadata_ or {}).get('object_chat_required_v1'))
+        if row.tool_name in ('prepare_thing_identity_transition','apply_thing_link_correction'):
+            from agent.thing_correction_service import confirm
+            try:confirm(db,row,principal,data.preview_digest)
+            except (ValueError,KeyError,TypeError):raise ActionConflictError('thing_correction_review_required') from None
+        elif object_confirmation:
+            from agent.object_dialogue import validate_approval,stamp
+            try:
+                if principal is None or principal.user_id!=row.user_id or data.preview_digest!=stamp(row):raise ValueError('object_review_required')
+                validate_approval(db,row)
+            except (ValueError,KeyError,TypeError):raise ActionConflictError('object_dialogue_approval_required') from None
         if place_confirmation:
             from agent.place_dialogue import validate_approval
             try:validate_approval(db,row)
@@ -534,7 +545,7 @@ def _transition_confirmation(
                 from agent.schedule_preview_service import validate_bound_preview
                 try:validate_bound_preview(db,row)
                 except ValueError:raise ActionConflictError('schedule_preview_stale_or_invalid') from None
-            elif data.preview_digest is not None and not is_link_operation(row) and not progress.is_progress(row) and not daily_confirmation and not revision_confirmation and not place_confirmation:
+            elif data.preview_digest is not None and not is_link_operation(row) and not progress.is_progress(row) and not daily_confirmation and not revision_confirmation and not place_confirmation and not object_confirmation:
                 raise ActionConfirmationError('Action has no bound schedule preview')
 
         from agent.goal_daily_link_service import is_link_operation, validate_operation

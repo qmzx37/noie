@@ -143,6 +143,22 @@ def empty_information():
     return dict(current={}, details=[], usage={}, experiences=[])
 
 
+def current_experiences(db, owner, identity_id, experiences):
+    """Explicitly moved Mention evidence is no longer a current experience of the old Thing.
+
+    The receipt stays in history; no experience is inferred or copied to the new Thing.
+    Only exact stored Message/span references qualify, not textual resemblance.
+    """
+    from models.object_mention import ObjectMention
+    from models.object_mention_identity_link import ObjectMentionIdentityLink as Link
+    from models.thing_transition_application import ThingTransitionApplicationItem as Item
+    moved=set(db.execute(select(ObjectMention.message_id,ObjectMention.source_start,ObjectMention.source_end)
+        .join(Link,Link.mention_id==ObjectMention.id).join(Item,Item.old_link_id==Link.id)
+        .where(Item.user_id==owner,Item.before_identity_id==identity_id,ObjectMention.user_id==owner)))
+    return [(action,args,report) for action,args,report in experiences
+        if (action.message_id,args.source_span.start,args.source_span.end) not in moved]
+
+
 def read_thing_information(db, principal, identity_id, *, limit=50):
     """No ORM mutations, autoflush, SDK, logging or transaction lifecycle changes."""
     if not isinstance(principal, AuthPrincipal):
@@ -162,7 +178,7 @@ def read_thing_information(db, principal, identity_id, *, limit=50):
                 knowledge_status="unknown" if args.value is None else "user_reported",
                 is_current=state["current"][args.field] == a.id) for a, args in state["details"]]
             experiences = [ThingUsageReference(record_id=a.id, activity_id=args.activity_id,
-                action=report.action) for a, args, report in state["experiences"]]
+                action=report.action) for a, args, report in current_experiences(db,principal.user_id,identity_id,state["experiences"])]
             if db.scalar(select(ObjectIdentity.revision).where(
                     ObjectIdentity.id == identity_id)) != identity["revision"]:
                 raise ObjectIdentityError

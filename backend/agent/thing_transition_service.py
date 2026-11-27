@@ -1,4 +1,4 @@
-"""Dormant persistence foundation, not a registered correction/merge/split executor."""
+"""Immutable transition preparation; only the registered single-Link contract may execute."""
 
 from uuid import UUID
 
@@ -31,6 +31,8 @@ def validated_plan_sources(db, user_id, plan):
     facts = []
     for identity_id, revision in sorted(identities, key=lambda pair: str(pair[0])):
         identity, creation, primary = validated_thing_target(db, user_id, identity_id)
+        from agent.thing_correction_service import request_message
+        request_message(db,user_id,creation.conversation_id,creation.message_id)
         if identity["revision"] != revision:
             raise TransitionRejected
         facts.append(dict(identity_id=str(identity_id), revision=revision,
@@ -59,16 +61,19 @@ def validated_plan_sources(db, user_id, plan):
     return digest(dict(identities=facts, items=items))
 
 
-def _approved(db, action):
+def _approved(db, action, *, require_confirmation=True):
+    if require_confirmation:
+        from agent.object_dialogue import validate_approval
+        validate_approval(db,action)
     if (action.tool_name != PREPARE_TOOL or action.intent != PREPARE_TOOL
             or action.action_type != "object" or action.mode != "execute"
             or action.requires_confirmation is not True or action.confirmation_id is None
-            or action.confirmation_status != "confirmed" or action.confirmed_at is None
+            or (require_confirmation and (action.confirmation_status != "confirmed" or action.confirmed_at is None))
             or action.conversation_id is None or action.message_id is None
             or not isinstance(action.metadata_, dict)):
         raise TransitionRejected
     message = db.get(Message, action.message_id, populate_existing=True)
-    if message is None or message.role != "user" or message.user_id != action.user_id:
+    if message is None or message.role != "user" or message.user_id != action.user_id or message.conversation_id!=action.conversation_id:
         raise TransitionRejected
     plan = TransitionPlan.model_validate(action.arguments)
     source_digest = validated_plan_sources(db, action.user_id, plan)
@@ -107,7 +112,7 @@ def _receipt(db, header, action, plan, source_digest, binding):
 
 
 def persist_transition_plan(db, *, user_id, action_id, attempt_count, before_commit=None):
-    """Own a short transaction; no public Tool/Gateway route activates this candidate."""
+    """Own a short transaction; preparation is never domain application."""
     try:
         if db.new or db.dirty or db.deleted or type(attempt_count) is not int or attempt_count < 1:
             raise TransitionRejected
@@ -171,6 +176,13 @@ def read_transition_receipt(db, principal, transition_id):
                 AgentAction.user_id == principal.user_id, owned_action_context()).execution_options(populate_existing=True))
             if action is None or action.status not in {"processing", "failed", "completed"}:
                 raise TransitionRejected
+            from models.thing_transition_application import ThingTransitionApplication
+            applied=db.scalar(select(ThingTransitionApplication.id).where(ThingTransitionApplication.transition_id==header.id,
+                ThingTransitionApplication.user_id==principal.user_id))
+            if applied:
+                from agent.thing_effective_service import replay_effective_history
+                replay_effective_history(db,principal.user_id,header.source_identity_id)
+                return TransitionReceipt(transition_id=header.id,affected_records=header.item_count)
             plan, source_digest, binding = _approved(db, action)
             return _receipt(db, header, action, plan, source_digest, binding)
     except Exception:

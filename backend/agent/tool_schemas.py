@@ -12,6 +12,8 @@ from agent.schemas import ActionMode, AgentType
 from agent.object_mention_schemas import GatewayActionType
 from agent.object_reference_schemas import ActivityObjectReferenceRequest
 from agent.object_identity_schemas import CreateObjectIdentityArguments
+from agent.thing_transition_schemas import TransitionPlan,PREPARE_TOOL
+from agent.thing_apply_schemas import ApplyTransitionArguments,APPLY_TOOL
 from agent.thing_management_schemas import (ARGUMENTS as THING_ARGUMENTS, ThingOperationArguments,
     LinkThingMentionArguments, AddThingAliasArguments, SetThingPrimaryAliasArguments,
     RecordThingDetailArguments, LinkThingUsageArguments)
@@ -61,10 +63,18 @@ class GatewayAction(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     requires_confirmation: bool
     execution_order: int = Field(ge=1)
-    arguments: PlaceMemoryArguments | LinkThingMentionArguments | AddThingAliasArguments | SetThingPrimaryAliasArguments | RecordThingDetailArguments | LinkThingUsageArguments | ActivityObjectReferenceRequest | CreateObjectIdentityArguments | DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
+    arguments: TransitionPlan | ApplyTransitionArguments | PlaceMemoryArguments | LinkThingMentionArguments | AddThingAliasArguments | SetThingPrimaryAliasArguments | RecordThingDetailArguments | LinkThingUsageArguments | ActivityObjectReferenceRequest | CreateObjectIdentityArguments | DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
 
     @model_validator(mode='after')
     def validate_object_arguments(self):
+        if self.intent in (PREPARE_TOOL,APPLY_TOOL):
+            schema=TransitionPlan if self.intent==PREPARE_TOOL else ApplyTransitionArguments
+            if self.type!='object' or self.mode!='execute' or not isinstance(self.arguments,schema):raise ValueError('Exact correction arguments required')
+            if self.intent==PREPARE_TOOL:
+                from agent.thing_correction_service import exact_plan
+                exact_plan(self.arguments)
+            return self
+        if isinstance(self.arguments,(TransitionPlan,ApplyTransitionArguments)):raise ValueError('Explicit correction Tool required')
         if self.intent in THING_ARGUMENTS:
             if self.type != 'object' or self.mode != 'execute' or not isinstance(self.arguments, THING_ARGUMENTS[self.intent]):
                 raise ValueError('Thing operation requires its exact arguments and Execute mode')
@@ -192,7 +202,7 @@ class ToolExecutionPlan(BaseModel):
     implemented: bool
     can_execute: bool = False
     policy_messages: list[str] = Field(default_factory=list)
-    arguments: PlaceMemoryArguments | LinkThingMentionArguments | AddThingAliasArguments | SetThingPrimaryAliasArguments | RecordThingDetailArguments | LinkThingUsageArguments | ActivityObjectReferenceRequest | CreateObjectIdentityArguments | DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
+    arguments: TransitionPlan | ApplyTransitionArguments | PlaceMemoryArguments | LinkThingMentionArguments | AddThingAliasArguments | SetThingPrimaryAliasArguments | RecordThingDetailArguments | LinkThingUsageArguments | ActivityObjectReferenceRequest | CreateObjectIdentityArguments | DailyRevisionArguments | ProgressArguments | EmotionRecordArguments | DailyTraceArguments | DreamGoalArguments | CreateScheduleArguments | UpdateScheduleArguments | CancelScheduleArguments | CreateSeriesArguments | UpdateSeriesArguments | CancelSeriesArguments | RecordPlaceEventArguments | RecordBodyStateArguments | RecordCognitiveStateArguments | RecommendationArguments | RecordRelationshipArguments | LinkGoalDailyArguments | UnlinkGoalDailyArguments | None = None
 
     @model_validator(mode="after")
     def validate_schedule_arguments(self):

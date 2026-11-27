@@ -991,10 +991,12 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
       dailySelection.current = null; dailySelectionSerial.current++;
       const latest = [...activeSession.messages].reverse().find((message) => message.role === "assistant");
       const placeDialogueRef = !scheduleOverride ? latest?.placeDialogueRequestId : undefined;
+      const objectDialogueRef = !scheduleOverride ? latest?.objectDialogueRequestId : undefined;
       const placeTurn = !!placeDialogueRef || /^(장소 (기록|기억|변경 요청))/.test(trimmedText);
-      const schedule = placeTurn ? undefined : scheduleOverride ?? (latest?.scheduleDismissed ? undefined : scheduleTurn(latest?.schedule, "ROUTE"));
+      const objectTurn = !!objectDialogueRef || /^(사물 (목록|변경 요청))/.test(trimmedText);
+      const schedule = placeTurn || objectTurn ? undefined : scheduleOverride ?? (latest?.scheduleDismissed ? undefined : scheduleTurn(latest?.schedule, "ROUTE"));
       const chatData = await requestChatReply(trimmedText, activeSession.messages, {
-        conversationId: activeSession.backendConversationId, schedule, placeDialogueRef,
+        conversationId: activeSession.backendConversationId, schedule, placeDialogueRef, objectDialogueRef,
       });
       if (chatData.schedule || !chatData.analysis) {
         updateSession(sessionId, (session) => ({
@@ -1005,7 +1007,8 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
             id: assistantMessageId, role: "assistant", text: chatData.reply, reply: chatData.reply,
             proposalView: proposalViewForReply(chatData.reply, chatData),
             placeDialogueRequestId: chatData.place_dialogue ? chatData.request_id ?? undefined : undefined,
-            dailyBackendSource: (chatData.place_review || chatData.place_dialogue) && chatData.conversation_id && chatData.user_message_id ? {
+            objectDialogueRequestId: chatData.object_dialogue ? chatData.request_id ?? undefined : undefined,
+            dailyBackendSource: (chatData.place_review || chatData.place_dialogue || chatData.object_dialogue) && chatData.conversation_id && chatData.user_message_id ? {
               conversationId: chatData.conversation_id, messageId: chatData.user_message_id,
             } : undefined,
             stateSummary: chatData.state_summary, schedule: chatData.schedule ?? undefined, createdAt: message.createdAt,
@@ -1351,7 +1354,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     });
   };
 
-  const requestChatReply = async (text: string, messages: ChatMessage[], options?: { conversationId?: string; schedule?: ScheduleChatInput; placeDialogueRef?: string }) => {
+  const requestChatReply = async (text: string, messages: ChatMessage[], options?: { conversationId?: string; schedule?: ScheduleChatInput; placeDialogueRef?: string; objectDialogueRef?: string }) => {
     return requestNoieChatReply(text, toChatHistory(messages), options);
   };
 

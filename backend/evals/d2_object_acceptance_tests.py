@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 
-def run():
+def run(extend_cases=None):
     out, subject, requested = Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4:]
     sys.path.insert(0, str(subject / 'backend/evals'))
     from proposal_view_tests import build
@@ -31,7 +31,7 @@ def run():
     class Fixture(Base):
         def setUp(self):
             super().setUp()
-            for name in ('save_object_mention_executor', 'create_object_identity_executor', 'thing_management_executor'):
+            for name in ('save_object_mention_executor', 'create_object_identity_executor', 'thing_management_executor','thing_transition_executor'):
                 try:
                     module = importlib.import_module('agent.' + name)
                 except ModuleNotFoundError as error:
@@ -50,6 +50,8 @@ def run():
             self.observations = []
 
         def request(self, path, body, expected=200):
+            import time
+            started=time.perf_counter()
             sql = []
             def observe(conn, cursor, statement, *args):
                 sql.append(statement.split()[0].upper())
@@ -59,7 +61,7 @@ def run():
             finally:
                 event.remove(self.engine, 'before_cursor_execute', observe)
             self.observations.append(dict(path=path, request=body, http=response.status_code,
-                response=response.json(), SQL=len(sql), DML=sum(op in ('INSERT', 'UPDATE', 'DELETE') for op in sql)))
+                response=response.json(), SQL=len(sql), DML=sum(op in ('INSERT', 'UPDATE', 'DELETE') for op in sql),elapsed_ms=round((time.perf_counter()-started)*1000,2)))
             self.assertEqual(response.status_code, expected, response.text)
             return response.json()
 
@@ -365,6 +367,8 @@ def run():
     cases = dict(D01=source_chain, D02=same_names, D03=aliases, D04=subsequent_link,
                  D05=correction, D06=owner, D07=nonfacts, D08=recovery, D09=usage, D10=stale_approval,
                  D11=approval_message_change, D12=changed_completed_request, R01=focused_regressions, R02=common_impact)
+    if extend_cases:
+        cases=extend_cases(cases,locals())
     requested = requested or list(cases)
     results = []
     for key in requested:

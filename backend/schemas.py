@@ -268,11 +268,12 @@ class ChatRequest(BaseModel):
     schedule: Optional["ScheduleChatInput"] = None
     place_review: Optional["PlaceReviewInput"] = None
     place_dialogue_ref: Optional[UUID] = None
+    object_dialogue_ref: Optional[UUID] = None
     conversation_id: Optional[UUID] = None
 
     @model_validator(mode='after')
     def single_domain_turn(self):
-        if sum(value is not None for value in (self.schedule,self.place_review,self.place_dialogue_ref))>1:
+        if sum(value is not None for value in (self.schedule,self.place_review,self.place_dialogue_ref,self.object_dialogue_ref))>1:
             raise ValueError('Only one domain review may be submitted at a time')
         return self
 
@@ -293,10 +294,12 @@ class ChatResponse(BaseModel):
     place_context_available: bool = False
     place_dialogue: bool = False
     place_dialogue_digest: Optional[str] = None
+    object_dialogue: bool = False
+    object_dialogue_digest: Optional[str] = None
 
     @model_validator(mode='after')
     def validate_schedule_analysis(self):
-        if self.analysis is None and ((self.schedule is None and self.place_review is None and not self.place_dialogue) or self.analysis_status!='NOT_RUN'):
+        if self.analysis is None and ((self.schedule is None and self.place_review is None and not self.place_dialogue and not self.object_dialogue) or self.analysis_status!='NOT_RUN'):
             raise ValueError('Missing analysis requires an explicit Schedule NOT_RUN result')
         if self.analysis is not None and self.analysis_status!='COMPLETE':
             raise ValueError('Analysis status contradicts the supplied analysis')
@@ -311,12 +314,15 @@ class ChatResponse(BaseModel):
             result.pop('user_message_id',None)
         if self.schedule is None:
             result.pop('schedule',None)
-            if self.place_review is None and not self.place_dialogue:result.pop('analysis_status',None)
+            if self.place_review is None and not self.place_dialogue and not self.object_dialogue:result.pop('analysis_status',None)
         if self.place_review is None:result.pop('place_review',None)
         if not self.place_context_available:result.pop('place_context_available',None)
         if not self.place_dialogue:
             result.pop('place_dialogue',None)
             result.pop('place_dialogue_digest',None)
+        if not self.object_dialogue:
+            result.pop('object_dialogue',None)
+            result.pop('object_dialogue_digest',None)
         return result
 
 

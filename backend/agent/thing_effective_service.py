@@ -151,8 +151,14 @@ def replay_effective_history(db, owner, identity_id, *, require_finalized=True):
 
 def _replay_application(db, owner, header, states, *, require_finalized):
     source, target = header["source_identity_id"], header["target_identity_id"]
+    from agent.thing_correction_service import request_message
+    for identity_id in (source,target):
+        origin=states[identity_id]['creation']
+        request_message(db,owner,origin.conversation_id,origin.message_id)
     left, right = states[source], states[target]
     action = _action(db, header["agent_action_id"], owner)
+    from agent.object_dialogue import validate_approval
+    validate_approval(db,action)
     args = ApplyTransitionArguments.model_validate(action.arguments)
     receipt = application_receipt(header)
     if (header["user_id"] != owner or header["status"] != "applied" or header["contract_revision"] != 1
@@ -178,6 +184,7 @@ def _replay_application(db, owner, header, states, *, require_finalized):
             raise ObjectIdentityError
     plan = db.execute(select(Plan.__table__).where(Plan.id == header["transition_id"])).mappings().one()
     author = _action(db, plan["agent_action_id"], owner)
+    validate_approval(db,author)
     requested = TransitionPlan.model_validate(author.arguments)
     from agent.thing_transition_service import _receipt, PREPARE_TOOL
     if (author.tool_name != PREPARE_TOOL or author.intent != PREPARE_TOOL or author.action_type != "object"
@@ -206,7 +213,8 @@ def _replay_application(db, owner, header, states, *, require_finalized):
     prepare_message = db.get(Message, author.message_id, populate_existing=True)
     apply_message = db.get(Message, action.message_id, populate_existing=True)
     if (prepare_message is None or apply_message is None or any(m.role != "user" or m.user_id != owner
-            for m in (prepare_message, apply_message))):
+            for m in (prepare_message, apply_message)) or prepare_message.conversation_id!=author.conversation_id
+            or apply_message.conversation_id!=action.conversation_id):
         raise ObjectIdentityError
     source_digest = digest(dict(bundle=digest(dict(identities=facts, items=[proof])), message=digest(prepare_message.content)))
     binding = transition_binding(requested, user_id=owner, conversation_id=author.conversation_id,

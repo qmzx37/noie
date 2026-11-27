@@ -23,6 +23,8 @@ class ToolDefinition:
 # planning_supported는 v0.1 계획 계약 준비 여부, implemented는 실제 executor 존재 여부입니다.
 # 구현된 Record/Schedule Tool과 미래 planning Tool을 각각 명시적으로 구분합니다.
 TOOL_REGISTRY: tuple[ToolDefinition, ...] = (
+    ToolDefinition('prepare_thing_identity_transition','object',('prepare_thing_identity_transition',),('execute',),True,True,True),
+    ToolDefinition('apply_thing_link_correction','object',('apply_thing_link_correction',),('execute',),True,True,True),
     ToolDefinition('manage_place_memory','place',('manage_place_memory',),('execute',),True,True,True),
     *(ToolDefinition(name, 'object', (name,), ('execute',), True, True, True) for name in THING_ARGUMENTS),
     ToolDefinition('save_object_mention','object',('save_object_mention',),('execute',),True,True,True),

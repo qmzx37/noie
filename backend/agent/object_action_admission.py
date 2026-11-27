@@ -12,7 +12,8 @@ from agent.thing_management_service import validate_thing_source, validate_thing
 
 from agent.place_memory_schemas import TOOL as PLACE_TOOL, KEY as PLACE_KEY
 from memory_use_policy_service import MemoryUseDenied
-TOOLS = ('save_object_mention', TOOL_NAME, *ARGUMENTS, PLACE_TOOL)
+TRANSITIONS=('prepare_thing_identity_transition','apply_thing_link_correction')
+TOOLS = ('save_object_mention', TOOL_NAME, *ARGUMENTS, PLACE_TOOL,*TRANSITIONS)
 
 
 def owned_object_action_context():
@@ -22,6 +23,10 @@ def owned_object_action_context():
 
 
 def bind_plan(db, data, plan, values):
+    if plan.tool_name in TRANSITIONS:
+        validate_object_plan(plan)
+        from agent.thing_correction_service import bind
+        bind(db,data,plan,values);return
     if plan.tool_name == PLACE_TOOL:
         from agent.place_memory_service import bind_plan as bind_place
         try:bind_place(db,data,plan,values)
@@ -53,6 +58,11 @@ def bind_plan(db, data, plan, values):
 
 
 def check_reuse(row, values):
+    if row.tool_name in TRANSITIONS or values['tool_name'] in TRANSITIONS:
+        if any(getattr(row,k)!=values[k] for k in ('tool_name','action_type','intent','mode','user_id','conversation_id','message_id','arguments')):raise ValueError('Correction request changed')
+        for key in ('transition_plan_binding','thing_apply_binding','thing_apply_source_binding'):
+            if row.metadata_.get(key)!=values['metadata'].get(key):raise ValueError('Correction binding changed')
+        return
     if row.tool_name == PLACE_TOOL or values['tool_name'] == PLACE_TOOL:
         if any(getattr(row,key)!=values[key] for key in ('tool_name','action_type','intent','mode','user_id','conversation_id','message_id','arguments')) or row.metadata_.get(PLACE_KEY)!=values['metadata'].get(PLACE_KEY):
             raise ValueError('Place request changed')
@@ -76,6 +86,9 @@ def check_reuse(row, values):
 
 
 def confirm_source(db, row):
+    if row.tool_name in TRANSITIONS:
+        from agent.thing_correction_service import validate_action
+        validate_action(db,row,require_confirmation=False);return
     if row.tool_name == PLACE_TOOL:
         from agent.place_memory_service import validate_action
         try:validate_action(db,row,confirm=True)
@@ -93,6 +106,12 @@ def confirm_source(db, row):
 
 
 def validate_execution(db, action):
+    if action.tool_name in ARGUMENTS:
+        from agent.object_dialogue import validate_approval
+        validate_approval(db,action)
+    if action.tool_name in TRANSITIONS:
+        from agent.thing_correction_service import validate_action
+        validate_action(db,action);return
     if action.tool_name == PLACE_TOOL:
         from agent.place_memory_service import validate_action
         try:validate_action(db,action)

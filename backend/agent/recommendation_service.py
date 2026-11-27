@@ -135,6 +135,8 @@ def verify_completed_sealed_chat(db, context, assistant, response, *, _daily_epo
     verify_question(db,context,assistant,response)
     from agent.place_dialogue import verify_dialogue
     verify_dialogue(db,context,assistant,response)
+    from agent.object_dialogue import verify as verify_object_dialogue
+    verify_object_dialogue(db,context,assistant,response)
     from agent.daily_derived_binding import require_metadata
     require_metadata(db,context.user_id,assistant.metadata_,known_epoch=_daily_epoch,
         request_id=context.request_id,response_hash=chat_response_digest(response))

@@ -52,6 +52,10 @@ def validate_request_source(db, action):
     if (action.metadata_.get('thing_request_source_binding') != request_source_binding(
             db, action.user_id, action.conversation_id, action.message_id)):
         raise ObjectIdentityError
+    from memory_use_policy_service import require_source_use,MemoryUseDenied
+    source=db.get(Message,action.message_id,populate_existing=True)
+    try:require_source_use(db,action.user_id,source,None)
+    except MemoryUseDenied:raise ObjectIdentityError from None
 
 
 def validate_thing_history(db, identity, original_alias, original_link, creation):
@@ -90,6 +94,8 @@ def validate_thing_history(db, identity, original_alias, original_link, creation
     for version, (receipt, action) in enumerate(operations, 2):
         arguments = bound_thing_operation_arguments(action)
         validate_request_source(db, action)
+        from agent.object_dialogue import validate_approval
+        validate_approval(db,action)
         if (receipt.revision != version or arguments.expected_revision != version - 1
                 or action.user_id != owner or action.confirmation_status != "confirmed"
                 or action.confirmed_at is None or action.status not in {"processing", "failed", "completed"}
@@ -188,6 +194,9 @@ def validated_thing_target(db, user_id, identity_id):
 def replay_thing_operation(db, owner, identity_id, state, receipt, action):
     """Same A/B assertions applied to a historical effective state, never a moved FK."""
     arguments = bound_thing_operation_arguments(action)
+    validate_request_source(db,action)
+    from agent.object_dialogue import validate_approval
+    validate_approval(db,action)
     if (receipt.revision != state["revision"] + 1 or arguments.expected_revision != state["revision"]
             or action.user_id != owner or arguments.identity_id != identity_id
             or action.confirmation_status != "confirmed" or action.confirmed_at is None

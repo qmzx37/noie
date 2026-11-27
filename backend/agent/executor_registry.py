@@ -136,6 +136,9 @@ register_executor("record_relationship_event", record_relationship_event_executo
 from agent.save_object_mention_executor import save_object_mention_executor
 from agent.create_object_identity_executor import create_object_identity_executor
 from agent.thing_management_executor import thing_management_executor
+from agent.thing_transition_executor import thing_transition_executor
+register_executor('prepare_thing_identity_transition',thing_transition_executor)
+register_executor('apply_thing_link_correction',thing_transition_executor)
 from agent.thing_management_schemas import ARGUMENTS as THING_ARGUMENTS
 for _thing_tool in THING_ARGUMENTS:
     register_executor(_thing_tool, thing_management_executor)

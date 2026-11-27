@@ -1441,6 +1441,10 @@ def chat(
         ) from error
 
     if persistence_start.cached_response is not None:
+        from agent.object_dialogue import cached as validate_object_cached
+        from chat_persistence_service import SessionLocal as object_factory
+        try:validate_object_cached(request,persistence_start.cached_response,principal,object_factory)
+        except (ValueError,HTTPException):raise HTTPException(409,'동일 요청의 사물 대화 참조가 바뀌었어요.') from None
         from agent.place_dialogue import validate_cached_input
         from chat_persistence_service import SessionLocal as place_factory
         try:validate_cached_input(request,persistence_start.cached_response,principal,place_factory)
@@ -1518,6 +1522,20 @@ def _schedule_chat_response(request,context):
 
 
 def _chat_with_memory_use_policy(request, background_tasks, principal, original_text, text, persistence_context,*,_daily_reference_time=None):
+    from agent.object_dialogue import handle as handle_object_dialogue
+    from chat_persistence_service import SessionLocal as object_factory
+    try:
+        object_result=handle_object_dialogue(request,persistence_context,principal,object_factory)
+        if object_result is not None:
+            response=ChatResponse(**object_result,state_summary='사물 기억 대화',analysis=None,
+                analysis_status='NOT_RUN',source='rule_based',conversation_id=persistence_context.conversation_id,
+                user_message_id=persistence_context.user_message_id,request_id=request.request_id).model_dump(mode='json')
+            complete_chat_request(persistence_context,response['reply'],'object',response,reject_unsafe_response=True,
+                recommendation_decision=dict(source='lv3',status='NONE'))
+            return response
+    except Exception:
+        mark_chat_request_failed(persistence_context)
+        raise HTTPException(503,'사물 변경의 처리 결과를 확인하지 못했어요. 자동으로 다시 실행하지 않아요.') from None
     from agent.place_dialogue import handle_dialogue
     from chat_persistence_service import SessionLocal as place_factory
     try:

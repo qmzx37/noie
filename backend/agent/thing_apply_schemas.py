@@ -1,4 +1,4 @@
-"""Inactive Apply approval contract; these types do not enable a Gateway Tool."""
+"""Exact single-Link Apply approval and receipt contract."""
 
 from typing import Literal
 from uuid import UUID

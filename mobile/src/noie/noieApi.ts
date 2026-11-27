@@ -26,7 +26,7 @@ export class ChatPermissionError extends Error {
 export async function requestChatReply(
   text: string,
   messages: NoieChatHistoryMessage[],
-  options?: { conversationId?: string; schedule?: ScheduleChatInput; placeDialogueRef?: string }
+  options?: { conversationId?: string; schedule?: ScheduleChatInput; placeDialogueRef?: string; objectDialogueRef?: string }
 ) {
   // 한 번 만든 UUID는 이 HTTP 요청 본문에 고정되어 네트워크 재전송에도 재사용됩니다.
   const requestId = randomUUID();
@@ -40,6 +40,7 @@ export async function requestChatReply(
       ...(options?.conversationId ? { conversation_id: options.conversationId } : {}),
       ...(options?.schedule ? { schedule: options.schedule } : {}),
       ...(options?.placeDialogueRef ? { place_dialogue_ref: options.placeDialogueRef } : {}),
+      ...(options?.objectDialogueRef ? { object_dialogue_ref: options.objectDialogueRef } : {}),
     })
   );
 
