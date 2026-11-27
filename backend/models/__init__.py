@@ -8,6 +8,7 @@ from models.object_alias import ObjectAlias
 from models.object_mention_identity_link import ObjectMentionIdentityLink
 from models.thing_identity_transition import ThingIdentityTransition, ThingIdentityTransitionItem
 from models.thing_transition_application import ThingTransitionApplication, ThingTransitionApplicationItem
+from models.thing_report import ThingReport,ThingReportRevision
 from models.admin_grant import AdminGrant
 from models.admin_break_glass_session import AdminBreakGlassSession
 from models.admin_audit_log import AdminAuditLog

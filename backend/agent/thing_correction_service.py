@@ -101,7 +101,8 @@ def bind(db,data,plan,values):
 def review_digest(action):
     return digest(dict(action=str(action.action_id),confirmation=str(action.confirmation_id),tool=action.tool_name,
         arguments=action.arguments,material={k:action.metadata_.get(k) for k in
-            ('transition_plan_binding','thing_apply_binding','thing_apply_source_binding')}))
+            ('transition_plan_binding','thing_apply_binding','thing_apply_source_binding')},
+        **({'report_binding':action.metadata_['thing_report_binding']} if 'thing_report_binding' in action.metadata_ else {})))
 
 
 def confirm(db,action,principal,preview_digest):

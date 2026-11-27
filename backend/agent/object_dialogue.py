@@ -10,6 +10,7 @@ from models.thing_identity_transition import ThingIdentityTransition as Plan
 from agent.thing_transition_schemas import PREPARE_TOOL,TransitionReceipt,digest
 from agent.thing_apply_schemas import APPLY_TOOL,ApplyTransitionArguments
 from agent.thing_management_schemas import ARGUMENTS,ADD_ALIAS_TOOL,PRIMARY_TOOL
+from agent.thing_report_schemas import RECORD as REPORT_RECORD,REVISE as REPORT_REVISE
 
 KEY='object_dialogue_v1'
 APPROVAL='object_dialogue_approval_v1'
@@ -41,7 +42,7 @@ def thing(db,principal,ident):
 
 def action(db,owner,conversation,ident):
     value=db.scalar(select(AgentAction).where(AgentAction.action_id==UUID(str(ident)),AgentAction.user_id==owner,
-        AgentAction.conversation_id==conversation,AgentAction.tool_name.in_((PREPARE_TOOL,APPLY_TOOL,*ARGUMENTS))))
+        AgentAction.conversation_id==conversation,AgentAction.tool_name.in_((PREPARE_TOOL,APPLY_TOOL,REPORT_REVISE,*ARGUMENTS))))
     if value is None:raise ValueError('object_action_unavailable')
     return value
 
@@ -76,6 +77,9 @@ def validate_state(db,principal,conversation,state):
     for entry in [*state.get('things',[]),*state.get('targets',[])]:
         _,current=thing(db,principal,entry['id'])
         if current!=entry['stamp']:raise ValueError('object_revision_changed')
+    for entry in state.get('reports',[]):
+        from agent.thing_report_service import current
+        if current(db,principal.user_id,UUID(entry['id']))['digest']!=entry['stamp']:raise ValueError('thing_report_changed')
     for entry in state.get('requests',[]):
         row=action(db,principal.user_id,conversation,entry['id'])
         if stamp(row)!=entry['stamp']:raise ValueError('object_review_changed')
@@ -104,6 +108,10 @@ def verify(db,context,assistant,response):
             or response.get('conversation_id')!=str(context.conversation_id)):
         raise ValueError('object_receipt_changed')
     validate_state(db,AuthPrincipal(context.user_id),context.conversation_id,material['state'])
+    if material['state'].get('object_suggestion'):
+        from agent.thing_suggestion import build
+        raw=material['state']['object_suggestion']
+        if build(db,context.user_id,UUID(raw['identity_id']),source.content)!=raw:raise ValueError('thing_suggestion_memory_changed')
 
 
 def previous(db,principal,context,ref):
@@ -120,10 +128,10 @@ def previous(db,principal,context,ref):
 
 def cached(request,response,principal,factory):
     if not response.get('object_dialogue'):return
-    if not isinstance(principal,AuthPrincipal) or str(request.conversation_id)!=response.get('conversation_id'):raise ValueError('object_cached_owner')
+    if not isinstance(principal,AuthPrincipal) or (request.conversation_id is not None and str(request.conversation_id)!=response.get('conversation_id')):raise ValueError('object_cached_owner')
     with factory() as db:
         source=db.get(Message,UUID(response['user_message_id']))
-        if source is None or source.user_id!=principal.user_id or source.metadata_.get(KEY,{}).get('parent')!=(str(request.object_dialogue_ref) if request.object_dialogue_ref else None):
+        if source is None or source.user_id!=principal.user_id or str(source.conversation_id)!=response.get('conversation_id') or source.metadata_.get(KEY,{}).get('parent')!=(str(request.object_dialogue_ref) if request.object_dialogue_ref else None):
             raise ValueError('object_cached_parent_changed')
 
 
@@ -133,13 +141,14 @@ def prepare(request,context,principal,factory,tool,args):
     from agent.action_schemas import PersistActionPlanRequest
     from agent.action_service import persist_action_plan
     from uuid import uuid5
-    plans=create_tool_plan(ToolPlanRequest(actions=[dict(action_id=uuid5(context.request_id,tool),type='object',intent=tool,mode='execute',reason='Explicit source-bound object chat',
-        confidence=1,requires_confirmation=True,execution_order=1,arguments=args)])).plans
+    plans=create_tool_plan(ToolPlanRequest(actions=[dict(action_id=uuid5(context.request_id,tool),type='object',intent=tool,mode='record' if tool==REPORT_RECORD else 'execute',reason='Explicit source-bound object chat',
+        confidence=1,requires_confirmation=tool!=REPORT_RECORD,execution_order=1,arguments=args)])).plans
     with factory() as db:
         plan=plans[0]
         saved=persist_action_plan(db,PersistActionPlanRequest(user_id=principal.user_id,conversation_id=context.conversation_id,
             message_id=context.user_message_id,plans=[plan]))[0]
-        saved.metadata_={**saved.metadata_,'object_chat_required_v1':True};db.commit()
+        if tool!=REPORT_RECORD:saved.metadata_={**saved.metadata_,'object_chat_required_v1':True}
+        db.commit()
         return str(saved.action_id)
 
 
@@ -151,7 +160,7 @@ def review(db,principal,conversation,row):
     if row.tool_name==PREPARE_TOOL:ids=[args['source_identity_id'],args['target_identity_id']]
     elif row.tool_name==APPLY_TOOL:
         plan=db.get(Plan,UUID(args['transition_id']));ids=[str(plan.source_identity_id),str(plan.target_identity_id)]
-    else:ids=[args['identity_id']]
+    else:ids=[args['target_identity_id'] if row.tool_name==REPORT_REVISE and row.status=='completed' and args['operation']=='rebind' else args['identity_id']]
     views=[thing(db,principal,i) for i in ids]
     state=dict(phase='review',action=str(row.action_id),stamp=stamp(row),things=[dict(id=i,stamp=s) for i,(_,s) in zip(ids,views)])
     if row.status=='completed':
@@ -162,6 +171,13 @@ def review(db,principal,conversation,row):
     labels=[v['reference']['primary_alias'] for v,_ in views]
     if row.tool_name==PREPARE_TOOL:detail=f'{labels[0]}에서 {labels[1]}로 선택한 연결 한 건을 정정할 계획이에요. 이 승인은 계획 저장만 하며 아직 연결을 옮기지 않아요.'
     elif row.tool_name==APPLY_TOOL:detail=f'{labels[0]}에서 {labels[1]}로 선택한 Mention 연결 한 건만 실제로 옮겨요. 별칭·다른 경험을 합치거나 이동하지 않고 원본과 정정 이력을 보존해요.'
+    elif row.tool_name==REPORT_REVISE:
+        from agent.thing_report_service import current
+        old=current(db,principal.user_id,UUID(args['report_id']))
+        detail=f'{labels[0]}의 선택한 보고 한 건을 '+{'correct':'내용 정정','withdraw':'철회','rebind':'다른 사물로 재귀속'}[args['operation']]+'해요. 다른 과거 보고는 보존해요.\n기존 보고: '+' / '.join(f['quote'] for f in old['facts'])
+        if args['operation']=='correct':detail+='\n변경 원문: '+db.get(Message,row.message_id).content
+        if args['operation']=='rebind':
+            target,_=thing(db,principal,args['target_identity_id']);detail+='\n새 대상: '+target['reference']['primary_alias']
     else:detail=f'{labels[0]}의 '+('별칭 추가: '+args['alias'] if row.tool_name==ADD_ALIAS_TOOL else '선택한 기존 별칭으로 대표명 변경')
     if row.tool_name in (PREPARE_TOOL,APPLY_TOOL):
         from models import ObjectMentionIdentityLink,ObjectMention
@@ -174,11 +190,20 @@ def review(db,principal,conversation,row):
 
 
 def handle(request,context,principal,factory):
+    from agent.thing_report_dialogue import requested as report_requested
     text=norm(request.text);ref=request.object_dialogue_ref
     if not command(text):
         if ref and text in {'응','네','좋아','승인해'}:text='ambiguous'
-        else:return None
-    if not isinstance(principal,AuthPrincipal) or context is None or context.user_id!=principal.user_id or request.conversation_id!=context.conversation_id:
+        elif not report_requested(text):return None
+        elif not ref:
+            from agent.thing_report_dialogue import COMMANDS
+            if text not in COMMANDS and not text.startswith('기억을 정정할게'):
+                from models import ObjectAlias,ObjectIdentity
+                with factory() as db:
+                    labels=list(db.scalars(select(ObjectAlias.label).join(ObjectIdentity,ObjectIdentity.id==ObjectAlias.identity_id).where(
+                        ObjectAlias.user_id==principal.user_id,ObjectIdentity.user_id==principal.user_id,ObjectIdentity.kind=='thing',ObjectAlias.status=='active').limit(101))) if isinstance(principal,AuthPrincipal) else []
+                if len(labels)>100 or not any(label in text for label in labels):return None
+    if not isinstance(principal,AuthPrincipal) or context is None or context.user_id!=principal.user_id or (request.conversation_id is not None and request.conversation_id!=context.conversation_id):
         raise ValueError('object_chat_authenticated_context_required')
     with factory() as db:
         try:
@@ -194,13 +219,16 @@ def handle(request,context,principal,factory):
         next_state={**next_state,'at':datetime.now(timezone.utc).isoformat()}
         source.metadata_={**source.metadata_,KEY:dict(input=digest(source.content),reply=digest(reply),state=next_state,
             parent=str(ref) if ref else None)};db.commit()
-        return dict(reply=reply,object_dialogue=True,object_dialogue_digest=digest(dict(state=next_state,parent=str(ref) if ref else None)))
+        return dict(reply=reply,object_dialogue=True,object_dialogue_digest=digest(dict(state=next_state,parent=str(ref) if ref else None)),
+            **({'_object_suggestion':next_state['object_suggestion']} if next_state.get('object_suggestion') else {}))
 
 
 def turn(db,request,context,principal,factory,state,text):
     from agent.thing_app_service import catalog
     owner=principal.user_id;conversation=context.conversation_id
     if text=='ambiguous':raise ValueError('object_explicit_approval_required')
+    from agent.thing_report_dialogue import requested as report_requested,turn as report_turn
+    if report_requested(text):return report_turn(db,request,context,principal,factory,state,text)
     if text=='이 정정 계획을 적용할게':
         if state.get('phase')!='review':raise ValueError('object_review_required')
         row=action(db,owner,conversation,state['action']);validate_state(db,principal,conversation,state)
@@ -215,7 +243,7 @@ def turn(db,request,context,principal,factory,state,text):
         return '\n'.join(lines)+'\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요.',dict(phase='things',things=entries)
     if text=='사물 변경 요청을 보여줘':
         rows=list(db.scalars(select(AgentAction).where(AgentAction.user_id==owner,AgentAction.conversation_id==conversation,
-            AgentAction.tool_name.in_((PREPARE_TOOL,APPLY_TOOL,*ARGUMENTS)),AgentAction.status.in_(('pending_confirmation','ready','failed','completed')))
+            AgentAction.tool_name.in_((PREPARE_TOOL,APPLY_TOOL,REPORT_REVISE,*ARGUMENTS)),AgentAction.status.in_(('pending_confirmation','ready','failed','completed')))
             .order_by(AgentAction.created_at.desc(),AgentAction.id).limit(20)))
         options=[];lines=[];proof=[]
         for row in rows:

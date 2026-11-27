@@ -378,6 +378,13 @@ def require_suggest_read_authority(arguments, metadata):
 
 
 def _require_daily_result(db,item):
+    from agent.thing_suggestion import validate_saved as validate_object_suggestion,marked as object_marked
+    if object_marked((item.metadata_ or {}).get('chat_delivery',{}).get('decision')):
+        try:
+            actor=db.scalar(select(AgentAction).where(AgentAction.id==item.agent_action_id,AgentAction.user_id==item.user_id))
+            if actor is None:raise ValueError('thing_suggestion_author_missing')
+            validate_object_suggestion(db,actor)
+        except (ValueError,KeyError,TypeError):raise RecommendationNotFoundError from None
     from memory_use_policy_service import SIDECAR_KEY,MemoryUseDenied
     from agent.daily_derived_binding import require_metadata
     try:

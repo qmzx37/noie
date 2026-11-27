@@ -193,7 +193,7 @@ def stage_final_chat_recommendation(context, arguments, reply, source, decision,
             or prepared.source_sha256 != sha256(message.content.encode()).hexdigest()):
         raise ValueError("recommendation_candidate_owner_changed")
     action = GatewayAction(type="recommendation", intent="suggest_recommendation", mode="suggest",
-        reason="final_chat_recommendation", confidence=arguments.confidence if source == "lv4" else
+        reason="final_chat_recommendation", confidence=arguments.confidence if source in {"lv4","object"} else
         min(arguments.confidence, prepared.confidence), requires_confirmation=False, execution_order=1, arguments=arguments)
     action.action_id = _deterministic_action_id(context.request_id, message.id, action)
     plan = create_tool_plan(ToolPlanRequest(actions=[action])).plans[0]
@@ -261,7 +261,7 @@ def stage_final_chat_recommendation(context, arguments, reply, source, decision,
     receipt = ChatRecommendationReceipt(UUID(outcome.action.result["data"]["recommendation_id"]), action.action_id, binding)
     if response is not None:
         from agent.chat_recommendation_binding import persist_recovery_binding
-        if source != "lv4":
+        if source not in {"lv4","object"}:
             evidence_links = ()
             evidence_complete = prepared is not None and not prepared.memories and not any(
                 getattr(prepared.context, name) for name in

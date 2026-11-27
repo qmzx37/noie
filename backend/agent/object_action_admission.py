@@ -13,7 +13,8 @@ from agent.thing_management_service import validate_thing_source, validate_thing
 from agent.place_memory_schemas import TOOL as PLACE_TOOL, KEY as PLACE_KEY
 from memory_use_policy_service import MemoryUseDenied
 TRANSITIONS=('prepare_thing_identity_transition','apply_thing_link_correction')
-TOOLS = ('save_object_mention', TOOL_NAME, *ARGUMENTS, PLACE_TOOL,*TRANSITIONS)
+REPORT_TOOLS=('record_thing_report','revise_thing_report')
+TOOLS = ('save_object_mention', TOOL_NAME, *ARGUMENTS, PLACE_TOOL,*TRANSITIONS,*REPORT_TOOLS)
 
 
 def owned_object_action_context():
@@ -23,6 +24,9 @@ def owned_object_action_context():
 
 
 def bind_plan(db, data, plan, values):
+    if plan.tool_name in REPORT_TOOLS:
+        from agent.thing_report_service import bind
+        bind(db,data,plan,values);return
     if plan.tool_name in TRANSITIONS:
         validate_object_plan(plan)
         from agent.thing_correction_service import bind
@@ -58,6 +62,9 @@ def bind_plan(db, data, plan, values):
 
 
 def check_reuse(row, values):
+    if row.tool_name in REPORT_TOOLS or values['tool_name'] in REPORT_TOOLS:
+        if any(getattr(row,k)!=values[k] for k in ('arguments','user_id','message_id','conversation_id','tool_name')) or row.metadata_.get('thing_report_binding')!=values['metadata'].get('thing_report_binding'):raise ValueError('Thing report request changed')
+        return
     if row.tool_name in TRANSITIONS or values['tool_name'] in TRANSITIONS:
         if any(getattr(row,k)!=values[k] for k in ('tool_name','action_type','intent','mode','user_id','conversation_id','message_id','arguments')):raise ValueError('Correction request changed')
         for key in ('transition_plan_binding','thing_apply_binding','thing_apply_source_binding'):
@@ -86,6 +93,9 @@ def check_reuse(row, values):
 
 
 def confirm_source(db, row):
+    if row.tool_name in REPORT_TOOLS:
+        from agent.thing_report_service import validate
+        validate(db,row,confirm=True);return
     if row.tool_name in TRANSITIONS:
         from agent.thing_correction_service import validate_action
         validate_action(db,row,require_confirmation=False);return
@@ -106,6 +116,9 @@ def confirm_source(db, row):
 
 
 def validate_execution(db, action):
+    if action.tool_name in REPORT_TOOLS:
+        from agent.thing_report_service import validate
+        validate(db,action);return
     if action.tool_name in ARGUMENTS:
         from agent.object_dialogue import validate_approval
         validate_approval(db,action)

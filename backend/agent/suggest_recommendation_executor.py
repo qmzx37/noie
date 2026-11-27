@@ -72,6 +72,8 @@ def suggest_recommendation_executor(
                 raise RecommendationExecutionError
             if before_insert is not None:
                 before_insert()
+            from agent.thing_suggestion import validate_saved as validate_object_suggestion
+            validate_object_suggestion(db,action)
             from agent.place_suggestion import marked,PlaceSuggestionMaterial,validate_material
             decision=(action.metadata_ or {}).get('chat_delivery',{}).get('decision')
             material=PlaceSuggestionMaterial.model_validate(decision['place_suggestion']) if marked(decision) else None
@@ -102,6 +104,7 @@ def suggest_recommendation_executor(
             if before_commit is not None:
                 before_commit()
             if material is not None:validate_material(db,action.user_id,message,material)
+            validate_object_suggestion(db,action)
             verify_usage(db)
             guard_action(db, UUID(context.action_id), UUID(context.user_id), context.chat_lease)
             db.commit()

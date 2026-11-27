@@ -68,6 +68,8 @@ class InformationDisplay(AppInput):
 
 
 class ThingView(AppInput):
+    report_state: dict = Field(default_factory=dict)
+    reports: list[dict] = Field(default_factory=list,max_length=100)
     reference: ThingIdentityReference
     revision: int
     information: InformationDisplay

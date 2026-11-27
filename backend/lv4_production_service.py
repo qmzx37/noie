@@ -530,6 +530,9 @@ def _suggest_reason_supported(reason):
 def validate_suggest_arguments(arguments, *, relationship_bound=False, decision=None):
     """게시와 추천 조회에 같은 공개 본문 정책을 적용합니다. 추가 DB 조회는 없습니다."""
     args = RecommendationArguments.model_validate(arguments)
+    from agent import thing_suggestion
+    if thing_suggestion.marked(decision):
+        thing_suggestion.require_arguments(args,decision);return args
     from agent import place_suggestion
     if place_suggestion.marked(decision):
         place_suggestion.require_arguments(args,decision)
@@ -549,6 +552,10 @@ def validate_suggest_arguments(arguments, *, relationship_bound=False, decision=
 def validate_suggest_reply(reply, arguments, source, *, relationship_bound=False, decision=None):
     """현재 Receipt를 재사용하되 추천 저장을 활동 완료의 권한으로 확대하지 않습니다."""
     args = validate_suggest_arguments(arguments, relationship_bound=relationship_bound, decision=decision)
+    from agent import thing_suggestion
+    if thing_suggestion.marked(decision):
+        if source!='object' or reply!=thing_suggestion.require_arguments(args,decision)['reply']:raise ValueError('thing_suggestion_reply_changed')
+        return
     from agent import place_suggestion
     if place_suggestion.marked(decision):
         if source!='lv4' or reply!=place_suggestion.require_arguments(args,decision).reply():

@@ -1527,11 +1527,22 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
     try:
         object_result=handle_object_dialogue(request,persistence_context,principal,object_factory)
         if object_result is not None:
+            suggestion=object_result.pop('_object_suggestion',None)
+            if suggestion is not None:
+                from agent.recommendation_schemas import ProposalView,RecommendationArguments
+                object_result['proposal_view']=ProposalView()
             response=ChatResponse(**object_result,state_summary='사물 기억 대화',analysis=None,
                 analysis_status='NOT_RUN',source='rule_based',conversation_id=persistence_context.conversation_id,
                 user_message_id=persistence_context.user_message_id,request_id=request.request_id).model_dump(mode='json')
+            decision=dict(source='object',status='ADOPTED',object_suggestion=suggestion) if suggestion else dict(source='lv3',status='NONE')
+            receipt=None
+            if suggestion:
+                from chat_agent_integration_service import stage_final_chat_recommendation
+                from agent.thing_suggestion import evidence
+                receipt=stage_final_chat_recommendation(persistence_context,RecommendationArguments.model_validate(suggestion['arguments']),response['reply'],'object',decision,
+                    response=response,evidence_links=(evidence(suggestion,persistence_context.user_id),),evidence_complete=True)
             complete_chat_request(persistence_context,response['reply'],'object',response,reject_unsafe_response=True,
-                recommendation_decision=dict(source='lv3',status='NONE'))
+                recommendation_delivery=receipt,recommendation_decision=decision)
             return response
     except Exception:
         mark_chat_request_failed(persistence_context)

@@ -139,6 +139,9 @@ from agent.thing_management_executor import thing_management_executor
 from agent.thing_transition_executor import thing_transition_executor
 register_executor('prepare_thing_identity_transition',thing_transition_executor)
 register_executor('apply_thing_link_correction',thing_transition_executor)
+from agent.thing_report_executor import execute as execute_thing_report
+register_executor('record_thing_report',execute_thing_report)
+register_executor('revise_thing_report',execute_thing_report)
 from agent.thing_management_schemas import ARGUMENTS as THING_ARGUMENTS
 for _thing_tool in THING_ARGUMENTS:
     register_executor(_thing_tool, thing_management_executor)

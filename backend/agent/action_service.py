@@ -465,7 +465,7 @@ def _transition_confirmation(
         daily_confirmation = row.tool_name == 'record_daily_trace'
         revision_confirmation = row.tool_name == 'revise_daily_life_event'
         place_confirmation = row.tool_name == 'manage_place_memory'
-        object_confirmation = row.tool_name in ('prepare_thing_identity_transition','apply_thing_link_correction') or bool((row.metadata_ or {}).get('object_chat_required_v1'))
+        object_confirmation = row.tool_name in ('prepare_thing_identity_transition','apply_thing_link_correction','revise_thing_report') or bool((row.metadata_ or {}).get('object_chat_required_v1'))
         if row.tool_name in ('prepare_thing_identity_transition','apply_thing_link_correction'):
             from agent.thing_correction_service import confirm
             try:confirm(db,row,principal,data.preview_digest)

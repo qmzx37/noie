@@ -38,7 +38,9 @@ def read_thing(db, principal, identity_id):
         preview, _, _ = read_identity_mention_source(db, principal.user_id, link.mention_id)
         choices.append(LinkChoice(link_id=link.link_id, label=preview.label))
     information = read_thing_information(db, principal, identity_id, limit=25)
-    return ThingView(reference=reference, revision=identity['revision'], links=choices,
+    from agent.thing_report_service import reports,temporal_state
+    report_values=reports(db,principal.user_id,identity_id=identity_id)
+    return ThingView(reference=reference, revision=identity['revision'], links=choices,report_state=temporal_state(report_values),reports=[{k:v for k,v in r.items() if k not in ('history','source_hash','digest')} for r in report_values],
         links_truncated=len(links) > 25, information=dict(
             details=[v.model_dump(exclude={'record_id'}) for v in information.details],
             experiences=[v.model_dump(exclude={'record_id', 'activity_id'}) for v in information.experiences]))

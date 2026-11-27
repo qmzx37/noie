@@ -51,7 +51,7 @@ def read_h1_material(raw):
 
 class SourceBinding(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-    domain: Literal["memory", "place", "body", "emotion", "cognitive", "relationship"]
+    domain: Literal["memory", "place", "body", "emotion", "cognitive", "relationship", "object"]
     evidence_ref: str = Field(min_length=1, max_length=64)
     owner_id: UUID
     record_id: UUID
@@ -97,6 +97,11 @@ class RecoveryReadiness(BaseModel):
 
 
 def _source_snapshot(db, source, now, *, question=None):
+    if source.domain=='object':
+        from agent.thing_suggestion import build
+        raw=build(db,source.owner_id,source.record_id,question)
+        if source.evidence_ref!='object_reports' or source.message_ids!=tuple(UUID(x) for x in raw['message_ids']):raise ValueError('thing_suggestion_source_changed')
+        return raw['snapshot']
     from memory_ownership import owned_memory_evidence, pending_memory_correction_ids
     from models.memory import Memory, MemoryEvidence
     from models.place_event import PlaceEvent
@@ -193,6 +198,10 @@ def _read_binding(action):
 
 def validate_product_provenance(sources, decision):
     """제품 평가 출처를 모델 사용으로 위장하지 않고 기존 Receipt 해시에 결속합니다."""
+    from agent.thing_suggestion import marked
+    if marked(decision):
+        if len(sources)!=1 or sources[0].domain!='object' or sources[0].usage!='PRODUCT_USED' or sources[0].evidence_ref!='object_reports':raise ValueError('thing_suggestion_provenance_invalid')
+        return
     from agent.lv4.relationship_source import validate_relationship_provenance
     validate_relationship_provenance(sources,decision)
     product = [source for source in sources if source.usage == "PRODUCT_USED" and source.domain != 'relationship']

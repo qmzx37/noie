@@ -31,7 +31,7 @@ def run(extend_cases=None):
     class Fixture(Base):
         def setUp(self):
             super().setUp()
-            for name in ('save_object_mention_executor', 'create_object_identity_executor', 'thing_management_executor','thing_transition_executor'):
+            for name in ('save_object_mention_executor', 'create_object_identity_executor', 'thing_management_executor','thing_transition_executor','thing_report_executor'):
                 try:
                     module = importlib.import_module('agent.' + name)
                 except ModuleNotFoundError as error:
@@ -377,7 +377,7 @@ def run(extend_cases=None):
         try:
             c.setUp()
             cases[key](c)
-            c.assertEqual(c.rows(Recommendation), [])
+            c.assertEqual(len(c.rows(Recommendation)),getattr(c,'expected_recommendations',0))
             c.assertEqual(c.rows(GoalProgressEvent), [])
         except Exception:
             error = traceback.format_exc()
