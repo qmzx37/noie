@@ -179,13 +179,10 @@ def load_recommendation_context(user_id: UUID, as_of: datetime, question: str = 
         result.daily_life,result.daily_revision_binding=daily_snapshot(db,user_id,as_of,related,'RECOMMENDATION',reuse_key=topics,known_epoch=owner[1])
         # Resolve currentness before relevance/permission filtering: an old matching
         # place must not revive after a newer, pending, departed or restricted report.
-        from agent.place_event_service import resolve_current_situation
-        situation = resolve_current_situation(db, user_id, as_of) if location_choice else None
-        location = db.scalar(owned(PlaceEvent).where(PlaceEvent.id == situation.place_event_id,
-            related(PlaceEvent.place_name))) if situation is not None and situation.temporal_status == "current" else None
-        preferences = db.scalars(owned(PlaceEvent).where(location_choice, related(PlaceEvent.place_name), PlaceEvent.kind == "preference")
-                                 .order_by(PlaceEvent.created_at.desc(), PlaceEvent.id.desc()).limit(3)).all()
-        from memory_use_policy_service import authorized_place_events
-        places = authorized_place_events(db, user_id, ([location] if location else []) + list(preferences), as_of, "RECOMMENDATION")
-        result.places = [snapshot(row, ("place_name", "kind", "preference")) for row in places]
+        if location_choice:
+            from agent.place_experience_service import report_rows
+            places = report_rows(db, user_id, as_of, question)
+            result.places = [{key: (value.isoformat() if key == 'created_at' else value)
+                for key, value in row.items() if key in {'created_at','place_name','kind','preference','report','preference_status'}}
+                for row in places if row['kind'] != 'visit' or row['report'] is not None][:3]
     return result

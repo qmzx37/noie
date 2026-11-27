@@ -5,6 +5,15 @@ from typing import Any, Literal
 from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
+from agent.object_reference_schemas import SourceSpan
+
+
+class PlaceReportSpans(BaseModel):
+    """모델 문장이 아닌 현재 원문의 구간만 지정합니다. 대상 동일성 증명이 아닙니다."""
+    model_config = ConfigDict(extra='forbid')
+    statement: SourceSpan
+    target: SourceSpan
+    purpose: SourceSpan | None = None
 
 
 class CurrentSituation(BaseModel):
@@ -36,6 +45,7 @@ class RecordPlaceEventArguments(BaseModel):
     kind: Literal["visit", "context", "preference"]
     preference: Literal["like", "dislike"] | None = None
     occurred_at: AwareDatetime | None = None
+    report_spans: PlaceReportSpans | None = None
 
     @field_validator("place_name")
     @classmethod

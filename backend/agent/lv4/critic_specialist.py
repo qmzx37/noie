@@ -359,7 +359,7 @@ class CriticSpecialist(SpecialistAgent):
                 if not related_place(record, request.current_utterance):
                     concern("unrelated_place", "현재 질문과 무관한 장소 근거를 사용했습니다.", [quoted, item])
                 when = record.occurred_at or record.created_at
-                stale = request.reference_time is not None and ((record.kind == "context" and when < request.reference_time-timedelta(minutes=120)) or (record.kind == "visit" and when < request.reference_time-timedelta(hours=24)))
+                stale = request.reference_time is not None and ((record.kind == "context" and when < request.reference_time-timedelta(minutes=120)) or (record.kind == "visit" and record.report is None and when < request.reference_time-timedelta(hours=24)))
                 if stale or (record.kind == "preference" and re.search(r"항상|반드시|현재도|지금도", compact)):
                     concern("stale_place_overapplication", "과거 장소 기록을 현재 사실/선택 규칙으로 확대했습니다.", [quoted, item])
                 if record.place_name in text and re.search(r"방문.*(?:행복|우울|친밀|관계)|갔.*(?:행복|우울|친밀|관계)", compact):

@@ -15,7 +15,7 @@ from .recommendation_context import RecommendationContext, related_relationship,
 from .state_specialist import state_review_issues, fuse_state, with_fusion_summary, StateFusion
 from .schemas import AgentOpinion, ContractModel, OpinionEvidence, OpinionRisk, ShortText, SpecialistInput, SuggestedAction
 from .specialist import SpecialistAgent
-from .place_context import place_question, related_place
+from .place_context import place_question, related_place, place_summary, current_preference_report
 from .behavior_adapter import behavior_fields, related_behavior
 from .relationship_advice import SemanticCandidate, SEMANTIC_VERSION, semantic_kind
 
@@ -339,14 +339,16 @@ def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
             result.append(OpinionEvidence(source_type="relationship", evidence_ref=f"relationship_{index}", summary=relationship_evidence_summary(item), observed_at=item.observed_at, interpretation=True, relevance=item.relevance))
     # 장소는 질문 관련 관찰만 전달합니다. 방문을 선호/감정/관계로 바꾸지 않습니다.
     for index, item in enumerate(context.places):
+        if item.preference_status == 'conflict' and current_preference_report(item, question):
+            continue
         if item.relevance < 0.55 or not related_place(item, question) or item.created_at > now or (item.occurred_at is not None and item.occurred_at > now):
             continue
         when = item.occurred_at or item.created_at
         if item.kind == "context" and when < now-timedelta(minutes=120):
             continue
-        if item.kind == "visit" and when < now-timedelta(hours=24):
+        if item.kind == "visit" and item.report is None and when < now-timedelta(hours=24):
             continue
-        summary = json.dumps(item.model_dump(mode="json", exclude={"confidence", "relevance"}), ensure_ascii=False)
+        summary = place_summary(item)
         result.append(OpinionEvidence(source_type="place", evidence_ref=f"place_{index}", summary=summary, observed_at=when, interpretation=True, relevance=item.relevance))
     return result
 
@@ -371,6 +373,14 @@ class RecommendationSpecialist(SpecialistAgent):
         if not recommendation_needed(request.current_utterance):
             return AgentOpinion(agent_name="recommendation", conclusion="현재 결정과 발화를 존중하며 추가 추천하지 않습니다.", confidence=None, result_status="NO_RECOMMENDATION")
         evidence = prepare_evidence(request)
+        conflicts = [item for item in request.places if item.preference_status == 'conflict'
+            and related_place(item, request.current_utterance) and not current_preference_report(item, request.current_utterance)]
+        if conflicts:
+            return AgentOpinion(agent_name='recommendation',
+                conclusion='충돌한 근거를 확인한 뒤 기존 후보를 다시 비교해볼까요?',
+                confidence=None, evidence=[item for item in evidence if item.source_type in {'utterance','place'}],
+                risks=[OpinionRisk(code='place_report_conflict', summary='동명 장소와 선호 변화를 임의로 구분하지 않습니다.')],
+                needs_user_input=True, result_status='NEEDS_INPUT')
         # reasoner에게도 필터링에서 제외한 원래 개인 context를 넘기지 않습니다.
         state_evidence = [item for item in evidence if item.source_type == "state"]
         state = request.state_opinion

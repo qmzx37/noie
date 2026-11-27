@@ -61,6 +61,12 @@ def record_place_event_executor(
                 if message is None or (action.conversation_id is not None and message.conversation_id != action.conversation_id):
                     raise RecordPlaceEventError
             arguments = RecordPlaceEventArguments.model_validate(action.arguments)
+            from agent.place_experience_service import KEY, report_metadata
+            metadata = {'extractor_version': 'place-v1'}
+            if action.message_id is not None:
+                metadata[KEY] = report_metadata(arguments, message)
+            elif arguments.report_spans is not None:
+                raise RecordPlaceEventError
             # 저장 시에도 이름을 원문과 대조하여 Memory에서 보충한 장소를 거부합니다.
             if action.message_id is not None and arguments.place_name not in message.content:
                 raise RecordPlaceEventError
@@ -76,7 +82,7 @@ def record_place_event_executor(
                 user_id=action.user_id, conversation_id=action.conversation_id, message_id=action.message_id,
                 agent_action_id=action.id, place_name=arguments.place_name, kind=arguments.kind,
                 preference=arguments.preference, occurred_at=arguments.occurred_at,
-                source="orchestrator", metadata={"extractor_version": "place-v1"},
+                source="orchestrator", metadata=metadata,
             ).on_conflict_do_nothing(index_elements=[PlaceEvent.agent_action_id]).returning(PlaceEvent.id))
             item = db.get(PlaceEvent, inserted_id) if inserted_id else db.scalar(select(PlaceEvent).where(PlaceEvent.agent_action_id == action.id))
             if item is None:

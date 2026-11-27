@@ -181,8 +181,8 @@ def read_cognitive_source(db, user_id, record_id, now):
     return CognitiveOrigin(user_id, row.id, source.id, row.created_at, values, snapshot)
 
 
-def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None, relationship_origins=()):
-    """이미 선택한 Memory와 현재 Place만 원문으로 역추적합니다. 식별자는 모델에 보내지 않습니다."""
+def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None, relationship_origins=(), place_origins=()):
+    """선택한 근거와 현재/보고된 Place를 원문으로 역추적합니다. 식별자는 모델에 보내지 않습니다."""
     selected = tuple(memories)[:4]
     targets = [item for item in evidence if item.source_type in {"memory", "place", "relationship"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"})]
@@ -309,7 +309,21 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
                     except (TypeError, ValueError):
                         result.append(link)
                         continue
+                    from agent.place_experience_service import PlaceOrigin, read_place_source
+                    origin = {f'place_{i}': value for i, value in enumerate(place_origins)}.get(item.evidence_ref)
+                    if isinstance(origin, PlaceOrigin):
+                        if origin.owner_id != user_id:
+                            raise PermissionError('place_origin_owner_changed')
+                        current = read_place_source(db, user_id, origin.record_id, reference_time, question)
+                        if current != origin or item.summary != current.summary or item.observed_at != current.observed_at:
+                            raise PermissionError('place_origin_changed')
+                        account([db.get(Message, current.message_id)])
+                        result.append(EvidenceReadLink('place', item.evidence_ref, user_id, current.record_id,
+                            (current.message_id,), 'VERIFIED_SOURCE', snapshot=current.snapshot))
+                        continue
                     if payload.get("kind") != "context":
+                        if payload.get('report') is not None:
+                            raise PermissionError('place_report_origin_missing')
                         result.append(link)
                         continue
                     state = resolve_current_situation(db, user_id, reference_time)
@@ -380,12 +394,8 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
                 # PostgreSQL 서버에서도 이번 adapter의 transaction 쓰기를 차단합니다.
                 db.execute(text("SET TRANSACTION READ ONLY"))
                 if place:
-                    from memory_use_policy_service import authorized_place_events
-                    situation = resolve_current_situation(db, user_id, reference_time)
-                    rows = service(db, user_id, 25, use_purpose="RECOMMENDATION", reference_time=reference_time)
-                    rows = [row for row in rows if row.kind != "context" or (situation is not None
-                        and situation.temporal_status == "current" and row.id == situation.place_event_id)]
-                    rows = authorized_place_events(db, user_id, rows, reference_time, "RECOMMENDATION")
+                    from agent.place_experience_service import report_rows
+                    return report_rows(db, user_id, reference_time, question)
                 elif record_model is not None:
                     from memory_use_policy_service import authorized_canonical_records
                     rows = service(db, user_id, 25, use_purpose="RECOMMENDATION", reference_time=reference_time)

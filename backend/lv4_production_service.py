@@ -101,7 +101,8 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
                 reference_time=max(context.reference_time, datetime.now(timezone.utc)), question=context.current_utterance,
                 body_origin=context._body_origin, emotion_origin=context._emotion_origin,
                 cognitive_origin=context._cognitive_origin,
-                relationship_origins=tuple(item._source_origin for item in relationships))
+                relationship_origins=tuple(item._source_origin for item in relationships),
+                place_origins=tuple(item._source_origin for item in context.places))
         try:
             prepared = read()
         except Exception:
@@ -820,6 +821,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             emotion_origin = bridge.context._emotion_origin
             cognitive_origin = bridge.context._cognitive_origin
             relationship_sources = tuple(bridge.context.relevant_constraints.relationships)
+            place_sources = tuple(bridge.context.places)
             bridge = ContextBridgeResult.model_validate(bridge.model_dump())
             pipeline_context = bridge.context
             behavior_read = []
@@ -845,6 +847,12 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
                 item._source_projection_sha256 = origin._source_projection_sha256
                 item._source_origin = origin._source_origin
             pipeline_context._evidence_owner = context.user_id
+            if len(pipeline_context.places) != len(place_sources):
+                raise PrivateModelAccessDenied
+            for item, original in zip(pipeline_context.places, place_sources):
+                if item.model_dump() != original.model_dump():
+                    raise PrivateModelAccessDenied
+                item._source_origin = original._source_origin
             pipeline_context._evidence_memories = () if current_only else tuple(memories[:4])
             pipeline_context._current_only = current_only
             pipeline_context._body_origin = body_origin

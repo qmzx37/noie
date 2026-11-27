@@ -3,11 +3,17 @@
 import re
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, Field, model_validator
-
+from pydantic import AwareDatetime, Field, PrivateAttr, model_validator
 from agent.recommendation_context import HOME_PATTERN, question_topics, recommendation_needed
 from .schemas import ContractModel, Score
 
+
+class ReportedPlaceMeaning(ContractModel):
+    quote: Annotated[str, Field(strict=True, min_length=1, max_length=120)]
+    purpose: Annotated[str, Field(strict=True, min_length=1, max_length=40)] | None = None
+    scope: Literal['current','past','enduring']
+    basis: Literal['USER_REPORTED'] = 'USER_REPORTED'
+    kind: Literal['preference','experience']
 
 class PlaceContext(ContractModel):
     """방문은 선호가 아니며 occurred_at 미상과 기록 생성 시각을 분리합니다."""
@@ -19,6 +25,9 @@ class PlaceContext(ContractModel):
     created_at: AwareDatetime
     confidence: Score | None = None
     relevance: Score
+    report: ReportedPlaceMeaning | None = None
+    preference_status: Literal['conflict'] | None = None
+    _source_origin: object | None = PrivateAttr(default=None)
 
     @model_validator(mode="after")
     def validate_preference(self) -> "PlaceContext":
@@ -35,6 +44,20 @@ def place_question(question: str) -> bool:
 
 def related_place(item: PlaceContext, question: str) -> bool:
     """명시적 장소/기존 주제 일치 또는 일반 어디 질문만 인정합니다. 선호를 추측하지 않습니다."""
+    if item.report is not None and item.report.purpose is not None:
+        return place_question(question) and (item.place_name in question or item.report.purpose in question)
     return place_question(question) and (item.place_name in question or "어디" in question or any(
         bool(re.search(HOME_PATTERN, item.place_name)) if topic == "집" else topic in item.place_name.lower()
         for topic in question_topics(question)))
+
+
+def place_summary(item):
+    import json
+    return json.dumps(item.model_dump(mode='json', exclude={'confidence','relevance'}, exclude_none=True), ensure_ascii=False)
+
+
+def current_preference_report(item, question):
+    """현재 직접 발화를 우선하되 과거 동명 기록과 같은 Identity라고 연결하지 않습니다."""
+    from agent.semantic_grounding import _source_propositions, _norm
+    return any(claim[0] == 'preference' and claim[1] != 'past' and not claim[4]
+        and claim[2] == _norm(item.place_name) for claim in _source_propositions(question))

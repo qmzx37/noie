@@ -162,6 +162,8 @@ class Lv4ContextBridge:
             return related_memories(valid, question)[:4]
         if source == "place":
             places = [PlaceContext(**{key: row[key] for key in PlaceContext.model_fields if key in row and key != "relevance"}, relevance=row.get("relevance", 1.0)) for row in rows]
+            for item, row in zip(places, rows):
+                item._source_origin = row.get('_place_origin')
             # 개수 제한 전에 기존 필터를 적용하여 관련 후보가 앞선 무관 후보에 밀리지 않게 합니다.
             return [item for item in places if any(e.source_type == "place" for e in prepare_evidence(RecommendationContext(current_utterance=question, reference_time=now, places=[item])))][:3]
         if source == "schedule":

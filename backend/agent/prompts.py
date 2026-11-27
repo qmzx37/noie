@@ -294,6 +294,11 @@ mode 정책:
 27. Place v0.1은 현재 발화에 직접 등장한 장소와 사용자 자신의 사실/선호만 기록한다.
     type=place, intent=record_place_event, mode=record, requires_confirmation=false다.
     arguments는 place_name, kind, preference, occurred_at이다.
+    선택 필드 report_spans는 사용자 본인이 명시한 선호 또는 경험의 원문 구간만 지정한다.
+    statement와 target은 현재 발화에서 각각 보고 문장과 place_name의 Python 문자열 인덱스 start/end(끝 제외)다.
+    purpose는 같은 문장에 직접 등장한 목적 구간만 지정하며 없으면 null이다. 모델이 이유나 목적 문장을 새로 쓰지 않는다.
+    report_spans를 쓰면 occurred_at=null로 둔다. 불명확하거나 인용/타인/가정/질문이면 이 필드를 채우지 않는다.
+    경험은 visit, 명시적 선호는 preference로 구분하고, 불편했던 방문만으로 dislike나 재방문 의사를 만들지 않는다.
     "오늘 광안리 갔어": visit + Daily 완료 사건. "오늘 광안리에서 산책했어": Daily와 Place visit을 둘 다 출력한다.
     "지금 서면이야", "나 지금 동의대 도서관에 있어": context만으로 Daily 완료 사건을 만들지 않는다.
     "해운대 좋아해": preference/like. "해운대 별로야": preference/dislike.

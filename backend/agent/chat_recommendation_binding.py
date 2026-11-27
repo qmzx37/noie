@@ -159,6 +159,13 @@ def _source_snapshot(db, source, now, *, question=None):
             if any((message.id, row.kind) in revised for message in messages):
                 raise ValueError("source_invalid")
         return row.content, row.updated_at, tuple((m.id, m.content, m.created_at) for m in messages)
+    place = db.get(PlaceEvent, source.record_id, populate_existing=True)
+    if place is not None and place.kind != 'context':
+        from agent.place_experience_service import read_place_source
+        origin = read_place_source(db, source.owner_id, source.record_id, now, question)
+        if (origin.message_id,) != source.message_ids:
+            raise ValueError('source_invalid')
+        return origin.snapshot
     state = resolve_current_situation(db, source.owner_id, now)
     if (state is None or state.temporal_status != "current" or state.place_event_id != source.record_id):
         raise ValueError("source_invalid")
