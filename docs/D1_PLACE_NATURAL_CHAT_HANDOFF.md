@@ -1,5 +1,9 @@
 # D-1 Place: Chat-Only Memory Changes
 
+Retained Phase6 checkpoint. The later [Phase7 handoff](D1_PLACE_CHAT_COMPLETION_HANDOFF.md)
+adds scoped read efficiency, corrected-report purpose binding and actual Web
+correction/withdrawal verification. Original results and limits remain preserved.
+
 Product: `1a0220eadcfb5464dd5a5dafe0320d9933adf22a`.
 Base: `5cb9dd7fa837ef1aae50bbacd3ebaeefe920662a`.
 Branch: `dev/noie-d1-place-experience-20261127`.

@@ -1,0 +1,805 @@
+{
+  "schema": "noie-d1-place-phase7-local-acceptance-v1",
+  "date": "2026-11-27 Asia/Seoul",
+  "git": {
+    "base_product": "1a0220eadcfb5464dd5a5dafe0320d9933adf22a",
+    "base_handoff": "24eb2bb92522a1c2e2f46bb485ca72a2301c305c",
+    "product": "2a654208217f1a1dddbc6db70116be6266b72ce1",
+    "branch": "dev/noie-d1-place-experience-20261127",
+    "worktree": "C:/Users/qmzx3/noie-worktrees/d1-place-experience-20261127"
+  },
+  "acceptance": {
+    "approved_bounded_local_product": "PASS; closure supportable",
+    "Place_overall": "PARTIAL, not arbitrary-language/model/Native/PG completion",
+    "mandatory_reproduced_local_defects": "none unresolved in tested bounded scope",
+    "PostgreSQL_concurrency": "HOLD",
+    "Safe_Mode_adoption": "HOLD",
+    "Behavior": "HOLD",
+    "Release": "BLOCKED",
+    "D2_D3": "not started"
+  },
+  "new_development": {
+    "read_reuse": "same clean synchronous DB read boundary only; previous/locked/executor/postcommit stages fresh",
+    "list": "one current projection per displayed report, bulk histories for owned bounded rows, shared Identity proof within read list",
+    "restore": "one readonly Place recommendation validation scope, one reference time for its sources",
+    "correction": "explicit purpose prefix in current standalone self-report becomes source spans; no old purpose copied",
+    "dialogue": "guided place-name question and name-only answer in search phase, explicit context-bound short approval/rejection/correction/withdrawal; no bare affirmative approval",
+    "unchanged": [
+      "ownership/source hashes/revision/permissions",
+      "Executor/Receipt/write transaction/fencing",
+      "Suggest Guard/place-suggestion-v1 expressions",
+      "mobile/Daily/Schedule/dream UI",
+      "models/Migration",
+      "actual model endpoint"
+    ]
+  },
+  "results": {
+    "runs": [
+      {
+        "run": "efficiency-final",
+        "results": [
+          {
+            "id": "G01",
+            "status": "PASS"
+          },
+          {
+            "id": "G02",
+            "status": "PASS"
+          },
+          {
+            "id": "PE01",
+            "status": "PASS"
+          },
+          {
+            "id": "PE02",
+            "status": "PASS"
+          },
+          {
+            "id": "PE03",
+            "status": "PASS"
+          },
+          {
+            "id": "PE04",
+            "status": "PASS"
+          }
+        ],
+        "metrics": [
+          {
+            "text": "장소 기록을 보여줘.",
+            "records": 1,
+            "SQL": 81,
+            "SELECT": 74,
+            "DML": 7
+          },
+          {
+            "text": "장소 기록을 보여줘.",
+            "records": 4,
+            "SQL": 135,
+            "SELECT": 128,
+            "DML": 7
+          },
+          {
+            "text": "장소 기록을 보여줘.",
+            "records": 12,
+            "SQL": 279,
+            "SELECT": 272,
+            "DML": 7
+          },
+          {
+            "text": "장소 변경 요청을 보여줘.",
+            "records": 1,
+            "SQL": 86,
+            "SELECT": 79,
+            "DML": 7
+          },
+          {
+            "text": "장소 변경 요청을 보여줘.",
+            "records": 4,
+            "SQL": 128,
+            "SELECT": 121,
+            "DML": 7
+          },
+          {
+            "text": "장소 변경 요청을 보여줘.",
+            "records": 8,
+            "SQL": 184,
+            "SELECT": 177,
+            "DML": 7
+          }
+        ]
+      },
+      {
+        "run": "regression-final",
+        "results": [
+          {
+            "id": "PC01",
+            "status": "PASS"
+          },
+          {
+            "id": "PC02",
+            "status": "PASS"
+          },
+          {
+            "id": "PC03",
+            "status": "PASS"
+          },
+          {
+            "id": "PC04",
+            "status": "PASS"
+          },
+          {
+            "id": "PC05",
+            "status": "PASS"
+          },
+          {
+            "id": "PC06",
+            "status": "PASS"
+          },
+          {
+            "id": "PC07",
+            "status": "PASS"
+          },
+          {
+            "id": "PC08",
+            "status": "PASS"
+          },
+          {
+            "id": "PC09",
+            "status": "PASS"
+          },
+          {
+            "id": "PC10",
+            "status": "PASS"
+          },
+          {
+            "id": "PC11",
+            "status": "PASS"
+          },
+          {
+            "id": "PC12",
+            "status": "PASS"
+          },
+          {
+            "id": "PC13",
+            "status": "PASS"
+          },
+          {
+            "id": "PC14",
+            "status": "PASS"
+          },
+          {
+            "id": "PC15",
+            "status": "PASS"
+          },
+          {
+            "id": "PC16",
+            "status": "PASS"
+          },
+          {
+            "id": "PC17",
+            "status": "PASS"
+          },
+          {
+            "id": "PC18",
+            "status": "PASS"
+          },
+          {
+            "id": "PG01",
+            "status": "PASS"
+          },
+          {
+            "id": "PG02",
+            "status": "PASS"
+          }
+        ],
+        "metrics": []
+      },
+      {
+        "run": "source-regression",
+        "results": [
+          {
+            "id": "NC03",
+            "status": "PASS"
+          },
+          {
+            "id": "NC04",
+            "status": "PASS"
+          },
+          {
+            "id": "NB06",
+            "status": "PASS"
+          },
+          {
+            "id": "NR04",
+            "status": "PASS"
+          }
+        ],
+        "metrics": []
+      }
+    ],
+    "web": [
+      {
+        "id": "PWEB05",
+        "status": "PASS",
+        "visit": "15987e48-0c3f-4bfb-a040-4c0c83f500ef",
+        "before_revision_delta": 0,
+        "approved_revision_delta": 1,
+        "original_places_preserved": true,
+        "old_recommendation_hidden": true,
+        "new_reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해요.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 적어 편안한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+        "auto_chat": 0
+      },
+      {
+        "id": "PWEB06",
+        "status": "PASS",
+        "ambiguous_effect": 0,
+        "rejected_effect": 0,
+        "approved_revision_delta": 1,
+        "original_places_preserved": true,
+        "old_recommendation_hidden": true,
+        "new_reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해요.\"를 참고한 후보예요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+        "auto_chat": 0
+      }
+    ],
+    "cleanup": {
+      "worker_stopped": true,
+      "servers_stopped": true
+    },
+    "appViolations": 0,
+    "browser": "158.0.8127.38"
+  },
+  "sql": [
+    {
+      "name": "before",
+      "SQL": 2969,
+      "DML": 14,
+      "phases": {
+        "common chat begin/cache": 9,
+        "other common": 4,
+        "prior dialogue/source verify": 466,
+        "current decision pre/post verify": 1685,
+        "locked approval/snapshot revalidation": 437,
+        "Executor common/fencing": 137,
+        "Executor domain/Receipt": 190,
+        "other Place dialogue": 9,
+        "completed response save/seal": 32
+      },
+      "responsibilities": {
+        "common persistence/other": 138,
+        "original source/permission": 903,
+        "Place report view": 10,
+        "original report/Receipt": 1412,
+        "Place link/report revision": 54,
+        "Place head revision": 38,
+        "effect/Receipt proof": 108,
+        "natural approval source": 80,
+        "effective Place projection": 10,
+        "Identity/Alias/history": 216
+      },
+      "inclusive": {
+        "verify_completed_sealed_chat": 463,
+        "request_source": 903,
+        "project": 942,
+        "validate_approval": 320,
+        "identity_view": 1650,
+        "snapshot": 800,
+        "execute_place_memory": 190,
+        "complete_chat_request": 32
+      },
+      "repeated_exact": 2671
+    },
+    {
+      "name": "after",
+      "SQL": 1116,
+      "DML": 14,
+      "phases": {
+        "common chat begin/cache": 9,
+        "other common": 4,
+        "prior dialogue/source verify": 96,
+        "current decision pre/post verify": 429,
+        "locked approval/snapshot revalidation": 210,
+        "Executor common/fencing": 137,
+        "Executor domain/Receipt": 190,
+        "other Place dialogue": 9,
+        "completed response save/seal": 32
+      },
+      "responsibilities": {
+        "common persistence/other": 138,
+        "original source/permission": 312,
+        "Place report view": 7,
+        "original report/Receipt": 438,
+        "Place link/report revision": 30,
+        "Place head revision": 22,
+        "effect/Receipt proof": 42,
+        "natural approval source": 48,
+        "effective Place projection": 7,
+        "Identity/Alias/history": 72
+      },
+      "inclusive": {
+        "verify_completed_sealed_chat": 93,
+        "request_source": 312,
+        "project": 317,
+        "validate_approval": 189,
+        "identity_view": 387,
+        "snapshot": 426,
+        "execute_place_memory": 190,
+        "complete_chat_request": 32
+      },
+      "repeated_exact": 932
+    },
+    {
+      "name": "candidates_before",
+      "SQL": 396,
+      "DML": 7,
+      "phases": {
+        "common chat begin/cache": 9,
+        "other common": 4,
+        "prior dialogue/source verify": 111,
+        "other Place dialogue": 240,
+        "completed response save/seal": 32
+      },
+      "responsibilities": {
+        "common persistence/other": 66,
+        "original source/permission": 99,
+        "Place report view": 2,
+        "original report/Receipt": 150,
+        "Place link/report revision": 9,
+        "Place head revision": 6,
+        "effect/Receipt proof": 17,
+        "natural approval source": 6,
+        "effective Place projection": 3,
+        "Identity/Alias/history": 35,
+        "candidate search": 3
+      },
+      "inclusive": {
+        "verify_completed_sealed_chat": 108,
+        "request_source": 99,
+        "project": 180,
+        "validate_approval": 24,
+        "identity_view": 224,
+        "identity_candidates": 135,
+        "complete_chat_request": 32
+      },
+      "repeated_exact": 283
+    },
+    {
+      "name": "candidates_after",
+      "SQL": 227,
+      "DML": 7,
+      "phases": {
+        "common chat begin/cache": 9,
+        "other common": 4,
+        "prior dialogue/source verify": 60,
+        "other Place dialogue": 122,
+        "completed response save/seal": 32
+      },
+      "responsibilities": {
+        "common persistence/other": 66,
+        "original source/permission": 39,
+        "Place report view": 2,
+        "original report/Receipt": 62,
+        "Place link/report revision": 9,
+        "Place head revision": 6,
+        "effect/Receipt proof": 11,
+        "natural approval source": 6,
+        "effective Place projection": 3,
+        "Identity/Alias/history": 20,
+        "candidate search": 3
+      },
+      "inclusive": {
+        "verify_completed_sealed_chat": 57,
+        "request_source": 39,
+        "project": 121,
+        "validate_approval": 24,
+        "identity_view": 72,
+        "identity_candidates": 68,
+        "complete_chat_request": 32
+      },
+      "repeated_exact": 124
+    },
+    {
+      "name": "pending_before",
+      "SQL": 1266,
+      "DML": 7,
+      "phases": {
+        "common chat begin/cache": 9,
+        "other common": 4,
+        "other Place dialogue": 1221,
+        "completed response save/seal": 32
+      },
+      "responsibilities": {
+        "common persistence/other": 71,
+        "original source/permission": 369,
+        "original report/Receipt": 634,
+        "natural approval source": 26,
+        "Identity/Alias/history": 82,
+        "effect/Receipt proof": 44,
+        "Place report view": 5,
+        "Place link/report revision": 15,
+        "Place head revision": 20
+      },
+      "inclusive": {
+        "request_source": 369,
+        "validate_approval": 104,
+        "identity_view": 724,
+        "project": 413,
+        "complete_chat_request": 32
+      },
+      "repeated_exact": 1026
+    },
+    {
+      "name": "pending_after",
+      "SQL": 237,
+      "DML": 7,
+      "phases": {
+        "common chat begin/cache": 9,
+        "other common": 4,
+        "other Place dialogue": 192,
+        "completed response save/seal": 32
+      },
+      "responsibilities": {
+        "common persistence/other": 54,
+        "pending list": 17,
+        "original source/permission": 48,
+        "original report/Receipt": 50,
+        "natural approval source": 10,
+        "Identity/Alias/history": 17,
+        "effect/Receipt proof": 7,
+        "Place report view": 4,
+        "Place link/report revision": 12,
+        "Place head revision": 18
+      },
+      "inclusive": {
+        "_list_actions": 183,
+        "request_source": 48,
+        "validate_approval": 31,
+        "identity_view": 39,
+        "project": 61,
+        "complete_chat_request": 32
+      },
+      "repeated_exact": 68
+    },
+    {
+      "name": "recommendation_before",
+      "SQL": 2339,
+      "DML": 15,
+      "phases": {
+        "common chat begin/cache": 9,
+        "other common": 1224,
+        "other Place dialogue": 2,
+        "Executor common/fencing": 308,
+        "completed response save/seal": 796
+      },
+      "responsibilities": {
+        "common persistence/other": 561,
+        "original report/Receipt": 646,
+        "Place link/report revision": 102,
+        "Place head revision": 34,
+        "effect/Receipt proof": 119,
+        "original source/permission": 408,
+        "effective Place projection": 85,
+        "Identity/Alias/history": 170,
+        "natural approval source": 102,
+        "Lv4/Recommendation context": 112
+      },
+      "inclusive": {
+        "project": 1666,
+        "request_source": 408,
+        "identity_view": 170,
+        "validate_approval": 408,
+        "validate_material": 222,
+        "_source_snapshot": 994,
+        "complete_chat_request": 796
+      },
+      "repeated_exact": 2051
+    },
+    {
+      "name": "recommendation_after",
+      "SQL": 2339,
+      "DML": 15,
+      "phases": {
+        "common chat begin/cache": 9,
+        "other common": 1224,
+        "other Place dialogue": 2,
+        "Executor common/fencing": 308,
+        "completed response save/seal": 796
+      },
+      "responsibilities": {
+        "common persistence/other": 561,
+        "original report/Receipt": 646,
+        "Place link/report revision": 102,
+        "Place head revision": 34,
+        "effect/Receipt proof": 119,
+        "original source/permission": 408,
+        "effective Place projection": 85,
+        "Identity/Alias/history": 170,
+        "natural approval source": 102,
+        "Lv4/Recommendation context": 112
+      },
+      "inclusive": {
+        "project": 1666,
+        "request_source": 408,
+        "identity_view": 170,
+        "validate_approval": 408,
+        "validate_material": 222,
+        "_source_snapshot": 994,
+        "complete_chat_request": 796
+      },
+      "repeated_exact": 2051
+    },
+    {
+      "name": "restore_before",
+      "SQL": 918,
+      "DML": 0,
+      "phases": {
+        "other common": 918
+      },
+      "responsibilities": {
+        "common persistence/other": 52,
+        "original report/Receipt": 304,
+        "Place link/report revision": 48,
+        "Place head revision": 16,
+        "effect/Receipt proof": 56,
+        "original source/permission": 198,
+        "effective Place projection": 40,
+        "Identity/Alias/history": 80,
+        "natural approval source": 48,
+        "Lv4/Recommendation context": 76
+      },
+      "inclusive": {
+        "validate_material": 222,
+        "project": 784,
+        "request_source": 198,
+        "identity_view": 80,
+        "validate_approval": 192,
+        "_source_snapshot": 664,
+        "verify_completed_sealed_chat": 458
+      },
+      "repeated_exact": 734
+    },
+    {
+      "name": "restore_after",
+      "SQL": 292,
+      "DML": 0,
+      "phases": {
+        "other common": 292
+      },
+      "responsibilities": {
+        "common persistence/other": 52,
+        "original report/Receipt": 76,
+        "Place link/report revision": 12,
+        "Place head revision": 4,
+        "effect/Receipt proof": 14,
+        "original source/permission": 54,
+        "effective Place projection": 20,
+        "Identity/Alias/history": 20,
+        "natural approval source": 12,
+        "Lv4/Recommendation context": 28
+      },
+      "inclusive": {
+        "validate_material": 222,
+        "project": 206,
+        "request_source": 54,
+        "identity_view": 20,
+        "validate_approval": 48,
+        "_source_snapshot": 38,
+        "verify_completed_sealed_chat": 145
+      },
+      "repeated_exact": 158
+    }
+  ],
+  "measurement": {
+    "origin": "original phase6 retained web-final-3 ASGI sequence",
+    "highest_request": "approval of primary place-name change, /chat",
+    "highest_before": 2969,
+    "highest_after": 1116,
+    "highest_DML_before_after": [
+      14,
+      14
+    ],
+    "before_snapshot": "highest.sqlite",
+    "identical_pre_db": true,
+    "exact_body_and_request_key": true,
+    "isolated_snapshot": "SQLite RAM serialize/deserialize; file bytes are evidence only; RAM_ONLY guard retained",
+    "approval_clock": "frozen only for snapshot profiles at capture time to compare one logical request; product code clock unchanged; real expiry tests use actual clock",
+    "snapshots": [
+      "highest",
+      "candidates",
+      "pending",
+      "recommendation",
+      "restore"
+    ],
+    "SQL_classification": "exclusive phase/innermost buckets plus inclusive function counts (not additive)",
+    "wall_time": "stack tracing included; single diagnostic samples, not production or uninstrumented latency benchmark",
+    "recommendation_creation": "2339 unchanged; common Recommendation writer/finalize proof cost remains, dirty sessions are deliberately not memoized",
+    "growth": "G01 1/4/12 owned linked reports, G02 1/4/8 actions, same fixture generator and request texts on baseline and final; not production scaling"
+  },
+  "sources": [
+    {
+      "path": "backend/agent/place_dialogue.py",
+      "sha256": "142e8c5fbad720c9f5aeea7063727d215030b71eb754b0f9547d36471fe37418",
+      "committed_blob": "a4f600c0d63e63858476bc984db4eba5036d2ff1",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_memory_service.py",
+      "sha256": "cef5a63f5836070700cafc2c19f9095b7a80a3cc6922b750041c986550f990e8",
+      "committed_blob": "411c5e083f9df7def73b9f34bc24ec49c77c1fd2",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_read_scope.py",
+      "sha256": "66f8d8b0268c25bd20be658708f7f99eb2e9be8b12c6b2e391059d1a58329c92",
+      "committed_blob": "28f588f22f91aabaad85aa5390177a6735e2cbae",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_review.py",
+      "sha256": "bd8993bf87a8a37992aab363e46889641daa91ea3710a608a6bea91d8b424280",
+      "committed_blob": "ac077ea395ad2278ae6664690ae30a33fba179d5",
+      "match": true
+    },
+    {
+      "path": "backend/evals/place_dialogue_efficiency_tests.py",
+      "sha256": "f7a27230be9df35e58dc9131b307403e036564cfa1810d8492f2f761b163de75",
+      "committed_blob": "bd223b28bbbc9d37bb2e3a4769a9f3c2e024669c",
+      "match": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "efficiency-before/EVIDENCE.json",
+      "sha256": "3b2607d49545849f3f6e15c5c3def6bdfb311430e9f39d51a65cc2b45e4c456d"
+    },
+    {
+      "path": "efficiency-final/EVIDENCE.json",
+      "sha256": "f831f7c989b6036f8df29a69eeabc948747d65a6e2e4eeb479af68bad2806f2a"
+    },
+    {
+      "path": "regression-final/EVIDENCE.json",
+      "sha256": "3b699c42e5d7231128d209fbb349e189b1bf038524a9a2660c5c7ee47b90735f"
+    },
+    {
+      "path": "source-regression/EVIDENCE.json",
+      "sha256": "3bf9bfd3107cd98ec28b07392611fbdd40c776690fa5d582032f0bd7584e5f92"
+    },
+    {
+      "path": "web-correction-attempt-1/EVIDENCE.json",
+      "sha256": "feaf2e04aee10fa98fff533cd6ab1bab9d48a6d286e83e33a09c0f23cca302ac"
+    },
+    {
+      "path": "web-correction-attempt-1/BROWSER.json",
+      "sha256": "a35900313e4cd1968de2ea2344421635b17347dc28dada09be5a8d356e7ca4fb"
+    },
+    {
+      "path": "web-correction-attempt-1/backend/REASONER.json",
+      "sha256": "388f48aafc09f9e10c3f5e2d04f8afbad4f7638362893730e37b7ba64966249e"
+    },
+    {
+      "path": "SQL_ANALYSIS.json",
+      "sha256": "e22bb4750e09b54ae07093b6948a46c139bd99f2fc57ecc79682274a261552a9"
+    },
+    {
+      "path": "highest.sqlite",
+      "sha256": "db51252c5a25820eaa98f8ec2f82ef8d68d193a69aae48637be30b5945453d0d"
+    },
+    {
+      "path": "candidates.sqlite",
+      "sha256": "2ab0d3144cf7e7eb654fc58f972840532381792de00d130722cc3bb9f545ad54"
+    },
+    {
+      "path": "pending.sqlite",
+      "sha256": "8b554a59d92451bd14ecf056e637e76ef3b3b9b823a5a9d0ed2cdac67fcb5d22"
+    },
+    {
+      "path": "recommendation.sqlite",
+      "sha256": "dc0c1e6b29a66c4788613ddac2921592c7d23f0e8047cdded72b699c93cc9614"
+    },
+    {
+      "path": "restore.sqlite",
+      "sha256": "ce03aa98f78425c7644556eb9a051d8c58644426d8fa6552ec2e9a138b6fcd65"
+    },
+    {
+      "path": "TYPESCRIPT-phase7.json",
+      "sha256": "598605456dc9651f85e4cd82c15f23bea4aafc89571f4844f0b7b586f2092f39"
+    },
+    {
+      "path": "BUILD_RESULT-local-origin.json",
+      "sha256": "39cb508d2204de6ff99674aa9d151dd26cfc977ebad646f1a6112e057a85b20b"
+    }
+  ],
+  "evidence_root": "C:/Users/qmzx3/AppData/Local/Temp/noie-d1-place-efficiency-web-20261127-1",
+  "counting": {
+    "new_cases": [
+      "G01",
+      "G02",
+      "PE01",
+      "PE02",
+      "PE03",
+      "PE04"
+    ],
+    "existing_changed_boundary_cases": "PC01-PC18, PG01-PG02 =20 PASS",
+    "existing_place_source_cases": "NC03,NC04,NB06,NR04 =4 PASS",
+    "new_web_cases": "PWEB05/PWEB06=2 PASS",
+    "old_web_four": "reused, NOT rerun; not counted as new PASS",
+    "overlap": "regression-1 overlaps regression-final; efficiency-after-1 overlaps efficiency-final; not added"
+  },
+  "failures_preserved": [
+    {
+      "path": "before/RESULTS.json",
+      "kind": "harness",
+      "cause": "fixture RAM_ONLY guard denied sqlite3.connect(file); switched to RAM serialize/deserialize without weakening guard"
+    },
+    {
+      "path": "efficiency-before/EVIDENCE.json PE01",
+      "kind": "product FAIL",
+      "cause": "correction discarded explicit purpose, projected purpose None; same PE01 assertion passes after fix, final concrete recommendation uses corrected report"
+    },
+    {
+      "path": "efficiency-before/EVIDENCE.json PE02",
+      "kind": "new test expectation mismatch",
+      "cause": "test initially expected200 but source invalidation between confirm and execute is existing common503 denial; expected503 with zero effect now tested. Not a product FAIL->PASS claim."
+    }
+  ],
+  "core_acceptance": [
+    {
+      "area": "experience/preference/time",
+      "status": "inherited verified bounded PASS",
+      "evidence": "docs/D1_PLACE_LOCAL_ACCEPTANCE.md; docs/D1_PLACE_ACCEPTANCE_MATRIX.json",
+      "note": "f5a bounded scope, real model pre-classification N01 FAIL and thirteen NOT_RUN retained"
+    },
+    {
+      "area": "persistent identity/alias",
+      "status": "inherited bounded PASS; affected source and scope regressions PASS",
+      "evidence": "docs/D1_PLACE_PERSISTENT_MEMORY_HANDOFF.md; docs/evidence/D1_PLACE_PERSISTENT_MEMORY_ACCEPTANCE.json"
+    },
+    {
+      "area": "correction/withdrawal",
+      "status": "approved bounded product path PASS",
+      "evidence": "PE01,PE03,PWEB05,PWEB06",
+      "note": "original Message/PlaceEvent audit retained; correction deliberately drops old Identity until explicit reselection"
+    },
+    {
+      "area": "concrete personalized recommendation",
+      "status": "bounded synthetic product path PASS",
+      "evidence": "PWEB05 includes corrected experience and purpose; PWEB06 uses preference but no withdrawn experience",
+      "note": "not real-model intelligence PASS; original PN01/E02 string FAIL retained"
+    },
+    {
+      "area": "storage/recovery/replay",
+      "status": "inherited recovery + affected regressions PASS",
+      "evidence": "docs/D1_PLACE_NATURAL_CHAT_HANDOFF.md; PC01,PC10,PC11,PC16,NR04,NC03,NC04,NB06"
+    },
+    {
+      "area": "buttonless chat",
+      "status": "PASS bounded guided dialogue",
+      "evidence": "PE04,PWEB05,PWEB06; mobile unchanged",
+      "note": "explicit current request approval, not arbitrary natural-language interpretation"
+    },
+    {
+      "area": "growth/efficiency",
+      "status": "fixture-bounded improvement PASS; remaining cost explicit",
+      "evidence": "G01,G02,SQL_ANALYSIS.json",
+      "note": "not constant time and not production capacity/latency PASS"
+    }
+  ],
+  "handoff": {
+    "D3": "common Recommendation writer/finalization validation cost and aggregate Agent collaboration; no D3 implementation here",
+    "actual_model": "NOT_RUN inherited final integration; C3 separate3 NOT_RUN, D1 pre-classification N01 FAIL plus13 NOT_RUN retained",
+    "actual_PostgreSQL_Migration0034": "NOT_RUN final integration",
+    "independent_PostgreSQL_concurrency": "HOLD",
+    "iPhone": "NOT_RUN after A-D integration",
+    "followup_extensions": "arbitrary free-language approvals, new Place UI/maps/auto merge not part of bounded acceptance"
+  },
+  "safety": {
+    "operating_connection": false,
+    "new_models_or_migrations": false,
+    "push_merge_deploy": false,
+    "mobile_modified": false,
+    "raw_fixtures_and_original_assertions": "preserved",
+    "legacy_E02_PN01_strings": "FAIL preserved",
+    "legacy_S08": "contract mismatch preserved",
+    "meaning_acceptance": "S01/NS01/NS02 preserved separately",
+    "old_parser": "REJECT evidence preserved"
+  }
+}
