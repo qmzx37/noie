@@ -62,6 +62,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     adapter = None if unresolved_reference else OpenAIRecommendationAdapter()
     candidates, diagnostics, semantic_choices, future_choices = [], [], [], []
     place_choices = []
+    place_suggestions = []
     links = ()
     final_check = None
     access_denied = False
@@ -158,6 +159,22 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
                 raise PrivateModelAccessDenied
             reply = choice.render(context.current_utterance,{e.evidence_ref:e.summary for e in evidence})
             place_choices.append((choice,reply))
+        if result.place_suggestion is not None:
+            from agent.place_suggestion import select_material
+            from agent.chat_recommendation_binding import SourceBinding,digest as source_digest
+            choice=result.place_suggestion
+            if (set(model_refs)!={'current',*choice.refs()} or any(e.source_type not in {'utterance','place'} for e in evidence)
+                    or any(not any(link.domain=='place' and link.evidence_ref==ref and link.validity=='VERIFIED_SOURCE'
+                        for link in prepared) for ref in choice.refs())):
+                raise PrivateModelAccessDenied
+            material=select_material(choice,context.current_utterance,
+                {e.evidence_ref:e.summary for e in evidence if e.source_type=='place'},
+                {f'place_{i}':item._source_origin for i,item in enumerate(context.places)},
+                {link.evidence_ref:SourceBinding(domain='place',evidence_ref=link.evidence_ref,owner_id=link.owner_id,
+                    record_id=link.record_id,message_ids=link.message_ids,snapshot_sha256=source_digest(link.snapshot),
+                    usage='MODEL_REPORTED_USED').model_dump(mode='json') for link in prepared
+                    if link.domain=='place' and link.evidence_ref in choice.refs()})
+            place_suggestions.append(material)
         if result.semantic_profile is not None:
             from agent.lv4.relationship_advice import SEMANTIC_VERSION
             if result.semantic_profile != SEMANTIC_VERSION or any(
@@ -168,7 +185,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
             semantic_choices.extend(result.semantic_candidates)
         links = tuple(replace(link, usage="MODEL_REPORTED_USED" if link.evidence_ref in result.used_evidence_refs
             else "SUPPLIED_TO_ADAPTER" if link.evidence_ref in supplied_refs else "NOT_SUPPLIED") for link in prepared)
-        candidates.append(result.recommendation)
+        candidates.append(material.arguments() if result.place_suggestion is not None else result.recommendation)
         return result
 
     result = Lv4CollaborationPipeline(
@@ -211,6 +228,16 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         if len(used)>16:raise PrivateModelAccessDenied
         result = result.model_copy(update={'recommendation_opinion':opinion.model_copy(update={'evidence':used})})
     result._relationship_provenance = relationship_provenance
+    if place_suggestions and opinion is not None and opinion.result_status=='OK':
+        from agent.lv4.recommendation_specialist import prepare_evidence
+        from agent.lv4.recommendation_context import RecommendationContext
+        supplied=prepare_evidence(RecommendationContext(current_utterance=context.current_utterance,
+            reference_time=context.reference_time,places=context.places))
+        used=list(opinion.evidence)
+        used.extend(e for e in supplied if e.source_type=='place' and not any(x.evidence_ref==e.evidence_ref for x in used))
+        # Conflict/absence review dependencies, not invented MODEL_REPORTED_USED references.
+        opinion=opinion.model_copy(update={'evidence':used})
+        result=result.model_copy(update={'recommendation_opinion':opinion})
     result._evidence_read_links = links
     result._evidence_inputs_complete = inputs_complete
     result._recommendation_candidate = candidates[-1] if candidates else None
@@ -269,6 +296,21 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         from agent.place_question_binding import make_receipt
         return reply, make_receipt(choice,links,context.current_utterance,reply)
     result._place_question_check = place_question_check
+    def place_suggestion_check(checked):
+        if not place_suggestions:return None
+        material=place_suggestions[-1];args=material.arguments()
+        if (_decision_fingerprint(checked,context.current_utterance)!=expected_review or final_check is None
+                or result._relationship_inputs or not _evidence_complete(result,checked)
+                or checked.critic_opinion is None or checked.critic_opinion.result_status!='OK' or checked.critic_opinion.risks
+                or checked.recommendation_opinion is None or checked.recommendation_opinion.result_status!='OK'
+                or checked.arbitrator_opinion is None or checked.arbitrator_opinion.result_status!='OK'
+                or checked.arbitrator_opinion.needs_user_input or result._recommendation_candidate!=args
+                or [a.summary for a in checked.recommendation_opinion.suggested_actions]!=[args.primary_action]
+                or [a.summary.removeprefix('선택 후보: ') for a in checked.arbitrator_opinion.suggested_actions]!=[args.primary_action]):
+            raise PrivateModelAccessDenied
+        final_check()
+        return material
+    result._place_suggestion_check=place_suggestion_check
     originals = {choice.candidate_id: choice for choice in semantic_choices}
     def contract_check(checked):
         if _decision_fingerprint(checked, context.current_utterance) != expected_review:
@@ -336,6 +378,7 @@ class Lv4ProductionDecision:
     semantic_selection: dict | None = field(default=None,repr=False)
     future_work: dict | None = field(default=None, repr=False)
     place_question: dict | None = field(default=None, repr=False)
+    place_suggestion: dict | None = field(default=None, repr=False)
 
     def audit(self):
         value = dict(status=self.status, source="lv4", confidence=self.confidence,
@@ -351,6 +394,8 @@ class Lv4ProductionDecision:
             value['future_work'] = self.future_work
         if self.place_question is not None:
             value['place_question'] = self.place_question
+        if self.place_suggestion is not None:
+            value['place_suggestion']=self.place_suggestion
         return value
 
 
@@ -485,6 +530,10 @@ def _suggest_reason_supported(reason):
 def validate_suggest_arguments(arguments, *, relationship_bound=False, decision=None):
     """게시와 추천 조회에 같은 공개 본문 정책을 적용합니다. 추가 DB 조회는 없습니다."""
     args = RecommendationArguments.model_validate(arguments)
+    from agent import place_suggestion
+    if place_suggestion.marked(decision):
+        place_suggestion.require_arguments(args,decision)
+        return args
     from agent import future_work_suggest
     if future_work_suggest.marked(decision):
         future_work_suggest.require_arguments(args, decision)
@@ -500,6 +549,11 @@ def validate_suggest_arguments(arguments, *, relationship_bound=False, decision=
 def validate_suggest_reply(reply, arguments, source, *, relationship_bound=False, decision=None):
     """현재 Receipt를 재사용하되 추천 저장을 활동 완료의 권한으로 확대하지 않습니다."""
     args = validate_suggest_arguments(arguments, relationship_bound=relationship_bound, decision=decision)
+    from agent import place_suggestion
+    if place_suggestion.marked(decision):
+        if source!='lv4' or reply!=place_suggestion.require_arguments(args,decision).reply():
+            raise ValueError('place_suggestion_reply_changed')
+        return
     from agent import future_work_suggest
     if future_work_suggest.marked(decision):
         choice = future_work_suggest.require_arguments(args, decision)
@@ -721,6 +775,13 @@ def project_lv4_decision(result, text):
            for item in opinion.suggested_actions):
         return deferred_lv4_decision()
     summaries = [item.summary.removeprefix("선택 후보: ") for item in opinion.suggested_actions]
+    place_check=getattr(result,'_place_suggestion_check',None)
+    place=place_check(checked) if callable(place_check) else None
+    if place is not None:
+        return Lv4ProductionDecision('ADOPTED',place.reply(),place.arguments(),confidence=opinion.confidence,
+            risk_codes=tuple(item.code for item in opinion.risks),evidence_links=tuple(getattr(result,'evidence_read_links',())),
+            evidence_complete=True,model_evidence_refs=tuple(getattr(result,'_model_evidence_refs',())),
+            place_suggestion=place.model_dump(mode='json'))
     future_check = getattr(result, "_future_work_check", None)
     future = future_check(checked) if callable(future_check) else None
     if future is not None:

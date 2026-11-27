@@ -9,13 +9,17 @@ from models.place_memory import PlaceEventIdentityLink as Link, PlaceReportRevis
 from agent.place_memory_schemas import TOOL, KEY, PlaceMemoryArguments
 from memory_use_policy_service import digest
 from agent.place_identity_read import _permitted
+from agent.place_read_scope import memo,history,primed_history
 
 
 def head(db, model, row):
+    values=primed_history(db,model,row)
+    if values is not None:return values[-1] if values else None
     return db.scalar(select(model).where(model.user_id==row.user_id,model.place_event_id==row.id)
         .order_by(model.revision.desc()).limit(1).execution_options(populate_existing=True))
 
 
+@memo('request_source',lambda db,owner,conversation,ident:(owner,conversation,ident))
 def request_source(db, owner, conversation, ident):
     source=db.scalar(select(Message).join(Conversation,Conversation.id==Message.conversation_id).where(
         Message.id==ident,Message.user_id==owner,Message.role=='user',Message.conversation_id==conversation,
@@ -36,6 +40,7 @@ def action_args(action):
     return args,bound
 
 
+@memo('sources_unchanged',lambda db,action:action.id)
 def sources_unchanged(db,action):
     args,bound=action_args(action)
     source=request_source(db,action.user_id,action.conversation_id,action.message_id)
@@ -50,6 +55,7 @@ def sources_unchanged(db,action):
     return args,bound,source
 
 
+@memo('validate_effect',lambda db,row,*,completed=True:(type(row),row.id,completed))
 def validate_effect(db, row, *, completed=True):
     action=db.get(AgentAction,row.agent_action_id,populate_existing=True)
     if action is None or action.user_id!=row.user_id or action.confirmation_status!='confirmed' or action.confirmed_at is None:
@@ -83,6 +89,7 @@ def effect_receipt(row):
         record_type='link' if isinstance(row,Link) else 'report',revision=row.revision))
 
 
+@memo('identity_view',lambda db,owner,ident,*,pending_action=None:(owner,ident,pending_action))
 def identity_view(db, owner, ident, *, pending_action=None):
     from agent.object_identity_service import object_identities_enabled, validate_identity_source
     from agent.object_identity_schemas import bound_object_identity_arguments
@@ -127,6 +134,7 @@ def identity_view(db, owner, ident, *, pending_action=None):
         raise ValueError('place_identity_origin_alias_receipt_changed')
     changes=list(db.scalars(select(AgentAction).where(AgentAction.user_id==owner,AgentAction.tool_name==TOOL,
         AgentAction.arguments['identity_id'].as_string()==str(ident),
+        AgentAction.arguments['operation'].as_string().in_(('add_alias','set_primary')),
         (AgentAction.status=='completed') | (AgentAction.id==pending_action if pending_action else False))
         .order_by(AgentAction.created_at,AgentAction.id)))
     revisions={}
@@ -164,6 +172,7 @@ def identity_view(db, owner, ident, *, pending_action=None):
         origin=digest(original.content)))
 
 
+@memo('state',lambda db,owner,event_id:(owner,event_id))
 def state(db,owner,event_id):
     from agent.place_event_service import get_place_event
     row=get_place_event(db,event_id,owner)
@@ -171,7 +180,7 @@ def state(db,owner,event_id):
     # A revisioned target is readable only after its complete approval chain is verified.
     for model,current in ((Link,link),(Revision,revision)):
         expected=1
-        for item in db.scalars(select(model).where(model.user_id==owner,model.place_event_id==event_id).order_by(model.revision)):
+        for item in history(db,model,row):
             if item.revision!=expected:raise ValueError('place_history_gap')
             if model is Link and item.status!=('active' if item.id==current.id else 'superseded'):
                 raise ValueError('place_link_head_changed')
@@ -342,6 +351,8 @@ def reject_superseded_response(db,owner,message_id):
 
 
 def validate_recommendation_sources(db,action):
+    from agent.place_suggestion import validate_saved
+    validate_saved(db,action)
     from agent.chat_recommendation_binding import KEY as REC_KEY,_read_binding,_source_snapshot,digest as source_digest
     if REC_KEY not in (action.metadata_ or {}):return
     envelope=_read_binding(action)

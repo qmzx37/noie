@@ -11,6 +11,7 @@ from agent.recommendation_context import recommendation_needed, related_memories
 from agent.recommendation_schemas import RecommendationArguments
 from agent.future_work_suggest import FutureWork
 from .place_question import PlaceQuestion
+from agent.place_suggestion import PlaceSuggestion
 
 from .recommendation_context import RecommendationContext, related_relationship, relationship_choice, relationship_evidence_summary
 from .state_specialist import state_review_issues, fuse_state, with_fusion_summary, StateFusion
@@ -31,6 +32,7 @@ class RecommendationDecision(ContractModel):
     semantic_profile: str | None = None
     future_work: FutureWork | None = None
     place_question: PlaceQuestion | None = None
+    place_suggestion: PlaceSuggestion | None = None
     semantic_candidates: tuple[SemanticCandidate, ...] = Field(default=(), max_length=2)
 
     @model_validator(mode="after")
@@ -52,6 +54,10 @@ class RecommendationDecision(ContractModel):
                 or self.needs_user_input or self.used_evidence_refs != ["current"]
                 or self.recommendation != self.future_work.arguments()):
             raise ValueError("future_work_decision_invalid")
+        if self.place_suggestion is not None and (self.recommendation is not None or self.needs_user_input
+                or self.input_question is not None or self.place_question is not None or self.future_work is not None
+                or self.semantic_profile is not None or set(self.used_evidence_refs)!={'current',*self.place_suggestion.refs()}):
+            raise ValueError('place_suggestion_decision_invalid')
         return self
 
 
@@ -419,9 +425,11 @@ class RecommendationSpecialist(SpecialistAgent):
             if any(marker in question for marker in ("무조건", "너는 항상", "반드시 해야", "이번 주 못 했으니", "그래도 개발해")):
                 raise ValueError("강제 질문은 반환하지 않습니다.")
             return AgentOpinion(agent_name="recommendation", conclusion=single_clarification(question), confidence=None, evidence=[available[ref] for ref in decision.used_evidence_refs], risks=[OpinionRisk(code="insufficient_context", summary="선택 제안 전에 필수 정보가 필요합니다.")], needs_user_input=True, result_status="NEEDS_INPUT")
-        if decision.recommendation is None:
+        if decision.place_suggestion is not None:
+            recommendation=decision.place_suggestion.arguments({ref:available[ref].summary for ref in decision.place_suggestion.refs()})
+        elif decision.recommendation is None:
             return AgentOpinion(agent_name="recommendation", conclusion="현재 입력에는 추가 추천을 제시하지 않습니다.", confidence=None, result_status="NO_RECOMMENDATION")
-        recommendation = decision.recommendation
+        else:recommendation = decision.recommendation
         semantic = decision.semantic_candidates
         if decision.semantic_profile is not None:
             texts = [c.render(request.current_utterance) for c in semantic]

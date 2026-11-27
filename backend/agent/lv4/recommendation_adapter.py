@@ -21,6 +21,7 @@ from .schemas import ContractModel, OpinionEvidence, ShortText
 from .behavior_adapter import behavior_fields
 from agent.future_work_suggest import FutureWork
 from .place_question import PlaceQuestion
+from agent.place_suggestion import PlaceSuggestion
 
 # 이번 Gate의 유일한 생성 지시 추가입니다. 기존 purpose 회귀 지문은 유지하되 전체 prompt는 변경됩니다.
 CHOICE_CONTRACT = "\n명시적 선택 도움 요청에 명확한 선택지 둘 이상과 현재 state/일정/직접 선호 등 충분한 판단 근거가 있으면 primary_action은 그중 하나를 이름으로 짚은 구체적 선택 후보여야 한다. 일반 시작 조언이나 중요도 되묻기로 대체하지 말고 짧은 근거와 필요시 대안 하나만 제시하며 최종 선택권은 사용자에게 둔다. 필수 대상/안전 정보가 부족하면 승자를 강제하지 않고 기존 NEEDS_INPUT, 결정 완료나 추천 불필요는 NO_RECOMMENDATION 계약을 유지한다."
@@ -38,6 +39,7 @@ class RecommendationEnvelope(ContractModel):
     input_question: ShortText | None
     future_work: FutureWork | None = None
     place_question: PlaceQuestion | None = None
+    place_suggestion: PlaceSuggestion | None = None
 
     @model_validator(mode="after")
     def unique_refs(self):
@@ -75,6 +77,10 @@ class OpenAIRecommendationAdapter:
         schema["required"].append("future_work")
         place_mode = any(e.source_type == 'place' for e in evidence)
         if place_mode:
+            suggestion_schema=PlaceSuggestion.model_json_schema()
+            suggestion_schema['required']=list(suggestion_schema['properties'])
+            schema['properties']['place_suggestion']={'anyOf':[suggestion_schema,{'type':'null'}]}
+            schema['required'].append('place_suggestion')
             place_schema = PlaceQuestion.model_json_schema()
             # 기존 C-3와 같이 중첩 schema의 정의를 최상위로 옮깁니다.
             schema.setdefault('$defs',{}).update(place_schema.pop('$defs',{}))
@@ -85,6 +91,7 @@ class OpenAIRecommendationAdapter:
         # Lv4 Place evidence에만 적용하며 기존 production prompt는 수정하지 않습니다.
         purpose += " Place visit/context는 선호가 아니다. preference=like/dislike가 명시된 경우만 당시 선호 근거다. Place로 감정/관계/거리/영업시간을 추론하지 않으며 과거 장소가 현재 의사를 뒤집지 않는다."
         if place_mode:
+            purpose += " For a concrete personalized Place suggestion, return place_suggestion with version=place-suggestion-v1, purpose=reading/study/rest, preference_ref and experience_refs. Select only supplied positive explicit preference with a confirmed user place label; include supplied experiences for that same selected place. Do not write public text, facts, object IDs, opening hours or effects. actions=[], needs_action=true, needs_user_input=false, input_question=null, place_question=null, future_work=null. used_evidence_refs=current plus exactly the selected refs. Unknown/conflicting/irrelevant sources require clarification or no suggestion. Otherwise place_suggestion=null."
             purpose += " Place의 직접 보고 이유를 현재 목적과 비교하는 확인에는 place_question을 사용할 수 있다. purpose는 reading/study/rest, preference_ref는 명시적 선호, experience_ref는 관련 경험 또는 null이다. 이 경우 actions=[], needs_action=false, needs_user_input=true, input_question=null, future_work=null이며 used_evidence_refs는 current와 선택한 Place ref만 포함한다. 서버가 원문 귀속 문구를 만들며 모델이 장소의 현재 상태나 공개 문구를 만들지 않는다. 그 외 place_question=null이다."
         # Phase 8.1의 유일한 prompt 보완: 필수 대상 누락과 단순 개인 정보 unknown을 구분합니다.
         purpose += " 명시적인 비교 질문에서 대상 자체가 없거나 하나가 빠졌다면 핵심 질문 하나만 input_question에 담고 needs_user_input=true, needs_action=false, actions=[]로 반환한다. 질문을 recommendation action으로 만들지 않는다. 선택지가 충분하고 개인 상태만 일부 unknown이면 조건부 후보를 제시할 수 있으며 질문을 강제하지 않는다."
@@ -148,6 +155,8 @@ class OpenAIRecommendationAdapter:
                 expected_keys.add("future_work")
             if isinstance(payload,dict) and 'place_question' in payload:
                 expected_keys.add('place_question')
+            if isinstance(payload,dict) and 'place_suggestion' in payload:
+                expected_keys.add('place_suggestion')
             if not isinstance(payload, dict):
                 raise ValueError("추천 출력은 JSON object여야 합니다.")
             if expected_keys - set(payload):
@@ -158,6 +167,12 @@ class OpenAIRecommendationAdapter:
             # 문자열 'false' 등을 bool로 강제 변환하지 않습니다. required null 필드도 생략하면 실패입니다.
             failure_code = "envelope_contract_invalid"
             envelope = RecommendationEnvelope.model_validate(payload)
+            if envelope.place_suggestion is not None:
+                if (not place_mode or not envelope.needs_action or envelope.actions or envelope.needs_user_input
+                        or envelope.input_question is not None or envelope.future_work is not None or envelope.place_question is not None):
+                    raise ValueError('place_suggestion_envelope_invalid')
+                return RecommendationDecision(recommendation=None,used_evidence_refs=envelope.used_evidence_refs,
+                    place_suggestion=envelope.place_suggestion)
             if envelope.place_question is not None:
                 if (not place_mode or envelope.needs_action or envelope.actions or not envelope.needs_user_input
                         or envelope.input_question is not None or envelope.future_work is not None):

@@ -521,6 +521,8 @@ def complete_chat_request(
                     from memory_service import bind_assistant_memory_grounding
                     bind_assistant_memory_grounding(db, context, assistant, response, assistant_memory_grounding)
                 from agent.place_question_binding import bind_question
+                if isinstance(recommendation_decision,dict) and recommendation_decision.get('place_question') is not None:
+                    db.flush()
                 bind_question(db,context,assistant,response,recommendation_decision)
                 verify_usage(db)
                 db.commit()
@@ -554,6 +556,19 @@ def complete_chat_request(
                 row, action = verify_chat_receipt(db,context,content,source,recommendation_delivery,lock=False)
                 _lock_sources(db,_read_binding(action),context.user_id)
                 validate_recovery_binding(db,context,row,action,response=response)
+            from agent.place_suggestion import marked as place_suggestion_marked,PlaceSuggestionMaterial
+            place_bound=place_suggestion_marked(recommendation_decision)
+            if place_bound:
+                from agent.recommendation_service import verify_chat_receipt
+                from agent.chat_recommendation_binding import _read_binding,validate_recovery_binding
+                from chat_recovery_service import _lock_sources
+                from models import ObjectIdentity
+                row,action=verify_chat_receipt(db,context,content,source,recommendation_delivery,lock=False)
+                _lock_sources(db,_read_binding(action),context.user_id)
+                material=PlaceSuggestionMaterial.model_validate(recommendation_decision['place_suggestion'])
+                db.scalar(select(ObjectIdentity).where(ObjectIdentity.id==material.identity_id,
+                    ObjectIdentity.user_id==context.user_id).with_for_update(read=True))
+                validate_recovery_binding(db,context,row,action,response=response)
             from agent.chat_schedule_binding import KEY as SCHEDULE_KEY,verify_schedule_delivery
             schedule_material=None
             if schedule_bound or SCHEDULE_KEY in original.metadata_:
@@ -586,11 +601,14 @@ def complete_chat_request(
                     raise AccountWriteRejected("state_source_missing")
             if recommendation_delivery is not None:
                 from agent.recommendation_service import bind_chat_recommendation
+                if place_bound:db.flush()
                 bind_chat_recommendation(db, context, assistant_message, content, source, recommendation_delivery, response=response)
             if assistant_memory_grounding is not None:
                 from memory_service import bind_assistant_memory_grounding
                 bind_assistant_memory_grounding(db, context, assistant_message, response, assistant_memory_grounding)
             from agent.place_question_binding import bind_question
+            if isinstance(recommendation_decision,dict) and recommendation_decision.get('place_question') is not None:
+                db.flush()
             bind_question(db,context,assistant_message,response,recommendation_decision)
             if managed(record):
                 transition_started = True

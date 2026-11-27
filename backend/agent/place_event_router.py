@@ -13,6 +13,7 @@ from agent.place_schemas import PlaceEventResponse
 from agent.place_event_service import PlaceEventDatabaseError, PlaceEventNotFoundError, get_place_event, list_place_events
 from agent.place_identity_read import CandidateRequest, PreviewRequest, CandidatesView, PreviewView, identity_candidates, identity_preview
 from memory_use_policy_service import MemoryUseDenied
+from agent.place_read_scope import read_scope,prime_histories
 
 router = APIRouter(tags=["place-events"])
 
@@ -50,7 +51,10 @@ def get_place_event_by_id(place_event_id: UUID, user_id: UUID = Query(), princip
     try:
         from agent.place_memory_service import project
         try:
-            return project(db,get_place_event(db, place_event_id, require_matching_user_id(principal, user_id)),include_withdrawn=True)
+            with read_scope(db):
+                row=get_place_event(db,place_event_id,require_matching_user_id(principal,user_id))
+                prime_histories(db,[row])
+                return project(db,row,include_withdrawn=True)
         except ValueError:
             raise HTTPException(409,'장소 근거를 다시 확인해 주세요.') from None
         except MemoryUseDenied:
@@ -67,9 +71,12 @@ def get_user_place_events(user_id: UUID, limit: int = Query(default=50, ge=1, le
     try:
         from agent.place_memory_service import project
         rows=[]
-        for row in list_place_events(db, require_matching_user_id(principal, user_id), limit):
-            try:rows.append(project(db,row))
-            except (ValueError,MemoryUseDenied):continue
+        with read_scope(db):
+            originals=list_place_events(db,require_matching_user_id(principal,user_id),limit)
+            prime_histories(db,originals)
+            for row in originals:
+                try:rows.append(project(db,row))
+                except (ValueError,MemoryUseDenied):continue
         return rows
     except PlaceEventNotFoundError as error:
         raise HTTPException(status_code=404, detail="사용자를 찾을 수 없습니다.") from error

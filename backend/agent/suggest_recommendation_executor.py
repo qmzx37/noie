@@ -72,6 +72,17 @@ def suggest_recommendation_executor(
                 raise RecommendationExecutionError
             if before_insert is not None:
                 before_insert()
+            from agent.place_suggestion import marked,PlaceSuggestionMaterial,validate_material
+            decision=(action.metadata_ or {}).get('chat_delivery',{}).get('decision')
+            material=PlaceSuggestionMaterial.model_validate(decision['place_suggestion']) if marked(decision) else None
+            if material is not None:
+                from models import PlaceEvent,ObjectIdentity
+                ids=[UUID(s['record_id']) for s in material.sources]
+                list(db.scalars(select(PlaceEvent).where(PlaceEvent.user_id==action.user_id,PlaceEvent.id.in_(ids))
+                    .order_by(PlaceEvent.id).with_for_update(read=True)))
+                db.scalar(select(ObjectIdentity).where(ObjectIdentity.user_id==action.user_id,
+                    ObjectIdentity.id==material.identity_id).with_for_update(read=True))
+                validate_material(db,action.user_id,message,material)
             # OpenAI reasoning은 이미 완료되었습니다. 이 lock 안에서는 API 호출이 없습니다.
             inserted_id = db.scalar(pg_insert(Recommendation).values(
                 user_id=action.user_id, conversation_id=action.conversation_id, message_id=action.message_id,
@@ -90,6 +101,7 @@ def suggest_recommendation_executor(
                 raise RecommendationExecutionError
             if before_commit is not None:
                 before_commit()
+            if material is not None:validate_material(db,action.user_id,message,material)
             verify_usage(db)
             guard_action(db, UUID(context.action_id), UUID(context.user_id), context.chat_lease)
             db.commit()

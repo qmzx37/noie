@@ -8,6 +8,7 @@ from agent.place_schemas import RecordPlaceEventArguments
 from agent.semantic_grounding import _source_propositions, _norm
 from models.agent_action import AgentAction
 from models.message import Message
+from agent.place_read_scope import memo,read_scope,prime_histories
 
 KEY = 'place_report_v1'
 
@@ -58,6 +59,7 @@ def report_metadata(arguments, message):
     return result
 
 
+@memo('record_report',lambda db,row:(row.user_id,row.id))
 def record_report(db, row):
     """DB의 현재 원문/Action/해석 결과를 재검증합니다. 구형 행에 해시를 추측해 채우지 않습니다."""
     source = db.get(Message, row.message_id, populate_existing=True)
@@ -88,9 +90,15 @@ class PlaceOrigin:
     observed_at: object
     snapshot: tuple
     source_ids: tuple = ()
+    identity_id: UUID | None = None
 
 
+@memo('report_rows',lambda db,user_id,now,question:(user_id,now,question))
 def report_rows(db, user_id, now, question):
+    with read_scope(db):return _report_rows(db,user_id,now,question)
+
+
+def _report_rows(db, user_id, now, question):
     """허용된 25개 보고 내에서만 충돌을 보존합니다. 이름이 같은 장소를 Identity로 병합하지 않습니다."""
     from agent.place_event_service import list_place_events, resolve_current_situation
     from memory_use_policy_service import authorized_place_events,MemoryUseDenied
@@ -98,6 +106,7 @@ def report_rows(db, user_id, now, question):
     situation = resolve_current_situation(db, user_id, now)
     rows = list_place_events(db, user_id, 25, use_purpose='RECOMMENDATION', reference_time=now)
     rows = authorized_place_events(db, user_id, rows, now, 'RECOMMENDATION')
+    prime_histories(db,rows)
     checked = []
     for row in rows:
         if row.kind == 'context' and (situation is None or situation.temporal_status != 'current'
@@ -133,7 +142,7 @@ def report_rows(db, user_id, now, question):
                 row.updated_at, json.dumps(row.metadata_, sort_keys=True), history)
             if row.report_revision or row.identity_link_revision:snapshot += (row._place_epoch,)
             data['_place_origin'] = PlaceOrigin(user_id, row.id, source.id, place_summary(item),
-                row.occurred_at or row.created_at, snapshot, tuple(dict.fromkeys((row.message_id,source.id))))
+                row.occurred_at or row.created_at, snapshot, tuple(dict.fromkeys((row.message_id,source.id))),row.identity_id)
         result.append(data)
     return result
 

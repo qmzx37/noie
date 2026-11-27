@@ -383,6 +383,11 @@ def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(
     else:
         action.metadata_ = metadata
         row.metadata_ = {**row.metadata_, "chat_recovery_sha256": digest(payload)}
+    from agent.place_suggestion import marked
+    if marked(receipt.binding.get('decision')):
+        # Flush only within this existing transaction; Place's read verifier must
+        # not inspect a dirty ORM session. A failed verification still rolls back.
+        db.flush()
     validate_recovery_binding(db, context, row, action, response=response)
     verify_usage(db)
     guard_context(db, context)

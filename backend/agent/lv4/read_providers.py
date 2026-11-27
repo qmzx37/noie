@@ -194,7 +194,9 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
     unknown = lambda item: EvidenceReadLink(state_domains.get(item.evidence_ref, item.source_type), item.evidence_ref, user_id)
     if not isinstance(user_id, UUID) or session_factory is None:
         return tuple(unknown(item) for item in targets)
-    with session_factory() as db, db.no_autoflush:
+    from agent.place_read_scope import read_scope
+    from contextlib import nullcontext
+    with session_factory() as db, db.no_autoflush, (read_scope(db) if any(item.source_type=='place' for item in targets) else nullcontext()):
         db.execute(text("SET TRANSACTION READ ONLY"))
         try:
             if db.scalar(select(User.id).where(User.id == user_id, User.deleted_at.is_(None))) is None:

@@ -15,6 +15,7 @@ from agent.place_experience_service import record_report
 from agent.thing_transition_schemas import digest
 from memory_use_policy_service import source_views, MemoryUseDenied, place_source_predicate
 from models import AgentAction, Conversation, Message, PlaceEvent, ObjectAlias, ObjectIdentity, ObjectMention, ObjectMentionIdentityLink
+from agent.place_read_scope import memo
 
 
 class CandidateRequest(BaseModel):
@@ -78,6 +79,7 @@ class PreviewView(BaseModel):
     persisted_link: Literal[False]
 
 
+@memo('place_source',lambda db,principal,place_id,request_id:(principal.user_id,place_id,request_id))
 def _source(db,principal,place_id,request_id):
     if not isinstance(principal,AuthPrincipal):
         raise HTTPException(401,'인증이 필요합니다.')
