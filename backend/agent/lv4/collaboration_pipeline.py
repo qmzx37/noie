@@ -21,6 +21,7 @@ def _review_constraints(context: RecommendationContext, recommendation: AgentOpi
         memories=[MemoryContext(content=item.summary, relevance=item.relevance, observed_at=item.observed_at) for item in selected if item.source_type == "memory"],
         schedules=[item for index, item in enumerate(context.schedules) if f"schedule_{index}" in refs],
         relationships=[item for index, item in enumerate(context.relationships) if f"relationship_{index}" in refs],
+        goals=[item for index,item in enumerate(context.goals) if f'goal_{index}' in refs],
     )
 
 
@@ -56,7 +57,7 @@ class Lv4CollaborationPipeline:
                     constraints = root.relevant_constraints
                     recommendation_context = RecommendationContext(current_utterance=root.current_utterance,
                         reference_time=root.reference_time, state_opinion=opinions["state_opinion"],
-                        memories=constraints.memories, schedules=constraints.schedules, relationships=constraints.relationships, places=root.places, objects=root.objects)
+                        memories=constraints.memories, schedules=constraints.schedules, relationships=constraints.relationships, places=root.places, objects=root.objects,goals=constraints.goals)
                     context = recommendation_context
                 elif stage == "critic":
                     context = CriticContext(current_utterance=root.current_utterance, reference_time=root.reference_time,

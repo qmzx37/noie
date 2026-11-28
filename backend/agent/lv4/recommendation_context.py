@@ -1,4 +1,4 @@
-"""Lv4 추천용 외부 typed 입력입니다. DB row/ID/metadata와 Goal은 받지 않습니다."""
+"""Lv4의 최소 typed 입력입니다. 원시 DB row/ID/metadata는 받지 않습니다."""
 
 import re
 from collections.abc import Callable
@@ -10,6 +10,7 @@ from pydantic import AwareDatetime, Field, PrivateAttr, model_validator
 from .schemas import AgentOpinion, ContractModel, OpinionEvidence, Score, ShortText, SpecialistInput
 from .place_context import PlaceContext
 from .object_context import ObjectContext
+from .goal_context import GoalContext
 from .behavior_adapter import behavior_provenance_allowed
 from agent.relationship_temporal import implicit_subject
 
@@ -197,6 +198,7 @@ class RecommendationContext(SpecialistInput):
     relationships: list[RelationshipContext] = Field(default_factory=list, max_length=3)
     places: list[PlaceContext] = Field(default_factory=list, max_length=3)
     objects: list[ObjectContext] = Field(default_factory=list, max_length=1)
+    goals: list[GoalContext] = Field(default_factory=list, max_length=1)
 
     @model_validator(mode="after")
     def validate_state(self) -> "RecommendationContext":

@@ -64,8 +64,8 @@ class OpenAIRecommendationAdapter:
     def __call__(self, context: RecommendationContext, evidence: list[OpinionEvidence]) -> RecommendationDecision:
         """추천만 생성하고 실제 사용한 참조를 요청합니다. DB/Gateway/Executor를 호출하지 않습니다."""
         if (self._relationship_semantic and any(e.source_type == "relationship" for e in evidence)
-                and all(e.source_type in {"utterance", "relationship"} for e in evidence)
-                and context.state_opinion is None and "연락" in context.current_utterance):
+                and all(e.source_type in {"utterance", "relationship", "state", "memory"} for e in evidence)
+                and "연락" in context.current_utterance):
             return self._semantic(context, evidence)
         schema = recommendation_output_schema()
         schema["properties"]["used_evidence_refs"] = {"type": "array", "items": {"type": "string", "enum": [item.evidence_ref for item in evidence]}, "maxItems": 12}
@@ -128,6 +128,10 @@ class OpenAIRecommendationAdapter:
         payload["state_evidence_dependencies"] = [item.evidence_ref for item in evidence
             if context.state_opinion is not None and item.source_type == "state"
             and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"}]
+        if any(item.source_type=='goal' for item in evidence):
+            purpose += (' Goal evidence is an attributed past declaration, not proof of an active/uncompleted goal or progress. '
+                'Current user intent overrides it. Do not infer completion, obligation or current lifecycle. '
+                'Use only relevant exact supplied goal refs, otherwise leave them unused.')
         # 기존 purpose 지시는 그대로 둡니다. Behavior가 없는 호출에는 이 추가 지시도 없습니다.
         behavior_instruction = ""
         if behavior_context:
@@ -243,8 +247,13 @@ class OpenAIRecommendationAdapter:
 
     def _semantic(self, context, evidence):
         from .relationship_advice import SemanticEnvelope, semantic_subject, semantic_kind, semantic_protocol_instruction
+        joint=any(e.source_type in {'state','memory'} for e in evidence)
+        class JointEnvelope(SemanticEnvelope):
+            # Joint context does not authorize a free-form causal or mental-state assertion.
+            rationale: None
+        envelope_type=JointEnvelope if joint else SemanticEnvelope
         semantic_subject(context.current_utterance)
-        schema = SemanticEnvelope.model_json_schema()
+        schema = envelope_type.model_json_schema()
         refs = [e.evidence_ref for e in evidence]
         targets = [e.evidence_ref for e in evidence if e.source_type == "relationship"]
         for branch in schema["$defs"]["SemanticCandidate"]["anyOf"]:
@@ -257,7 +266,12 @@ class OpenAIRecommendationAdapter:
             "Preserve brief/low_burden/first and defer_now/review_condition. possible_contact is a future possibility, never authorization. "
             "Two choices are alternatives, not an action sequence. Unsupported compound actions require needs_input. "
             "Reference only used evidence; current user choice overrides past context. rationale is private review input, not public wording."
+            " Selected State observations and Memory are bounded context, not proof of the other person's current feelings or intent. "
+            "Keep unknown observation times; past preferences do not override current consent. "
+            "If State is supplied, reference its exact supplied source dependencies or return no recommendation. "
             + semantic_protocol_instruction())
+        if joint:
+            instruction += ' This is a joint source-only profile. rationale must be null; never return free-form causal facts. The server supplies the review explanation.'
         client = self._client
         owned = client is None
         if owned:
@@ -268,11 +282,12 @@ class OpenAIRecommendationAdapter:
                 model=os.getenv("OPENAI_AGENT_MODEL", os.getenv("OPENAI_MODEL", "gpt-6-luna")), reasoning_effort="medium",
                 input=[{"role":"system","content":instruction}, {"role":"user","content":json.dumps({
                     "current_user_utterance":context.current_utterance,"reference_time":context.reference_time.isoformat(),
-                    "recommendation_evidence":[e.model_dump(mode="json") for e in evidence]},ensure_ascii=False)}],
+                    "recommendation_evidence":[e.model_dump(mode="json") for e in evidence],
+                    "state_evidence_dependencies":[e.evidence_ref for e in evidence if e.source_type=='state']},ensure_ascii=False)}],
                 text={"format":{"type":"json_schema","name":"noie_relationship_semantic_v1","strict":True,"schema":schema}})
             if getattr(response,"status","completed") != "completed":
                 raise ValueError("semantic_response_incomplete")
-            envelope = SemanticEnvelope.model_validate(json.loads(extract_output_text(response)))
+            envelope = envelope_type.model_validate(json.loads(extract_output_text(response)))
             if any(ref not in refs for ref in envelope.used_evidence_refs) or any(c.target_ref not in targets for c in envelope.choices):
                 raise ValueError("semantic_reference_invalid")
             recommendation = None
@@ -282,7 +297,7 @@ class OpenAIRecommendationAdapter:
                     raise ValueError("semantic_duplicate_actions")
                 from agent.recommendation_schemas import RecommendationArguments
                 recommendation = RecommendationArguments(primary_action=texts[0],alternative_action=texts[1] if len(texts)==2 else None,
-                    rationale=envelope.rationale,confidence=envelope.confidence,recommendation_kind=semantic_kind(envelope.choices),reassess_after_minutes=None)
+                    rationale=envelope.rationale if not joint else '현재 사용자 선택과 검증된 보고 범위의 후보입니다.',confidence=envelope.confidence,recommendation_kind=semantic_kind(envelope.choices),reassess_after_minutes=None)
             question = {"which_person":"어느 분에게 연락할지 말씀해 주실래요?",
                 "contact_mode":"보내지 않고 초안만 준비하거나 기다리는 쪽을 원하시나요?",
                 "unsupported_operation":"현재 의사에 맞는 비강제 후보로 원래 제안을 다시 검토해볼까요?"}.get(envelope.clarification)

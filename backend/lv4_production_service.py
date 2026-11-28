@@ -46,7 +46,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         if (not current_only_request(context.current_utterance, context.reference_time)
                 or any(getattr(context.state_context, domain) is not None for domain in ("body", "emotion", "cognitive"))
                 or context.state_context.behaviors or context.places or context.objects or context._evidence_memories
-                or any(getattr(context.relevant_constraints, name) for name in ("memories", "schedules", "relationships"))
+                or any(getattr(context.relevant_constraints, name) for name in ("memories", "schedules", "relationships", "goals"))
                 or any(getattr(context, "_" + domain + "_origin") is not None for domain in ("body", "emotion", "cognitive"))):
             raise PrivateModelAccessDenied
     if type(candidate_state_evaluation) is not bool:
@@ -55,7 +55,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     present = [domain for domain in state_domains if getattr(context.state_context, domain) is not None]
     product_mode = (candidate_state_evaluation and not context._current_only and bool(present)
         and not context.state_context.behaviors and not context.places and not context.objects and not context._evidence_memories
-        and not any(getattr(context.relevant_constraints, name) for name in ("memories", "schedules", "relationships"))
+        and not any(getattr(context.relevant_constraints, name) for name in ("memories", "schedules", "relationships", "goals"))
         and all(getattr(context.state_context, domain).source_ref == domain + "_source" for domain in present))
     from agent.lv4.recommendation_context import contextual_person_question
     unresolved_reference = contextual_person_question(context.current_utterance) and not context.relevant_constraints.relationships
@@ -107,7 +107,8 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
                 relationship_origins=tuple(item._source_origin for item in relationships),
                 place_origins=tuple(item._source_origin for item in context.places),
                 object_origins=tuple(item._origin for item in context.objects),
-                schedule_origins=tuple(item._origin for item in context.relevant_constraints.schedules))
+                schedule_origins=tuple(item._origin for item in context.relevant_constraints.schedules),
+                goal_origins=tuple(item._origin for item in context.relevant_constraints.goals))
         try:
             prepared = read()
         except Exception:
@@ -118,7 +119,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         verified = {(link.domain, link.evidence_ref) for link in prepared if link.validity == "VERIFIED_SOURCE"}
         inputs_complete = all(
             (item.source_type == "utterance" and item.evidence_ref == "current")
-            or (item.source_type in {"memory", "place", "relationship", "object", "schedule"} and (item.source_type, item.evidence_ref) in verified)
+            or (item.source_type in {"memory", "place", "relationship", "object", "schedule", "goal"} and (item.source_type, item.evidence_ref) in verified)
             or (item.source_type == "state" and (state_refs.get(item.evidence_ref), item.evidence_ref) in verified)
             for item in evidence)
         if request.state_opinion is not None:
@@ -424,6 +425,9 @@ class Lv4ProductionDecision:
             value['object_question'] = self.object_question
         if self.place_suggestion is not None:
             value['place_suggestion']=self.place_suggestion
+        if self.evidence_complete and any(link.domain=='goal' and link.validity=='VERIFIED_SOURCE'
+                and link.evidence_ref=='goal_0' for link in self.evidence_links):
+            value['reported_goal']={'version':'declared-goal-context-v1','reference':'goal_0'}
         return value
 
 
@@ -535,7 +539,7 @@ def _owned_report_reply(result, checked, text):
     return " ".join(dict.fromkeys([f"{action}했다고 말씀하신 보고를 확인했어요." for action in actions] + scoped_replies))
 
 
-def _suggest_reason_supported(reason):
+def _suggest_reason_supported(reason, *, goal_bound=False):
     """기존 서버 설명의 고정 필드만 읽습니다. 자연어 완료 여부를 분류하지 않습니다."""
     if reason == "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.":
         return True
@@ -544,6 +548,8 @@ def _suggest_reason_supported(reason):
         "현재 과제 목표에 연결된 기존 후보입니다", "과거 선호보다 이번에 명시한 선택을 우선했습니다",
         "현재 사용이 허용된 선호 근거만 참고했습니다",
     }
+    if goal_bound:
+        fixed.update(f'이전에 직접 보고한 {label} 목표를 참고하되 현재 의사를 우선했습니다' for label in ('개발','공부','과제'))
     for sentence in reason.removesuffix(".").split(". "):
         if sentence in fixed or re.fullmatch(r"확인된 [0-9]+(?:\.[0-9]+)?분 시간 범위 안에 드는 후보를 골랐습니다", sentence):
             continue
@@ -572,7 +578,8 @@ def validate_suggest_arguments(arguments, *, relationship_bound=False, decision=
     if relationship_bound:
         return args
     operations = [args.primary_action] + ([args.alternative_action] if args.alternative_action else [])
-    if not all(_behavior_suggest_operation(value) for value in operations) or not _suggest_reason_supported(args.rationale):
+    goal_bound=isinstance(decision,dict) and decision.get('reported_goal')=={'version':'declared-goal-context-v1','reference':'goal_0'}
+    if not all(_behavior_suggest_operation(value) for value in operations) or not _suggest_reason_supported(args.rationale,goal_bound=goal_bound):
         raise ValueError("suggest_reply_authority_unavailable")
     return args
 
@@ -626,7 +633,7 @@ def _evidence_complete(result, checked):
         review_chunks = {f'recommendation_rationale_{i//500}':candidate.rationale[i:i+500] for i in range(0,len(candidate.rationale),500)}
         evidence = [e for e in evidence if not (e.source_type=='opinion' and review_chunks.get(e.evidence_ref)==e.summary)]
     state_refs = {link.evidence_ref for link in links if link.domain in {"body", "emotion", "cognitive"} and link.validity == "VERIFIED_SOURCE"}
-    complete = getattr(result, "_evidence_inputs_complete", False) and all(item.source_type in {"utterance", "memory", "place", "relationship", "object", "schedule"}
+    complete = getattr(result, "_evidence_inputs_complete", False) and all(item.source_type in {"utterance", "memory", "place", "relationship", "object", "schedule", "goal"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"} and item.evidence_ref in state_refs)
         for item in evidence)
     complete = complete and all(link.validity == "VERIFIED_SOURCE" for link in links)
@@ -634,7 +641,7 @@ def _evidence_complete(result, checked):
     if products:
         complete = complete and products == {link.evidence_ref for link in links if link.usage == "PRODUCT_USED"}
         complete = complete and not products.intersection(getattr(result, "_model_evidence_refs", ()))
-    return complete and len(links) == sum(item.source_type in {"memory", "place", "relationship", "object", "schedule"}
+    return complete and len(links) == sum(item.source_type in {"memory", "place", "relationship", "object", "schedule", "goal"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"}) for item in evidence)
 
 
@@ -658,7 +665,7 @@ def _reviewed_selection_reason(result, text):
         return None
     try:
         trace = json.loads("".join(r.summary for r in rec.risks if r.code == "contextual_selection"))
-        refs = set(trace["preference_refs"]) | set(trace["constraint_refs"])
+        refs = set(trace["preference_refs"]) | set(trace["constraint_refs"]) | set(trace.get('goal_refs',[]))
         if not refs <= {e.evidence_ref for e in rec.evidence}:
             return None
         parts = []
@@ -668,7 +675,8 @@ def _reviewed_selection_reason(result, text):
             parts.append(f"확인된 {available} 시간 범위 안에 드는 후보를 골랐습니다.")
         goal = {"development": "개발", "study": "공부", "assignment": "과제"}.get(trace["goal"])
         if goal:
-            parts.append(f"현재 {goal} 목표에 연결된 기존 후보입니다.")
+            parts.append(f"이전에 직접 보고한 {goal} 목표를 참고하되 현재 의사를 우선했습니다." if trace.get('goal_refs')
+                else f"현재 {goal} 목표에 연결된 기존 후보입니다.")
         labels = {"body_load": "신체 부담", "cognitive_load": "인지 부담", "low_focus": "집중 관련 제약", "emotional_load": "정서 부담"}
         loads = [labels[key] for key in trace["state"] if key in labels]
         if loads:
@@ -951,7 +959,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             bridge = _make_bridge(context.user_id, selected).build(
                 user_id=context.user_id, current_utterance=text, reference_time=reference_time, current_only=current_only,
             )
-            if any(d.source=='schedule' and d.status=='failed' for d in bridge.diagnostics):
+            if any(d.source in {'schedule','goal'} and d.status=='failed' for d in bridge.diagnostics):
                 return deferred_lv4_decision()
             body_origin = bridge.context._body_origin
             emotion_origin = bridge.context._emotion_origin
@@ -960,6 +968,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             place_sources = tuple(bridge.context.places)
             object_sources = tuple(bridge.context.objects)
             schedule_sources = tuple(bridge.context.relevant_constraints.schedules)
+            goal_sources=tuple(bridge.context.relevant_constraints.goals)
             bridge = ContextBridgeResult.model_validate(bridge.model_dump())
             pipeline_context = bridge.context
             behavior_read = []
@@ -993,6 +1002,11 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
                 item._source_origin = original._source_origin
             pipeline_context._evidence_memories = () if current_only else tuple(memories[:4])
             schedules=pipeline_context.relevant_constraints.schedules
+            goals=pipeline_context.relevant_constraints.goals
+            if len(goals)!=len(goal_sources):raise PrivateModelAccessDenied
+            for item,original in zip(goals,goal_sources):
+                if item.model_dump()!=original.model_dump():raise PrivateModelAccessDenied
+                item._origin=original._origin
             if len(schedules)!=len(schedule_sources):raise PrivateModelAccessDenied
             for item,original in zip(schedules,schedule_sources):
                 if item.model_dump()!=original.model_dump():raise PrivateModelAccessDenied

@@ -215,6 +215,12 @@ def stage_final_chat_recommendation(context, arguments, reply, source, decision,
         if not evidence_complete:raise ValueError('relationship_evidence_incomplete')
         binding['relationship_source_bound'] = True
     schedule_links=[link for link in evidence_links if link.domain=='schedule']
+    goal_links=[link for link in evidence_links if link.domain=='goal']
+    if isinstance(decision,dict) and 'reported_goal' in decision and not goal_links:raise ValueError('goal_evidence_missing')
+    if goal_links:
+        if source!='lv4' or not evidence_complete or any(link.validity!='VERIFIED_SOURCE' for link in goal_links):
+            raise ValueError('goal_evidence_incomplete')
+        binding['goal_source_bound']=True
     if schedule_links:
         from datetime import datetime,timezone
         from agent.lv4.schedule_source import require_time_window

@@ -52,7 +52,7 @@ def read_h1_material(raw):
 
 class SourceBinding(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-    domain: Literal["memory", "place", "body", "emotion", "cognitive", "relationship", "object", "schedule"]
+    domain: Literal["memory", "place", "body", "emotion", "cognitive", "relationship", "object", "schedule", "goal"]
     evidence_ref: str = Field(min_length=1, max_length=64)
     owner_id: UUID
     record_id: UUID
@@ -98,6 +98,11 @@ class RecoveryReadiness(BaseModel):
 
 
 def _source_snapshot(db, source, now, *, question=None):
+    if source.domain=='goal':
+        from agent.lv4.goal_context import read_source
+        current=read_source(db,source.owner_id,source.record_id,now,question)
+        if current.message_ids!=source.message_ids or source.evidence_ref!='goal_0':raise ValueError('goal_source_changed')
+        return current.snapshot
     if source.domain=='schedule':
         from agent.lv4.schedule_source import read_source
         current=read_source(db,source.owner_id,source.record_id,now,question)
@@ -293,6 +298,10 @@ def _validate_sealed_delivery(db, context, row, action, *, response=None, now=No
         raise ValueError('relationship_source_not_bound')
     if any(source.domain=='schedule' for source in envelope.evidence) and binding.get('schedule_source_bound') is not True:
         raise ValueError('schedule_source_not_bound')
+    if any(source.domain=='goal' for source in envelope.evidence) and binding.get('goal_source_bound') is not True:
+        raise ValueError('goal_source_not_bound')
+    if 'reported_goal' in (binding.get('decision') or {}) and not any(source.domain=='goal' for source in envelope.evidence):
+        raise ValueError('goal_source_missing')
     return envelope
 
 
@@ -390,6 +399,10 @@ def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(
             receipt.binding.get('schedule_source_bound') is not True or getattr(context,'chat_lease',None) is None
             or not evidence_complete or any(link.validity!='VERIFIED_SOURCE' for link in links if link.domain=='schedule')):
         raise ValueError('schedule_source_not_bound')
+    if any(link.domain=='goal' for link in links) and (
+            receipt.binding.get('goal_source_bound') is not True or getattr(context,'chat_lease',None) is None
+            or not evidence_complete or any(link.validity!='VERIFIED_SOURCE' for link in links if link.domain=='goal')):
+        raise ValueError('goal_source_not_bound')
     sources = tuple(SourceBinding(domain=link.domain, evidence_ref=link.evidence_ref, owner_id=link.owner_id,
         record_id=link.record_id, message_ids=link.message_ids, snapshot_sha256=digest(link.snapshot), usage=link.usage)
         for link in links if link.validity == "VERIFIED_SOURCE" and link.record_id is not None and link.message_ids)

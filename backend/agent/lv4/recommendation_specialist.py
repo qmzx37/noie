@@ -168,15 +168,17 @@ GOAL_WORDS = {"development": ("noie", "코딩", "개발", "프로그래밍"),
     "study": ("공부", "시험", "학습"), "assignment": ("과제",)}
 
 
-def _context_clauses(text: str, *, factual: bool = False) -> list[str]:
+def _context_clauses(text: str, *, factual: bool = False, nominal_subjects: tuple[str,...] = ()) -> list[str]:
     """Read bounded own current intent/constraints, not another person's or hypothetical context."""
     result = []
     own = {"나", "저", "내", "제", "오늘", "지금", "현재", "이번", "내일", "시간", "수업", "일정", "회의", "시험", "공부", "과제", "코딩", "개발", "정리", "목표",
         "오전", "아침", "저녁", "밤", "오전에", "아침에", "저녁에", "밤에", "구현", "재현"}
+    own.update(nominal_subjects)
     for raw in re.split(r"(?<=[.!?;\n])|지만|는데", text):
         raw = re.sub(r"(?<![가-힣])한\s*시간(?=\s*(?:밖에|만|동안))", "1시간", raw)
         value = re.sub(r"\s+", "", raw).lower()
-        subjects = re.findall(r"(?:^|\s)([가-힣A-Za-z0-9_]+?)(?:가|는|은|이)(?=\s)", raw)
+        subjects = [m.group(1) for m in re.finditer(r"(?:^|\s)([가-힣A-Za-z0-9_]+?)(?:가|는|은|이)(?=\s)", raw)
+            if not (m.group(0).endswith('는') and any(raw[m.end():].lstrip().startswith(n) for n in nominal_subjects))]
         past_check = re.sub(r"하기로했|결정했|선택했", "", value)
         factual_check = re.sub(r"(?<!\d)\d{1,3}(?:분|시간)밖에없(?:어요|어|다|습니다)", "가용시간", value)
         if (any(s not in own for s in subjects) or re.search(r"친구|동료|그녀|만약|가정|어제|지난|예전에|했었|했어|있었", past_check)
@@ -203,6 +205,13 @@ def contextual_candidate_order(candidates: list[str], fusion: StateFusion, conte
                 if any(re.search(re.escape(word) + r"(?:이|가|을|를)?(?:우선|목표|먼저|하고싶|진행하고싶)", target) for word in words):
                     priority.append(name)
     goal = priority[-1] if priority else next(iter(goals)) if len(goals) == 1 else None
+    reported_goals=[]
+    supplied_goal_refs={e.evidence_ref for e in evidence if e.source_type=='goal'}
+    for index,item in enumerate(context.goals):
+        if f'goal_{index}' not in supplied_goal_refs:continue
+        names={name for name,words in GOAL_WORDS.items() if any(w in item.statement.lower() for w in words)}
+        if len(names)==1 and (goal is None or goal in names):reported_goals.append((f'goal_{index}',next(iter(names))))
+    if goal is None and len({name for _,name in reported_goals})==1:goal=reported_goals[0][1]
     budgets, constraint_refs = [], []
     budget_pattern = r"(?<!\d)(\d{1,3})(분|시간)(?:밖에없(?:어요|어|다|습니다)|(?:만|밖에).{0,16}(?:할수|가능|쓸수))"
     for clause in facts:
@@ -289,6 +298,7 @@ def contextual_candidate_order(candidates: list[str], fusion: StateFusion, conte
     if budget is None:unknown.append("available_time")
     if deadline:unknown.append("deadline_time")
     trace = dict(goal=goal,budget_seconds=budget,state=list(fusion.constraints),transitions=list(fusion.reassessed_axes),
+        goal_refs=[ref for ref,name in reported_goals if name==goal],
         preference_refs=preference_refs,constraint_refs=list(dict.fromkeys(constraint_refs)),conflicts=conflicts,unknown=unknown,reasons=reasons)
     return ordered, trace
 
@@ -330,6 +340,9 @@ def state_context_requested(question: str) -> bool:
 
 
 def schedule_context_requested(question: str) -> bool:
+    # 관계 선택의 신체 상태 참고가 곧 일정 조회 요청은 아닙니다.
+    temporal=any(word in question for word in ('약속','일정','수업','회의','시간','시각')) or planned_duration_seconds(question)>0
+    if relationship_choice(question):return temporal
     return state_context_requested(question) or "약속" in question or "일정" in question
 
 
@@ -337,6 +350,11 @@ def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
     """현재 질문과 관련된 소량 입력만 사용하며 전체 자료로 fallback하지 않습니다."""
     result = [OpinionEvidence(source_type="utterance", evidence_ref="current", summary=context.current_utterance)]
     now, question = context.reference_time, context.current_utterance
+    from .goal_context import related,requested
+    for index,item in enumerate(context.goals):
+        if requested(question) and related(item.statement,question) and item.reported_at<=now:
+            result.append(OpinionEvidence(source_type='goal',evidence_ref=f'goal_{index}',summary=item.summary(),
+                observed_at=item.reported_at,interpretation=True,relevance=1.0))
     for index,item in enumerate(context.objects):
         from .object_context import named
         if named(item.label,question):

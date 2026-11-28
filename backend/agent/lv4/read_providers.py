@@ -181,10 +181,10 @@ def read_cognitive_source(db, user_id, record_id, now):
     return CognitiveOrigin(user_id, row.id, source.id, row.created_at, values, snapshot)
 
 
-def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None, relationship_origins=(), place_origins=(), object_origins=(), schedule_origins=()):
+def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None, relationship_origins=(), place_origins=(), object_origins=(), schedule_origins=(), goal_origins=()):
     """선택한 근거와 현재/보고된 Place를 원문으로 역추적합니다. 식별자는 모델에 보내지 않습니다."""
     selected = tuple(memories)[:4]
-    targets = [item for item in evidence if item.source_type in {"memory", "place", "relationship", "object", "schedule"}
+    targets = [item for item in evidence if item.source_type in {"memory", "place", "relationship", "object", "schedule", "goal"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"})]
     if not targets:
         return ()
@@ -210,7 +210,16 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
                     raise ResourceBudgetExceeded()
             for item in targets:
                 link = unknown(item)
-                if item.source_type == 'schedule':
+                if item.source_type == 'goal':
+                    from .goal_context import GoalOrigin,GoalContext,read_source
+                    origin=next((o for o in goal_origins if isinstance(o,GoalOrigin)),None)
+                    if origin is None or origin.owner_id!=user_id or item.evidence_ref!='goal_0':raise PermissionError('goal_origin_missing')
+                    current=read_source(db,user_id,origin.record_id,reference_time,question)
+                    if current!=origin or item.summary!=GoalContext(statement=current.statement,reported_at=current.reported_at).summary():
+                        raise PermissionError('goal_source_changed')
+                    account([db.get(Message,ident) for ident in current.message_ids])
+                    link=EvidenceReadLink('goal',item.evidence_ref,user_id,current.record_id,current.message_ids,'VERIFIED_SOURCE',snapshot=current.snapshot)
+                elif item.source_type == 'schedule':
                     from .schedule_source import ScheduleOrigin,read_sources
                     origin={o.evidence_ref:o for o in schedule_origins if isinstance(o,ScheduleOrigin)}.get(item.evidence_ref)
                     if origin is None or origin.owner_id!=user_id:raise PermissionError('schedule_origin_missing')
@@ -398,6 +407,7 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
     if not callable(session_factory):
         raise TypeError("명시적 session_factory가 필요합니다.")
     from .object_context import provider as object_provider
+    from .goal_context import provider as goal_provider
 
     def nearby_schedules(db, user_id, limit, reference_time):
         """기존 활성 데이터 조회식을 재사용하고 오래된 일정이 후보 한도를 차지하지 않게 합니다."""
@@ -521,6 +531,7 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
         record_model={"emotion": EmotionEvent, "body": BodyStateEvent, "cognitive": CognitiveStateEvent}[name]) for name, service in (
         ("emotion", list_emotion_events), ("body", list_body_state_events), ("cognitive", list_cognitive_state_events))}
     return ContextProviders(memory=memory_provider, **states,
+        goal=goal_provider(session_factory),
         object=object_provider(session_factory),
         schedule=provider(nearby_schedules, {"title": "title", "start_at": "start_at", "end_at": "end_at"}, schedule=True),
         relationship=provider(list_relationship_events, {"person_label": "person_label", "identity_kind": "identity_kind", "relationship_statement": "relationship_statement", "record_kind": "record_kind", "temporal_scope": "temporal_scope", "confidence": "confidence"}, record_model=RelationshipEvent),

@@ -2,7 +2,7 @@
 
 from pydantic import AwareDatetime, Field, model_validator
 
-from .recommendation_context import MemoryContext, RelationshipContext, ScheduleContext
+from .recommendation_context import MemoryContext, RelationshipContext, ScheduleContext, GoalContext
 from .schemas import AgentOpinion, ContractModel, OpinionEvidence, SpecialistInput
 
 
@@ -12,6 +12,7 @@ class CriticConstraints(ContractModel):
     memories: list[MemoryContext] = Field(default_factory=list, max_length=4)
     schedules: list[ScheduleContext] = Field(default_factory=list, max_length=3)
     relationships: list[RelationshipContext] = Field(default_factory=list, max_length=3)
+    goals: list[GoalContext] = Field(default_factory=list, max_length=1)
 
 
 class CriticContext(SpecialistInput):

@@ -214,7 +214,7 @@ class CriticSpecialist(SpecialistAgent):
             proposed = [item.summary for item in choices]
             if request.reference_time is not None:
                 selection_context = RecommendationContext(current_utterance=request.current_utterance, reference_time=request.reference_time,
-                    memories=request.relevant_constraints.memories, schedules=request.relevant_constraints.schedules)
+                    memories=request.relevant_constraints.memories, schedules=request.relevant_constraints.schedules,goals=request.relevant_constraints.goals)
                 ordered, _ = contextual_candidate_order(proposed, fusion, selection_context, prepare_evidence(selection_context))
                 if proposed and ordered != tuple(proposed):
                     concern("opinion_conflict", "현재 목표·시간·선호·상태 제약과 후보 선택이 충돌합니다.", [user, quoted, *state_sources])

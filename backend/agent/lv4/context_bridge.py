@@ -37,12 +37,13 @@ class ContextProviders:
     relationship: Provider | None = None
     place: Provider | None = None
     object: Provider | None = None
+    goal: Provider | None = None
 
 
 class ProviderDiagnostic(ContractModel):
     """빈 결과/제외/미설정/실패를 구분하고 내부 예외와 ID를 노출하지 않습니다."""
 
-    source: Literal["memory", "emotion", "body", "cognitive", "schedule", "relationship", "place", "object"]
+    source: Literal["memory", "emotion", "body", "cognitive", "schedule", "relationship", "place", "object", "goal"]
     status: Literal["loaded", "empty", "filtered", "failed", "not_configured", "skipped"]
     count: int = Field(ge=0, le=4)
 
@@ -51,7 +52,7 @@ class ContextBridgeResult(ContractModel):
     """provider 장애는 partial로 추적하고 context만 기존 pipeline에 전달할 수 있습니다."""
 
     context: Lv4CollaborationContext
-    diagnostics: list[ProviderDiagnostic] = Field(min_length=8, max_length=8)
+    diagnostics: list[ProviderDiagnostic] = Field(min_length=8, max_length=9)
     bridge_status: Literal["COMPLETE", "PARTIAL"]
 
 
@@ -74,13 +75,15 @@ class Lv4ContextBridge:
         if type(current_only) is not bool or (current_only and not current_only_request(question, now)):
             raise ValueError("current_only_request_not_independent")
         values, diagnostics = {}, []
-        for source in SOURCES:
+        for source in SOURCES + (('goal',) if self._providers.goal is not None else ()):
             provider = getattr(self._providers, source)
             unrelated_relationship = source == "relationship" and not relationship_context_requested(question)
             unrelated_state = source in {"emotion", "body", "cognitive"} and not state_context_requested(question)
             unrelated_schedule = source == "schedule" and not schedule_context_requested(question)
             unrelated_object = source == "object" and not requested_facets(question)
-            if current_only or unrelated_relationship or unrelated_state or unrelated_schedule or unrelated_object or (not recommendation_needed(question) and source != 'object' and not (source == "relationship" and relationship_history_question(question))) or (source == "place" and not place_question(question)):
+            from .goal_context import requested as goal_requested
+            unrelated_goal = source == 'goal' and not goal_requested(question)
+            if current_only or unrelated_goal or unrelated_relationship or unrelated_state or unrelated_schedule or unrelated_object or (not recommendation_needed(question) and source != 'object' and not (source == "relationship" and relationship_history_question(question))) or (source == "place" and not place_question(question)):
                 status, selected = "skipped", []
             elif provider is None:
                 status, selected = "not_configured", []
@@ -105,7 +108,7 @@ class Lv4ContextBridge:
             diagnostics.append(ProviderDiagnostic(source=source, status=status, count=len(selected)))
         state = StateContext(as_of=now, max_age_seconds=7200, **{name: values[name][0] if values[name] else None for name in ("emotion", "body", "cognitive")})
         context = Lv4CollaborationContext(current_utterance=question, reference_time=now, state_context=state,
-            relevant_constraints=CriticConstraints(memories=values["memory"], schedules=values["schedule"], relationships=values["relationship"]), places=values["place"], objects=values['object'])
+            relevant_constraints=CriticConstraints(memories=values["memory"], schedules=values["schedule"], relationships=values["relationship"],goals=values.get('goal',[])), places=values["place"], objects=values['object'])
         context._current_only = current_only
         if state.body is not None and state.body.source_ref == "body_source":
             context._body_origin = state.body._body_origin
@@ -118,6 +121,17 @@ class Lv4ContextBridge:
     @staticmethod
     def _project(source: str, rows: list[Mapping], question: str, now: datetime) -> list:
         """기존 schema/관련성 helper를 재사용하고 ID/metadata는 허용 필드에 포함하지 않습니다."""
+        if source == 'goal':
+            from .goal_context import GoalContext,GoalOrigin,related
+            values=[]
+            for row in rows[:1]:
+                origin=row.get('_goal_origin')
+                item=GoalContext(statement=row['statement'],reported_at=row['reported_at'])
+                if not isinstance(origin,GoalOrigin) or item.statement!=origin.statement or item.reported_at!=origin.reported_at:
+                    raise PermissionError('goal_projection_changed')
+                if not related(item.statement,question) or item.reported_at>now:continue
+                item._origin=origin;values.append(item)
+            return values
         if source == 'object':
             items=[]
             for row in rows[:1]:

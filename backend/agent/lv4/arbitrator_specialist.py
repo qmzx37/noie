@@ -167,7 +167,7 @@ class ArbitratorSpecialist(SpecialistAgent):
             return finish("기존 행동 후보를 지지할 근거를 확인해볼까요?", "NEEDS_INPUT", True)
 
         # 배제한 unsupported/과거 단정 근거는 최종 evidence로 가져오지 않습니다.
-        sources = [item for item in rec.evidence if item.source_type in {"schedule", "memory", "relationship", "place"} and (item.relevance is None or item.relevance >= 0.55) and (request.reference_time is None or item.observed_at is None or item.observed_at <= request.reference_time)]
+        sources = [item for item in rec.evidence if item.source_type in {"schedule", "memory", "relationship", "place", "goal"} and (item.relevance is None or item.relevance >= 0.55) and (request.reference_time is None or item.observed_at is None or item.observed_at <= request.reference_time)]
         use(rec, sources)
         # 이유의 약한 우려는 후보 veto가 아닙니다. unsupported 이유는 최종 근거에 복제하지 않습니다.
         caution = "관찰된 사건만으로 현재 관계나 갈등 상태를 확정하지 않습니다. " if "unsupported_relationship_rationale" in review_codes else "과거 관찰만으로 현재 관계나 갈등 상태를 확정하지 않습니다. " if "relationship_explanation_caution" in review_codes else ""
