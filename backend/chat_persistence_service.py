@@ -263,6 +263,8 @@ def _verify_daily_cached_response(db,record,*,_verify_receipt=False):
     from agent.place_question_binding import require_marker
     try:
         require_marker(source_metadata,metadata)
+        from agent.object_question_binding import require_marker as require_object_question
+        require_object_question(source_metadata,metadata)
     except ValueError:
         raise RequestIdConflictError from None
     authority=metadata.get(SIDECAR_KEY) if isinstance(metadata,dict) else None
@@ -525,6 +527,10 @@ def complete_chat_request(
                 if isinstance(recommendation_decision,dict) and recommendation_decision.get('place_question') is not None:
                     db.flush()
                 bind_question(db,context,assistant,response,recommendation_decision)
+                from agent.object_question_binding import bind_question as bind_object_question
+                bind_object_question(db,context,assistant,response,recommendation_decision)
+                if object_grounding and isinstance(recommendation_decision,dict) and recommendation_decision.get('object_question') is not None:
+                    db.flush()  # Preserve the question stamp before grounding refreshes the source row.
                 if object_grounding:
                     from agent.lv4.object_context import bind
                     bind(db,context,content,object_grounding)
@@ -614,6 +620,10 @@ def complete_chat_request(
             if isinstance(recommendation_decision,dict) and recommendation_decision.get('place_question') is not None:
                 db.flush()
             bind_question(db,context,assistant_message,response,recommendation_decision)
+            from agent.object_question_binding import bind_question as bind_object_question
+            bind_object_question(db,context,assistant_message,response,recommendation_decision)
+            if object_grounding and isinstance(recommendation_decision,dict) and recommendation_decision.get('object_question') is not None:
+                db.flush()  # Same transaction; no partial completion is published.
             if object_grounding:
                 from agent.lv4.object_context import bind
                 bind(db,context,content,object_grounding)

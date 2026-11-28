@@ -62,6 +62,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     adapter = None if unresolved_reference else OpenAIRecommendationAdapter()
     candidates, diagnostics, semantic_choices, future_choices = [], [], [], []
     place_choices = []
+    object_choices = []
     place_suggestions = []
     links = ()
     final_check = None
@@ -116,7 +117,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         verified = {(link.domain, link.evidence_ref) for link in prepared if link.validity == "VERIFIED_SOURCE"}
         inputs_complete = all(
             (item.source_type == "utterance" and item.evidence_ref == "current")
-            or (item.source_type in {"memory", "place", "relationship"} and (item.source_type, item.evidence_ref) in verified)
+            or (item.source_type in {"memory", "place", "relationship", "object"} and (item.source_type, item.evidence_ref) in verified)
             or (item.source_type == "state" and (state_refs.get(item.evidence_ref), item.evidence_ref) in verified)
             for item in evidence)
         if request.state_opinion is not None:
@@ -160,6 +161,14 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
                 raise PrivateModelAccessDenied
             reply = choice.render(context.current_utterance,{e.evidence_ref:e.summary for e in evidence})
             place_choices.append((choice,reply))
+        if result.object_question is not None:
+            choice=result.object_question
+            if (set(model_refs)!={'current',*choice.refs()} or any(e.source_type not in {'utterance','object'} for e in evidence)
+                    or not any(link.domain=='object' and link.evidence_ref==choice.object_ref and link.validity=='VERIFIED_SOURCE' for link in prepared)):
+                raise PrivateModelAccessDenied
+            reply=choice.render(context.current_utterance,{e.evidence_ref:e.summary for e in evidence},
+                {f'object_{i}':item.label for i,item in enumerate(context.objects)})
+            object_choices.append((choice,reply))
         if result.place_suggestion is not None:
             from agent.place_suggestion import select_material
             from agent.chat_recommendation_binding import SourceBinding,digest as source_digest
@@ -297,6 +306,20 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         from agent.place_question_binding import make_receipt
         return reply, make_receipt(choice,links,context.current_utterance,reply)
     result._place_question_check = place_question_check
+    def object_question_check(checked):
+        if not object_choices:return None
+        choice,reply=object_choices[-1]
+        if (_decision_fingerprint(checked,context.current_utterance)!=expected_review or final_check is None
+                or not _evidence_complete(result,checked) or result._relationship_inputs
+                or checked.recommendation_opinion.result_status!='NEEDS_INPUT'
+                or checked.arbitrator_opinion.result_status!='NEEDS_INPUT' or checked.arbitrator_opinion.conclusion!=reply
+                or checked.recommendation_opinion.conclusion!=reply or checked.arbitrator_opinion.suggested_actions
+                or checked.critic_opinion is None or any(r.code!='upstream_needs_input' for r in checked.critic_opinion.risks)):
+            raise PrivateModelAccessDenied
+        final_check()
+        from agent.object_question_binding import make_receipt
+        return reply,make_receipt(choice,links,context.current_utterance,reply)
+    result._object_question_check=object_question_check
     def place_suggestion_check(checked):
         if not place_suggestions:return None
         material=place_suggestions[-1];args=material.arguments()
@@ -379,6 +402,7 @@ class Lv4ProductionDecision:
     semantic_selection: dict | None = field(default=None,repr=False)
     future_work: dict | None = field(default=None, repr=False)
     place_question: dict | None = field(default=None, repr=False)
+    object_question: dict | None = field(default=None, repr=False)
     place_suggestion: dict | None = field(default=None, repr=False)
 
     def audit(self):
@@ -395,6 +419,8 @@ class Lv4ProductionDecision:
             value['future_work'] = self.future_work
         if self.place_question is not None:
             value['place_question'] = self.place_question
+        if self.object_question is not None:
+            value['object_question'] = self.object_question
         if self.place_suggestion is not None:
             value['place_suggestion']=self.place_suggestion
         return value
@@ -599,7 +625,7 @@ def _evidence_complete(result, checked):
         review_chunks = {f'recommendation_rationale_{i//500}':candidate.rationale[i:i+500] for i in range(0,len(candidate.rationale),500)}
         evidence = [e for e in evidence if not (e.source_type=='opinion' and review_chunks.get(e.evidence_ref)==e.summary)]
     state_refs = {link.evidence_ref for link in links if link.domain in {"body", "emotion", "cognitive"} and link.validity == "VERIFIED_SOURCE"}
-    complete = getattr(result, "_evidence_inputs_complete", False) and all(item.source_type in {"utterance", "memory", "place", "relationship"}
+    complete = getattr(result, "_evidence_inputs_complete", False) and all(item.source_type in {"utterance", "memory", "place", "relationship", "object"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"} and item.evidence_ref in state_refs)
         for item in evidence)
     complete = complete and all(link.validity == "VERIFIED_SOURCE" for link in links)
@@ -607,7 +633,7 @@ def _evidence_complete(result, checked):
     if products:
         complete = complete and products == {link.evidence_ref for link in links if link.usage == "PRODUCT_USED"}
         complete = complete and not products.intersection(getattr(result, "_model_evidence_refs", ()))
-    return complete and len(links) == sum(item.source_type in {"memory", "place", "relationship"}
+    return complete and len(links) == sum(item.source_type in {"memory", "place", "relationship", "object"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"}) for item in evidence)
 
 
@@ -748,6 +774,10 @@ def project_lv4_decision(result, text):
     if opinion.result_status in {"NEEDS_INPUT", "NO_RECOMMENDATION"}:
         if opinion.suggested_actions or (opinion.result_status == "NO_RECOMMENDATION" and opinion.needs_user_input):
             return deferred_lv4_decision()
+        object_check=getattr(result,'_object_question_check',None)
+        object_reply=object_check(checked) if callable(object_check) else None
+        if object_reply is not None:
+            return Lv4ProductionDecision('NEEDS_INPUT',object_reply[0],object_question=object_reply[1])
         place_check = getattr(result,'_place_question_check',None)
         place_reply = place_check(checked) if callable(place_check) else None
         if place_reply is not None:

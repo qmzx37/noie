@@ -133,6 +133,8 @@ def verify_completed_sealed_chat(db, context, assistant, response, *, _daily_epo
     reject_superseded_response(db,context.user_id,context.user_message_id)
     from agent.place_question_binding import verify_question
     verify_question(db,context,assistant,response)
+    from agent.object_question_binding import verify_question as verify_object_question
+    verify_object_question(db,context,assistant,response)
     from agent.place_dialogue import verify_dialogue
     verify_dialogue(db,context,assistant,response)
     from agent.object_dialogue import verify as verify_object_dialogue
@@ -357,6 +359,8 @@ def read_source_display(db: Session, user_id: UUID, conversation_id: UUID, messa
             validate_semantic_audit(decision)
             from agent.place_question_binding import require_marker
             require_marker(owned.metadata_,assistant.metadata_)
+            from agent.object_question_binding import require_marker as require_object_question
+            require_object_question(owned.metadata_,assistant.metadata_)
             if role == 'proposal':
                 get_recommendation(db, ids[0], user_id)
             else:
