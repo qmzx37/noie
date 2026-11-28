@@ -214,6 +214,8 @@ def contextual_candidate_order(candidates: list[str], fusion: StateFusion, conte
         ref = f"schedule_{index}"
         if ref in supplied and item.start_at > context.reference_time:
             budgets.append(int((item.start_at-context.reference_time).total_seconds()));constraint_refs.append(ref)
+        elif ref in supplied and item.start_at<=context.reference_time and item.end_at is not None and item.end_at>=context.reference_time:
+            budgets.append(0);constraint_refs.append(ref)
     budget = min(budgets) if budgets else None
     ample = any(re.search(r"시간(?:이|은)?(?:넉넉|충분)", c) for c in facts)
     deadline = any(re.search(r"(?:오늘|내일)(?:까지|안에)?.*(?:제출|마감)|(?:제출|마감).*내일", c) for c in facts)

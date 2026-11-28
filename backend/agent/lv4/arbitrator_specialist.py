@@ -6,6 +6,7 @@ from .arbitrator_context import ArbitratorContext
 from .schemas import AgentOpinion, OpinionEvidence, OpinionRisk, SpecialistInput, SuggestedAction
 from .specialist import SpecialistAgent
 from .recommendation_specialist import unnecessary_relationship_question
+from .state_specialist import state_review_issues, explicit_state_claim_issues
 
 
 def _settled_intent(text: str) -> bool:
@@ -137,11 +138,14 @@ class ArbitratorSpecialist(SpecialistAgent):
                 continue
             summary = candidate.summary
             if unsupported:
-                # 지적된 인과절만 제거합니다. 분리할 수 없으면 의미를 새로 추측해 쓰지 않습니다.
-                separated = re.split(r"(?:하니|이니|해서|때문에)[,\s]+", summary, maxsplit=1)
-                if len(separated) != 2 or not separated[1].strip():
-                    continue
-                summary = separated[1].strip()
+                def unsupported_claim(value):
+                    return (explicit_state_claim_issues(value,request.current_utterance,state)[0]
+                        or 'unsupported' in state_review_issues(value,request.current_utterance,state,reference_time=request.reference_time))
+                # 한 후보의 오류를 다른 독립 후보에 적용하지 않습니다.
+                if unsupported_claim(summary):
+                    separated = re.split(r"(?:하니|이니|해서|때문에)[,\s]+", summary, maxsplit=1)
+                    if len(separated)!=2 or not separated[1].strip() or unsupported_claim(separated[1]):continue
+                    summary=separated[1].strip()
             if adjust_time:
                 # 고정 분/시간이나 새 행동을 발명하지 않고 기존 행동의 시간 범위만 완화합니다.
                 summary = re.sub(r"\d+\s*(?:시간|분)(?:\s*더)?", "", summary).strip()

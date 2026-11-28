@@ -24,6 +24,37 @@ LABELS = {
 }
 
 
+def review_state_axes(opinion):
+    """기존 Critic의 명시적 축 읽기를 후보별 검토에서도 재사용합니다."""
+    result={}
+    if opinion is not None:
+        for item in opinion.evidence:
+            if item.source_type!='state' or '현재 상태 종합에서 제외' in item.summary:continue
+            for axis,value in re.findall(r'\b(fatigue|energy|physical_tension|focus|motivation|D)=(0(?:\.\d+)?|1(?:\.0+)?)(?=,|;|\s|$)',item.summary):
+                number=float(value)
+                if axis not in result:result[axis]=number
+                elif result[axis]!=number:result[axis]=None
+    return result
+
+
+def explicit_state_claim_issues(text,current_utterance,state):
+    """기존 Critic의 동일한 bounded claim 계약입니다. 새 축/표현을 추출하지 않습니다."""
+    claims=(
+        ('fatigue',r'몸이피곤|몸이피로|피곤하니|피로하니',r'피곤|피로'),
+        ('energy',r'에너지가높|몸상태가좋|활력이높',r'에너지가높|몸상태가좋|활력이높'),
+        ('physical_tension',r'신체긴장이높|몸이긴장',r'몸이긴장|신체긴장'),
+        ('D',r'우울하니|우울한상태',r'우울'),
+        ('motivation',r'의욕이낮|동기가낮',r'의욕이낮|동기가낮'))
+    axes=review_state_axes(state);compact=re.sub(r'\s+','',text);current=re.sub(r'\s+','',current_utterance)
+    missing=[];contradictions=[]
+    for axis,claim,support in claims:
+        if not re.search(claim,compact) or re.search(support,current):continue
+        value=axes.get(axis)
+        if value is None:missing.append(axis)
+        elif (axis=='motivation' and value>=.7) or (axis!='motivation' and value<.4):contradictions.append(axis)
+    return missing,contradictions
+
+
 def state_claim_issues(text: str, current_utterance: str, state: AgentOpinion | None) -> set[str]:
     """Review bounded explicit claims, never extract new scores or rewrite recorded observations."""
     patterns = (
@@ -120,7 +151,8 @@ def _temporal_reports(text: str, *, source: bool = True):
     )
     past = r"어제|그제|지난(?:주|달|해)|예전에|과거에|아까|조금전|\d+(?:일|주|시간|분)전"
     own = {"나", "저", "내", "제", "오늘", "지금", "현재", "요즘", "이제", "어제", "그제", "지난주", "지난달", "아까", "몸", "마음", "머리", "피로", "집중", "집중력", "상태"}
-    for raw in re.split(r"(?<=[.!?;\n])|지만|는데", text):
+    # 형용사 연결어미의 보고절은 뒤에 붙은 선택 질문과 별도로 검토합니다.
+    for raw in re.split(r"(?<=[.!?;\n])|지만|는데|(?<=한)데(?=\s)", text):
         compact = re.sub(r"\s+", "", raw)
         if not compact or re.search(r"만약|가정|라고들었|다고들었", compact) or (source and re.search(r"[?？]", compact)):
             continue

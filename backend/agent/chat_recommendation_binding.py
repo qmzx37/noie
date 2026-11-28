@@ -19,6 +19,7 @@ from models.recommendation import Recommendation
 from models.user import User
 from resource_budget import (MAX_RESPONSE_BYTES, MAX_HISTORY_CONTEXT_BYTES, MAX_MODEL_INPUT_BYTES,
     MAX_EVIDENCE_READ_ITEMS, MAX_READ_CONTENT_CHARS)
+from agent.place_read_scope import read_scope
 
 KEY = "chat_recovery"
 LEGACY_BINDING_VERSION = "chat-recovery-v1"
@@ -51,7 +52,7 @@ def read_h1_material(raw):
 
 class SourceBinding(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
-    domain: Literal["memory", "place", "body", "emotion", "cognitive", "relationship", "object"]
+    domain: Literal["memory", "place", "body", "emotion", "cognitive", "relationship", "object", "schedule"]
     evidence_ref: str = Field(min_length=1, max_length=64)
     owner_id: UUID
     record_id: UUID
@@ -97,6 +98,12 @@ class RecoveryReadiness(BaseModel):
 
 
 def _source_snapshot(db, source, now, *, question=None):
+    if source.domain=='schedule':
+        from agent.lv4.schedule_source import read_source
+        current=read_source(db,source.owner_id,source.record_id,now,question)
+        if current.evidence_ref!=source.evidence_ref or current.message_ids!=source.message_ids:
+            raise ValueError('schedule_source_changed')
+        return current.snapshot
     if source.domain=='object':
         if source.evidence_ref=='object_0':
             from agent.lv4.object_context import read
@@ -284,6 +291,8 @@ def _validate_sealed_delivery(db, context, row, action, *, response=None, now=No
         raise ValueError("semantic_binding_invalid")
     if any(source.domain=='relationship' for source in envelope.evidence) and binding.get('relationship_source_bound') is not True:
         raise ValueError('relationship_source_not_bound')
+    if any(source.domain=='schedule' for source in envelope.evidence) and binding.get('schedule_source_bound') is not True:
+        raise ValueError('schedule_source_not_bound')
     return envelope
 
 
@@ -299,10 +308,19 @@ def validate_recovery_binding(db, context, row, action, *, response=None, now=No
         validate_sidecar(db, context.user_id, authority, request_id=context.request_id,
             response_hash=envelope.response_sha256)
     verify_usage(db)
-    for source in envelope.evidence:
-        original = db.get(Message,context.user_message_id,populate_existing=True)
-        if digest(_source_snapshot(db, source, now,question=original.content)) != source.snapshot_sha256:
-            raise ValueError("source_invalid")
+    schedule_snapshots=[]
+    from contextlib import nullcontext
+    with read_scope(db) if any(s.domain=='schedule' for s in envelope.evidence) else nullcontext():
+        for source in envelope.evidence:
+            original = db.get(Message,context.user_message_id,populate_existing=True)
+            snapshot=_source_snapshot(db, source, now,question=original.content)
+            if digest(snapshot) != source.snapshot_sha256:
+                raise ValueError("source_invalid")
+            if source.domain=='schedule':schedule_snapshots.append(snapshot)
+    if schedule_snapshots:
+        from agent.recommendation_schemas import RecommendationArguments
+        from agent.lv4.schedule_source import require_time_window
+        require_time_window(schedule_snapshots,RecommendationArguments.model_validate(action.arguments),now)
     return envelope
 
 
@@ -368,6 +386,10 @@ def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(
             or any(link.validity != "VERIFIED_SOURCE" or link.usage not in {"MODEL_REPORTED_USED", "PRODUCT_USED"}
                 for link in links if link.domain == "cognitive")):
         raise ValueError("cognitive_source_not_bound")
+    if any(link.domain=='schedule' for link in links) and (
+            receipt.binding.get('schedule_source_bound') is not True or getattr(context,'chat_lease',None) is None
+            or not evidence_complete or any(link.validity!='VERIFIED_SOURCE' for link in links if link.domain=='schedule')):
+        raise ValueError('schedule_source_not_bound')
     sources = tuple(SourceBinding(domain=link.domain, evidence_ref=link.evidence_ref, owner_id=link.owner_id,
         record_id=link.record_id, message_ids=link.message_ids, snapshot_sha256=digest(link.snapshot), usage=link.usage)
         for link in links if link.validity == "VERIFIED_SOURCE" and link.record_id is not None and link.message_ids)

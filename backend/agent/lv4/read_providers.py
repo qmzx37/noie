@@ -181,10 +181,10 @@ def read_cognitive_source(db, user_id, record_id, now):
     return CognitiveOrigin(user_id, row.id, source.id, row.created_at, values, snapshot)
 
 
-def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None, relationship_origins=(), place_origins=(), object_origins=()):
+def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None, relationship_origins=(), place_origins=(), object_origins=(), schedule_origins=()):
     """선택한 근거와 현재/보고된 Place를 원문으로 역추적합니다. 식별자는 모델에 보내지 않습니다."""
     selected = tuple(memories)[:4]
-    targets = [item for item in evidence if item.source_type in {"memory", "place", "relationship", "object"}
+    targets = [item for item in evidence if item.source_type in {"memory", "place", "relationship", "object", "schedule"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"})]
     if not targets:
         return ()
@@ -203,13 +203,24 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
                 raise PermissionError("evidence_owner_unavailable")
             result, held = [], pending_memory_correction_ids(db, user_id)
             proof_sources = {}
+            fresh_schedules=None
             def account(rows):
                 proof_sources.update((row.id, len(row.content)) for row in rows)
                 if len(proof_sources) > MAX_EVIDENCE_READ_ITEMS or sum(proof_sources.values()) > MAX_READ_CONTENT_CHARS:
                     raise ResourceBudgetExceeded()
             for item in targets:
                 link = unknown(item)
-                if item.source_type == 'object':
+                if item.source_type == 'schedule':
+                    from .schedule_source import ScheduleOrigin,read_sources
+                    origin={o.evidence_ref:o for o in schedule_origins if isinstance(o,ScheduleOrigin)}.get(item.evidence_ref)
+                    if origin is None or origin.owner_id!=user_id:raise PermissionError('schedule_origin_missing')
+                    if fresh_schedules is None:fresh_schedules=read_sources(db,user_id,reference_time,question)
+                    current=next((o for o in fresh_schedules if o.evidence_ref==item.evidence_ref),None)
+                    if current!=origin or item.summary!=current.summary():raise PermissionError('schedule_source_changed')
+                    account([db.get(Message,ident) for ident in current.message_ids])
+                    link=EvidenceReadLink('schedule',item.evidence_ref,user_id,current.record_id,current.message_ids,
+                        'VERIFIED_SOURCE',snapshot=current.snapshot)
+                elif item.source_type == 'object':
                     from .object_context import revalidate
                     origins={f'object_{i}':o for i,o in enumerate(object_origins)}
                     origin=origins.get(item.evidence_ref)
@@ -408,6 +419,9 @@ def make_read_providers(*, session_factory, memory_provider=None) -> ContextProv
                 if place:
                     from agent.place_experience_service import report_rows
                     return report_rows(db, user_id, reference_time, question)
+                elif schedule:
+                    from .schedule_source import provider_rows
+                    return provider_rows(db,user_id,reference_time,question)
                 elif record_model is not None:
                     from memory_use_policy_service import authorized_canonical_records
                     rows = service(db, user_id, 25, use_purpose="RECOMMENDATION", reference_time=reference_time)

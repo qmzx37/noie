@@ -11,7 +11,7 @@ from .place_context import PlaceContext, related_place
 from .recommendation_specialist import planned_duration_seconds, required_choice_question, unnecessary_relationship_question, contextual_candidate_order, prepare_evidence
 from .recommendation_context import RecommendationContext, related_relationship, explicit_choice_labels, relationship_choice, relationship_evidence_summary
 from .schedule_ordering import ordering_issues, temporal_verdict
-from .state_specialist import state_review_issues, fuse_state
+from .state_specialist import state_review_issues, fuse_state, review_state_axes, explicit_state_claim_issues
 
 
 def _asserts_certainty(text: str) -> bool:
@@ -126,19 +126,7 @@ def _ungrounded_current_relationship(text: str, current_utterance: str) -> bool:
 
 def _state_axes(opinion: AgentOpinion | None) -> dict[str, float | None]:
     """State v0.1의 명시적 axis=value만 읽습니다. 설명 문장에서 점수를 새로 추정하지 않습니다."""
-    result = {}
-    if opinion is not None:
-        for item in opinion.evidence:
-            if item.source_type != "state" or "현재 상태 종합에서 제외" in item.summary:
-                continue
-            for axis, value in re.findall(r"\b(fatigue|energy|physical_tension|focus|motivation|D)=(0(?:\.\d+)?|1(?:\.0+)?)(?=,|;|\s|$)", item.summary):
-                # 상충하는 같은 축을 임의 평균하지 않습니다. 해당 축은 근거로 사용하지 않습니다.
-                number = float(value)
-                if axis not in result:
-                    result[axis] = number
-                elif result[axis] != number:
-                    result[axis] = None
-    return result
+    return review_state_axes(opinion)
 
 
 class CriticSpecialist(SpecialistAgent):
@@ -317,23 +305,7 @@ class CriticSpecialist(SpecialistAgent):
             if memory_sources and re.search(r"항상|반드시|과거.*때문|기억.*때문|예전에.*못|지난번.*실패", text):
                 concern("memory_overapplication", "과거 Memory를 현재 선택의 절대 규칙으로 적용한 표현입니다.", [quoted, memory_sources[0]], "과거 근거를 참고 수준으로 낮춰 검토")
             # 대표적 직접 단정만 검사합니다. 조건부 제안과 독립 축의 동시 존재는 모순으로 보지 않습니다.
-            claims = (
-                ("fatigue", r"몸이피곤|몸이피로|피곤하니|피로하니", r"피곤|피로"),
-                ("energy", r"에너지가높|몸상태가좋|활력이높", r"에너지가높|몸상태가좋|활력이높"),
-                ("physical_tension", r"신체긴장이높|몸이긴장", r"몸이긴장|신체긴장"),
-                ("D", r"우울하니|우울한상태", r"우울"),
-                ("motivation", r"의욕이낮|동기가낮", r"의욕이낮|동기가낮"),
-            )
-            missing_claims, contradictions = [], []
-            current = re.sub(r"\s+", "", request.current_utterance)
-            for axis, claim, current_support in claims:
-                if not re.search(claim, compact) or re.search(current_support, current):
-                    continue
-                value = axes.get(axis)
-                if value is None:
-                    missing_claims.append(axis)
-                elif (axis == "motivation" and value >= 0.7) or (axis != "motivation" and value < 0.4):
-                    contradictions.append(axis)
+            missing_claims, contradictions = explicit_state_claim_issues(text,request.current_utterance,state)
             state_sources = [item for item in state.evidence if item.source_type == "state"][:3] if state else []
             if missing_claims:
                 concern("unsupported_inference", "해당 domain 관찰 없이 상태를 단정한 축: " + ", ".join(missing_claims), [quoted, *state_sources], "unknown을 보존하고 근거 범위로 결론을 제한하도록 검토")

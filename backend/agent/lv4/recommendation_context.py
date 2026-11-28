@@ -30,6 +30,7 @@ class ScheduleContext(ContractModel):
     start_at: AwareDatetime
     end_at: AwareDatetime | None = None
     relevance: Score
+    _origin: object = PrivateAttr(default=None)
 
     @model_validator(mode="after")
     def validate_time(self) -> "ScheduleContext":

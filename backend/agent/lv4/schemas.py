@@ -15,7 +15,7 @@ Score = Annotated[float, Field(strict=True, ge=0.0, le=1.0, allow_inf_nan=False)
 class EvidenceReadLink:
     """서버 내부 역추적 결과입니다. 원문 연결은 주체나 의미의 검증이 아닙니다."""
 
-    domain: Literal["memory", "place", "body", "emotion", "cognitive", "relationship", "object"]
+    domain: Literal["memory", "place", "body", "emotion", "cognitive", "relationship", "object", "schedule"]
     evidence_ref: str
     owner_id: UUID | None = field(repr=False)
     record_id: UUID | None = field(default=None, repr=False)

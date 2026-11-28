@@ -214,6 +214,14 @@ def stage_final_chat_recommendation(context, arguments, reply, source, decision,
     if source == 'lv4' and any(link.domain=='relationship' for link in evidence_links):
         if not evidence_complete:raise ValueError('relationship_evidence_incomplete')
         binding['relationship_source_bound'] = True
+    schedule_links=[link for link in evidence_links if link.domain=='schedule']
+    if schedule_links:
+        from datetime import datetime,timezone
+        from agent.lv4.schedule_source import require_time_window
+        if source!='lv4' or not evidence_complete or any(link.validity!='VERIFIED_SOURCE' for link in schedule_links):
+            raise ValueError('schedule_evidence_incomplete')
+        require_time_window([link.snapshot for link in schedule_links],arguments,datetime.now(timezone.utc))
+        binding['schedule_source_bound']=True
     lease = getattr(context, "chat_lease", None)
     if lease is not None:
         binding["request_lease"] = lease.stamp()

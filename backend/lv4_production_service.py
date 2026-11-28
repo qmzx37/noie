@@ -106,7 +106,8 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
                 cognitive_origin=context._cognitive_origin,
                 relationship_origins=tuple(item._source_origin for item in relationships),
                 place_origins=tuple(item._source_origin for item in context.places),
-                object_origins=tuple(item._origin for item in context.objects))
+                object_origins=tuple(item._origin for item in context.objects),
+                schedule_origins=tuple(item._origin for item in context.relevant_constraints.schedules))
         try:
             prepared = read()
         except Exception:
@@ -117,7 +118,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         verified = {(link.domain, link.evidence_ref) for link in prepared if link.validity == "VERIFIED_SOURCE"}
         inputs_complete = all(
             (item.source_type == "utterance" and item.evidence_ref == "current")
-            or (item.source_type in {"memory", "place", "relationship", "object"} and (item.source_type, item.evidence_ref) in verified)
+            or (item.source_type in {"memory", "place", "relationship", "object", "schedule"} and (item.source_type, item.evidence_ref) in verified)
             or (item.source_type == "state" and (state_refs.get(item.evidence_ref), item.evidence_ref) in verified)
             for item in evidence)
         if request.state_opinion is not None:
@@ -625,7 +626,7 @@ def _evidence_complete(result, checked):
         review_chunks = {f'recommendation_rationale_{i//500}':candidate.rationale[i:i+500] for i in range(0,len(candidate.rationale),500)}
         evidence = [e for e in evidence if not (e.source_type=='opinion' and review_chunks.get(e.evidence_ref)==e.summary)]
     state_refs = {link.evidence_ref for link in links if link.domain in {"body", "emotion", "cognitive"} and link.validity == "VERIFIED_SOURCE"}
-    complete = getattr(result, "_evidence_inputs_complete", False) and all(item.source_type in {"utterance", "memory", "place", "relationship", "object"}
+    complete = getattr(result, "_evidence_inputs_complete", False) and all(item.source_type in {"utterance", "memory", "place", "relationship", "object", "schedule"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"} and item.evidence_ref in state_refs)
         for item in evidence)
     complete = complete and all(link.validity == "VERIFIED_SOURCE" for link in links)
@@ -633,7 +634,7 @@ def _evidence_complete(result, checked):
     if products:
         complete = complete and products == {link.evidence_ref for link in links if link.usage == "PRODUCT_USED"}
         complete = complete and not products.intersection(getattr(result, "_model_evidence_refs", ()))
-    return complete and len(links) == sum(item.source_type in {"memory", "place", "relationship", "object"}
+    return complete and len(links) == sum(item.source_type in {"memory", "place", "relationship", "object", "schedule"}
         or (item.source_type == "state" and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"}) for item in evidence)
 
 
@@ -663,7 +664,8 @@ def _reviewed_selection_reason(result, text):
         parts = []
         budget = trace["budget_seconds"]
         if type(budget) is int and budget >= 0 and all(0 < planned_duration_seconds(a) <= budget for a in selected):
-            parts.append(f"확인된 {budget/60:g}분 시간 범위 안에 드는 후보를 골랐습니다.")
+            available=f'{budget//60}분' if budget>=60 else f'{budget}초'
+            parts.append(f"확인된 {available} 시간 범위 안에 드는 후보를 골랐습니다.")
         goal = {"development": "개발", "study": "공부", "assignment": "과제"}.get(trace["goal"])
         if goal:
             parts.append(f"현재 {goal} 목표에 연결된 기존 후보입니다.")
@@ -890,7 +892,7 @@ def project_lv4_decision(result, text):
         arguments = RecommendationArguments(primary_action=summaries[0], alternative_action=summaries[1] if len(summaries) == 2 else None,
             rationale=reason, confidence=checked.recommendation_opinion.confidence,
             recommendation_kind=(semantic_kind(choices)
-                if semantic_selection is not None else candidate.recommendation_kind if same or neutral_projection else ("tradeoff" if len(summaries) == 2 else "direct")),
+                if semantic_selection is not None else candidate.recommendation_kind if same else ("tradeoff" if len(summaries) == 2 else "direct")),
             reassess_after_minutes=candidate.reassess_after_minutes if same else None)
     except (ValidationError, AttributeError):
         return deferred_lv4_decision()
@@ -949,12 +951,15 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             bridge = _make_bridge(context.user_id, selected).build(
                 user_id=context.user_id, current_utterance=text, reference_time=reference_time, current_only=current_only,
             )
+            if any(d.source=='schedule' and d.status=='failed' for d in bridge.diagnostics):
+                return deferred_lv4_decision()
             body_origin = bridge.context._body_origin
             emotion_origin = bridge.context._emotion_origin
             cognitive_origin = bridge.context._cognitive_origin
             relationship_sources = tuple(bridge.context.relevant_constraints.relationships)
             place_sources = tuple(bridge.context.places)
             object_sources = tuple(bridge.context.objects)
+            schedule_sources = tuple(bridge.context.relevant_constraints.schedules)
             bridge = ContextBridgeResult.model_validate(bridge.model_dump())
             pipeline_context = bridge.context
             behavior_read = []
@@ -987,6 +992,11 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
                     raise PrivateModelAccessDenied
                 item._source_origin = original._source_origin
             pipeline_context._evidence_memories = () if current_only else tuple(memories[:4])
+            schedules=pipeline_context.relevant_constraints.schedules
+            if len(schedules)!=len(schedule_sources):raise PrivateModelAccessDenied
+            for item,original in zip(schedules,schedule_sources):
+                if item.model_dump()!=original.model_dump():raise PrivateModelAccessDenied
+                item._origin=original._origin
             if len(pipeline_context.objects)!=len(object_sources):raise PrivateModelAccessDenied
             for item,original in zip(pipeline_context.objects,object_sources):
                 if item.model_dump()!=original.model_dump():raise PrivateModelAccessDenied

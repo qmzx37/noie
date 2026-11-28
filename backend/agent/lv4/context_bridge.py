@@ -181,6 +181,7 @@ class Lv4ContextBridge:
             return [item for item in places if any(e.source_type == "place" for e in prepare_evidence(RecommendationContext(current_utterance=question, reference_time=now, places=[item])))][:3]
         if source == "schedule":
             items = [ScheduleContext(title=row["title"][:500], start_at=row["start_at"], end_at=row.get("end_at"), relevance=row.get("relevance", 1.0)) for row in rows]
+            for item,row in zip(items,rows):item._origin=row.get('_schedule_origin')
             items.sort(key=lambda item: item.start_at)
             return [item for item in items if any(e.source_type == "schedule" for e in prepare_evidence(RecommendationContext(current_utterance=question, reference_time=now, schedules=[item])))][:3]
         temporal_fields = ("temporal_kind", "temporal_resolution", "time_markers", "chronology_known", "current_claim", "historical_report",
