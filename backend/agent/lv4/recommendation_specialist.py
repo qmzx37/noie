@@ -321,6 +321,16 @@ def current_only_request(text: str, reference_time) -> bool:
         for words in GOAL_WORDS.values() for word in words)
 
 
+def state_context_requested(question: str) -> bool:
+    """Share the existing evidence consumer boundary with provider selection."""
+    return place_question(question) or any(word in question for word in (
+        "개발", "공부", "운동", "쉬", "피곤", "잠", "집중", "뭐부터", "뭘 해야", "할 일"))
+
+
+def schedule_context_requested(question: str) -> bool:
+    return state_context_requested(question) or "약속" in question or "일정" in question
+
+
 def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
     """현재 질문과 관련된 소량 입력만 사용하며 전체 자료로 fallback하지 않습니다."""
     result = [OpinionEvidence(source_type="utterance", evidence_ref="current", summary=context.current_utterance)]
@@ -329,9 +339,8 @@ def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
         from .object_context import named
         if named(item.label,question):
             result.append(OpinionEvidence(source_type='object',evidence_ref=f'object_{index}',summary=item.summary,interpretation=True,relevance=1.0))
-    activity = any(word in question for word in ("개발", "공부", "운동", "쉬", "피곤", "잠", "집중", "뭐부터", "뭘 해야", "할 일"))
     # 장소 선택에서도 신선한 상태 관찰을 참고하되 장소에서 상태를 역으로 추론하지 않습니다.
-    if (activity or place_question(question)) and context.state_opinion is not None and context.state_opinion.result_status not in {"ERROR", "NOT_RUN"}:
+    if state_context_requested(question) and context.state_opinion is not None and context.state_opinion.result_status not in {"ERROR", "NOT_RUN"}:
         for index, item in enumerate(context.state_opinion.evidence[:3]):
             # 원문 Behavior evidence는 내부 provenance이며 모델에 재전송하지 않습니다.
             if item.source_type != "state" or (item.evidence_ref or "").startswith("behavior_"):
@@ -353,7 +362,7 @@ def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
             result.append(OpinionEvidence(source_type="memory", evidence_ref=f"memory_{index}", summary=item.content, observed_at=item.observed_at, interpretation=True, relevance=item.relevance))
     horizon = timedelta(hours=24 if "내일" in question or ("지금" not in question and any(word in question for word in ("오늘", "하루"))) else 2)
     for index, item in enumerate(context.schedules):
-        if item.relevance >= 0.55 and (activity or place_question(question) or "약속" in question or "일정" in question) and item.start_at <= now+horizon and (item.start_at >= now or (item.end_at is not None and item.end_at >= now)):
+        if item.relevance >= 0.55 and schedule_context_requested(question) and item.start_at <= now+horizon and (item.start_at >= now or (item.end_at is not None and item.end_at >= now)):
             summary = f"{item.title[:120]}; start_at={item.start_at.isoformat()}; end_at={item.end_at.isoformat() if item.end_at else 'unknown'}"
             result.append(OpinionEvidence(source_type="schedule", evidence_ref=f"schedule_{index}", summary=summary, relevance=item.relevance))
     for index, item in enumerate(context.relationships):

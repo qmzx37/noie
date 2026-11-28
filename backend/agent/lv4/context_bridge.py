@@ -15,10 +15,11 @@ from .collaboration_context import Lv4CollaborationContext
 from .critic_context import CriticConstraints
 from .place_context import PlaceContext, place_question
 from .recommendation_context import MemoryContext, RecommendationContext, RelationshipContext, ScheduleContext, relationship_history_question, relationship_context_requested
-from .recommendation_specialist import prepare_evidence, current_only_request
+from .recommendation_specialist import (prepare_evidence, current_only_request,
+    state_context_requested, schedule_context_requested)
 from .schemas import ContractModel, ShortText
 from .state_context import BodyState, CognitiveState, EmotionState, StateContext
-from .object_context import ObjectContext
+from .object_context import ObjectContext, requested_facets
 
 SOURCES = ("memory", "emotion", "body", "cognitive", "schedule", "relationship", "place", "object")
 Provider = Callable[[UUID, str, datetime], list]
@@ -76,7 +77,10 @@ class Lv4ContextBridge:
         for source in SOURCES:
             provider = getattr(self._providers, source)
             unrelated_relationship = source == "relationship" and not relationship_context_requested(question)
-            if current_only or unrelated_relationship or (not recommendation_needed(question) and source != 'object' and not (source == "relationship" and relationship_history_question(question))) or (source == "place" and not place_question(question)):
+            unrelated_state = source in {"emotion", "body", "cognitive"} and not state_context_requested(question)
+            unrelated_schedule = source == "schedule" and not schedule_context_requested(question)
+            unrelated_object = source == "object" and not requested_facets(question)
+            if current_only or unrelated_relationship or unrelated_state or unrelated_schedule or unrelated_object or (not recommendation_needed(question) and source != 'object' and not (source == "relationship" and relationship_history_question(question))) or (source == "place" and not place_question(question)):
                 status, selected = "skipped", []
             elif provider is None:
                 status, selected = "not_configured", []

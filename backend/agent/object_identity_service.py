@@ -15,6 +15,7 @@ from models.object_alias import ObjectAlias
 from models.object_identity import ObjectIdentity
 from models.object_mention import ObjectMention
 from models.object_mention_identity_link import ObjectMentionIdentityLink
+from agent.place_read_scope import memo
 
 
 TOOL_NAME = "create_object_identity_from_mention"
@@ -28,6 +29,7 @@ def object_identities_enabled():
     return os.getenv("NOIE_OBJECT_IDENTITY_ENABLED", "").strip().lower() in {"1", "true", "yes", "on"}
 
 
+@memo('object.mention_source', lambda db, user_id, mention_id: (user_id, mention_id))
 def read_identity_mention_source(db, user_id, mention_id):
     """Shared immutable source verification; link policy remains with the caller."""
     with db.no_autoflush:
@@ -88,6 +90,7 @@ def validate_identity_action(db, action, *, require_result=False, require_confir
     return arguments, preview, bundle
 
 
+@memo('object.identity_origin', lambda db, owner, identity_id: (owner, identity_id, object_identities_enabled()))
 def validate_identity_origin(db, owner, identity_id):
     """Immutable creation proof; replay, not this helper, validates current state."""
     from agent.action_ownership import owned_action_context

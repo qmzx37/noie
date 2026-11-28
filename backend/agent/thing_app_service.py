@@ -15,6 +15,7 @@ from models.agent_action import AgentAction
 from models.object_identity import ObjectIdentity
 from models.object_alias import ObjectAlias
 from models.user import User
+from agent.place_read_scope import readonly
 
 
 def require_app_account(db, principal):
@@ -28,6 +29,7 @@ def require_app_account(db, principal):
         raise HTTPException(404, 'Thing unavailable')
 
 
+@readonly
 def read_thing(db, principal, identity_id):
     require_app_account(db, principal)
     reference = read_thing_identity_reference(db, principal, identity_id=identity_id)
@@ -62,6 +64,7 @@ def approval_view(db, principal, row):
         after=args.alias, source_revision=None, target_revision=None, result_verified=verified)
 
 
+@readonly
 def catalog(db, principal, query):
     require_app_account(db, principal)
     statement = select(ObjectIdentity.id).where(ObjectIdentity.user_id == principal.user_id,

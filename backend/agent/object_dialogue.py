@@ -11,6 +11,7 @@ from agent.thing_transition_schemas import PREPARE_TOOL,TransitionReceipt,digest
 from agent.thing_apply_schemas import APPLY_TOOL,ApplyTransitionArguments
 from agent.thing_management_schemas import ARGUMENTS,ADD_ALIAS_TOOL,PRIMARY_TOOL
 from agent.thing_report_schemas import RECORD as REPORT_RECORD,REVISE as REPORT_REVISE
+from agent.place_read_scope import readonly
 
 KEY='object_dialogue_v1'
 APPROVAL='object_dialogue_approval_v1'
@@ -93,6 +94,7 @@ def validate_state(db,principal,conversation,state):
         else:raise ValueError('object_action_not_reviewable')
 
 
+@readonly
 def verify(db,context,assistant,response):
     source=db.get(Message,context.user_message_id,populate_existing=True)
     material=(source.metadata_ or {}).get(KEY) if source else None

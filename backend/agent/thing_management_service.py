@@ -21,6 +21,7 @@ from models.object_identity import ObjectIdentity
 from models.object_mention_identity_link import ObjectMentionIdentityLink
 from models.conversation import Conversation
 from models.message import Message
+from agent.place_read_scope import memo
 
 
 def _snapshot(row):
@@ -165,6 +166,7 @@ def information_history(db, identity):
     return state
 
 
+@memo('object.thing_target', lambda db, user_id, identity_id: (user_id, identity_id, object_identities_enabled()))
 def validated_thing_target(db, user_id, identity_id):
     with db.no_autoflush:
         identity = db.execute(select(ObjectIdentity.__table__).where(ObjectIdentity.id == identity_id,
