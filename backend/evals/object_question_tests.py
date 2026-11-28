@@ -195,8 +195,16 @@ def cases(previous,env):
         setup(c)
         v=question(c,'도구로 만들 프로젝트를 추천해줘.')
         c.assertNotIn('직접 보고하신',v['reply']);c.assertNotIn('소음',v['reply'])
+    def purchased_target(c):
+        setup(c,'이전 노트북','이전 노트북은 발열 때문에 불편했어.')
+        c.identity('새 노트북');say(c,'새 노트북을 샀어.');say(c,'새 노트북은 무게 때문에 불편했어.')
+        c.assertEqual(len(c.rows(ThingReport)),3)
+        c.assertTrue(any(f['facet']=='purchase' and f['value']=='bought' for r in c.rows(ThingReport) for f in r.payload['facts']))
+        v=question(c,'새 노트북 사용 경험과 불편 이유를 고려해 추천해줘.')
+        c.assertIn('새 노트북',v['reply']);c.assertIn('무게',v['reply']);c.assertNotIn('발열',v['reply'])
+        c.assertNotIn('본인 소유라는 현재 보고',v['reply'])
     previous.update(OQ01=original,OQ02=repaired,OQ03=separate,OQ04=wish,OQ05=correction,OQ06=withdrawal,
-        OQ07=invalid,OQ08=restricted,OQ09=lost,OQ10=ordinary,OQ11=tamper,OQ12=race,OQ13=heat_followup,OQ14=purpose)
+        OQ07=invalid,OQ08=restricted,OQ09=lost,OQ10=ordinary,OQ11=tamper,OQ12=race,OQ13=heat_followup,OQ14=purpose,OQ15=purchased_target)
     return previous
 
 
