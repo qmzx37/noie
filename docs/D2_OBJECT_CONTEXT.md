@@ -1,5 +1,7 @@
 # D-2 Object Context and Model Candidate Handoff
 
+Follow-up: [bounded local acceptance and Object-owned clarification](D2_OBJECT_LOCAL_ACCEPTANCE.md). Original LP01 free-question FAIL and the results below remain unchanged.
+
 Date: 2026-11-27, Asia/Seoul.
 
 Product: `d3c2504e4de3ee75a2b9c20326ab9f3ed3447644`.
