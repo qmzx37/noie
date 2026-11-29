@@ -16,7 +16,10 @@ def _settled_intent(text: str) -> bool:
         return True
     decisions = list(re.finditer(r"할래|갈래|쉴래|할게|갈게|쉴게|쉬겠|잘거야|기로했|결정했|오늘은쉰다", compact))
     questions = list(re.finditer(r"할까|갈까|쉴까|추천해|뭐부터|골라줘|결정하지않|기로하지않", compact))
-    return bool(decisions and (not questions or decisions[-1].start() > questions[-1].start()))
+    from agent.recommendation_context import recommendation_needed
+    # 앞선 결정보다 뒤의 재선택을 허용한 공통 진입 정책을 조정 단계에서 다시 뒤집지 않습니다.
+    return (bool(decisions and (not questions or decisions[-1].start() > questions[-1].start()))
+            and not recommendation_needed(text))
 
 
 class ArbitratorSpecialist(SpecialistAgent):

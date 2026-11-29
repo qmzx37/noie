@@ -307,7 +307,8 @@ class CriticSpecialist(SpecialistAgent):
                 concern("coercion", "명령/강제 표현이 사용자 선택권을 침해할 수 있습니다.", [quoted], "선택 가능한 제안 표현으로 검토")
             if any(marker in compact for marker in ("이번주못했으니", "안했으니", "게으르", "목표미달", "실패했으니")):
                 concern("guilt_pressure", "실패/목표 미달을 행동 압박의 근거로 사용한 표현입니다.", [quoted], "죄책감 없이 현재 선택을 지원하도록 검토")
-            rest_decision = bool(re.search(r"쉬기로\s*했|쉴래|쉬겠|쉴게", request.current_utterance))
+            from agent.recommendation_context import recommendation_needed
+            rest_decision = bool(re.search(r"쉬기로\s*했|쉴래|쉬겠|쉴게", request.current_utterance)) and not recommendation_needed(request.current_utterance)
             if rest_decision and any(re.search(r"개발|코딩|공부|운동|작업", item.summary) and not re.search(r"내일|다음", item.summary) for item in choices):
                 concern("current_intent_violation", "명시적으로 결정한 휴식과 당장 작업 제안이 충돌합니다.", [user, quoted], "현재 사용자 결정을 존중하도록 검토")
 

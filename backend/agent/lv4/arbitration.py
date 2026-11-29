@@ -58,6 +58,10 @@ def resolve(request):
     def repairable(issue,row):
         return (issue.code in COMPARISON_REPAIR and issue.impact=='comparison'
             and any(a.check.predicate in {'ranking','eligibility'} and a.check.text==issue.claim_text for a in row.reviewed_arguments))
+    def claim_checks(issue,location,index=None):
+        # 실패한 전제도 '모델이 주장한 참조'로만 보존합니다. 검증된 출처나 재실행 권한이 아닙니다.
+        return tuple(c for c in rec.reasoning_checks if (c.location,c.candidate_index)==(location,index)
+            and (issue.claim_text is None or c.text==issue.claim_text))
     repairs=[];decisions=[];selected=[];seen=set();considerations=[]
     targets={f'candidate_{i}':candidate_id(a) for i,a in enumerate(rec.suggested_actions)}
     for row in rows:
@@ -73,7 +77,7 @@ def resolve(request):
                 candidate_id=key,status='unverified_comparison' if disputed else 'conditional'))
     shared_issues=[i for r in shared for i in r.issues]
     shared_block=any(i.code not in SHARED_REPAIR|SOFT for i in shared_issues)
-    for issue in shared_issues[:8]:repairs.append(DecisionRepair(scope='shared',issue=issue))
+    for issue in shared_issues[:8]:repairs.append(DecisionRepair(scope='shared',issue=issue,claim_checks=claim_checks(issue,'rationale')))
     partial_state=(request.state_opinion is not None and request.state_opinion.result_status=='NEEDS_INPUT'
                    and any(e.source_type=='state' for e in rec.evidence))
     for index,action in enumerate(rec.suggested_actions):
@@ -96,7 +100,8 @@ def resolve(request):
         decisions.append(CandidateDecision(candidate_id=key,candidate_index=index,status=status,
             issue_codes=tuple(dict.fromkeys(i.code for i in issues))[:8],conditions=conditions))
         for issue in original_hard:
-            if len(repairs)<8:repairs.append(DecisionRepair(candidate_id=key,scope='candidate',issue=issue))
+            if len(repairs)<8:repairs.append(DecisionRepair(candidate_id=key,scope='candidate',issue=issue,
+                claim_checks=claim_checks(issue,'candidate',index)))
         if status in {'usable','conditional'} and key not in seen:
             selected.append(key);seen.add(key)
     if selected:

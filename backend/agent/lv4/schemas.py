@@ -151,6 +151,7 @@ class DecisionRepair(ContractModel):
     candidate_id: Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')] | None = None
     scope: Literal['candidate','shared','review']
     issue: ClaimIssue
+    claim_checks: tuple[ReasoningCheck, ...] = Field(default=(), max_length=6)
 
 
 class DecisionConsideration(ReviewedArgument):
@@ -186,6 +187,17 @@ class DecisionResolution(ContractModel):
                 for r in self.repairs):raise ValueError('Repair target mismatch')
         if any(a.candidate_id is not None and a.candidate_id not in {c.candidate_id for c in self.candidates}
                 for a in self.considerations):raise ValueError('Consideration target mismatch')
+        targets={}
+        for candidate in self.candidates:
+            targets.setdefault(candidate.candidate_id,set()).add(candidate.candidate_index)
+        for repair in self.repairs:
+            if repair.scope=='review' and repair.claim_checks:
+                raise ValueError('Unverified review is not an argument binding')
+            for check in repair.claim_checks:
+                if ((repair.scope=='candidate' and (check.location!='candidate' or check.candidate_index not in targets[repair.candidate_id]))
+                        or (repair.scope=='shared' and check.location!='rationale')
+                        or (repair.issue.claim_text is not None and check.text!=repair.issue.claim_text)):
+                    raise ValueError('Repair argument binding mismatch')
         return self
 
 
