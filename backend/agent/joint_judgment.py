@@ -10,6 +10,13 @@ from agent.activity_comparison import ActivityTarget,OPERATIONS as ACTIVITY_OPER
 PROFILE='joint-judgment-v1'
 
 
+class UnsupportedJointChoices(ValueError):
+    """전체 묶음의 기존 검증 오류만 보존합니다. 새 후보나 실행 권한은 아닙니다."""
+    def __init__(self, rejected):
+        super().__init__('joint_no_supported_choice')
+        self.rejected = tuple(rejected)
+
+
 class JointOption(ContractModel):
     operation:Literal['consider_place','defer_place','continue_use','check_use','review_repair','review_replacement','defer_decision',
         'start_activity','prepare_activity','defer_activity','rest_now']
@@ -273,7 +280,7 @@ def compile_material(plan,context,evidence,links):
                 and len(rejected)==len(plan.choices) and all(code=='activity_duration_missing' for _,code in rejected)):
             from agent.activity_comparison import ReadinessRequired
             raise ReadinessRequired('activity_duration_missing')
-        raise ValueError('joint_no_supported_choice')
+        raise UnsupportedJointChoices(rejected)
     from agent.activity_comparison import order
     valid=order(valid,context.current_utterance,rows,context.reference_time)
     proofs=tuple(SourceBinding(domain=link.domain,evidence_ref=ref,owner_id=link.owner_id,record_id=link.record_id,

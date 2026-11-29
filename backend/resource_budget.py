@@ -99,6 +99,7 @@ class ModelBudget:
         self.calls = 0
         self.input_bytes = 0
         self.output_tokens = 0
+        self.reconsiderations = 0
         self.lock = threading.Lock()
 
     def reserve(self, size, tokens):
@@ -128,6 +129,18 @@ def model_budget_scope():
         yield budget
     finally:
         _model_budget.reset(token)
+
+
+def reserve_reconsideration():
+    """한 HTTP 요청의 전용/일반 판단이 공유하는 추가 생성 상한입니다."""
+    budget = _model_budget.get()
+    if budget is None:
+        raise RuntimeError('reconsideration_budget_scope_missing')
+    with budget.lock:
+        if budget.reconsiderations >= 1:
+            return False
+        budget.reconsiderations += 1
+        return True
 
 
 def create_model_response(client, *, require_complete=True, reasoning_effort=None, **kwargs):

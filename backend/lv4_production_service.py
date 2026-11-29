@@ -41,6 +41,12 @@ def _emit(outcome, reason):
 
 
 def _run_pipeline(context, *, candidate_state_evaluation=True):
+    from resource_budget import model_budget_scope
+    with model_budget_scope():
+        return _run_bounded_pipeline(context, candidate_state_evaluation=candidate_state_evaluation)
+
+
+def _run_bounded_pipeline(context, *, candidate_state_evaluation=True):
     """최초 검토 이후 필요한 경우에만 추가 생성 1회. 도메인 실행은 재수행하지 않습니다."""
     from agent.lv4.reconsideration import (
         prepare_reconsideration, reconsideration_scope, candidate_signature,
@@ -50,12 +56,18 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     request = prepare_reconsideration(result, context)
     if request is None:
         return result
+    from resource_budget import reserve_reconsideration
+    if not reserve_reconsideration():
+        result._reconsideration_trace = dict(attempts=0, stop='request_budget_exhausted')
+        return result
     # 각 시도는 새 reasoner/read/검토를 만듭니다. 첫 시도의 private seal/material은 이전하지 않습니다.
     with reconsideration_scope(request):
         revised = _run_pipeline_once(context, candidate_state_evaluation=candidate_state_evaluation)
     rec = revised.recommendation_opinion
+    actual_profile = (revised._profile_attempt.profile if revised._profile_attempt is not None else
+        rec.candidate_contract if rec is not None else None)
     stop = ('model_failure' if revised.pipeline_status != 'COMPLETED' else
-        'profile_changed' if rec is None or rec.candidate_contract != 'bounded_behavior' else
+        'profile_changed' if actual_profile != request.profile else
         'repeated_candidate' if candidate_signature(result) == candidate_signature(revised) else
         'reviewed')
     if stop != 'reviewed':
@@ -91,6 +103,7 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
     place_suggestions = []
     joint_materials=[]
     readiness_questions=[]
+    profile_inputs, profile_errors = [], []
     links = ()
     final_check = None
     access_denied = False
@@ -186,14 +199,27 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
             result = adapter(model_request, model_evidence)
             unchanged()
         model_refs = tuple(result.used_evidence_refs)
+        from agent.lv4.profile_reconsideration import candidate as profile_candidate, repairable
+        selected_profile = profile_candidate(result)
+        if selected_profile is not None:
+            profile_inputs.append(selected_profile)
+        def held_profile(error, errors=None):
+            errors = tuple(errors or ((None, str(error)),))
+            if selected_profile is None or not repairable(selected_profile[0], errors):
+                raise error
+            profile_errors.extend(errors)
+            return RecommendationDecision(recommendation=None, needs_user_input=True,
+                input_question='기존 행동 후보를 지지할 근거를 확인해볼까요?', used_evidence_refs=list(model_refs))
         if result.joint is not None:
-            from agent.joint_judgment import compile_material,review_material
+            from agent.joint_judgment import compile_material,review_material,UnsupportedJointChoices
             from agent.activity_comparison import ReadinessRequired,READINESS_QUESTION
             if set(model_refs)!=supplied_refs:raise PrivateModelAccessDenied
             try:material,rejected=compile_material(result.joint,context,model_evidence,prepared)
             except ReadinessRequired:
                 readiness_questions.append(READINESS_QUESTION)
                 result=RecommendationDecision(recommendation=None,used_evidence_refs=list(model_refs),needs_user_input=True,input_question=READINESS_QUESTION)
+            except UnsupportedJointChoices as error:
+                result = held_profile(error, error.rejected)
             else:
                 joint_materials.append((material,rejected))
                 exclusions=tuple(f'{index}:'+ (reason if reason.startswith(('joint_','activity_')) else 'unsupported_candidate')
@@ -209,16 +235,24 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
                         and link.validity == 'VERIFIED_SOURCE' for link in prepared) for ref in choice.refs())
                     or any(e.source_type not in {'utterance','place'} for e in evidence)):
                 raise PrivateModelAccessDenied
-            reply = choice.render(context.current_utterance,{e.evidence_ref:e.summary for e in evidence})
-            place_choices.append((choice,reply))
+            try:
+                reply = choice.render(context.current_utterance,{e.evidence_ref:e.summary for e in evidence})
+            except ValueError as error:
+                result = held_profile(error)
+            else:
+                place_choices.append((choice,reply))
         if result.object_question is not None:
             choice=result.object_question
             if (set(model_refs)!={'current',*choice.refs()} or any(e.source_type not in {'utterance','object'} for e in evidence)
                     or not any(link.domain=='object' and link.evidence_ref==choice.object_ref and link.validity=='VERIFIED_SOURCE' for link in prepared)):
                 raise PrivateModelAccessDenied
-            reply=choice.render(context.current_utterance,{e.evidence_ref:e.summary for e in evidence},
-                {f'object_{i}':item.label for i,item in enumerate(context.objects)})
-            object_choices.append((choice,reply))
+            try:
+                reply=choice.render(context.current_utterance,{e.evidence_ref:e.summary for e in evidence},
+                    {f'object_{i}':item.label for i,item in enumerate(context.objects)})
+            except ValueError as error:
+                result = held_profile(error)
+            else:
+                object_choices.append((choice,reply))
         if result.place_suggestion is not None:
             from agent.place_suggestion import select_material
             from agent.chat_recommendation_binding import SourceBinding,digest as source_digest
@@ -227,14 +261,18 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
                     or any(not any(link.domain=='place' and link.evidence_ref==ref and link.validity=='VERIFIED_SOURCE'
                         for link in prepared) for ref in choice.refs())):
                 raise PrivateModelAccessDenied
-            material=select_material(choice,context.current_utterance,
-                {e.evidence_ref:e.summary for e in evidence if e.source_type=='place'},
-                {f'place_{i}':item._source_origin for i,item in enumerate(context.places)},
-                {link.evidence_ref:SourceBinding(domain='place',evidence_ref=link.evidence_ref,owner_id=link.owner_id,
-                    record_id=link.record_id,message_ids=link.message_ids,snapshot_sha256=source_digest(link.snapshot),
-                    usage='MODEL_REPORTED_USED').model_dump(mode='json') for link in prepared
-                    if link.domain=='place' and link.evidence_ref in choice.refs()})
-            place_suggestions.append(material)
+            try:
+                material=select_material(choice,context.current_utterance,
+                    {e.evidence_ref:e.summary for e in evidence if e.source_type=='place'},
+                    {f'place_{i}':item._source_origin for i,item in enumerate(context.places)},
+                    {link.evidence_ref:SourceBinding(domain='place',evidence_ref=link.evidence_ref,owner_id=link.owner_id,
+                        record_id=link.record_id,message_ids=link.message_ids,snapshot_sha256=source_digest(link.snapshot),
+                        usage='MODEL_REPORTED_USED').model_dump(mode='json') for link in prepared
+                        if link.domain=='place' and link.evidence_ref in choice.refs()})
+            except ValueError as error:
+                result = held_profile(error)
+            else:
+                place_suggestions.append(material)
         if result.semantic_profile is not None:
             from agent.lv4.relationship_advice import SEMANTIC_VERSION
             if result.semantic_profile != SEMANTIC_VERSION or any(
@@ -249,11 +287,14 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
         return result
 
     from agent.lv4.object_context import question_scope
+    from agent.lv4.reconsideration import current_reconsideration
+    retry = current_reconsideration(context.current_utterance)
+    state_reuse = (retry.state_input_sha256, retry.state_opinion) if retry is not None and retry.state_opinion is not None else None
     with question_scope(context.objects):
         result = Lv4CollaborationPipeline(
             state_agent=StateSpecialist(), recommendation_agent=RecommendationSpecialist(reasoner, product_state_evaluation=product_mode),
             critic_agent=CriticSpecialist(), arbitrator_agent=ArbitratorSpecialist(),
-        ).run(context, failure_observer=diagnostics.append)
+        ).run(context, failure_observer=diagnostics.append, prepared_state=state_reuse)
     if access_denied:
         raise PrivateModelAccessDenied
     if final_check is not None:
@@ -452,6 +493,8 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
     from agent.behavior_specialist import scoped_report
     result._behavior_scoped_reports = tuple(scope for item in reports
         if (scope := scoped_report(item.evidence.summary)) is not None and scope.action == item.action)
+    from agent.lv4.profile_reconsideration import attach
+    attach(result, context, profile_inputs[-1] if profile_inputs else None, profile_errors)
     return result
 
 

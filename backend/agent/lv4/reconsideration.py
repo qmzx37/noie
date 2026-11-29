@@ -15,6 +15,8 @@ def digest(value):
 
 
 def candidate_signature(result):
+    if result._profile_attempt is not None:
+        return digest((result._profile_attempt.profile, result._profile_attempt.candidate_json))
     rec = result.recommendation_opinion
     if rec is None:
         return None
@@ -39,12 +41,19 @@ class ReconsiderationRequest:
     source_snapshot_sha256: str
     repairs: tuple
     candidates: tuple
+    profile: str = 'bounded_behavior'
+    profile_candidate_json: str | None = None
+    state_input_sha256: str | None = None
+    state_opinion: object | None = None
 
     def payload(self):
-        return dict(attempt=1, input_sha256=self.input_sha256,
+        value = dict(attempt=1, input_sha256=self.input_sha256,
             source_snapshot_sha256=self.source_snapshot_sha256,
             previous_candidates=[c.model_dump(mode='json') for c in self.candidates],
-            repairs=[r.model_dump(mode='json') for r in self.repairs], execution_authority='none')
+            repairs=[r.model_dump(mode='json') if hasattr(r, 'model_dump') else r for r in self.repairs], execution_authority='none')
+        if self.profile_candidate_json is not None:
+            value.update(profile=self.profile, previous_profile_candidate=json.loads(self.profile_candidate_json))
+        return value
 
 
 _request = ContextVar('noie_reconsideration_request', default=None)
@@ -69,7 +78,11 @@ def current_reconsideration(question):
 
 
 def prepare_reconsideration(result, context):
-    """독립적인 유효 대안/질문/전용 profile에는 재호출 권한을 만들지 않습니다."""
+    """현재 검토와 전용 whole-set 계약으로 선택하며 정상 대안/확인 질문은 재호출하지 않습니다."""
+    from .profile_reconsideration import prepare
+    specialized = prepare(result, context)
+    if specialized is not None:
+        return specialized
     rec, final = result.recommendation_opinion, result.arbitrator_opinion
     if (result.pipeline_status != 'COMPLETED' or not result._evidence_inputs_complete
             or rec is None or rec.candidate_contract != 'bounded_behavior' or final is None

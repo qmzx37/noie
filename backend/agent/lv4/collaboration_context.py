@@ -58,6 +58,7 @@ class Lv4CollaborationResult(ContractModel):
     _model_evidence_refs: tuple[str, ...] = PrivateAttr(default=())
     _product_state_refs: tuple[str, ...] = PrivateAttr(default=())
     _reconsideration_trace: dict | None = PrivateAttr(default=None)
+    _profile_attempt: object | None = PrivateAttr(default=None)
 
     @property
     def evidence_read_links(self) -> tuple[EvidenceReadLink, ...]:

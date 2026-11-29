@@ -39,7 +39,7 @@ class Lv4CollaborationPipeline:
                 raise ValueError(f"{expected} 역할의 Specialist가 필요합니다.")
         self._agents = tuple(registry.get(name) for name in STAGES)
 
-    def run(self, request: Lv4CollaborationContext, *, failure_observer=None) -> Lv4CollaborationResult:
+    def run(self, request: Lv4CollaborationContext, *, failure_observer=None, prepared_state=None) -> Lv4CollaborationResult:
         """네 단계를 한 번씩 실행합니다. 실패는 partial result로 명시하고 후속 실행은 중단합니다."""
         if not isinstance(request, Lv4CollaborationContext):
             raise TypeError("Lv4CollaborationContext가 필요합니다.")
@@ -69,7 +69,16 @@ class Lv4CollaborationPipeline:
                 else:
                     context = ArbitratorContext(current_utterance=root.current_utterance, reference_time=root.reference_time,
                         state_opinion=opinions["state_opinion"], recommendation_opinion=opinions["recommendation_opinion"], critic_opinion=opinions["critic_opinion"])
-                opinion = agent.run(context)
+                if stage == 'state' and prepared_state is not None:
+                    from .reconsideration import digest
+                    expected, original = prepared_state
+                    if expected != digest(context.model_dump(mode='json')):
+                        raise ValueError('prepared_state_input_changed')
+                    opinion = AgentOpinion.model_validate(original.model_dump())
+                    if opinion.agent_name != 'state':
+                        raise ValueError('prepared_state_role_changed')
+                else:
+                    opinion = agent.run(context)
             except Exception as error:
                 # 예외 메시지/traceback은 API 키나 내부 객체를 포함할 수 있어 결과/로그에 넣지 않습니다.
                 # 실패를 정상 opinion으로 위장하지 않으며 이전 실제 결과만 반환합니다.
