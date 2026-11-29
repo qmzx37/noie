@@ -151,6 +151,11 @@ def fetch_memory_candidates(user_id: UUID) -> list[MemoryRetrievalCandidate]:
             from memory_temporal import memory_core_enabled, lexical_terms, historical_question, temporal_view
             core = memory_core_enabled() and isinstance(binding, tuple) and len(binding) == 2 and binding[0].user_id == user_id
             terms = lexical_terms(binding[1]) if core else ()
+            from memory_source_context import read_associations,match_associations
+            associations=read_associations(db,user_id,binding) if core else ()
+            associated=or_(*(and_(Memory.content==source.quote,select(MemoryEvidence.id).where(
+                MemoryEvidence.memory_id==Memory.id,MemoryEvidence.message_id.in_(source.message_ids))
+                .correlate(Memory).exists()) for source in associations)) if associations else False
             ranking_text = case((Memory.effective_use_deny_mask.op("&")(purpose_bits()) == 0, Memory.content), else_="")
             lexical_score = sum((case((func.lower(ranking_text).contains(term, autoescape=True), 1), else_=0)
                 for term in terms), 0)
@@ -170,6 +175,7 @@ def fetch_memory_candidates(user_id: UUID) -> list[MemoryRetrievalCandidate]:
                         owned_memory_evidence(user_id=user_id) if core else owned_memory_evidence(),
                     )
                     .order_by(
+                        *([case((associated,0),else_=1)] if associations else []),
                         *([lexical_score.desc()] if terms else []),
                         *([case((Memory.kind == 'preference',0),else_=1)] if priority else []),
                         *([case((place_hint,0),else_=1)] if core and priority else []),
@@ -276,6 +282,13 @@ def fetch_memory_candidates(user_id: UUID) -> list[MemoryRetrievalCandidate]:
                     "importance": memory.importance, "confidence": memory.confidence,
                 })
             ]
+            from memory_schemas import MemorySourceAssociation
+            from memory_use_policy_service import digest
+            for candidate in result:
+                related=match_associations(associations,candidate.content,candidate.evidence_message_ids)
+                hints=tuple(dict.fromkeys((s.domain,s.label) for s in related))
+                candidate.source_associations=tuple(MemorySourceAssociation(domain=domain,label=label) for domain,label in hints[:2])
+                candidate.association_fingerprint=digest([(s.domain,s.identity_id,s.label,s.quote,s.message_ids,s.fingerprint) for s in related]) if related else None
             from memory_grounding import trace_memory_path
             trace_memory_path('candidates',offered=len(memories),kept=len(result),filtered=len(memories)-len(result),
                 candidate_cap_hit=int(len(memories)==MAX_MEMORY_CANDIDATES),priority_applied=int(priority))
@@ -372,6 +385,10 @@ superseded/invalid Memory는 후보에 제공되지 않는다.
             prompt += '\nsource_time_scope는 원문의 시간 범위이며 사실 인증이 아니다. past/contextual은 현재의 장기 선호가 아니다. UNKNOWN 사건 시각/유효 날짜를 저장 시각으로 채우지 않는다.'
         if recent_statements:
             transmission["recent_user_statements"] = list(recent_statements)
+        if any(candidate.source_associations for candidate in candidates):
+            for candidate,record in zip(candidates,transmission['memory_candidates']):
+                if candidate.source_associations:record['source_associations']=[item.model_dump() for item in candidate.source_associations]
+            prompt+='\nsource_associations는 현재 요청의 기존 전문 영역과 같은 사용자 보고 원문으로 연결된 관계다. 별칭/단어 일치나 외부 사실 인증이 아니며 같은 원문을 독립된 사실로 중복 계산하지 않는다. 요청 목적에 도움이 되는 경우에만 선택하고 현재 의사·상충하는 평가·시간 범위를 보존한다.'
         # 실제 전송 JSON을 고정하고 검사합니다. 이후 후보 참조 변경은 입력에 반영하지 않습니다.
         payload = json.dumps(transmission, ensure_ascii=False, allow_nan=False)
         if not automatic_memory_payload_allowed(json.loads(payload)):
@@ -469,7 +486,7 @@ def retrieve_relevant_memories(
     binding = _selection_source.get()
     recent_context = _recent_user_context(binding, user_id, query) if candidates and automatic_memory_allowed(query) else None
     def snapshot(candidate):
-        return candidate.model_dump(mode="json"), candidate.evidence_message_ids, candidate.temporal_context, candidate.use_grant
+        return candidate.model_dump(mode="json"), candidate.evidence_message_ids, candidate.temporal_context, candidate.use_grant,candidate.association_fingerprint
 
     def check_candidates():
         # 통신 중 세션/잠금을 유지하지 않고 새 조회로 이미 준비한 후보의 연결을 확인합니다.
@@ -501,6 +518,12 @@ def retrieve_relevant_memories_safe(user_id: UUID, query: str) -> list[SelectedM
     """어떤 retrieval 실패도 /chat을 막지 않고 빈 context로 전환합니다."""
 
     try:
+        from memory_temporal import memory_core_enabled
+        binding=_selection_source.get()
+        if memory_core_enabled() and binding is not None and binding[0].user_id==user_id and binding[1].strip()==query:
+            from agent.lv4.recommendation_specialist import current_only_request
+            from datetime import datetime,timezone
+            if current_only_request(query,datetime.now(timezone.utc)):return []
         _candidates, selected = retrieve_relevant_memories(user_id, query)
         return selected
     except Exception as error:

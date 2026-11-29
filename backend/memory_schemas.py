@@ -232,6 +232,14 @@ class MemoryRetrievalPreviewRequest(BaseModel):
         return value
 
 
+class MemorySourceAssociation(BaseModel):
+    """요청 중 확인한 동일 원문 관계입니다. 대상의 속성이나 외부 사실 인증이 아닙니다."""
+    model_config = ConfigDict(extra='forbid', frozen=True)
+    domain: Literal['object','place']
+    label: str = Field(min_length=1,max_length=500)
+    basis: Literal['SAME_LITERAL_USER_REPORT'] = 'SAME_LITERAL_USER_REPORT'
+
+
 class MemoryRetrievalCandidate(BaseModel):
     memory_id: UUID
     content: str
@@ -245,6 +253,8 @@ class MemoryRetrievalCandidate(BaseModel):
     evidence_message_ids: frozenset[UUID] | None = Field(default=None, exclude=True, repr=False)
     temporal_context: dict | None = Field(default=None, exclude=True, repr=False)
     use_grant: dict | None = Field(default=None, exclude=True, repr=False)
+    source_associations: tuple[MemorySourceAssociation,...] = Field(default=(),max_length=2,exclude=True,repr=False)
+    association_fingerprint: str | None = Field(default=None,exclude=True,repr=False)
 
 
 class SelectedMemory(BaseModel):
