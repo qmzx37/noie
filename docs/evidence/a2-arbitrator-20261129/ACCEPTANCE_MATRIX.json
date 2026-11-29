@@ -1,0 +1,96 @@
+[
+  {
+    "id": "AR01",
+    "before": "PASS",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR02",
+    "before": "PASS",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR03",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR04",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR05",
+    "before": "PASS",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR06",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR07",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR08",
+    "before": "PASS",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR09",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "PARTIAL: typed premise invalidity PASS; post-model permission revocation salvage HOLD"
+  },
+  {
+    "id": "AR10",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR11",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR12",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Typed current Place/Object projections PASS; not a new full correction flow"
+  },
+  {
+    "id": "AR13",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR14",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Controlled Critic/Arbitrator contract, not an actual model understanding result"
+  },
+  {
+    "id": "AR15",
+    "after": "PASS",
+    "scope": "Actual Gateway changed-target approval rejection: 403, unapproved execute 409; own approval Schedule1"
+  },
+  {
+    "id": "AR16",
+    "after": "PASS",
+    "scope": "AP04/AP05 plus actual Chrome selected response, replay and source-restricted restore; synthetic model"
+  }
+]

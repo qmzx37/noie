@@ -1,0 +1,22 @@
+{
+  "base": "9b46cb10e8e29b032bb2f75bffe77c65300001b5",
+  "scope": "AR01-14 prelabelled typed arbitration contrasts, actual-model intelligence NOT_RUN",
+  "cases": {
+    "AR01": "Valid original candidate adopted",
+    "AR02": "Confidence cannot offset unsupported outcome guarantee",
+    "AR03": "Hard time constraint excludes only violating candidate; no duration rewrite",
+    "AR04": "Independent valid alternatives retained without invented winner",
+    "AR05": "Current settled rest intent not overridden by past purpose",
+    "AR06": "One changed time window changes the available original candidate set",
+    "AR07": "Same question but stale candidate review cannot authorize a new candidate",
+    "AR08": "Unsupported shared causal reason does not remove independent action",
+    "AR09": "Candidate-local invalid premise preserves independent normal alternative; NOT permission-revocation salvage",
+    "AR10": "All typed premise sources missing -> hold",
+    "AR11": "Reordering with fresh Critic binding preserves selected semantic action ID",
+    "AR12": "Typed Place visit/preference and Object current/corrected-state confusion",
+    "AR13": "Historical risk is conditional, not hard failure or authority to erase duration",
+    "AR14": "Expression revision request is neither a new action nor rerun/approval authority"
+  },
+  "source_revocation_note": "Existing all-input privacy revalidation remains mandatory; cannot infer independent generation from model-reported used refs",
+  "actual_model": "NOT_RUN"
+}

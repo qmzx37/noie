@@ -1,0 +1,83 @@
+NOIE A2 Arbitrator 심화 1차 / 2026-11-29
+
+기준 9b46cb10e8e29b032bb2f75bffe77c65300001b5
+제품 accf9b59e2635467e550c42a6b9b3179102d8814
+브랜치 dev/noie-a2-arbitrator-20261129
+worktree C:\Users\qmzx3\noie-worktrees\a2-arbitrator-20261129
+인계 SHA 및 종료 clean 상태는 FINAL_GIT.json에 별도 기록한다.
+
+1. 기존 상태와 실제 결함
+기존 Arbitrator는 활성 Lv4 경로의 결정론적 조정자이며 현재 의사를 우선했다.
+후보별 오류 격리는 제한적이었다. 시간/State 충돌로 독립 대안까지 보류하거나
+전체 대안의 시간을 다시 쓰는 동작, 현재 후보와 불일치한 Critic의 채택을 확인했다.
+새 Agent, DB 관계, Migration, API, 모델 호출, Planner는 추가하지 않았다.
+
+2. 변경 경계
+arbitration.py: 일반 bounded_behavior 후보의 정확한 검토 결속, 후보별 유지/제외,
+조건부 판단, 공유 이유 제외, 재검토/재판단 요청을 순수 계산으로 분리했다.
+schemas.py: CandidateDecision/DecisionRepair/DecisionResolution 및 역할·선택 검증.
+arbitrator_specialist.py: 기존 사용자 의사 우선 처리 뒤 새 제한적 소비 경로 연결.
+collaboration_context.py: 서버 내부 표현 결속 보관 필드.
+recommendation_adapter.py: 새 내부 판단 DTO를 모델 입력에서 제외.
+lv4_production_service.py: 정확한 결정 지문에 결속된 고정 설명만 게시하며 기존
+Suggest Guard/출처 재검증/Receipt/실행 승인 유지. 보류·수정·재판단은 기존 보류 응답.
+전문 영역 whole-set 계약은 기존 경로 유지. 신규 모바일 UI나 권한은 없다.
+
+3. 검증 결과와 범위
+bounded-before -> decision-final: AR01~14 4 PASS/10 FAIL -> 14 PASS.
+일부 원래 FAIL은 신규 typed 결과 부재이며 모두 게시 결함이었던 것은 아니다.
+ARCONTRACT PASS, 기존 Arbitrator 39/39 PASS는 별도 검사로 구분한다.
+제품 AP01~07 및 AR15: product-complete 8 PASS. 최종 보류 문구 보정 후 AP03/AP06
+hold-fixed 2 PASS를 별도 재검증했다. AP01/AP02/AP03/AP06 원래 FAIL 보존.
+AP01은 오류 있는 첫 후보를 제외하고 원래 5분 행동을 추천 1건으로 저장한다.
+AP02는 과거 위험과 현재 불확실성을 조건으로 남기며 원래 2시간/5분 대안을 유지한다.
+AP03/AP06은 오래되거나 없는 검토로 추천을 게시하지 않는다.
+AP04 봉인 응답 재전송은 동일 응답·DB 지문 유지, 모델 0호출이다.
+AP05 사용 제한 후 같은 요청 409, display restricted, 기존 DB 행 보존.
+AR15 다른 실제 Action의 승인 토큰 403, 미승인 실행 409, 올바른 승인으로 일정 1건.
+재전송 성공을 실제 행동 완료나 새로운 실행 권한으로 해석하지 않는다.
+직접 영향 회귀: 종합/관계 3, Object 3, Place 1, Critic 3, Behavior 2 PASS.
+BR03 중간 표시 FAIL은 원래 보류 계약으로 수정했고 원본 Assertion은 유지했다.
+새 AR15 실행기의 예상 409는 실제 기존 계약 403으로 정정했으며 초기 FAIL도 보존한다.
+
+4. 실제 Chrome Expo Web
+Chrome 158.0.8127.38 headless, 별도 프로필, 합성 인증, RAM·ASGI 제품 백엔드.
+기존 승인된 동일 Expo 산출물 사용: 모바일 77파일 및 Web 자산 3개 해시 일치.
+최종 web-release-candidate 4/4 PASS: 정상 독립 대안 표시/복원, 조건부 원래 대안
+표시/복원, 오래된 검토 보류, 사용 제한 후 이전 응답 숨김.
+화면 이미지·DOM·세션 JSON·DB를 대조했다. 잘못된 상태 단정 DOM 관측 0회,
+새로고침 자동 /chat 0회, 저장 JSON 보존. 로컬 Daily·Goal Progress 0건.
+브라우저 background 외부 연결 시도는 로컬 reject proxy에서 차단됐으며 운영 연결 없음.
+작업이 시작한 worker/loopback 서버 종료 확인. iPhone NOT_RUN.
+
+5. 비용
+정상 AP07 동일 Fixture SQL 631->631, DML14->14, 모델1->1,
+모델 입력28,382->28,382자, 스키마6,837->6,837자. 성능 개선 아님.
+AP01/AP02 SQL284->631은 차단 경로가 정상 추천 저장 경로가 된 차이이다.
+AP03/AP06의 무효 검토는 기존 부당 저장631에서 보류284로 바뀐다.
+완료 재전송 SQL22/모델0, 제한 후 재전송 SQL15/모델0.
+두 재전송 모두 중복 chat_requests INSERT 시도 1회는 있지만 DB 지문은 그대로다.
+SQL 쓰기 문장 0회라고 주장하지 않는다. 새 조정 로직 자체는 DB/모델 조회가 없다.
+반복 Memory 원문/권한 검증 등 기존 공통 조회 비용은 미해결로 유지한다.
+조정 DTO로 내부 직렬화 비용은 증가한다. 지연/운영 성능 개선 주장은 없다.
+
+6. 실제 수용 한계와 잔여
+새 일반 행동 비교·결정 계약과 제품 안전성은 확인된 범위에서 PASS.
+Arbitrator 전체는 PARTIAL이며 종료를 선언하지 않는다.
+AR09는 의미상 잘못된 전제의 독립 대안 유지 PASS이지 실제 권한 철회 후 부분 재사용
+PASS가 아니다. 모델이 받은 전체 입력의 안전성을 used_refs로 증명할 수 없어 HOLD.
+AR12는 typed 현재 Place/Object 투영 대조이며 새로운 복합 정정 전체 흐름은 아니다.
+AR16은 제품/재전송/Web 근거의 결합이며 16개 전체 모델 판단 PASS로 합산하지 않는다.
+전문 whole-set 검토와 개별 probe의 차이는 남겨 둔다. 그 영역으로 새 typed 조정을
+확장하려면 profile-aware 검토 결속이 필요하며 기존 검증을 우회하지 않는다.
+실제 모델의 독립 비교·가치/인과 판단은 NOT_RUN, 최종 통합 이관. 신규 모델 감사 없음.
+SELF는 순수 DTO/판단 책임 분리만 확보했으며 구현·재사용 검증은 하지 않았다.
+제한적 재판단 실행, D-3, D 공통, 독립 H12는 기존 로드맵/별도 승인 유지.
+
+7. 보존
+제품 8파일 AST 및 git diff --check PASS. 검증 파일과 커밋 blob은 CRLF/LF 정규화 후 일치.
+기존 Critic HEAD 및 clean 유지. 다른 A~D worktree·기존 FAIL·NOT_RUN은 보존.
+원본 실패·중간 회귀·최종 raw 로그는 이 폴더, 필요한 증거와 대응표는 저장소 인계에 보존.
+Object 호환성 HOLD / PostgreSQL 동시성 HOLD / Safe Mode 채택 HOLD /
+Behavior HOLD / Release BLOCKED 유지. 실제 모델·PostgreSQL Migration·iPhone 기존 이관 유지.
+운영 DB/API·Migration·유료 호출·신규 다운로드·push·병합·배포 없음.

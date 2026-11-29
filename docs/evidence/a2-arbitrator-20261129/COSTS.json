@@ -1,0 +1,381 @@
+{
+  "product-before/AP01": [
+    {
+      "SQL": 284,
+      "DML": 6,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 4691,
+          "output_chars": 1138
+        }
+      ]
+    }
+  ],
+  "product-before/AP02": [
+    {
+      "SQL": 284,
+      "DML": 6,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28370
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 3999,
+          "output_chars": 1328
+        }
+      ]
+    }
+  ],
+  "product-before/AP03": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 2932,
+          "output_chars": 1046
+        }
+      ]
+    }
+  ],
+  "normal-before/AP06": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 2566,
+          "output_chars": 1046
+        }
+      ]
+    }
+  ],
+  "normal-before/AP07": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 2932,
+          "output_chars": 1046
+        }
+      ]
+    }
+  ],
+  "product-complete/AP01": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 4751,
+          "output_chars": 3053
+        }
+      ]
+    }
+  ],
+  "product-complete/AP02": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28370
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 4059,
+          "output_chars": 2207
+        }
+      ]
+    }
+  ],
+  "product-complete/AP03": [
+    {
+      "SQL": 284,
+      "DML": 6,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 2992,
+          "output_chars": 1588
+        }
+      ]
+    }
+  ],
+  "product-complete/AP04": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 4751,
+          "output_chars": 3053
+        }
+      ]
+    },
+    {
+      "SQL": 22,
+      "DML": 1,
+      "http": 200
+    },
+    {
+      "model_calls": 0,
+      "input_chars": [],
+      "schema_chars": []
+    },
+    {
+      "arbitrator_calls": 0,
+      "sizes": []
+    }
+  ],
+  "product-complete/AP05": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 4751,
+          "output_chars": 3053
+        }
+      ]
+    },
+    {
+      "SQL": 15,
+      "DML": 1,
+      "http": 409
+    },
+    {
+      "model_calls": 0,
+      "input_chars": [],
+      "schema_chars": []
+    },
+    {
+      "arbitrator_calls": 0,
+      "sizes": []
+    }
+  ],
+  "product-complete/AP06": [
+    {
+      "SQL": 284,
+      "DML": 6,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 2626,
+          "output_chars": 1588
+        }
+      ]
+    }
+  ],
+  "product-complete/AP07": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 2992,
+          "output_chars": 1549
+        }
+      ]
+    }
+  ],
+  "product-complete/AR15": [],
+  "hold-fixed/AP03": [
+    {
+      "SQL": 284,
+      "DML": 6,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 2992,
+          "output_chars": 1588
+        }
+      ]
+    }
+  ],
+  "hold-fixed/AP06": [
+    {
+      "SQL": 284,
+      "DML": 6,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28382
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "sizes": [
+        {
+          "input_chars": 2626,
+          "output_chars": 1588
+        }
+      ]
+    }
+  ]
+}

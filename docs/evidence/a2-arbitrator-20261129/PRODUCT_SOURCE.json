@@ -1,0 +1,52 @@
+{
+  "product": "accf9b59e2635467e550c42a6b9b3179102d8814",
+  "base": "9b46cb10e8e29b032bb2f75bffe77c65300001b5",
+  "base_is_ancestor": true,
+  "verified_files": [
+    {
+      "path": "backend/agent/lv4/arbitration.py",
+      "blob": "ec61b96588c3c595673336edcb65d367fda3e24c",
+      "canonical_sha256": "82504a592876adb0dbfca95ea74d276b769e3dd5df680a232a288cb9e4cc025f"
+    },
+    {
+      "path": "backend/agent/lv4/arbitrator_specialist.py",
+      "blob": "878e68bd74f4c73da89f2cb59f6f57c92801d65a",
+      "canonical_sha256": "b4c3800e165a43ffa7758aeaf5f979159b0541def4b2bfa946b1660a5121966f"
+    },
+    {
+      "path": "backend/agent/lv4/collaboration_context.py",
+      "blob": "223bd33ceb744fed54288e83446576e892073abf",
+      "canonical_sha256": "87c706cfd5f4f4efc5ec09096b5ae843a2a7f81305297f3ecf40fee9bdfc16bd"
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_adapter.py",
+      "blob": "a5b40410e9bcf550a7a737589c701d2f808eb6c4",
+      "canonical_sha256": "719710de5f46a62e4528feee8a72c3b811cf20f9dc995d289c3e785044d6b029"
+    },
+    {
+      "path": "backend/agent/lv4/schemas.py",
+      "blob": "4f8482b5dbbf82da4a9d0f0419ff98630ab280c9",
+      "canonical_sha256": "2269f737f71a78b797c8f5d3a8fc622c7e45fca6bea7820f09eae6f76e1f9cf0"
+    },
+    {
+      "path": "backend/lv4_production_service.py",
+      "blob": "9f9797d904836e0ffe2243d9a4aed32add43ca36",
+      "canonical_sha256": "04eaf7bd8baccfd67a174ba004dd53e4c94c7199d85ecfc3b83fad14e1aab02f"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_tests.py",
+      "blob": "dbedc077ccb748138db8e9f39bcf62a683a84ea2",
+      "canonical_sha256": "0084174a16f66f1d2233cea42b556a3d09626324e023646fd581d1a9ba22e2e8"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_product_tests.py",
+      "blob": "4aa1a5bd946077aee8d57b76c3e06a2d83087fbf",
+      "canonical_sha256": "1991f5c183f9c8ceaab6f0497f70111f262aa9e3678ca7ecb5a61b37b199bbda"
+    }
+  ],
+  "original_critic_HEAD": "9b46cb10e8e29b032bb2f75bffe77c65300001b5",
+  "original_critic_clean": true,
+  "mobile_changed": false,
+  "migrations_changed": false,
+  "source_equality": "Exact Git blob vs verified canonical source; CRLF/LF only"
+}
