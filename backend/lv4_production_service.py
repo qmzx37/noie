@@ -64,6 +64,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     place_choices = []
     object_choices = []
     place_suggestions = []
+    joint_materials=[]
     links = ()
     final_check = None
     access_denied = False
@@ -108,7 +109,9 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
                 place_origins=tuple(item._source_origin for item in context.places),
                 object_origins=tuple(item._origin for item in context.objects),
                 schedule_origins=tuple(item._origin for item in context.relevant_constraints.schedules),
-                goal_origins=tuple(item._origin for item in context.relevant_constraints.goals))
+                goal_origins=tuple(item._origin for item in context.relevant_constraints.goals),
+                object_memory_refs=tuple(f'memory_{i}' for i,item in enumerate(context.relevant_constraints.memories) if item.object_report_ref),
+                relationship_memory_refs={f'memory_{i}':item.relationship_report_ref for i,item in enumerate(context.relevant_constraints.memories) if item.relationship_report_ref})
         try:
             prepared = read()
         except Exception:
@@ -152,6 +155,12 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
             result = adapter(model_request, model_evidence)
             unchanged()
         model_refs = tuple(result.used_evidence_refs)
+        if result.joint is not None:
+            from agent.joint_judgment import compile_material
+            if set(model_refs)!=supplied_refs:raise PrivateModelAccessDenied
+            material,rejected=compile_material(result.joint,context,model_evidence,prepared)
+            joint_materials.append((material,rejected))
+            result=result.model_copy(update={'recommendation':material.arguments()})
         if result.future_work is not None:
             future_choices.append(result.future_work)
         if result.place_question is not None:
@@ -272,6 +281,17 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
             '이전에 이 상대를 소중하게 여긴다고 직접 말한 보고를 참고했어요. 현재의 친밀함이나 상대 마음을 확정한 뜻은 아니에요.')
     # Keep server authority in-process; the persisted audit is covered by the existing receipt hash.
     expected_review = _decision_fingerprint(result, context.current_utterance)
+    def joint_check(checked):
+        if not joint_materials:return None
+        material,_=joint_materials[-1];args=material.arguments()
+        if (_decision_fingerprint(checked,context.current_utterance)!=expected_review or final_check is None
+                or result._relationship_inputs or not _evidence_complete(result,checked)
+                or checked.critic_opinion is None or checked.critic_opinion.result_status!='OK' or checked.critic_opinion.risks
+                or checked.arbitrator_opinion is None or checked.arbitrator_opinion.result_status!='OK'
+                or [a.summary.removeprefix('선택 후보: ') for a in checked.arbitrator_opinion.suggested_actions]
+                    !=[s for s in (args.primary_action,args.alternative_action) if s]):raise PrivateModelAccessDenied
+        final_check();return material
+    result._joint_check=joint_check
     def future_check(checked):
         if not future_choices:
             return None
@@ -406,6 +426,7 @@ class Lv4ProductionDecision:
     place_question: dict | None = field(default=None, repr=False)
     object_question: dict | None = field(default=None, repr=False)
     place_suggestion: dict | None = field(default=None, repr=False)
+    joint_judgment: dict | None = field(default=None,repr=False)
 
     def audit(self):
         value = dict(status=self.status, source="lv4", confidence=self.confidence,
@@ -425,6 +446,7 @@ class Lv4ProductionDecision:
             value['object_question'] = self.object_question
         if self.place_suggestion is not None:
             value['place_suggestion']=self.place_suggestion
+        if self.joint_judgment is not None:value['joint_judgment']=self.joint_judgment
         if self.evidence_complete and any(link.domain=='goal' and link.validity=='VERIFIED_SOURCE'
                 and link.evidence_ref=='goal_0' for link in self.evidence_links):
             value['reported_goal']={'version':'declared-goal-context-v1','reference':'goal_0'}
@@ -564,6 +586,8 @@ def _suggest_reason_supported(reason, *, goal_bound=False):
 def validate_suggest_arguments(arguments, *, relationship_bound=False, decision=None):
     """게시와 추천 조회에 같은 공개 본문 정책을 적용합니다. 추가 DB 조회는 없습니다."""
     args = RecommendationArguments.model_validate(arguments)
+    from agent import joint_judgment
+    if joint_judgment.marked(decision):joint_judgment.require_arguments(args,decision);return args
     from agent import thing_suggestion
     if thing_suggestion.marked(decision):
         thing_suggestion.require_arguments(args,decision);return args
@@ -587,6 +611,10 @@ def validate_suggest_arguments(arguments, *, relationship_bound=False, decision=
 def validate_suggest_reply(reply, arguments, source, *, relationship_bound=False, decision=None):
     """현재 Receipt를 재사용하되 추천 저장을 활동 완료의 권한으로 확대하지 않습니다."""
     args = validate_suggest_arguments(arguments, relationship_bound=relationship_bound, decision=decision)
+    from agent import joint_judgment
+    if joint_judgment.marked(decision):
+        if source!='lv4' or reply!=joint_judgment.require_arguments(args,decision).reply():raise ValueError('joint_reply_changed')
+        return
     from agent import thing_suggestion
     if thing_suggestion.marked(decision):
         if source!='object' or reply!=thing_suggestion.require_arguments(args,decision)['reply']:raise ValueError('thing_suggestion_reply_changed')
@@ -823,6 +851,12 @@ def project_lv4_decision(result, text):
            for item in opinion.suggested_actions):
         return deferred_lv4_decision()
     summaries = [item.summary.removeprefix("선택 후보: ") for item in opinion.suggested_actions]
+    joint_check=getattr(result,'_joint_check',None)
+    joint=joint_check(checked) if callable(joint_check) else None
+    if joint is not None:
+        return Lv4ProductionDecision('ADOPTED',joint.reply(),joint.arguments(),confidence=opinion.confidence,
+            evidence_links=tuple(result.evidence_read_links),evidence_complete=True,
+            model_evidence_refs=tuple(result._model_evidence_refs),joint_judgment=joint.model_dump(mode='json'))
     place_check=getattr(result,'_place_suggestion_check',None)
     place=place_check(checked) if callable(place_check) else None
     if place is not None:
@@ -955,7 +989,8 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             reference_time = datetime.now(timezone.utc)
             current_only = current_only_request(text, reference_time)
             selected = () if current_only else tuple({"content": item.content, "relevance": item.relevance,
-                              "confidence": getattr(item, "confidence", None)} for item in memories[:4])
+                              "confidence": getattr(item, "confidence", None),
+                              "_source_message_ids": tuple(str(x) for x in (getattr(item,'evidence_message_ids',None) or ()))} for item in memories[:4])
             bridge = _make_bridge(context.user_id, selected).build(
                 user_id=context.user_id, current_utterance=text, reference_time=reference_time, current_only=current_only,
             )

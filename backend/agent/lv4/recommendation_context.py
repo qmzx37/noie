@@ -22,6 +22,15 @@ class MemoryContext(ContractModel):
     relevance: Score
     confidence: Score | None = None
     observed_at: AwareDatetime | None = None
+    object_report_ref: Literal['object_0'] | None = None
+    relationship_report_ref: Literal['relationship_0','relationship_1','relationship_2'] | None = None
+
+
+def selected_memories(memories,question):
+    """A server-proposed Object scope still requires exact source proof before the model."""
+    from agent.recommendation_context import related_memories
+    topical=related_memories(memories,question)
+    return [m for m in memories if m in topical or m.object_report_ref=='object_0'][:4]
 
 
 class ScheduleContext(ContractModel):

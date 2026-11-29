@@ -317,6 +317,10 @@ def validate_recovery_binding(db, context, row, action, *, response=None, now=No
         validate_sidecar(db, context.user_id, authority, request_id=context.request_id,
             response_hash=envelope.response_sha256)
     verify_usage(db)
+    from agent import joint_judgment
+    if joint_judgment.marked(action.metadata_.get('chat_delivery',{}).get('decision')):
+        joint_judgment.validate_saved(db,context,row,action,envelope,now=now)
+        return envelope
     schedule_snapshots=[]
     from contextlib import nullcontext
     with read_scope(db) if any(s.domain=='schedule' for s in envelope.evidence) else nullcontext():
@@ -434,7 +438,8 @@ def persist_recovery_binding(db, context, receipt, response, *, evidence_links=(
         action.metadata_ = metadata
         row.metadata_ = {**row.metadata_, "chat_recovery_sha256": digest(payload)}
     from agent.place_suggestion import marked
-    if marked(receipt.binding.get('decision')):
+    from agent.joint_judgment import marked as joint_marked
+    if marked(receipt.binding.get('decision')) or joint_marked(receipt.binding.get('decision')):
         # Flush only within this existing transaction; Place's read verifier must
         # not inspect a dirty ORM session. A failed verification still rolls back.
         db.flush()

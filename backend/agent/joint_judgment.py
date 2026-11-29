@@ -1,0 +1,238 @@
+"""Source-only joint suggestions, without model fact strings or domain execution authority."""
+import json
+from datetime import datetime,timezone
+from typing import Literal
+from pydantic import AwareDatetime,Field,model_validator
+from agent.lv4.schemas import ContractModel,ShortText,OpinionEvidence,AgentOpinion
+from agent.place_suggestion import PlaceSuggestion
+
+PROFILE='joint-judgment-v1'
+
+
+class JointOption(ContractModel):
+    operation:Literal['consider_place','defer_place','continue_use','check_use','review_repair','review_replacement']
+    place:PlaceSuggestion|None=None
+    object_ref:Literal['object_0']|None=None
+    context_refs:tuple[ShortText,...]=Field(default=(),max_length=6)
+
+    @model_validator(mode='after')
+    def target(self):
+        if (self.place is not None)==(self.object_ref is not None):raise ValueError('joint_target_required')
+        if (self.place is not None)!=(self.operation in {'consider_place','defer_place'}):raise ValueError('joint_operation_target')
+        if len(set(self.refs()))!=len(self.refs()):raise ValueError('joint_duplicate_ref')
+        return self
+
+    def refs(self):return [*(self.place.refs() if self.place else (self.object_ref,)),*self.context_refs]
+
+
+class JointPlan(ContractModel):
+    version:Literal['joint-judgment-v1']
+    choices:tuple[JointOption,...]=Field(min_length=1,max_length=2)
+
+
+class Material(ContractModel):
+    plan:JointPlan
+    question:ShortText
+    captured_at:AwareDatetime
+    rows:dict[str,dict]=Field(min_length=1,max_length=7)
+    sources:tuple[dict,...]=Field(min_length=1,max_length=7)
+
+    def arguments(self):
+        from agent.recommendation_schemas import RecommendationArguments
+        pairs=[render(option,self.question,self.rows,self.captured_at) for option in self.plan.choices]
+        if len({p[0] for p in pairs})!=len(pairs):raise ValueError('joint_duplicate_choice')
+        rationale=' '.join(dict.fromkeys([*(p[2] for p in pairs if p[2]),*(p[1] for p in pairs)]))
+        return RecommendationArguments(primary_action=pairs[0][0],alternative_action=pairs[1][0] if len(pairs)==2 else None,
+            rationale=rationale,confidence=.7,recommendation_kind='tradeoff' if len(pairs)==2 else 'direct')
+
+    def reply(self):
+        args=self.arguments()
+        return '\n'.join([args.rationale,'- 선택 후보: '+args.primary_action,*(['- 선택 후보: '+args.alternative_action] if args.alternative_action else [])])
+
+
+def render(option,question,rows,now):
+    from agent.lv4.state_specialist import fuse_state
+    refs=option.refs()
+    if any(ref not in rows for ref in refs):raise ValueError('joint_unknown_ref')
+    selected={ref:rows[ref] for ref in refs}
+    states=[OpinionEvidence(source_type='state',evidence_ref=ref,summary=r['summary'],interpretation=True)
+        for ref,r in selected.items() if r['domain'] in {'body','emotion','cognitive'}]
+    scores=[r['confidence'] for r in selected.values() if r['domain'] in {'body','emotion','cognitive'}]
+    state=AgentOpinion(agent_name='state',conclusion='Source-bound observations',evidence=states,
+        confidence=min(scores) if scores and all(s is not None for s in scores) else None,result_status='OK') if states else None
+    load=bool(fuse_state(state,reference_time=now,current_utterance=question).constraints)
+    timed=any(r['domain']=='schedule' for r in selected.values())
+    goals=[json.loads(r['summary']) for r in selected.values() if r['domain']=='goal']
+    goal=''
+    if goals:
+        from agent.lv4.goal_context import related
+        from agent.lv4.recommendation_specialist import GOAL_WORDS
+        if len(goals)!=1 or not related(goals[0]['statement'],question):raise ValueError('joint_goal_unrelated')
+        labels={'study':'공부','development':'개발','assignment':'과제'}
+        names=[labels[k] for k,words in GOAL_WORDS.items() if any(w in goals[0]['statement'].lower() for w in words)]
+        if len(names)!=1:raise ValueError('joint_goal_ambiguous')
+        goal=f'과거에 선언한 {names[0]} 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요. '
+    constraint=('보고된 부담과 예정 일정을 고려해 지금 행동을 서두르지 않는 선택이에요. ' if load and timed else
+        '보고된 부담을 고려해 당장 결정을 서두르지 않는 선택이에요. ' if load else
+        '예정 일정과 충돌하지 않도록 실행 시점은 뒤로 두는 선택이에요. ' if timed else '')
+    if option.place:
+        from agent.lv4.place_context import PlaceContext,current_preference_report
+        option.place.question(question)
+        summaries={ref:selected[ref]['summary'] for ref in option.place.refs()}
+        if any(selected[ref]['domain']!='place' for ref in option.place.refs()):raise ValueError('joint_place_source_kind')
+        option.place.arguments(summaries)
+        places=[PlaceContext.model_validate({**json.loads(s),'relevance':1}) for s in summaries.values()]
+        identities={selected[ref]['identity'] for ref in option.place.refs()}
+        if len(identities)!=1 or None in identities or any(current_preference_report(p,question) for p in places):
+            raise ValueError('joint_place_identity_or_current_report')
+        identity=next(iter(identities));visits=set()
+        for ref,r in rows.items():
+            if r['domain']!='place':continue
+            item=PlaceContext.model_validate({**json.loads(r['summary']),'relevance':1})
+            if current_preference_report(item,question):raise ValueError('joint_current_preference_precedes_history')
+            if r['identity']!=identity:continue
+            if item.preference_status or (item.kind=='preference' and item.preference!='like'):
+                raise ValueError('joint_place_conflicting_report')
+            if item.kind=='visit':visits.add(ref)
+        if set(option.place.experience_refs)!=visits:raise ValueError('joint_place_experience_omitted')
+        if (load or timed) and option.operation!='defer_place':raise ValueError('joint_immediate_visit_unproven')
+        label=json.dumps(places[0].confirmed_place_label,ensure_ascii=False)
+        purpose={'reading':'독서','study':'공부','rest':'휴식'}[option.place.purpose]
+        action=(f'지금 이동 대신, 일정과 현재 부담을 확인한 뒤 {label}에서 {purpose}해 보는 것을 제안해요.'
+            if option.operation=='defer_place' else f'{label}에서 {purpose}해 보는 것을 제안해요.')
+        reason=f'직접 보고한 선호 {json.dumps(places[0].report.quote,ensure_ascii=False)}'
+        for p in places[1:]:reason+='와 경험 '+json.dumps(p.report.quote,ensure_ascii=False)
+        reason+='를 바탕으로 고른 조건부 후보예요. 현재 영업·혼잡도·거리·이동시간은 확인하지 않았어요. '
+    else:
+        item=selected[option.object_ref]
+        if item['domain']!='object':raise ValueError('joint_object_source_kind')
+        from agent.lv4.object_context import named,requested_facets
+        if not named(item['label'],question) or not requested_facets(question):raise ValueError('joint_object_unrelated')
+        data=json.loads(item['summary']);current=data['current'];history=data['history']
+        facts=[f for f in history if f['kind']=='evaluation' and f.get('reason')]
+        if not facts:raise ValueError('joint_object_reason_missing')
+        active=[f for f in facts if f['scope']=='current']
+        facts=active or facts
+        if len({f['value'] for f in facts})>1:raise ValueError('joint_object_evaluation_conflict')
+        if item['use_unavailable'] and option.operation!='check_use':raise ValueError('joint_current_use_unavailable')
+        if option.operation=='continue_use' and current.get('condition')!='working':raise ValueError('joint_working_unconfirmed')
+        if option.operation in {'review_repair','review_replacement'} and current.get('condition')!='broken':
+            raise ValueError('joint_current_fault_unconfirmed')
+        if option.operation=='review_replacement' and current.get('ownership')!='owns':raise ValueError('joint_ownership_unconfirmed')
+        label=json.dumps(item['label'],ensure_ascii=False)
+        operations={'continue_use':f'{label}의 사용을 이어가며 보고한 경험이 현재 용도에서도 이어지는지 확인해 보세요.',
+            'check_use':f'{label}의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.',
+            'review_repair':f'{label}의 수리 가능 여부를 확인하는 쪽을 검토해 보세요.',
+            'review_replacement':f'{label}의 수리 가능 여부와 교체 대안을 비교해 보세요.'}
+        action=('일정을 마친 뒤, ' if timed else '')+operations[option.operation]
+        quote=json.dumps(facts[-1]['quote'],ensure_ascii=False)
+        reason=f'보고하신 {quote} 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. '
+        if current.get('condition')=='working':reason+='현재 정상 작동 보고와 과거 평가는 구분했어요. '
+        for ref,r in selected.items():
+            if r['domain']=='memory':
+                if not set(r['message_ids'])&set(item['message_ids']) or r['summary'].strip(' .!?') not in {f['quote'].strip(' .!?') for f in history}:
+                    raise ValueError('joint_memory_wrong_object')
+        reason+='제품 가격·사양·고장 원인은 확인하지 않았어요. '
+    return action,reason,constraint+goal
+
+
+def compile_material(plan,context,evidence,links):
+    from agent.chat_recommendation_binding import SourceBinding,digest
+    by_ref={e.evidence_ref:e for e in evidence if e.source_type!='utterance'}
+    sources={link.evidence_ref:link for link in links}
+    rows={}
+    for ref,item in by_ref.items():
+        link=sources[ref]
+        if link.validity!='VERIFIED_SOURCE':raise ValueError('joint_unverified_source')
+        if link.domain not in {'place','object','goal','body','emotion','cognitive','schedule','memory'}:raise ValueError('joint_unsupported_source')
+        row=dict(domain=link.domain,summary=item.summary,message_ids=[str(x) for x in link.message_ids])
+        if link.domain=='object':
+            row.update(label=context.objects[0].label,use_unavailable=context.objects[0]._origin['use_unavailable'])
+        if link.domain=='place':
+            ident=next(p._source_origin.identity_id for i,p in enumerate(context.places) if f'place_{i}'==ref)
+            row['identity']=str(ident) if ident is not None else None
+        if link.domain in {'body','emotion','cognitive'}:row['confidence']=getattr(context.state_context,link.domain).confidence
+        rows[ref]=row
+    valid=[];rejected=[]
+    for i,option in enumerate(plan.choices):
+        try:
+            # Missing a supplied state/time constraint cannot authorize immediate activity.
+            required={ref for ref,r in rows.items() if r['domain'] in {'body','emotion','cognitive','schedule'}}
+            if not required<=set(option.refs()):raise ValueError('joint_constraint_omitted')
+            render(option,context.current_utterance,rows,context.reference_time)
+            valid.append(option)
+        except (ValueError,KeyError,TypeError) as error:rejected.append((i,str(error)))
+    if not valid:raise ValueError('joint_no_supported_choice')
+    proofs=tuple(SourceBinding(domain=link.domain,evidence_ref=ref,owner_id=link.owner_id,record_id=link.record_id,
+        message_ids=link.message_ids,snapshot_sha256=digest(link.snapshot),usage='MODEL_REPORTED_USED').model_dump(mode='json')
+        for ref,link in sources.items())
+    result=Material(plan=JointPlan(version=PROFILE,choices=tuple(valid)),question=context.current_utterance,
+        captured_at=context.reference_time,rows=rows,sources=proofs)
+    result.arguments()
+    return result,rejected
+
+
+def marked(decision):return isinstance(decision,dict) and 'joint_judgment' in decision
+
+
+def require_arguments(arguments,decision):
+    material=Material.model_validate(decision['joint_judgment'])
+    if decision.get('status')!='ADOPTED' or decision.get('source')!='lv4' or arguments!=material.arguments():raise ValueError('joint_arguments_changed')
+    return material
+
+
+def validate_saved(db,context,row,action,envelope,*,now=None):
+    from agent.place_read_scope import read_scope
+    with read_scope(db):return _validate_saved(db,context,row,action,envelope,now=now)
+
+
+def _validate_saved(db,context,row,action,envelope,*,now=None):
+    from agent.chat_recommendation_binding import SourceBinding,_source_snapshot,digest
+    from agent.recommendation_schemas import RecommendationArguments
+    from models import Message
+    decision=action.metadata_['chat_delivery']['decision'];material=Material.model_validate(decision['joint_judgment'])
+    if material.question!=db.get(Message,context.user_message_id).content:
+        raise ValueError('joint_question_changed')
+    if tuple(SourceBinding.model_validate(s) for s in material.sources)!=envelope.evidence:raise ValueError('joint_sources_changed')
+    if set(material.rows)!={s.evidence_ref for s in envelope.evidence}:raise ValueError('joint_rows_changed')
+    now=now or datetime.now(timezone.utc)
+    for source in envelope.evidence:
+        if source.owner_id!=context.user_id:raise ValueError('joint_owner_changed')
+        snapshot=_source_snapshot(db,source,now,question=material.question)
+        if digest(snapshot)!=source.snapshot_sha256:raise ValueError('joint_source_changed')
+        r=material.rows[source.evidence_ref]
+        if r['domain']!=source.domain or r['message_ids']!=[str(x) for x in source.message_ids]:raise ValueError('joint_row_changed')
+        if source.domain=='object' and (r['summary']!=snapshot[0]['projection']['summary'] or r['label']!=snapshot[0]['projection']['label']
+                or r['use_unavailable']!=snapshot[0]['use_unavailable']):raise ValueError('joint_object_changed')
+        if source.domain=='place':
+            from agent.place_experience_service import read_place_source
+            origin=read_place_source(db,source.owner_id,source.record_id,now,material.question)
+            if r['summary']!=origin.summary or r['identity']!=str(origin.identity_id):raise ValueError('joint_place_changed')
+        if source.domain=='memory' and r['summary']!=snapshot[0]:raise ValueError('joint_memory_changed')
+        if source.domain=='goal':
+            from agent.lv4.goal_context import GoalContext
+            expected=GoalContext(statement=snapshot[0]['statement'],reported_at=snapshot[0]['reported_at']).summary()
+            if r['summary']!=expected:raise ValueError('joint_goal_changed')
+        if source.domain in {'body','emotion','cognitive'}:
+            from agent.lv4.read_providers import read_body_source,read_emotion_source,read_cognitive_source
+            from agent.lv4.state_specialist import AXES
+            origin={'body':read_body_source,'emotion':read_emotion_source,'cognitive':read_cognitive_source}[source.domain](db,source.owner_id,source.record_id,now)
+            expected=source.domain+': '+', '.join(f'{axis}={value}' for axis,value in zip(AXES[source.domain],origin.values) if value is not None)
+            expected+='; time_basis=recorded_at; actual_observed_at=unknown'
+            if r['summary']!=expected or r['confidence']!=origin.values[-1]:raise ValueError('joint_state_changed')
+        if source.domain=='schedule':
+            s=snapshot[0];expected=f"{s['title'][:120]}; start_at={s['start_at']}; end_at={s['end_at'] or 'unknown'}"
+            if r['summary']!=expected:raise ValueError('joint_schedule_changed')
+    require_arguments(RecommendationArguments.model_validate(action.arguments),decision)
+    if material.reply()!=envelope.response['reply']:raise ValueError('joint_reply_changed')
+    return material
+
+
+def opinion_stamp(opinion):
+    from agent.chat_recommendation_binding import digest
+    return digest(dict(conclusion=opinion.conclusion,actions=[a.model_dump() for a in opinion.suggested_actions],
+        evidence=[e.model_dump() for e in opinion.evidence]))
+
+
+def reviewed_opinion(opinion):
+    return opinion is not None and any(r.code=='joint_source_contract' and r.summary==opinion_stamp(opinion) for r in opinion.risks)

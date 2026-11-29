@@ -13,8 +13,9 @@ from agent.future_work_suggest import FutureWork
 from .place_question import PlaceQuestion
 from .object_question import ObjectQuestion
 from agent.place_suggestion import PlaceSuggestion
+from agent.joint_judgment import JointPlan
 
-from .recommendation_context import RecommendationContext, related_relationship, relationship_choice, relationship_evidence_summary
+from .recommendation_context import RecommendationContext, related_relationship, relationship_choice, relationship_evidence_summary, selected_memories
 from .state_specialist import state_review_issues, fuse_state, with_fusion_summary, StateFusion
 from .schemas import AgentOpinion, ContractModel, OpinionEvidence, OpinionRisk, ShortText, SpecialistInput, SuggestedAction
 from .specialist import SpecialistAgent
@@ -35,6 +36,7 @@ class RecommendationDecision(ContractModel):
     place_question: PlaceQuestion | None = None
     object_question: ObjectQuestion | None = None
     place_suggestion: PlaceSuggestion | None = None
+    joint: JointPlan | None = None
     semantic_candidates: tuple[SemanticCandidate, ...] = Field(default=(), max_length=2)
 
     @model_validator(mode="after")
@@ -42,6 +44,8 @@ class RecommendationDecision(ContractModel):
         """같은 근거를 부풀려 중복 출력하지 않습니다."""
         if len(set(self.used_evidence_refs)) != len(self.used_evidence_refs):
             raise ValueError("근거 참조는 중복될 수 없습니다.")
+        if self.joint is not None and (self.needs_user_input or self.input_question is not None or any((self.place_question,self.object_question,self.place_suggestion,self.future_work,self.semantic_profile))):
+            raise ValueError('joint_decision_invalid')
         if self.needs_user_input and (self.recommendation is not None or (self.input_question is None and self.place_question is None and self.object_question is None)):
             raise ValueError("필수 정보 질문은 추천 없이 명확한 질문으로 반환해야 합니다.")
         if not self.needs_user_input and self.input_question is not None:
@@ -231,7 +235,7 @@ def contextual_candidate_order(candidates: list[str], fusion: StateFusion, conte
     period = next((match[1] for c in reversed(facts) if re.search(r"하고싶|선호|원해|할거", c)
         for match in [re.search(r"(오전|아침|저녁|밤)에", c)] if match), None)
     historical, preference_refs = [], []
-    for index, item in enumerate(related_memories(context.memories, question)):
+    for index, item in enumerate(selected_memories(context.memories, question)):
         ref = f"memory_{index}";content = re.sub(r"\s+", "", item.content)
         if ref not in supplied or supplied[ref].summary != item.content or item.confidence is None or item.confidence < .5:
             continue
@@ -376,7 +380,7 @@ def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
             if item.observed_at is not None and not now-timedelta(minutes=120) <= item.observed_at <= now:
                 continue
             result.append(item)
-    for index, item in enumerate(related_memories(context.memories, question)):
+    for index, item in enumerate(selected_memories(context.memories, question)):
         # 기존 retrieval의 .55 / Top-K 4는 변경하지 않습니다. 질문 주제가 없으면 개인 Memory는 제외합니다.
         if item.relevance >= 0.55 and (item.observed_at is None or item.observed_at <= now):
             result.append(OpinionEvidence(source_type="memory", evidence_ref=f"memory_{index}", summary=item.content, observed_at=item.observed_at, interpretation=True, relevance=item.relevance))
@@ -452,6 +456,14 @@ class RecommendationSpecialist(SpecialistAgent):
         decision = RecommendationDecision.model_validate(decision.model_dump())
         if any(ref not in available for ref in decision.used_evidence_refs):
             raise ValueError("전달하지 않은 근거를 사용할 수 없습니다.")
+        if decision.joint is not None:
+            from agent.joint_judgment import opinion_stamp
+            if decision.recommendation is None or set(decision.used_evidence_refs)!=set(available):raise ValueError('joint_source_coverage')
+            args=decision.recommendation
+            opinion=AgentOpinion(agent_name='recommendation',conclusion=args.primary_action,confidence=args.confidence,
+                evidence=list(available.values()),suggested_actions=[dict(type='recommendation',intent='suggest_recommendation',mode='suggest',summary=s)
+                    for s in (args.primary_action,args.alternative_action) if s],result_status='OK')
+            return opinion.model_copy(update={'risks':[OpinionRisk(code='joint_source_contract',summary=opinion_stamp(opinion))]})
         if self._product_state_evaluation and any(available[ref].source_type == "state" for ref in decision.used_evidence_refs):
             raise ValueError("candidate_model_state_ref_not_supplied")
         # adapter 밖에서 주입된 일반 조언도 명백한 대상 누락을 숨길 수 없게 계약을 검사합니다.
@@ -502,6 +514,8 @@ class RecommendationSpecialist(SpecialistAgent):
         from .relationship_advice import candidate_order
         ordered, relationship_selection = candidate_order(ordered, request, fusion)
         if relationship_selection is not None:
+            if not set(relationship_selection['memory_preference_refs'])<=set(decision.used_evidence_refs):
+                raise ValueError('relationship_preference_reference_missing')
             selection["relationship_options"] = relationship_selection
         if semantic and ordered:
             by_text = {c.render(request.current_utterance): c for c in semantic}

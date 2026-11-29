@@ -234,6 +234,19 @@ def unsealed_action_disclosure(items, text: str) -> bool:
     return False
 
 
+def memory_preference(content, question):
+    """A bounded direct own preference; the existing operation parser supplies its kind."""
+    try:subject=semantic_subject(question)
+    except ValueError:return None
+    clause=re.fullmatch(r"(?:나는|저는)\s+"+re.escape(subject)+r"와\s+대화하기\s+전에\s+(.+)\s+것을\s+선호(?:해|해요|합니다)[.!]?",content.strip())
+    if clause is None:return None
+    operation=clause[1]
+    # Only a complete supported private-draft operation, not a keyword in a negation/quote.
+    if not operation.endswith('작성하는'):return None
+    rendered=operation.removesuffix('작성하는')+'작성해볼까요?'
+    return 'draft' if public_operation(rendered,question) and action_kind(rendered)=='draft' else None
+
+
 def candidate_order(candidates, context, fusion):
     """Keep at most the two supplied choices; a bad shared rationale is never rewritten here."""
     from .recommendation_context import relationship_choice
@@ -255,12 +268,23 @@ def candidate_order(candidates, context, fusion):
         reasons[str(index)] = sorted(risks)
         if not risks:
             selected.append(candidate)
+    preference_refs=[]
+    if not explicit_contact_choice(context.current_utterance) and not current_distance_request(context.current_utterance):
+        from .recommendation_context import selected_memories
+        preferences=[(f'memory_{i}',memory_preference(m.content,context.current_utterance))
+            for i,m in enumerate(selected_memories(context.memories,context.current_utterance)) if m.relevance>=.55 and m.relationship_report_ref is not None]
+        kinds={kind for _,kind in preferences if kind is not None}
+        if len(kinds)==1:
+            preferred=next(iter(kinds))
+            if any(action_kind(candidate)==preferred for candidate in selected):
+                selected.sort(key=lambda candidate:action_kind(candidate)!=preferred)
+                preference_refs=[ref for ref,kind in preferences if kind==preferred]
     if "body_load" in fusion.constraints and not explicit_contact_choice(context.current_utterance):
         # A shorter preparation option is not a ban on contact or a new State inference.
         selected.sort(key=lambda candidate: action_kind(candidate) != "draft")
     return tuple(selected), dict(rejected=reasons, body_load="body_load" in fusion.constraints,
         explicit_choice=explicit_contact_choice(context.current_utterance),
-        supplied_count=len(candidates), selected_count=len(selected))
+        supplied_count=len(candidates), selected_count=len(selected), memory_preference_refs=preference_refs)
 
 
 def option_explanation(actions):

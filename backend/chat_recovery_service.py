@@ -57,6 +57,7 @@ def _lock_sources(db, envelope, user_id):
     from models.emotion_event import EmotionEvent
     from models.cognitive_state_event import CognitiveStateEvent
     from models.relationship_event import RelationshipEvent
+    from models import ObjectIdentity,Schedule,DreamGoal
     if envelope.user_id != user_id or any(s.owner_id != user_id for s in envelope.evidence):
         raise RecoveryRejected("UNKNOWN")
     relation_ids = set()
@@ -83,7 +84,8 @@ def _lock_sources(db, envelope, user_id):
                 relationships_locked = True
             continue
         model = {"memory": Memory, "place": PlaceEvent, "body": BodyStateEvent, "emotion": EmotionEvent,
-            "cognitive": CognitiveStateEvent,'relationship':RelationshipEvent}[source.domain]
+            "cognitive": CognitiveStateEvent,'relationship':RelationshipEvent,
+            'object':ObjectIdentity,'schedule':Schedule,'goal':DreamGoal}[source.domain]
         if db.scalar(select(model).where(model.id == source.record_id, model.user_id == user_id)
                 .with_for_update(read=True)) is None:
             raise RecoveryRejected("source_invalid")

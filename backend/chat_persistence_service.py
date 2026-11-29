@@ -600,7 +600,10 @@ def complete_chat_request(
             if state_bound:
                 from agent.chat_recommendation_binding import validate_recovery_binding, body_adoption_deadline, emotion_adoption_deadline, cognitive_adoption_deadline
                 from agent.recommendation_service import verify_chat_receipt
+                from agent.joint_judgment import marked as joint_marked
                 from chat_request_lifecycle import database_now
+                if joint_marked(recommendation_decision):
+                    db.flush()  # Keep source validation clean within the completion transaction.
                 row, action = verify_chat_receipt(db, context, content, source, recommendation_delivery)
                 now = database_now(db)
                 envelope = validate_recovery_binding(db, context, row, action, response=response, now=now)
@@ -611,7 +614,8 @@ def complete_chat_request(
                     raise AccountWriteRejected("state_source_missing")
             if recommendation_delivery is not None:
                 from agent.recommendation_service import bind_chat_recommendation
-                if place_bound:db.flush()
+                from agent.joint_judgment import marked as joint_marked
+                if place_bound or joint_marked(recommendation_decision):db.flush()
                 bind_chat_recommendation(db, context, assistant_message, content, source, recommendation_delivery, response=response)
             if assistant_memory_grounding is not None:
                 from memory_service import bind_assistant_memory_grounding

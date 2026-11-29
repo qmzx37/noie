@@ -172,7 +172,8 @@ def verify_completed_sealed_chat(db, context, assistant, response, *, _daily_epo
     if "chat_recovery" in action.metadata_ or row.metadata_.get("chat_recovery_sha256") is not None:
         from agent.chat_recommendation_binding import _validate_sealed_delivery
         envelope=_validate_sealed_delivery(db, context, row, action, response=response)
-        if any(source.domain in {'schedule','goal'} for source in envelope.evidence):
+        if (any(source.domain in {'schedule','goal'} for source in envelope.evidence)
+                or isinstance(binding.get('decision'),dict) and 'joint_judgment' in binding['decision']):
             from agent.chat_recommendation_binding import validate_recovery_binding
             validate_recovery_binding(db,context,row,action,response=response)
     elif (row.metadata_.get("chat_delivery", {}).get("response_sha256") is not None

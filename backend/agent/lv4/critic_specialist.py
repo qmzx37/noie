@@ -212,7 +212,8 @@ class CriticSpecialist(SpecialistAgent):
             state_sources = [] if state is None else [item for item in state.evidence if item.source_type == "state"][:3]
             fusion = fuse_state(state, reference_time=request.reference_time, current_utterance=request.current_utterance)
             proposed = [item.summary for item in choices]
-            if request.reference_time is not None:
+            from agent.joint_judgment import reviewed_opinion
+            if request.reference_time is not None and not reviewed_opinion(recommendation):
                 selection_context = RecommendationContext(current_utterance=request.current_utterance, reference_time=request.reference_time,
                     memories=request.relevant_constraints.memories, schedules=request.relevant_constraints.schedules,goals=request.relevant_constraints.goals)
                 ordered, _ = contextual_candidate_order(proposed, fusion, selection_context, prepare_evidence(selection_context))

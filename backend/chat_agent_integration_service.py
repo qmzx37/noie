@@ -226,7 +226,9 @@ def stage_final_chat_recommendation(context, arguments, reply, source, decision,
         from agent.lv4.schedule_source import require_time_window
         if source!='lv4' or not evidence_complete or any(link.validity!='VERIFIED_SOURCE' for link in schedule_links):
             raise ValueError('schedule_evidence_incomplete')
-        require_time_window([link.snapshot for link in schedule_links],arguments,datetime.now(timezone.utc))
+        from agent.joint_judgment import marked as joint_marked
+        # Joint schedule choices explicitly defer activity; they never promise a duration before the event.
+        if not joint_marked(decision):require_time_window([link.snapshot for link in schedule_links],arguments,datetime.now(timezone.utc))
         binding['schedule_source_bound']=True
     lease = getattr(context, "chat_lease", None)
     if lease is not None:

@@ -48,7 +48,7 @@ def requested_facets(question):
 
 def read(db, owner, question, *, purpose='GENERAL_PERSONALIZATION', _matches=None):
     """Only one exact named Identity; no last-mentioned/pronoun/label-equality inference."""
-    from agent.thing_report_service import reports, temporal_state
+    from agent.thing_report_service import reports, temporal_state, current_use_unavailable
     facets=requested_facets(question)
     if not facets:return []
     matches=selection(db,owner,question) if _matches is None else _matches
@@ -62,7 +62,11 @@ def read(db, owner, question, *, purpose='GENERAL_PERSONALIZATION', _matches=Non
     # Current state is a projection, not an old quote restated as current fact.
     current={k:v for k,v in state.items() if k in facets}
     history=[]
-    for r,f in reversed(facts):
+    ordered=list(reversed(facts))
+    if any(word in question for word in ('평가','불편','만족','이유','경험')):
+        # A bounded projection must retain the requested reason, not only newer state updates.
+        ordered.sort(key=lambda pair:not (pair[1]['facet']=='evaluation' and pair[1]['reason_text']))
+    for r,f in ordered:
         if len(history)==3:break
         if f['temporal']=='current' and current.get(f['facet'])!=f['value']:continue
         history.append(dict(kind=f['facet'],value=f['value'],scope=f['temporal'],quote=f['quote'],
@@ -77,6 +81,7 @@ def read(db, owner, question, *, purpose='GENERAL_PERSONALIZATION', _matches=Non
     item=ObjectContext(label=target['alias'],summary=summary)
     item._origin=dict(owner=str(owner),identity=str(ident),purpose=purpose,question=question,
         snapshot=digest(dict(identity=target,reports=[(r['id'],r['digest']) for r in values])),
+        use_unavailable=current_use_unavailable(values,state),
         projection=item.model_dump(),messages=sorted({r['message_id'] for r in values}))
     return [item]
 

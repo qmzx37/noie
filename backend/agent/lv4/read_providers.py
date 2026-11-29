@@ -181,7 +181,7 @@ def read_cognitive_source(db, user_id, record_id, now):
     return CognitiveOrigin(user_id, row.id, source.id, row.created_at, values, snapshot)
 
 
-def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None, relationship_origins=(), place_origins=(), object_origins=(), schedule_origins=(), goal_origins=()):
+def read_evidence_links(*, session_factory, user_id, memories, evidence, reference_time, question=None, body_origin=None, emotion_origin=None, cognitive_origin=None, relationship_origins=(), place_origins=(), object_origins=(), schedule_origins=(), goal_origins=(), object_memory_refs=(), relationship_memory_refs=None):
     """선택한 근거와 현재/보고된 Place를 원문으로 역추적합니다. 식별자는 모델에 보내지 않습니다."""
     selected = tuple(memories)[:4]
     targets = [item for item in evidence if item.source_type in {"memory", "place", "relationship", "object", "schedule", "goal"}
@@ -313,8 +313,21 @@ def read_evidence_links(*, session_factory, user_id, memories, evidence, referen
                     expected = getattr(candidate, "evidence_message_ids", None)
                     if expected is not None and frozenset(row.id for row in rows) != expected:
                         raise PermissionError("evidence_memory_rebound")
+                    if item.evidence_ref in object_memory_refs:
+                        if len(object_origins)!=1:raise PermissionError('object_memory_scope_missing')
+                        origin=object_origins[0]
+                        quotes={f['quote'].strip(' .!?') for f in json.loads(origin['projection']['summary'])['history']}
+                        if (not {str(r.id) for r in rows}&set(origin['messages']) or memory.content.strip(' .!?') not in quotes):
+                            raise PermissionError('object_memory_source_mismatch')
                     for source in rows:
                         require_source_use(db, user_id, source, "RECOMMENDATION")
+                    from .relationship_advice import memory_preference
+                    if item.evidence_ref in (relationship_memory_refs or {}):
+                        target=next((origin for origin in relationship_origins if origin.evidence_ref==relationship_memory_refs[item.evidence_ref]),None)
+                        if (target is None or target.owner_id!=user_id or memory_preference(item.summary,question) is None or memory.kind!='preference'
+                                or item.summary!=memory.content or len(rows)!=1 or rows[0].content!=memory.content
+                                or rows[0].id not in target.message_ids):
+                            raise PermissionError('relationship_preference_source_mismatch')
                     from memory_temporal import memory_core_enabled, revised_source_pairs
                     if memory_core_enabled():
                         revised = revised_source_pairs(db, user_id, [source.id for source in rows])

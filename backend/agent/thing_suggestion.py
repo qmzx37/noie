@@ -1,7 +1,7 @@
 """Server-owned Object replacement advice. No model fact strings or external product claims."""
 from uuid import UUID
 from agent.thing_transition_schemas import digest
-from agent.thing_report_service import reports,identity,temporal_state
+from agent.thing_report_service import reports,identity,temporal_state,current_use_unavailable
 from agent.recommendation_schemas import RecommendationArguments
 
 
@@ -32,9 +32,7 @@ def build(db,owner,ident,question):
     if purpose:rationale+='보고한 사용 목적: '+purpose+'. '
     rationale+='제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.'
     operation='교체를 결정하기 전에 보고한 불편 이유와 사용 목적을 비교 기준으로 정리하고, 수리 후 계속 사용할지 새 구매 후보와 비교해 보세요.'
-    disposed=[r['recorded_at'] for r,f in self_facts if f['facet']=='disposition']
-    current_use=[r['recorded_at'] for r,f in self_facts if f['temporal']=='current' and f['facet'] in {'usage','ownership'}]
-    if current.get('ownership')=='not_owns' or (disposed and (not current_use or max(disposed)>max(current_use))):
+    if current_use_unavailable(values,current):
         operation='계속 보유한 기기라고 전제하지 말고, 새 구매 후보의 사용 목적과 보고한 불편 이유를 비교 항목으로 정리해 선택해 보세요.'
     elif current.get('condition')=='working':
         operation='현재 정상 작동한다는 보고를 바탕으로 불편이 계속되는지 먼저 확인하고, 실제 사용 목적과 교체 후보를 비교해 보세요.'

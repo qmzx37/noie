@@ -75,6 +75,7 @@ class Lv4ContextBridge:
         if type(current_only) is not bool or (current_only and not current_only_request(question, now)):
             raise ValueError("current_only_request_not_independent")
         values, diagnostics = {}, []
+        memory_rows=[]
         for source in SOURCES + (('goal',) if self._providers.goal is not None else ()):
             provider = getattr(self._providers, source)
             unrelated_relationship = source == "relationship" and not relationship_context_requested(question)
@@ -100,12 +101,35 @@ class Lv4ContextBridge:
                             raise PermissionError("ownership mismatch")
                         rows.append(data)
                     selected = self._project(source, rows, question, now)
+                    if source=='memory':memory_rows=rows
                     status = "loaded" if selected else "filtered" if raw else "empty"
                 except Exception:
                     # 오류를 '기록 없음'으로 표시하지 않고 내부 오류 문자열도 노출하지 않습니다.
                     status, selected = "failed", []
             values[source] = selected
             diagnostics.append(ProviderDiagnostic(source=source, status=status, count=len(selected)))
+        if len(values['object'])==1 and memory_rows:
+            import json
+            item=values['object'][0];origin=item._origin
+            if isinstance(origin,dict):
+                ids=set(origin['messages']);quotes={f['quote'].strip(' .!?') for f in json.loads(item.summary)['history']}
+                proposed=[{**row,**({'object_report_ref':'object_0'} if row['content'].strip(' .!?') in quotes
+                    and ids & set(row.get('_source_message_ids',())) else {})} for row in memory_rows]
+                values['memory']=self._project('memory',proposed,question,now)
+                diagnostics=[d.model_copy(update={'status':'loaded' if values['memory'] else d.status,'count':len(values['memory'])})
+                    if d.source=='memory' else d for d in diagnostics]
+        if values['relationship'] and values['memory']:
+            from .relationship_advice import memory_preference
+            for index,memory in enumerate(values['memory']):
+                if memory_preference(memory.content,question) is None:continue
+                sources={sid for row in memory_rows if row['content']==memory.content for sid in row.get('_source_message_ids',())}
+                refs=[f'relationship_{i}' for i,item in enumerate(values['relationship']) if item._source_origin is not None
+                    and sources & {str(sid) for sid in item._source_origin.message_ids}]
+                if len(refs)==1:values['memory'][index]=memory.model_copy(update={'relationship_report_ref':refs[0]})
+            values['memory']=[memory for memory in values['memory'] if memory_preference(memory.content,question) is None
+                or memory.relationship_report_ref is not None]
+            diagnostics=[d.model_copy(update={'status':'loaded' if values['memory'] else 'filtered','count':len(values['memory'])})
+                if d.source=='memory' else d for d in diagnostics]
         state = StateContext(as_of=now, max_age_seconds=7200, **{name: values[name][0] if values[name] else None for name in ("emotion", "body", "cognitive")})
         context = Lv4CollaborationContext(current_utterance=question, reference_time=now, state_context=state,
             relevant_constraints=CriticConstraints(memories=values["memory"], schedules=values["schedule"], relationships=values["relationship"],goals=values.get('goal',[])), places=values["place"], objects=values['object'])
@@ -184,9 +208,10 @@ class Lv4ContextBridge:
                 observations.append(observation)
             return sorted(observations, key=lambda item: getattr(item, "recorded_at", None) or item.observed_at or datetime.min.replace(tzinfo=now.tzinfo), reverse=True)[:1]
         if source == "memory":
-            memories = [MemoryContext(content=row["content"][:500], relevance=row["relevance"], confidence=row.get("confidence"), observed_at=row.get("observed_at")) for row in rows]
+            memories = [MemoryContext(content=row["content"][:500], relevance=row["relevance"], confidence=row.get("confidence"), observed_at=row.get("observed_at"),object_report_ref=row.get('object_report_ref')) for row in rows]
             valid = [item for item in memories if item.relevance >= 0.55 and (item.observed_at is None or item.observed_at <= now)]
-            return related_memories(valid, question)[:4]
+            from .recommendation_context import selected_memories
+            return selected_memories(valid, question)
         if source == "place":
             places = [PlaceContext(**{key: row[key] for key in PlaceContext.model_fields if key in row and key != "relevance"}, relevance=row.get("relevance", 1.0)) for row in rows]
             for item, row in zip(places, rows):
