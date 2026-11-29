@@ -1,0 +1,119 @@
+NOIE LAB 7.0 - Recommendation acceptance / Critic second deepening
+Date: 2026-11-29 Asia/Seoul
+
+1. Baseline and acceptance
+Recommendation bounded local closure is confirmed from the already adopted
+acceptance matrix in docs/A2_RECOMMENDATION_DEPTH.md. No repeat full audit,
+Recommendation regression suite or redundant Recommendation document commit.
+Recommendation overall PARTIAL; independent real-model reasoning remains NOT_RUN.
+Base/handoff: 988b441a6e83e3f4bd9cefcde2ad9d13b8d2ac71.
+Adopted Recommendation product: b5a01b24bb92aa4ebd1e05f673b9a25a12b0d182.
+Branch: dev/noie-a2-critic-20261129.
+Worktree: C:\Users\qmzx3\noie-worktrees\a2-critic-20261129.
+Original Recommendation worktree started clean and is preserved.
+
+2. Actual defects and changes
+The existing deterministic Critic merged candidate conclusions and reasons;
+generic rationale outcome guarantees escaped review. Completion claims and
+missing comparison dependencies lacked candidate-local results. One bad outcome
+guarantee caused global rejection of an independent, valid alternative.
+Unknown action-goal classification could incorrectly become opinion_conflict.
+
+Added role-restricted ClaimReview/ClaimIssue, exact Recommendation/question hash,
+candidate index/text, separate untrusted rationale, issue type, evidence refs and
+typed correction direction. Existing typed State/Schedule/Goal/Place/Relationship
+checks are reused per candidate; confidence is not converted to factual evidence.
+Completion checking reuses BehaviorSpecialist; source parsing occurs once per
+review. Existing signed comparison dependencies detect missing constraint refs.
+Identical normalized alternatives are diagnosed, not rewritten.
+
+Arbitrator consumes the new result only for a closed isolated issue family and
+only with complete exact input/target binding. It preserves original independent
+actions, can discard a separately reviewed unsupported rationale, and invents no
+new action/fact. Unknown/shared conflicts retain the existing conservative path.
+No replanning loop, full Arbitrator redesign or execution authority was added.
+
+DIAG01 exposed a separate missed claim: an unrecognized free-form guarantee was
+already withheld by the final Suggest Guard, but Critic reported no issue.
+The ordinary server-derived bounded_behavior profile now reuses the exact old
+short-proposal grammar and reports unverifiable_candidate. This requests proper
+structured/source review; it is not universal semantic falsity detection.
+The grammar was factored into behavior_proposal.py without widening acceptance;
+12 representative old/new acceptance checks matched. Other structured profiles
+and attributed performance reports keep their separate existing final contracts.
+
+Product/test files (8): schemas.py, critic_claims.py, critic_specialist.py,
+recommendation_specialist.py, arbitrator_specialist.py, behavior_proposal.py,
+lv4_production_service.py, evals/a2_critic_tests.py under backend/.
+No mobile, DB schema, Migration, source ownership or approval changes.
+
+3. Evaluation and accuracy
+CR01-CR18: same inputs/Assertions before 7 PASS / 11 FAIL; final single execution
+18 PASS / 0 FAIL (before/EVIDENCE.json and final-focused/EVIDENCE.json).
+These are representative contracts, not a universal accuracy score. Some original
+failures mean missing claim-local diagnostics despite prior blocking; others are
+true misses or false rejections. Do not combine those as a single confusion matrix.
+True misses: untrusted rationale guarantee, planned-versus-performed claim,
+comparison evidence dependency. False rejection: valid alternative excluded with
+bad sibling. Existing four uncertainty subcases also failed on the baseline;
+unidentified intent is now distinguished from confirmed constraint contradiction.
+CR19-CR29 cover changed frame/text, duplicates, all-bad alternatives, role limits,
+real /chat rationale isolation, normal costs, uncertainty, simple dialogue and
+duplicate review-target rejection. They passed in focused executions, not one
+29-case integrated run. DIAG01 FAIL and its follow-up PASS are both preserved.
+CR10 newly probes visit-to-preference misuse; it is not a rerun of a complete
+corrected Object/Place user flow. Source/revision guards remain upstream.
+
+Existing pure Critic tests 31 PASS and Arbitrator tests 39 PASS were run at the
+corresponding intermediate source; later additive frame/presentation boundaries
+have focused final evidence. Direct impact: joint 3 PASS, proof/Recommendation
+4 PASS, Behavior 3 PASS, with later focused checks not added as unique totals.
+Final source AST: 8 PASS; staged diff --check: PASS.
+
+4. Actual Chrome Expo Web
+Chrome 158.0.8127.38, headless 1365x1000, isolated profiles, loopback RAM/ASGI,
+synthetic account/model. CRWEB01-03: same execution 3 PASS. Final exact rationale
+binding changes additionally rechecked CRWEB02: 1 PASS, not a fourth unique case.
+CRWEB01 bad guarantee candidate + safe action: only original 5-minute option shown.
+CRWEB02 unsupported shared guarantee reason removed; original safe action shown.
+CRWEB03 all bad guarantees: withheld, Recommendation 0.
+First two cases Recommendation +1 each; server Daily/Goal Progress and local Daily
+zero. Pre-app DOM observer saw zero monitored guarantee phrases. Reload preserved
+sessions JSON and DB snapshots; automatic /chat zero. No save click or new UI.
+Screenshots, DOM, stored sessions, responses and fingerprints are in web-tools/.
+Reuse of the adopted mobile artifact: 77 App/src files canonical-LF identical;
+one raw CRLF/LF-only difference. No mobile change; new TypeScript run NOT_RUN.
+Workers and test servers stopped after both browser executions.
+
+5. Measured cost, same CR25 Fixture
+SQL 373 -> 373; DML 14 -> 14. Synthetic model boundary 1 -> 1; input characters
+23,574 -> 23,574; schema characters 2,806 -> 2,806; output characters 494 -> 494.
+Provider bridge calls memory/emotion/body/cognitive/schedule/object/goal each1
+before and after. These counts do not hide source revalidation SQL.
+Critic outer calls 1 -> 1. Local checker passes 1 -> 3 (one candidate + rationale).
+Critic input chars 1,464 -> 1,650; output chars 218 -> 660. Two-candidate/rationale
+review needs four bounded local checks. No Critic DB or model call added.
+Simple dialogue uses no added per-candidate review and SDK generation zero.
+No speed or production latency improvement claimed. Prior SQL759/391 and separate
+Object4571/Place2339 costs remain unsolved common-efficiency handoffs.
+
+6. Judgment and remaining work
+Implemented bounded claim-local diagnosis, typed correction directions and safe
+independent alternative retention work in the production path, not Shadow only.
+Critic overall PARTIAL, not critical intelligence complete. General semantic
+entailment, claim atomization, causal/correlation reasoning and broad independent
+error discovery are not proven by contract tests or presentation tags. Actual
+model critical reasoning, PostgreSQL and iPhone NOT_RUN/final integration.
+Post-model revocation of a shared source still invalidates the sealed response as
+a whole under existing policy; no dynamic source-independent replanner was added.
+No full Arbitrator or D3 development. Roadmap and independent H12 phase unchanged.
+Object legacy compatibility HOLD / PostgreSQL concurrency HOLD / Safe Mode HOLD /
+Behavior HOLD / Release BLOCKED. Original FAIL and NOT_RUN evidence preserved.
+No production service, credentials, migration, push, merge or deployment.
+
+7. Local preservation
+Product commit: 84582aef6d4a0270418e8f30bdcf6a7e5b93a0f4.
+Exact file/blob checks are in EVIDENCE.json.
+Handoff commit and final clean status: FINAL_GIT.json (recorded after docs commit).
+Permanent summary: docs/A2_CRITIC_DEEPENING.md and docs/evidence/a2-critic/.
+Full original logs remain in this temporary evidence root, unchanged.

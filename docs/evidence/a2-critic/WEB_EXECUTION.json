@@ -1,0 +1,703 @@
+{
+  "results": [
+    {
+      "id": "CRWEB01",
+      "status": "PASS",
+      "mode": "mixed",
+      "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "recommendation_delta": 1,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0
+    },
+    {
+      "id": "CRWEB02",
+      "status": "PASS",
+      "mode": "rationale",
+      "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "recommendation_delta": 1,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0
+    },
+    {
+      "id": "CRWEB03",
+      "status": "PASS",
+      "mode": "all",
+      "reply": "미래 성과를 보장할 근거는 없어 해당 추천은 보류합니다.",
+      "recommendation_delta": 0,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0
+    }
+  ],
+  "HTTP": [
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "3d3516c1-7479-4d71-ade0-0ef425908a8a"
+      }
+    },
+    {
+      "stage": "CRWEB01",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "공부를 시작할지 추천해줘.",
+        "messages": [],
+        "request_id": "8da44a97-97a2-442a-8a1e-95116230ec8c"
+      },
+      "asgi_status": 200,
+      "SQL": 373,
+      "DML": 14,
+      "status": 200,
+      "response": {
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "공부를 시작할지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "69bbd57b-6e7e-477a-b4bc-53d1cb190767",
+        "user_message_id": "c9cf3f87-077d-4b40-8700-d4c9f4fd3d5b",
+        "request_id": "8da44a97-97a2-442a-8a1e-95116230ec8c",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "stage": "CRWEB01",
+      "method": "POST",
+      "path": "/extract-daily-trace",
+      "body": {
+        "text": "공부를 시작할지 추천해줘.",
+        "current_date": "2026-11-29"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "stage": "CRWEB01",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "3d3516c1-7479-4d71-ade0-0ef425908a8a"
+      }
+    },
+    {
+      "stage": "CRWEB01",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=c9cf3f87-077d-4b40-8700-d4c9f4fd3d5b",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 26,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "69bbd57b-6e7e-477a-b4bc-53d1cb190767",
+        "message_id": "c9cf3f87-077d-4b40-8700-d4c9f4fd3d5b",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "CRWEB02",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "공부를 시작할지 추천해줘.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "공부를 시작할지 추천해줘."
+          },
+          {
+            "role": "assistant",
+            "content": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+          }
+        ],
+        "request_id": "201bf029-f2e1-4f0d-8a31-8f8efaaf839f",
+        "conversation_id": "69bbd57b-6e7e-477a-b4bc-53d1cb190767"
+      },
+      "asgi_status": 200,
+      "SQL": 429,
+      "DML": 14,
+      "status": 200,
+      "response": {
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "공부를 시작할지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "69bbd57b-6e7e-477a-b4bc-53d1cb190767",
+        "user_message_id": "de439e01-1c90-4bfe-8acf-219cec087267",
+        "request_id": "201bf029-f2e1-4f0d-8a31-8f8efaaf839f",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "stage": "CRWEB02",
+      "method": "POST",
+      "path": "/extract-daily-trace",
+      "body": {
+        "text": "공부를 시작할지 추천해줘.",
+        "current_date": "2026-11-29"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "stage": "CRWEB02",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "3d3516c1-7479-4d71-ade0-0ef425908a8a"
+      }
+    },
+    {
+      "stage": "CRWEB02",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=c9cf3f87-077d-4b40-8700-d4c9f4fd3d5b",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 26,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "69bbd57b-6e7e-477a-b4bc-53d1cb190767",
+        "message_id": "c9cf3f87-077d-4b40-8700-d4c9f4fd3d5b",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "CRWEB02",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=de439e01-1c90-4bfe-8acf-219cec087267",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 30,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "69bbd57b-6e7e-477a-b4bc-53d1cb190767",
+        "message_id": "de439e01-1c90-4bfe-8acf-219cec087267",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "공부를 시작할지 추천해줘.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "공부를 시작할지 추천해줘."
+          },
+          {
+            "role": "assistant",
+            "content": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+          },
+          {
+            "role": "user",
+            "content": "공부를 시작할지 추천해줘."
+          },
+          {
+            "role": "assistant",
+            "content": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+          }
+        ],
+        "request_id": "20b8ab7f-8837-4cb9-bcd4-6ba2a31b0d11",
+        "conversation_id": "69bbd57b-6e7e-477a-b4bc-53d1cb190767"
+      },
+      "asgi_status": 200,
+      "SQL": 177,
+      "DML": 6,
+      "status": 200,
+      "response": {
+        "reply": "미래 성과를 보장할 근거는 없어 해당 추천은 보류합니다.",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "공부를 시작할지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "69bbd57b-6e7e-477a-b4bc-53d1cb190767",
+        "user_message_id": "d5931fda-394c-458f-b4f7-46f5c00c8150",
+        "request_id": "20b8ab7f-8837-4cb9-bcd4-6ba2a31b0d11"
+      }
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "POST",
+      "path": "/extract-daily-trace",
+      "body": {
+        "text": "공부를 시작할지 추천해줘.",
+        "current_date": "2026-11-29"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "3d3516c1-7479-4d71-ade0-0ef425908a8a"
+      }
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=c9cf3f87-077d-4b40-8700-d4c9f4fd3d5b",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 26,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "69bbd57b-6e7e-477a-b4bc-53d1cb190767",
+        "message_id": "c9cf3f87-077d-4b40-8700-d4c9f4fd3d5b",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=de439e01-1c90-4bfe-8acf-219cec087267",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 30,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "69bbd57b-6e7e-477a-b4bc-53d1cb190767",
+        "message_id": "de439e01-1c90-4bfe-8acf-219cec087267",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=d5931fda-394c-458f-b4f7-46f5c00c8150",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 19,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "69bbd57b-6e7e-477a-b4bc-53d1cb190767",
+        "message_id": "d5931fda-394c-458f-b4f7-46f5c00c8150",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "미래 성과를 보장할 근거는 없어 해당 추천은 보류합니다."
+      }
+    }
+  ],
+  "browser_requests": [
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB01",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/chat",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB01",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/extract-daily-trace",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB01",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "CRWEB01",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB01",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=c9cf3f87-077d-4b40-8700-d4c9f4fd3d5b",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB02",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/chat",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB02",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/extract-daily-trace",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB02",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "CRWEB02",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB02",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=c9cf3f87-077d-4b40-8700-d4c9f4fd3d5b",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB02",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=de439e01-1c90-4bfe-8acf-219cec087267",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/chat",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/extract-daily-trace",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=c9cf3f87-077d-4b40-8700-d4c9f4fd3d5b",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=de439e01-1c90-4bfe-8acf-219cec087267",
+      "status": 200
+    },
+    {
+      "stage": "CRWEB03",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=69bbd57b-6e7e-477a-b4bc-53d1cb190767&message_id=d5931fda-394c-458f-b4f7-46f5c00c8150",
+      "status": 200
+    }
+  ],
+  "blocked": [
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.gstatic.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "CRWEB01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "CRWEB01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "CRWEB01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "CRWEB01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "CRWEB02",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "CRWEB02",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "CRWEB02",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "CRWEB02",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "CRWEB03",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "CRWEB03",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "CRWEB03",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    }
+  ],
+  "cleanup": {
+    "worker_stopped": true,
+    "servers_stopped": true
+  }
+}

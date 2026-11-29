@@ -1,0 +1,48 @@
+{
+  "version": "158.0.8127.38",
+  "headless": true,
+  "results": [
+    {
+      "id": "CRWEB01",
+      "status": "PASS",
+      "mode": "mixed",
+      "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "recommendation_delta": 1,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0
+    },
+    {
+      "id": "CRWEB02",
+      "status": "PASS",
+      "mode": "rationale",
+      "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "recommendation_delta": 1,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0
+    },
+    {
+      "id": "CRWEB03",
+      "status": "PASS",
+      "mode": "all",
+      "reply": "미래 성과를 보장할 근거는 없어 해당 추천은 보류합니다.",
+      "recommendation_delta": 0,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0
+    }
+  ],
+  "page_errors": [],
+  "actual_model": "NOT_RUN",
+  "native": "NOT_RUN"
+}
