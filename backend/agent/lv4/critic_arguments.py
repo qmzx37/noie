@@ -1,6 +1,7 @@
 """기존 typed 근거와 모델의 논증 후보 대조. 자유문장 함의 판별기가 아닙니다."""
 import json
 from collections import defaultdict
+from decimal import Decimal, InvalidOperation
 
 from .schemas import AgentOpinion, ClaimIssue, SemanticFact
 
@@ -11,6 +12,18 @@ CODES = {
     'inconsistent_claims','report_as_objective','conditional_promotion','wrong_claim_subject',
     'unbound_argument','conflicting_premises',
 }
+
+
+def comparable(value, predicate, source_ref):
+    """기존 State 숫자 축의 동치만 비교합니다. 일반 문자열을 숫자로 추측하지 않습니다."""
+    from .state_specialist import AXES
+    domain={'body_source':'body','emotion_source':'emotion','cognitive_source':'cognitive'}.get(source_ref)
+    if domain and predicate in AXES[domain]:
+        try:
+            number=Decimal(value)
+            if number.is_finite() and 0<=number<=1:return number
+        except InvalidOperation:pass
+    return value
 
 
 def fact_catalog(context, evidence):
@@ -116,7 +129,9 @@ def review_arguments(request):
             flag('temporal_expansion','근거 시점과 주장 시점이 다릅니다.',
                  '보고 시점의 내용으로 한정하거나 현재 상태를 확인하세요.')
             continue
-        if len({f.value for f in temporal})>1:
+        values={comparable(f.value,f.predicate,f.source_ref) for f in temporal}
+        value=comparable(claim.value,claim.predicate,claim.subject_ref)
+        if len(values)>1:
             flag('conflicting_premises','현재 근거끼리 상충해 하나의 값으로 확정할 수 없습니다.',
                  '상충하는 보고 중 무엇이 현재 유효한지 확인하세요.','ask_user')
             continue
@@ -127,11 +142,11 @@ def review_arguments(request):
         if claim.basis=='objective':
             flag('report_as_objective','사용자 보고가 외부 객관적 사실의 검증을 대신하지 않습니다.',
                  '사용자 보고로 귀속하거나 독립적인 확인 근거를 확보하세요.')
-        if all(f.value!=claim.value for f in temporal):
+        if value not in values:
             flag('contradicted_claim','같은 대상·술어·시점의 유효 보고와 값이 다릅니다.',
                  '현재 유효한 보고 값을 확인하고 잘못된 주장을 제외하세요.','reconsider')
         key=(target,claim.subject_ref,claim.predicate,claim.time_scope)
-        seen[key].add(claim.value)
+        seen[key].add(value)
         if len(seen[key])>1:
             flag('inconsistent_claims','같은 범위의 상충하는 값을 동시에 확정했습니다.',
                  '상충하는 주장 중 무엇이 유효한지 확인하세요.','reconsider')

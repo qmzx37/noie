@@ -132,8 +132,15 @@ def cases(previous,env):
             c.assertFalse(any(f.predicate in {'cause','capacity'} for f in facts))
             c.observations.append(dict(server_catalog=[f.model_dump() for f in facts]))
 
+        def numeric_equivalence(c):
+            f=h['fact']();f.update(key='body_source.fatigue',source_ref='body_source',subject_ref='body_source',predicate='fatigue',value='0.2')
+            a=h['assertion'](premise_keys=[f['key']],subject_ref='body_source',predicate='fatigue',value='0.20')
+            b={**a,'text':'동일한 피로 보고를 다른 소수 표기로 확인했어요.','value':'0.200'}
+            _,critic=h['review'](c,[f],[a,b])
+            c.assertEqual(critic.risks,[],'Equivalent reported numbers must not become contradictions')
+
         if env.get('logic_product_extension'):return env['logic_product_extension'](locals())
-        return dict(LP01=shared,LP02=independent,LP03=normal,LP04=invalidated,LP05=contracts,LP06=catalogs,LCOST=plain)
+        return dict(LP01=shared,LP02=independent,LP03=normal,LP04=invalidated,LP05=contracts,LP06=catalogs,LP07=numeric_equivalence,LCOST=plain)
     return logic_cases(previous,{**env,'logic_extension':extend})
 
 
