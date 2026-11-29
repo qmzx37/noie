@@ -1,0 +1,84 @@
+{
+  "installedAt": 61.89999997615814,
+  "readyState": "loading",
+  "mutationCount": 24,
+  "exposures": [],
+  "firstTexts": [
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "계정 삭제"
+    },
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "로그아웃"
+    },
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "noie"
+    },
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "+ 새 채팅"
+    },
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "꿈의 조각"
+    },
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "감정 창고"
+    },
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "하루의 흔적"
+    },
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "프로젝트"
+    },
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "+ 새 프로젝트"
+    },
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "채팅 목록"
+    },
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "새 채팅"
+    },
+    {
+      "at": 142,
+      "kind": "added",
+      "text": "13:55"
+    }
+  ],
+  "responses": [
+    {
+      "at": 249,
+      "status": 200
+    }
+  ],
+  "storage": [
+    {
+      "at": 147,
+      "operation": "setItem",
+      "valueChanged": false,
+      "value": "[{\"id\":\"place-web\",\"title\":\"Place 채팅 검증\",\"messages\":[{\"id\":\"user-1795928105033-7raiwbe3iob\",\"role\":\"user\",\"text\":\"저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.\",\"createdAt\":\"2026-11-29T04:55:05.033Z\"},{\"id\":\"assistant-1795928105033-duw4l1uwax5\",\"role\":\"assistant\",\"text\":\"보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요.\\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요.\",\"reply\":\"보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요.\\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"193be6f5-6e7f-4829-b213-d184a205f0ec\",\"messageId\":\"407b2a04-a7e3-4431-9cc0-5234e2b22eb9\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.\",\"normalizedText\":\"저장한 공부 목표와 현재 상태 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘\",\"confidence\":1,\"reason\":\"원문에 결속된 완료 보고 확인 없음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T04:55:05.033Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T04:55:05.838Z\",\"backendConversationId\":\"193be6f5-6e7f-4829-b213-d184a205f0ec\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+    }
+  ],
+  "blockedSockets": [],
+  "initialSessions": "[{\"id\":\"place-web\",\"title\":\"Place 채팅 검증\",\"messages\":[{\"id\":\"user-1795928105033-7raiwbe3iob\",\"role\":\"user\",\"text\":\"저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.\",\"createdAt\":\"2026-11-29T04:55:05.033Z\"},{\"id\":\"assistant-1795928105033-duw4l1uwax5\",\"role\":\"assistant\",\"text\":\"보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요.\\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요.\",\"reply\":\"보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요.\\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"193be6f5-6e7f-4829-b213-d184a205f0ec\",\"messageId\":\"407b2a04-a7e3-4431-9cc0-5234e2b22eb9\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.\",\"normalizedText\":\"저장한 공부 목표와 현재 상태 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘\",\"confidence\":1,\"reason\":\"원문에 결속된 완료 보고 확인 없음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T04:55:05.033Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T04:55:05.838Z\",\"backendConversationId\":\"193be6f5-6e7f-4829-b213-d184a205f0ec\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+}

@@ -1,5 +1,10 @@
 # Recommendation: Bounded Conditions And Review Handoff
 
+Final update: UI01 is resolved by product
+`b5a01b24bb92aa4ebd1e05f673b9a25a12b0d182`. See **Final Local Acceptance**
+below. Earlier text and failure evidence are retained as historical observations,
+not the current unresolved status.
+
 Date: 2026-11-29 (Asia/Seoul).
 Base: `3bd48617daae0519b20d8c37503886811ec96bd3`.
 Product: `f5b980df0fbad4a0bdad085d2239a92c77648afe`.
@@ -120,3 +125,103 @@ remain preserved. No production connection, push, merge or deployment occurred.
 Roadmap remains Recommendation -> Critic -> Arbitrator -> D3 -> D common -> H12
 (independent) -> A-D final integration -> iPhone -> operations. No extra A-common
 stage, new end conditions or whole-domain reimplementation is introduced.
+
+## Final Local Acceptance
+
+The agreed bounded Recommendation local acceptance conditions are met; local
+development closure is possible. No mandatory defect remains in the verified
+scope. Recommendation overall remains PARTIAL. This is not acceptance of real
+model independent reasoning, unrestricted language, or operational readiness.
+
+Final product: `b5a01b24bb92aa4ebd1e05f673b9a25a12b0d182`.
+It inherits the accepted backend product `f5b980df0fbad4a0bdad085d2239a92c77648afe`
+and handoff `3029636c32cb41500aa29d793484ec157455f9b7`. Backend is unchanged.
+
+### UI01 Resolution
+
+The original request and no-achievement-card Assertion are unchanged. The local
+keyword policy previously promoted `시작` to an achievement despite the absence
+of a server completion decision. Original UI01/AC01 FAIL and original Web images
+remain preserved. The same input now passes actual App routing and Chrome Web.
+
+`achievementAdmission.ts` reuses the existing server `SaveDecision` contract:
+`completed_achievement`, past tense, self/shared direct relevance, explicit
+confirmation policy and storage target, plus exact source text and canonical
+conversation/message references. New candidate creation, restored card render
+and the existing confirm handler share this admission check. No new server
+marker, schema, regex vocabulary, API or UI element was introduced.
+
+The existing routine quantity/target contract and non-achievement
+Daily/Schedule/dream/sensitive approval paths are retained. A valid completion
+report may still have its existing card even when its assistant response also
+contains a Suggest. Absent or contradictory metadata withholds an achievement
+card, not the source message, stored card data or an existing saved record.
+The marker is interpreted user-report evidence, not independent verification of
+physical execution, a Goal Progress update or external execution authority.
+
+### Final Verification
+
+- Actual App initializer/renderer/handler Mock: AC01-16, one final run, 16 PASS.
+  Original AC01-11 Assertions retained. Stored invalid card renders null on the
+  first invocation; direct confirm-handler invocation initiates zero writes.
+- Existing Daily consent client contracts: 10 PASS, separate focused regression.
+- TypeScript full noEmit, Node syntax and git diff --check: PASS.
+- Actual Chrome Expo Web: five unique case IDs cumulatively PASS in focused
+  executions, not one five-case integrated run. Duplicate ACWEB04 is not added.
+- ACWEB01 original request and restore: wrong achievement card absent.
+- ACWEB02 plan/conditional/wish: no completion card, including reload.
+- ACWEB03 committed response discarded by test transport wrapper, then one
+  identical-body retransmission: same sealed 200 response, Recommendation +1,
+  server Daily/Goal Progress zero, no wrong card. Product auto-retry is not claimed.
+- ACWEB04 valid completion card displayed and restored, no automatic domain write.
+- ACWEB05 explicit existing save click: local record one with original source,
+  server Daily/Goal Progress zero. No server-save or goal-approval bypass.
+
+The pre-app DOM observer recorded zero wrong-card text exposures in negative
+cases. The same observer in a separate temporary context captured add/remove and
+text-change/revert within one JS execution (three observations, final text absent).
+Existing two isolated profiles were subsequently read without app JS/API calls:
+local records zero/one respectively, sessions bytes unchanged from snapshots.
+
+Runner-only failures are preserved: expected normal-card label differed from the
+existing completed-action label; a TouchableOpacity lacked the assumed button
+role; an initial malformed live-packet test targeted an earlier normalizer rather
+than the intended stored-card boundary. The original defect Assertion was not
+weakened and the product UI was not changed to satisfy selectors.
+
+### Acceptance Matrix
+
+| Agreed Local Contract | Final Evidence |
+| --- | --- |
+| Purpose and current user intent | Adopted stages 1-3, unchanged backend |
+| Relevant expert evidence | Adopted State/Schedule/Goal, corrected Object/Place and DP06 |
+| Distinct candidates | Adopted separate bounded action profiles; synthetic generation only |
+| Comparison | Adopted tradeoffs, source dependencies and DP02 premises |
+| Temporal constraints | Adopted Schedule revision/expiry and historical Goal limits |
+| Conditional feasibility | DP02/03 reported vs proposed time, unknown capacity |
+| Missing information and uncertainty | DP01/04/08/10/11 authority and independent option controls |
+| Corrected memory contribution | Adopted correction, source invalidation and display/replay denial |
+| Critic/Arbitrator handoff | Existing metadata/stamp/review contracts; no full intelligence development |
+| User response and display | UI01/AC01 FAIL -> PASS, ACWEB01/02/04/05, actual restored renderer |
+| Storage, recovery and replay | ACWEB03 plus accepted unchanged Recovery contracts |
+
+### Cost And Integration Transfer
+
+Same original Web fixture: SQL 759 -> 759, DML 15 -> 15. Pure local admission adds
+no database or model calls. Preserve the existing missing-information 357 -> 391
+result; that route was not rerun. No speed improvement is claimed. SQL759/391 and
+separate815/843/Memory396/Object4571/Place2339 remain common-efficiency handoffs.
+
+Real model reasoning/diversity/generalization, PostgreSQL migration/concurrency
+and iPhone remain final-integration items. Object legacy compatibility HOLD,
+PostgreSQL concurrency HOLD, Safe Mode adoption HOLD, Behavior HOLD and Release
+BLOCKED are unchanged. Original FAIL and NOT_RUN results remain preserved.
+
+Next development is Critic only after separate approval, then Arbitrator, D3,
+D common, independent H12, A-D integration, iPhone and operations. No new A-common
+stage or other full-domain development is added. No push, merge or deployment.
+
+- [Final acceptance evidence](evidence/A2_RECOMMENDATION_FINAL_20261129.json)
+- [Final report](evidence/a2-recommendation-final/REPORT.txt)
+- [Final screen and DOM evidence](evidence/a2-recommendation-final/)
+- Raw root: `C:\Users\qmzx3\AppData\Local\Temp\noie-a2-recommendation-final-acceptance-20261129-1`

@@ -1,0 +1,64 @@
+{
+  "installedAt": 7.5999999940395355,
+  "readyState": "loading",
+  "mutationCount": 9,
+  "exposures": [
+    {
+      "at": 13.300000011920929,
+      "kind": "added",
+      "text": "이 성과를 오늘의 기록으로 남길까요?"
+    },
+    {
+      "at": 13.300000011920929,
+      "kind": "removed",
+      "text": "이 성과를 오늘의 기록으로 남길까요?"
+    },
+    {
+      "at": 13.300000011920929,
+      "kind": "oldText",
+      "text": "이 성과를 오늘의 기록으로 남길까요?"
+    }
+  ],
+  "firstTexts": [
+    {
+      "at": 13.300000011920929,
+      "kind": "added",
+      "text": "이 성과를 오늘의 기록으로 남길까요?"
+    },
+    {
+      "at": 13.300000011920929,
+      "kind": "removed",
+      "text": "이 성과를 오늘의 기록으로 남길까요?"
+    },
+    {
+      "at": 13.300000011920929,
+      "kind": "added",
+      "text": "control"
+    },
+    {
+      "at": 13.300000011920929,
+      "kind": "oldText",
+      "text": "control"
+    },
+    {
+      "at": 13.300000011920929,
+      "kind": "changedText",
+      "text": "control"
+    },
+    {
+      "at": 13.300000011920929,
+      "kind": "oldText",
+      "text": "이 성과를 오늘의 기록으로 남길까요?"
+    },
+    {
+      "at": 13.300000011920929,
+      "kind": "changedText",
+      "text": "control"
+    }
+  ],
+  "responses": [],
+  "storage": [],
+  "blockedSockets": [],
+  "initialSessions": "[{},{}]",
+  "final_has_needle": false
+}

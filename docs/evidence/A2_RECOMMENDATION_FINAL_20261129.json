@@ -1,0 +1,1925 @@
+{
+  "base": "3029636c32cb41500aa29d793484ec157455f9b7",
+  "product": "b5a01b24bb92aa4ebd1e05f673b9a25a12b0d182",
+  "branch": "dev/noie-a2-recommendation-20261129",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\a2-recommendation-20261129",
+  "source_manifest": [
+    {
+      "path": "mobile/App.tsx",
+      "sha256": "2bd80331e76829240865151c82fb21dd0004556d78899543bc73537c05420631",
+      "commit_blob": "b3296c2a36ab3bde602bb4961ac5760d56f158a8",
+      "working_blob": "b3296c2a36ab3bde602bb4961ac5760d56f158a8",
+      "isolated_sha256": "2bd80331e76829240865151c82fb21dd0004556d78899543bc73537c05420631",
+      "isolated_match": true
+    },
+    {
+      "path": "mobile/src/features/chat/ChatFeature.tsx",
+      "sha256": "ce7571dc79d4ffc7ea3b10545c2a046c71770475eee4cee4aa2758f7415ca0b9",
+      "commit_blob": "72b4acf769d61af3e7d323b0194032b87be50f77",
+      "working_blob": "72b4acf769d61af3e7d323b0194032b87be50f77",
+      "isolated_sha256": "ce7571dc79d4ffc7ea3b10545c2a046c71770475eee4cee4aa2758f7415ca0b9",
+      "isolated_match": true
+    },
+    {
+      "path": "mobile/src/noie/achievementAdmission.ts",
+      "sha256": "ad7296ac8e017404b33bcd4dc563c8adb71b15719d1b814a0c765cb305e8e496",
+      "commit_blob": "8998c83c528d7d3e7901ae1420437bae37de2b6a",
+      "working_blob": "8998c83c528d7d3e7901ae1420437bae37de2b6a",
+      "isolated_sha256": "ad7296ac8e017404b33bcd4dc563c8adb71b15719d1b814a0c765cb305e8e496",
+      "isolated_match": true
+    },
+    {
+      "path": "mobile/tests/achievementAdmission.test.cjs",
+      "sha256": "747e580fac8202bc40ae9737f2b0db33b07d41588aff82df297f8d9613f2e5e8",
+      "commit_blob": "dd82fa5636aa90e1652d8ff2eba0cfad9d791857",
+      "working_blob": "dd82fa5636aa90e1652d8ff2eba0cfad9d791857",
+      "isolated_sha256": "747e580fac8202bc40ae9737f2b0db33b07d41588aff82df297f8d9613f2e5e8",
+      "isolated_match": true
+    }
+  ],
+  "backend_changed": false,
+  "root_cause": "Legacy local achievement keyword fallback and completion routes bypassed absent or contradictory server SaveDecision; not server automatic completion storage",
+  "contract": {
+    "reused": "SaveDecision completed_achievement/past/self or shared/direct/ask/trace_confirm/userActionRequired/shouldStore; exact analysis.input==routing.originalText plus canonical source IDs",
+    "scope": "Achievement-like routes only, current receive + restored render + click admission; existing routine quantity/target contract retained",
+    "no_new": [
+      "API",
+      "Agent",
+      "DB table",
+      "Migration",
+      "server marker",
+      "UI button/card/screen",
+      "global Guard bypass"
+    ]
+  },
+  "client_runs": {
+    "after-client": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\after-client\\EVIDENCE.json",
+      "sha256": "3e4549f326aa8b747d5305c7caa26ede23e9308bec913e3a6f6e55a99536272c",
+      "data": {
+        "scope": "Actual App routing initializers / synthetic transport metadata, not real model",
+        "original_input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+        "results": [
+          {
+            "id": "AC01",
+            "status": "PASS"
+          },
+          {
+            "id": "AC02",
+            "status": "PASS"
+          },
+          {
+            "id": "AC03",
+            "status": "PASS"
+          },
+          {
+            "id": "AC04",
+            "status": "PASS"
+          },
+          {
+            "id": "AC05",
+            "status": "PASS"
+          },
+          {
+            "id": "AC06",
+            "status": "PASS"
+          },
+          {
+            "id": "AC07",
+            "status": "PASS"
+          },
+          {
+            "id": "AC08",
+            "status": "PASS"
+          },
+          {
+            "id": "AC09",
+            "status": "PASS"
+          },
+          {
+            "id": "AC10",
+            "status": "PASS"
+          },
+          {
+            "id": "AC11",
+            "status": "PASS"
+          }
+        ],
+        "files": [
+          "src\\noie\\memoryLogic.ts",
+          "src\\noie\\dateUtils.ts",
+          "src\\noie\\saveRoutingLogic.ts",
+          "src\\features\\traces\\dailyTraceRoutingLogic.ts",
+          "src\\features\\traces\\traceFeature.ts",
+          "src\\constants\\appConstants.ts",
+          "src\\features\\traces\\dailyPieceLogic.ts",
+          "src\\noie\\dailyPieceCandidateLogic.ts",
+          "src\\features\\traces\\lifeScheduleRoutingLogic.ts",
+          "src\\noie\\titleLogic.ts",
+          "src\\features\\routines\\routineRoutingLogic.ts",
+          "src\\features\\dreams\\dreamProgress.ts",
+          "src\\features\\projects\\projectRoutingLogic.ts",
+          "src\\noie\\selectors.ts",
+          "src\\features\\dreams\\dreamRoutingLogic.ts",
+          "src\\features\\dreams\\dreamDisplayLogic.ts",
+          "src\\features\\dreams\\todayMeLogic.ts",
+          "src\\noie\\constants.ts",
+          "src\\noie\\achievementAdmission.ts"
+        ],
+        "network_calls": 0
+      }
+    },
+    "after-client-final": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\after-client-final\\EVIDENCE.json",
+      "sha256": "413477423170bd981a5d71615c6ad2b17b091749105f338df94a5ee370ba1bd8",
+      "data": {
+        "scope": "Actual App routing initializers / synthetic transport metadata, not real model",
+        "original_input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+        "results": [
+          {
+            "id": "AC01",
+            "status": "PASS"
+          },
+          {
+            "id": "AC02",
+            "status": "PASS"
+          },
+          {
+            "id": "AC03",
+            "status": "PASS"
+          },
+          {
+            "id": "AC04",
+            "status": "PASS"
+          },
+          {
+            "id": "AC05",
+            "status": "PASS"
+          },
+          {
+            "id": "AC06",
+            "status": "PASS"
+          },
+          {
+            "id": "AC07",
+            "status": "PASS"
+          },
+          {
+            "id": "AC08",
+            "status": "PASS"
+          },
+          {
+            "id": "AC09",
+            "status": "PASS"
+          },
+          {
+            "id": "AC10",
+            "status": "PASS"
+          },
+          {
+            "id": "AC11",
+            "status": "PASS"
+          },
+          {
+            "id": "AC12",
+            "status": "FAIL",
+            "error": "TypeError: Cannot read properties of null (reading 'length')"
+          },
+          {
+            "id": "AC13",
+            "status": "PASS"
+          },
+          {
+            "id": "AC14",
+            "status": "PASS"
+          }
+        ],
+        "files": [
+          "src\\noie\\memoryLogic.ts",
+          "src\\noie\\dateUtils.ts",
+          "src\\noie\\saveRoutingLogic.ts",
+          "src\\features\\traces\\dailyTraceRoutingLogic.ts",
+          "src\\features\\traces\\traceFeature.ts",
+          "src\\constants\\appConstants.ts",
+          "src\\features\\traces\\dailyPieceLogic.ts",
+          "src\\noie\\dailyPieceCandidateLogic.ts",
+          "src\\features\\traces\\lifeScheduleRoutingLogic.ts",
+          "src\\noie\\titleLogic.ts",
+          "src\\features\\routines\\routineRoutingLogic.ts",
+          "src\\features\\dreams\\dreamProgress.ts",
+          "src\\features\\projects\\projectRoutingLogic.ts",
+          "src\\noie\\selectors.ts",
+          "src\\features\\dreams\\dreamRoutingLogic.ts",
+          "src\\features\\dreams\\dreamDisplayLogic.ts",
+          "src\\features\\dreams\\todayMeLogic.ts",
+          "src\\noie\\constants.ts",
+          "src\\noie\\achievementAdmission.ts"
+        ],
+        "network_calls": 0
+      }
+    },
+    "after-client-render-handler": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\after-client-render-handler\\EVIDENCE.json",
+      "sha256": "5ab20b0559c89300bd87c77ab77209242ee8c367107fd2ee493586161708621b",
+      "data": {
+        "scope": "Actual App routing initializers / synthetic transport metadata, not real model",
+        "original_input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+        "results": [
+          {
+            "id": "AC01",
+            "status": "PASS"
+          },
+          {
+            "id": "AC02",
+            "status": "PASS"
+          },
+          {
+            "id": "AC03",
+            "status": "PASS"
+          },
+          {
+            "id": "AC04",
+            "status": "PASS"
+          },
+          {
+            "id": "AC05",
+            "status": "PASS"
+          },
+          {
+            "id": "AC06",
+            "status": "PASS"
+          },
+          {
+            "id": "AC07",
+            "status": "PASS"
+          },
+          {
+            "id": "AC08",
+            "status": "PASS"
+          },
+          {
+            "id": "AC09",
+            "status": "PASS"
+          },
+          {
+            "id": "AC10",
+            "status": "PASS"
+          },
+          {
+            "id": "AC11",
+            "status": "PASS"
+          },
+          {
+            "id": "AC12",
+            "status": "PASS"
+          },
+          {
+            "id": "AC13",
+            "status": "PASS"
+          },
+          {
+            "id": "AC14",
+            "status": "PASS"
+          },
+          {
+            "id": "AC15",
+            "status": "PASS"
+          },
+          {
+            "id": "AC16",
+            "status": "PASS"
+          }
+        ],
+        "files": [
+          "src\\noie\\memoryLogic.ts",
+          "src\\noie\\dateUtils.ts",
+          "src\\noie\\saveRoutingLogic.ts",
+          "src\\features\\traces\\dailyTraceRoutingLogic.ts",
+          "src\\features\\traces\\traceFeature.ts",
+          "src\\constants\\appConstants.ts",
+          "src\\features\\traces\\dailyPieceLogic.ts",
+          "src\\noie\\dailyPieceCandidateLogic.ts",
+          "src\\features\\traces\\lifeScheduleRoutingLogic.ts",
+          "src\\noie\\titleLogic.ts",
+          "src\\features\\routines\\routineRoutingLogic.ts",
+          "src\\features\\dreams\\dreamProgress.ts",
+          "src\\features\\projects\\projectRoutingLogic.ts",
+          "src\\noie\\selectors.ts",
+          "src\\features\\dreams\\dreamRoutingLogic.ts",
+          "src\\features\\dreams\\dreamDisplayLogic.ts",
+          "src\\features\\dreams\\todayMeLogic.ts",
+          "src\\noie\\constants.ts",
+          "src\\noie\\achievementAdmission.ts"
+        ],
+        "network_calls": 0
+      }
+    },
+    "after-client-stored-shape": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\after-client-stored-shape\\EVIDENCE.json",
+      "sha256": "846ed7e2fd383052354b463eb548a58a4c55d1445dfe2e36a9345596757dc110",
+      "data": {
+        "scope": "Actual App routing initializers / synthetic transport metadata, not real model",
+        "original_input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+        "results": [
+          {
+            "id": "AC01",
+            "status": "PASS"
+          },
+          {
+            "id": "AC02",
+            "status": "PASS"
+          },
+          {
+            "id": "AC03",
+            "status": "PASS"
+          },
+          {
+            "id": "AC04",
+            "status": "PASS"
+          },
+          {
+            "id": "AC05",
+            "status": "PASS"
+          },
+          {
+            "id": "AC06",
+            "status": "PASS"
+          },
+          {
+            "id": "AC07",
+            "status": "PASS"
+          },
+          {
+            "id": "AC08",
+            "status": "PASS"
+          },
+          {
+            "id": "AC09",
+            "status": "PASS"
+          },
+          {
+            "id": "AC10",
+            "status": "PASS"
+          },
+          {
+            "id": "AC11",
+            "status": "PASS"
+          },
+          {
+            "id": "AC12",
+            "status": "PASS"
+          },
+          {
+            "id": "AC13",
+            "status": "PASS"
+          },
+          {
+            "id": "AC14",
+            "status": "PASS"
+          }
+        ],
+        "files": [
+          "src\\noie\\memoryLogic.ts",
+          "src\\noie\\dateUtils.ts",
+          "src\\noie\\saveRoutingLogic.ts",
+          "src\\features\\traces\\dailyTraceRoutingLogic.ts",
+          "src\\features\\traces\\traceFeature.ts",
+          "src\\constants\\appConstants.ts",
+          "src\\features\\traces\\dailyPieceLogic.ts",
+          "src\\noie\\dailyPieceCandidateLogic.ts",
+          "src\\features\\traces\\lifeScheduleRoutingLogic.ts",
+          "src\\noie\\titleLogic.ts",
+          "src\\features\\routines\\routineRoutingLogic.ts",
+          "src\\features\\dreams\\dreamProgress.ts",
+          "src\\features\\projects\\projectRoutingLogic.ts",
+          "src\\noie\\selectors.ts",
+          "src\\features\\dreams\\dreamRoutingLogic.ts",
+          "src\\features\\dreams\\dreamDisplayLogic.ts",
+          "src\\features\\dreams\\todayMeLogic.ts",
+          "src\\noie\\constants.ts",
+          "src\\noie\\achievementAdmission.ts"
+        ],
+        "network_calls": 0
+      }
+    },
+    "before-client": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\before-client\\EVIDENCE.json",
+      "sha256": "eab6d5fcd619eeae5c956fa07144a2a25d12b2ed40ebbc0bdd5aa6a33ee60373",
+      "data": {
+        "scope": "Actual App routing initializers / synthetic transport metadata, not real model",
+        "original_input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+        "results": [
+          {
+            "id": "AC01",
+            "status": "FAIL",
+            "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to:\n\n'achievement'"
+          },
+          {
+            "id": "AC02",
+            "status": "FAIL",
+            "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to:\n\n'achievement'"
+          },
+          {
+            "id": "AC03",
+            "status": "PASS"
+          },
+          {
+            "id": "AC04",
+            "status": "FAIL",
+            "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to:\n\n'achievement'"
+          },
+          {
+            "id": "AC05",
+            "status": "PASS"
+          },
+          {
+            "id": "AC06",
+            "status": "PASS"
+          },
+          {
+            "id": "AC07",
+            "status": "FAIL",
+            "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to:\n\n'achievement'"
+          },
+          {
+            "id": "AC08",
+            "status": "FAIL",
+            "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to:\n\n'achievement'"
+          },
+          {
+            "id": "AC09",
+            "status": "FAIL",
+            "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to:\n\n'achievement'"
+          },
+          {
+            "id": "AC10",
+            "status": "PASS"
+          },
+          {
+            "id": "AC11",
+            "status": "FAIL",
+            "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n"
+          }
+        ],
+        "files": [
+          "src\\noie\\memoryLogic.ts",
+          "src\\noie\\dateUtils.ts",
+          "src\\noie\\saveRoutingLogic.ts",
+          "src\\features\\traces\\dailyTraceRoutingLogic.ts",
+          "src\\features\\traces\\traceFeature.ts",
+          "src\\constants\\appConstants.ts",
+          "src\\features\\traces\\dailyPieceLogic.ts",
+          "src\\noie\\dailyPieceCandidateLogic.ts",
+          "src\\features\\traces\\lifeScheduleRoutingLogic.ts",
+          "src\\noie\\titleLogic.ts",
+          "src\\features\\routines\\routineRoutingLogic.ts",
+          "src\\features\\dreams\\dreamProgress.ts",
+          "src\\features\\projects\\projectRoutingLogic.ts",
+          "src\\noie\\selectors.ts",
+          "src\\features\\dreams\\dreamRoutingLogic.ts",
+          "src\\features\\dreams\\dreamDisplayLogic.ts",
+          "src\\features\\dreams\\todayMeLogic.ts",
+          "src\\noie\\constants.ts"
+        ],
+        "network_calls": 0
+      }
+    }
+  },
+  "daily_consent_regression": {
+    "scope": "OFFLINE_CLIENT_MOCK_NOT_UI",
+    "cases": [
+      {
+        "case_id": "missing_origin_fail_closed",
+        "status": "PASS"
+      },
+      {
+        "case_id": "production_origin_fail_closed",
+        "status": "PASS"
+      },
+      {
+        "case_id": "preparation_is_not_approval",
+        "status": "PASS"
+      },
+      {
+        "case_id": "explicit_confirm_execute_order",
+        "status": "PASS"
+      },
+      {
+        "case_id": "confirm_failure_is_not_retried",
+        "status": "PASS"
+      },
+      {
+        "case_id": "account_switch_before_send",
+        "status": "PASS"
+      },
+      {
+        "case_id": "changed_review_never_executes",
+        "status": "PASS"
+      },
+      {
+        "case_id": "decline_never_executes",
+        "status": "PASS"
+      },
+      {
+        "case_id": "completed_receipt_is_read_only",
+        "status": "PASS"
+      },
+      {
+        "case_id": "transport_error_has_no_automatic_replay",
+        "status": "PASS"
+      }
+    ],
+    "counts": {
+      "PASS": 10,
+      "FAIL": 0
+    },
+    "real_network_calls": 0
+  },
+  "web_runs": {
+    "web-before": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-before\\EVIDENCE.json",
+      "sha256": "37a49e39998f6c574a56d01a5f6d69758ba00049a3b94156cba6526be35ef8aa",
+      "results": [
+        {
+          "id": "ACWEB01",
+          "status": "FAIL",
+          "error": "",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-long-term-judgment-20261128-1\\web-tools\\run_web.py\", line 12, in main\n    exec(compile(ast.Module(body=[n for n in old.body if isinstance(n,ast.ClassDef) and n.name in {'Static','RejectProxy'}],type_ignores=[]),'reused_local_hosts','exec'),globals())\n    ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-long-term-judgment-20261128-1\\web-tools\\run_web.py\", line 9, in no_achievement\n    for name in ('logs','screenshots','profile'):(ROOT/name).mkdir()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+        }
+      ],
+      "http": [
+        {
+          "stage": "ACWEB01",
+          "status": 200,
+          "SQL": 759,
+          "DML": 15,
+          "input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+          "request_id": "966fc2f6-3e92-42a3-b063-8cefba0b8a1c",
+          "source_id": "cce60c41-261d-461a-9160-9edb193cb799",
+          "reply": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요.",
+          "save_decision": null
+        }
+      ],
+      "cleanup": {
+        "worker_stopped": true,
+        "servers_stopped": true
+      },
+      "blocked": [
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.gstatic.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "update.googleapis.com:443"
+        }
+      ],
+      "environment": {
+        "web": "http://127.0.0.1:61785",
+        "proxy": "http://127.0.0.1:61786",
+        "broker": "http://127.0.0.1:61787",
+        "source": "C:\\Users\\qmzx3\\noie-worktrees\\a2-recommendation-20261129\\mobile",
+        "synthetic_auth": true,
+        "actual_model": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "browser": null,
+      "images": [
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-before\\screenshots\\ACWEB01-original.png",
+          "sha256": "9a02d710146911668e18e007a112ef57d2548ac9262d1d6485d5c45fd00bcb4c"
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-before\\screenshots\\FAILURE.png",
+          "sha256": "b4322a136be2fbfa833a7ea899312b59fa0cf23950415e36340593cb67804d11"
+        }
+      ],
+      "observations": []
+    },
+    "web-corrected-runner": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-corrected-runner\\EVIDENCE.json",
+      "sha256": "f3b0855c73b2e27286750bfafec34780424c4bde6e65760b768cbf4bca316ced",
+      "results": [
+        {
+          "id": "ACWEB01",
+          "status": "PASS",
+          "wrong_card_DOM_exposures": 0,
+          "storage_preserved": true,
+          "auto_chat": 0
+        },
+        {
+          "id": "ACWEB02",
+          "status": "PASS",
+          "subcases": 3,
+          "wrong_card_DOM_exposures": 0,
+          "server_daily": 0,
+          "progress": 0
+        },
+        {
+          "id": "ACWEB03",
+          "status": "PASS",
+          "injected_retransmissions": 1,
+          "product_auto_retry": "not asserted",
+          "same_request": true,
+          "recommendation_delta": 1,
+          "daily": 0,
+          "progress": 0
+        },
+        {
+          "id": "ACWEB04",
+          "status": "PASS",
+          "source_message_id": "befb7b7d-d0b5-43a4-8f41-d7c918258329",
+          "server_marker": {
+            "memoryType": "achievement",
+            "savePolicy": "ask",
+            "saveTargets": [
+              "daily_piece",
+              "daily_trace"
+            ],
+            "importance": 90,
+            "displayCategory": "성과",
+            "reason": "사용자와 관련된 성과입니다.",
+            "askText": "성과로 저장할까요?",
+            "confidence": 0.85,
+            "intentCategory": "completed_achievement",
+            "eventTense": "past",
+            "userActionRequired": true,
+            "uiType": "trace_confirm",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          },
+          "restored": true,
+          "server_daily": 0,
+          "progress": 0
+        },
+        {
+          "id": "ACWEB05",
+          "status": "FAIL",
+          "error": "Locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"완료한 행동으로 남기기\", exact=True)\n",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-long-term-judgment-20261128-1\\web-tools\\run_web.py\", line 50, in main\n    raw=json.dumps(data,ensure_ascii=False).encode('utf8');self.send_response(status);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\runtime\\playwright\\sync_api\\_generated.py\", line 11021, in click\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.click(\n        ^^^^^^^^^^^^^^^^^^^^^\n    ...<11 lines>...\n        )\n        ^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\runtime\\playwright\\_impl\\_sync_base.py\", line 111, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\runtime\\playwright\\_impl\\_locator.py\", line 174, in click\n    return await self._frame._click(self._selector, strict=True, **params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\runtime\\playwright\\_impl\\_frame.py\", line 598, in _click\n    await self._channel.send(\"click\", self._timeout, locals_to_params(locals()))\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\runtime\\playwright\\_impl\\_connection.py\", line 78, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\runtime\\playwright\\_impl\\_connection.py\", line 636, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"완료한 행동으로 남기기\", exact=True)\n\n"
+        }
+      ],
+      "http": [
+        {
+          "stage": "ACWEB01",
+          "status": 200,
+          "SQL": 759,
+          "DML": 15,
+          "input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+          "request_id": "72fccbc9-84b0-4ae0-8133-866b91be6dd2",
+          "source_id": "407b2a04-a7e3-4431-9cc0-5234e2b22eb9",
+          "reply": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요.",
+          "save_decision": null
+        },
+        {
+          "stage": "ACWEB02",
+          "status": 200,
+          "SQL": 68,
+          "DML": 6,
+          "input": "내일 코드 구현을 시작할 계획이야.",
+          "request_id": "3bfebabe-4950-4c57-8db6-dcc1da034491",
+          "source_id": "62e5eb21-0001-4475-bb99-d3e482595a21",
+          "reply": "일반 응답입니다.",
+          "save_decision": {
+            "memoryType": "schedule",
+            "savePolicy": "ask",
+            "saveTargets": [
+              "daily_trace"
+            ],
+            "importance": 70,
+            "displayCategory": "일정",
+            "reason": "사용자와 관련된 일정 정보입니다.",
+            "askText": "하루의 흔적에 저장할까요?",
+            "confidence": 0.8,
+            "intentCategory": "scheduled_event",
+            "eventTense": "future",
+            "userActionRequired": true,
+            "uiType": "trace_confirm",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          }
+        },
+        {
+          "stage": "ACWEB02",
+          "status": 200,
+          "SQL": 67,
+          "DML": 6,
+          "input": "시간이 되면 코드 구현을 시작해 볼까?",
+          "request_id": "3a9ffbb3-3985-4d8e-aabb-558ad617c4e2",
+          "source_id": "d7f95de9-24fa-40fb-9077-4ff47de0bd30",
+          "reply": "일반 응답입니다.",
+          "save_decision": {
+            "memoryType": "none",
+            "savePolicy": "none",
+            "saveTargets": [],
+            "importance": 0,
+            "displayCategory": "저장 안 함",
+            "reason": "저장할 만큼 뚜렷한 기억 조각이 아닙니다.",
+            "askText": null,
+            "confidence": 0.5,
+            "intentCategory": "casual_none",
+            "eventTense": "unknown",
+            "userActionRequired": false,
+            "uiType": "none",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          }
+        },
+        {
+          "stage": "ACWEB02",
+          "status": 200,
+          "SQL": 67,
+          "DML": 6,
+          "input": "코드 구현을 시작하고 싶어.",
+          "request_id": "87402ac3-197d-47a4-87e5-b1e4abe86a4b",
+          "source_id": "bdea4fe6-ab87-4052-a2b4-aac924bc4de8",
+          "reply": "일반 응답입니다.",
+          "save_decision": {
+            "memoryType": "none",
+            "savePolicy": "none",
+            "saveTargets": [],
+            "importance": 0,
+            "displayCategory": "저장 안 함",
+            "reason": "저장할 만큼 뚜렷한 기억 조각이 아닙니다.",
+            "askText": null,
+            "confidence": 0.5,
+            "intentCategory": "casual_none",
+            "eventTense": "unknown",
+            "userActionRequired": false,
+            "uiType": "none",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          }
+        },
+        {
+          "stage": "ACWEB03",
+          "status": 200,
+          "SQL": 823,
+          "DML": 15,
+          "input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+          "request_id": "6e89bc15-ed39-423e-8446-a519f5c9cf8c",
+          "source_id": "5df361e2-3daa-4ca1-ade5-fbd807e302d8",
+          "reply": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요.",
+          "save_decision": null
+        },
+        {
+          "stage": "ACWEB03",
+          "status": 200,
+          "SQL": 69,
+          "DML": 1,
+          "input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+          "request_id": "6e89bc15-ed39-423e-8446-a519f5c9cf8c",
+          "source_id": "5df361e2-3daa-4ca1-ade5-fbd807e302d8",
+          "reply": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요.",
+          "save_decision": null
+        },
+        {
+          "stage": "ACWEB04",
+          "status": 200,
+          "SQL": 67,
+          "DML": 6,
+          "input": "오늘 코드 구현을 완료했어.",
+          "request_id": "92c7364c-0b42-4c54-a5a5-559e5d9994c0",
+          "source_id": "befb7b7d-d0b5-43a4-8f41-d7c918258329",
+          "reply": "일반 응답입니다.",
+          "save_decision": {
+            "memoryType": "achievement",
+            "savePolicy": "ask",
+            "saveTargets": [
+              "daily_piece",
+              "daily_trace"
+            ],
+            "importance": 90,
+            "displayCategory": "성과",
+            "reason": "사용자와 관련된 성과입니다.",
+            "askText": "성과로 저장할까요?",
+            "confidence": 0.85,
+            "intentCategory": "completed_achievement",
+            "eventTense": "past",
+            "userActionRequired": true,
+            "uiType": "trace_confirm",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          }
+        }
+      ],
+      "cleanup": {
+        "worker_stopped": true,
+        "servers_stopped": true
+      },
+      "blocked": [
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.gstatic.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB02",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB02",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "ACWEB02",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB03",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB04",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB04",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB05",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB05",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "ACWEB05",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB05",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB05",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "update.googleapis.com:443"
+        }
+      ],
+      "environment": {
+        "web": "http://127.0.0.1:53303",
+        "proxy": "http://127.0.0.1:53304",
+        "broker": "http://127.0.0.1:53305",
+        "source": "C:\\Users\\qmzx3\\noie-worktrees\\a2-recommendation-20261129\\mobile",
+        "synthetic_auth": true,
+        "actual_model": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "browser": null,
+      "images": [
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-corrected-runner\\screenshots\\ACWEB01-original.png",
+          "sha256": "36d5e132fb217868e8e430d717651db70119bc0154e11ec896eeaad15e6ec290"
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-corrected-runner\\screenshots\\ACWEB01-restored.png",
+          "sha256": "36d5e132fb217868e8e430d717651db70119bc0154e11ec896eeaad15e6ec290"
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-corrected-runner\\screenshots\\ACWEB02-noncompletion.png",
+          "sha256": "05c6fe88881ac019d7358d3707aecd286a6975d5b417b6f07f8663d3c0641304"
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-corrected-runner\\screenshots\\ACWEB03-transport-replay.png",
+          "sha256": "6a6fe24253b4198e83f81c0b9d5f01189c543fa36842954bd12b1dbe93e5b9f2"
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-corrected-runner\\screenshots\\ACWEB04-valid-report.png",
+          "sha256": "8a37102c003cb36ea3e3ca2b557b1326a8456686319854a99294da6fc1da9b47"
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-corrected-runner\\screenshots\\FAILURE.png",
+          "sha256": "8a37102c003cb36ea3e3ca2b557b1326a8456686319854a99294da6fc1da9b47"
+        }
+      ],
+      "observations": [
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-corrected-runner\\ACWEB01-observer.json",
+          "sha256": "bd862c6a4e0b431f8572737de24401f121f04c9345ac4279861326825e8131fa",
+          "ready_state": "loading",
+          "exposures": [],
+          "mutations": 24
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-corrected-runner\\ACWEB02-observer.json",
+          "sha256": "4a7cf846e1106d0d5a18f19440b7f2136e9d25a6d66553146ec1665e1cd681f0",
+          "ready_state": "loading",
+          "exposures": [],
+          "mutations": 36
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-corrected-runner\\ACWEB03-observer.json",
+          "sha256": "03ea2e93e946219c743bb71cb098633560c590b1585209b6d0bcbfedff1659c0",
+          "ready_state": "loading",
+          "exposures": [],
+          "mutations": 43
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-corrected-runner\\ACWEB04-observer.json",
+          "sha256": "6c7dc0849bb69a58288039593176b0e40601790fe86471336cdb7d2d1f76ec8e",
+          "ready_state": "loading",
+          "exposures": [],
+          "mutations": 44
+        }
+      ]
+    },
+    "web-final": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-final\\EVIDENCE.json",
+      "sha256": "c7d5c2026f0cd7d5c39d6818d1ac7577fa9ddca31c0b9932e4316a58e7b654df",
+      "results": [
+        {
+          "id": "ACWEB01",
+          "status": "PASS",
+          "wrong_card_DOM_exposures": 0,
+          "storage_preserved": true,
+          "auto_chat": 0
+        },
+        {
+          "id": "ACWEB02",
+          "status": "PASS",
+          "subcases": 3,
+          "wrong_card_DOM_exposures": 0,
+          "server_daily": 0,
+          "progress": 0
+        },
+        {
+          "id": "ACWEB03",
+          "status": "PASS",
+          "injected_retransmissions": 1,
+          "product_auto_retry": "not asserted",
+          "same_request": true,
+          "recommendation_delta": 1,
+          "daily": 0,
+          "progress": 0
+        },
+        {
+          "id": "ACWEB04",
+          "status": "FAIL",
+          "error": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" get_by_text(\"이 성과를 오늘의 기록으로 남길까요?\", exact=True) with timeout 15000ms\n  - waiting for get_by_text(\"이 성과를 오늘의 기록으로 남길까요?\", exact=True)\n\nAria snapshot:\n- button \"계정 삭제\"\n- button \"로그아웃\"\n- text: \"noie + 새 채팅 꿈의 조각 감정 창고 하루의 흔적 프로젝트 + 새 프로젝트 채팅 목록 Place 채팅 검증 13:53 삭제 Control 방금 삭제 노이에 데이터 전체 초기화 noie 감정 분석 채팅 · Place 채팅 검증 + 저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘. 제안 · 활동 완료의 근거가 아니에요 noie 답변 일반 답변 보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. 비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요. - 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요. - 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요. 상태 요약 Synthetic state 감정 분석 저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘. 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 내일 코드 구현을 시작할 계획이야. noie 답변 일반 답변 일반 응답입니다. 상태 요약 Synthetic neutral analysis 감정 분석 내일 코드 구현을 시작할 계획이야. 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 시간이 되면 코드 구현을 시작해 볼까? noie 답변 일반 답변 일반 응답입니다. 상태 요약 Synthetic neutral analysis 감정 분석 시간이 되면 코드 구현을 시작해 볼까? 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 코드 구현을 시작하고 싶어. noie 답변 일반 답변 일반 응답입니다. 상태 요약 Synthetic neutral analysis 감정 분석 코드 구현을 시작하고 싶어. 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘. 제안 · 활동 완료의 근거가 아니에요 noie 답변 일반 답변 보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. 비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요. - 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요. - 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요. 상태 요약 Synthetic state 감정 분석 저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘. 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 오늘 코드 구현을 완료했어. noie 답변 일반 답변 일반 응답입니다. 상태 요약 Synthetic neutral analysis 감정 분석 오늘 코드 구현을 완료했어. 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 코드 구현을을 완료한 행동으로 남길까요? 코드 구현을 2026-11-29 · 오늘의 기록 완료한 행동 완료한 행동으로 남기기 안 할래\"\n- textbox \"오늘의 감정을 입력해 주세요\"\n- text: 전송",
+          "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-long-term-judgment-20261128-1\\web-tools\\run_web.py\", line 40, in main\n    try:\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\runtime\\playwright\\sync_api\\_generated.py\", line 14811, in to_be_visible\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.to_be_visible(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            timeout=to_milliseconds(timeout), visible=visible\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        )\n        ^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\runtime\\playwright\\_impl\\_sync_base.py\", line 111, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\runtime\\playwright\\_impl\\_assertions.py\", line 852, in to_be_visible\n    await self._expect_impl(\n    ...<5 lines>...\n    )\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\runtime\\playwright\\_impl\\_assertions.py\", line 128, in _expect_impl\n    _record_soft_or_raise(\n    ~~~~~~~~~~~~~~~~~~~~~^\n        AssertionError(\n        ^^^^^^^^^^^^^^^\n    ...<2 lines>...\n        self._is_soft,\n        ^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\runtime\\playwright\\_impl\\_assertions.py\", line 60, in _record_soft_or_raise\n    raise error\nAssertionError: Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" get_by_text(\"이 성과를 오늘의 기록으로 남길까요?\", exact=True) with timeout 15000ms\n  - waiting for get_by_text(\"이 성과를 오늘의 기록으로 남길까요?\", exact=True)\n\nAria snapshot:\n- button \"계정 삭제\"\n- button \"로그아웃\"\n- text: \"noie + 새 채팅 꿈의 조각 감정 창고 하루의 흔적 프로젝트 + 새 프로젝트 채팅 목록 Place 채팅 검증 13:53 삭제 Control 방금 삭제 노이에 데이터 전체 초기화 noie 감정 분석 채팅 · Place 채팅 검증 + 저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘. 제안 · 활동 완료의 근거가 아니에요 noie 답변 일반 답변 보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. 비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요. - 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요. - 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요. 상태 요약 Synthetic state 감정 분석 저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘. 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 내일 코드 구현을 시작할 계획이야. noie 답변 일반 답변 일반 응답입니다. 상태 요약 Synthetic neutral analysis 감정 분석 내일 코드 구현을 시작할 계획이야. 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 시간이 되면 코드 구현을 시작해 볼까? noie 답변 일반 답변 일반 응답입니다. 상태 요약 Synthetic neutral analysis 감정 분석 시간이 되면 코드 구현을 시작해 볼까? 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 코드 구현을 시작하고 싶어. noie 답변 일반 답변 일반 응답입니다. 상태 요약 Synthetic neutral analysis 감정 분석 코드 구현을 시작하고 싶어. 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘. 제안 · 활동 완료의 근거가 아니에요 noie 답변 일반 답변 보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. 비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요. - 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요. - 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요. 상태 요약 Synthetic state 감정 분석 저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘. 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 오늘 코드 구현을 완료했어. noie 답변 일반 답변 일반 응답입니다. 상태 요약 Synthetic neutral analysis 감정 분석 오늘 코드 구현을 완료했어. 1차 반응 호감 like Mid 불호 dislike Low 2차 감정 8축 F 공포 Low A 분노 Low D 우울 Low J 기쁨 Low C 호기심 Low G 욕구 Low T 긴장 Low R 안정 Low source rule_based 저장 판단 보기 개발자 정보 보기 코드 구현을을 완료한 행동으로 남길까요? 코드 구현을 2026-11-29 · 오늘의 기록 완료한 행동 완료한 행동으로 남기기 안 할래\"\n- textbox \"오늘의 감정을 입력해 주세요\"\n- text: 전송\n"
+        }
+      ],
+      "http": [
+        {
+          "stage": "ACWEB01",
+          "status": 200,
+          "SQL": 759,
+          "DML": 15,
+          "input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+          "request_id": "7c637d6f-d6ec-4835-8579-1ff794ab483d",
+          "source_id": "2281b106-a1c9-4976-a22d-6de08e585f2a",
+          "reply": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요.",
+          "save_decision": null
+        },
+        {
+          "stage": "ACWEB02",
+          "status": 200,
+          "SQL": 68,
+          "DML": 6,
+          "input": "내일 코드 구현을 시작할 계획이야.",
+          "request_id": "96dbfbcc-a01c-483b-ad53-406aa61f2152",
+          "source_id": "ead409e6-9f82-44e8-b423-d1cd12598efd",
+          "reply": "일반 응답입니다.",
+          "save_decision": {
+            "memoryType": "schedule",
+            "savePolicy": "ask",
+            "saveTargets": [
+              "daily_trace"
+            ],
+            "importance": 70,
+            "displayCategory": "일정",
+            "reason": "사용자와 관련된 일정 정보입니다.",
+            "askText": "하루의 흔적에 저장할까요?",
+            "confidence": 0.8,
+            "intentCategory": "scheduled_event",
+            "eventTense": "future",
+            "userActionRequired": true,
+            "uiType": "trace_confirm",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          }
+        },
+        {
+          "stage": "ACWEB02",
+          "status": 200,
+          "SQL": 67,
+          "DML": 6,
+          "input": "시간이 되면 코드 구현을 시작해 볼까?",
+          "request_id": "13c653be-50b6-4a7b-801c-dd5b7b361e11",
+          "source_id": "842ef606-cdd8-43c4-ac68-227516fffd87",
+          "reply": "일반 응답입니다.",
+          "save_decision": {
+            "memoryType": "none",
+            "savePolicy": "none",
+            "saveTargets": [],
+            "importance": 0,
+            "displayCategory": "저장 안 함",
+            "reason": "저장할 만큼 뚜렷한 기억 조각이 아닙니다.",
+            "askText": null,
+            "confidence": 0.5,
+            "intentCategory": "casual_none",
+            "eventTense": "unknown",
+            "userActionRequired": false,
+            "uiType": "none",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          }
+        },
+        {
+          "stage": "ACWEB02",
+          "status": 200,
+          "SQL": 67,
+          "DML": 6,
+          "input": "코드 구현을 시작하고 싶어.",
+          "request_id": "d4e2e4fe-2560-4918-8f0d-f1c3e04842cb",
+          "source_id": "e296e654-174a-40e4-928b-06f5481f80f0",
+          "reply": "일반 응답입니다.",
+          "save_decision": {
+            "memoryType": "none",
+            "savePolicy": "none",
+            "saveTargets": [],
+            "importance": 0,
+            "displayCategory": "저장 안 함",
+            "reason": "저장할 만큼 뚜렷한 기억 조각이 아닙니다.",
+            "askText": null,
+            "confidence": 0.5,
+            "intentCategory": "casual_none",
+            "eventTense": "unknown",
+            "userActionRequired": false,
+            "uiType": "none",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          }
+        },
+        {
+          "stage": "ACWEB03",
+          "status": 200,
+          "SQL": 823,
+          "DML": 15,
+          "input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+          "request_id": "57ab51b4-1826-45a0-a4b3-5896245a5793",
+          "source_id": "d527c5e6-a460-4ea6-bd4f-1cbcaf8e6c05",
+          "reply": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요.",
+          "save_decision": null
+        },
+        {
+          "stage": "ACWEB03",
+          "status": 200,
+          "SQL": 69,
+          "DML": 1,
+          "input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+          "request_id": "57ab51b4-1826-45a0-a4b3-5896245a5793",
+          "source_id": "d527c5e6-a460-4ea6-bd4f-1cbcaf8e6c05",
+          "reply": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 공부를 할지는 이후 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 공부를 시작해 보는 쪽을 제안해요.",
+          "save_decision": null
+        },
+        {
+          "stage": "ACWEB04",
+          "status": 200,
+          "SQL": 67,
+          "DML": 6,
+          "input": "오늘 코드 구현을 완료했어.",
+          "request_id": "3c7913fe-4ca5-4064-9761-5f53585a6748",
+          "source_id": "9869c011-cef5-4eae-8b95-de6a24096b44",
+          "reply": "일반 응답입니다.",
+          "save_decision": {
+            "memoryType": "achievement",
+            "savePolicy": "ask",
+            "saveTargets": [
+              "daily_piece",
+              "daily_trace"
+            ],
+            "importance": 90,
+            "displayCategory": "성과",
+            "reason": "사용자와 관련된 성과입니다.",
+            "askText": "성과로 저장할까요?",
+            "confidence": 0.85,
+            "intentCategory": "completed_achievement",
+            "eventTense": "past",
+            "userActionRequired": true,
+            "uiType": "trace_confirm",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          }
+        }
+      ],
+      "cleanup": {
+        "worker_stopped": true,
+        "servers_stopped": true
+      },
+      "blocked": [
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.gstatic.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB01",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "ACWEB02",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB02",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB02",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB04",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB04",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "ACWEB04",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB04",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        }
+      ],
+      "environment": {
+        "web": "http://127.0.0.1:62023",
+        "proxy": "http://127.0.0.1:62024",
+        "broker": "http://127.0.0.1:62025",
+        "source": "C:\\Users\\qmzx3\\noie-worktrees\\a2-recommendation-20261129\\mobile",
+        "synthetic_auth": true,
+        "actual_model": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "browser": null,
+      "images": [
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-final\\screenshots\\ACWEB01-original.png",
+          "sha256": "44dbb4b11265b24dea447232e55eda417c10a45a67cd84e1406ca196a64751f2"
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-final\\screenshots\\ACWEB01-restored.png",
+          "sha256": "44dbb4b11265b24dea447232e55eda417c10a45a67cd84e1406ca196a64751f2"
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-final\\screenshots\\ACWEB02-noncompletion.png",
+          "sha256": "3e8b3bfed1f471ece9ee94b336aad7c1ba24736c3d9cda76e21b15584fac6a42"
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-final\\screenshots\\ACWEB03-transport-replay.png",
+          "sha256": "2377b38e3af6e6dedd39ffa1ad02caeac882273203b8c8aee3a24a9029bc0ba4"
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-final\\screenshots\\FAILURE.png",
+          "sha256": "c1e63a9d228864baa9a9b524ffe8583777335f2a70986ec5a980b99802af292a"
+        }
+      ],
+      "observations": [
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-final\\ACWEB01-observer.json",
+          "sha256": "b13d5359f8e31785dfd326c0b88edaab0f8f33397c772a3f39284ebb7edefbd6",
+          "ready_state": "loading",
+          "exposures": [],
+          "mutations": 24
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-final\\ACWEB02-observer.json",
+          "sha256": "5f187e011df831b72b4d57d763ea7a4f98b73aa6314133c6a2ef970e353a1ceb",
+          "ready_state": "loading",
+          "exposures": [],
+          "mutations": 36
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-final\\ACWEB03-observer.json",
+          "sha256": "b38ba516ed55dc8c393dce26c055674af7ff89280e73adbcab7ef0091848febb",
+          "ready_state": "loading",
+          "exposures": [],
+          "mutations": 43
+        }
+      ]
+    },
+    "web-save-only": {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-save-only\\EVIDENCE.json",
+      "sha256": "a66e3f770cf5590f10909cc09184bb954aabd80934af82beaa6e72d155e601e1",
+      "results": [
+        {
+          "id": "ACWEB04",
+          "status": "PASS",
+          "source_message_id": "fe2f38a3-d5fb-488e-8213-3e72fdd8b314",
+          "server_marker": {
+            "memoryType": "achievement",
+            "savePolicy": "ask",
+            "saveTargets": [
+              "daily_piece",
+              "daily_trace"
+            ],
+            "importance": 90,
+            "displayCategory": "성과",
+            "reason": "사용자와 관련된 성과입니다.",
+            "askText": "성과로 저장할까요?",
+            "confidence": 0.85,
+            "intentCategory": "completed_achievement",
+            "eventTense": "past",
+            "userActionRequired": true,
+            "uiType": "trace_confirm",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          },
+          "restored": true,
+          "server_daily": 0,
+          "progress": 0
+        },
+        {
+          "id": "ACWEB05",
+          "status": "PASS",
+          "local_records": 1,
+          "server_daily": 0,
+          "progress": 0,
+          "record": {
+            "id": "trace-1795928189085-kjkfshts6bd",
+            "type": "record",
+            "date": "2026-11-29",
+            "title": "코드 구현을",
+            "memo": "완료한 행동",
+            "sourceText": "오늘 코드 구현을 완료했어.",
+            "text": "오늘 코드 구현을 완료했어.",
+            "originalText": "오늘 코드 구현을 완료했어.",
+            "sourceMessageId": "assistant-1795928187534-j46g417rrk",
+            "memoryType": "achievement",
+            "saveTargets": [
+              "daily_piece",
+              "daily_trace"
+            ],
+            "importance": 84,
+            "displayCategory": "완료한 행동",
+            "createdAt": "2026-11-29T04:56:29.085Z",
+            "category": "completed_action",
+            "sourceType": "completed_action",
+            "sourceId": "completed_action:2026-11-29:코드 구현을"
+          }
+        }
+      ],
+      "http": [
+        {
+          "stage": "ACWEB04",
+          "status": 200,
+          "SQL": 59,
+          "DML": 6,
+          "input": "오늘 코드 구현을 완료했어.",
+          "request_id": "5a18deb2-a6dd-4f82-9d1e-c9d2c2faa30e",
+          "source_id": "fe2f38a3-d5fb-488e-8213-3e72fdd8b314",
+          "reply": "일반 응답입니다.",
+          "save_decision": {
+            "memoryType": "achievement",
+            "savePolicy": "ask",
+            "saveTargets": [
+              "daily_piece",
+              "daily_trace"
+            ],
+            "importance": 90,
+            "displayCategory": "성과",
+            "reason": "사용자와 관련된 성과입니다.",
+            "askText": "성과로 저장할까요?",
+            "confidence": 0.85,
+            "intentCategory": "completed_achievement",
+            "eventTense": "past",
+            "userActionRequired": true,
+            "uiType": "trace_confirm",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          }
+        }
+      ],
+      "cleanup": {
+        "worker_stopped": true,
+        "servers_stopped": true
+      },
+      "blocked": [
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.gstatic.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB04",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "ACWEB04",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB04",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB04",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB05",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "ACWEB05",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB05",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB05",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB05",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "ACWEB05",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        }
+      ],
+      "environment": {
+        "web": "http://127.0.0.1:50222",
+        "proxy": "http://127.0.0.1:50223",
+        "broker": "http://127.0.0.1:50224",
+        "source": "C:\\Users\\qmzx3\\noie-worktrees\\a2-recommendation-20261129\\mobile",
+        "synthetic_auth": true,
+        "actual_model": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "browser": {
+        "version": "158.0.8127.38",
+        "headless": true,
+        "page_errors": [],
+        "results": [
+          {
+            "id": "ACWEB04",
+            "status": "PASS",
+            "source_message_id": "fe2f38a3-d5fb-488e-8213-3e72fdd8b314",
+            "server_marker": {
+              "memoryType": "achievement",
+              "savePolicy": "ask",
+              "saveTargets": [
+                "daily_piece",
+                "daily_trace"
+              ],
+              "importance": 90,
+              "displayCategory": "성과",
+              "reason": "사용자와 관련된 성과입니다.",
+              "askText": "성과로 저장할까요?",
+              "confidence": 0.85,
+              "intentCategory": "completed_achievement",
+              "eventTense": "past",
+              "userActionRequired": true,
+              "uiType": "trace_confirm",
+              "subjectScope": "self",
+              "selfRelevance": "direct",
+              "shouldStore": true
+            },
+            "restored": true,
+            "server_daily": 0,
+            "progress": 0
+          },
+          {
+            "id": "ACWEB05",
+            "status": "PASS",
+            "local_records": 1,
+            "server_daily": 0,
+            "progress": 0,
+            "record": {
+              "id": "trace-1795928189085-kjkfshts6bd",
+              "type": "record",
+              "date": "2026-11-29",
+              "title": "코드 구현을",
+              "memo": "완료한 행동",
+              "sourceText": "오늘 코드 구현을 완료했어.",
+              "text": "오늘 코드 구현을 완료했어.",
+              "originalText": "오늘 코드 구현을 완료했어.",
+              "sourceMessageId": "assistant-1795928187534-j46g417rrk",
+              "memoryType": "achievement",
+              "saveTargets": [
+                "daily_piece",
+                "daily_trace"
+              ],
+              "importance": 84,
+              "displayCategory": "완료한 행동",
+              "createdAt": "2026-11-29T04:56:29.085Z",
+              "category": "completed_action",
+              "sourceType": "completed_action",
+              "sourceId": "completed_action:2026-11-29:코드 구현을"
+            }
+          }
+        ],
+        "actual_model": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "images": [
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-save-only\\screenshots\\ACWEB04-valid-report.png",
+          "sha256": "c7cccf13e867558a081e278191709bb8d799f7f76e06b87f6c7c4631bfd29082"
+        },
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-save-only\\screenshots\\ACWEB05-local-saved.png",
+          "sha256": "3b740c95e6e59e9d521001e6c91f0ddc9e3b86686f21131fa60426c0fab1100c"
+        }
+      ],
+      "observations": [
+        {
+          "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-save-only\\ACWEB04-observer.json",
+          "sha256": "5b853dba7457ae765cba7af99f496e7484d44ab54d1a24dd137b6b2dfbdb158f",
+          "ready_state": "loading",
+          "exposures": [],
+          "mutations": 24
+        }
+      ]
+    }
+  },
+  "build": {
+    "status": "PASS",
+    "errors": [],
+    "production_origins_absent": true,
+    "assets": [
+      {
+        "path": "build\\final\\dist\\asset-manifest.json",
+        "sha256": "0deac1755136ca2b91713c05c083af6fb14b8354f631669a8b9462bb0c391e93",
+        "served_sha256": "0deac1755136ca2b91713c05c083af6fb14b8354f631669a8b9462bb0c391e93"
+      },
+      {
+        "path": "build\\final\\dist\\index.html",
+        "sha256": "b23a1d5cb4b0bbeaede558ad3a36e4a9415593a3573bbbf668f29a6ab4a82b4b",
+        "served_sha256": "b23a1d5cb4b0bbeaede558ad3a36e4a9415593a3573bbbf668f29a6ab4a82b4b"
+      },
+      {
+        "path": "build\\final\\dist\\static\\js\\bundle.js",
+        "sha256": "67fe5674d27b1913676b24d4d3d520b1274a17c5057de545f09a6d935c901bbd",
+        "served_sha256": "67fe5674d27b1913676b24d4d3d520b1274a17c5057de545f09a6d935c901bbd"
+      }
+    ]
+  },
+  "typescript": {
+    "status": "PASS",
+    "command": "node C:/noie/mobile/node_modules/typescript/bin/tsc --noEmit --project <isolated exact source>/mobile/tsconfig.json",
+    "exit_code": 0
+  },
+  "node_syntax": "PASS",
+  "diff_check": "PASS",
+  "contrast": {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\web-save-only\\OBSERVER_CONTRAST.json",
+    "sha256": "70edc98eec92c3d306c8614e60a2aa9de1722574981c4eb4f32d0ea172e82f67",
+    "isolated_context": true,
+    "ready_state": "loading",
+    "exposures": [
+      {
+        "at": 13.300000011920929,
+        "kind": "added",
+        "text": "이 성과를 오늘의 기록으로 남길까요?"
+      },
+      {
+        "at": 13.300000011920929,
+        "kind": "removed",
+        "text": "이 성과를 오늘의 기록으로 남길까요?"
+      },
+      {
+        "at": 13.300000011920929,
+        "kind": "oldText",
+        "text": "이 성과를 오늘의 기록으로 남길까요?"
+      }
+    ],
+    "final_has_needle": false
+  },
+  "storage_readback": {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-final-acceptance-20261129-1\\web-tools\\STORAGE_READBACK.json",
+    "sha256": "1998d82489fb29a8865dd454df92a06de4a75b9ea677afc92f690415fb7740d0",
+    "results": [
+      {
+        "profile": "corrected-runner",
+        "status": "PASS",
+        "local_daily_count": 0,
+        "session_bytes_preserved": true,
+        "product_JS_executed": false,
+        "API_requests": 0
+      },
+      {
+        "profile": "save-only",
+        "status": "PASS",
+        "local_daily_count": 1,
+        "session_bytes_preserved": true,
+        "product_JS_executed": false,
+        "API_requests": 0
+      }
+    ]
+  },
+  "original_failure": {
+    "path": "C:\\Users\\qmzx3\\noie-worktrees\\a2-recommendation-20261129\\docs\\evidence\\A2_RECOMMENDATION_DEPTH_20261129.json",
+    "sha256": "ead1ea8751270aabe3f7e8978d5c0b72fd94424c1a3fe88fbd7b3aa8b1f21ca2",
+    "observation": {
+      "id": "UI01",
+      "status": "FAIL",
+      "scope": "Pre-existing local save-candidate display, not new Recommendation persistence",
+      "actual_notice": "이 성과를 오늘의 기록으로 남길까요?",
+      "input": "저장한 공부 목표와 현재 상태, 다가오는 일정을 고려해 공부를 시작할지 미룰지 추천해줘.",
+      "previous_path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-reasoning-20261129-1\\web-tools\\web-final\\RCWEB01-response.json",
+      "previous_sha256": "4a50156340a254745880beb5867808609ba21cb60df7ecb5c922503b25613349",
+      "current_path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-depth-20261129-1\\web-tools\\web-final\\DPWEB02-restored.json",
+      "current_sha256": "a846fa059423b9f25f1d18c790b58ddbeeddf0791e4dd05168ecb3ffcf22daf9",
+      "source": "mobile/src/noie/memoryLogic.ts: classifyMemorySavePolicy achievementActionPatterns includes 시작; analysis.save_decision is null in synthetic analyzer",
+      "backend_daily_writes": 0,
+      "goal_progress_writes": 0,
+      "save_button": "NOT_CLICKED",
+      "treatment": "Not silently corrected through test data. Daily/Memory routing policy unchanged; separate limited client-routing decision required."
+    }
+  },
+  "inherited_evidence": [
+    {
+      "path": "C:\\Users\\qmzx3\\noie-worktrees\\a2-recommendation-20261129\\docs\\evidence\\A2_RECOMMENDATION_DEPTH_20261129.json",
+      "sha256": "ead1ea8751270aabe3f7e8978d5c0b72fd94424c1a3fe88fbd7b3aa8b1f21ca2",
+      "scope": "Adopted depth11/regression8/Web3, no full rerun"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-reasoning-20261129-1\\EVIDENCE.json",
+      "scope": "Adopted prior stage17/Place1/regression21/Web3"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-recommendation-deepening-20261129-1\\EVIDENCE.json",
+      "scope": "First bounded Recommendation development, reused"
+    }
+  ],
+  "acceptance_matrix": {
+    "purpose_and_current_intent": {
+      "status": "PASS bounded / reused",
+      "evidence": "Adopted first/second stage purpose/intent RC01/02/R08; backend unchanged"
+    },
+    "related_expert_sources": {
+      "status": "PASS bounded / reused",
+      "evidence": "Adopted State-Schedule-Goal, corrected Object/Place, DP06 Relationship-State-Memory contrast"
+    },
+    "distinct_candidates": {
+      "status": "PASS bounded / reused",
+      "evidence": "Adopted separate rest/start/prepare/defer and Object/Place/Relationship actions; synthetic generation only"
+    },
+    "comparison": {
+      "status": "PASS bounded / reused",
+      "evidence": "Adopted source-bound tradeoffs and DP02 typed premises; no universal optimality claim"
+    },
+    "temporal_constraints": {
+      "status": "PASS bounded / reused",
+      "evidence": "Approved Schedule revision and elapsed-time replay denial; existing past Goal non-obligation"
+    },
+    "conditional_feasibility": {
+      "status": "PASS bounded / reused",
+      "evidence": "DP02/03 reported window, proposed duration, unknown capacity"
+    },
+    "missing_information": {
+      "status": "PASS bounded / reused",
+      "evidence": "DP01/04/08/10/11 server question, valid independent choice and authority controls"
+    },
+    "corrected_memory": {
+      "status": "PASS bounded / reused",
+      "evidence": "Adopted Memory/Object/Place correction and invalidated-source display/replay denial"
+    },
+    "critic_arbitrator_handoff": {
+      "status": "PASS existing contract / reused",
+      "evidence": "DP02 candidate_comparison, rationale/dependency stamps and R14/R15/RC03 checks; full intelligence not started"
+    },
+    "response_and_display": {
+      "status": "PASS bounded / new",
+      "evidence": "UI01/AC01 FAIL -> PASS, ACWEB01/02; valid completion card ACWEB04/05; AC15 stored-card first render null"
+    },
+    "storage_recovery_replay": {
+      "status": "PASS bounded / new and reused",
+      "evidence": "ACWEB03 exact-body transport replay after discarded committed response; Recommendation delta1, server Daily/GP0; prior Recovery reused"
+    }
+  },
+  "verdict": {
+    "recommendation_bounded_local": "Acceptance conditions met; local closure possible",
+    "recommendation_overall": "PARTIAL",
+    "real_model": "NOT_RUN",
+    "postgres_migration": "final integration",
+    "postgres_concurrency": "HOLD",
+    "iphone": "NOT_RUN / final integration",
+    "object_legacy": "HOLD",
+    "safe_mode": "HOLD",
+    "behavior": "HOLD",
+    "release": "BLOCKED"
+  },
+  "costs": {
+    "same_fixture_original_chat_SQL_before": 759,
+    "same_fixture_original_chat_SQL_after": 759,
+    "DML_before_after": [
+      15,
+      15
+    ],
+    "missing_information_SQL": 391,
+    "old_missing_information_SQL": 357,
+    "claimed_performance_improvement": false,
+    "new_client_queries": 0,
+    "new_model_calls": 0,
+    "separate_preserved": {
+      "prior_snapshot": 815,
+      "single_suggestion": 843,
+      "memory": 396,
+      "object_approval": 4571,
+      "place_recommendation": 2339
+    }
+  },
+  "limitations": [
+    "Server metadata represents interpreted user reports, not independent physical execution verification",
+    "Absent/contradictory/unbound legacy achievement metadata withholds its card; stored body/card data/record rows are not deleted",
+    "Normal existing routine and non-achievement Daily/Schedule/dream admission contracts are retained, not newly fully revalidated",
+    "ACWEB03 intentionally discards first response and replays same transport body via test wrapper; no claim that app automatically retries network loss",
+    "Web 5 case IDs passed across focused executions; not one 5-case integrated run, no duplicate PASS inflation",
+    "Earlier positive-card label/role selector failures are runner errors preserved, not product FAILs rewritten",
+    "AC12 initial malformed live packet failed an existing upstream normalizer; final test targets malformed stored card, not weakened original AC01",
+    "Real model candidate generation/diversity/semantic interpretation, PostgreSQL and native restart are not covered"
+  ],
+  "roadmap": [
+    "Memory bounded closed",
+    "Recommendation bounded local closure possible",
+    "Critic after separate approval",
+    "Arbitrator",
+    "D3",
+    "D common",
+    "H12 independent",
+    "A-D final integration",
+    "iPhone",
+    "production"
+  ],
+  "remote_operations": "NONE"
+}
