@@ -300,6 +300,7 @@ import {
   resolveTodayMeRoutineRemoveTarget,
 } from "./src/noie/saveRoutingLogic";
 import { buildRoutedDailyTraceCandidate } from "./src/noie/dailyTraceCandidateLogic";
+import { canOfferAchievement, restrictAchievementRoute } from "./src/noie/achievementAdmission";
 import {
   getAutoSavedMemoryNotice,
   getConfirmButtonLabel,
@@ -1043,7 +1044,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
         trimmedText
       );
       const recentDreamReference = findRecentDreamReference(activeSession.messages, dailyTraces);
-      const routingResult = earlyScheduleRoute ?? resolvePrimarySaveRoute({
+      const routingResult = restrictAchievementRoute(earlyScheduleRoute ?? resolvePrimarySaveRoute({
         userText: trimmedText,
         saveDecision,
         memoryPolicy,
@@ -1053,7 +1054,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
         pendingRoutineAdjustment,
         recentDreamReference,
         selectedDreamTorchId: dreamTorchId,
-      });
+      }), { text: trimmedText, policy: memoryPolicy, response: chatData });
       const routedMemoryPolicy = getMemoryPolicyForRoute(memoryPolicy, routingResult);
       const assistantReply =
         routingResult.route === "life_schedule_missing_date"
@@ -2130,6 +2131,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     if (
       !message ||
       !candidate ||
+      !canOfferAchievement(message as RoutedChatMessage) ||
       message.dailyTraceStatus === "added" ||
       message.dailyTraceStatus === "duplicate" ||
       message.dailyTraceStatus === "dismissed"

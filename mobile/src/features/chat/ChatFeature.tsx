@@ -1,4 +1,5 @@
 import React from "react";
+import { canOfferAchievement } from "../../noie/achievementAdmission";
 import type { MutableRefObject } from "react";
 import {
   ActivityIndicator,
@@ -884,7 +885,8 @@ function DailyTraceCandidateCard({
     getConfirmButtonLabel,
   } = displayHelpers;
 
-  if (!candidate || (!routingResult && shouldHideSaveUi(message.analysis?.save_decision, memoryPolicy))) {
+  if (!candidate || !canOfferAchievement(message as RoutedChatMessage) ||
+      (!routingResult && shouldHideSaveUi(message.analysis?.save_decision, memoryPolicy))) {
     return null;
   }
 
