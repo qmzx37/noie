@@ -183,6 +183,46 @@ def cases(previous,env):
         create(c,'나는 조용한 카페를 싫어해.',[c.message('나는 조용한 카페를 싫어해.')],kind='preference')
         _,data=read(c);c.assertIn(str(independent),data['selected'])
 
+    def frozen_current_question(c):
+        from memory_schemas import SelectedMemory
+        import agent.record_relationship_event_executor as executor
+        text='나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.'
+        record=dict(person_label='그 친구',identity_kind='temporary',record_kind='observation',relationship_type=None,
+            meaning_relation_type=None,relationship_statement=text,temporal_scope='current',confidence=.95)
+        with patch.object(executor,'SessionLocal',c.factory):mid=h['h']['h']['create_action'](c,'relationship','record_relationship_event',dict(records=[record]),text,False)
+        raw=c.engine.raw_connection()
+        try:frozen=raw.driver_connection.serialize()
+        finally:raw.close()
+        question='지금은 연락하고 싶어. 그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.';results=[]
+        def candidate(payload):
+            refs=[e['evidence_ref'] for e in payload['recommendation_evidence']]
+            target=next(ref for ref in refs if ref.startswith('relationship_'))
+            return dict(profile='relationship-semantic-v1',status='recommend',choices=[dict(candidate_id=i,kind=k,target_ref=target,channel='message',brief=True,
+                low_burden=True,first=False,defer_now=False,review_condition='none') for i,k in [('primary','greeting'),('alternative','draft')]],
+                used_evidence_refs=refs,rationale=None if any(e['source_type'] in {'memory','state'} for e in payload['recommendation_evidence'])
+                    else '현재 원하는 선택을 비교하는 후보입니다.',confidence=.95,clarification=None)
+        for mode in ('none','related_and_current_conflict','unrelated','corrected'):
+            raw=c.engine.raw_connection()
+            try:raw.driver_connection.deserialize(frozen)
+            finally:raw.close()
+            selected=[]
+            if mode!='none':
+                content=text;source=mid
+                if mode=='unrelated':content='나는 아버지와 대화하기 전에 문자 초안을 작성하는 것을 선호해.';source=c.message(content)
+                ident=h['memory'](c,content,mid=source,kind='preference')
+                if mode=='corrected':
+                    content='나는 그 친구와 대화하기 전에 연락하지 않고 경계를 유지하는 것을 선호해.';source=c.message(content)
+                    version=c.call('GET',f'/memories/{ident}/correction-target').json()['version']
+                    ident=UUID(c.request(f'/memories/{ident}/corrections',dict(source_message_id=str(source),source_text_sha256=sha256(content.encode()).hexdigest(),
+                        target_version=version,replacement_content=content,scope='long_term'))['id'])
+                selected=[SelectedMemory(memory_id=ident,content=content,relevance=.95,confidence=.95,reason='Synthetic controlled Memory condition',evidence_message_ids=frozenset({source}))]
+            value=h['h']['h']['structured'](c,question,candidate,memories=selected)
+            c.assertEqual(len(c.rows(Recommendation)),1)
+            primary=c.rows(Recommendation)[0].primary_action;c.assertIn('안부',primary)
+            results.append(dict(condition=mode,question=question,primary=primary,reply=value['reply']))
+        c.expected_recommendations=1
+        c.observations.append(dict(frozen_question_results=results,scope='Same RAM snapshot/question and synthetic candidate choices; related draft preference also covers current-conflict E, not a fifth independent run'))
+
     def cost(c,count):
         from sqlalchemy import event
         from collections import Counter
@@ -207,6 +247,7 @@ def cases(previous,env):
     if env.get('memory_second_extension'):return env['memory_second_extension'](locals())
     return dict(G01=generalized,G02=lambda c:generalized(c,False),G03=independent_source,G04=normal_change,G05=corrupted_dependency,G06=summary_only_cache,G07=same_source_replacement,G08=scoped_restriction,G09=release_after_correction,G10=independent_conflict,AL01=primary_change,AL02=proof_scope,AL03=rebind,
         MC01=lambda c:cost(c,0),MC25=lambda c:cost(c,25),MC100=lambda c:cost(c,100),
+        CF01=frozen_current_question,
         DA=lambda c:h['h']['relation_memory'](c,'none'),DB=lambda c:h['h']['relation_memory'](c,'present'),
         DC=lambda c:h['h']['relation_memory'](c,'unrelated'),DD=lambda c:h['h']['relation_memory'](c,'corrected'),DE=lambda c:h['h']['relation_memory'](c,'current'))
 
