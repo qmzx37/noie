@@ -205,6 +205,28 @@ def cases(previous, env):
             measured = next(o for o in reversed(c.observations) if 'model_calls' in o)
             c.assertEqual(measured['model_calls'],1)
 
+        def relationship_independent(c):
+            h['h']['relationship'](c, setup_only=True)
+            calls=[]
+            def candidate(data):
+                attempt=len(calls);calls.append(data)
+                refs=[e['evidence_ref'] for e in data['recommendation_evidence']]
+                target=next(r for r in refs if r.startswith('relationship_'))
+                value=dict(profile='relationship-semantic-v1',status='recommend',used_evidence_refs=refs,
+                    choices=[dict(candidate_id='primary',kind='draft',target_ref=target,channel='message',brief=True,
+                        low_burden=True,first=False,defer_now=False,review_condition='none')],
+                    rationale='그 친구는 지금 화가 나서 연락을 기다리고 있어.' if not attempt else '현재 연락 여부를 사용자가 선택할 후보입니다.',
+                    confidence=.8,clarification=None)
+                c.observations.append(dict(relationship_output=value,relationship_input=data))
+                return value
+            value=h['h']['structured'](c,'그 친구에게 연락할지 추천해줘.',candidate,memories=[])
+            c.expected_recommendations=len(c.rows(Recommendation))
+            c.assertEqual(len(calls),1, 'A valid server-owned draft must not trigger an unnecessary generation')
+            c.assertIn('초안',value['reply'])
+            c.assertNotIn('기다리고 있어',value['reply'])
+            c.assertEqual(len(c.rows(Recommendation)),1)
+            c.assertNotIn('기다리고 있어',c.rows(Recommendation)[0].rationale)
+
         def budget(c):
             from resource_budget import model_budget_scope, reserve_reconsideration
             with model_budget_scope():
@@ -253,7 +275,8 @@ def cases(previous, env):
             PRGUARD=lambda c: blocked(c, 'repair', fault='guard'),
             PRSWITCH=lambda c: blocked(c, 'profile_switch'), PRFAIL=lambda c: blocked(c, 'failure'),
             PRREPEAT=lambda c: blocked(c, 'repeat'), PRLOSS=lambda c: replay(c, True),
-            PQ01=object_question, PQ00=lambda c:object_question(c,True), PFUTURE=future, PRREL=relationship, PRBUDGET=budget,
+            PQ01=object_question, PQ00=lambda c:object_question(c,True), PFUTURE=future, PRREL=relationship,
+            PRRELVALID=relationship_independent, PRBUDGET=budget,
             PRMULTI=multiple_envelopes, PRSNAPSHOT=snapshot, PRPAIRED=paired)
         if env.get('profile_extension'): return env['profile_extension'](locals())
         return tests if env['requested'] else {key:tests[key] for key in [f'PR{i:02}' for i in range(1,11)]}
