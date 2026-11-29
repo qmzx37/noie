@@ -1,0 +1,8 @@
+{
+  "original_freeze_preserved": "PRE_EXECUTION_FREEZE.json",
+  "P10": "Known time violation must be witnessed by the exact cited window; witness-before FAIL then correction",
+  "P11": "Same mandatory criterion for both timed alternatives; no equal optional-count rule",
+  "P12": "Exact original comparison target follows server candidate reordering; first fixture placed final decision last and legitimately generated NO_RECOMMENDATION, corrected fixture asks after the decision and then exposes the stale target",
+  "source_change_scope": "P01-P09, PP01/PP02 and PCOST assertions unchanged; only P10-P12 additions and P12 preflight input correction",
+  "actual_model": "NOT_RUN"
+}

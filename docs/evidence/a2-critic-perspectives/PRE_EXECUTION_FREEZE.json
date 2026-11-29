@@ -1,0 +1,22 @@
+{
+  "base": "0ca8da9d6172c4bc6eb54745d293390450e006e5",
+  "runner": "backend/evals/a2_critic_perspective_tests.py",
+  "runner_sha256": "b7f3593fb3cf6bb6821140e99ceb0e7fe60a0167b4b01bf938df60a7be1ea6f0",
+  "case_groups": {
+    "P01": "Supported conditional comparison not a false subject mismatch",
+    "P02": "Same candidate, mandatory time premise omitted versus included",
+    "P03": "Optional context omission and unequal optional coverage are allowed",
+    "P04": "Unknown evidence cannot prove failure; unknown verdict preserved",
+    "P05": "Objective superiority needs support; conditional preference is not objective superiority",
+    "P06": "Excluding a valid alternative needs a verified hard reason; insufficient information stays unknown",
+    "P07": "Unsupported assertion on one candidate preserves independent original alternative",
+    "P08": "Comparison impact, source-bound repair and invalid candidate target",
+    "P09": "Different activity burdens need not carry identical time criteria",
+    "PP01": "Actual /chat supported preference stores one Recommendation, not a performance record",
+    "PP02": "Actual /chat unsupported comparative reason removed, replay sealed and no duplicate",
+    "PP03": "Actual Memory recommendation-use restriction invalidates display and sealed replay",
+    "PCOST": "Identical no-review-claim cost fixture before/after"
+  },
+  "accuracy_scope": "Controlled structured labels only, never independent real-model judgment",
+  "actual_model": "NOT_RUN"
+}

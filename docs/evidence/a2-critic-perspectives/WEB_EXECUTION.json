@@ -1,0 +1,560 @@
+{
+  "results": [
+    {
+      "id": "PVIEW01",
+      "status": "PASS",
+      "reply": "현재 공부 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "recommendation_delta": 1,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0
+    },
+    {
+      "id": "PVIEW02",
+      "status": "PASS",
+      "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?\n- 선택 후보: 10분 공부해볼까요?",
+      "recommendation_delta": 1,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0,
+      "use_restriction_restore_blocked": true
+    }
+  ],
+  "HTTP": [
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "ccd625a3-8ea1-45b8-8b0b-bbe6a338cd50"
+      }
+    },
+    {
+      "stage": "PVIEW01",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+        "messages": [],
+        "request_id": "0a5bf724-4a82-4a6c-b8cc-b962290a1516"
+      },
+      "asgi_status": 200,
+      "SQL": 635,
+      "DML": 14,
+      "status": 200,
+      "response": {
+        "reply": "현재 공부 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 공부해볼까요?",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96",
+        "user_message_id": "d1bc08e7-ac5b-4877-8d92-244532114e31",
+        "request_id": "0a5bf724-4a82-4a6c-b8cc-b962290a1516",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "stage": "PVIEW01",
+      "method": "POST",
+      "path": "/extract-daily-trace",
+      "body": {
+        "text": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+        "current_date": "2026-11-29"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "stage": "PVIEW01",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "ccd625a3-8ea1-45b8-8b0b-bbe6a338cd50"
+      }
+    },
+    {
+      "stage": "PVIEW01",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96&message_id=d1bc08e7-ac5b-4877-8d92-244532114e31",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 30,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96",
+        "message_id": "d1bc08e7-ac5b-4877-8d92-244532114e31",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "현재 공부 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "PVIEW02",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘."
+          },
+          {
+            "role": "assistant",
+            "content": "현재 공부 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 공부해볼까요?"
+          }
+        ],
+        "request_id": "555e34b0-58a5-4898-83bb-e10f55ed3445",
+        "conversation_id": "9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96"
+      },
+      "asgi_status": 200,
+      "SQL": 699,
+      "DML": 14,
+      "status": 200,
+      "response": {
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?\n- 선택 후보: 10분 공부해볼까요?",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96",
+        "user_message_id": "cf12c040-6f40-44a2-8a76-b4184e9c03c0",
+        "request_id": "555e34b0-58a5-4898-83bb-e10f55ed3445",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "stage": "PVIEW02",
+      "method": "POST",
+      "path": "/extract-daily-trace",
+      "body": {
+        "text": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+        "current_date": "2026-11-29"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "stage": "PVIEW02",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "ccd625a3-8ea1-45b8-8b0b-bbe6a338cd50"
+      }
+    },
+    {
+      "stage": "PVIEW02",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96&message_id=d1bc08e7-ac5b-4877-8d92-244532114e31",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 30,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96",
+        "message_id": "d1bc08e7-ac5b-4877-8d92-244532114e31",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "현재 공부 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "PVIEW02",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96&message_id=cf12c040-6f40-44a2-8a76-b4184e9c03c0",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 34,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96",
+        "message_id": "cf12c040-6f40-44a2-8a76-b4184e9c03c0",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?\n- 선택 후보: 10분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "ccd625a3-8ea1-45b8-8b0b-bbe6a338cd50"
+      }
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96&message_id=d1bc08e7-ac5b-4877-8d92-244532114e31",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 9,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96",
+        "message_id": "d1bc08e7-ac5b-4877-8d92-244532114e31",
+        "content_role": "proposal",
+        "state": "restricted",
+        "reply": null
+      }
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96&message_id=cf12c040-6f40-44a2-8a76-b4184e9c03c0",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 9,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96",
+        "message_id": "cf12c040-6f40-44a2-8a76-b4184e9c03c0",
+        "content_role": "proposal",
+        "state": "restricted",
+        "reply": null
+      }
+    }
+  ],
+  "browser_requests": [
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW01",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/chat",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW01",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/extract-daily-trace",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW01",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "PVIEW01",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW01",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96&message_id=d1bc08e7-ac5b-4877-8d92-244532114e31",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW02",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/chat",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW02",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/extract-daily-trace",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW02",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "PVIEW02",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW02",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96&message_id=d1bc08e7-ac5b-4877-8d92-244532114e31",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW02",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96&message_id=cf12c040-6f40-44a2-8a76-b4184e9c03c0",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96&message_id=d1bc08e7-ac5b-4877-8d92-244532114e31",
+      "status": 200
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=9aa2bf2a-38e3-4c3b-a11d-c6f58114ff96&message_id=cf12c040-6f40-44a2-8a76-b4184e9c03c0",
+      "status": 200
+    }
+  ],
+  "blocked": [
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.gstatic.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "PVIEW01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "PVIEW01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "PVIEW01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "PVIEW01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "PVIEW01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "PVIEW02",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "PVIEW02",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "PVIEW02-use-restricted",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "update.googleapis.com:443"
+    }
+  ],
+  "cleanup": {
+    "worker_stopped": true,
+    "servers_stopped": true
+  }
+}

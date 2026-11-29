@@ -1,0 +1,28 @@
+{
+  "operation_id": "1123d25c-eb1a-473e-b6f2-f1b7b60807df",
+  "applied_revision": 2,
+  "current": {
+    "memory_id": "fe69517c-4c8e-4cea-a9ff-19b77f3886bf",
+    "policy_revision": 2,
+    "explicit_deny_mask": 1,
+    "effective_deny_mask": 1,
+    "content_version": "6f69314fc98a2fec1593de0777669dda4d40f8615ee6b07e522ce72fdfd03ba3",
+    "rules": [
+      {
+        "scope_key": "memory",
+        "scope_type": "WHOLE_MEMORY",
+        "deny_mask": 1,
+        "anchors": [
+          {
+            "message_id": "a041f97d-26a1-4214-805b-fcf6f58a37de",
+            "source_sha256": "6f69314fc98a2fec1593de0777669dda4d40f8615ee6b07e522ce72fdfd03ba3",
+            "start": 0,
+            "end": 24,
+            "span_sha256": "6f69314fc98a2fec1593de0777669dda4d40f8615ee6b07e522ce72fdfd03ba3"
+          }
+        ]
+      }
+    ]
+  },
+  "replayed": false
+}

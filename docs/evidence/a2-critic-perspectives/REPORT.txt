@@ -1,0 +1,148 @@
+NOIE LAB 7.0 - Critic perspective/comparison review, round 3
+Date: 2026-11-29 Asia/Seoul
+Base HEAD: 0ca8da9d6172c4bc6eb54745d293390450e006e5, initially clean.
+Product: 55b4c93f2100b135e998913134a6f7481cde63bb
+Branch: dev/noie-a2-critic-20261129
+Worktree: C:\Users\qmzx3\noie-worktrees\a2-critic-20261129
+
+1. Actual gap and product change
+The adopted argument contract treated every subject_ref as an evidence subject.
+A comparative judgment about candidate_0 therefore became wrong_claim_subject,
+even when its condition and original action were valid. Actual /chat PP01 then
+withheld the valid action and stored no Recommendation. The same replay after
+the fix shows the original 5-minute choice and stores one Recommendation.
+This is synthetic structured-output replay, not real model discovery.
+
+Existing ReasoningCheck fields are reused with reserved ranking/eligibility
+predicates and exact current candidate targets. No new schema fields, Agent,
+table, Migration or comparison engine. Direct source claims still use their
+original source-subject validation. Logical candidate targets are not Identity
+IDs and confer no execution authority. Exact text/frame and source checks remain.
+
+Timed comparison considers current server-provided necessary time_window facts.
+Optional memories and unrelated reference details are not mandatory; candidates
+with different burdens need not carry identical criteria or evidence counts.
+Objective superiority has no verified utility comparator here and cannot become
+a fact. Conditional preference is distinct from objective ranking. Unknown data
+does not establish failure, and exclusion needs the actual cited hard violation.
+The existing per-candidate Schedule check is reused; no second model/DB pass.
+Current intent versus historical preference, signed comparison dependencies and
+domain source/revision rules are preserved, not reimplemented as keyword lists.
+
+Issues bind the text, evidence refs, required condition and comparison impact.
+Missing material criterion -> verify evidence; unsupported superiority -> revise
+expression/conditional comparison; unknown-as-failure -> needed confirmation;
+unsupported exclusion -> reconsider alternatives. Shared erroneous reasons may be
+removed while independent original choices remain. No automatic rewriting or new
+facts; full Arbitrator selection/replanning remains outside this change.
+
+Files: critic_arguments.py (comparison/witness/binding), critic_claims.py
+(reuse existing candidate reviews), recommendation_specialist.py (exact remap),
+recommendation_adapter.py (bounded instruction/title metadata compaction), and
+evals/a2_critic_perspective_tests.py. All under backend/. No mobile changes.
+
+2. Defects found during implementation and repaired
+P10: first implementation accepted any cited necessary window when another
+window caused the real violation. witness-before FAIL -> witness-after PASS.
+It now matches the exact current schedule snapshot AND checks that that cited
+window witnesses the already-detected duration violation. No unknown cause or
+unrelated constraint can justify exclusion. Global old Schedule blocking already
+existed; this failure was about accepting a wrong justification, not publication.
+
+P12: candidate_index followed server reordering but logical comparison subject
+did not. ordering-valid-before FAIL -> binding-after PASS. Both now follow the
+exact original action; removed targets become unavailable, never a new candidate.
+The initial ordering-before fixture placed a final decision after its question;
+existing NO_RECOMMENDATION was correct. Its input order was corrected before the
+actual stale-target defect comparison. Both logs remain preserved.
+
+3. Evaluation and accuracy
+Before: original P01-09 + PP01/02 + PCOST = 11 FAIL / 1 PASS.
+Final: same twelve all PASS; with P10-12 and PP03, one execution16 PASS.
+Do not describe all16 as original failures or add reruns as new unique passes.
+P01/P03/P09 observed normal structural false rejections. Several erroneous cases
+were already blocked under the wrong error category, not missed publication.
+PP02's original failure was review classification, not proof that its unsupported
+superiority text had been posted. PP01 is the reproduced user-facing over-rejection.
+
+Labels were prepared before each pertinent product fix. Original freeze/hash and
+subsequent P10-P12 additions are separately preserved. P01-09 and PP01/02/PCOST
+inputs/Assertions were not weakened. Later PP03 adds a fresh independent valid
+Memory source after restriction; independent-memory PASS is a focused extension,
+not another unique case. Restriction/old history remain preserved; fresh explicit
+request produces a separate correct Recommendation, no automatic Memory creation.
+
+Exact-input-deduplicated structural sample:11 inputs,4 erroneous/7 normal,
+FP0/FN0. Scope is injected A/B semantics, not natural-language/model accuracy.
+P07/P08 consumer/direction checks, P10 witness, P11 symmetry and P12 target mapping
+are not inflated into additional accuracy samples. Original FAIL logs remain.
+Direct regressions: selected Critic3 PASS, argument/product2 PASS, joint1 PASS.
+No full CR01-18, old argument13-group or old domain suite was repeated.
+
+4. Actual product and Chrome
+Actual RAM-ASGI /chat records candidate -> Critic -> Arbitrator -> response/store.
+PP01 legitimate conditional preference is retained. PP02 unsupported comparative
+reason is removed while both original 5-minute/10-minute actions remain; sealed
+retransmission returns the same response, no duplicate Recommendation. PP03 actual
+PUT /memories/{id}/use-policy restricts Recommendation use; old replay409 and
+display restricted. A separately prepared independent valid memory still works
+on a new explicit request. Policy changes are fixture-triggered explicit API
+writes, not caused by Critic or generic chat. Daily/Goal Progress remain zero.
+
+Chrome158.0.8127.38, headless1365x1000, isolated profiles, synthetic account/model,
+loopback ASGI broker. PVIEW01/02 same execution2 PASS. Actual replies:
+PVIEW01: 현재 공부 목표에 연결된 기존 후보입니다. / 선택 후보: 5분 공부해볼까요?
+PVIEW02: 기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.
+         선택 후보: 5분 공부해볼까요? / 선택 후보: 10분 공부해볼까요?
+The monitored unsupported-superiority phrase had DOM exposures0. Recommendation
++1 per request; server Daily/GoalProgress and local Daily0. Sessions JSON remains
+identical after reload; automatic /chat0; domain fingerprint unchanged. Actual
+policy restriction then causes both dependent old responses to show the existing
+restricted notice, with original sessions preserved. No partial cache salvage or
+new approval authority. Screens, DOM, policy response and DB observations retained.
+No new button/card/popup/screen, no save click. Existing UI/approval paths unchanged.
+Workers and local servers stopped. Canonical mobile77 and artifact3 files match
+the adopted build. Mobile TypeScript NOT_RUN (no mobile change); native NOT_RUN.
+
+5. Efficiency and schema safety
+Original373/373 and previous631/631 evidence preserved as their own fixtures.
+Same PCOST fixture before/after: SQL631->631, DML14->14, synthetic generation1->1.
+Model input27,784->28,382 chars (+598), output560->560 chars. Full output schema
+7,106->6,837 chars (-269). The reduction is JSON Schema title annotations only;
+isolated argument schema1,573->1,304 with equal validation content, required/null
+fields, limits and extra-field rules. Strict authority/bool-index/duplicate-ref/
+invalid-time rejection checks PASS. No source schema or safety condition removed.
+Critic call1, one candidate/zero declared checks in PCOST, input2,506/output692
+chars unchanged. Provider bridge calls remain one each for the seven providers.
+No additional Critic DB/model calls. New comparison checks reuse the existing
+candidate probes and only inspect the cited typed window locally. No latency or
+production-speed improvement claim; model input grew. Common SQL/context/endpoint
+costs remain for D common/final integration, not marked solved.
+
+6. Bounded acceptance and remaining intelligence
+The confirmed bounded local contracts are met: argument consistency; source-
+scoped reasoning; causal uncertainty; typed material time/dependency omissions;
+unsupported superiority/exclusion; normal conditional choices; correction scope;
+production arbitration; storage/replay/display safety. Local acceptance/closure
+is possible for this verified scope. Critic OVERALL PARTIAL; not automatically
+closed or universal critical intelligence accepted. Arbitrator work not started.
+
+The new omission rule is for server-confirmed necessary temporal criteria and
+existing signed dependencies, not an algorithm proving which arbitrary memory,
+value or viewpoint matters. There is no universal utility metric, automatic bias
+psychology detector or general entailment engine. Genuine free-language relevance,
+fair comparison, causal discovery and independent model review remain class C
+NOT_RUN. A model may omit or mislabel a claim; final Suggest/source Guards remain.
+No approval/execution authority is inferred from a model's assessment.
+Reuse original12 class-C scenarios; append only two missing asymmetric-criteria/
+unknown-failure contrasts. All14 planned class-C scenarios NOT_RUN; no model audit.
+Actual model, PG Migration/concurrency and iPhone integration transfers unchanged.
+Object compatibility HOLD / PG concurrency HOLD / Safe Mode HOLD / Behavior HOLD /
+Release BLOCKED. D common and independent H12 stay in the agreed roadmap.
+
+7. Local preservation
+Product55b4c93f2100b135e998913134a6f7481cde63bb; exact5-file blobs in EVIDENCE.json.
+AST/diff --check PASS. Final handoff SHA and clean status: FINAL_GIT.json.
+Existing handoff amended, no duplicate full-domain audit/closure document. Original
+worktrees and raw failures/NOT_RUN retained. No production DB/API, migration,
+download, paid model, push, merge or deployment.

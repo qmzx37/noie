@@ -1,0 +1,337 @@
+{
+  "schema_semantics_equal_without_titles": true,
+  "argument_schema_before_chars": 1573,
+  "argument_schema_after_chars": 1304,
+  "strict_rejections": [
+    "authority",
+    "bool_index",
+    "duplicate_premises",
+    "future_scope"
+  ],
+  "canonical_mobile_matches": 77,
+  "mobile": [
+    {
+      "path": "mobile/App.tsx",
+      "canonical_sha256": "6ac11144561eab363a38f5bd60d01ca26d51aa5998c23fef30efc1bfdee1d286"
+    },
+    {
+      "path": "mobile/src/auth/accountDeletion.ts",
+      "canonical_sha256": "d8a4f1d04398138e8c77e9627fe57547d3567e491f3326b424f220b8de165bf4"
+    },
+    {
+      "path": "mobile/src/auth/accountIdentity.ts",
+      "canonical_sha256": "f95a20e60934622c4b59f60b16542b4cbb8b1101e7089d33c3e4df1ce1b77867"
+    },
+    {
+      "path": "mobile/src/auth/authSession.ts",
+      "canonical_sha256": "108b9a968c00ad53b11895c764476bb1013744ce2e5e33edbe8d9ea234224034"
+    },
+    {
+      "path": "mobile/src/auth/authSessionStorage.native.ts",
+      "canonical_sha256": "b85428f56a279ea13c8aa19e6b48ac601a608158056567add01838cb933b4968"
+    },
+    {
+      "path": "mobile/src/auth/authSessionStorage.ts",
+      "canonical_sha256": "02ec8cf6e5d9c2792b2d86ee9eeeee2e377854fe59c32dcc83e7cacddfa5f4b7"
+    },
+    {
+      "path": "mobile/src/auth/authSessionStorage.web.ts",
+      "canonical_sha256": "aca429017f030cf714f785e3176ad7ed427a18c0e27ddd0893bf44a685673be7"
+    },
+    {
+      "path": "mobile/src/auth/chatAuthFetch.ts",
+      "canonical_sha256": "147f535a0f05396d54770706a6103af8f3d47d38054576be6236b0d3bb9f4096"
+    },
+    {
+      "path": "mobile/src/auth/googleAuth.ts",
+      "canonical_sha256": "d2bc6925918f7d5f69b4e6e8877178f63a4ef061c0df89656c8ccdb84356d663"
+    },
+    {
+      "path": "mobile/src/auth/kakaoAuth.ts",
+      "canonical_sha256": "c74934f5c6047ed32ac429baaa7e3ef9a0572f87224c10e47bbc83526c717482"
+    },
+    {
+      "path": "mobile/src/auth/naverAuth.ts",
+      "canonical_sha256": "369b444a8aab7e3b5451bef345dc6572f6477e6cccef97ae98a0b7955b0a4aca"
+    },
+    {
+      "path": "mobile/src/auth/socialAuth.ts",
+      "canonical_sha256": "5eaa86818813b2157e685e0d339934c2a80ca07ae0d47410011bfe4c26f5cb05"
+    },
+    {
+      "path": "mobile/src/auth/supabaseAuth.ts",
+      "canonical_sha256": "afccb4e8680be6066f8af44615df51b4f102f82c906b19763daf5915d2a432a5"
+    },
+    {
+      "path": "mobile/src/constants/appConstants.ts",
+      "canonical_sha256": "2e2ade899629e86943043a1d3d2b6fcf6802c57a03d9b68707bafef22107c44e"
+    },
+    {
+      "path": "mobile/src/constants/authConfig.ts",
+      "canonical_sha256": "53bdb866453d57895feea13a6d98316d1aafd1bca78c39256cce01d8f7d2017e"
+    },
+    {
+      "path": "mobile/src/constants/storageKeys.ts",
+      "canonical_sha256": "8cd9a33012b6e4ef671e90d95dfe6677d62620c372d6f342f1194ba262ff855a"
+    },
+    {
+      "path": "mobile/src/features/auth/AccountDeletionControl.tsx",
+      "canonical_sha256": "3c2b21cf2f6b84d3adad9e0d6f49fc2add29adb067b87e078ab22b50067da50d"
+    },
+    {
+      "path": "mobile/src/features/auth/AuthGate.tsx",
+      "canonical_sha256": "167169c5e819548085c1f807f8f555228c1275c8a7214aefd33e8a7eb6591385"
+    },
+    {
+      "path": "mobile/src/features/auth/GoogleMark.tsx",
+      "canonical_sha256": "fe5133c4d41c172f54d82ca83e4bab14ab4d862a5586dc5a32bff44ec244742b"
+    },
+    {
+      "path": "mobile/src/features/auth/KakaoMark.tsx",
+      "canonical_sha256": "bff21204c4c65987cc91215a6a9a510015e9059dd9543f8788271ceb31ab14df"
+    },
+    {
+      "path": "mobile/src/features/auth/LoginFeature.tsx",
+      "canonical_sha256": "1edafb2a276377f1365d56748ec84ad381de9f4a1a77152b6ddd56fdd1578d8f"
+    },
+    {
+      "path": "mobile/src/features/auth/NaverMark.tsx",
+      "canonical_sha256": "36b3a4ff46b17a9fad35c0df0182ce391346525709482983b2d08c7158d9ff4b"
+    },
+    {
+      "path": "mobile/src/features/chat/ChatFeature.tsx",
+      "canonical_sha256": "a3f702f3afb80fa41fbf5cf96f88535626ad2f712ff64906abc154def7d7eeb4"
+    },
+    {
+      "path": "mobile/src/features/dreams/DreamFeature.tsx",
+      "canonical_sha256": "499fb5f60f127373f1f88aa48a3f6fe005554a5c356821f8c6b5a87d1392d35e"
+    },
+    {
+      "path": "mobile/src/features/dreams/DreamProgressSections.tsx",
+      "canonical_sha256": "954cc236aa4435d3f329c7fa0ad9123bdd461ff9de63a98a276970d1de9dece1"
+    },
+    {
+      "path": "mobile/src/features/dreams/GoalProgressCard.tsx",
+      "canonical_sha256": "c02eba72dbfebf13d1efe7f6ebe029bb27b821c18fb5a72d1336fa894700e961"
+    },
+    {
+      "path": "mobile/src/features/dreams/TodayMeSection.tsx",
+      "canonical_sha256": "3427b04ecb7d0349e3d40b3def89f62da410f4db260356dcc103714a4c09d490"
+    },
+    {
+      "path": "mobile/src/features/dreams/dreamActions.ts",
+      "canonical_sha256": "e595183a0b7a7dbab990baf10418a28a919a2c9bee456caa97a6584a9e575b93"
+    },
+    {
+      "path": "mobile/src/features/dreams/dreamDisplayLogic.ts",
+      "canonical_sha256": "52d499d028e4f8d7a77f260d55823d930a8a3a7eefd5d026d2ed98740df277cd"
+    },
+    {
+      "path": "mobile/src/features/dreams/dreamProgress.ts",
+      "canonical_sha256": "050dbe178ffee018ab713c09ee8ced8789256e1684afc2a7dfb77bc6c1276cbf"
+    },
+    {
+      "path": "mobile/src/features/dreams/dreamRoutingLogic.ts",
+      "canonical_sha256": "f0112d0bf50e5e34adafcf9c285aa54e3f6ff5636fc6c09433dd65735d1b23b8"
+    },
+    {
+      "path": "mobile/src/features/dreams/dreamViewModelLogic.ts",
+      "canonical_sha256": "163d4ce474f7a0d8329fe5e25d6f6706010d9e3bb9ddbce3d744e96eb3d1cec9"
+    },
+    {
+      "path": "mobile/src/features/dreams/todayMeLogic.ts",
+      "canonical_sha256": "3db0ea1b4129ae013f32247ebde18cf0c7dc88ac6000d8b671ebf139a13220b6"
+    },
+    {
+      "path": "mobile/src/features/emotions/EmotionFlowFeature.tsx",
+      "canonical_sha256": "ec70e1cb3e18263c2a3b5e9febd7146cc38c059f1cf4fd8bbe96dc8595e471dc"
+    },
+    {
+      "path": "mobile/src/features/emotions/emotionFlowLogic.ts",
+      "canonical_sha256": "0e6c930ab0a918e0cac7c5e58f5ee2aa51ed66cf10340a163b2638db0514fcc2"
+    },
+    {
+      "path": "mobile/src/features/projects/ProjectFeature.tsx",
+      "canonical_sha256": "575b1982336e7192303d923cee70b0a92f85b7df47bb06bb394e8f3df5d348ac"
+    },
+    {
+      "path": "mobile/src/features/projects/projectActions.ts",
+      "canonical_sha256": "d736427d152bb4bb2f5b33c2d378b7c40ad4d77c3cf701f4857247db457442e3"
+    },
+    {
+      "path": "mobile/src/features/projects/projectRoutingLogic.ts",
+      "canonical_sha256": "d7965953c565f0aa0c33f92b82ad2c4c6ac6032cdff14179bf7a09a29938deea"
+    },
+    {
+      "path": "mobile/src/features/routines/routineActions.ts",
+      "canonical_sha256": "db451c662121320001605d5bb68dda883896f9cac14ea10b8d4bb5c811b64382"
+    },
+    {
+      "path": "mobile/src/features/routines/routineRoutingLogic.ts",
+      "canonical_sha256": "1e859a6f3c6d9996eefe67f4904589996c8fe325cd7c3c2148617636c6fa2d72"
+    },
+    {
+      "path": "mobile/src/features/traces/DailyRevisionRecords.tsx",
+      "canonical_sha256": "0a8f2df1d5221f13415a48e3f2e062a989d79419fdda5d03edb3329056843d59"
+    },
+    {
+      "path": "mobile/src/features/traces/DailyTraceSection.tsx",
+      "canonical_sha256": "59e45d2bb05faa9b2e1246cd9b5e821f098d0c8482ee198b7cd541a6ed4b248c"
+    },
+    {
+      "path": "mobile/src/features/traces/dailyPieceLogic.ts",
+      "canonical_sha256": "2132b68b12b8f402c9f62a724a0075eebf2ea14689d7e02de16d8991c9a0d1b3"
+    },
+    {
+      "path": "mobile/src/features/traces/dailyTraceActions.ts",
+      "canonical_sha256": "d17f00b855c348dad69cba0b5d8c16e0a17227af28fe68405f8adf616ab4f9f0"
+    },
+    {
+      "path": "mobile/src/features/traces/dailyTraceRoutingLogic.ts",
+      "canonical_sha256": "bcc7eb3bc4fdb28b3472e7f749607dff57e4022c054de491f39489cad183d109"
+    },
+    {
+      "path": "mobile/src/features/traces/lifeScheduleRoutingLogic.ts",
+      "canonical_sha256": "c1a083a2b38ff144a209889ad54b6b6b6c592b7656c632f521ccc34a60dccedc"
+    },
+    {
+      "path": "mobile/src/features/traces/traceFeature.ts",
+      "canonical_sha256": "0dadb2a037fd3c9d8574d3f61a0203046b5b417837dcf221580b7b9dda5eaead"
+    },
+    {
+      "path": "mobile/src/noie/accountStorage.ts",
+      "canonical_sha256": "fa49d8f357ce8b6630fd7ce8d81facb1016d83f481a0080fe57e2ac23962a1d2"
+    },
+    {
+      "path": "mobile/src/noie/achievementAdmission.ts",
+      "canonical_sha256": "ad7296ac8e017404b33bcd4dc563c8adb71b15719d1b814a0c765cb305e8e496"
+    },
+    {
+      "path": "mobile/src/noie/constants.ts",
+      "canonical_sha256": "09ae7cbbfb020191926ee0c0fc4cfc6358a9ab891e27494cbce6d05af390e019"
+    },
+    {
+      "path": "mobile/src/noie/dailyConsentApi.ts",
+      "canonical_sha256": "44d5b9652125c35a14ed8da371c921d93ef0104c553443d8283161e16011c72b"
+    },
+    {
+      "path": "mobile/src/noie/dailyPieceCandidateLogic.ts",
+      "canonical_sha256": "67d605a382f0f5805d5943aaf9948d3b449037599883dfcdb72b80162564d925"
+    },
+    {
+      "path": "mobile/src/noie/dailyRevisionApi.ts",
+      "canonical_sha256": "f46d268ad2567822db4c60241e73e274ad9eab55ee704abc6081f9574db5064c"
+    },
+    {
+      "path": "mobile/src/noie/dailyTraceCandidateLogic.ts",
+      "canonical_sha256": "67f58ff3647105642528d57f284ba88f234d9ac4d55537dc9e304c82532c7f96"
+    },
+    {
+      "path": "mobile/src/noie/dailyTraceItemLogic.ts",
+      "canonical_sha256": "59749e955a6a42408dac548c44a3b0a749d8f4bc49ce9b6e4b60d0f28b6800cb"
+    },
+    {
+      "path": "mobile/src/noie/dataMaintenanceLogic.ts",
+      "canonical_sha256": "6c67969fc6e314257550e424406db46a7971918fe2be753cec7c776487c8af99"
+    },
+    {
+      "path": "mobile/src/noie/dateUtils.ts",
+      "canonical_sha256": "6426eaa1bdac2e9420a2fdd99ab11213465c16cc4085fa710ccae6e9b176f144"
+    },
+    {
+      "path": "mobile/src/noie/goalProgressApi.ts",
+      "canonical_sha256": "95a80caae4ca7ea4af5f11575913921636f9f944205b75c52578fa879e69dec3"
+    },
+    {
+      "path": "mobile/src/noie/localDailyApi.ts",
+      "canonical_sha256": "54e5934c951f7c7567e9265320e61893d22385f4c2673c77989f79052dd2b311"
+    },
+    {
+      "path": "mobile/src/noie/localDailyChatCommand.ts",
+      "canonical_sha256": "2a00a02caf593b62307b02c74c1d0d195eb2e4a5ec35a84c5c9c9b8aca76502b"
+    },
+    {
+      "path": "mobile/src/noie/memoryLogic.ts",
+      "canonical_sha256": "af0edda05a4ab0356659d87a53e2ca9322b15bf2bbe678b98cf0309f02f455ee"
+    },
+    {
+      "path": "mobile/src/noie/noieApi.ts",
+      "canonical_sha256": "84f2c83f204bad51b6518dc88f8727f286fe9629000ba4ef9e38f3039e189e8c"
+    },
+    {
+      "path": "mobile/src/noie/normalize.ts",
+      "canonical_sha256": "97c362b7a30fb444414bfd1a8c6733cce401925e3de3df77a7bf5e51a3dca988"
+    },
+    {
+      "path": "mobile/src/noie/placeReviewApi.ts",
+      "canonical_sha256": "ab89a0da2129adacdff0dde3b67d5e84fae5ed5c36d8aae38765e82396d83de2"
+    },
+    {
+      "path": "mobile/src/noie/progress.ts",
+      "canonical_sha256": "1bbdc0643a6a24f9e8fd91c8e31e7821cf7c44476b7c78dc98de7e842622f82d"
+    },
+    {
+      "path": "mobile/src/noie/proposalDisplayApi.ts",
+      "canonical_sha256": "95147a871f0f1a52f6d52d873495e9269ed9e3c3d72fadb6c0b78400a1ff16dc"
+    },
+    {
+      "path": "mobile/src/noie/proposalView.ts",
+      "canonical_sha256": "eaa40ebc8ed26c3d86260ffa1815fd9d3333f4b0cd799594bb6706e6f86178db"
+    },
+    {
+      "path": "mobile/src/noie/restoredProposal.ts",
+      "canonical_sha256": "760d6b5f91b77eb491deef681cc1ec2acab173d9891b84a3c0d8d8bc4b868b30"
+    },
+    {
+      "path": "mobile/src/noie/saveDisplayLogic.ts",
+      "canonical_sha256": "6eef407d80391dbef798a4d2a23cd029831cdfffa161d3d7bb54ed99c067d76c"
+    },
+    {
+      "path": "mobile/src/noie/saveRoutingLogic.ts",
+      "canonical_sha256": "a4ff98f6c25303820518be4ec14426917e473700664da73b4ad3eba92b84c3d0"
+    },
+    {
+      "path": "mobile/src/noie/scheduleChat.ts",
+      "canonical_sha256": "98bf1c6907ec6b64c568b71eb714c748ccc7958e1e77c561f188030bd9e3ac48"
+    },
+    {
+      "path": "mobile/src/noie/scheduleCompletionError.ts",
+      "canonical_sha256": "449b3ba46f19c6c1ea7670b6a617a29bc417be9c379231cd629eac00d083e195"
+    },
+    {
+      "path": "mobile/src/noie/selectors.ts",
+      "canonical_sha256": "f04d59aede227a23623bc4013956268d82028cbe699cd56adfa3ffd4efd1a0f9"
+    },
+    {
+      "path": "mobile/src/noie/storage.ts",
+      "canonical_sha256": "c3a0e4572eb734f6429618767be19a4c60579974f4cfc53d4a73c5e82b1b9b5f"
+    },
+    {
+      "path": "mobile/src/noie/titleLogic.ts",
+      "canonical_sha256": "058340932866245c84eeba2938f0964475887eec10a8c848af0bf818e4a4fb3f"
+    },
+    {
+      "path": "mobile/src/noie/types.ts",
+      "canonical_sha256": "d0b0932c09941735d13e295a4adf51b444a4f557757bbbbddcc0fda4b2ea0e7a"
+    },
+    {
+      "path": "mobile/src/styles/appStyles.ts",
+      "canonical_sha256": "3f7f7fd22e6d4653a5f0ed392f0bd7c758cb7fa6396a1a8e7a8242090a151a57"
+    }
+  ],
+  "artifact_assets": [
+    {
+      "path": "asset-manifest.json",
+      "sha256": "0deac1755136ca2b91713c05c083af6fb14b8354f631669a8b9462bb0c391e93"
+    },
+    {
+      "path": "index.html",
+      "sha256": "b23a1d5cb4b0bbeaede558ad3a36e4a9415593a3573bbbf668f29a6ab4a82b4b"
+    },
+    {
+      "path": "static\\js\\bundle.js",
+      "sha256": "67fe5674d27b1913676b24d4d3d520b1274a17c5057de545f09a6d935c901bbd"
+    }
+  ],
+  "scope": "Schema annotation/source verification only, not a model reasoning test"
+}

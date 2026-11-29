@@ -104,3 +104,67 @@ No production access, migration, download, paid call, push, merge or deployment.
 - [Chrome result](evidence/a2-critic-logic/BROWSER.json)
 - [Restricted restored screen](evidence/a2-critic-logic/LOGWEB02-source-changed.png)
 - Raw evidence: `C:\Users\qmzx3\AppData\Local\Temp\noie-a2-critic-logic-20261129-1`
+
+## Round 3: Perspectives And Review Quality
+
+Product: `55b4c93f2100b135e998913134a6f7481cde63bb`, from accepted handoff
+`0ca8da9d6172c4bc6eb54745d293390450e006e5`, same initially clean worktree/branch.
+Existing evidence above is preserved, not counted as rerun results.
+
+The existing ReasoningCheck now distinguishes logical candidate comparison targets
+from evidence subjects, without new schema fields. Timed comparisons must include
+the current supplied necessary time window; optional context/evidence counts need
+not be identical. Unknown does not prove failure. Exclusion must cite the exact
+window witnessing the existing detected violation; no objective optimum is
+invented. Conditional preference and subjective values are not treated as
+objective superiority. Existing current-intent and source/domain rules remain.
+
+Two implementation defects were also reproduced/fixed: an unrelated cited window
+was accepted as justification for a violation caused by another window, and logical
+comparison targets failed to follow original actions after server reordering.
+Removed targets are unavailable, not silently rebound. No full Arbitrator/D3 work.
+
+Initial twelve items:11 FAIL /1 PASS -> same twelve PASS. Final focused execution
+contains16 PASS, including four added items, not16 original failures. The known
+ordering preflight input error and wrong-category failures remain separate from
+genuine user-facing over-rejection. Actual /chat PP01 now preserves its valid
+5-minute candidate and stores one Recommendation instead of withholding it.
+PP03's independent-memory extension separately PASS, not an additional unique ID.
+Direct impact: Critic3, argument/product2, joint1 PASS. No full old suites repeated.
+Structured deduplicated sample:11 inputs,4 erroneous/7 normal, FP0/FN0; not
+independent-model accuracy. Classification limits are in the new evidence.
+
+Actual Chrome158.0.8127.38: PVIEW01/02 same execution2 PASS. One conditional choice
+and two independent choices after dropping unsupported superiority are visible
+and restored. Monitored phrase DOM exposures0; auto-chat0; Recommendation+1 each;
+Daily/Goal Progress/local Daily0; sessions/DB preserved. Actual Memory use-policy
+restriction then blocks old dependent responses without overwriting sessions.
+The ASGI extension separately verifies a new independent valid source still works.
+Both local workers/servers stopped; unchanged mobile artifact/source77 verified.
+
+PCOST: SQL631->631, synthetic generation1->1, input27,784->28,382 chars,
+schema7,106->6,837, output560->560. Only JSON Schema title annotations were removed;
+validation shape and strict negative checks match. Input grew598 chars; schema
+shrank269. No latency/production speed improvement claimed; common costs remain.
+
+| Confirmed Bounded Local Contract | Evidence |
+| --- | --- |
+| Typed argument consistency, temporal/report limits, causal uncertainty | Adopted prior scope; direct argument regression |
+| Material time/dependency omission versus optional omission | P02/03/09/11, inherited signed dependency contract |
+| Unsupported superiority, unknown failure and unjustified exclusion | P04/05/06/10 |
+| Independent candidates, correction impact and exact target | P07/08/12, PP01/02 |
+| Active product store/replay/restriction/restore | PP01-03, PVIEW01/02 |
+| Safety and bounded costs | Five source blobs, AST/diff, same-fixture metrics |
+
+Confirmed bounded Critic local scope is **eligible for local acceptance/closure**;
+Critic overall remains **PARTIAL**. This does not establish universal importance,
+fairness, utility ordering, independent model entailment or causal discovery.
+Source-invalid old sealed responses are withheld as a whole; no partial replanner.
+Reuse the original twelve class-C cases plus only two supplemental comparison
+contrasts, all NOT_RUN. Actual model/PG/iPhone and all existing HOLD/BLOCKED states
+remain. Full Arbitrator work still requires separate approval. Roadmap unchanged.
+
+- [Round 3 report](evidence/a2-critic-perspectives/REPORT.txt)
+- [Evidence, source/cost/accuracy](evidence/a2-critic-perspectives/EVIDENCE.json)
+- [Actual Chrome](evidence/a2-critic-perspectives/BROWSER.json)
+- Raw root: `C:\Users\qmzx3\AppData\Local\Temp\noie-a2-critic-perspectives-20261129-1`
