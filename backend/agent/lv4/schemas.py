@@ -69,6 +69,28 @@ class SpecialistInput(ContractModel):
     evidence: list[OpinionEvidence] = Field(default_factory=list, max_length=16)
 
 
+class ClaimIssue(ContractModel):
+    code: Name
+    summary: ShortText
+    evidence_refs: tuple[ShortText, ...] = Field(default=(), max_length=16)
+    disposition: Literal['revise_expression','verify_evidence','ask_user','remove_claim','reconsider','reject']
+    direction: ShortText
+
+
+class ClaimReview(ContractModel):
+    input_sha256: Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')]
+    location: Literal['candidate','rationale']
+    candidate_index: Annotated[int, Field(strict=True, ge=0, le=3)] | None = None
+    reviewed_text: Annotated[str, StringConstraints(strict=True,min_length=1,max_length=600)]
+    issues: tuple[ClaimIssue, ...] = Field(default=(), max_length=8)
+
+    @model_validator(mode='after')
+    def target_kind(self):
+        if (self.location=='candidate') != (self.candidate_index is not None):
+            raise ValueError('Candidate reviews need an index; shared rationale reviews do not')
+        return self
+
+
 class AgentOpinion(ContractModel):
     """의견은 원문 사실이나 실행 결과가 아니며 confidence=None은 unknown입니다."""
 
@@ -80,6 +102,9 @@ class AgentOpinion(ContractModel):
     suggested_actions: list[SuggestedAction] = Field(default_factory=list, max_length=4)
     needs_user_input: StrictBool = False
     result_status: Literal["OK", "NO_RECOMMENDATION", "NEEDS_INPUT", "NOT_RUN", "ERROR"] = "OK"
+    rationale_for_review: Annotated[str, StringConstraints(strict=True,min_length=1,max_length=600)] | None = None
+    claim_reviews: tuple[ClaimReview, ...] = Field(default=(), max_length=5)
+    candidate_contract: Literal['bounded_behavior','joint','future_work','place_suggestion','relationship_semantic'] | None = None
 
     @model_validator(mode="after")
     def validate_status(self) -> "AgentOpinion":
@@ -88,4 +113,12 @@ class AgentOpinion(ContractModel):
             raise ValueError("이 결과 상태에서는 행동 후보를 반환할 수 없습니다.")
         if self.result_status == "NEEDS_INPUT" and not self.needs_user_input:
             raise ValueError("NEEDS_INPUT은 needs_user_input=True가 필요합니다.")
+        if self.claim_reviews and self.agent_name != 'critic':
+            raise ValueError('Claim reviews belong to Critic, not execution authority')
+        if len({(r.location,r.candidate_index) for r in self.claim_reviews})!=len(self.claim_reviews):
+            raise ValueError('Duplicate claim review targets are not allowed')
+        if self.rationale_for_review is not None and self.agent_name != 'recommendation':
+            raise ValueError('Only Recommendation supplies an untrusted review rationale')
+        if self.candidate_contract is not None and self.agent_name != 'recommendation':
+            raise ValueError('A presentation contract is not a Critic or execution permission')
         return self

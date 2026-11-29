@@ -340,6 +340,18 @@ def current_only_request(text: str, reference_time) -> bool:
         for words in GOAL_WORDS.values() for word in words)
 
 
+def candidate_contract(decision,used,question):
+    if decision.future_work is not None:return 'future_work'
+    if decision.place_suggestion is not None:return 'place_suggestion'
+    if decision.semantic_profile is not None:return 'relationship_semantic'
+    if relationship_choice(question) or any(e.source_type in {'place','object','relationship'} for e in used):return None
+    from agent.behavior_specialist import BehaviorSpecialist
+    from agent.behavior_schemas import BehaviorContext
+    # Attributed reports have a separate source-bound projection, not Suggest syntax.
+    if any(b.status=='performed' for b in BehaviorSpecialist().analyze(BehaviorContext(current_utterance=question)).behaviors):return None
+    return 'bounded_behavior'
+
+
 def state_context_requested(question: str) -> bool:
     """Share the existing evidence consumer boundary with provider selection."""
     return place_question(question) or any(word in question for word in (
@@ -464,6 +476,7 @@ class RecommendationSpecialist(SpecialistAgent):
             if decision.recommendation is None or set(decision.used_evidence_refs)!=set(available):raise ValueError('joint_source_coverage')
             args=decision.recommendation
             opinion=AgentOpinion(agent_name='recommendation',conclusion=args.primary_action,confidence=args.confidence,
+                candidate_contract='joint',
                 evidence=list(available.values()),suggested_actions=[dict(type='recommendation',intent='suggest_recommendation',mode='suggest',summary=s)
                     for s in (args.primary_action,args.alternative_action) if s],result_status='OK')
             if decision.joint.comparison or decision.candidate_reviews:
@@ -586,5 +599,7 @@ class RecommendationSpecialist(SpecialistAgent):
             risks.append(OpinionRisk(code="limited_context", summary="개인 근거 없이 현재 발화만 참고한 제안입니다."))
         return AgentOpinion(
             agent_name="recommendation", conclusion=recommendation.primary_action, confidence=recommendation.confidence,
+            rationale_for_review=recommendation.rationale,
+            candidate_contract=candidate_contract(decision,used,request.current_utterance),
             evidence=used, risks=risks, suggested_actions=[SuggestedAction(type="recommendation", intent="suggest_recommendation", mode="suggest", summary=choice) for choice in choices],
         )

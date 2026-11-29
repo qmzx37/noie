@@ -115,8 +115,18 @@ class ArbitratorSpecialist(SpecialistAgent):
             risk("review_unverified", "검토 의견의 근거/처리 결과를 확인하지 못했습니다. 자동 취소 근거로 쓰지 않습니다.")
 
         # 부족한 상태 자체는 질문 강제 사유가 아닙니다. 선택 판단에 필요한 미해결 충돌만 보류합니다.
+        from .critic_claims import independent_candidates
+        independent=independent_candidates(rec,critic,request.current_utterance,review_codes)
+        if independent:
+            choices.extend(SuggestedAction(type=c.type,intent=c.intent,mode='suggest',summary='선택 후보: '+c.summary)
+                for c in independent if c.mode=='suggest')
+            if choices:
+                use(rec,[e for e in rec.evidence if e.source_type!='opinion'])
+                return finish('검토된 오류와 독립적인 기존 후보만 유지합니다. 최종 선택은 사용자에게 있습니다.')
         if "unverified_outcome_guarantee" in review_codes:
             return finish("미래 성과를 보장할 근거는 없어 해당 추천은 보류합니다.", "NEEDS_INPUT", True)
+        if review_codes & {'unverified_completion','missing_comparison_constraint','duplicate_alternative','unverifiable_candidate'}:
+            return finish('해당 후보의 원문과 필수 근거를 먼저 확인해볼까요?', 'NEEDS_INPUT', True)
         if "missing_choice_input" in review_codes:
             # 근거 있는 누락 지적만 보류합니다. 선택지나 대체 행동을 발명하지 않습니다.
             return finish("비교하고 있는 두 선택지가 무엇인가요?", "NEEDS_INPUT", True)

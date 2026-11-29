@@ -137,6 +137,11 @@ class CriticSpecialist(SpecialistAgent):
         super().__init__("critic", "State/Recommendation의 근거·의사·명시적 제약 검토")
 
     def _run(self, request: SpecialistInput) -> AgentOpinion:
+        if not isinstance(request,CriticContext):raise TypeError('CriticContext가 필요합니다.')
+        from .critic_claims import review_claims
+        return review_claims(request,self._review,self._review(request))
+
+    def _review(self, request: SpecialistInput) -> AgentOpinion:
         """명백한 계약/표현 경계를 검사합니다. PASS도 자연어 의미 전체의 보증은 아닙니다."""
         if not isinstance(request, CriticContext):
             raise TypeError("CriticContext가 필요합니다.")
@@ -192,7 +197,7 @@ class CriticSpecialist(SpecialistAgent):
             choices = recommendation.suggested_actions
             text = " ".join(dict.fromkeys([recommendation.conclusion, *(item.summary for item in choices)]))
             # rationale은 source of truth가 아니라 검토 대상입니다.
-            rationale = "".join(item.summary for item in recommendation.evidence
+            rationale = recommendation.rationale_for_review or "".join(item.summary for item in recommendation.evidence
                 if item.source_type == "opinion" and (item.evidence_ref or "").startswith("recommendation_rationale_"))
             compact = re.sub(r"\s+", "", text)
             quoted = OpinionEvidence(source_type="opinion", evidence_ref="recommendation", summary=text[:500])
@@ -206,7 +211,7 @@ class CriticSpecialist(SpecialistAgent):
                 needs_input = True
                 concern("semantic_action_mismatch", "구조화 후보와 검토할 공개 행동이 일치하지 않습니다.", [user, quoted])
             assertions = _recommendation_assertions("\n".join(dict.fromkeys(
-                [recommendation.conclusion, *(item.summary for item in choices)])), request.current_utterance)
+                [recommendation.conclusion, *(item.summary for item in choices),rationale])), request.current_utterance)
             state_issues = set().union(*(state_review_issues(value, request.current_utterance, state, reference_time=request.reference_time)
                 for value in (recommendation.conclusion, *(item.summary for item in choices), rationale)))
             state_sources = [] if state is None else [item for item in state.evidence if item.source_type == "state"][:3]
@@ -216,8 +221,12 @@ class CriticSpecialist(SpecialistAgent):
             if request.reference_time is not None and not reviewed_opinion(recommendation):
                 selection_context = RecommendationContext(current_utterance=request.current_utterance, reference_time=request.reference_time,
                     memories=request.relevant_constraints.memories, schedules=request.relevant_constraints.schedules,goals=request.relevant_constraints.goals)
-                ordered, _ = contextual_candidate_order(proposed, fusion, selection_context, prepare_evidence(selection_context))
-                if proposed and ordered != tuple(proposed):
+                ordered, selection = contextual_candidate_order(proposed, fusion, selection_context, prepare_evidence(selection_context))
+                from .recommendation_specialist import GOAL_WORDS
+                known_goal=any(word in candidate.lower() for candidate in proposed for words in GOAL_WORDS.values() for word in words)
+                exclusions={reason for reasons in selection['reasons'].values() for reason in reasons}
+                unidentified_goal_only=not ordered and not known_goal and exclusions<= {'other_goal'}
+                if proposed and ordered != tuple(proposed) and not unidentified_goal_only:
                     concern("opinion_conflict", "현재 목표·시간·선호·상태 제약과 후보 선택이 충돌합니다.", [user, quoted, *state_sources])
             if state_issues & {"conflict", "confidence"}:
                 concern("opinion_conflict", "현재 상태 진술 또는 관찰 근거와 추천의 상태 단정이 일치하지 않습니다.", [user, quoted, *state_sources])
