@@ -182,7 +182,7 @@ class OpenAIRecommendationAdapter:
                 standard_evidence.append(item.model_dump(mode="json"))
         payload = {"current_user_utterance": context.current_utterance,
                    "reference_time": context.reference_time.isoformat(),
-                   "state_opinion": context.state_opinion.model_dump(mode="json", exclude={"evidence", "suggested_actions"}) if context.state_opinion else None,
+                   "state_opinion": context.state_opinion.model_dump(mode="json", exclude={"evidence", "suggested_actions", "resolution"}) if context.state_opinion else None,
                    "recommendation_evidence": standard_evidence}
         payload["state_evidence_dependencies"] = [item.evidence_ref for item in evidence
             if context.state_opinion is not None and item.source_type == "state"

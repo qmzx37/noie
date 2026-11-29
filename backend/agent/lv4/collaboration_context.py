@@ -54,6 +54,7 @@ class Lv4CollaborationResult(ContractModel):
     _evidence_read_links: tuple[EvidenceReadLink, ...] = PrivateAttr(default=())
     _evidence_inputs_complete: bool = PrivateAttr(default=False)
     _reviewed_selection_reason: tuple[str, str] | None = PrivateAttr(default=None)
+    _arbitration_reason: tuple[str, str] | None = PrivateAttr(default=None)
     _model_evidence_refs: tuple[str, ...] = PrivateAttr(default=())
     _product_state_refs: tuple[str, ...] = PrivateAttr(default=())
 

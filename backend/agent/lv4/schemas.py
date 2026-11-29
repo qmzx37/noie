@@ -129,6 +129,48 @@ class ClaimReview(ContractModel):
         return self
 
 
+class CandidateDecision(ContractModel):
+    candidate_id: Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')]
+    candidate_index: Annotated[int, Field(strict=True, ge=0, le=3)]
+    status: Literal['usable','conditional','revision','needs_evidence','needs_input','excluded','unverified']
+    issue_codes: tuple[Name, ...] = Field(default=(), max_length=8)
+    conditions: tuple[ShortText, ...] = Field(default=(), max_length=4)
+
+
+class DecisionRepair(ContractModel):
+    candidate_id: Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')] | None = None
+    scope: Literal['candidate','shared','review']
+    issue: ClaimIssue
+
+
+class DecisionResolution(ContractModel):
+    """판단과 재검토 요청의 감사 계약입니다. 사용자 승인/실행 권한이 아닙니다."""
+    input_sha256: Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')]
+    outcome: Literal['single','alternatives','conditional','needs_input','hold','revise','reconsider']
+    selected_candidate_ids: tuple[Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')], ...] = Field(default=(), max_length=2)
+    candidates: tuple[CandidateDecision, ...] = Field(max_length=4)
+    repairs: tuple[DecisionRepair, ...] = Field(default=(), max_length=8)
+    execution_authority: Literal['none'] = 'none'
+    rerun_authority: Literal['none'] = 'none'
+
+    @model_validator(mode='after')
+    def selection(self):
+        if len({c.candidate_index for c in self.candidates})!=len(self.candidates):
+            raise ValueError('Duplicate candidate decision indices')
+        allowed={c.candidate_id for c in self.candidates if c.status in {'usable','conditional'}}
+        if (len(set(self.selected_candidate_ids))!=len(self.selected_candidate_ids)
+                or not set(self.selected_candidate_ids)<=allowed):raise ValueError('Decision selection mismatch')
+        if bool(self.selected_candidate_ids)!=(self.outcome in {'single','alternatives','conditional'}):
+            raise ValueError('Decision outcome/selection mismatch')
+        if ((self.outcome=='single' and len(self.selected_candidate_ids)!=1)
+                or (self.outcome=='alternatives' and len(self.selected_candidate_ids)<2)):
+            raise ValueError('Decision alternative count mismatch')
+        if any((r.scope=='candidate')!=(r.candidate_id is not None) or
+                (r.candidate_id is not None and r.candidate_id not in {c.candidate_id for c in self.candidates})
+                for r in self.repairs):raise ValueError('Repair target mismatch')
+        return self
+
+
 class AgentOpinion(ContractModel):
     """의견은 원문 사실이나 실행 결과가 아니며 confidence=None은 unknown입니다."""
 
@@ -144,6 +186,7 @@ class AgentOpinion(ContractModel):
     claim_reviews: tuple[ClaimReview, ...] = Field(default=(), max_length=5)
     candidate_contract: Literal['bounded_behavior','joint','future_work','place_suggestion','relationship_semantic'] | None = None
     reasoning_checks: tuple[ReasoningCheck, ...] = Field(default=(), max_length=6)
+    resolution: DecisionResolution | None = None
 
     @model_validator(mode="after")
     def validate_status(self) -> "AgentOpinion":
@@ -162,4 +205,6 @@ class AgentOpinion(ContractModel):
             raise ValueError('A presentation contract is not a Critic or execution permission')
         if self.reasoning_checks and self.agent_name != 'recommendation':
             raise ValueError('Only Recommendation supplies untrusted argument mappings')
+        if self.resolution is not None and self.agent_name!='arbitrator':
+            raise ValueError('Only Arbitrator supplies decision resolution, never execution authority')
         return self

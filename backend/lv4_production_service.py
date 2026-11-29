@@ -277,6 +277,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     result._model_evidence_refs = model_refs
     result._product_state_refs = product_refs
     result._reviewed_selection_reason = _reviewed_selection_reason(result, context.current_utterance)
+    result._arbitration_reason = _arbitration_reason(result, context.current_utterance)
     result._relationship_option_explanation = _relationship_option_explanation(result, context.current_utterance)
     result._relationship_inputs = bool(context.relevant_constraints.relationships)
     result._relationship_final_check = final_check if result._relationship_inputs else None
@@ -558,6 +559,9 @@ def _owned_report_reply(result, checked, text):
 
 def _suggest_reason_supported(reason, *, goal_bound=False):
     """기존 서버 설명의 고정 필드만 읽습니다. 자연어 완료 여부를 분류하지 않습니다."""
+    from agent.lv4.arbitration import PUBLIC_REASONS
+    if reason in PUBLIC_REASONS.values():
+        return True
     if reason == "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.":
         return True
     fixed = {
@@ -718,6 +722,27 @@ def _reviewed_selection_reason(result, text):
     return None
 
 
+def _arbitration_reason(result, text):
+    """Only an exact in-process review can authorize a controlled decision explanation."""
+    from agent.lv4.arbitration import resolve, selected_actions, public_reason
+    from agent.lv4.arbitrator_context import ArbitratorContext
+    rec, critic, final = result.recommendation_opinion, result.critic_opinion, result.arbitrator_opinion
+    if (result.pipeline_status != 'COMPLETED' or any(o is None for o in (rec, critic, final))
+            or final.result_status != 'OK' or final.resolution is None or not _evidence_complete(result, result)):
+        return None
+    resolution = resolve(ArbitratorContext(current_utterance=text, recommendation_opinion=rec,
+        critic_opinion=critic, state_opinion=result.state_opinion))
+    # Partial-state conditions are already carried by the exact State opinion.
+    if resolution != final.resolution:
+        return None
+    originals = selected_actions(rec, resolution)
+    if ([a.summary.removeprefix('선택 후보: ') for a in final.suggested_actions] != [a.summary for a in originals]
+            or not originals or any((a.type, a.intent, a.mode) != ('recommendation', 'suggest_recommendation', 'suggest')
+                for a in final.suggested_actions)):
+        return None
+    return _decision_fingerprint(result, text), public_reason(resolution)
+
+
 def _relationship_option_explanation(result, text):
     """A fixed description of reviewed Suggest operations, not an unsealed historical rationale."""
     from agent.lv4.recommendation_context import relationship_choice
@@ -806,6 +831,9 @@ def project_lv4_decision(result, text):
         report_reply = _owned_report_reply(result, checked, text)
         if report_reply is not None:
             return Lv4ProductionDecision("NO_RECOMMENDATION", report_reply)
+    if (opinion.resolution is not None and opinion.resolution.outcome in {'hold', 'revise', 'reconsider'}
+            and not opinion.suggested_actions):
+        return deferred_lv4_decision()
     if opinion.result_status in {"NEEDS_INPUT", "NO_RECOMMENDATION"}:
         if opinion.suggested_actions or (opinion.result_status == "NO_RECOMMENDATION" and opinion.needs_user_input):
             return deferred_lv4_decision()
@@ -926,8 +954,11 @@ def project_lv4_decision(result, text):
         neutral_projection = True
     if not relationship_inputs:
         # Suggest Receipt는 추천 저장만 증명합니다. 모델 결론/과거 수행 문구를 복제하지 않습니다.
+        arbitration_reason = getattr(result, '_arbitration_reason', None)
         reason = (reviewed_reason[1] if complete and reviewed_reason is not None
             and reviewed_reason[0] == _decision_fingerprint(checked, text) else
+            arbitration_reason[1] if complete and arbitration_reason is not None
+            and arbitration_reason[0] == _decision_fingerprint(checked, text) else
             "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.")
         neutral_projection = True
     try:

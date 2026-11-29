@@ -1,4 +1,4 @@
-"""미연결 결정론적 조정자입니다. 새 위험 탐지/추천 생성/Tool 실행은 하지 않습니다."""
+"""검토된 기존 후보의 제한적 조정. 새 후보 생성/Tool 실행/재호출은 하지 않습니다."""
 
 import re
 
@@ -48,14 +48,14 @@ class ArbitratorSpecialist(SpecialistAgent):
             if not any(item.code == code for item in risks):
                 risks.append(OpinionRisk(code=code, summary=summary))
 
-        def finish(conclusion: str, status: str = "OK", material_conflict: bool = False) -> AgentOpinion:
+        def finish(conclusion: str, status: str = "OK", material_conflict: bool = False, resolution=None) -> AgentOpinion:
             """unknown은 None, 알려진 값은 min, 중요한 미해결 충돌은 min의 절반입니다."""
             scores = [opinion.confidence for opinion in used]
             confidence = min(scores) if scores and all(value is not None for value in scores) else None
             if confidence is not None and material_conflict:
                 confidence *= 0.5
             bounded_risks = risks if len(risks) <= 8 else risks[:7] + [OpinionRisk(code="additional_concerns", summary=", ".join(item.code for item in risks[7:]))]
-            return AgentOpinion(agent_name="arbitrator", conclusion=conclusion, confidence=confidence, evidence=evidence, risks=bounded_risks, suggested_actions=choices, needs_user_input=status == "NEEDS_INPUT", result_status=status)
+            return AgentOpinion(agent_name="arbitrator", conclusion=conclusion, confidence=confidence, evidence=evidence, risks=bounded_risks, suggested_actions=choices, needs_user_input=status == "NEEDS_INPUT", result_status=status,resolution=resolution)
 
         # 다수결/과거 목표/critic confidence로 현재 확정 의사를 뒤집지 않습니다.
         if _settled_intent(request.current_utterance):
@@ -98,12 +98,15 @@ class ArbitratorSpecialist(SpecialistAgent):
                     risk("partial_state", "참고한 상태가 부분적이거나 confidence가 unknown입니다. 누락을 채우지 않습니다.")
 
         # Critic의 주장도 검토 근거가 있어야 사용합니다. ERROR/NOT_RUN은 veto가 아닙니다.
+        from .arbitration import resolve,selected_actions,public_reason
+        resolution=resolve(request)
         review_codes = set()
         reviewed_text = " ".join([rec.conclusion, *(item.summary for item in rec.suggested_actions)])
         review_sources = [] if critic is None else [item for item in critic.evidence if
             (item.source_type == "utterance" and item.summary == request.current_utterance)
             or (item.source_type == "opinion" and item.evidence_ref == "recommendation" and item.summary in reviewed_text)]
-        if critic is not None and critic.result_status not in {"ERROR", "NOT_RUN"} and review_sources:
+        if (critic is not None and critic.result_status not in {"ERROR", "NOT_RUN"} and review_sources
+                and not (resolution is not None and any(d.status=='unverified' for d in resolution.candidates))):
             # 다른 요청의 지적을 이름만 보고 적용하지 않습니다. 비교할 대상 근거가 필요합니다.
             supporting = [item for item in critic.evidence if item.source_type in {"state", "memory", "schedule", "relationship", "place"} and (item.relevance is None or item.relevance >= 0.55) and (request.reference_time is None or item.observed_at is None or item.observed_at <= request.reference_time) and "현재 상태 종합에서 제외" not in item.summary]
             # 인용한 오류 문장은 사실 근거가 아니라 검토 대상 해석으로 명시합니다.
@@ -115,6 +118,13 @@ class ArbitratorSpecialist(SpecialistAgent):
             risk("review_unverified", "검토 의견의 근거/처리 결과를 확인하지 못했습니다. 자동 취소 근거로 쓰지 않습니다.")
 
         # 부족한 상태 자체는 질문 강제 사유가 아닙니다. 선택 판단에 필요한 미해결 충돌만 보류합니다.
+        if resolution is not None:
+            originals=selected_actions(rec,resolution)
+            choices.extend(SuggestedAction(type=a.type,intent=a.intent,mode='suggest',summary='선택 후보: '+a.summary) for a in originals)
+            if originals:use(rec,[e for e in rec.evidence if e.source_type!='opinion'])
+            if any(d.status=='unverified' for d in resolution.candidates):
+                risk('review_binding_unverified','현재 후보와 검토가 정확하게 결속되지 않아 새 검토가 필요합니다.')
+            return finish(public_reason(resolution),'OK' if originals else 'NEEDS_INPUT',resolution=resolution)
         from .critic_claims import independent_candidates
         independent=independent_candidates(rec,critic,request.current_utterance,review_codes)
         if independent:
