@@ -25,7 +25,7 @@ const checks={
   conflict_not_success:async()=>{status=409;await assert.rejects(()=>run({objectDialogueRef:'ref'}));assert.equal(calls.length,1);},
   app_binding_static_check:async()=>{const app=fs.readFileSync(path.join(__dirname,'../App.tsx'),'utf8');
     assert.ok(app.includes('objectDialogueRequestId: chatData.object_dialogue ? chatData.request_id'));
-    assert.ok(app.includes('chatData.place_dialogue || chatData.object_dialogue) && chatData.conversation_id && chatData.user_message_id'));
+    assert.ok(app.includes('chatData.place_dialogue || chatData.object_dialogue || chatData.task_response === "task-response-v1") && chatData.conversation_id && chatData.user_message_id'));
     assert.ok(app.includes('objectTurn ? undefined : scheduleOverride'));},
   no_new_object_ui_static_check:async()=>{const chat=fs.readFileSync(path.join(__dirname,'../src/features/chat/ChatFeature.tsx'),'utf8');
     assert.ok(!chat.includes('ObjectApprovalCard'));assert.ok(chat.includes('ScheduleDetails'));assert.ok(chat.includes('DailyTraceCandidateCard'));},

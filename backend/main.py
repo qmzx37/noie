@@ -1597,6 +1597,42 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
         with session_factory() as db:
             relevant_memories = use_selected(db, persistence_context.user_id, relevant_memories)
     relevant_memory_contents = [memory.content for memory in relevant_memories]
+    prepared_routing = None
+    recommendation_text = None
+    if persistence_context and persistence_context.user_message_id and not request.is_project:
+        prepared_routing, recommendation_text = prepare_chat_recommendation(
+            persistence_context.user_message_id,persistence_context.request_id,relevant_memories,defer_delivery=True)
+        from agent.task_response import compose
+        runtime=getattr(prepared_routing,'_task_runtime',None)
+        if runtime is not None and runtime.plan.version=='request-tasks-v2':
+            try:
+                material,task_reply,task_arguments=compose(runtime,persistence_context,session_factory,relevant_memories)
+                response=ChatResponse(reply=task_reply,state_summary='작업별 근거와 처리 결과',analysis=None,
+                    analysis_status='NOT_RUN',task_response='task-response-v1',source='rule_based',conversation_id=persistence_context.conversation_id,
+                    user_message_id=persistence_context.user_message_id,request_id=request.request_id).model_dump(mode='json')
+                decision=dict(source='lv4',status='ADOPTED' if task_arguments is not None else 'NO_RECOMMENDATION',
+                    task_response=material.model_dump(mode='json'))
+                receipt=None
+                if task_arguments is not None:
+                    from agent.recommendation_schemas import ProposalView
+                    from chat_agent_integration_service import stage_final_chat_recommendation
+                    response['proposal_view']=ProposalView().model_dump(mode='json')
+                    receipt=stage_final_chat_recommendation(persistence_context,task_arguments,task_reply,'lv4',decision,
+                        response=response,evidence_links=(),evidence_complete=True,grounding_complete=True)
+                saved=complete_chat_request(persistence_context,task_reply,'lv4',response,reject_unsafe_response=True,
+                    recommendation_delivery=receipt,recommendation_decision=decision)
+                if saved:
+                    background_tasks.add_task(run_observed_background,'agent',run_chat_agent_integration,
+                        persistence_context.user_message_id,persistence_context.request_id,prepared_routing,
+                        correlation_source=persistence_context.request_id or persistence_context.user_message_id)
+                    background_tasks.add_task(run_observed_background,'memory',run_memory_extraction_background,
+                        persistence_context.user_message_id,correlation_source=persistence_context.request_id or persistence_context.user_message_id)
+                return response
+            except (PrivateModelAccessDenied,AuthenticatedOwnershipError):
+                raise HTTPException(403,'채팅 처리 권한을 확인할 수 없습니다.') from None
+            except Exception:
+                mark_chat_request_failed(persistence_context)
+                raise HTTPException(503,'작업 결과를 안전하게 저장하지 못했습니다.') from None
     import json
     object_grounding=()
     object_memory_scope=False
@@ -1744,12 +1780,12 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
             reply_source = "rule" if source == "rule_based" else "fallback"
 
     # Candidates remain request-local until the final decision is selected.
-    prepared_routing = None
-    if persistence_context and persistence_context.user_message_id:
+    if request.is_project and persistence_context and persistence_context.user_message_id:
         prepared_routing, recommendation_text = prepare_chat_recommendation(
             persistence_context.user_message_id, persistence_context.request_id, relevant_memories,
             defer_delivery=True,
         )
+    if persistence_context and persistence_context.user_message_id:
         if recommendation_text:
             reply = f"{reply}\n\n{recommendation_text}"
         candidate=getattr(prepared_routing,'object_candidate',None)

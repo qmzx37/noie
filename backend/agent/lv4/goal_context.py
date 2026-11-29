@@ -49,7 +49,7 @@ def candidates(db,owner,question):
     return [row for row in rows if related(row.statement,question)]
 
 
-def read_source(db,owner,ident,now,question):
+def read_source(db,owner,ident,now,question,*,for_read=False):
     from models import DreamGoal,Message,Conversation,User,AgentAction,ChatRequestRecord
     from memory_use_policy_service import canonical_source_predicate,source_view
     from agent.declared_record_binding import validate_declared_record
@@ -57,7 +57,7 @@ def read_source(db,owner,ident,now,question):
     from agent.chat_recommendation_binding import digest
     row=db.scalar(select(DreamGoal).where(DreamGoal.id==ident,DreamGoal.user_id==owner,
         canonical_source_predicate(DreamGoal,owner,now,'RECOMMENDATION')).execution_options(populate_existing=True))
-    if row is None or row.kind!='goal' or not requested(question) or not related(row.statement,question):
+    if row is None or row.kind!='goal' or not (requested(question) or (for_read and '목표' in question)) or not related(row.statement,question):
         raise ValueError('goal_source_unavailable')
     from .recommendation_specialist import _context_clauses
     # A nominalized activity ("...하는 것이 목표") is not another person's subject.

@@ -307,17 +307,24 @@ def validate_saved(db,context,row,action,envelope,*,now=None):
 
 
 def _validate_saved(db,context,row,action,envelope,*,now=None):
+    from models import Message
+    decision=action.metadata_['chat_delivery']['decision']
+    return validate_material(db,context.user_id,db.get(Message,context.user_message_id).content,
+        action.arguments,envelope.response['reply'],decision,envelope.evidence,now=now)
+
+
+def validate_material(db,owner,question,arguments,reply,decision,evidence,*,now=None):
+    """The same source-owned expression check for a sealed task's exact question span."""
     from agent.chat_recommendation_binding import SourceBinding,_source_snapshot,digest
     from agent.recommendation_schemas import RecommendationArguments
-    from models import Message
-    decision=action.metadata_['chat_delivery']['decision'];material=Material.model_validate(decision['joint_judgment'])
-    if material.question!=db.get(Message,context.user_message_id).content:
+    material=Material.model_validate(decision['joint_judgment'])
+    if material.question!=question:
         raise ValueError('joint_question_changed')
-    if tuple(SourceBinding.model_validate(s) for s in material.sources)!=envelope.evidence:raise ValueError('joint_sources_changed')
-    if set(material.rows)!={s.evidence_ref for s in envelope.evidence}:raise ValueError('joint_rows_changed')
+    if tuple(SourceBinding.model_validate(s) for s in material.sources)!=evidence:raise ValueError('joint_sources_changed')
+    if set(material.rows)!={s.evidence_ref for s in evidence}:raise ValueError('joint_rows_changed')
     now=now or datetime.now(timezone.utc)
-    for source in envelope.evidence:
-        if source.owner_id!=context.user_id:raise ValueError('joint_owner_changed')
+    for source in evidence:
+        if source.owner_id!=owner:raise ValueError('joint_owner_changed')
         snapshot=_source_snapshot(db,source,now,question=material.question)
         if digest(snapshot)!=source.snapshot_sha256:raise ValueError('joint_source_changed')
         r=material.rows[source.evidence_ref]
@@ -353,8 +360,8 @@ def _validate_saved(db,context,row,action,envelope,*,now=None):
     from agent.activity_comparison import policy
     for choice in material.plan.choices:
         if choice.activity:policy(choice,material.question,material.rows,now,captured_at=material.captured_at)
-    require_arguments(RecommendationArguments.model_validate(action.arguments),decision)
-    if material.reply()!=envelope.response['reply']:raise ValueError('joint_reply_changed')
+    require_arguments(RecommendationArguments.model_validate(arguments),decision)
+    if material.reply()!=reply:raise ValueError('joint_reply_changed')
     return material
 
 

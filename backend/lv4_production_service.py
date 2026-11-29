@@ -664,6 +664,10 @@ def _suggest_reason_supported(reason, *, goal_bound=False):
 def validate_suggest_arguments(arguments, *, relationship_bound=False, decision=None):
     """게시와 추천 조회에 같은 공개 본문 정책을 적용합니다. 추가 DB 조회는 없습니다."""
     args = RecommendationArguments.model_validate(arguments)
+    from agent import task_response
+    if task_response.marked(decision):
+        task_response.require_arguments(args,decision)
+        return args
     from agent import joint_judgment
     if joint_judgment.marked(decision):joint_judgment.require_arguments(args,decision);return args
     from agent import thing_suggestion
@@ -689,6 +693,11 @@ def validate_suggest_arguments(arguments, *, relationship_bound=False, decision=
 def validate_suggest_reply(reply, arguments, source, *, relationship_bound=False, decision=None):
     """현재 Receipt를 재사용하되 추천 저장을 활동 완료의 권한으로 확대하지 않습니다."""
     args = validate_suggest_arguments(arguments, relationship_bound=relationship_bound, decision=decision)
+    from agent import task_response
+    if task_response.marked(decision):
+        if source!='lv4':raise ValueError('task_response_origin_changed')
+        task_response.require_arguments(args,decision,reply)
+        return
     from agent import joint_judgment
     if joint_judgment.marked(decision):
         if source!='lv4' or reply!=joint_judgment.require_arguments(args,decision).reply():raise ValueError('joint_reply_changed')
@@ -1101,6 +1110,8 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             if (task_plan.owner != context.user_id or task_plan.message_id != context.user_message_id
                     or task_plan.question != text):
                 raise PrivateModelAccessDenied
+            if task_plan.plan.version=='request-tasks-v2' and task_plan.active_task is not None:
+                text=task_plan.query()
             if task_plan.error or any(task_plan.tasks[k] in {'failed', 'blocked', 'approval_required', 'needs_input'}
                     for k in task_plan.required()):
                 task_plan.finish(False)
@@ -1114,12 +1125,13 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             selected = () if current_only else tuple({"content": item.content, "relevance": item.relevance,
                               "confidence": getattr(item, "confidence", None),
                               "_source_message_ids": tuple(str(x) for x in (getattr(item,'evidence_message_ids',None) or ()))} for item in memories[:4])
-            options = {} if task_plan is None else dict(selected_sources=task_plan.sources(), task_runtime=task_plan)
+            composed=task_plan is not None and task_plan.plan.version=='request-tasks-v2'
+            options = {} if task_plan is None else dict(selected_sources=task_plan.sources(),task_runtime=None if composed else task_plan)
             bridge = _make_bridge(context.user_id, selected).build(
                 user_id=context.user_id, current_utterance=text, reference_time=reference_time, current_only=current_only,
                 **options)
             if task_plan is not None:
-                task_plan.reads(bridge.diagnostics)
+                if not composed:task_plan.reads(bridge.diagnostics)
                 if not task_plan.judgment_ready():
                     task_plan.finish(False)
                     return deferred_lv4_decision()
@@ -1140,7 +1152,7 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             behavior_read = []
             try:
                 # 기존 feature flag/추천 gate 안에서만 현재 소유자의 메시지 하나를 읽습니다.
-                behavior_read = [] if current_only else read_behavior(
+                behavior_read = [] if current_only or composed else read_behavior(
                     user_id=context.user_id, message_id=context.user_message_id, current_utterance=text)
                 behaviors = list(behavior_read)
                 state = StateContext.model_validate({**pipeline_context.state_context.model_dump(), "behaviors": behaviors})

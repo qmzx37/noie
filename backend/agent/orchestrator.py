@@ -496,6 +496,9 @@ def orchestrate_with_openai(
         output_schema = relationship_output_schema()
     else:
         purpose = (" For explicit compound requests only, task_plan may decompose requested reads, records, a single judgment, changes or clarification. "
+            "Use request-tasks-v2 with answer=true for each independent question to answer separately; supporting reads use answer=false. "
+            "Read tools are context or object_detail only; object_detail.result_from must name one prior object context read in depends_on. "
+            "Never put tool arguments, Identity IDs or an approval in a task. Preserve separate question spans and dependency failures. "
             "Use exact Python character spans from current_user_utterance, unique task_id and depends_on references. "
             "Bind record/change action_order to an existing action; NEVER create authority or infer consent. "
             "A read dependency is required only if its result is necessary. Unrelated tasks stay independent. "

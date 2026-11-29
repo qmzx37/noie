@@ -135,6 +135,8 @@ def verify_completed_sealed_chat(db, context, assistant, response, *, _daily_epo
     verify_question(db,context,assistant,response)
     from agent.object_question_binding import verify_question as verify_object_question
     verify_object_question(db,context,assistant,response)
+    from agent.task_response_binding import verify as verify_tasks
+    verify_tasks(db,context,assistant,response)
     from agent.place_dialogue import verify_dialogue
     verify_dialogue(db,context,assistant,response)
     from agent.object_dialogue import verify as verify_object_dialogue
@@ -365,6 +367,8 @@ def read_source_display(db: Session, user_id: UUID, conversation_id: UUID, messa
             require_marker(owned.metadata_,assistant.metadata_)
             from agent.object_question_binding import require_marker as require_object_question
             require_object_question(owned.metadata_,assistant.metadata_)
+            from agent.task_response_binding import require_marker as require_tasks
+            require_tasks(owned.metadata_,assistant.metadata_)
             if role == 'proposal':
                 get_recommendation(db, ids[0], user_id)
             else:

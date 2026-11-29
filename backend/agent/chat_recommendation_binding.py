@@ -267,6 +267,10 @@ def _validate_sealed_delivery(db, context, row, action, *, response=None, now=No
     from lv4_production_service import validate_suggest_reply
     validate_suggest_reply(envelope.response["reply"], binding["arguments"], envelope.reply_source,
         relationship_bound=binding.get("relationship_source_bound") is True, decision=binding.get("decision"))
+    from agent.task_response import marked as task_marked
+    if task_marked(binding.get('decision')):
+        from agent.task_response_binding import check as check_tasks
+        check_tasks(db,context,envelope.response,binding['decision']['task_response'])
     # One current read binds source content and active ownership atomically.
     original = db.scalar(select(Message).join(Conversation, Conversation.id == Message.conversation_id)
         .join(User, User.id == Conversation.user_id).where(Message.id == context.user_message_id,

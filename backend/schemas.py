@@ -289,6 +289,7 @@ class ChatResponse(BaseModel):
     request_id: Optional[UUID] = None
     schedule: Optional["ScheduleChatResult"] = None
     analysis_status: Literal['COMPLETE','NOT_RUN'] = 'COMPLETE'
+    task_response: Literal['task-response-v1'] | None = None
     proposal_view: Optional[ProposalView] = None
     place_review: Optional["PlaceReviewResult"] = None
     place_context_available: bool = False
@@ -299,7 +300,7 @@ class ChatResponse(BaseModel):
 
     @model_validator(mode='after')
     def validate_schedule_analysis(self):
-        if self.analysis is None and ((self.schedule is None and self.place_review is None and not self.place_dialogue and not self.object_dialogue) or self.analysis_status!='NOT_RUN'):
+        if self.analysis is None and ((self.schedule is None and self.place_review is None and not self.place_dialogue and not self.object_dialogue and self.task_response is None) or self.analysis_status!='NOT_RUN'):
             raise ValueError('Missing analysis requires an explicit Schedule NOT_RUN result')
         if self.analysis is not None and self.analysis_status!='COMPLETE':
             raise ValueError('Analysis status contradicts the supplied analysis')
@@ -308,13 +309,15 @@ class ChatResponse(BaseModel):
     @model_serializer(mode='wrap')
     def preserve_legacy_envelope(self,handler):
         result=handler(self)
+        if self.task_response is None:
+            result.pop('task_response',None)
         if self.proposal_view is None:
             result.pop('proposal_view', None)
         if self.user_message_id is None:
             result.pop('user_message_id',None)
         if self.schedule is None:
             result.pop('schedule',None)
-            if self.place_review is None and not self.place_dialogue and not self.object_dialogue:result.pop('analysis_status',None)
+            if self.place_review is None and not self.place_dialogue and not self.object_dialogue and self.task_response is None:result.pop('analysis_status',None)
         if self.place_review is None:result.pop('place_review',None)
         if not self.place_context_available:result.pop('place_context_available',None)
         if not self.place_dialogue:

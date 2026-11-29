@@ -221,6 +221,23 @@ _usage = ContextVar("memory_use_scope", default=None)
 
 
 @contextmanager
+def independent_read_scope(user_id, purpose):
+    """별도로 생성한 읽기 투영만 격리합니다. 모델/쓰기/공유 응답 재사용 권한은 없습니다."""
+    parent = _usage.get()
+    if parent is not None and parent.user_id != user_id:
+        raise MemoryUseDenied('memory_use_owner_changed')
+    state = Usage(user_id, purpose_bits(purpose))
+    token = _usage.set(state)
+    def no_generation():
+        raise PrivateModelAccessDenied
+    try:
+        with private_model_access_scope(no_generation):
+            yield
+    finally:
+        _usage.reset(token)
+
+
+@contextmanager
 def usage_scope(user_id, purpose, session_factory=None):
     parent = _usage.get()
     if parent is not None and parent.user_id != user_id:

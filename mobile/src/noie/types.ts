@@ -192,6 +192,7 @@ export type ChatApiResponse = {
   state_summary: string;
   analysis: AnalyzeEmotionResponse | null;
   analysis_status?: string;
+  task_response?: "task-response-v1";
   schedule?: ScheduleChatResult | null;
   source: AnalysisSource;
   checkpoint_draft?: ProjectCheckpointDraft | null;

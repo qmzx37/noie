@@ -1009,7 +1009,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
             proposalView: proposalViewForReply(chatData.reply, chatData),
             placeDialogueRequestId: chatData.place_dialogue ? chatData.request_id ?? undefined : undefined,
             objectDialogueRequestId: chatData.object_dialogue ? chatData.request_id ?? undefined : undefined,
-            dailyBackendSource: (chatData.place_review || chatData.place_dialogue || chatData.object_dialogue) && chatData.conversation_id && chatData.user_message_id ? {
+            dailyBackendSource: (chatData.place_review || chatData.place_dialogue || chatData.object_dialogue || chatData.task_response === "task-response-v1") && chatData.conversation_id && chatData.user_message_id ? {
               conversationId: chatData.conversation_id, messageId: chatData.user_message_id,
             } : undefined,
             stateSummary: chatData.state_summary, schedule: chatData.schedule ?? undefined, createdAt: message.createdAt,

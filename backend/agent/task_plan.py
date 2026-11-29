@@ -21,11 +21,14 @@ class RequestTask(BaseModel):
     text: str = Field(min_length=1, max_length=500)
     depends_on: tuple[str, ...] = Field(default=(), max_length=8)
     action_order: int | None = Field(default=None, ge=1, le=12)
+    answer: bool = False
+    tool: Literal['context', 'object_detail'] = 'context'
+    result_from: str | None = None
 
 
 class RequestTasks(BaseModel):
     model_config = ConfigDict(extra='forbid', frozen=True)
-    version: Literal['request-tasks-v1']
+    version: Literal['request-tasks-v1', 'request-tasks-v2']
     tasks: tuple[RequestTask, ...] = Field(min_length=1, max_length=12)
 
 
@@ -40,6 +43,8 @@ class TaskRuntime:
     error: str | None = None
     completed_orders: set = field(default_factory=set)
     attempted_orders: set = field(default_factory=set)
+    active_task: str | None = None
+    tool_calls: list = field(default_factory=list)
 
     def validate(self, actions):
         try:
@@ -58,6 +63,8 @@ class TaskRuntime:
                 relationship=relationship_context_requested, goal=goal_requested,
                 **{name: state_context_requested for name in ('body', 'emotion', 'cognitive')})
             for task in self.plan.tasks:
+                if self.plan.version == 'request-tasks-v1' and (task.answer or task.tool != 'context' or task.result_from):
+                    raise ValueError('task_version_mismatch')
                 if not 0 <= task.start < task.end <= len(self.question) or self.question[task.start:task.end] != task.text:
                     raise ValueError('task_source_mismatch')
                 key = (task.kind, task.source, task.start, task.end)
@@ -66,11 +73,12 @@ class TaskRuntime:
                 normalized.add(key)
                 if task.kind == 'judge' and (task.source != 'current' or not recommendation_needed(task.text)):
                     raise ValueError('judgment_not_requested')
-                if task.kind == 'read' and (task.source == 'current' or
+                direct_goal = self.plan.version == 'request-tasks-v2' and task.source == 'goal' and '목표' in task.text
+                if task.kind == 'read' and not direct_goal and not task.result_from and (task.source == 'current' or
                         (task.source in domains and not domains[task.source](task.text))):
                     raise ValueError('read_not_requested')
                 if task.kind == 'read':
-                    if task.source in read_sources:
+                    if task.source in read_sources and task.tool != 'object_detail':
                         raise ValueError('repeated_source_read_not_supported')
                     read_sources.add(task.source)
                 if task.kind in {'record', 'change'}:
@@ -87,6 +95,13 @@ class TaskRuntime:
                     raise ValueError('unexpected_action_binding')
                 if any(dep not in nodes for dep in task.depends_on):
                     raise ValueError('unknown_dependency')
+                if task.tool == 'object_detail':
+                    if (task.kind != 'read' or task.source != 'object' or task.result_from not in task.depends_on
+                            or nodes[task.result_from].source != 'object' or nodes[task.result_from].kind != 'read'
+                            or nodes[task.result_from].tool != 'context'):
+                        raise ValueError('read_tool_binding_invalid')
+                elif task.result_from is not None:
+                    raise ValueError('unexpected_result_argument')
                 if task.kind == 'record' and any(nodes[d].kind != 'record' for d in task.depends_on):
                     raise ValueError('derived_record_not_supported')
                 if task.kind == 'read' and any(nodes[d].kind == 'judge' for d in task.depends_on):
@@ -125,12 +140,18 @@ class TaskRuntime:
         return result
 
     def required(self):
-        return set().union(*(self.ancestors(t.task_id) for t in self.plan.tasks if t.kind == 'judge'))
+        return set().union(*(self.ancestors(t.task_id) for t in self.plan.tasks if t.kind == 'judge'
+            and (self.active_task is None or self.active_task == t.task_id)))
+
+    def query(self):
+        return next(t.text for t in self.plan.tasks if t.task_id == self.active_task) if self.active_task else self.question
 
     def prerequisites(self, run):
         if self.error:
             return
         required = self.required()
+        if self.plan.version == 'request-tasks-v2':
+            required |= {t.task_id for t in self.plan.tasks if t.kind == 'record'}
         for key in self.order:
             task = next(t for t in self.plan.tasks if t.task_id == key)
             if task.kind == 'change':
@@ -160,11 +181,12 @@ class TaskRuntime:
         for source, requested in (('place', place_question), ('object', requested_facets),
                 ('schedule', schedule_context_requested), ('relationship', relationship_context_requested),
                 ('goal', goal_requested)):
-            if requested(self.question):
+            if requested(self.query()):
                 required.add(source)
-        if state_context_requested(self.question):
+        if state_context_requested(self.query()):
             required.update(('body', 'emotion', 'cognitive'))
-        return required | {t.source for t in self.plan.tasks if t.kind == 'read'}
+        return required | {t.source for t in self.plan.tasks if t.kind == 'read'
+            and (self.active_task is None or t.task_id in self.required())}
 
     def source_order(self, defaults):
         nodes = {t.task_id: t for t in self.plan.tasks}
@@ -203,13 +225,13 @@ class TaskRuntime:
 
     def fingerprint(self):
         from agent.lv4.reconsideration import digest
-        return digest(dict(plan=self.plan.model_dump(mode='json'), owner=str(self.owner), message=str(self.message_id),
+        return digest(dict(plan=self.plan.model_dump(mode='json'), owner=str(self.owner), message=str(self.message_id),active_task=self.active_task,
             input_sha256=sha256(self.question.encode()).hexdigest(), tasks=self.tasks))
 
     def audit(self):
         return dict(tasks=self.tasks.copy(), order=self.order[:], error=self.error,
             completed_action_orders=sorted(self.completed_orders), attempted_action_orders=sorted(self.attempted_orders),
-            fingerprint=self.fingerprint())
+            fingerprint=self.fingerprint(),tool_calls=self.tool_calls[:])
 
 
 _runtime = ContextVar('noie_request_tasks', default=None)

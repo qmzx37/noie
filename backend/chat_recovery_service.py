@@ -50,7 +50,7 @@ def capture_recovery_policy(db, context):
         eligible_until=(now + timedelta(seconds=seconds)).isoformat())
 
 
-def _lock_sources(db, envelope, user_id):
+def _lock_sources(db, envelope, user_id,extra_sources=()):
     from models.memory import Memory, MemoryEvidence
     from models.place_event import PlaceEvent
     from models.body_state_event import BodyStateEvent
@@ -58,10 +58,11 @@ def _lock_sources(db, envelope, user_id):
     from models.cognitive_state_event import CognitiveStateEvent
     from models.relationship_event import RelationshipEvent
     from models import ObjectIdentity,Schedule,DreamGoal
-    if envelope.user_id != user_id or any(s.owner_id != user_id for s in envelope.evidence):
+    sources=(*envelope.evidence,*extra_sources)
+    if envelope.user_id != user_id or any(s.owner_id != user_id for s in sources):
         raise RecoveryRejected("UNKNOWN")
     relation_ids = set()
-    for source in envelope.evidence:
+    for source in sources:
         if source.domain == 'relationship':
             from agent.lv4.relationship_source import read_relationship_source
             from chat_request_lifecycle import database_now
@@ -75,7 +76,7 @@ def _lock_sources(db, envelope, user_id):
             relation_ids.update(origin.record_ids)
     relationships_locked = False
     # User FOR UPDATE also fences append-only Place changes through existing writer guards.
-    for source in sorted(envelope.evidence, key=lambda x: (x.domain, str(x.record_id))):
+    for source in sorted(sources, key=lambda x: (x.domain, str(x.record_id))):
         if source.domain == 'relationship':
             if not relationships_locked:
                 rows = list(db.scalars(select(RelationshipEvent).where(RelationshipEvent.id.in_(relation_ids),
@@ -92,7 +93,7 @@ def _lock_sources(db, envelope, user_id):
         if source.domain == "memory":
             list(db.scalars(select(MemoryEvidence).where(MemoryEvidence.memory_id == source.record_id)
                 .order_by(MemoryEvidence.message_id).with_for_update(read=True)))
-    ids = sorted({envelope.message_id, *(m for s in envelope.evidence for m in s.message_ids)}, key=str)
+    ids = sorted({envelope.message_id, *(m for s in sources for m in s.message_ids)}, key=str)
     list(db.scalars(select(Message).where(Message.id.in_(ids), Message.user_id == user_id)
         .order_by(Message.id).with_for_update(read=True)))
 
@@ -126,6 +127,9 @@ def _verify_material(db, context, record, row, action, now):
         from agent.daily_derived_binding import require_metadata
         require_metadata(db,context.user_id,action.metadata_,request_id=context.request_id,response_hash=digest(envelope.response))
     deadline = bound_policy_deadline(envelope)
+    from agent.task_response_binding import adoption_deadline as task_deadline
+    task_limit=task_deadline(db,row.metadata_['chat_delivery']['decision'],now,for_recovery=True)
+    if task_limit is not None:deadline=min(deadline,task_limit)
     from agent.chat_recommendation_binding import body_adoption_deadline
     body_deadline = body_adoption_deadline(db, envelope, now)
     if body_deadline is not None:
@@ -242,7 +246,8 @@ def recover_chat_request(principal, request_id):
                 if action is None or row is None:
                     raise RecoveryRejected("UNKNOWN")
                 from agent.chat_recommendation_binding import _read_binding
-                _lock_sources(db, _read_binding(action), owner)
+                from agent.task_response import bound_sources
+                _lock_sources(db, _read_binding(action), owner,bound_sources(action.metadata_['chat_delivery']['decision']))
                 now = database_now(db)
                 envelope, deadline = _verify_material(db, context, record, row, action, now)
                 # Existing orphan assistant material is never guessed to be the matching result.
@@ -275,6 +280,11 @@ def recover_chat_request(principal, request_id):
                         response_hash=envelope.response_sha256)
                     assistant.metadata_ = {**assistant.metadata_, SIDECAR_KEY: deepcopy(authority)}
                 _publish_verified_chat_recommendation(assistant, row)
+                from agent.task_response_binding import bind as bind_tasks
+                bind_tasks(db,context,assistant,response,row.metadata_['chat_delivery']['decision'])
+                from agent.task_response import marked as task_marked
+                if task_marked(row.metadata_['chat_delivery']['decision']):
+                    db.flush()  # Sidecar revalidation refreshes the source; keep its stamp in this transaction.
                 if envelope.assistant_grounding is not None:
                     from memory_service import bind_assistant_memory_grounding
                     bind_assistant_memory_grounding(db, context, assistant, response, envelope.assistant_grounding)

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import os
 import time
+from datetime import datetime,timezone
 from dataclasses import dataclass, field
 from typing import Any
 from uuid import UUID
@@ -265,7 +266,10 @@ def _verify_daily_cached_response(db,record,*,_verify_receipt=False):
         require_marker(source_metadata,metadata)
         from agent.object_question_binding import require_marker as require_object_question
         require_object_question(source_metadata,metadata)
-    except ValueError:
+        from agent.task_response_binding import require_marker as require_tasks,verify as verify_tasks
+        require_tasks(source_metadata,metadata)
+        verify_tasks(db,ChatPersistenceContext(owner,record.conversation_id,record.request_id,record.user_message_id),assistant,record.response)
+    except (ValueError,MemoryUseDenied,PermissionError):
         raise RequestIdConflictError from None
     authority=metadata.get(SIDECAR_KEY) if isinstance(metadata,dict) else None
     marker=source_metadata.get('daily_provenance_schema') if isinstance(source_metadata,dict) else None
@@ -486,7 +490,11 @@ def complete_chat_request(
             if schedule_bound and (recommendation_delivery is not None or recommendation_decision is not None or assistant_memory_grounding is not None):
                 raise AccountWriteRejected('mixed_schedule_delivery_unsupported')
             state_bound = body_bound or emotion_bound or cognitive_bound
-            if state_bound or relationship_bound or schedule_bound:
+            from agent.task_response import marked as task_marked
+            task_bound=task_marked(recommendation_decision)
+            if response.get('task_response') is not None and not task_bound:
+                raise AccountWriteRejected('task_response_material_required')
+            if state_bound or relationship_bound or schedule_bound or task_bound:
                 if context.request_id is None or getattr(context, "chat_lease", None) is None:
                     raise AccountWriteRejected("state_source_lease_required")
                 from account_write_guard import bound_lifecycle_lock_wait
@@ -529,6 +537,8 @@ def complete_chat_request(
                 bind_question(db,context,assistant,response,recommendation_decision)
                 from agent.object_question_binding import bind_question as bind_object_question
                 bind_object_question(db,context,assistant,response,recommendation_decision)
+                from agent.task_response_binding import bind as bind_tasks
+                bind_tasks(db,context,assistant,response,recommendation_decision)
                 if object_grounding and isinstance(recommendation_decision,dict) and recommendation_decision.get('object_question') is not None:
                     db.flush()  # Preserve the question stamp before grounding refreshes the source row.
                 if object_grounding:
@@ -626,6 +636,12 @@ def complete_chat_request(
             bind_question(db,context,assistant_message,response,recommendation_decision)
             from agent.object_question_binding import bind_question as bind_object_question
             bind_object_question(db,context,assistant_message,response,recommendation_decision)
+            from agent.task_response_binding import bind as bind_tasks
+            bind_tasks(db,context,assistant_message,response,recommendation_decision)
+            if task_bound:
+                from agent.task_response_binding import adoption_deadline
+                task_limit=adoption_deadline(db,recommendation_decision,datetime.now(timezone.utc))
+                if task_limit is not None:source_deadline=min(source_deadline,task_limit) if source_deadline else task_limit
             if object_grounding and isinstance(recommendation_decision,dict) and recommendation_decision.get('object_question') is not None:
                 db.flush()  # Same transaction; no partial completion is published.
             if object_grounding:
