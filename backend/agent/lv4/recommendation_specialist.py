@@ -601,13 +601,11 @@ class RecommendationSpecialist(SpecialistAgent):
             risks.append(OpinionRisk(code="partial_state", summary="상태 관찰이 일부 부족합니다. 누락된 상태를 추론하지 않습니다."))
         if len(used) == 1:
             risks.append(OpinionRisk(code="limited_context", summary="개인 근거 없이 현재 발화만 참고한 제안입니다."))
+        from .critic_arguments import bind_checks
         return AgentOpinion(
             agent_name="recommendation", conclusion=recommendation.primary_action, confidence=recommendation.confidence,
             rationale_for_review=recommendation.rationale,
-            reasoning_checks=tuple(check.model_copy(update={'candidate_index':ordered.index(candidates[check.candidate_index])})
-                if check.location=='candidate' and check.candidate_index<len(candidates) and candidates[check.candidate_index] in ordered else check
-                for check in decision.reasoning_checks
-                if check.location!='candidate' or check.candidate_index>=len(candidates) or candidates[check.candidate_index] in ordered),
+            reasoning_checks=bind_checks(decision.reasoning_checks,candidates,ordered),
             candidate_contract=candidate_contract(decision,used,request.current_utterance),
             evidence=used, risks=risks, suggested_actions=[SuggestedAction(type="recommendation", intent="suggest_recommendation", mode="suggest", summary=choice) for choice in choices],
         )

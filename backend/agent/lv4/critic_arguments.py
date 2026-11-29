@@ -11,6 +11,8 @@ CODES = {
     'unsupported_generalization','unsupported_best','temporal_expansion','unverified_cause',
     'inconsistent_claims','report_as_objective','conditional_promotion','wrong_claim_subject',
     'unbound_argument','conflicting_premises',
+    'material_constraint_omitted','unsupported_superiority','unknown_as_failure',
+    'unsupported_exclusion','comparison_information_needed',
 }
 
 
@@ -73,7 +75,70 @@ def fact_catalog(context, evidence):
     return tuple(rows)
 
 
-def review_arguments(request):
+def bind_checks(checks, original, ordered):
+    """후보 정렬 뒤에도 원래 행동의 검토 대상만 추적합니다. 제거된 대상을 새 후보로 대체하지 않습니다."""
+    targets={f'candidate_{i}':text for i,text in enumerate(original)}
+    result=[]
+    for check in checks:
+        updates={}
+        if check.location=='candidate' and check.candidate_index<len(original):
+            text=original[check.candidate_index]
+            if text not in ordered:continue
+            updates['candidate_index']=ordered.index(text)
+        if check.predicate in {'ranking','eligibility'} and check.subject_ref in targets:
+            text=targets[check.subject_ref]
+            updates['subject_ref']=f'candidate_{ordered.index(text)}' if text in ordered else 'candidate_unavailable'
+        result.append(check.model_copy(update=updates))
+    return tuple(result)
+
+
+def _comparison(claim, selected, request, candidate_rows, flag):
+    """비교 대상과 근거 대상을 분리합니다. 선택의 우열이나 사용자 가치를 만들지 않습니다."""
+    rec=request.recommendation_opinion
+    targets={f'candidate_{i}':i for i in range(len(rec.suggested_actions))}
+    if (claim.subject_ref not in targets or claim.derivation not in {'direct','exclusion'}
+            or claim.quantifier!='instance' or claim.time_scope!='current'
+            or claim.value not in {'ranking':{'preferred','best'},'eligibility':{'unknown','failed'}}[claim.predicate]):
+        flag('unbound_argument','비교 주장과 실제 후보/검토 범위가 일치하지 않습니다.',
+             '현재 후보와 비교 목적을 다시 연결하세요.','reconsider')
+        return
+    index=targets[claim.subject_ref]
+    from .recommendation_specialist import planned_duration_seconds
+    if claim.predicate=='eligibility':
+        if claim.value=='unknown':return
+        if all(f.basis in {'unknown','conditional','proposed'} for f in selected):
+            flag('unknown_as_failure','미확인 정보는 해당 대안이 실패한다는 근거가 아닙니다.',
+                 '실패로 제외하지 말고 미확인 조건을 보존하세요.','ask_user')
+            return
+        # 기존 위반 결과와 인용된 동일 일정의 증거만 확인합니다. 새 정책/모델 호출은 없습니다.
+        hard=any(i.code=='schedule_conflict' for r in candidate_rows if r.location=='candidate'
+                 and r.candidate_index==index for i in r.issues)
+        duration=planned_duration_seconds(rec.suggested_actions[index].summary)
+        witnessed=False
+        if hard and request.reference_time is not None:
+            for item in request.relevant_constraints.schedules:
+                summary=f'{item.title[:120]}; start_at={item.start_at.isoformat()}; end_at={item.end_at.isoformat() if item.end_at else "unknown"}'
+                if 0<=(item.start_at-request.reference_time).total_seconds()<duration:
+                    witnessed |= any(f.predicate=='time_window' and f.relation=='necessary' and f.value==summary for f in selected)
+        if not witnessed:
+            flag('unsupported_exclusion','이 대안을 제외할 검증된 필수 제약 위반이 확인되지 않았습니다.',
+                 '가능한 다른 대안을 임의 제외하지 말고 필요한 제약을 별도로 검토하세요.','reconsider')
+        return
+    if planned_duration_seconds(rec.suggested_actions[index].summary)>0:
+        required=[f for f in request.semantic_facts if f.relation=='necessary' and f.predicate=='time_window']
+        omitted=[f for f in required if f.key not in claim.premise_keys]
+        if omitted:
+            flag('material_constraint_omitted','시간 범위가 있는 후보 비교에서 현재의 필수 일정 제약을 누락했습니다.',
+                 '현재 일정의 시간 창을 함께 검토하고 비교를 다시 확인하세요.','verify_evidence',extra_refs=[f.source_ref for f in omitted])
+    if claim.value=='best' or claim.basis=='objective':
+        flag('unsupported_superiority','현재 근거는 대안의 객관적인 우열이나 최선을 검증하지 않습니다.',
+             '최선 단정을 제외하고 선택 기준에 따른 조건부 비교로 표현하세요.','revise_expression')
+    elif claim.basis=='reported':
+        flag('comparison_information_needed','조건부 선택을 확인된 비교 결과나 사용자 확정 선호로 볼 근거가 부족합니다.',
+             '무엇이 보고된 선호인지 검증하고 미확인 비교 조건을 구분하세요.','verify_evidence')
+
+
+def review_arguments(request, candidate_rows=()):
     rec=request.recommendation_opinion
     if rec is None or not rec.reasoning_checks:return {}
     facts={f.key:f for f in request.semantic_facts}
@@ -85,18 +150,22 @@ def review_arguments(request):
               if claim.location=='candidate' and claim.candidate_index<len(rec.suggested_actions)
               else rationale if claim.location=='rationale' else '')
         selected=[facts[k] for k in claim.premise_keys if k in facts]
-        def flag(code,summary,condition,disposition='verify_evidence'):
+        def flag(code,summary,condition,disposition='verify_evidence',extra_refs=()):
             # 주장의 거짓을 단정하지 않고 해당 결론을 쓸 수 있는 조건을 남깁니다.
             result[target].append(ClaimIssue(code=code,summary=summary,
-                evidence_refs=tuple(dict.fromkeys(f.source_ref for f in selected)),
+                evidence_refs=tuple(dict.fromkeys([*(f.source_ref for f in selected),*extra_refs])),
                 disposition='remove_claim' if claim.location=='rationale' else disposition,
                 direction='이 주장을 확정 근거로 사용하지 말고, '+condition,
-                claim_text=claim.text,required_condition=condition,impact='assertion'))
+                claim_text=claim.text,required_condition=condition,
+                impact='comparison' if claim.predicate in {'ranking','eligibility'} else 'assertion'))
         if claim.text not in text:
             flag('unbound_argument','검토 주장과 실제 후보/이유가 일치하지 않습니다.','정확한 검토 대상 문구를 다시 연결하세요.','reconsider')
             continue
         if len(selected)!=len(claim.premise_keys):
             flag('missing_premise','서버가 제공한 근거를 찾지 못했습니다.','현재 사용 가능한 직접 근거를 확인하세요.')
+            continue
+        if claim.predicate in {'ranking','eligibility'}:
+            _comparison(claim,selected,request,candidate_rows,flag)
             continue
         if any(f.subject_ref!=claim.subject_ref for f in selected):
             flag('wrong_claim_subject','다른 대상의 근거를 현재 주장에 사용했습니다.','같은 대상의 근거인지 확인하세요.')

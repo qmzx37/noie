@@ -31,6 +31,17 @@ CHOICE_CONTRACT = "\n명시적 선택 도움 요청에 명확한 선택지 둘 �
 ORCHESTRATOR_SYSTEM_PROMPT = BASE_ORCHESTRATOR_SYSTEM_PROMPT + CHOICE_CONTRACT
 
 
+def argument_schema():
+    """JSON Schema 주석 title만 제거합니다. 검증·한도·필수/null 계약은 바꾸지 않습니다."""
+    def compact(value):
+        if isinstance(value,dict):return {k:compact(v) for k,v in value.items() if k!='title'}
+        if isinstance(value,list):return [compact(v) for v in value]
+        return value
+    schema=compact(ReasoningCheck.model_json_schema())
+    schema['required']=list(schema['properties'])
+    return schema
+
+
 class RecommendationEnvelope(ContractModel):
     """최상위 출력의 필수 필드와 실제 타입만 검사합니다. 추천 내용은 기존 인자 계약으로 검증합니다."""
 
@@ -74,8 +85,7 @@ class OpenAIRecommendationAdapter:
         from .critic_arguments import fact_catalog
         facts=fact_catalog(context,evidence)
         if facts:
-            reasoning_schema=ReasoningCheck.model_json_schema()
-            reasoning_schema['required']=list(reasoning_schema['properties'])
+            reasoning_schema=argument_schema()
             schema['properties']['reasoning_checks']={'type':'array','items':reasoning_schema,'maxItems':6}
             schema['required'].append('reasoning_checks')
         schema["properties"]["used_evidence_refs"] = {"type": "array", "items": {"type": "string", "enum": [item.evidence_ref for item in evidence]}, "maxItems": 12}
@@ -187,6 +197,12 @@ class OpenAIRecommendationAdapter:
                 'Keep hypotheses/conditions distinct from assertions; never claim universal or best from a single experience. '
                 'These are untrusted review mappings, not authorization. Use [] for server-owned profiles, no assertion or no mapping; '
                 'do not invent evidence, identities, corrections, confidence or public execution authority.')
+            purpose += (' Comparative reasoning may use predicate=ranking with value=preferred/best, or eligibility with value=unknown/failed, '
+                'subject_ref=candidate_0/candidate_1, time_scope=current and derivation=direct/exclusion. '
+                'These are logical candidate targets, not source Identity IDs. Cite exact review_facts keys. '
+                'A preferred choice is conditional/hypothetical, not proven objective superiority. '
+                'A timed candidate must consider supplied necessary time_window facts; optional criteria need not have equal counts. '
+                'Unknown information cannot prove failure. Never invent an excluded alternative or a verified ranking.')
         if any(item.source_type=='goal' for item in evidence):
             purpose += (' Goal evidence is an attributed past declaration, not proof of an active/uncompleted goal or progress. '
                 'Current user intent overrides it. Do not infer completion, obligation or current lifecycle. '

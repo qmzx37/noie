@@ -89,7 +89,7 @@ def review_claims(request,checker,baseline):
         risks=[r for r in result.risks if r.code not in {'generic_choice_advice','generic_primary_choice'}]
         rows.append(ClaimReview(input_sha256=stamp,location='rationale',reviewed_text=rationale,
             issues=tuple(issue(r,('current',),'rationale') for r in risks[:8])))
-    arguments=review_arguments(request)
+    arguments=review_arguments(request,rows)
     for key,issues in arguments.items():
         if issues and key[0]=='rationale' and not rationale:
             for index in range(len(rec.suggested_actions)):
