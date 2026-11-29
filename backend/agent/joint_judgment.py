@@ -47,10 +47,11 @@ class Material(ContractModel):
     captured_at:AwareDatetime
     rows:dict[str,dict]=Field(min_length=1,max_length=7)
     sources:tuple[dict,...]=Field(min_length=1,max_length=7)
+    expression_version:Literal['comparison-v1','comparison-v2']='comparison-v1'
 
     def arguments(self):
         from agent.recommendation_schemas import RecommendationArguments
-        pairs=[render(option,self.question,self.rows,self.captured_at,comparison=bool(self.plan.comparison)) for option in self.plan.choices]
+        pairs=[render(option,self.question,self.rows,self.captured_at,comparison=bool(self.plan.comparison),expression_version=self.expression_version) for option in self.plan.choices]
         if len({p[0] for p in pairs})!=len(pairs):raise ValueError('joint_duplicate_choice')
         rationale=' '.join(dict.fromkeys([*(p[2] for p in pairs if p[2]),*(p[1] for p in pairs)]))
         if self.plan.comparison:
@@ -105,13 +106,42 @@ def comparison_text(plan,rows):
         '각 후보는 별도 선택이며 순서대로 실행하는 계획이나 실행 승인이 아니에요.')
 
 
-def render(option,question,rows,now,*,comparison=False):
+class CandidatePremise(ContractModel):
+    kind:Literal['current_request','time_window','capacity','duration','direct_report','external_information']
+    status:Literal['reported','proposed','unknown']
+    refs:tuple[ShortText,...]=Field(default=(),max_length=7)
+    value:int|None=Field(default=None,strict=True,ge=0)
+    unit:Literal['seconds']|None=None
+
+
+def review_material(material):
+    reviews=assessments(material.plan,material.rows)
+    for choice,row in zip(material.plan.choices,reviews):
+        premises=[CandidatePremise(kind='current_request',status='reported',refs=('current',))]
+        if choice.activity:
+            from agent.activity_comparison import policy
+            info=policy(choice,material.question,material.rows,material.captured_at)
+            budget=info['budget_seconds']
+            premises.extend([
+                CandidatePremise(kind='time_window',status='reported' if budget is not None else 'unknown',
+                    refs=tuple(dict.fromkeys(['current',*info['schedule_refs']])),value=int(budget) if budget is not None else None,unit='seconds'),
+                CandidatePremise(kind='capacity',status='unknown',refs=tuple(info['state_refs'])),
+                CandidatePremise(kind='duration',status='proposed' if choice.activity.minutes else 'unknown',
+                    value=choice.activity.minutes*60 if choice.activity.minutes else None,unit='seconds')])
+        else:
+            premises.extend([CandidatePremise(kind='direct_report',status='reported',refs=tuple(choice.place.refs() if choice.place else (choice.object_ref,))),
+                CandidatePremise(kind='external_information',status='unknown')])
+        row.update(preconditions=[p.model_dump(mode='json',exclude_none=True) for p in premises],execution_authority='none',feasibility='conditional')
+    return reviews
+
+
+def render(option,question,rows,now,*,comparison=False,expression_version='comparison-v1'):
     from agent.lv4.state_specialist import fuse_state
     refs=option.refs()
     if any(ref not in rows for ref in refs):raise ValueError('joint_unknown_ref')
     if option.activity:
         from agent.activity_comparison import render_activity
-        return render_activity(option,question,rows,now)
+        return render_activity(option,question,rows,now,expression_version=expression_version)
     if option.operation in declined_operations(question):raise ValueError('joint_current_decline')
     selected={ref:rows[ref] for ref in refs}
     states=[OpinionEvidence(source_type='state',evidence_ref=ref,summary=r['summary'],interpretation=True)
@@ -238,14 +268,19 @@ def compile_material(plan,context,evidence,links):
             seen.add(key)
             valid.append(option)
         except (ValueError,KeyError,TypeError) as error:rejected.append((i,str(error)))
-    if not valid:raise ValueError('joint_no_supported_choice')
+    if not valid:
+        if (all(o.activity and o.activity.minutes is None for o in plan.choices)
+                and len(rejected)==len(plan.choices) and all(code=='activity_duration_missing' for _,code in rejected)):
+            from agent.activity_comparison import ReadinessRequired
+            raise ReadinessRequired('activity_duration_missing')
+        raise ValueError('joint_no_supported_choice')
     from agent.activity_comparison import order
     valid=order(valid,context.current_utterance,rows,context.reference_time)
     proofs=tuple(SourceBinding(domain=link.domain,evidence_ref=ref,owner_id=link.owner_id,record_id=link.record_id,
         message_ids=link.message_ids,snapshot_sha256=digest(link.snapshot),usage='MODEL_REPORTED_USED').model_dump(mode='json')
         for ref,link in sources.items())
     result=Material(plan=JointPlan(version=PROFILE,choices=tuple(valid),comparison=plan.comparison if len(valid)>1 else None),question=context.current_utterance,
-        captured_at=context.reference_time,rows=rows,sources=proofs)
+        captured_at=context.reference_time,rows=rows,sources=proofs,expression_version='comparison-v2')
     result.arguments()
     return result,rejected
 

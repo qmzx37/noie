@@ -6,6 +6,11 @@ from agent.lv4.schemas import ContractModel
 
 OPERATIONS={'start_activity','prepare_activity','defer_activity','rest_now'}
 LABELS={'study':'공부','development':'개발','assignment':'과제'}
+READINESS_QUESTION='지금 제안할 활동에 쓸 시간 범위를 알려주실래요?'
+
+
+class ReadinessRequired(ValueError):
+    """기존 승인/실행과 무관한, 검증된 후보의 필수 정보 부족입니다."""
 
 
 class ActivityTarget(ContractModel):
@@ -52,7 +57,9 @@ def policy(option,question,rows,now,*,captured_at=None):
     budget=min(budgets) if budgets else None
     if busy and option.operation!='defer_activity':raise ValueError('activity_ongoing_schedule')
     if option.operation in {'start_activity','prepare_activity'} and budget is not None:
-        if target.minutes is None or target.minutes*60>budget:raise ValueError('activity_time_unproven')
+        if budget<=0:raise ValueError('activity_time_unproven')
+        if target.minutes is None:raise ValueError('activity_duration_missing')
+        if target.minutes*60>budget:raise ValueError('activity_time_unproven')
     observations=[OpinionEvidence(source_type='state',evidence_ref=ref,summary=r['summary'],interpretation=True)
         for ref,r in selected.items() if r['domain'] in {'body','emotion','cognitive'}]
     confidences=[r['confidence'] for r in selected.values() if r['domain'] in {'body','emotion','cognitive'} and r['confidence'] is not None]
@@ -63,7 +70,7 @@ def policy(option,question,rows,now,*,captured_at=None):
         current_attitude=attitude.kind if attitude else None,state_refs=[e.evidence_ref for e in observations])
 
 
-def render_activity(option,question,rows,now):
+def render_activity(option,question,rows,now,*,expression_version='comparison-v1'):
     info=policy(option,question,rows,now);label=LABELS[option.activity.category];minutes=option.activity.minutes
     amount=f'{minutes}분 동안 ' if minutes else '작은 범위에서 '
     actions={
@@ -72,7 +79,12 @@ def render_activity(option,question,rows,now):
         'defer_activity':f'지금 {label} 시작은 미루고, 일정과 의사를 다시 확인한 뒤 선택해 보세요.',
         'rest_now':f'지금은 잠시 쉬는 쪽을 제안해요. {label}를 할지는 이후 다시 선택할 수 있어요.'}
     action=actions[option.operation]
-    if info['budget_seconds'] is None and option.operation in {'start_activity','prepare_activity'}:action='그 시간을 낼 수 있다면, '+action
+    if expression_version=='comparison-v1':
+        if info['budget_seconds'] is None and option.operation in {'start_activity','prepare_activity'}:action='그 시간을 낼 수 있다면, '+action
+    elif option.operation in {'start_activity','prepare_activity'}:
+        if minutes is None:action='가능한 시간과 부담을 확인한 뒤, '+action
+        elif info['budget_seconds'] is None:action=f'{minutes}분을 낼 수 있고 현재 상태에 무리가 없다면, '+action
+        else:action='현재 상태에서 무리가 없다면, '+action
     reason=''
     if info['load']:reason+='보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. '
     if info['schedule_refs'] or info['budget_seconds'] is not None:reason+='확인된 시간 제약 안에서만 시작 후보를 남겼어요. '

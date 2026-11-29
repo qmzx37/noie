@@ -65,6 +65,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
     object_choices = []
     place_suggestions = []
     joint_materials=[]
+    readiness_questions=[]
     links = ()
     final_check = None
     access_denied = False
@@ -156,13 +157,19 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
             unchanged()
         model_refs = tuple(result.used_evidence_refs)
         if result.joint is not None:
-            from agent.joint_judgment import compile_material
+            from agent.joint_judgment import compile_material,review_material
+            from agent.activity_comparison import ReadinessRequired,READINESS_QUESTION
             if set(model_refs)!=supplied_refs:raise PrivateModelAccessDenied
-            material,rejected=compile_material(result.joint,context,model_evidence,prepared)
-            joint_materials.append((material,rejected))
-            exclusions=tuple(f'{index}:'+ (reason if reason.startswith(('joint_','activity_')) else 'unsupported_candidate')
-                for index,reason in rejected)
-            result=result.model_copy(update={'recommendation':material.arguments(),'joint':material.plan,'candidate_exclusions':exclusions})
+            try:material,rejected=compile_material(result.joint,context,model_evidence,prepared)
+            except ReadinessRequired:
+                readiness_questions.append(READINESS_QUESTION)
+                result=RecommendationDecision(recommendation=None,used_evidence_refs=list(model_refs),needs_user_input=True,input_question=READINESS_QUESTION)
+            else:
+                joint_materials.append((material,rejected))
+                exclusions=tuple(f'{index}:'+ (reason if reason.startswith(('joint_','activity_')) else 'unsupported_candidate')
+                    for index,reason in rejected)
+                result=result.model_copy(update={'recommendation':material.arguments(),'joint':material.plan,'candidate_exclusions':exclusions,
+                    'candidate_reviews':tuple(review_material(material))})
         if result.future_work is not None:
             future_choices.append(result.future_work)
         if result.place_question is not None:
@@ -296,6 +303,19 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
                     !=[s for s in (args.primary_action,args.alternative_action) if s]):raise PrivateModelAccessDenied
         final_check();return material
     result._joint_check=joint_check
+    def readiness_check(checked):
+        if not readiness_questions:return None
+        reply=readiness_questions[-1]
+        if (_decision_fingerprint(checked,context.current_utterance)!=expected_review or final_check is None
+                or result._relationship_inputs or not _evidence_complete(result,checked)
+                or checked.recommendation_opinion is None or checked.recommendation_opinion.result_status!='NEEDS_INPUT'
+                or checked.recommendation_opinion.conclusion!=reply or checked.critic_opinion is None
+                or any(r.code!='upstream_needs_input' for r in checked.critic_opinion.risks)
+                or checked.arbitrator_opinion is None or checked.arbitrator_opinion.result_status!='NEEDS_INPUT'
+                or checked.arbitrator_opinion.conclusion!=reply or checked.arbitrator_opinion.suggested_actions):
+            raise PrivateModelAccessDenied
+        final_check();return reply
+    result._readiness_check=readiness_check
     def future_check(checked):
         if not future_choices:
             return None
@@ -818,6 +838,9 @@ def project_lv4_decision(result, text):
     if opinion.result_status in {"NEEDS_INPUT", "NO_RECOMMENDATION"}:
         if opinion.suggested_actions or (opinion.result_status == "NO_RECOMMENDATION" and opinion.needs_user_input):
             return deferred_lv4_decision()
+        readiness_check=getattr(result,'_readiness_check',None)
+        readiness_reply=readiness_check(checked) if callable(readiness_check) else None
+        if readiness_reply is not None:return Lv4ProductionDecision('NEEDS_INPUT',readiness_reply)
         object_check=getattr(result,'_object_question_check',None)
         object_reply=object_check(checked) if callable(object_check) else None
         if object_reply is not None:

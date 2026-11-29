@@ -38,6 +38,7 @@ class RecommendationDecision(ContractModel):
     place_suggestion: PlaceSuggestion | None = None
     joint: JointPlan | None = None
     candidate_exclusions: tuple[ShortText,...] = Field(default=(),max_length=2)
+    candidate_reviews: tuple[dict,...] = Field(default=(),max_length=2)
     semantic_candidates: tuple[SemanticCandidate, ...] = Field(default=(), max_length=2)
 
     @model_validator(mode="after")
@@ -465,9 +466,10 @@ class RecommendationSpecialist(SpecialistAgent):
             opinion=AgentOpinion(agent_name='recommendation',conclusion=args.primary_action,confidence=args.confidence,
                 evidence=list(available.values()),suggested_actions=[dict(type='recommendation',intent='suggest_recommendation',mode='suggest',summary=s)
                     for s in (args.primary_action,args.alternative_action) if s],result_status='OK')
-            if decision.joint.comparison:
+            if decision.joint.comparison or decision.candidate_reviews:
                 from agent.joint_judgment import assessments
-                trace=json.dumps(assessments(decision.joint,{ref:{'domain':e.source_type} for ref,e in available.items()}),
+                reviews=decision.candidate_reviews or assessments(decision.joint,{ref:{'domain':e.source_type} for ref,e in available.items()})
+                trace=json.dumps(reviews,
                     ensure_ascii=False,separators=(',',':'))
                 opinion=opinion.model_copy(update={'evidence':[*opinion.evidence,*[
                     OpinionEvidence(source_type='opinion',evidence_ref=f'recommendation_rationale_{i//500}',
