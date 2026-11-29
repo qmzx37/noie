@@ -176,3 +176,62 @@ independent value/conflict judgment NOT_RUN, specialized whole-set profile work
 and D-3 rerun integration remain pending their existing scope/approval. Preserve
 D common and independent H12; do not add an A-common phase. Object compatibility /
 PostgreSQL concurrency / Safe Mode / Behavior HOLD, Release BLOCKED unchanged.
+
+## Third Deepening: Bounded Local Acceptance
+
+Base `a6a1abf76edf8735f2f3fd818b2c1c39ad1c5375`; product
+`858f5f4b94e95f1ca4ab5de439d89263d083baf6`. Same branch/worktree.
+See [final report](evidence/a2-arbitrator-final-20261129/REPORT.txt),
+[acceptance](evidence/a2-arbitrator-final-20261129/FINAL_ACCEPTANCE.json),
+[integration handoff](evidence/a2-arbitrator-final-20261129/INTEGRATION_HANDOFF.json).
+
+The original V07 input/assertion/FAIL and expectation HOLD remain unchanged.
+Fatigue is not inability, prohibition or a fabricated goal. The separately approved
+semantic criterion F03 retains valid options conditionally and passes; it is not a
+retroactive V07 PASS. Objective capability is not certified by a scalar State or
+a synthetic model output. Real independent reasoning stays NOT_RUN.
+
+Two reproduced gaps were fixed: (1) Arbitrator and Critic independently froze an
+earlier rest decision after the existing ingress policy had accepted a later
+reconsideration request; both now reuse that policy without new phrase exceptions;
+(2) repair requests omitted the original asserted premise keys. `claim_checks`
+now binds the exact candidate/shared claim/index, including missing references,
+as unverified advisory data. Duplicate exact actions may occupy multiple indices;
+their hash is not an execution identity. Forged targets/text/review bindings fail.
+Execution and rerun authority remain `none` and all existing Source/Guard/Receipt/
+Gateway/Executor/approval policies remain. No Planner or automatic rerun added.
+
+F01-09: baseline5 PASS/4 FAIL -> same-run9 PASS. FPROOF PASS; narrow Critic rest
+regression2 PASS. Actual `/chat` Z01-06: same-run6 PASS, including exact sealed
+replay, held missing-premise repair and preserved final rest decisions. Source
+restriction still returns409/display restricted; a new request with independently
+valid fixture sources succeeds. Prior during-model revocation403 and prior
+changed-target approval403/409 proofs are reused with unchanged safety source
+hashes, not counted as newly executed tests. Shared-generation partial reuse HOLD.
+
+Direct regressions: Arbitrator3, legacy39, joint/relationship2, Object1, Place1,
+Behavior2 PASS are separate scopes. Chrome 2/2 PASS verifies the changed
+reconsideration response/repair hold, DOM, storage and DB through reload with no
+automatic `/chat`, local Daily or Goal Progress. No mobile source/UI change;
+accepted mobile77/Web3 assets match. Final six-file source snapshots match.
+
+New normal Fixture SQL631 -> 631, DML14 -> 14, model1 -> 1, input28,390/schema6,837
+unchanged. Prior634 Fixture preserved separately. Reopened requests now legitimately
+store a Recommendation instead of being suppressed (SQL284 -> 631). Internal repair
+metadata grows; no DB/model call or latency improvement claim. Existing common
+costs, endpoint/context limits remain unresolved integration work.
+
+Confirmed bounded local contracts are satisfied; local closure is possible pending
+user acceptance. No mandatory defect was left in that confirmed scope. Overall
+Arbitrator remains PARTIAL, not universal value intelligence. Specialized whole-set
+profile expansion, independently scoped fresh generation after invalidation and
+actual bounded rerun execution are distinct D-3 cooperation work after approval.
+Transferring them does not implement them. SELF is only pure-contract reuse on
+synthetic statements; actor-specific access/purpose/ingress/render adapters and
+real reuse verification are still needed. No private memory sharing or authority.
+
+Preserve D-3 -> D common -> independent H12 -> A-D final integration -> iPhone ->
+operations. No A-common stage. Object compatibility / PostgreSQL concurrency /
+Safe Mode / Behavior HOLD, Release BLOCKED unchanged. No production connection,
+Migration, paid call, download, push, merge or deployment. Prior worktrees and all
+original FAIL/NOT_RUN remain preserved; D-3 has not started.

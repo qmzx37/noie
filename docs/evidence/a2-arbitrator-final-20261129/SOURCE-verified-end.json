@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "path": "backend/agent/lv4/schemas.py",
+      "sha256": "c8b2d9929ade04823f183d15b6b0ed4d94a752f1a5ac611b502a82deea6b32e4",
+      "canonical_sha256": "01c8997f5182d5ab8344d97424e2eb5e359e579ea2662a52387ccb77546e2bb0"
+    },
+    {
+      "path": "backend/agent/lv4/arbitration.py",
+      "sha256": "a837dad00e3b363a1f1c27bfd1580caf92965e1eeb33b7b448918432c82dc4ca",
+      "canonical_sha256": "a837dad00e3b363a1f1c27bfd1580caf92965e1eeb33b7b448918432c82dc4ca"
+    },
+    {
+      "path": "backend/agent/lv4/arbitrator_specialist.py",
+      "sha256": "f9d1e2ed5fb313dee37e6495c1467611788b5c9a252f1e41715aca2140c07f12",
+      "canonical_sha256": "f793c783bda4a96126ba06d6c77959c261adb29f321b840c788e78c14f1d9248"
+    },
+    {
+      "path": "backend/agent/lv4/critic_specialist.py",
+      "sha256": "36a0563a0088f2d3ddb97713171351c0925eb8e88ed6e6ed919fe96e54ed69e9",
+      "canonical_sha256": "0296c1a2f1129c5451ddee20b327e0373aa9b978b585fe0b6a01d14d971bda5a"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_acceptance_tests.py",
+      "sha256": "12a2477b683bc3d705b7eb66bee910afc75945d82158d27069512588a8cbe426",
+      "canonical_sha256": "12a2477b683bc3d705b7eb66bee910afc75945d82158d27069512588a8cbe426"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_acceptance_product_tests.py",
+      "sha256": "61e488f96ea961d57f5b678e6e9ee19dd138e1d7a079967e916c87763aec2a48",
+      "canonical_sha256": "61e488f96ea961d57f5b678e6e9ee19dd138e1d7a079967e916c87763aec2a48"
+    }
+  ],
+  "mobile_equal": 77,
+  "assets": [
+    {
+      "path": "asset-manifest.json",
+      "sha256": "0deac1755136ca2b91713c05c083af6fb14b8354f631669a8b9462bb0c391e93"
+    },
+    {
+      "path": "index.html",
+      "sha256": "b23a1d5cb4b0bbeaede558ad3a36e4a9415593a3573bbbf668f29a6ab4a82b4b"
+    },
+    {
+      "path": "static\\js\\bundle.js",
+      "sha256": "67fe5674d27b1913676b24d4d3d520b1274a17c5057de545f09a6d935c901bbd"
+    }
+  ],
+  "AST": "PASS"
+}

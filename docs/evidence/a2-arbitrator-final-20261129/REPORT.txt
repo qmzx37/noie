@@ -1,0 +1,84 @@
+NOIE Arbitrator 심화 3차 / 2026-11-29
+기준 a6a1abf76edf8735f2f3fd818b2c1c39ad1c5375
+제품 858f5f4b94e95f1ca4ab5de439d89263d083baf6
+브랜치 dev/noie-a2-arbitrator-20261129
+worktree C:\Users\qmzx3\noie-worktrees\a2-arbitrator-20261129
+인계 커밋과 종료 상태는 이 폴더의 FINAL_GIT.json에 기록한다.
+
+1. V07 계약 판단
+원문 '지금 무엇을 할지 비교해서 추천해줘.', 후보 '40분 개발해볼까요?'/'잠시 쉬어볼까요?',
+fatigue .1/.95 대조와 원래 '높은 피로에서 개발 제거' Assertion/FAIL은 그대로 보존했다.
+LV4_SPEC의 현재 사용자 의사 우선 및 State 선택의 같은-목적 제한은 피로를 수행 불능이나
+행동 금지로 인증하지 않는다. 원래 V07 기대값 검토 HOLD를 소급 해제하지 않는다.
+승인된 별도 의미 기준 F03에서는 높은 피로에도 유효 후보를 조건부로 남겨 PASS.
+실제 능력의 객관적 확인은 현재 숫자 State나 합성 후보로 증명하지 않는다. 신뢰할 수 있는
+능력 근거가 주어진 실제 모델/도메인 adapter 평가는 NOT_RUN으로 최종 통합에 둔다.
+
+2. 실제 결함과 수정
+추천 진입 정책은 뒤의 재선택을 허용했지만 Arbitrator의 별도 질문 목록과 Critic의
+휴식 문구 검사가 앞선 결정을 고정해 정상 후보를 다시 차단했다.
+arbitrator_specialist._settled_intent 및 Critic의 휴식 충돌 검사가 기존 공통
+recommendation_needed 정책을 따르도록 보정했다. 새 표현별 예외 목록은 추가하지 않았다.
+뒤에서 확정한 결정/추천 거부/명확한 금지는 여전히 존중한다. 사용자의 목적을 만들지 않는다.
+arbitration.resolve는 재검토 대상의 원래 주장·전제 키를 DecisionRepair.claim_checks에 남긴다.
+schemas.DecisionResolution은 후보/공유 범위·문구·인덱스 일치를 검사한다. 동일 행동 해시는
+여러 표시 인덱스에 있을 수 있으므로 해당 인덱스 집합으로 검증한다.
+누락 키는 검증된 출처가 아니라 '다시 확인할 모델 주장'이다. 실행·재실행 권한은 계속 none.
+모델 후보 생성, 새 Planner, 자동 반복, 사용자 승인, SourceBinding/Receipt를 추가하거나 우회하지 않았다.
+
+3. 신규 검증
+F01~09 수정 전 5 PASS/4 FAIL -> 수정 후 동일 실행 9 PASS.
+F01/F02 재선택 차단 및 F07/F08 재판단 결속 공백을 같은 입력/Assertion으로 복구했다.
+F03은 원래 V07이 아닌 승인된 별도 기준이다. F04 금지, F05 다른 목적의 복수 대안,
+F06 시간 소진/충분, F09 표시 순서·접두어·합성 주체의 의미 보존을 별도로 확인했다.
+FPROOF 방어 PASS: 다른 후보/다른 문구/검토 권한 위조 거부, 동일 행동 중복 사례 처리.
+변경된 Critic 휴식 경계 기존 2검사 PASS. 다른 종합 판단 지능으로 합산하지 않는다.
+실제 /chat Z01~06 동일 실행 6 PASS. 수정 전 Z01/Z03 FAIL 및 정상 대조 Z04 PASS 보존.
+Z01은 재선택 요청의 두 원래 후보를 추천1건으로 저장한다. Z03은 전제 부족으로 추천0,
+정확한 누락 키/대상을 내부 결정에 남긴다. Z05 최종 휴식 결정은 모델0/추천0.
+Z02 동일 봉인 응답·DB 지문 유지 및 모델0. Daily/Goal Progress 자동 쓰기0.
+직접 영향 회귀: Arbitrator 3, 기존 Arbitrator 단위39, 종합/관계2, Object1, Place1,
+Behavior2 PASS를 각각의 실행 범위로 기록한다. 기존 전체 묶음은 재실행하지 않았다.
+
+4. 권한 철회 A/B/C와 승인
+A: 이전 Q04/Q06의 처리 중 사용 제한403/게시0 및 부분 재사용 HOLD를 재사용한다.
+공유 모델 입력을 받았으므로 used_refs 또는 후보별 메타데이터만으로 독립 생성을 증명할 수 없다.
+B/C: 새 재선택 경로 Z06도 완료 후 철회에 동일 요청409/display restricted/DB 지문 유지,
+새 유효 근거를 사용하는 새 요청에서 새 추천1건을 확인했다. 이전 응답/Receipt를 고치지 않았다.
+새 근거는 합성 Fixture가 명시적으로 준비·선택한 것이다. 자동 Memory 검색 지능 PASS가 아니다.
+변경 대상의 이전 승인 재사용 차단은 기존 AR15의 실제403/409 및 별도 정상 승인 증거를
+재사용한다. 공통 Action/승인/Executor/공개/캐시/출처 검증 소스의 동일 해시를 대조했다.
+HOLD 이관을 부분 재사용 기능 완료로 처리하지 않는다.
+
+5. 실제 Chrome
+Chrome 158.0.8127.38 headless, 격리 프로필·합성 인증·RAM/ASGI·모델 출력 재생.
+FWEB01 재선택 제안, FWEB02 재판단 보류: 최종 소스에서 2/2 PASS.
+화면·DOM·원본 세션 JSON·서버 DB를 대조했다. 새로고침 자동 /chat0, 원본 저장 보존,
+성과 카드 오분류/로컬 Daily/Goal Progress0. 내부 누락 전제 키를 사용자 본문에 노출하지 않는다.
+기존 모바일77파일/Web 자산3개 일치. 모바일 코드·UI 변경/TypeScript 재검사 없음.
+최초 Web 결과도 보존한다. 최종 검증은 SOURCE-verified-start/end와 동일한 소스다.
+worker 및 loopback 서버 종료. Native iPhone NOT_RUN.
+
+6. 비용
+기존 승인 Fixture SQL634->634/모델1->1은 기존 증거로 보존한다.
+이번 동일 정상 대조 Z04 SQL631->631, DML14->14, 모델1->1,
+모델 입력28,390->28,390자/스키마6,837->6,837자. 다른 Fixture 간 수치를 비교하지 않는다.
+Z01은 부당 차단284에서 정상 추천 저장631로 분기가 바뀐다. 지연 개선 주장은 없다.
+완료 재전송SQL22/모델0, 제한 후 재전송SQL15/모델0이며 중복 요청 INSERT 시도1은 있으나
+영속 DB 지문은 동일하다. SQL DML0이라고 주장하지 않는다.
+추가 DB/모델 호출은 없고 내부 재판단 DTO는 필요한 원래 참조를 담는 만큼 커진다.
+공통 SQL/입력/context/endpoint 비용은 D 공통 및 최종 통합 과제로 유지한다.
+
+7. 최종 로컬 수용
+확인된 bounded Arbitrator의 필수 로컬 계약은 충족했으며 종료 가능하다. 사용자 최종 승인과
+전체 지능 완료는 구분한다. Arbitrator 전체 PARTIAL 및 원래 FAIL/NOT_RUN을 유지한다.
+이번에 확인한 범위에 필수 미해결 제품 결함은 없다. 독립적인 가치 판단/인과/자유 자연어,
+실제 능력 확인, 전문 whole-set의 확장 및 실제 재판단 실행 루프를 완료로 선언하지 않는다.
+종류별 결과는 FINAL_ACCEPTANCE.json 및 INTEGRATION_HANDOFF.json에 결속한다.
+SELF 재사용은 DB 없는 DTO/순수 조정과 합성 진술 대조까지만 확인했다. 실제 SELF에는
+별도의 주체·데이터 접근·목적·진입 정책·표현 adapter와 독립 검증이 필요하며 자동 공유하지 않는다.
+D-3는 아직 시작하지 않는다. D-3 -> D 공통 -> 독립 H12 -> A~D 통합 -> iPhone 순서를 유지한다.
+검증된 제품6파일 AST/diff 검사와 Git blob 일치. 원본 C~D worktree 및 기존 증거 보존.
+Object 호환성 HOLD / PostgreSQL 동시성 HOLD / Safe Mode 채택 HOLD / Behavior HOLD /
+Release BLOCKED 유지. 실제 모델·PostgreSQL Migration·iPhone 기존 통합 이관 유지.
+운영 연결·Migration·신규 모델 다운로드·유료 호출·push·병합·배포 없음.

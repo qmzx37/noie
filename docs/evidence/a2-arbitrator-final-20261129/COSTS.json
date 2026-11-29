@@ -1,0 +1,338 @@
+{
+  "product-before/Z01": [
+    {
+      "SQL": 284,
+      "DML": 6,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28416
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "decision_sizes": [
+        {
+          "input_chars": 5361,
+          "output_chars": 489
+        }
+      ],
+      "critic_calls": 1,
+      "review_counts": [
+        {
+          "candidates": 2,
+          "frames": 3
+        }
+      ]
+    }
+  ],
+  "product-before/Z03": [
+    {
+      "SQL": 284,
+      "DML": 6,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28390
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "decision_sizes": [
+        {
+          "input_chars": 4456,
+          "output_chars": 2196
+        }
+      ],
+      "critic_calls": 1,
+      "review_counts": [
+        {
+          "candidates": 2,
+          "frames": 3
+        }
+      ]
+    }
+  ],
+  "product-before/Z04": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28390
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "decision_sizes": [
+        {
+          "input_chars": 4340,
+          "output_chars": 2716
+        }
+      ],
+      "critic_calls": 1,
+      "review_counts": [
+        {
+          "candidates": 2,
+          "frames": 3
+        }
+      ]
+    }
+  ],
+  "product-after/Z01": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28416
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "decision_sizes": [
+        {
+          "input_chars": 4366,
+          "output_chars": 2729
+        }
+      ],
+      "critic_calls": 1,
+      "review_counts": [
+        {
+          "candidates": 2,
+          "frames": 3
+        }
+      ]
+    }
+  ],
+  "product-after/Z02": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28416
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "decision_sizes": [
+        {
+          "input_chars": 4366,
+          "output_chars": 2729
+        }
+      ],
+      "critic_calls": 1,
+      "review_counts": [
+        {
+          "candidates": 2,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "SQL": 22,
+      "DML": 1,
+      "http": 200
+    },
+    {
+      "model_calls": 0,
+      "input_chars": [],
+      "schema_chars": []
+    },
+    {
+      "arbitrator_calls": 0,
+      "decision_sizes": [],
+      "critic_calls": 0,
+      "review_counts": []
+    }
+  ],
+  "product-after/Z03": [
+    {
+      "SQL": 284,
+      "DML": 6,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28390
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "decision_sizes": [
+        {
+          "input_chars": 4456,
+          "output_chars": 2753
+        }
+      ],
+      "critic_calls": 1,
+      "review_counts": [
+        {
+          "candidates": 2,
+          "frames": 3
+        }
+      ]
+    }
+  ],
+  "product-after/Z04": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28390
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "decision_sizes": [
+        {
+          "input_chars": 4340,
+          "output_chars": 2716
+        }
+      ],
+      "critic_calls": 1,
+      "review_counts": [
+        {
+          "candidates": 2,
+          "frames": 3
+        }
+      ]
+    }
+  ],
+  "product-after/Z05": [
+    {
+      "SQL": 85,
+      "DML": 6,
+      "http": 200
+    },
+    {
+      "model_calls": 0,
+      "input_chars": [],
+      "schema_chars": []
+    },
+    {
+      "arbitrator_calls": 0,
+      "decision_sizes": [],
+      "critic_calls": 0,
+      "review_counts": []
+    }
+  ],
+  "product-after/Z06": [
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28416
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "decision_sizes": [
+        {
+          "input_chars": 4366,
+          "output_chars": 2729
+        }
+      ],
+      "critic_calls": 1,
+      "review_counts": [
+        {
+          "candidates": 2,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "SQL": 15,
+      "DML": 1,
+      "http": 409
+    },
+    {
+      "model_calls": 0,
+      "input_chars": [],
+      "schema_chars": []
+    },
+    {
+      "arbitrator_calls": 0,
+      "decision_sizes": [],
+      "critic_calls": 0,
+      "review_counts": []
+    },
+    {
+      "SQL": 631,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        28426
+      ],
+      "schema_chars": [
+        6837
+      ]
+    },
+    {
+      "arbitrator_calls": 1,
+      "decision_sizes": [
+        {
+          "input_chars": 4371,
+          "output_chars": 2734
+        }
+      ],
+      "critic_calls": 1,
+      "review_counts": [
+        {
+          "candidates": 2,
+          "frames": 3
+        }
+      ]
+    }
+  ]
+}

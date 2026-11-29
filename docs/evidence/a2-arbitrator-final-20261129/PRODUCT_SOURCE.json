@@ -1,0 +1,86 @@
+{
+  "base": "a6a1abf76edf8735f2f3fd818b2c1c39ad1c5375",
+  "product": "858f5f4b94e95f1ca4ab5de439d89263d083baf6",
+  "verified_blobs": [
+    {
+      "path": "backend/agent/lv4/schemas.py",
+      "blob": "d5030f9f04b5343f929d116274b2fcac274929a5",
+      "sha256": "01c8997f5182d5ab8344d97424e2eb5e359e579ea2662a52387ccb77546e2bb0"
+    },
+    {
+      "path": "backend/agent/lv4/arbitration.py",
+      "blob": "896f3fe35ef21d75d9dabfd837b8f55a3e2dedb6",
+      "sha256": "a837dad00e3b363a1f1c27bfd1580caf92965e1eeb33b7b448918432c82dc4ca"
+    },
+    {
+      "path": "backend/agent/lv4/arbitrator_specialist.py",
+      "blob": "8569f617415e070cd393b2adec989de828a34735",
+      "sha256": "f793c783bda4a96126ba06d6c77959c261adb29f321b840c788e78c14f1d9248"
+    },
+    {
+      "path": "backend/agent/lv4/critic_specialist.py",
+      "blob": "75be84b82dd9af93ffe24c4ced74cbb44c648007",
+      "sha256": "0296c1a2f1129c5451ddee20b327e0373aa9b978b585fe0b6a01d14d971bda5a"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_acceptance_tests.py",
+      "blob": "942eee05af623fc0fce29ceee07c4b8c591d920b",
+      "sha256": "12a2477b683bc3d705b7eb66bee910afc75945d82158d27069512588a8cbe426"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_acceptance_product_tests.py",
+      "blob": "5b3200cc205c38d6176b4803fd3be23b0ec120d2",
+      "sha256": "61e488f96ea961d57f5b678e6e9ee19dd138e1d7a079967e916c87763aec2a48"
+    }
+  ],
+  "reused_safety_sources": [
+    {
+      "path": "backend/lv4_production_service.py",
+      "blob": "7d8c4c61f3f785eb32603f16d9f66f1d77819e5f",
+      "unchanged": true
+    },
+    {
+      "path": "backend/chat_persistence_service.py",
+      "blob": "d2733c129fdcbc0a65745feec39442f46ee58eba",
+      "unchanged": true
+    },
+    {
+      "path": "backend/agent/chat_recommendation_binding.py",
+      "blob": "6484762433ad430f8eb37d427e2bc269c6b4f4f7",
+      "unchanged": true
+    },
+    {
+      "path": "backend/agent/suggest_recommendation_executor.py",
+      "blob": "a95de1409c134c9d38560d9deee76cf54b454493",
+      "unchanged": true
+    },
+    {
+      "path": "backend/agent/recommendation_router.py",
+      "blob": "b7569188d77ff66d411669a54a8eed4f19300c6c",
+      "unchanged": true
+    },
+    {
+      "path": "backend/agent/recommendation_service.py",
+      "blob": "fd3d43fed671bc3b46db5be7f63d887d50dd8010",
+      "unchanged": true
+    },
+    {
+      "path": "backend/agent/action_service.py",
+      "blob": "0f258f104db547146b1750f88e44d6d26ecdd88c",
+      "unchanged": true
+    },
+    {
+      "path": "backend/agent/recommendation_context.py",
+      "blob": "8011e47c6bc8b552aa90c12eb5e1675f92c8f9b0",
+      "unchanged": true
+    },
+    {
+      "path": "backend/memory_use_policy_service.py",
+      "blob": "e3b4564ae39914ccc14024bc487df24545438126",
+      "unchanged": true
+    }
+  ],
+  "mobile_changed": false,
+  "migrations_changed": false,
+  "source_equal": true
+}

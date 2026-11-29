@@ -1,0 +1,103 @@
+{
+  "product": "858f5f4b94e95f1ca4ab5de439d89263d083baf6",
+  "local_contracts": "Confirmed bounded local requirements met; local closure possible, user acceptance pending",
+  "mandatory_unresolved_defects_in_confirmed_scope": [],
+  "overall": "PARTIAL",
+  "contracts": [
+    {
+      "contract": "Candidate/source/Critic binding",
+      "status": "PASS bounded",
+      "evidence": [
+        "Prior AR01-14/VPROOF reused",
+        "F07/F08/FPROOF"
+      ]
+    },
+    {
+      "contract": "Independent valid choices",
+      "status": "PASS bounded",
+      "evidence": [
+        "Prior Q09 reused",
+        "F05/F08/Z01"
+      ]
+    },
+    {
+      "contract": "User autonomy and priorities",
+      "status": "PASS bounded",
+      "evidence": [
+        "F01/F02/F04/Z01/Z05",
+        "Existing ingress policy, no utility weights"
+      ]
+    },
+    {
+      "contract": "Confidence versus source validity",
+      "status": "PASS bounded",
+      "evidence": [
+        "Prior V04/VPROOF reused",
+        "No success probability or capability inference"
+      ]
+    },
+    {
+      "contract": "Conditional uncertainty and multiple values",
+      "status": "PASS bounded",
+      "evidence": [
+        "Prior Q01/Q02/Q10 reused",
+        "F03/F05/F06"
+      ]
+    },
+    {
+      "contract": "Original V07",
+      "status": "FAIL / expectation HOLD preserved",
+      "evidence": [
+        "Original input/assertion/output retained; F03 separate approved semantic PASS"
+      ]
+    },
+    {
+      "contract": "Semantic premise invalidity",
+      "status": "PASS bounded",
+      "evidence": [
+        "F07/F08/Z03; repair target/keys/conditions bound"
+      ]
+    },
+    {
+      "contract": "Partial shared-response reuse after revocation",
+      "status": "HOLD",
+      "evidence": [
+        "Q04/Q06 reused; Z06 sealed block/new independent request; no old receipt rewrite"
+      ]
+    },
+    {
+      "contract": "Seven decision outcomes and repair handoff",
+      "status": "PASS bounded",
+      "evidence": [
+        "Existing DecisionResolution contract, prior AR14 reused, F07/F08/FPROOF/Z03"
+      ]
+    },
+    {
+      "contract": "Approval/execution safety",
+      "status": "PASS bounded / reused",
+      "evidence": [
+        "AR15 reused, unchanged action/Gateway/Executor sources; all decision authority none"
+      ]
+    },
+    {
+      "contract": "Final response/replay/restore",
+      "status": "PASS bounded",
+      "evidence": [
+        "Z01-06, FWEB01-02; prior restricted restore reused"
+      ]
+    },
+    {
+      "contract": "Actual independent model/capability/SELF/PG/iPhone",
+      "status": "NOT_RUN or existing HOLD",
+      "evidence": [
+        "See INTEGRATION_HANDOFF.json; not local intelligence PASS"
+      ]
+    }
+  ],
+  "not_implemented": [
+    "Shared-generation partial salvage",
+    "Actual rerun loop and budgets",
+    "Specialized whole-set candidate-local expansion",
+    "SELF"
+  ]
+}

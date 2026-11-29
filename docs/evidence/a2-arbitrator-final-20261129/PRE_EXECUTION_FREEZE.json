@@ -1,0 +1,16 @@
+{
+  "base": "a6a1abf76edf8735f2f3fd818b2c1c39ad1c5375",
+  "tests": {
+    "F01": "Reopened supported recommendation request must not be overridden by earlier rest decision",
+    "F02": "Existing ingress reconsideration forms honored; later settled decision still suppresses recommendation",
+    "F03": "Original V07 FAIL preserved; separate approved semantics retain development/rest conditionally, no invented inability",
+    "F04": "Explicit current prohibition never becomes an adjustable preference",
+    "F05": "No invented utility winner between valid independent reversible actions",
+    "F06": "Same candidates at zero vs sufficient time window change eligibility",
+    "F07": "Hold retains exact affected candidate, missing claimed premise keys and repair conditions; no authority",
+    "F08": "Contradicted claim excluded, exact claim/premise retained for repair, independent alternative kept",
+    "F09": "Order/cosmetic prefix/new synthetic statement preserve meaning; each new text has fresh review, no authority reuse"
+  },
+  "actual_model": "NOT_RUN",
+  "prior_evidence": "Reuse previous A/B/C revocation, cache, execution approval and domain integration proofs if unchanged"
+}
