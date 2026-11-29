@@ -1,6 +1,8 @@
 """Purpose-filtered Object read projection; private origins never enter model input."""
 import json
 import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 from uuid import UUID
 from pydantic import PrivateAttr
 from sqlalchemy import select
@@ -14,8 +16,35 @@ class ObjectContext(ContractModel):
     _origin: object = PrivateAttr(default=None)
 
 
+_question_sources=ContextVar('object_question_sources',default={})
+
+
+@contextmanager
+def question_scope(objects):
+    """DTO 재검사가 지우는 비공개 원천은 한 번의 판단 실행에서만 보존합니다."""
+    sources={}
+    for item in objects:
+        origin=item._origin
+        if isinstance(origin,dict):sources[(origin.get('question'),digest(item.model_dump()))]=origin
+    token=_question_sources.set(sources)
+    try:yield
+    finally:_question_sources.reset(token)
+
+
 def named(label, question):
     return bool(re.search(r'(?<![\w])'+re.escape(label)+r'(?=$|\s|[?.!,;]|은|는|이|가|을|를|의|으로|로|에서|와|과)', question))
+
+
+def question_reference(item, question):
+    """표시명 대신 서버의 단일 Identity 선택을 참조합니다. 실행 권한은 아닙니다."""
+    origin=item._origin or _question_sources.get().get((question,digest(item.model_dump())))
+    if (not isinstance(origin,dict) or origin.get('question')!=question
+            or origin.get('projection')!=item.model_dump() or origin.get('purpose')!='RECOMMENDATION'):
+        return None
+    try:
+        identity_id=str(UUID(origin['identity']));UUID(origin['owner'])
+    except (KeyError,TypeError,ValueError):return None
+    return dict(identity_id=identity_id,question_sha256=digest(question))
 
 
 def unresolved_reference(question):

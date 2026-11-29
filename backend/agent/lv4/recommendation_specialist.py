@@ -360,8 +360,8 @@ def prepare_evidence(context: RecommendationContext) -> list[OpinionEvidence]:
             result.append(OpinionEvidence(source_type='goal',evidence_ref=f'goal_{index}',summary=item.summary(),
                 observed_at=item.reported_at,interpretation=True,relevance=1.0))
     for index,item in enumerate(context.objects):
-        from .object_context import named
-        if named(item.label,question):
+        from .object_context import named,question_reference
+        if named(item.label,question) or question_reference(item,question) is not None:
             result.append(OpinionEvidence(source_type='object',evidence_ref=f'object_{index}',summary=item.summary,interpretation=True,relevance=1.0))
     # 장소 선택에서도 신선한 상태 관찰을 참고하되 장소에서 상태를 역으로 추론하지 않습니다.
     if state_context_requested(question) and context.state_opinion is not None and context.state_opinion.result_status not in {"ERROR", "NOT_RUN"}:

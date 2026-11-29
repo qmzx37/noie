@@ -209,10 +209,12 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         candidates.append(material.arguments() if result.place_suggestion is not None else result.recommendation)
         return result
 
-    result = Lv4CollaborationPipeline(
-        state_agent=StateSpecialist(), recommendation_agent=RecommendationSpecialist(reasoner, product_state_evaluation=product_mode),
-        critic_agent=CriticSpecialist(), arbitrator_agent=ArbitratorSpecialist(),
-    ).run(context, failure_observer=diagnostics.append)
+    from agent.lv4.object_context import question_scope
+    with question_scope(context.objects):
+        result = Lv4CollaborationPipeline(
+            state_agent=StateSpecialist(), recommendation_agent=RecommendationSpecialist(reasoner, product_state_evaluation=product_mode),
+            critic_agent=CriticSpecialist(), arbitrator_agent=ArbitratorSpecialist(),
+        ).run(context, failure_observer=diagnostics.append)
     if access_denied:
         raise PrivateModelAccessDenied
     if final_check is not None:

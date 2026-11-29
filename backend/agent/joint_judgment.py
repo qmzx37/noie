@@ -107,7 +107,13 @@ def render(option,question,rows,now):
         item=selected[option.object_ref]
         if item['domain']!='object':raise ValueError('joint_object_source_kind')
         from agent.lv4.object_context import named,requested_facets
-        if not named(item['label'],question) or not requested_facets(question):raise ValueError('joint_object_unrelated')
+        from agent.thing_transition_schemas import digest
+        reference=item.get('question_reference')
+        if reference is not None:
+            from uuid import UUID
+            if (set(reference)!={'identity_id','question_sha256'} or str(UUID(reference['identity_id']))!=reference['identity_id']
+                    or reference['question_sha256']!=digest(question)):raise ValueError('joint_object_question_changed')
+        if (not named(item['label'],question) and reference is None) or not requested_facets(question):raise ValueError('joint_object_unrelated')
         data=json.loads(item['summary']);current=data['current'];history=data['history']
         facts=[f for f in history if f['kind']=='evaluation' and f.get('reason')]
         if not facts:raise ValueError('joint_object_reason_missing')
@@ -147,7 +153,10 @@ def compile_material(plan,context,evidence,links):
         if link.domain not in {'place','object','goal','body','emotion','cognitive','schedule','memory'}:raise ValueError('joint_unsupported_source')
         row=dict(domain=link.domain,summary=item.summary,message_ids=[str(x) for x in link.message_ids])
         if link.domain=='object':
+            from agent.lv4.object_context import question_reference
             row.update(label=context.objects[0].label,use_unavailable=context.objects[0]._origin['use_unavailable'])
+            reference=question_reference(context.objects[0],context.current_utterance)
+            if reference is not None:row['question_reference']=reference
         if link.domain=='place':
             ident=next(p._source_origin.identity_id for i,p in enumerate(context.places) if f'place_{i}'==ref)
             row['identity']=str(ident) if ident is not None else None
@@ -204,6 +213,11 @@ def _validate_saved(db,context,row,action,envelope,*,now=None):
         if r['domain']!=source.domain or r['message_ids']!=[str(x) for x in source.message_ids]:raise ValueError('joint_row_changed')
         if source.domain=='object' and (r['summary']!=snapshot[0]['projection']['summary'] or r['label']!=snapshot[0]['projection']['label']
                 or r['use_unavailable']!=snapshot[0]['use_unavailable']):raise ValueError('joint_object_changed')
+        if source.domain=='object' and r.get('question_reference') is not None:
+            from agent.thing_transition_schemas import digest as question_digest
+            if (snapshot[0]['question']!=material.question or r['question_reference']!=dict(
+                    identity_id=snapshot[0]['identity'],question_sha256=question_digest(material.question))):
+                raise ValueError('joint_object_identity_changed')
         if source.domain=='place':
             from agent.place_experience_service import read_place_source
             origin=read_place_source(db,source.owner_id,source.record_id,now,material.question)
