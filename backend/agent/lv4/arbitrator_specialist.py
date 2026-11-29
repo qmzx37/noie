@@ -125,7 +125,8 @@ class ArbitratorSpecialist(SpecialistAgent):
                 return finish('검토된 오류와 독립적인 기존 후보만 유지합니다. 최종 선택은 사용자에게 있습니다.')
         if "unverified_outcome_guarantee" in review_codes:
             return finish("미래 성과를 보장할 근거는 없어 해당 추천은 보류합니다.", "NEEDS_INPUT", True)
-        if review_codes & {'unverified_completion','missing_comparison_constraint','duplicate_alternative','unverifiable_candidate'}:
+        from .critic_arguments import CODES as ARGUMENT_CODES
+        if review_codes & ({'unverified_completion','missing_comparison_constraint','duplicate_alternative','unverifiable_candidate'} | ARGUMENT_CODES):
             return finish('해당 후보의 원문과 필수 근거를 먼저 확인해볼까요?', 'NEEDS_INPUT', True)
         if "missing_choice_input" in review_codes:
             # 근거 있는 누락 지적만 보류합니다. 선택지나 대체 행동을 발명하지 않습니다.

@@ -3,7 +3,7 @@
 from pydantic import AwareDatetime, Field, model_validator
 
 from .recommendation_context import MemoryContext, RelationshipContext, ScheduleContext, GoalContext
-from .schemas import AgentOpinion, ContractModel, OpinionEvidence, SpecialistInput
+from .schemas import AgentOpinion, ContractModel, OpinionEvidence, SpecialistInput, SemanticFact
 
 
 class CriticConstraints(ContractModel):
@@ -23,6 +23,7 @@ class CriticContext(SpecialistInput):
     recommendation_opinion: AgentOpinion | None = None
     relevant_constraints: CriticConstraints = Field(default_factory=CriticConstraints)
     reference_time: AwareDatetime | None = None
+    semantic_facts: tuple[SemanticFact, ...] = Field(default=(), max_length=32)
 
     @model_validator(mode="after")
     def validate_role_names(self) -> "CriticContext":
@@ -30,4 +31,6 @@ class CriticContext(SpecialistInput):
         for expected, opinion in (("state", self.state_opinion), ("recommendation", self.recommendation_opinion)):
             if opinion is not None and opinion.agent_name != expected:
                 raise ValueError(f"{expected} opinion 이름이 일치해야 합니다.")
+        if len({f.key for f in self.semantic_facts}) != len(self.semantic_facts):
+            raise ValueError('Duplicate server fact keys')
         return self

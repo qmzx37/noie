@@ -17,7 +17,7 @@ from openai_analyzer import extract_output_text
 
 from .recommendation_context import RecommendationContext
 from .recommendation_specialist import RecommendationDecision, required_choice_question
-from .schemas import ContractModel, OpinionEvidence, ShortText
+from .schemas import ContractModel, OpinionEvidence, ShortText, ReasoningCheck
 from .behavior_adapter import behavior_fields
 from agent.future_work_suggest import FutureWork
 from .place_question import PlaceQuestion
@@ -44,6 +44,7 @@ class RecommendationEnvelope(ContractModel):
     object_question: ObjectQuestion | None = None
     place_suggestion: PlaceSuggestion | None = None
     joint: JointPlan | None = None
+    reasoning_checks: tuple[ReasoningCheck,...] = Field(default=(),max_length=6)
 
     @model_validator(mode="after")
     def unique_refs(self):
@@ -70,6 +71,13 @@ class OpenAIRecommendationAdapter:
                 and "연락" in context.current_utterance):
             return self._semantic(context, evidence)
         schema = recommendation_output_schema()
+        from .critic_arguments import fact_catalog
+        facts=fact_catalog(context,evidence)
+        if facts:
+            reasoning_schema=ReasoningCheck.model_json_schema()
+            reasoning_schema['required']=list(reasoning_schema['properties'])
+            schema['properties']['reasoning_checks']={'type':'array','items':reasoning_schema,'maxItems':6}
+            schema['required'].append('reasoning_checks')
         schema["properties"]["used_evidence_refs"] = {"type": "array", "items": {"type": "string", "enum": [item.evidence_ref for item in evidence]}, "maxItems": 12}
         schema["properties"]["used_evidence_refs"]["description"] = "실제 판단에 사용한 전달 근거의 정확한 evidence_ref. State opinion을 사용하면 state_evidence_dependencies의 원본 참조도 사용 근거에 포함한다. 미사용 근거를 추가하지 않는다."
         schema["required"].append("used_evidence_refs")
@@ -169,6 +177,16 @@ class OpenAIRecommendationAdapter:
         payload["state_evidence_dependencies"] = [item.evidence_ref for item in evidence
             if context.state_opinion is not None and item.source_type == "state"
             and item.evidence_ref in {"body_source", "emotion_source", "cognitive_source"}]
+        if facts:
+            payload['review_facts']=[f.model_dump(mode='json') for f in facts]
+            purpose += (' For an ordinary free-text recommendation only, reasoning_checks may map up to six substantive assertions '
+                'in candidate actions or shared rationale to exact review_facts keys. Use exact text spans and matching candidate_index; '
+                'rationale uses null index. Specify subject_ref, predicate, value, time_scope, basis, quantifier and derivation. '
+                'Facts are server-selected attributed reports, not verified causes or objective truths. '
+                'Observation, temporal sequence and user interpretation are not proof of causation; necessary conditions are not sufficient. '
+                'Keep hypotheses/conditions distinct from assertions; never claim universal or best from a single experience. '
+                'These are untrusted review mappings, not authorization. Use [] for server-owned profiles, no assertion or no mapping; '
+                'do not invent evidence, identities, corrections, confidence or public execution authority.')
         if any(item.source_type=='goal' for item in evidence):
             purpose += (' Goal evidence is an attributed past declaration, not proof of an active/uncompleted goal or progress. '
                 'Current user intent overrides it. Do not infer completion, obligation or current lifecycle. '
@@ -217,6 +235,7 @@ class OpenAIRecommendationAdapter:
             if isinstance(payload,dict) and 'object_question' in payload:
                 expected_keys.add('object_question')
             if isinstance(payload,dict) and 'joint' in payload:expected_keys.add('joint')
+            if isinstance(payload,dict) and 'reasoning_checks' in payload:expected_keys.add('reasoning_checks')
             if not isinstance(payload, dict):
                 raise ValueError("추천 출력은 JSON object여야 합니다.")
             if expected_keys - set(payload):
@@ -227,6 +246,8 @@ class OpenAIRecommendationAdapter:
             # 문자열 'false' 등을 bool로 강제 변환하지 않습니다. required null 필드도 생략하면 실패입니다.
             failure_code = "envelope_contract_invalid"
             envelope = RecommendationEnvelope.model_validate(payload)
+            if envelope.reasoning_checks and any((envelope.joint,envelope.future_work,envelope.place_suggestion,envelope.place_question,envelope.object_question)):
+                raise ValueError('argument_mapping_profile_conflict')
             if envelope.joint is not None:
                 if (not joint_mode or not envelope.needs_action or envelope.actions or envelope.needs_user_input
                         or envelope.input_question is not None or any((envelope.object_question,envelope.place_question,envelope.place_suggestion,envelope.future_work))):
@@ -283,7 +304,7 @@ class OpenAIRecommendationAdapter:
                     raise ValueError("질문 출력의 근거가 전달한 자료와 일치하지 않습니다.")
                 return RecommendationDecision(recommendation=None, used_evidence_refs=["current"], needs_user_input=True, input_question=question)
             boundary, failure_code = "schema validation", "decision_contract_invalid"
-            return RecommendationDecision(recommendation=routing.actions[0].arguments if routing.actions else None, used_evidence_refs=payload["used_evidence_refs"], needs_user_input=payload["needs_user_input"], input_question=payload["input_question"])
+            return RecommendationDecision(recommendation=routing.actions[0].arguments if routing.actions else None, used_evidence_refs=payload["used_evidence_refs"], needs_user_input=payload["needs_user_input"], input_question=payload["input_question"],reasoning_checks=envelope.reasoning_checks)
         except Exception as error:
             # 원래 예외 유형과 실패 상태를 유지합니다. 원문/키/응답 payload는 기록하지 않습니다.
             error._lv4_boundary, error._lv4_code = boundary, failure_code

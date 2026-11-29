@@ -17,7 +17,7 @@ from agent.joint_judgment import JointPlan
 
 from .recommendation_context import RecommendationContext, related_relationship, relationship_choice, relationship_evidence_summary, selected_memories
 from .state_specialist import state_review_issues, fuse_state, with_fusion_summary, StateFusion
-from .schemas import AgentOpinion, ContractModel, OpinionEvidence, OpinionRisk, ShortText, SpecialistInput, SuggestedAction
+from .schemas import AgentOpinion, ContractModel, OpinionEvidence, OpinionRisk, ShortText, SpecialistInput, SuggestedAction, ReasoningCheck
 from .specialist import SpecialistAgent
 from .place_context import place_question, related_place, place_summary, current_preference_report
 from .behavior_adapter import behavior_fields, related_behavior
@@ -40,12 +40,16 @@ class RecommendationDecision(ContractModel):
     candidate_exclusions: tuple[ShortText,...] = Field(default=(),max_length=2)
     candidate_reviews: tuple[dict,...] = Field(default=(),max_length=2)
     semantic_candidates: tuple[SemanticCandidate, ...] = Field(default=(), max_length=2)
+    reasoning_checks: tuple[ReasoningCheck, ...] = Field(default=(), max_length=6)
 
     @model_validator(mode="after")
     def validate_refs(self) -> "RecommendationDecision":
         """같은 근거를 부풀려 중복 출력하지 않습니다."""
         if len(set(self.used_evidence_refs)) != len(self.used_evidence_refs):
             raise ValueError("근거 참조는 중복될 수 없습니다.")
+        if self.reasoning_checks and (self.recommendation is None or self.needs_user_input or
+                any((self.joint,self.future_work,self.place_suggestion,self.place_question,self.object_question,self.semantic_profile))):
+            raise ValueError('Argument mappings are limited to ordinary recommendation review')
         if self.joint is not None and (self.needs_user_input or self.input_question is not None or any((self.place_question,self.object_question,self.place_suggestion,self.future_work,self.semantic_profile))):
             raise ValueError('joint_decision_invalid')
         if self.needs_user_input and (self.recommendation is not None or (self.input_question is None and self.place_question is None and self.object_question is None)):
@@ -600,6 +604,10 @@ class RecommendationSpecialist(SpecialistAgent):
         return AgentOpinion(
             agent_name="recommendation", conclusion=recommendation.primary_action, confidence=recommendation.confidence,
             rationale_for_review=recommendation.rationale,
+            reasoning_checks=tuple(check.model_copy(update={'candidate_index':ordered.index(candidates[check.candidate_index])})
+                if check.location=='candidate' and check.candidate_index<len(candidates) and candidates[check.candidate_index] in ordered else check
+                for check in decision.reasoning_checks
+                if check.location!='candidate' or check.candidate_index>=len(candidates) or candidates[check.candidate_index] in ordered),
             candidate_contract=candidate_contract(decision,used,request.current_utterance),
             evidence=used, risks=risks, suggested_actions=[SuggestedAction(type="recommendation", intent="suggest_recommendation", mode="suggest", summary=choice) for choice in choices],
         )

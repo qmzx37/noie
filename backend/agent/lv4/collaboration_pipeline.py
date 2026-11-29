@@ -11,11 +11,11 @@ from .specialist import SpecialistAgent
 from .failure_diagnostics import diagnose
 
 
-def _review_constraints(context: RecommendationContext, recommendation: AgentOpinion) -> CriticConstraints:
+def _review_constraints(context: RecommendationContext, recommendation: AgentOpinion, selected=None) -> CriticConstraints:
     """새 관련성 판단 없이 Phase 3가 선택한 최소 근거를 기존 typed 제약으로 투영합니다."""
     if recommendation.result_status == "NO_RECOMMENDATION":
         return CriticConstraints()
-    selected = prepare_evidence(context)
+    selected = prepare_evidence(context) if selected is None else selected
     refs = {item.evidence_ref for item in selected}
     return CriticConstraints(
         memories=[MemoryContext(content=item.summary, relevance=item.relevance, observed_at=item.observed_at) for item in selected if item.source_type == "memory"],
@@ -60,9 +60,12 @@ class Lv4CollaborationPipeline:
                         memories=constraints.memories, schedules=constraints.schedules, relationships=constraints.relationships, places=root.places, objects=root.objects,goals=constraints.goals)
                     context = recommendation_context
                 elif stage == "critic":
+                    from .critic_arguments import fact_catalog
+                    selected=prepare_evidence(recommendation_context) if opinions['recommendation_opinion'].reasoning_checks else None
                     context = CriticContext(current_utterance=root.current_utterance, reference_time=root.reference_time,
                         state_opinion=opinions["state_opinion"], recommendation_opinion=opinions["recommendation_opinion"],
-                        relevant_constraints=_review_constraints(recommendation_context, opinions["recommendation_opinion"]))
+                        relevant_constraints=_review_constraints(recommendation_context, opinions["recommendation_opinion"], selected),
+                        semantic_facts=fact_catalog(recommendation_context,selected) if selected is not None else ())
                 else:
                     context = ArbitratorContext(current_utterance=root.current_utterance, reference_time=root.reference_time,
                         state_opinion=opinions["state_opinion"], recommendation_opinion=opinions["recommendation_opinion"], critic_opinion=opinions["critic_opinion"])

@@ -3,8 +3,9 @@ import hashlib
 import json
 
 from .schemas import ClaimIssue,ClaimReview,OpinionEvidence,OpinionRisk
+from .critic_arguments import CODES as ARGUMENT_CODES, review_arguments
 
-ISOLATED_CODES={'unverified_outcome_guarantee','unverified_completion','missing_comparison_constraint','duplicate_alternative','unverifiable_candidate'}
+ISOLATED_CODES={'unverified_outcome_guarantee','unverified_completion','missing_comparison_constraint','duplicate_alternative','unverifiable_candidate'} | (ARGUMENT_CODES-{'unbound_argument'})
 
 def fingerprint(recommendation,question):
     value=dict(question=question,recommendation=recommendation.model_dump(mode='json'))
@@ -88,6 +89,14 @@ def review_claims(request,checker,baseline):
         risks=[r for r in result.risks if r.code not in {'generic_choice_advice','generic_primary_choice'}]
         rows.append(ClaimReview(input_sha256=stamp,location='rationale',reviewed_text=rationale,
             issues=tuple(issue(r,('current',),'rationale') for r in risks[:8])))
+    arguments=review_arguments(request)
+    for key,issues in arguments.items():
+        if issues and key[0]=='rationale' and not rationale:
+            for index in range(len(rec.suggested_actions)):
+                arguments.setdefault(('candidate',index),[]).extend(issues)
+            break
+    rows=[row.model_copy(update={'issues':tuple([*row.issues,*arguments.get((row.location,row.candidate_index),[])][:8])}) for row in rows]
+    added.extend(OpinionRisk(code=i.code,summary=i.summary) for issues in arguments.values() for i in issues)
     risks=list({r.code:r for r in [*baseline.risks,*added]}.values())
     if len(risks)>8:risks=risks[:7]+[OpinionRisk(code='additional_concerns',summary='추가 검토 항목은 claim_reviews에서 확인하세요.')]
     evidence=list(baseline.evidence)

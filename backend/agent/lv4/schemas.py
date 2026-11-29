@@ -75,6 +75,44 @@ class ClaimIssue(ContractModel):
     evidence_refs: tuple[ShortText, ...] = Field(default=(), max_length=16)
     disposition: Literal['revise_expression','verify_evidence','ask_user','remove_claim','reconsider','reject']
     direction: ShortText
+    claim_text: ShortText | None = None
+    required_condition: ShortText | None = None
+    impact: Literal['assertion','candidate','comparison'] = 'candidate'
+
+
+class SemanticFact(ContractModel):
+    """서버가 선택한 typed 보고의 최소 투영입니다. 객관적 사실 인증이 아닙니다."""
+    key: ShortText
+    source_ref: ShortText
+    subject_ref: ShortText
+    predicate: Name
+    value: ShortText
+    time_scope: Literal['current','past','unknown']
+    basis: Literal['reported','conditional','proposed','unknown'] = 'reported'
+    relation: Literal['observation','necessary','sequence','interpretation'] = 'observation'
+
+
+class ReasoningCheck(ContractModel):
+    """모델이 주장하는 논증 대응입니다. 문장 의미·인과관계의 검증 권한이 아닙니다."""
+    location: Literal['candidate','rationale']
+    candidate_index: Annotated[int, Field(strict=True, ge=0, le=1)] | None = None
+    text: ShortText
+    premise_keys: tuple[ShortText, ...] = Field(min_length=1, max_length=6)
+    subject_ref: ShortText
+    predicate: Name
+    value: ShortText
+    time_scope: Literal['current','past','unknown']
+    basis: Literal['reported','objective','hypothesis','conditional']
+    quantifier: Literal['instance','universal'] = 'instance'
+    derivation: Literal['direct','causal','sufficiency','exclusion'] = 'direct'
+
+    @model_validator(mode='after')
+    def target(self):
+        if (self.location=='candidate') != (self.candidate_index is not None):
+            raise ValueError('Reasoning target kind/index mismatch')
+        if len(set(self.premise_keys)) != len(self.premise_keys):
+            raise ValueError('Duplicate premise keys')
+        return self
 
 
 class ClaimReview(ContractModel):
@@ -105,6 +143,7 @@ class AgentOpinion(ContractModel):
     rationale_for_review: Annotated[str, StringConstraints(strict=True,min_length=1,max_length=600)] | None = None
     claim_reviews: tuple[ClaimReview, ...] = Field(default=(), max_length=5)
     candidate_contract: Literal['bounded_behavior','joint','future_work','place_suggestion','relationship_semantic'] | None = None
+    reasoning_checks: tuple[ReasoningCheck, ...] = Field(default=(), max_length=6)
 
     @model_validator(mode="after")
     def validate_status(self) -> "AgentOpinion":
@@ -121,4 +160,6 @@ class AgentOpinion(ContractModel):
             raise ValueError('Only Recommendation supplies an untrusted review rationale')
         if self.candidate_contract is not None and self.agent_name != 'recommendation':
             raise ValueError('A presentation contract is not a Critic or execution permission')
+        if self.reasoning_checks and self.agent_name != 'recommendation':
+            raise ValueError('Only Recommendation supplies untrusted argument mappings')
         return self
