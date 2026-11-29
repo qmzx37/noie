@@ -1,0 +1,88 @@
+{
+  "installedAt": 88.39999997615814,
+  "readyState": "loading",
+  "mutationCount": 28,
+  "exposures": [],
+  "firstTexts": [
+    {
+      "at": 196.19999998807907,
+      "kind": "added",
+      "text": "계정 삭제"
+    },
+    {
+      "at": 196.39999997615814,
+      "kind": "added",
+      "text": "로그아웃"
+    },
+    {
+      "at": 196.39999997615814,
+      "kind": "added",
+      "text": "noie"
+    },
+    {
+      "at": 196.39999997615814,
+      "kind": "added",
+      "text": "+ 새 채팅"
+    },
+    {
+      "at": 196.39999997615814,
+      "kind": "added",
+      "text": "꿈의 조각"
+    },
+    {
+      "at": 196.39999997615814,
+      "kind": "added",
+      "text": "감정 창고"
+    },
+    {
+      "at": 196.39999997615814,
+      "kind": "added",
+      "text": "하루의 흔적"
+    },
+    {
+      "at": 196.39999997615814,
+      "kind": "added",
+      "text": "프로젝트"
+    },
+    {
+      "at": 196.39999997615814,
+      "kind": "added",
+      "text": "+ 새 프로젝트"
+    },
+    {
+      "at": 196.39999997615814,
+      "kind": "added",
+      "text": "채팅 목록"
+    },
+    {
+      "at": 196.39999997615814,
+      "kind": "added",
+      "text": "새 채팅"
+    },
+    {
+      "at": 196.39999997615814,
+      "kind": "added",
+      "text": "21:12"
+    }
+  ],
+  "responses": [
+    {
+      "at": 595.1999999880791,
+      "status": 200
+    },
+    {
+      "at": 784.2999999821186,
+      "status": 200
+    }
+  ],
+  "storage": [
+    {
+      "at": 207.19999998807907,
+      "operation": "setItem",
+      "valueChanged": false,
+      "value": "[{\"id\":\"place-web\",\"title\":\"Profile 재판단 검증\",\"messages\":[{\"id\":\"user-1795954345017-9pcotw41p5g\",\"role\":\"user\",\"text\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"createdAt\":\"2026-11-29T12:12:25.017Z\"},{\"id\":\"assistant-1795954345017-2r1gc4h9qgm\",\"role\":\"assistant\",\"text\":\"과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"reply\":\"과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"be6adbf9-5199-4d46-b071-ce69ec6b4c86\",\"messageId\":\"314bec67-7dc1-442c-8f08-68f4a3f63136\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"normalizedText\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T12:12:25.017Z\"},{\"id\":\"user-1795954348140-w5d6d89u7g\",\"role\":\"user\",\"text\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"createdAt\":\"2026-11-29T12:12:28.140Z\"},{\"id\":\"assistant-1795954348140-ftte4he4t1\",\"role\":\"assistant\",\"text\":\"과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"reply\":\"과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"be6adbf9-5199-4d46-b071-ce69ec6b4c86\",\"messageId\":\"bd591618-5b5d-4124-b062-861d268e0c9c\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"normalizedText\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T12:12:28.140Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T12:12:29.818Z\",\"backendConversationId\":\"be6adbf9-5199-4d46-b071-ce69ec6b4c86\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+    }
+  ],
+  "blockedSockets": [],
+  "initialSessions": "[{\"id\":\"place-web\",\"title\":\"Profile 재판단 검증\",\"messages\":[{\"id\":\"user-1795954345017-9pcotw41p5g\",\"role\":\"user\",\"text\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"createdAt\":\"2026-11-29T12:12:25.017Z\"},{\"id\":\"assistant-1795954345017-2r1gc4h9qgm\",\"role\":\"assistant\",\"text\":\"과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"reply\":\"과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"be6adbf9-5199-4d46-b071-ce69ec6b4c86\",\"messageId\":\"314bec67-7dc1-442c-8f08-68f4a3f63136\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"normalizedText\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T12:12:25.017Z\"},{\"id\":\"user-1795954348140-w5d6d89u7g\",\"role\":\"user\",\"text\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"createdAt\":\"2026-11-29T12:12:28.140Z\"},{\"id\":\"assistant-1795954348140-ftte4he4t1\",\"role\":\"assistant\",\"text\":\"과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"reply\":\"과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"be6adbf9-5199-4d46-b071-ce69ec6b4c86\",\"messageId\":\"bd591618-5b5d-4124-b062-861d268e0c9c\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"normalizedText\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T12:12:28.140Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T12:12:29.818Z\",\"backendConversationId\":\"be6adbf9-5199-4d46-b071-ce69ec6b4c86\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+}

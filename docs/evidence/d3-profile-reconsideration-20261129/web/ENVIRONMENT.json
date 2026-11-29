@@ -1,0 +1,9 @@
+{
+  "web": "http://127.0.0.1:54993",
+  "proxy": "http://127.0.0.1:54994",
+  "broker": "http://127.0.0.1:54995",
+  "source": "C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\mobile",
+  "synthetic_auth": true,
+  "actual_model": "NOT_RUN",
+  "native": "NOT_RUN"
+}

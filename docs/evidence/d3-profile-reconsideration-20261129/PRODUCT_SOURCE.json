@@ -1,0 +1,92 @@
+{
+  "product": "1d972404c0495fabcc5cb9d1a269ac3c808c0ecd",
+  "validated_tree": "7586b777bc9e3ba947d58cbc747da5937e1d7e60",
+  "source": {
+    "base": "ae8c14ec9c4f0fc9055b204d035667a3df6812b6",
+    "original_product_manifest_match": true,
+    "files": [
+      {
+        "path": "backend/agent/joint_judgment.py",
+        "sha256": "0863b3101d87b267e01a0c7bb78c904bdc1ec6035e304023f095034ace650a23",
+        "canonical_sha256": "05720b213adcf7853c6cfc60e0362449d1ae679c9392246f3efac6761ef8c780"
+      },
+      {
+        "path": "backend/agent/lv4/collaboration_context.py",
+        "sha256": "6e249a1e4b5d47bd6c12154f3240a15788036edda6937bf5dc49f34ba0ea4831",
+        "canonical_sha256": "5833cb674fe46b6c69711893664ddac343043e14a9e552103888df46c10a6eff"
+      },
+      {
+        "path": "backend/agent/lv4/collaboration_pipeline.py",
+        "sha256": "dcc6cc7c3a04d4142934a4d4e227b01765e5bb7222e8072c6fc663497ef3ea81",
+        "canonical_sha256": "e3b2f217e754b40463a2ece21629cb629f63ec2155cf98c506995089a712ce7b"
+      },
+      {
+        "path": "backend/agent/lv4/recommendation_adapter.py",
+        "sha256": "31a204783ac7e0484d2da39779bfbbd8672ad97000f7dd8f0e1bb9d516f89abd",
+        "canonical_sha256": "05989cd65e91c334ad1a21064e3191cbab9e429864f9fca86415720d90849f02"
+      },
+      {
+        "path": "backend/agent/lv4/reconsideration.py",
+        "sha256": "7ed272005eec5b06b95689280c04e12ff20881135ace321fa7fee86f44c22a34",
+        "canonical_sha256": "7ed272005eec5b06b95689280c04e12ff20881135ace321fa7fee86f44c22a34"
+      },
+      {
+        "path": "backend/agent/lv4/profile_reconsideration.py",
+        "sha256": "d836d83e312ed908314bf231153d494b25113c6657da1e628f5acf96e915633b",
+        "canonical_sha256": "d836d83e312ed908314bf231153d494b25113c6657da1e628f5acf96e915633b"
+      },
+      {
+        "path": "backend/lv4_production_service.py",
+        "sha256": "da47feecfbef564c92fdbfad9f90de1406da000cf6a80d6e8d8351002e678ae2",
+        "canonical_sha256": "37efc175da5ac00fc4a8249c24ad37098347768e3b037ec3eaec7b972748b05a"
+      },
+      {
+        "path": "backend/resource_budget.py",
+        "sha256": "5380031ef9e118641e09228895ec280d9c9740c4d39b72064cfea139c776b078",
+        "canonical_sha256": "ddd288d2ecae63cacf990bd0b4d07b364b11a203ca3966a47d68af40796b7eea"
+      },
+      {
+        "path": "backend/evals/d3_profile_reconsideration_tests.py",
+        "sha256": "421e3d6540246090e15cfe62742c42ac28c1d411060bcd23807a8baff2063254",
+        "canonical_sha256": "421e3d6540246090e15cfe62742c42ac28c1d411060bcd23807a8baff2063254"
+      },
+      {
+        "path": "backend/evals/d3_place_profile_tests.py",
+        "sha256": "0c311da184eb6e6662e1845251593d9ffc9ff726499d1ad2b315ad2e325dfae6",
+        "canonical_sha256": "0c311da184eb6e6662e1845251593d9ffc9ff726499d1ad2b315ad2e325dfae6"
+      }
+    ],
+    "protected_equal": [
+      "backend/agent/action_service.py",
+      "backend/agent/chat_recommendation_binding.py",
+      "backend/agent/suggest_recommendation_executor.py",
+      "backend/chat_persistence_service.py",
+      "backend/chat_recovery_service.py",
+      "backend/chat_agent_integration_service.py",
+      "backend/agent/lv4/read_providers.py",
+      "backend/agent/lv4/critic_specialist.py",
+      "backend/agent/lv4/arbitrator_specialist.py",
+      "backend/agent/lv4/state_specialist.py",
+      "backend/agent/lv4/recommendation_specialist.py",
+      "backend/evals/run_collaboration_pipeline_tests.py"
+    ],
+    "mobile_equal": 97,
+    "assets": [
+      {
+        "path": "asset-manifest.json",
+        "sha256": "0deac1755136ca2b91713c05c083af6fb14b8354f631669a8b9462bb0c391e93"
+      },
+      {
+        "path": "index.html",
+        "sha256": "b23a1d5cb4b0bbeaede558ad3a36e4a9415593a3573bbbf668f29a6ab4a82b4b"
+      },
+      {
+        "path": "static\\js\\bundle.js",
+        "sha256": "67fe5674d27b1913676b24d4d3d520b1274a17c5057de545f09a6d935c901bbd"
+      }
+    ],
+    "AST": "PASS",
+    "diff_check": "PASS"
+  },
+  "blob_match": true
+}

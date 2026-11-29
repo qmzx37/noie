@@ -1,0 +1,39 @@
+{
+  "version": "158.0.8127.38",
+  "headless": true,
+  "results": [
+    {
+      "id": "PRWEB01-normal",
+      "status": "PASS",
+      "reply": "과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+      "recommendation_delta": 1,
+      "auto_chat": 0,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    },
+    {
+      "id": "PRWEB02-reconsidered",
+      "status": "PASS",
+      "reply": "과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+      "recommendation_delta": 1,
+      "auto_chat": 0,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    },
+    {
+      "id": "PRWEB03-held",
+      "status": "PASS",
+      "reply": "기존 행동 후보를 지지할 근거를 확인해볼까요?",
+      "recommendation_delta": 0,
+      "auto_chat": 0,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    }
+  ],
+  "page_errors": [],
+  "actual_model": "NOT_RUN",
+  "native": "NOT_RUN"
+}

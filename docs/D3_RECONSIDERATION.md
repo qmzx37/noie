@@ -91,3 +91,12 @@ concurrency HOLD, Safe Mode adoption HOLD, Behavior HOLD, revoked shared-respons
 partial reuse HOLD and Release BLOCKED. Real-model endpoint/context, actual
 PostgreSQL migrations/concurrency and iPhone retain final-integration status.
 No production DB/API, migration, paid call, model download, push, merge or deploy.
+
+## Specialized Profile Follow-Up
+
+The historical scope above is preserved. The subsequent bounded specialized
+profile implementation and its separate acceptance limits are recorded in
+[D3_PROFILE_RECONSIDERATION.md](D3_PROFILE_RECONSIDERATION.md).
+Product `1d972404c0495fabcc5cb9d1a269ac3c808c0ecd` extends eligible whole-set
+compiler failures without reopening shared-response partial reuse or general
+compound planning. D-3 remains PARTIAL.

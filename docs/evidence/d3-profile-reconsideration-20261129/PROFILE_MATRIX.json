@@ -1,0 +1,524 @@
+{
+  "product": "1d972404c0495fabcc5cb9d1a269ac3c808c0ecd",
+  "test_followup": "7586b777bc9e3ba947d58cbc747da5937e1d7e60",
+  "baseline_product": "9efb7ccb2f2e0f8c75a0fb433c21965fe871974d",
+  "base_handoff": "ae8c14ec9c4f0fc9055b204d035667a3df6812b6",
+  "PR_contracts": [
+    {
+      "id": "PR01",
+      "before": "PASS",
+      "after": "PASS",
+      "scope": "Valid joint Profile; normal one-call publication.",
+      "evidence": [
+        "EVIDENCE.json:runs/before",
+        "EVIDENCE.json:runs/verified"
+      ]
+    },
+    {
+      "id": "PR02",
+      "before": "PASS",
+      "after": "PASS",
+      "scope": "Independent supported choice prevents repair.",
+      "evidence": [
+        "EVIDENCE.json:runs/before",
+        "EVIDENCE.json:runs/verified"
+      ]
+    },
+    {
+      "id": "PR03",
+      "before": "FAIL",
+      "after": "PASS",
+      "scope": "All joint choices invalid; source-bound whole candidate repair.",
+      "evidence": [
+        "EVIDENCE.json:runs/before",
+        "EVIDENCE.json:runs/verified"
+      ]
+    },
+    {
+      "id": "PR04",
+      "before": "FAIL",
+      "after": "PASS",
+      "scope": "Unchanged State once; fresh Critic and Arbitrator twice.",
+      "evidence": [
+        "EVIDENCE.json:runs/before",
+        "EVIDENCE.json:runs/verified"
+      ]
+    },
+    {
+      "id": "PR05",
+      "before": "FAIL",
+      "after": "PASS",
+      "scope": "Changed Memory revision blocks second transmission with403.",
+      "evidence": [
+        "EVIDENCE.json:runs/before",
+        "EVIDENCE.json:runs/verified"
+      ]
+    },
+    {
+      "id": "PR06",
+      "before": "FAIL",
+      "after": "PASS",
+      "scope": "Still-invalid repaired candidate publishes no recommendation/action.",
+      "evidence": [
+        "EVIDENCE.json:runs/before",
+        "EVIDENCE.json:runs/verified"
+      ]
+    },
+    {
+      "id": "PR07",
+      "before": "FAIL",
+      "after": "PASS",
+      "scope": "Reject invented execution_authority field; no permission transfer.",
+      "evidence": [
+        "EVIDENCE.json:runs/before",
+        "EVIDENCE.json:runs/verified"
+      ]
+    },
+    {
+      "id": "PR08",
+      "before": "FAIL",
+      "after": "PASS",
+      "scope": "Two invalid choices in one existing joint envelope; one extra generation.",
+      "evidence": [
+        "EVIDENCE.json:runs/before",
+        "EVIDENCE.json:runs/verified"
+      ]
+    },
+    {
+      "id": "PR09",
+      "before": "PASS",
+      "after": "PASS",
+      "scope": "Preserve independent valid choice by skipping unnecessary repair.",
+      "evidence": [
+        "EVIDENCE.json:runs/before",
+        "EVIDENCE.json:runs/verified"
+      ]
+    },
+    {
+      "id": "PR10",
+      "before": "FAIL",
+      "after": "PASS",
+      "scope": "Same-key sealed replay; no generation or DB fingerprint change.",
+      "evidence": [
+        "EVIDENCE.json:runs/before",
+        "EVIDENCE.json:runs/verified"
+      ]
+    }
+  ],
+  "applicability": {
+    "PR07": "Forged authority and profile switch refused; Receipt code unchanged. No new cross-profile execution API.",
+    "PR08": "Mixed Place/Object joint tested as PRMIX. Multiple top-level envelopes are invalid (PRMULTI). PRBUDGET is unit coverage, not parallel DB concurrency.",
+    "PR09_forced_failed_repair_with_valid_result": "NOT_APPLICABLE: sufficient independent result must stop generation under PR02. No shared-response partial merge implemented.",
+    "future-work-v1": "Normal/no-unnecessary-retry control only; no fabricated repairable compiler error.",
+    "relationship-semantic-v1": "Normal/no-unnecessary-retry controls; unsupported private rationale excluded from published/stored rationale."
+  },
+  "supplementary_runs": [
+    {
+      "run": "defenses/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PRCRITIC",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRARBITRATOR",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRSWITCH",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRFAIL",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRREPEAT",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRLOSS",
+          "status": "PASS",
+          "error": null
+        }
+      ]
+    },
+    {
+      "run": "profiles/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PQ00",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PQ01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PFUTURE",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRBUDGET",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRSNAPSHOT",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRPAIRED",
+          "status": "PASS",
+          "error": null
+        }
+      ]
+    },
+    {
+      "run": "profile-controls/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PRREL",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRGUARD",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 239, in <lambda>\n    PRGUARD=lambda c: blocked(c, fault='guard', expected=503),\n                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 142, in blocked\n    value, calls, stages = send(c, memory, mode, fault=fault, expected=expected)\n                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 87, in send\n    value = h['h']['structured'](c, q or question, writer, body=body,\n        memories=[memory] if memory is not None else [], expected=expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_long_term_tests.py\", line 163, in structured\n    with patch.object(adapter,'budgeted_client',side_effect=client):return h['say'](c,text,**kwargs)\n                                                                           ~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_judgment_tests.py\", line 73, in say\n    response=c.request('/chat',body or dict(text=text,conversation_id=str(c.cid),request_id=str(uuid4())),expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 200 != 503 : {\"reply\":\"기존 행동 후보를 지지할 근거를 확인해볼까요?\",\"state_summary\":\"Synthetic state\",\"analysis\":{\"input\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"source\":\"rule_based\",\"checkpoint_draft\":null,\"conversation_id\":\"524a659d-d083-480e-8d64-adfd38183991\",\"user_message_id\":\"3cf81004-4503-418c-aef9-766bfa37d240\",\"request_id\":\"5e9ac8e0-f0a9-4261-a00b-d041207d110e\"}\n"
+        },
+        {
+          "id": "PRBUDGET",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRPAIRED",
+          "status": "PASS",
+          "error": null
+        }
+      ]
+    },
+    {
+      "run": "review-guard/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PRCRITIC",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 238, in <lambda>\n    PRCRITIC=lambda c: blocked(c, 'repair', fault='critic'), PRARBITRATOR=lambda c: blocked(c, 'repair', fault='arbitrator'),\n                       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 142, in blocked\n    value, calls, stages = send(c, memory, mode, fault=fault, expected=expected)\n                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 87, in send\n    value = h['h']['structured'](c, q or question, writer, body=body,\n        memories=[memory] if memory is not None else [], expected=expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_long_term_tests.py\", line 163, in structured\n    with patch.object(adapter,'budgeted_client',side_effect=client):return h['say'](c,text,**kwargs)\n                                                                           ~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_judgment_tests.py\", line 73, in say\n    response=c.request('/chat',body or dict(text=text,conversation_id=str(c.cid),request_id=str(uuid4())),expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 403 != 200 : {\"detail\":\"채팅 처리 권한을 확인할 수 없습니다.\"}\n"
+        },
+        {
+          "id": "PRARBITRATOR",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRGUARD",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 239, in <lambda>\n    PRGUARD=lambda c: blocked(c, 'repair', fault='guard', expected=503),\n                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 142, in blocked\n    value, calls, stages = send(c, memory, mode, fault=fault, expected=expected)\n                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 87, in send\n    value = h['h']['structured'](c, q or question, writer, body=body,\n        memories=[memory] if memory is not None else [], expected=expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_long_term_tests.py\", line 163, in structured\n    with patch.object(adapter,'budgeted_client',side_effect=client):return h['say'](c,text,**kwargs)\n                                                                           ~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_judgment_tests.py\", line 73, in say\n    response=c.request('/chat',body or dict(text=text,conversation_id=str(c.cid),request_id=str(uuid4())),expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 200 != 503 : {\"reply\":\"추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\",\"state_summary\":\"Synthetic state\",\"analysis\":{\"input\":\"개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"source\":\"rule_based\",\"checkpoint_draft\":null,\"conversation_id\":\"97340649-2cb0-439b-b49d-c1be2f100193\",\"user_message_id\":\"2b132c65-c6ff-4d77-ac3a-1e477c5a129f\",\"request_id\":\"49acc94d-33ab-4cad-b767-7817bd32ea31\"}\n"
+        }
+      ]
+    },
+    {
+      "run": "review-guard-contract/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PRCRITIC",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRARBITRATOR",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRGUARD",
+          "status": "PASS",
+          "error": null
+        }
+      ]
+    },
+    {
+      "run": "multiple-envelope/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PRMULTI",
+          "status": "PASS",
+          "error": null
+        }
+      ]
+    },
+    {
+      "run": "place-before/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PPL01",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-profile-baseline-20261129-1\\backend\\evals\\place_suggestion_tests.py\", line 590, in run\n    try:c.setUp();cases[key](c)\n                  ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_place_profile_tests.py\", line 52, in flow\n    c.assertEqual(len(calls), 2)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 1 != 2\n"
+        },
+        {
+          "id": "PPL02",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-profile-baseline-20261129-1\\backend\\evals\\place_suggestion_tests.py\", line 590, in run\n    try:c.setUp();cases[key](c)\n                  ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_place_profile_tests.py\", line 66, in <lambda>\n    return dict(PPL01=flow, PPL02=lambda c:flow(c,'suggestion'),\n                                           ~~~~^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_place_profile_tests.py\", line 52, in flow\n    c.assertEqual(len(calls), 2)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 1 != 2\n"
+        },
+        {
+          "id": "PPL03",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-profile-baseline-20261129-1\\backend\\evals\\place_suggestion_tests.py\", line 590, in run\n    try:c.setUp();cases[key](c)\n                  ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_place_profile_tests.py\", line 67, in <lambda>\n    PPL03=lambda c:flow(c,'question'), PRMIX=lambda c:flow(c,'mixed'))\n                   ~~~~^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_place_profile_tests.py\", line 52, in flow\n    c.assertEqual(len(calls), 2)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 1 != 2\n"
+        },
+        {
+          "id": "PRMIX",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-profile-baseline-20261129-1\\backend\\evals\\place_suggestion_tests.py\", line 590, in run\n    try:c.setUp();cases[key](c)\n                  ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_place_profile_tests.py\", line 67, in <lambda>\n    PPL03=lambda c:flow(c,'question'), PRMIX=lambda c:flow(c,'mixed'))\n                                                      ~~~~^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_place_profile_tests.py\", line 52, in flow\n    c.assertEqual(len(calls), 2)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 1 != 2\n"
+        }
+      ]
+    },
+    {
+      "run": "question-before/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PQ01",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-profile-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 178, in object_question\n    c.assertEqual(len(calls), 1 if normal else 2)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 1 != 2\n"
+        }
+      ]
+    },
+    {
+      "run": "place-verified/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PPL01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PPL02",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PPL03",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRMIX",
+          "status": "PASS",
+          "error": null
+        }
+      ]
+    },
+    {
+      "run": "ordinary-impact/EVIDENCE.json",
+      "results": [
+        {
+          "id": "OR01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "OR04",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "OR05",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "OR09",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "OR10",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "OR11",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "OR12",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "OR13",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "ORRACE",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "ORSNAPSHOTCHANGE",
+          "status": "PASS",
+          "error": null
+        }
+      ]
+    },
+    {
+      "run": "pipeline-impact/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PRPIPE",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 213, in pipeline_regression\n    c.assertTrue(result.wasSuccessful(), result.errors+result.failures)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 762, in assertTrue\n    raise self.failureException(msg)\nAssertionError: False is not true : [(<run_collaboration_pipeline_tests.CollaborationTests testMethod=test_action_limits>, 'Traceback (most recent call last):\\n  File \"C:\\\\Users\\\\qmzx3\\\\noie-worktrees\\\\d3-resumed-20261129\\\\backend\\\\evals\\\\run_collaboration_pipeline_tests.py\", line 176, in test_action_limits\\n    self.assertEqual(len(result.recommendation_opinion.suggested_actions), 2)\\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: 1 != 2\\n')]\n"
+        }
+      ]
+    },
+    {
+      "run": "pipeline-baseline/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PRPIPE",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-profile-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 213, in pipeline_regression\n    c.assertTrue(result.wasSuccessful(), result.errors+result.failures)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 762, in assertTrue\n    raise self.failureException(msg)\nAssertionError: False is not true : [(<run_collaboration_pipeline_tests.CollaborationTests testMethod=test_action_limits>, 'Traceback (most recent call last):\\n  File \"C:\\\\Users\\\\qmzx3\\\\AppData\\\\Local\\\\Temp\\\\noie-d3-profile-baseline-20261129-1\\\\backend\\\\evals\\\\run_collaboration_pipeline_tests.py\", line 176, in test_action_limits\\n    self.assertEqual(len(result.recommendation_opinion.suggested_actions), 2)\\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: 1 != 2\\n')]\n"
+        }
+      ]
+    },
+    {
+      "run": "paired-before/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PRPAIRED",
+          "status": "PASS",
+          "error": null
+        }
+      ]
+    },
+    {
+      "run": "final-policy/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PR03",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PR04",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PR05",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PQ01",
+          "status": "PASS",
+          "error": null
+        },
+        {
+          "id": "PRPAIRED",
+          "status": "PASS",
+          "error": null
+        }
+      ]
+    },
+    {
+      "run": "relationship-before/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PRRELREPAIR",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_profile_reconsideration_tests.py\", line 224, in relationship_repair\n    c.assertEqual(len(calls),2)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 1 != 2\n"
+        }
+      ]
+    },
+    {
+      "run": "relationship-valid/EVIDENCE.json",
+      "results": [
+        {
+          "id": "PRRELVALID",
+          "status": "PASS",
+          "error": null
+        }
+      ]
+    }
+  ],
+  "web": {
+    "version": "158.0.8127.38",
+    "headless": true,
+    "results": [
+      {
+        "id": "PRWEB01-normal",
+        "status": "PASS",
+        "reply": "과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+        "recommendation_delta": 1,
+        "auto_chat": 0,
+        "daily_delta": 0,
+        "goal_progress_delta": 0,
+        "storage_preserved": true
+      },
+      {
+        "id": "PRWEB02-reconsidered",
+        "status": "PASS",
+        "reply": "과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+        "recommendation_delta": 1,
+        "auto_chat": 0,
+        "daily_delta": 0,
+        "goal_progress_delta": 0,
+        "storage_preserved": true
+      },
+      {
+        "id": "PRWEB03-held",
+        "status": "PASS",
+        "reply": "기존 행동 후보를 지지할 근거를 확인해볼까요?",
+        "recommendation_delta": 0,
+        "auto_chat": 0,
+        "daily_delta": 0,
+        "goal_progress_delta": 0,
+        "storage_preserved": true
+      }
+    ],
+    "page_errors": [],
+    "actual_model": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "counts": "Runs overlap; do not sum as unique intelligence cases.",
+  "unchanged_legacy_failure": {
+    "test": "CollaborationTests.test_action_limits",
+    "final": "34 PASS / 1 FAIL",
+    "baseline": "34 PASS / 1 FAIL",
+    "expected_actions": 2,
+    "observed_actions": 1,
+    "status": "FAIL/HOLD, pre-existing discrepancy; assertion and filter unchanged"
+  },
+  "diagnostics": {
+    "profile-controls/review-guard": "Earlier supplementary runner setup/status expectation FAIL preserved; final valid-second-candidate refusals checked separately.",
+    "relationship-before": "Probe expected2 calls but valid draft required1. Preserved probe FAIL, not product failure or fix.",
+    "relationship-valid": "Separate PRRELVALID PASS requires1 call and absent unsupported claim in reply/stored rationale."
+  },
+  "remaining": {
+    "D3": "PARTIAL",
+    "actual_model": "NOT_RUN",
+    "native": "NOT_RUN",
+    "PostgreSQL": "NOT_RUN; independent concurrency HOLD",
+    "safe_shared_response_partial_reuse": "HOLD",
+    "fresh_source_replanning": "Not implemented on source snapshot invalidation",
+    "general_compound_planning": "Outside this bounded implementation",
+    "legacy_unit_discrepancy": "HOLD",
+    "Object_compatibility": "HOLD",
+    "Safe_Mode_adoption": "HOLD",
+    "Behavior": "HOLD",
+    "Release": "BLOCKED"
+  }
+}

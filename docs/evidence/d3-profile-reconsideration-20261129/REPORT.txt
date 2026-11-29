@@ -1,0 +1,140 @@
+NOIE D-3: Specialized Profile Reconsideration
+Date: 2026-11-29 (Asia/Seoul)
+
+VERDICT
+Bounded, source-bound specialized repair paths verified in RAM/ASGI and Chrome.
+D-3 overall PARTIAL. Actual model / PostgreSQL / iPhone NOT_RUN.
+No new Profile, execution permission, API, table, migration or mobile UI.
+
+BASE AND SOURCE
+Worktree: C:\Users\qmzx3\noie-worktrees\d3-resumed-20261129
+Branch: dev/noie-d3-resumed-20261129
+Original product: 9efb7ccb2f2e0f8c75a0fb433c21965fe871974d
+Original handoff: ae8c14ec9c4f0fc9055b204d035667a3df6812b6
+Product: 1d972404c0495fabcc5cb9d1a269ac3c808c0ecd
+Additional test only: 7586b777bc9e3ba947d58cbc747da5937e1d7e60
+The document commit containing this report is a descendant of the test commit;
+use git log for its immutable hash (not a circular self-reference in this file).
+Start state clean. Prior product manifest matches. Final product/eval blobs match
+the validated tree; runtime is unchanged by the test-only follow-up.
+Original source worktrees and previous evidence retained. SOURCE-verified.json
+and PRODUCT_SOURCE.json contain protected source, mobile and Web asset hashes.
+
+DEFECT AND RESPONSIBILITY
+The ordinary bounded consumer only understood action-level failures. Existing
+whole-set Profile compiler errors became a safe input question and never reached
+an eligible specialized repair, although the source facts allowed a valid typed
+alternative. No model natural-language intelligence claim is made.
+
+joint_judgment.UnsupportedJointChoices preserves existing ValueError behavior and
+records exact rejected indices/errors only when no supported choice remains.
+profile_reconsideration.ProfileAttempt/prepare bind original input, typed candidate,
+actual review and source fingerprint. Known semantic compiler errors only are
+repairable. Permission, revision, unknown refs, ambiguous Identity, malformed
+schema, arbitrary review errors and real missing-user-input do not grant retry.
+reconsideration carries the same profile/whole candidate and verified State copy.
+lv4_production_service reuses its existing bounded loop; it checks source identity
+before second transmission, profile equality and the existing fresh review path.
+collaboration_pipeline reuses State only with identical hashed StateContext;
+Recommendation/Critic/Arbitrator/Guard remain active for the new candidate.
+resource_budget reserves at most one extra generation in the shared request scope.
+recommendation_adapter forwards the bound repair request, not execution rights.
+No Receipt, approval or publication seal is copied to a new candidate.
+
+PROFILE BOUNDARY
+Existing: joint-judgment-v1, place-suggestion-v1, place_question, object_question,
+future-work-v1, relationship-semantic-v1. The first four have narrowly eligible
+compiler-error repair paths. Future/Relationship are normal/no-unnecessary-retry
+controls, not proof of every kind of specialized repair.
+Valid independent choices prevent regeneration. Multiple top-level envelopes are
+rejected under the existing contract. Mixed Place/Object under joint is tested.
+Safe shared-response partial reuse and a general multi-profile planner are not built.
+
+SAME ASSERTIONS, BEFORE -> AFTER
+PR01 normal: PASS -> PASS; one callback, one Recommendation.
+PR02 independent valid alternative: PASS -> PASS; no additional callback.
+PR03 missing/unsupported joint premise: FAIL -> PASS; typed repair, two callbacks.
+PR04 unrelated rerun prevention: FAIL -> PASS; State1/Critic2/Arbitrator2.
+PR05 snapshot mutation: FAIL -> PASS; 403 before second transmission, no recommendation.
+PR06 invalid repaired candidate: FAIL -> PASS; no publication or new domain action.
+PR07 forged approval field: FAIL -> PASS; schema rejects authority, no transfer.
+PR08 two invalid choices: FAIL -> PASS; whole-set repair, exactly one extra generation.
+PR09 independent valid result protection: PASS -> PASS; retry is deliberately skipped.
+PR10 sealed retry: FAIL -> PASS; identical response, model0 on replay, DB unchanged.
+Before: before/EVIDENCE.json, 3 PASS/7 FAIL.
+Final same run: verified/EVIDENCE.json, 10 PASS. No original assertion changed.
+PR09 does not force a failing repair beside an already sufficient result: that
+would violate PR02. Such forced partial reuse is not applicable here.
+PR07 is malformed authority/profile-switch defense, not an authorization transfer API.
+
+ADDITIONAL PRODUCT CHECKS (OVERLAPS NOT SUMMED AS UNIQUE INTELLIGENCE)
+Place-before 4 FAIL -> place-verified 4 PASS: deferred joint visit, omitted Place
+experience repair, Place confirmation purpose and mixed Place/Object joint repair.
+Object question PQ01 baseline FAIL -> PASS, model2, no Recommendation/Action.
+PQ00 normal question, PFUTURE normal future-work and PRREL valid Relationship PASS.
+PRMULTI: multiple top-level envelopes rejected, model1, no recommendation/action.
+PRSWITCH/PRFAIL/PRREPEAT/PRLOSS PASS: profile change, model failure, repeat invalid
+candidate and post-commit response loss; sealed replay makes no model call/DB change.
+review-guard-contract: PRCRITIC/PRARBITRATOR/PRGUARD PASS after a valid second
+candidate. Critic refusal403; Arbitrator/Guard safe hold200; no new action/recommendation.
+PRBUDGET PASS is a nested request-budget unit check, not DB concurrency evidence.
+
+PRESERVED DIAGNOSTICS AND EXISTING FAIL
+profile-controls/review-guard early probes failed due to an invalid second test
+candidate or incorrect guessed HTTP expectation (200 vs403, 503 vs200). These logs
+are retained. Supplementary setup/expectations were corrected to existing contracts;
+product code was not changed to satisfy those guessed statuses.
+relationship-before probe FAIL expected2 calls but observed1: the already-valid
+server-owned draft did not publish/store the unsupported private model rationale.
+Separate PRRELVALID PASS requires1 call, valid draft, and excludes that claim from
+both reply and stored Recommendation.rationale. This is not a product fix claim.
+Ordinary limited-loop direct impact: 10 PASS in ordinary-impact.
+Original collaboration unit suite: 34 PASS/1 FAIL on final AND original baseline.
+test_action_limits expects2, observes1; existing development/rest category filtering
+removes an alternative. Original assertion/filter unchanged. Pre-existing discrepancy
+retained as FAIL/HOLD, not silently converted to PASS or expanded into this task.
+
+ACTUAL CHROME EXPO WEB
+PRWEB01-normal, PRWEB02-reconsidered, PRWEB03-held: 3/3 PASS.
+Chrome 158.0.8127.38 headless, isolated profile, accepted unchanged Expo Web assets.
+Loopback broker -> actual RAM/ASGI /chat, synthetic account/model outputs.
+External requests blocked/stubbed; no operational auth/API/model connection.
+Displayed grounded Object/Goal suggestion on normal/repair; invalid repeat safely
+held with existing question and no Recommendation. Screenshots, DOM, raw sessions
+and complete DB fingerprints compared. Same-profile reload: automatic /chat0,
+storage preserved, new Daily0, new GoalProgress0. Existing setup Daily row1 remains.
+No achievement card misclassification. Browser workers/loopback servers stopped.
+Native restart and complete first-paint transient DOM exposure certification NOT_RUN.
+web/ contains final original browser observations, storage snapshots and screenshots.
+
+COSTS
+Identical serialized DB/user/request and initial fingerprint:
+SQL1041 ->1041, DML15 ->15, Recommendation callbacks1 ->1,
+input characters29860 ->29860, schema characters7255 ->7255.
+DB sha256: 281ae8170fdb2b5123511a1aefd50f079f8ed1853410b6d3da7a062a1abc3568
+Other generated fixtures only (not an exact before/after comparison):
+normal SQL1078/model1; repaired SQL1427/model2; State1/Critic2/Arbitrator2;
+snapshot denied SQL607/model1; sealed replay SQL135/DML1/model0, DB unchanged.
+Input30227/31646 and schema7267 per generation in that repair sample.
+Setup requests recorded separately; they are not summed into target request cost.
+Model counts mean Recommendation adapter callbacks, not every general chat model.
+No measured latency, token or production speedup claim. Existing common high costs
+including Object4571 and Place2339 are unresolved, not optimized by this task.
+
+CHECKS AND PRESERVATION
+10 changed Python files AST PASS, git diff --check PASS, exact committed source PASS.
+12 protected common files unchanged, mobile97 and existing Web assets3 unchanged.
+No TypeScript change: TypeScript check NOT_RUN/not applicable to this backend edit.
+No product path reruns after final evidence collection; document packaging is separate.
+All original A-C/D evidence/FAIL/NOT_RUN retained; no original fixture overwritten.
+
+HANDOFF
+Bounded specialized repair is verified only for the enumerated compiler contracts.
+Actual independent model reasoning NOT_RUN. PostgreSQL migration/concurrency and
+iPhone retain integration status; no SQLite result is counted as PostgreSQL proof.
+Fresh-source replanning, safe shared-response partial reuse and general compound
+planning remain separate D-3 scopes. Do not claim D-3 complete.
+Roadmap: D-3 -> D common -> independent H12 -> A-D integration -> iPhone -> approved
+operations. Object compatibility HOLD, PostgreSQL concurrency HOLD, Safe Mode
+adoption HOLD, Behavior HOLD, shared-response partial reuse HOLD, Release BLOCKED.
+No production DB/API, migration, paid call, model download, push, merge or deployment.

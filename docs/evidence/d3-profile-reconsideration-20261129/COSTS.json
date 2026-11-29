@@ -1,0 +1,627 @@
+{
+  "same_snapshot_normal": {
+    "before": {
+      "SQL": 1041,
+      "DML": 15,
+      "model_calls": 1,
+      "input_chars": [
+        29860
+      ],
+      "schema_chars": [
+        7255
+      ],
+      "snapshot": "281ae8170fdb2b5123511a1aefd50f079f8ed1853410b6d3da7a062a1abc3568",
+      "initial_fingerprint": "6cf8623251d9afb961e139053910d71deef126ef99515f97f0c2a3212fe01eb0"
+    },
+    "after": {
+      "SQL": 1041,
+      "DML": 15,
+      "model_calls": 1,
+      "input_chars": [
+        29860
+      ],
+      "schema_chars": [
+        7255
+      ],
+      "snapshot": "281ae8170fdb2b5123511a1aefd50f079f8ed1853410b6d3da7a062a1abc3568",
+      "initial_fingerprint": "6cf8623251d9afb961e139053910d71deef126ef99515f97f0c2a3212fe01eb0"
+    }
+  },
+  "cases": {
+    "PR01": {
+      "requests": [
+        {
+          "SQL": 59,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 384,
+          "DML": 12,
+          "http": 200
+        },
+        {
+          "SQL": 61,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 1078,
+          "DML": 15,
+          "http": 200
+        }
+      ],
+      "model_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          30227
+        ]
+      ],
+      "schema_chars": [
+        [
+          7267
+        ]
+      ],
+      "providers": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "stages": [
+        [
+          "state",
+          "critic",
+          "arbitrator"
+        ]
+      ]
+    },
+    "PR02": {
+      "requests": [
+        {
+          "SQL": 59,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 384,
+          "DML": 12,
+          "http": 200
+        },
+        {
+          "SQL": 61,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 1078,
+          "DML": 15,
+          "http": 200
+        }
+      ],
+      "model_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          30227
+        ]
+      ],
+      "schema_chars": [
+        [
+          7267
+        ]
+      ],
+      "providers": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "stages": [
+        [
+          "state",
+          "critic",
+          "arbitrator"
+        ]
+      ]
+    },
+    "PR03": {
+      "requests": [
+        {
+          "SQL": 59,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 384,
+          "DML": 12,
+          "http": 200
+        },
+        {
+          "SQL": 61,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 1427,
+          "DML": 15,
+          "http": 200
+        }
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          30227,
+          31646
+        ]
+      ],
+      "schema_chars": [
+        [
+          7267,
+          7267
+        ]
+      ],
+      "providers": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "stages": [
+        [
+          "state",
+          "critic",
+          "arbitrator",
+          "critic",
+          "arbitrator"
+        ]
+      ]
+    },
+    "PR04": {
+      "requests": [
+        {
+          "SQL": 59,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 384,
+          "DML": 12,
+          "http": 200
+        },
+        {
+          "SQL": 61,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 1427,
+          "DML": 15,
+          "http": 200
+        }
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          30227,
+          31646
+        ]
+      ],
+      "schema_chars": [
+        [
+          7267,
+          7267
+        ]
+      ],
+      "providers": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "stages": [
+        [
+          "state",
+          "critic",
+          "arbitrator",
+          "critic",
+          "arbitrator"
+        ]
+      ]
+    },
+    "PR05": {
+      "requests": [
+        {
+          "SQL": 59,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 384,
+          "DML": 12,
+          "http": 200
+        },
+        {
+          "SQL": 61,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 607,
+          "DML": 5,
+          "http": 403
+        }
+      ],
+      "model_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          30227
+        ]
+      ],
+      "schema_chars": [
+        [
+          7267
+        ]
+      ],
+      "providers": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "stages": [
+        [
+          "state",
+          "critic",
+          "arbitrator"
+        ]
+      ]
+    },
+    "PR06": {
+      "requests": [
+        {
+          "SQL": 59,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 384,
+          "DML": 12,
+          "http": 200
+        },
+        {
+          "SQL": 61,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 995,
+          "DML": 6,
+          "http": 200
+        }
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          30227,
+          31646
+        ]
+      ],
+      "schema_chars": [
+        [
+          7267,
+          7267
+        ]
+      ],
+      "providers": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "stages": [
+        [
+          "state",
+          "critic",
+          "arbitrator",
+          "critic",
+          "arbitrator"
+        ]
+      ]
+    },
+    "PR07": {
+      "requests": [
+        {
+          "SQL": 59,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 384,
+          "DML": 12,
+          "http": 200
+        },
+        {
+          "SQL": 61,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 934,
+          "DML": 6,
+          "http": 200
+        }
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          30227,
+          31646
+        ]
+      ],
+      "schema_chars": [
+        [
+          7267,
+          7267
+        ]
+      ],
+      "providers": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "stages": [
+        [
+          "state",
+          "critic",
+          "arbitrator"
+        ]
+      ]
+    },
+    "PR08": {
+      "requests": [
+        {
+          "SQL": 59,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 384,
+          "DML": 12,
+          "http": 200
+        },
+        {
+          "SQL": 61,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 1427,
+          "DML": 15,
+          "http": 200
+        }
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          30227,
+          31950
+        ]
+      ],
+      "schema_chars": [
+        [
+          7267,
+          7267
+        ]
+      ],
+      "providers": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "stages": [
+        [
+          "state",
+          "critic",
+          "arbitrator",
+          "critic",
+          "arbitrator"
+        ]
+      ]
+    },
+    "PR09": {
+      "requests": [
+        {
+          "SQL": 59,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 384,
+          "DML": 12,
+          "http": 200
+        },
+        {
+          "SQL": 61,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 1078,
+          "DML": 15,
+          "http": 200
+        }
+      ],
+      "model_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          30227
+        ]
+      ],
+      "schema_chars": [
+        [
+          7267
+        ]
+      ],
+      "providers": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "stages": [
+        [
+          "state",
+          "critic",
+          "arbitrator"
+        ]
+      ]
+    },
+    "PR10": {
+      "requests": [
+        {
+          "SQL": 59,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 384,
+          "DML": 12,
+          "http": 200
+        },
+        {
+          "SQL": 61,
+          "DML": 6,
+          "http": 200
+        },
+        {
+          "SQL": 1427,
+          "DML": 15,
+          "http": 200
+        },
+        {
+          "SQL": 135,
+          "DML": 1,
+          "http": 200
+        }
+      ],
+      "model_calls": [
+        2,
+        0
+      ],
+      "input_chars": [
+        [
+          30227,
+          31646
+        ],
+        []
+      ],
+      "schema_chars": [
+        [
+          7267,
+          7267
+        ],
+        []
+      ],
+      "providers": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        {}
+      ],
+      "stages": [
+        [
+          "state",
+          "critic",
+          "arbitrator",
+          "critic",
+          "arbitrator"
+        ],
+        []
+      ]
+    }
+  },
+  "speedup": "NOT_CLAIMED",
+  "actual_model": "NOT_RUN",
+  "counts": "Recommendation adapter callbacks, not all general chat models"
+}
