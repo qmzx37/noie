@@ -1,0 +1,70 @@
+{
+  "commit": "9efb7ccb2f2e0f8c75a0fb433c21965fe871974d",
+  "source": {
+    "base": "a2b0afd375ca6d7ee76034e2bf1d47cf11679e98",
+    "files": [
+      {
+        "path": "backend/agent/lv4/reconsideration.py",
+        "sha256": "af794d9a9391c46fd5ed5f68501fc41e80806e2cdf61f3c6463c286ae68ec27b",
+        "canonical_sha256": "af794d9a9391c46fd5ed5f68501fc41e80806e2cdf61f3c6463c286ae68ec27b"
+      },
+      {
+        "path": "backend/agent/lv4/collaboration_context.py",
+        "sha256": "c559de75b6c126aa492308e046491e59b600a410a0351bd1863885954768edf2",
+        "canonical_sha256": "7531c0dcef8e951e5966d95fcbcad1bdd6b3bf9fda388259f8bbf69fbe8eda8e"
+      },
+      {
+        "path": "backend/agent/lv4/recommendation_adapter.py",
+        "sha256": "3e228c4639035d30844548605d7d7e790b6466a5c8e127b98445f0d4b48f428e",
+        "canonical_sha256": "8bb426b7fe28364bc36efa1c36637e88385522269a662551f7b9a442181b6edf"
+      },
+      {
+        "path": "backend/lv4_production_service.py",
+        "sha256": "8a8218cc65fdd72368628f724669eaed9126208b14b5a6b8f9e568e1ac853063",
+        "canonical_sha256": "0ca869b3675746f5e9fc4626fc11b888e585b45a198c7a7cd6ec2984ddcfe0f9"
+      },
+      {
+        "path": "backend/evals/d3_reconsideration_tests.py",
+        "sha256": "0859fde1dd11afad70ec683b2d78a75103ac84712f55613853a779c25a018b1a",
+        "canonical_sha256": "0859fde1dd11afad70ec683b2d78a75103ac84712f55613853a779c25a018b1a"
+      }
+    ],
+    "inherited_ancestors": [
+      "788bfd6ae72b0800afc8658245a34e9e43894ce6",
+      "91b40f65b6d4bb0ea3daf753fdc4be6110ba7440",
+      "988b441a6e83e3f4bd9cefcde2ad9d13b8d2ac71",
+      "9b46cb10e8e29b032bb2f75bffe77c65300001b5",
+      "858f5f4b94e95f1ca4ab5de439d89263d083baf6"
+    ],
+    "mobile_unchanged": 97,
+    "unchanged_safety_sources": [
+      "backend/agent/action_service.py",
+      "backend/agent/chat_recommendation_binding.py",
+      "backend/chat_persistence_service.py",
+      "backend/chat_recovery_service.py",
+      "backend/chat_agent_integration_service.py",
+      "backend/agent/lv4/collaboration_pipeline.py",
+      "backend/agent/lv4/arbitration.py",
+      "backend/agent/lv4/read_providers.py",
+      "backend/resource_budget.py"
+    ],
+    "original_pipeline_body_equal_except_exact_snapshot_guard": true,
+    "assets": [
+      {
+        "path": "asset-manifest.json",
+        "sha256": "0deac1755136ca2b91713c05c083af6fb14b8354f631669a8b9462bb0c391e93"
+      },
+      {
+        "path": "index.html",
+        "sha256": "b23a1d5cb4b0bbeaede558ad3a36e4a9415593a3573bbbf668f29a6ab4a82b4b"
+      },
+      {
+        "path": "static\\js\\bundle.js",
+        "sha256": "67fe5674d27b1913676b24d4d3d520b1274a17c5057de545f09a6d935c901bbd"
+      }
+    ],
+    "AST": "PASS",
+    "diff_check": "PASS"
+  },
+  "blob_match": true
+}

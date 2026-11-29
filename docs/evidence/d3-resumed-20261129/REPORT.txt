@@ -1,0 +1,89 @@
+NOIE LAB 7.0 - D-3 재개: 제한적 재판단 제품 연결 (2026-11-29 KST)
+
+기준: a2b0afd375ca6d7ee76034e2bf1d47cf11679e98
+제품: 9efb7ccb2f2e0f8c75a0fb433c21965fe871974d
+브랜치: dev/noie-d3-resumed-20261129
+worktree: C:\Users\qmzx3\noie-worktrees\d3-resumed-20261129
+원본 A 및 D-3 worktree는 clean 상태로 보존했다. 기존 D-3 788bfd6 및 Memory/Recommendation/
+Critic/Arbitrator 채택 결과의 조상 관계와 현재 소스를 확인했다. 중복 이식/병합은 없다.
+
+판정: 제한적 재판단 제품 연결 PASS. D-3 전체 PARTIAL; 전체 종료 판정 아님.
+실제 모델 독립 추론/자기 수정 NOT_RUN. 합성 출력과 실제 제품 검증을 구분한다.
+
+1. 구현 및 책임
+- 기존 _run_pipeline 본체를 _run_pipeline_once로 재사용했다. 별도 Planner/Agent/DB/API/스키마 없음.
+- 서버 정책이 bounded_behavior의 결속된 hold/revise/reconsider만 추가 생성 최대 1회로 소비한다.
+  유효한 기존 대안이 있거나 사용자 정보가 꼭 필요하거나 검토 결속이 틀리면 추가 호출하지 않는다.
+- Arbitrator의 현재 입력 해시, 대상 후보, 오류 주장, 원래 누락 전제 키를 adapter에 전달한다.
+  실패한 claim_checks는 미검증 모델 주장이지 사실 근거가 아니다. 실행 권한은 none이다.
+- 새 시도는 기존 State/Recommendation/Critic/Arbitrator와 모델 전후 원문/권한 검증을 다시 통과한다.
+  첫 시도의 후보/전용 profile seal/material을 이전하지 않는다. Guard/승인/Executor 우회 없음.
+- 모델 오류, 같은 후보 반복, profile 변경, 여전히 무효한 후보는 한도 내 보류로 종료한다.
+  Suggest 이외의 실행 출력은 adapter가 거부한다. 도메인 변경을 재실행하지 않는다.
+- 커밋 전 반례에서 첫 검토 snapshot과 두 번째 fresh read의 직접 비교 누락을 발견했다.
+  Memory.updated_at만 바꿔도 옛 수정 요청을 사용하던 FAIL을 같은 Assertion으로 재현했고,
+  사용 표시만 제외한 소유자/원천/revision snapshot 해시를 비교해 두 번째 전송 전 403으로 수정했다.
+- 모델 호출은 기존 자원 예산을 통과한다. 요청 간 캐시/반복 제한 초기화/SDK 자동 retry 확대 없음.
+
+2. 검증과 원본 보존
+- 최종 테스트의 기준 제품 대조 7건: 2 PASS / 5 FAIL -> 해당 7건 PASS.
+  초기 before-valid 6건의 2 PASS / 4 FAIL도 보존했다. 기존 Assertion을 완화하지 않았다.
+- final: 실제 RAM/ASGI /chat 경계 중심 19 PASS. ORBIND는 서버 결속/ContextVar 방어 검사이며,
+  다른 사례의 저장/응답 검증과 합산해 19개의 독립 지능 능력으로 주장하지 않는다.
+- snapshot-binding-before: 1 FAIL -> snapshot-binding-after: 해당 반례 및 영향 8 PASS.
+  앞선 19 PASS와 중복 합산하지 않는다. 이후 제품 변경은 없으며 최종 Web/정상 비용 대조를 수행했다.
+- DC09 PASS: 실제 /chat의 독립 Body 실패/Place 성공과 정확한 재전송. 일반 의도 분해 지능은 미검증.
+- LG01 PASS: 실제 저장 Goal + State + Schedule의 5분 선택/최종 이유/저장/재전송.
+- OJ01 PASS: 기존 Object/Goal/Memory의 전용 joint 경로 보존. AR15 PASS: 다른 승인 토큰403,
+  미승인 실행409, 올바른 별도 승인 후 Schedule1. Arbitrator F03/F04/FPROOF 3 PASS.
+  이들은 직접 영향 범위이며 기존 전체 A/D 검증을 반복하지 않았다.
+- ORLOSS는 실제 complete_chat_request 커밋 뒤 예외를 주입했다. 추천1을 유지하고 재전송은
+  동일 봉인 응답, 모델0, DB 지문 동일. 물리적인 패킷 유실 시험은 아니다.
+- OR11의 재판단 모델 Execute 요청은 거부, 신규 Action/Recommendation/Daily/Goal Progress0.
+  OR12/OR13의 재전송은 request INSERT 시도1이 있어 SQL DML0으로 표현하지 않는다.
+
+3. 부분 근거 무효화와 잔여 개발
+- 논리적으로 잘못된 후보 주장 또는 공유 이유만 제외하고 독립적인 기존 행동을 보존했다(OR04/OR07).
+- 공유 모델 입력의 실제 권한 철회는 별개다. 전송 전/도중/재판단 도중 변경은403, 저장 추천0.
+  안전한 독립 생성이 입증되지 않아 부분 salvage는 HOLD다. 사용 선언 refs만으로 독립성을 증명하지 않는다.
+- 봉인 이후 철회는 기존 재전송409 및 display restricted로 차단한다. 옛 Receipt/완료 응답은 재작성하지 않는다.
+- 새 요청에서 별도로 준비/선택한 유효한 Memory로 정상 추천이 가능하다(OR14). 자동 검색 지능의 증명은 아니다.
+- 이번 재판단은 일반 bounded Suggest에 제한된다. Place/Object/Relationship/joint의 whole-set
+  profile을 부분 후보로 검토하지 않는다. profile별 재판단 입력/검토/출처 계약 확대는 남아 있다.
+- 기존 Gateway execution_order와 독립 도메인 실패 격리를 보존했다. 임의 복합 의도의 계획 그래프,
+  동적 새 도구 실행, 최신 source로 context를 재구성하는 일반 재계획은 새로 구현하지 않았다.
+- 기존 Place/Object/Relationship/Goal 원천 검증과 정정/철회 캐시 경계는 동일 소스로 재사용한다.
+  모든 도메인의 수정 도중 재판단을 한 번에 통합 PASS한 것으로 확대하지 않는다.
+- SELF는 DB 없는 결속 DTO/요청 범위와 기존 순수 조정의 재사용 가능성까지만 확인했다.
+  실제 SELF/주체별 접근 adapter는 미구현·미검증이며 개인 기억/권한을 공유하지 않는다.
+
+4. 실제 Chrome Expo Web
+- 최종 소스 RWEB01/RWEB02 2/2 PASS. Chrome158.0.8127.38, 격리 프로필, loopback broker,
+  실제 RAM/ASGI, 합성 인증/모델 출력. 운영 API/DB/모델 연결 없음.
+- 수정된 선택21분/9분의 조건부 응답과 반복 후보 보류 응답을 실제 입력/전송 및 새로고침으로 관측했다.
+  화면 캡처/DOM/sessions JSON/DB 지문 대조, 자동 /chat0, 신규 Daily/Goal Progress0, 원본 sessions 보존.
+- 기존 모바일97파일 및 Expo 자산3개의 동일성 확인. 신규 UI/모바일 변경 없음; TypeScript 재실행 없음.
+  이는 Expo Web 새로고침이며 네이티브 재시작/첫 렌더 순간 노출 전체 인증은 NOT_RUN이다.
+- 작업에서 시작한 Chrome worker와 loopback 서버는 종료했다. 초기 Web 2 PASS도 별도 보존한다.
+
+5. 비용
+- 같은 직렬화 DB/사용자/요청키의 정상 대조: SQL612->612, DML14->14, 추천모델1->1,
+  모델 입력26,158->26,158자, 스키마4,387->4,387자. 기존631 Fixture와 다른 표본이다.
+- 실제 재판단 성공 OR01/OR05: SQL753, 추천모델2, 각 입력26,158/28,687자,
+  합성 출력1,034/1,044자. 기존 유효 대안 OR04는 모델1; 단순 대화 OR02는 추천모델/provider0.
+- 재판단의 bridge 후보 provider 호출은 다시 늘리지 않고 기존 선택을 fresh read로 재검증한다.
+  SQL 증가는 추가 시도의 출처 검증 및 최종 추천 저장을 포함한다. 서로 다른 동작의 비용을 개선치로 계산하지 않는다.
+- 정확한 재전송SQL22/모델0. 반복 후보 보류SQL406/모델2, 모델 오류SQL391/모델2.
+  토큰 수/운영 속도 개선은 주장하지 않는다. Object4571/Place2339/Memory396 등 공통 비용은 D 공통으로 유지한다.
+
+6. Git와 최종 이관
+- 제품4파일+관련 테스트1파일만 커밋했다. AST/diff 검사 및 검증본과 커밋 blob5개 일치.
+  기존 파이프라인 본체는 새 snapshot guard를 제외하고 AST 동일, 안전 핵심9파일/모바일97파일 보존.
+- A묶음 로컬 종료 유지; V07 원래 FAIL/기대 HOLD와 승인된 의미 기준 PASS를 분리 보존.
+  RM04/A18, 과거 FAIL/NOT_RUN, 기존 A~D worktree와 증거를 변경하지 않았다.
+- D-3 계속 PARTIAL -> D 공통 -> 독립 H12 전환/복구 개발 -> A~D 최종 통합 -> iPhone 순서 유지.
+  실제 모델/PG Migration/독립 동시성/iPhone은 기존 최종 통합 이관, 모델 연결 감사 반복 없음.
+- Object 호환성 HOLD / PostgreSQL 동시성 HOLD / Safe Mode 채택 HOLD / Behavior HOLD /
+  권한 철회 이후 공유 응답 부분 재사용 HOLD / Release BLOCKED 유지.
+- 운영 연결/Migration/모델 다운로드/유료 API/push/병합/배포 없음.
+인계 커밋은 이 보고서를 포함한 별도 문서 커밋이며 최종 채팅에 정확한 SHA를 보고한다.

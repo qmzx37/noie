@@ -1,0 +1,618 @@
+{
+  "exact_same_normal_snapshot": {
+    "before": {
+      "SQL": 612,
+      "DML": 14,
+      "model_calls": 1,
+      "input_chars": [
+        26158
+      ],
+      "schema_chars": [
+        4387
+      ],
+      "snapshot": "85c693d731ccae543dd4abd4b5431cf262f9d07eee467f2f930c4056d65064fd",
+      "initial_database_fingerprint": "d6750d4a064a77bfe58fa56dc73d2d711d55e79e9ed2163b183a00da1759d483"
+    },
+    "after": {
+      "SQL": 612,
+      "DML": 14,
+      "model_calls": 1,
+      "input_chars": [
+        26158
+      ],
+      "schema_chars": [
+        4387
+      ],
+      "snapshot": "85c693d731ccae543dd4abd4b5431cf262f9d07eee467f2f930c4056d65064fd",
+      "initial_database_fingerprint": "d6750d4a064a77bfe58fa56dc73d2d711d55e79e9ed2163b183a00da1759d483"
+    }
+  },
+  "cases": {
+    "OR01": {
+      "SQL": [
+        753
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28687
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034,
+        1044
+      ]
+    },
+    "OR02": {
+      "SQL": [
+        83
+      ],
+      "model_calls": [
+        0
+      ],
+      "input_chars": [
+        []
+      ],
+      "provider_calls": [
+        {}
+      ],
+      "output_chars": []
+    },
+    "OR04": {
+      "SQL": [
+        634
+      ],
+      "model_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          26158
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1039
+      ]
+    },
+    "OR05": {
+      "SQL": [
+        753
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28687
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034,
+        1044
+      ]
+    },
+    "OR06": {
+      "SQL": [
+        406
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28687
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034,
+        1040
+      ]
+    },
+    "OR07": {
+      "SQL": [
+        634
+      ],
+      "model_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          26158
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        830
+      ]
+    },
+    "OR08": {
+      "SQL": [
+        228
+      ],
+      "model_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          26158
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034
+      ]
+    },
+    "OR09": {
+      "SQL": [
+        391
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28687
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034
+      ]
+    },
+    "OR10": {
+      "SQL": [
+        406
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28687
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034,
+        1034
+      ]
+    },
+    "OR12": {
+      "SQL": [
+        753,
+        22
+      ],
+      "model_calls": [
+        2,
+        0
+      ],
+      "input_chars": [
+        [
+          26158,
+          28687
+        ],
+        []
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        {}
+      ],
+      "output_chars": [
+        1034,
+        1044
+      ]
+    },
+    "OR13": {
+      "SQL": [
+        753,
+        15
+      ],
+      "model_calls": [
+        2,
+        0
+      ],
+      "input_chars": [
+        [
+          26158,
+          28687
+        ],
+        []
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        {}
+      ],
+      "output_chars": [
+        1034,
+        1044
+      ]
+    },
+    "OR14": {
+      "SQL": [
+        631,
+        15,
+        631
+      ],
+      "model_calls": [
+        1,
+        0,
+        1
+      ],
+      "input_chars": [
+        [
+          28416
+        ],
+        [],
+        [
+          28426
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "object": 1,
+          "goal": 1
+        },
+        {},
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": []
+    },
+    "OR15": {
+      "SQL": [
+        85
+      ],
+      "model_calls": [
+        0
+      ],
+      "input_chars": [
+        []
+      ],
+      "provider_calls": [
+        {}
+      ],
+      "output_chars": []
+    },
+    "ORCONTROL": {
+      "SQL": [
+        634
+      ],
+      "model_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          26158
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1044
+      ]
+    },
+    "ORRACE": {
+      "SQL": [
+        347
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28687
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034,
+        1044
+      ]
+    },
+    "OR11": {
+      "SQL": [
+        391
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28687
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034,
+        1043
+      ]
+    },
+    "ORBIND": {
+      "SQL": [
+        406
+      ],
+      "model_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28687
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034,
+        1034
+      ]
+    },
+    "ORBEFORE": {
+      "SQL": [
+        258
+      ],
+      "model_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          26158
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034
+      ]
+    },
+    "ORLOSS": {
+      "SQL": [
+        740,
+        22
+      ],
+      "model_calls": [
+        2,
+        0
+      ],
+      "input_chars": [
+        [
+          26158,
+          28687
+        ],
+        []
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        {}
+      ],
+      "output_chars": [
+        1034,
+        1044
+      ]
+    },
+    "ORSNAPSHOTCHANGE": {
+      "SQL": [
+        249
+      ],
+      "model_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          26158
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034
+      ]
+    }
+  },
+  "previous_accepted_fixture": "631->631 (different question/snapshot; preserved, not a speed comparison)",
+  "reconsideration_maximum": 1,
+  "actual_model": "NOT_RUN",
+  "production_speedup": "NOT_CLAIMED"
+}

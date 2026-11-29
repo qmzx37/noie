@@ -1,0 +1,34 @@
+{
+  "product": "9efb7ccb2f2e0f8c75a0fb433c21965fe871974d",
+  "overall": "D3 PARTIAL",
+  "new_bounded_reconsideration": "PASS",
+  "actual_model": "NOT_RUN",
+  "boundaries": {
+    "OR01": {"state":"PASS bounded", "evidence":"final OR01 / snapshot-binding-after OR01; current typed A contracts, active /chat, one final Recommendation"},
+    "OR02": {"state":"PASS bounded", "evidence":"final OR02; recommendation calls0, bridge providers0; general chat response is synthetic"},
+    "OR03": {"state":"PARTIAL", "evidence":"compound DC09 PASS; independent domain fault isolation/replay", "remaining":"General compound-intent planning and arbitrary dependency graphs not implemented or model-tested"},
+    "OR04": {"state":"PASS bounded", "evidence":"final OR04; existing independently valid alternative, model1, no reconsideration"},
+    "OR05": {"state":"PASS bounded", "evidence":"final/snapshot-binding-after OR05; two invalid original candidates -> new supported17/6-minute candidates, model2"},
+    "OR06": {"state":"PASS bounded", "evidence":"snapshot-binding-after OR01/OR05/OR06; fresh source proof, actual Critic and Arbitrator; still-invalid retry held"},
+    "OR07": {"state":"PARTIAL / HOLD", "evidence":"final OR04/OR07 retain valid actions after claim-local logical failures", "remaining":"Actual shared model-input permission revocation fails closed. Independent partial regeneration not proven"},
+    "OR08": {"state":"PASS bounded safe denial", "evidence":"OR08/ORBEFORE/ORRACE/ORSNAPSHOTCHANGE; invalid source input not published; 403 is not a successful recommendation"},
+    "OR09": {"state":"PASS bounded", "evidence":"snapshot-binding-after OR06; final OR09; no third attempt, safe hold on error/missing information"},
+    "OR10": {"state":"PASS bounded", "evidence":"final OR10; exact repeated candidate stops after initial+one extra call"},
+    "OR11": {"state":"PASS bounded", "evidence":"snapshot-binding-after OR11 rejects model Execute; approval-impact AR15 preserves separate target approval", "remaining":"No execution-capable replanning introduced"},
+    "OR12": {"state":"PASS bounded", "evidence":"final OR12 / snapshot-binding-after ORLOSS; committed recommendation reused, replay model0, persistent fingerprint unchanged"},
+    "OR13": {"state":"PASS bounded", "evidence":"final OR13; old sealed replay409 and display restricted without seal rewrite"},
+    "OR14": {"state":"PASS controlled source selection", "evidence":"final OR14; new request with explicitly prepared and selected independent valid Memory", "remaining":"Automatic retrieval and real-model choice not certified"},
+    "OR15": {"state":"PASS bounded", "evidence":"final OR15 / arbitrator-impact F03,F04; prior wish/goal not a command, fatigue not incapability proof"},
+    "OR16": {"state":"PARTIAL", "evidence":"joint-impact LG01 / expert-impact OJ01 PASS; inherited source-bound specialized cooperation", "remaining":"All-domain simultaneous independent model judgment and source-invalidating replanning not verified"}
+  },
+  "execution_scopes": {
+    "original_baseline": "7 checks:2 PASS/5 FAIL; final same7 PASS",
+    "before_snapshot_guard": "19 PASS in one execution",
+    "snapshot_guard": "new1 FAIL -> affected8 PASS; not summed with19",
+    "direct_impact": ["DC09", "LG01", "OJ01", "AR15", "F03", "F04", "FPROOF"],
+    "final_web": "2 PASS on final product sources",
+    "same_snapshot_normal_cost": "PASS; SQL612->612 and recommendation model1->1"
+  },
+  "holds": ["Object legacy compatibility", "PostgreSQL concurrency", "Safe Mode adoption", "Behavior", "Revoked shared response partial reuse"],
+  "release": "BLOCKED"
+}
