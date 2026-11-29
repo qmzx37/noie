@@ -28,7 +28,7 @@ def _argument_hash(tool,args):
     return hashlib.sha256(json.dumps(payload,
         sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
-def _origin(db,uid,action,operation,scope,index,now):
+def _origin(db,uid,action,operation,scope,index,now,*,require_binding=False):
     if (action is None or action.user_id!=uid or action.tool_name!=operation or action.intent!=operation
         or action.action_type!='schedule' or action.mode!='execute' or action.status!='completed'
         or action.requires_confirmation is not True or action.confirmation_status!='confirmed'
@@ -46,15 +46,18 @@ def _origin(db,uid,action,operation,scope,index,now):
     binding=action.metadata_.get('schedule_preview')
     if binding and binding.get('candidate',{}).get('input_sha256')!=grant['content_sha256']:
         raise ScheduleEvidenceError('source_hash_changed')
+    original=action.metadata_.get('schedule_source_sha256')
+    if original is not None and original!=grant['content_sha256']:raise ScheduleEvidenceError('source_hash_changed')
+    if require_binding and original is None and not binding:raise ScheduleEvidenceError('legacy_schedule_source_unbound')
     return ScheduleOrigin(action_record_id=action.id,action_id=action.action_id,operation=operation,
         scope=scope,occurrence_index=index,message_id=message.id,conversation_id=conversation.id,
         source_sha256=grant['content_sha256'],policy_sha256=grant['policy_sha256'],
         action_sha256=digest((row_data(action),message.created_at,conversation.updated_at)),
         reported_at=utc_time(message.created_at),recorded_at=utc_time(action.created_at))
 
-def _single(db,uid,row,window,now):
+def _single(db,uid,row,window,now,*,require_binding=False):
     creator=db.get(AgentAction,row.agent_action_id,populate_existing=True)
-    origins=[_origin(db,uid,creator,'create_schedule','CREATE',None,now)]
+    origins=[_origin(db,uid,creator,'create_schedule','CREATE',None,now,require_binding=require_binding)]
     if row.message_id!=creator.message_id or row.conversation_id not in {None,creator.conversation_id}:
         raise ScheduleEvidenceError('single_origin_changed')
     current=CreateScheduleArguments.model_validate(creator.arguments).model_dump()
@@ -64,7 +67,7 @@ def _single(db,uid,row,window,now):
     if len(mutations)>63 or row.revision!=len(mutations)+1:raise ScheduleEvidenceError('single_revision_history')
     for revision,mutation in enumerate(mutations,2):
         action=db.get(AgentAction,mutation.agent_action_id,populate_existing=True)
-        origins.append(_origin(db,uid,action,mutation.operation,'SINGLE',None,now))
+        origins.append(_origin(db,uid,action,mutation.operation,'SINGLE',None,now,require_binding=require_binding))
         args=SCHEDULE_ARGUMENTS[mutation.operation].model_validate(action.arguments)
         expected_hash=_argument_hash(action.tool_name,args)
         if (mutation.user_id!=uid or mutation.expected_revision!=revision-1 or mutation.resulting_revision!=revision

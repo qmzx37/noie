@@ -160,7 +160,9 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
             if set(model_refs)!=supplied_refs:raise PrivateModelAccessDenied
             material,rejected=compile_material(result.joint,context,model_evidence,prepared)
             joint_materials.append((material,rejected))
-            result=result.model_copy(update={'recommendation':material.arguments(),'joint':material.plan})
+            exclusions=tuple(f'{index}:'+ (reason if reason.startswith(('joint_','activity_')) else 'unsupported_candidate')
+                for index,reason in rejected)
+            result=result.model_copy(update={'recommendation':material.arguments(),'joint':material.plan,'candidate_exclusions':exclusions})
         if result.future_work is not None:
             future_choices.append(result.future_work)
         if result.place_question is not None:

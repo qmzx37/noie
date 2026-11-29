@@ -554,7 +554,7 @@ def authorized_place_events(db, user_id, rows, reference_time, purpose="RECOMMEN
     return [allowed[row.id] for row in rows if getattr(row, "id", None) in allowed]
 
 
-def schedule_source_predicate(user_id, reference_time, purpose="RECOMMENDATION"):
+def schedule_source_predicate(user_id, reference_time, purpose="RECOMMENDATION", *, include_revisions=False):
     """Use only owner-bound, confirmed Schedule sources; filter before ordering/LIMIT."""
     from models.schedule import Schedule
     from models.agent_action import AgentAction
@@ -567,7 +567,7 @@ def schedule_source_predicate(user_id, reference_time, purpose="RECOMMENDATION")
     source = select(Message.id).join(Conversation, Conversation.id == Message.conversation_id).join(
         User, User.id == Conversation.user_id).join(AgentAction, AgentAction.id == Schedule.agent_action_id).where(
         Schedule.user_id == user_id, Schedule.created_at <= reference_time,
-        Schedule.status == "active", Schedule.revision == 1,
+        Schedule.status == "active", Schedule.revision >= 1 if include_revisions else Schedule.revision == 1,
         Message.id == Schedule.message_id, Message.role == "user", Message.user_id == user_id,
         Message.created_at <= reference_time, Conversation.user_id == user_id,
         Conversation.deleted_at.is_(None), User.deleted_at.is_(None),
@@ -581,7 +581,7 @@ def schedule_source_predicate(user_id, reference_time, purpose="RECOMMENDATION")
     return source
 
 
-def authorized_schedules(db, user_id, rows, reference_time, purpose="RECOMMENDATION"):
+def authorized_schedules(db, user_id, rows, reference_time, purpose="RECOMMENDATION", *, include_revisions=False, _verified=None):
     """Reuse source-view grants so dispatch, prepared reuse and adoption see revocation."""
     from models.schedule import Schedule
     rows = tuple(rows)
@@ -591,10 +591,21 @@ def authorized_schedules(db, user_id, rows, reference_time, purpose="RECOMMENDAT
     if not ids:
         return []
     pairs = db.execute(select(Schedule, Message).join(Message, Message.id == Schedule.message_id).where(
-        Schedule.id.in_(ids), schedule_source_predicate(user_id, reference_time, purpose))
+        Schedule.id.in_(ids), schedule_source_predicate(user_id, reference_time, purpose,include_revisions=include_revisions))
         .execution_options(populate_existing=True)).all()
     views = source_views(db, user_id, [source for _, source in pairs], purpose)
     allowed = {row.id: row for row, source in pairs if views[source.id][0] == source.content}
+    if include_revisions:
+        from datetime import timedelta
+        from agent.schedule_evidence_source import _single,ScheduleEvidenceError,ScheduleEvidenceForbidden
+        from agent.schedule_evidence_schemas import EvidenceWindow
+        window=EvidenceWindow(from_at=reference_time,to_at=reference_time+timedelta(hours=24),timezone_name='UTC')
+        for identity,row in list(allowed.items()):
+            if row.revision==1:continue
+            try:
+                evidence=_single(db,user_id,row,window,reference_time,require_binding=True)
+                if _verified is not None:_verified[identity]=evidence
+            except (ScheduleEvidenceError,ScheduleEvidenceForbidden,MemoryUseDenied,ValueError):allowed.pop(identity)
     return [allowed[row.id] for row in rows if getattr(row, "id", None) in allowed]
 
 

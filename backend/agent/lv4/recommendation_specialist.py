@@ -37,6 +37,7 @@ class RecommendationDecision(ContractModel):
     object_question: ObjectQuestion | None = None
     place_suggestion: PlaceSuggestion | None = None
     joint: JointPlan | None = None
+    candidate_exclusions: tuple[ShortText,...] = Field(default=(),max_length=2)
     semantic_candidates: tuple[SemanticCandidate, ...] = Field(default=(), max_length=2)
 
     @model_validator(mode="after")
@@ -251,11 +252,12 @@ def contextual_candidate_order(candidates: list[str], fusion: StateFusion, conte
     selected_duration = next((planned_duration_seconds(re.sub(r"하기로했|결정했|선택했", "할거", c)) for c in facts
         if re.search(r"할거|하기로했|결정했|선택했|할래", c) and not re.search(budget_pattern, c)
         and planned_duration_seconds(re.sub(r"하기로했|결정했|선택했", "할거", c))), None)
-    rejected = [(word, c) for c in clauses for word in ("정리", "계획", "분해", "구현", "개발", "공부")
-        if re.search(word + r"(?:는|은|를|을)?(?:말고|하지마|원치않|싫어)", c)
-        and not (word == "공부" and re.search(r"(?:오전|아침|저녁|밤)(?:에는|에)공부하지마", c))]
+    from agent.recommendation_intent import operation_attitudes
+    attitudes=operation_attitudes(question,{word:(word,) for word in ("정리", "계획", "분해", "구현", "개발", "공부")})
+    rejected=[(word,item.quote) for word,item in attitudes.items() if item.kind=='forbid'
+        and not (word=='공부' and re.search(r'(?:오전|아침|저녁|밤)(?:에는|에)공부하지마',item.quote))]
     rejected_periods = [p for c in clauses for p in ("오전", "아침", "저녁", "밤")
-        if re.search(p + r"(?:에는|은|는|에)?(?:말고|싫어|원치않|공부하지마)", c)]
+        if re.search(p + r"(?:에는|은|는|에)?(?:말고|원치않|공부하지마)", c)]
     reasons = {str(i): [] for i in range(len(candidates))};eligible = []
     for index, candidate in enumerate(candidates):
         compact = re.sub(r"\s+", "", candidate).lower();duration = planned_duration_seconds(candidate)
@@ -471,6 +473,9 @@ class RecommendationSpecialist(SpecialistAgent):
                     OpinionEvidence(source_type='opinion',evidence_ref=f'recommendation_rationale_{i//500}',
                         summary=args.rationale[i:i+500],interpretation=True) for i in range(0,len(args.rationale),500)]],
                     'risks':[OpinionRisk(code='candidate_comparison',summary=trace[i:i+500]) for i in range(0,len(trace),500)]})
+            if decision.candidate_exclusions:
+                opinion=opinion.model_copy(update={'risks':[*opinion.risks,OpinionRisk(code='candidate_exclusion',
+                    summary=json.dumps(decision.candidate_exclusions,ensure_ascii=False))]})
             return opinion.model_copy(update={'risks':[*opinion.risks,OpinionRisk(code='joint_source_contract',summary=opinion_stamp(opinion))]})
         if self._product_state_evaluation and any(available[ref].source_type == "state" for ref in decision.used_evidence_refs):
             raise ValueError("candidate_model_state_ref_not_supplied")

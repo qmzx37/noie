@@ -5,24 +5,28 @@ from typing import Literal
 from pydantic import AwareDatetime,Field,model_validator
 from agent.lv4.schemas import ContractModel,ShortText,OpinionEvidence,AgentOpinion
 from agent.place_suggestion import PlaceSuggestion
+from agent.activity_comparison import ActivityTarget,OPERATIONS as ACTIVITY_OPERATIONS
 
 PROFILE='joint-judgment-v1'
 
 
 class JointOption(ContractModel):
-    operation:Literal['consider_place','defer_place','continue_use','check_use','review_repair','review_replacement','defer_decision']
+    operation:Literal['consider_place','defer_place','continue_use','check_use','review_repair','review_replacement','defer_decision',
+        'start_activity','prepare_activity','defer_activity','rest_now']
     place:PlaceSuggestion|None=None
     object_ref:Literal['object_0']|None=None
+    activity:ActivityTarget|None=None
     context_refs:tuple[ShortText,...]=Field(default=(),max_length=6)
 
     @model_validator(mode='after')
     def target(self):
-        if (self.place is not None)==(self.object_ref is not None):raise ValueError('joint_target_required')
+        if sum(x is not None for x in (self.place,self.object_ref,self.activity))!=1:raise ValueError('joint_target_required')
         if (self.place is not None)!=(self.operation in {'consider_place','defer_place'}):raise ValueError('joint_operation_target')
+        if (self.activity is not None)!=(self.operation in ACTIVITY_OPERATIONS):raise ValueError('joint_activity_target')
         if len(set(self.refs()))!=len(self.refs()):raise ValueError('joint_duplicate_ref')
         return self
 
-    def refs(self):return [*(self.place.refs() if self.place else (self.object_ref,)),*self.context_refs]
+    def refs(self):return [*(self.place.refs() if self.place else (self.object_ref,) if self.object_ref else ()),*self.context_refs]
 
 
 class JointPlan(ContractModel):
@@ -32,7 +36,7 @@ class JointPlan(ContractModel):
 
     @model_validator(mode='after')
     def comparison_scope(self):
-        if self.comparison and len({bool(c.place) for c in self.choices})!=1:
+        if self.comparison and len({'place' if c.place else 'object' if c.object_ref else 'activity' for c in self.choices})!=1:
             raise ValueError('joint_comparison_different_problems')
         return self
 
@@ -61,12 +65,8 @@ class Material(ContractModel):
 
 def declined_operations(question):
     """현재 자신의 명시적 거부만 읽습니다. 선호 점수나 과거 보고는 금지 조건이 아닙니다."""
-    import re
-    from agent.lv4.recommendation_specialist import _context_clauses
-    verbs={'review_repair':'수리','review_replacement':'교체','continue_use':'사용'}
-    clauses=_context_clauses(question,nominal_subjects=tuple(verbs.values()))
-    return {op for op,verb in verbs.items() for clause in clauses if not re.search(r'["“”‘’]',clause)
-        and re.search(re.escape(verb)+r'(?:는|은|를|을)?(?:하지마|하지않|안할|원치않)',clause)}
+    from agent.recommendation_intent import forbidden
+    return forbidden(question,{'review_repair':('수리',),'review_replacement':('교체',),'continue_use':('사용',)})
 
 
 def assessments(plan,rows):
@@ -78,17 +78,28 @@ def assessments(plan,rows):
         'check_use':('check_before_change','구매·교체 전 현재 용도의 불편을 확인하는 대안'),
         'defer_decision':('defer','지금 결정을 보류하고 이후 다시 비교하는 대안'),
         'consider_place':('visit','보고한 장소에서 현재 목적의 활동을 시도하는 대안'),
-        'defer_place':('defer_visit','지금 이동하지 않고 이후 장소 이용을 검토하는 대안')}
-    return [dict(candidate=f'candidate_{i}',operation=c.operation,target_ref=c.object_ref or c.place.preference_ref,
+        'defer_place':('defer_visit','지금 이동하지 않고 이후 장소 이용을 검토하는 대안'),
+        'start_activity':('start','현재 목적의 작은 행동을 시작하는 대안'),
+        'prepare_activity':('prepare','전체 수행 대신 준비 범위로 나누는 대안'),
+        'defer_activity':('defer','현재 목적의 시작을 미루고 다시 선택하는 대안'),
+        'rest_now':('rest','지금 과제 착수 대신 휴식을 선택하는 대안')}
+    return [dict(candidate=f'candidate_{i}',operation=c.operation,target_ref=c.object_ref or (c.place.preference_ref if c.place else 'current'),
         distinction=tradeoffs[c.operation][0],tradeoff=tradeoffs[c.operation][1],evidence_refs=c.refs(),
         hard_constraint_refs=[r for r in c.refs() if rows[r]['domain']=='schedule'],
         reported_context_refs=[r for r in c.refs() if rows[r]['domain']!='schedule'],
-        uncertainty='현재 영업·이동시간·환경은 미확인' if c.place else '견적·가격·사양·고장 원인·소요 시간은 미확인',
+        horizon='later' if c.operation in {'defer_place','defer_decision','defer_activity'} else 'now_or_conditional',
+        benefit=tradeoffs[c.operation][1],burden='착수는 뒤로 미룸' if c.operation in {'defer_place','defer_decision','defer_activity','rest_now'} else '시간과 추가 확인이 필요',
+        change_conditions=['현재 의사 변경',*[domain+' 근거의 변경·정정·철회·만료' for domain in sorted({rows[r]['domain'] for r in c.refs()})]],
+        uncertainty='현재 영업·이동시간·환경은 미확인' if c.place else '실제 수행 결과·전체 소요 시간은 미확인' if c.activity else '견적·가격·사양·고장 원인·소요 시간은 미확인',
         ranking='unranked') for i,c in enumerate(plan.choices)]
 
 
 def comparison_text(plan,rows):
     items=assessments(plan,rows)
+    if all(c.activity for c in plan.choices):
+        return ('비교하면, '+' 쪽과 '.join(item['benefit'] for item in items)+' 쪽이 있어요. '
+            '시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. '
+            '어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.')
     return ('대안 비교: '+' / '.join(f'{i+1}안은 {item["tradeoff"]}' for i,item in enumerate(items))+
         '. 비용·소요 시간·결과의 우열은 확인하지 않았으므로 순위를 확정하지 않았어요. '
         '각 후보는 별도 선택이며 순서대로 실행하는 계획이나 실행 승인이 아니에요.')
@@ -98,6 +109,9 @@ def render(option,question,rows,now,*,comparison=False):
     from agent.lv4.state_specialist import fuse_state
     refs=option.refs()
     if any(ref not in rows for ref in refs):raise ValueError('joint_unknown_ref')
+    if option.activity:
+        from agent.activity_comparison import render_activity
+        return render_activity(option,question,rows,now)
     if option.operation in declined_operations(question):raise ValueError('joint_current_decline')
     selected={ref:rows[ref] for ref in refs}
     states=[OpinionEvidence(source_type='state',evidence_ref=ref,summary=r['summary'],interpretation=True)
@@ -198,6 +212,8 @@ def compile_material(plan,context,evidence,links):
         if link.validity!='VERIFIED_SOURCE':raise ValueError('joint_unverified_source')
         if link.domain not in {'place','object','goal','body','emotion','cognitive','schedule','memory'}:raise ValueError('joint_unsupported_source')
         row=dict(domain=link.domain,summary=item.summary,message_ids=[str(x) for x in link.message_ids])
+        if link.domain=='schedule':
+            s=link.snapshot[0];row['window']=dict(start_at=s['start_at'],end_at=s['end_at'])
         if link.domain=='object':
             from agent.lv4.object_context import question_reference
             row.update(label=context.objects[0].label,use_unavailable=context.objects[0]._origin['use_unavailable'])
@@ -215,13 +231,16 @@ def compile_material(plan,context,evidence,links):
             required={ref for ref,r in rows.items() if r['domain'] in {'body','emotion','cognitive','schedule'}}
             if not required<=set(option.refs()):raise ValueError('joint_constraint_omitted')
             render(option,context.current_utterance,rows,context.reference_time,comparison=bool(plan.comparison))
-            target=rows[option.object_ref].get('question_reference',{}).get('identity_id',option.object_ref) if option.object_ref else rows[option.place.preference_ref]['identity']
+            target=(rows[option.object_ref].get('question_reference',{}).get('identity_id',option.object_ref) if option.object_ref else
+                rows[option.place.preference_ref]['identity'] if option.place else option.activity.category)
             key=(target,option.operation)
             if key in seen:raise ValueError('joint_duplicate_meaning')
             seen.add(key)
             valid.append(option)
         except (ValueError,KeyError,TypeError) as error:rejected.append((i,str(error)))
     if not valid:raise ValueError('joint_no_supported_choice')
+    from agent.activity_comparison import order
+    valid=order(valid,context.current_utterance,rows,context.reference_time)
     proofs=tuple(SourceBinding(domain=link.domain,evidence_ref=ref,owner_id=link.owner_id,record_id=link.record_id,
         message_ids=link.message_ids,snapshot_sha256=digest(link.snapshot),usage='MODEL_REPORTED_USED').model_dump(mode='json')
         for ref,link in sources.items())
@@ -287,6 +306,11 @@ def _validate_saved(db,context,row,action,envelope,*,now=None):
         if source.domain=='schedule':
             s=snapshot[0];expected=f"{s['title'][:120]}; start_at={s['start_at']}; end_at={s['end_at'] or 'unknown'}"
             if r['summary']!=expected:raise ValueError('joint_schedule_changed')
+            if 'window' in r and r['window']!=dict(start_at=s['start_at'],end_at=s['end_at']):raise ValueError('joint_schedule_window_changed')
+    # 봉인된 표현은 유지하되 제안한 시간 여유가 사라진 응답은 재게시하지 않습니다.
+    from agent.activity_comparison import policy
+    for choice in material.plan.choices:
+        if choice.activity:policy(choice,material.question,material.rows,now,captured_at=material.captured_at)
     require_arguments(RecommendationArguments.model_validate(action.arguments),decision)
     if material.reply()!=envelope.response['reply']:raise ValueError('joint_reply_changed')
     return material

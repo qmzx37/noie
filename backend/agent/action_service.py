@@ -186,6 +186,11 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
         saved: list[AgentAction] = []
         for plan in sorted(data.plans, key=lambda item: item.execution_order):
             values = _action_values(data, plan)
+            if plan.action_type=='schedule' and data.message_id is not None:
+                from hashlib import sha256
+                source=db.scalar(select(Message).where(Message.id==data.message_id,Message.user_id==data.user_id,Message.role=='user')
+                    .execution_options(populate_existing=True))
+                if source is not None:values['metadata']['schedule_source_sha256']=sha256(source.content.encode('utf8')).hexdigest()
             if _place_ui:
                 from agent.place_review import UI_REQUIRED
                 if plan.tool_name!='manage_place_memory':raise ActionValidationError('place_tool_required')
@@ -292,6 +297,8 @@ def persist_action_plan(db: Session, data: PersistActionPlanRequest, *, _chat_ca
                     raise ActionConflictError('daily_registration_review_required')
             if _schedule_preview is not None and row.metadata_.get('schedule_preview')!=_schedule_preview:
                 raise ActionConflictError('schedule_preview_binding_changed')
+            if ('schedule_source_sha256' in row.metadata_ and row.metadata_['schedule_source_sha256']!=values['metadata'].get('schedule_source_sha256')):
+                raise ActionConflictError('schedule_source_changed')
             if _chat_binding is not None and (row.metadata_.get("chat_delivery") != _chat_binding
                     or row.arguments != values["arguments"] or row.conversation_id != data.conversation_id
                     or row.message_id != data.message_id):

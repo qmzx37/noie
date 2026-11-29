@@ -34,17 +34,19 @@ def read_sources(db, owner, now, question):
     now=utc_time(now)
     horizon=timedelta(hours=24 if '내일' in question or ('지금' not in question and any(w in question for w in ('오늘','하루'))) else 2)
     rows=list(db.scalars(_visible_schedules(owner).where(
-        schedule_source_predicate(owner,now,'RECOMMENDATION'),Schedule.start_at<=now+timedelta(hours=24),
+        schedule_source_predicate(owner,now,'RECOMMENDATION',include_revisions=True),Schedule.start_at<=now+timedelta(hours=24),
         or_(Schedule.start_at>=now,Schedule.end_at>=now)).order_by(Schedule.start_at,Schedule.id)
         .limit(25).execution_options(populate_existing=True)))
-    rows=authorized_schedules(db,owner,rows,now,'RECOMMENDATION')
+    verified={}
+    rows=authorized_schedules(db,owner,rows,now,'RECOMMENDATION',include_revisions=True,_verified=verified)
     rows=[r for r in rows if utc_time(r.start_at)<=now+horizon][:3]
     selection=tuple((str(r.id),r.revision,utc_time(r.updated_at).isoformat()) for r in rows)
     window=EvidenceWindow(from_at=now,to_at=now+timedelta(hours=24),timezone_name='UTC')
     result=[]
     for index,row in enumerate(rows):
         # 기존 Schedule reader가 승인, 최초 원문, 변경 이력, 정책을 검증합니다.
-        item=_single(db,owner,row,window,now)
+        # 같은 짧은 읽기에서 검증한 이력만 재사용하며 모델 호출을 넘어 보관하지 않습니다.
+        item=verified.get(row.id) or _single(db,owner,row,window,now,require_binding=row.revision>1)
         if item.status!='active':raise ValueError('schedule_source_inactive')
         source=item.source
         result.append(ScheduleOrigin(owner,row.id,f'schedule_{index}',
