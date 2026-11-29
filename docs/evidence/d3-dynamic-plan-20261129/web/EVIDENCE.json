@@ -1,0 +1,709 @@
+{
+  "results": [
+    {
+      "id": "TPWEB01-read",
+      "status": "PASS",
+      "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "auto_chat": 0,
+      "recommendation_delta": 1,
+      "body_delta": 0,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    },
+    {
+      "id": "TPWEB02-dependent-record",
+      "status": "PASS",
+      "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "auto_chat": 0,
+      "recommendation_delta": 1,
+      "body_delta": 1,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    },
+    {
+      "id": "TPWEB03-held",
+      "status": "PASS",
+      "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+      "auto_chat": 0,
+      "recommendation_delta": 0,
+      "body_delta": 0,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    }
+  ],
+  "HTTP": [
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "6c0ceb3e-36cb-4b41-b84c-75268aeacf20"
+      }
+    },
+    {
+      "stage": "TPWEB01-read",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+        "messages": [],
+        "request_id": "9cbadb4a-3748-46ff-a24c-343154087b16"
+      },
+      "asgi_status": 200,
+      "SQL": 606,
+      "DML": 14,
+      "status": 200,
+      "response": {
+        "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5",
+        "user_message_id": "23b2cdb6-6a64-472a-bc2b-ac3b25827a37",
+        "request_id": "9cbadb4a-3748-46ff-a24c-343154087b16",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "stage": "TPWEB01-read",
+      "method": "POST",
+      "path": "/extract-daily-trace",
+      "body": {
+        "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+        "current_date": "2026-11-29"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "stage": "TPWEB01-read",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "6c0ceb3e-36cb-4b41-b84c-75268aeacf20"
+      }
+    },
+    {
+      "stage": "TPWEB01-read",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=23b2cdb6-6a64-472a-bc2b-ac3b25827a37",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 54,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5",
+        "message_id": "23b2cdb6-6a64-472a-bc2b-ac3b25827a37",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘."
+          },
+          {
+            "role": "assistant",
+            "content": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?"
+          }
+        ],
+        "request_id": "e10451db-b354-4790-be30-315d5d6b1387",
+        "conversation_id": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5"
+      },
+      "asgi_status": 200,
+      "SQL": 745,
+      "DML": 18,
+      "status": 200,
+      "response": {
+        "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5",
+        "user_message_id": "d8049d6d-7e5d-43b9-bd27-0ddd46c382e8",
+        "request_id": "e10451db-b354-4790-be30-315d5d6b1387",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "method": "POST",
+      "path": "/extract-daily-trace",
+      "body": {
+        "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+        "current_date": "2026-11-29"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "6c0ceb3e-36cb-4b41-b84c-75268aeacf20"
+      }
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=23b2cdb6-6a64-472a-bc2b-ac3b25827a37",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 38,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5",
+        "message_id": "23b2cdb6-6a64-472a-bc2b-ac3b25827a37",
+        "content_role": "proposal",
+        "state": "restricted",
+        "reply": null
+      }
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=d8049d6d-7e5d-43b9-bd27-0ddd46c382e8",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 60,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5",
+        "message_id": "d8049d6d-7e5d-43b9-bd27-0ddd46c382e8",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘."
+          },
+          {
+            "role": "assistant",
+            "content": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?"
+          },
+          {
+            "role": "user",
+            "content": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘."
+          },
+          {
+            "role": "assistant",
+            "content": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?"
+          }
+        ],
+        "request_id": "69c5c4a5-b5df-4cbc-8334-d6e9d4cc113e",
+        "conversation_id": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5"
+      },
+      "asgi_status": 200,
+      "SQL": 122,
+      "DML": 6,
+      "status": 200,
+      "response": {
+        "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5",
+        "user_message_id": "5be1d8c6-14ec-4703-9884-f4b50de09da4",
+        "request_id": "69c5c4a5-b5df-4cbc-8334-d6e9d4cc113e"
+      }
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "POST",
+      "path": "/extract-daily-trace",
+      "body": {
+        "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+        "current_date": "2026-11-29"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "6c0ceb3e-36cb-4b41-b84c-75268aeacf20"
+      }
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=23b2cdb6-6a64-472a-bc2b-ac3b25827a37",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 38,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5",
+        "message_id": "23b2cdb6-6a64-472a-bc2b-ac3b25827a37",
+        "content_role": "proposal",
+        "state": "restricted",
+        "reply": null
+      }
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=d8049d6d-7e5d-43b9-bd27-0ddd46c382e8",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 60,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5",
+        "message_id": "d8049d6d-7e5d-43b9-bd27-0ddd46c382e8",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=5be1d8c6-14ec-4703-9884-f4b50de09da4",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 19,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5",
+        "message_id": "5be1d8c6-14ec-4703-9884-f4b50de09da4",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+      }
+    }
+  ],
+  "browser_requests": [
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB01-read",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/chat",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB01-read",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/extract-daily-trace",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB01-read",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "TPWEB01-read",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB01-read",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=23b2cdb6-6a64-472a-bc2b-ac3b25827a37",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/chat",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/extract-daily-trace",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=23b2cdb6-6a64-472a-bc2b-ac3b25827a37",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=d8049d6d-7e5d-43b9-bd27-0ddd46c382e8",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/chat",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/extract-daily-trace",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=23b2cdb6-6a64-472a-bc2b-ac3b25827a37",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=d8049d6d-7e5d-43b9-bd27-0ddd46c382e8",
+      "status": 200
+    },
+    {
+      "stage": "TPWEB03-held",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=16e8126e-6ed4-4a7e-adab-1f6e56f944e5&message_id=5be1d8c6-14ec-4703-9884-f4b50de09da4",
+      "status": 200
+    }
+  ],
+  "blocked": [
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.gstatic.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "TPWEB01-read",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "TPWEB01-read",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "TPWEB01-read",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "TPWEB01-read",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "TPWEB01-read",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "TPWEB01-read",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "TPWEB02-dependent-record",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "TPWEB03-held",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "TPWEB03-held",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "TPWEB03-held",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "TPWEB03-held",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "TPWEB03-held",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    }
+  ],
+  "cleanup": {
+    "worker_stopped": true,
+    "servers_stopped": true
+  }
+}

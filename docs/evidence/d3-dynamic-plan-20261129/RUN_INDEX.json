@@ -1,0 +1,541 @@
+[
+  {
+    "run": "before",
+    "sha256": "7aa030e26544815c008cc5f020f203ce86f947246289535c19d3c4791f6882e3",
+    "results": [
+      {
+        "id": "TP01",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 80, in read\n    c.assertIsNotNone(trace, 'Active /chat must consume the source-bound task plan')\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None : Active /chat must consume the source-bound task plan\n"
+      },
+      {
+        "id": "TP02",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 90, in record\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP03",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 117, in <lambda>\n    return dict(TP01=read, TP02=record, TP03=lambda c:blocked(c,'read_failure'),\n                                                      ~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP04",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 118, in <lambda>\n    TP04=lambda c:blocked(c,'record_failure'), TP05=lambda c:blocked(c,'cycle'),\n                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 102, in blocked\n    _, trace = send(c, mode)\n               ~~~~^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 67, in send\n    value = h['say'](c, q, body=body, mutate=observe)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_judgment_tests.py\", line 73, in say\n    response=c.request('/chat',body or dict(text=text,conversation_id=str(c.cid),request_id=str(uuid4())),expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 503 != 200 : {\"detail\":\"추천 결과를 안전하게 저장하지 못했습니다.\"}\n"
+      },
+      {
+        "id": "TP05",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 118, in <lambda>\n    TP04=lambda c:blocked(c,'record_failure'), TP05=lambda c:blocked(c,'cycle'),\n                                                             ~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP06",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 119, in <lambda>\n    TP06=lambda c:blocked(c,'duplicate'), TP07=lambda c:blocked(c,'unrequested'), TP08=independent)\n                  ~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP07",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 119, in <lambda>\n    TP06=lambda c:blocked(c,'duplicate'), TP07=lambda c:blocked(c,'unrequested'), TP08=independent)\n                                                        ~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP08",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 112, in independent\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      }
+    ]
+  },
+  {
+    "run": "after-initial",
+    "sha256": "0257f5213de737eeee16438b9fa4e82bdc05860d578d6cb107a5c6e600553fd9",
+    "results": [
+      {
+        "id": "TP01",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 80, in read\n    c.assertIsNotNone(trace, 'Active /chat must consume the source-bound task plan')\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None : Active /chat must consume the source-bound task plan\n"
+      },
+      {
+        "id": "TP02",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 90, in record\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP03",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 117, in <lambda>\n    return dict(TP01=read, TP02=record, TP03=lambda c:blocked(c,'read_failure'),\n                                                      ~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP04",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 118, in <lambda>\n    TP04=lambda c:blocked(c,'record_failure'), TP05=lambda c:blocked(c,'cycle'),\n                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 102, in blocked\n    _, trace = send(c, mode)\n               ~~~~^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 67, in send\n    value = h['say'](c, q, body=body, mutate=observe)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_judgment_tests.py\", line 73, in say\n    response=c.request('/chat',body or dict(text=text,conversation_id=str(c.cid),request_id=str(uuid4())),expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 503 != 200 : {\"detail\":\"추천 결과를 안전하게 저장하지 못했습니다.\"}\n"
+      },
+      {
+        "id": "TP05",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 118, in <lambda>\n    TP04=lambda c:blocked(c,'record_failure'), TP05=lambda c:blocked(c,'cycle'),\n                                                             ~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP06",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 119, in <lambda>\n    TP06=lambda c:blocked(c,'duplicate'), TP07=lambda c:blocked(c,'unrequested'), TP08=independent)\n                  ~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP07",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 119, in <lambda>\n    TP06=lambda c:blocked(c,'duplicate'), TP07=lambda c:blocked(c,'unrequested'), TP08=independent)\n                                                        ~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP08",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 112, in independent\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      }
+    ]
+  },
+  {
+    "run": "baseline",
+    "sha256": "901a8577cad7b2fc3b24e4e2f904ba055a92accbafbc2de5edc04b977ecb43e0",
+    "results": [
+      {
+        "id": "TP01",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 80, in read\n    c.assertIsNotNone(trace, 'Active /chat must consume the source-bound task plan')\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None : Active /chat must consume the source-bound task plan\n"
+      },
+      {
+        "id": "TP02",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 90, in record\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP03",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 117, in <lambda>\n    return dict(TP01=read, TP02=record, TP03=lambda c:blocked(c,'read_failure'),\n                                                      ~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP04",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 118, in <lambda>\n    TP04=lambda c:blocked(c,'record_failure'), TP05=lambda c:blocked(c,'cycle'),\n                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 102, in blocked\n    _, trace = send(c, mode)\n               ~~~~^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 67, in send\n    value = h['say'](c, q, body=body, mutate=observe)\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d3_judgment_tests.py\", line 73, in say\n    response=c.request('/chat',body or dict(text=text,conversation_id=str(c.cid),request_id=str(uuid4())),expected)\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 503 != 200 : {\"detail\":\"추천 결과를 안전하게 저장하지 못했습니다.\"}\n"
+      },
+      {
+        "id": "TP05",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 118, in <lambda>\n    TP04=lambda c:blocked(c,'record_failure'), TP05=lambda c:blocked(c,'cycle'),\n                                                             ~~~~~~~^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP06",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 119, in <lambda>\n    TP06=lambda c:blocked(c,'duplicate'), TP07=lambda c:blocked(c,'unrequested'), TP08=independent)\n                  ~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP07",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 119, in <lambda>\n    TP06=lambda c:blocked(c,'duplicate'), TP07=lambda c:blocked(c,'unrequested'), TP08=independent)\n                                                        ~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 103, in blocked\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "TP08",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 112, in independent\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      }
+    ]
+  },
+  {
+    "run": "after-routing",
+    "sha256": "a67ffbe62cbd9284cfaec9599e804ab95ad3a87ae4fdcdd925eda1dfd56ce887",
+    "results": [
+      {
+        "id": "TP01",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP02",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP03",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP04",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP05",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP06",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP07",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP08",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "tasks-final",
+    "sha256": "82a58593963f7d9e1a03a0d4b7c0ce5fe96849dcd5245f0899c1a0b913df3a67",
+    "results": [
+      {
+        "id": "TP01",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP02",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP03",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP04",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP05",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP06",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP07",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP08",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP09",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP10",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "tasks-source-final",
+    "sha256": "7edfa8a4974066ca7568e76ff5db4bf56d256cbda0760ffc256c2ab97b02b270",
+    "results": [
+      {
+        "id": "TP01",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP02",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP03",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP04",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP05",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP06",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP07",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP08",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP09",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP10",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "task-recovery",
+    "sha256": "ab0eb04df6c20ff0ff716ea76dd123d9dd062a1de1fe979b3240350e693cac83",
+    "results": [
+      {
+        "id": "TP11",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP12",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "routing-adapter",
+    "sha256": "3d983e39cbd75a54edac11f6f401bfdeedb7383c35a3cdca0c567be3437d4b44",
+    "results": [
+      {
+        "id": "TP13",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "compound-baseline",
+    "sha256": "9d1881a43eabf85a269b5b9396b6f7c4085e8a880065d4b8ecf0872f7abc1348",
+    "results": [
+      {
+        "id": "GR01",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_compound_reconsideration_tests.py\", line 68, in <lambda>\n    return dict(GR01=lambda c:run(c,'normal'), GR02=run,\n                              ~~~^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_compound_reconsideration_tests.py\", line 42, in run\n    c.assertIsNotNone(runtimes[0])\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      },
+      {
+        "id": "GR02",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_compound_reconsideration_tests.py\", line 42, in run\n    c.assertIsNotNone(runtimes[0])\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      }
+    ]
+  },
+  {
+    "run": "compound",
+    "sha256": "fa465faa689d715915832760d178ae20f9ad4154bc419677291db4f1f963ab82",
+    "results": [
+      {
+        "id": "GR01",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "GR02",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "GR03",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "GR04",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "GR05",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "GR06",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "GR07",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "GR08",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "GR09",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "GR10",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "normal-baseline",
+    "sha256": "a5c5968bbe224d34e39b2350bd80d1230ae3bb81e314cfc1be70a286af13de15",
+    "results": [
+      {
+        "id": "PRPAIRED",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "profile-impact",
+    "sha256": "23a9487be393bf77ca9b6bb29443bd09a8e8045db220277ee178a8536d55ddf5",
+    "results": [
+      {
+        "id": "PRPAIRED",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "PR03",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "PR04",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "PR05",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "PR07",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "PRLOSS",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "PRSWITCH",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "PRBUDGET",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "task-cost-before",
+    "sha256": "b6b35ff595f4ba55605116b70ecd252fda6bee0bd8e372f52079887726c96acd",
+    "results": [
+      {
+        "id": "TPPAIRED",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 191, in paired\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      }
+    ]
+  },
+  {
+    "run": "task-cost-after",
+    "sha256": "2750a979671d84394822f7e8e989fcb1ac8b7eb7eb318b3a6637a800ce7f5948",
+    "results": [
+      {
+        "id": "TPPAIRED",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "record-impact",
+    "sha256": "42d0f09f89b84794f172dea7e255ebe7b500a3453c2ec55c40739c82014140b1",
+    "results": [
+      {
+        "id": "DC09",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "task-metrics-before",
+    "sha256": "c81c2ecf5cfb4db58a4f5bac6d4ae503510d7be2f4b51abbd778f9100faa48ad",
+    "results": [
+      {
+        "id": "TPPAIRED",
+        "status": "FAIL",
+        "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-dynamic-plan-baseline-20261129-1\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129\\backend\\evals\\d3_task_plan_tests.py\", line 222, in paired\n    c.assertIsNotNone(trace)\n    ~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1327, in assertIsNotNone\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: unexpectedly None\n"
+      }
+    ]
+  },
+  {
+    "run": "task-metrics-after",
+    "sha256": "b4d5374412fab9463f1e2bdd53bba59b6ee7a60f3b976b464ec7494de869cf96",
+    "results": [
+      {
+        "id": "TPPAIRED",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "fresh-request",
+    "sha256": "18392072c4e07f426bd2fd76e16d191161c2ebbedb65217f2bcc1334f81d90bb",
+    "results": [
+      {
+        "id": "GR11",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  },
+  {
+    "run": "span-boundaries",
+    "sha256": "e1f02a63e0d9e5c5a4593b24d1196dc7db213b20fc84320d2876b8ca5a923975",
+    "results": [
+      {
+        "id": "TP14",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TP15",
+        "status": "PASS",
+        "error": null
+      },
+      {
+        "id": "TPPAIRED",
+        "status": "PASS",
+        "error": null
+      }
+    ]
+  }
+]

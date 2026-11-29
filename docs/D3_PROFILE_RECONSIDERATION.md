@@ -106,3 +106,10 @@ operations. Object compatibility HOLD, PostgreSQL concurrency HOLD, Safe Mode
 adoption HOLD, Behavior HOLD, shared-response partial reuse HOLD and Release
 BLOCKED remain. No production access, migration, model download, paid call, push,
 merge or deployment occurred.
+
+## Compound Task Follow-Up
+
+The subsequent request-local dependency and general reconsideration binding is
+recorded separately in [D3_TASK_PLANNING.md](D3_TASK_PLANNING.md).
+Product `0734400e5ea47a00254cd270011ab2b39631451e` does not turn this historical
+specialized-profile PASS into general planning completion. D-3 remains PARTIAL.

@@ -1,0 +1,42 @@
+{
+  "version": "158.0.8127.38",
+  "headless": true,
+  "results": [
+    {
+      "id": "TPWEB01-read",
+      "status": "PASS",
+      "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "auto_chat": 0,
+      "recommendation_delta": 1,
+      "body_delta": 0,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    },
+    {
+      "id": "TPWEB02-dependent-record",
+      "status": "PASS",
+      "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "auto_chat": 0,
+      "recommendation_delta": 1,
+      "body_delta": 1,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    },
+    {
+      "id": "TPWEB03-held",
+      "status": "PASS",
+      "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+      "auto_chat": 0,
+      "recommendation_delta": 0,
+      "body_delta": 0,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    }
+  ],
+  "page_errors": [],
+  "actual_model": "NOT_RUN",
+  "native": "NOT_RUN"
+}

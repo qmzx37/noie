@@ -1,0 +1,88 @@
+{
+  "installedAt": 39.599999994039536,
+  "readyState": "loading",
+  "mutationCount": 27,
+  "exposures": [],
+  "firstTexts": [
+    {
+      "at": 292.90000000596046,
+      "kind": "added",
+      "text": "계정 삭제"
+    },
+    {
+      "at": 293.2999999821186,
+      "kind": "added",
+      "text": "로그아웃"
+    },
+    {
+      "at": 293.2999999821186,
+      "kind": "added",
+      "text": "noie"
+    },
+    {
+      "at": 293.2999999821186,
+      "kind": "added",
+      "text": "+ 새 채팅"
+    },
+    {
+      "at": 293.2999999821186,
+      "kind": "added",
+      "text": "꿈의 조각"
+    },
+    {
+      "at": 293.2999999821186,
+      "kind": "added",
+      "text": "감정 창고"
+    },
+    {
+      "at": 293.2999999821186,
+      "kind": "added",
+      "text": "하루의 흔적"
+    },
+    {
+      "at": 293.2999999821186,
+      "kind": "added",
+      "text": "프로젝트"
+    },
+    {
+      "at": 293.2999999821186,
+      "kind": "added",
+      "text": "+ 새 프로젝트"
+    },
+    {
+      "at": 293.2999999821186,
+      "kind": "added",
+      "text": "채팅 목록"
+    },
+    {
+      "at": 293.2999999821186,
+      "kind": "added",
+      "text": "새 채팅"
+    },
+    {
+      "at": 293.2999999821186,
+      "kind": "added",
+      "text": "21:59"
+    }
+  ],
+  "responses": [
+    {
+      "at": 547.4000000059605,
+      "status": 200
+    },
+    {
+      "at": 836.1999999880791,
+      "status": 200
+    }
+  ],
+  "storage": [
+    {
+      "at": 319,
+      "operation": "setItem",
+      "valueChanged": false,
+      "value": "[{\"id\":\"place-web\",\"title\":\"작업 의존성 검증\",\"messages\":[{\"id\":\"user-1795957138059-kuncdqk2bcd\",\"role\":\"user\",\"text\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-29T12:58:58.059Z\"},{\"id\":\"assistant-1795957138059-6gx38olvh9v\",\"role\":\"assistant\",\"text\":\"확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"reply\":\"확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"16e8126e-6ed4-4a7e-adab-1f6e56f944e5\",\"messageId\":\"23b2cdb6-6a64-472a-bc2b-ac3b25827a37\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"normalizedText\":\"지금 몸이 피곤해 일정을 확인한 다음 공부할지 쉴지 추천해줘\",\"confidence\":1,\"reason\":\"원문에 결속된 완료 보고 확인 없음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T12:58:58.059Z\"},{\"id\":\"user-1795957141229-c5cy3x17ssn\",\"role\":\"user\",\"text\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-29T12:59:01.228Z\"},{\"id\":\"assistant-1795957141228-3r5jn4aj53z\",\"role\":\"assistant\",\"text\":\"확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"reply\":\"확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"16e8126e-6ed4-4a7e-adab-1f6e56f944e5\",\"messageId\":\"d8049d6d-7e5d-43b9-bd27-0ddd46c382e8\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"normalizedText\":\"지금 몸이 피곤해 일정을 확인한 다음 공부할지 쉴지 추천해줘\",\"confidence\":1,\"reason\":\"원문에 결속된 완료 보고 확인 없음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T12:59:01.228Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T12:59:04.699Z\",\"backendConversationId\":\"16e8126e-6ed4-4a7e-adab-1f6e56f944e5\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+    }
+  ],
+  "blockedSockets": [],
+  "initialSessions": "[{\"id\":\"place-web\",\"title\":\"작업 의존성 검증\",\"messages\":[{\"id\":\"user-1795957138059-kuncdqk2bcd\",\"role\":\"user\",\"text\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-29T12:58:58.059Z\"},{\"id\":\"assistant-1795957138059-6gx38olvh9v\",\"role\":\"assistant\",\"text\":\"확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"reply\":\"확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"16e8126e-6ed4-4a7e-adab-1f6e56f944e5\",\"messageId\":\"23b2cdb6-6a64-472a-bc2b-ac3b25827a37\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"normalizedText\":\"지금 몸이 피곤해 일정을 확인한 다음 공부할지 쉴지 추천해줘\",\"confidence\":1,\"reason\":\"원문에 결속된 완료 보고 확인 없음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T12:58:58.059Z\"},{\"id\":\"user-1795957141229-c5cy3x17ssn\",\"role\":\"user\",\"text\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-29T12:59:01.228Z\"},{\"id\":\"assistant-1795957141228-3r5jn4aj53z\",\"role\":\"assistant\",\"text\":\"확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"reply\":\"확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"16e8126e-6ed4-4a7e-adab-1f6e56f944e5\",\"messageId\":\"d8049d6d-7e5d-43b9-bd27-0ddd46c382e8\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.\",\"normalizedText\":\"지금 몸이 피곤해 일정을 확인한 다음 공부할지 쉴지 추천해줘\",\"confidence\":1,\"reason\":\"원문에 결속된 완료 보고 확인 없음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T12:59:01.228Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T12:59:04.699Z\",\"backendConversationId\":\"16e8126e-6ed4-4a7e-adab-1f6e56f944e5\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+}

@@ -1,0 +1,24 @@
+{
+  "ready": true,
+  "owner": "6c0ceb3e-36cb-4b41-b84c-75268aeacf20",
+  "conversation": "16e8126e-6ed4-4a7e-adab-1f6e56f944e5",
+  "audit": {
+    "fingerprint": "6b19a16c57c6bd3bfe2a2a1bc12137340a8f86004d61801574e6d48850404053",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "body_rows": 1,
+    "actions": [
+      {
+        "id": "3eb7f367-c67f-40d1-aee1-1b651e971710",
+        "tool": "record_body_state",
+        "status": "completed"
+      },
+      {
+        "id": "935d019e-c009-465e-a3a2-3b592c53f130",
+        "tool": "create_schedule",
+        "status": "completed"
+      }
+    ]
+  }
+}

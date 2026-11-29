@@ -1,0 +1,86 @@
+{
+  "base": "5aac0bdb09eb7ebea20930856c4bf21ea7f8aa57",
+  "files": [
+    {
+      "path": "backend/agent/task_plan.py",
+      "sha256": "fe97ef9959af85c3ab0153e456b703788b73b3177ee0904f6e7bf746610002ab",
+      "canonical_sha256": "fe97ef9959af85c3ab0153e456b703788b73b3177ee0904f6e7bf746610002ab"
+    },
+    {
+      "path": "backend/agent/schemas.py",
+      "sha256": "3ca61f991c71725ef2ea7148599910b6d131c961d870a32b5b18512591a241d5",
+      "canonical_sha256": "4da8dece081313c2ae735aa307f48804256e48086fef6caa521953fa934ee076"
+    },
+    {
+      "path": "backend/agent/orchestrator.py",
+      "sha256": "c7173a7bd713015c2dfd11e674cebc663da00d590d248894f36fd7901f056a1a",
+      "canonical_sha256": "63f72ce471f2edb88c6fb28fa257d360310fd5fece9b16df6122d2a9d0c0242c"
+    },
+    {
+      "path": "backend/agent/lv4/context_bridge.py",
+      "sha256": "b54441021a1e598c9adc2c23d2088395f3b1fda54aa12c36f1ba11b38954d5dc",
+      "canonical_sha256": "74829f8a876a01336ae83e500126e6ceb71414414236fb551eb08fdb36db8d77"
+    },
+    {
+      "path": "backend/agent/lv4/reconsideration.py",
+      "sha256": "38c3e5bb8f23d6383b85b09989c6b869747aa0569319abd2562a63618eca47e4",
+      "canonical_sha256": "38c3e5bb8f23d6383b85b09989c6b869747aa0569319abd2562a63618eca47e4"
+    },
+    {
+      "path": "backend/chat_agent_integration_service.py",
+      "sha256": "1efa20c3db492105a04cba74d25932d43b7860fe1732f8cbebfcfd844f85748b",
+      "canonical_sha256": "73d0ddf4206beb9c931d273ea08b3a839a39e98f3001e6c306b984c7cd4b2262"
+    },
+    {
+      "path": "backend/lv4_production_service.py",
+      "sha256": "c0a24c273e34e6003c19a95af0ac32d5825e92be2019c731cd2114e011ab6c1d",
+      "canonical_sha256": "b24dc8620ce09b6ace7b4b6754ed9b938318f163a7d68294fbda0543ad932f27"
+    },
+    {
+      "path": "backend/main.py",
+      "sha256": "11e52da12b462a0ccb80fa518ee881c0c02ecc40c4ef77bd1c351ceb549b03fa",
+      "canonical_sha256": "0bb914cf9c0f62edb53c9790f2ed7f9586fcc67909e136a56ab00da66f34423b"
+    },
+    {
+      "path": "backend/evals/d3_task_plan_tests.py",
+      "sha256": "57d788d137c81482ed7121efecab3d9c21afd43d5d00a96275fdec05475c5439",
+      "canonical_sha256": "57d788d137c81482ed7121efecab3d9c21afd43d5d00a96275fdec05475c5439"
+    },
+    {
+      "path": "backend/evals/d3_compound_reconsideration_tests.py",
+      "sha256": "7e122726c1fa4bc0b843a552c8963b64c82e93c638bfbe28ffae97528393d44c",
+      "canonical_sha256": "7e122726c1fa4bc0b843a552c8963b64c82e93c638bfbe28ffae97528393d44c"
+    }
+  ],
+  "AST": "PASS",
+  "diff_check": "PASS",
+  "protected_equal": [
+    "backend/agent/action_service.py",
+    "backend/agent/executor_service.py",
+    "backend/chat_persistence_service.py",
+    "backend/chat_recovery_service.py",
+    "backend/agent/chat_recommendation_binding.py",
+    "backend/agent/suggest_recommendation_executor.py",
+    "backend/agent/lv4/read_providers.py",
+    "backend/agent/lv4/critic_specialist.py",
+    "backend/agent/lv4/arbitrator_specialist.py",
+    "backend/agent/lv4/recommendation_specialist.py",
+    "backend/evals/run_collaboration_pipeline_tests.py",
+    "backend/resource_budget.py"
+  ],
+  "mobile_equal": 97,
+  "assets": [
+    {
+      "path": "asset-manifest.json",
+      "sha256": "0deac1755136ca2b91713c05c083af6fb14b8354f631669a8b9462bb0c391e93"
+    },
+    {
+      "path": "index.html",
+      "sha256": "b23a1d5cb4b0bbeaede558ad3a36e4a9415593a3573bbbf668f29a6ab4a82b4b"
+    },
+    {
+      "path": "static\\js\\bundle.js",
+      "sha256": "67fe5674d27b1913676b24d4d3d520b1274a17c5057de545f09a6d935c901bbd"
+    }
+  ]
+}

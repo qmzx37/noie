@@ -1,0 +1,1140 @@
+{
+  "normal": {
+    "before": {
+      "id": "PRPAIRED",
+      "status": "PASS",
+      "snapshot": {
+        "uid": "25b34930-15d4-4b6e-847b-8a3059d6b3b1",
+        "oid": "34cac2c8-c360-4b0e-8235-aeadf53c6ac2",
+        "cid": "7feed029-ea17-46ad-844e-5ea4e4eb7010",
+        "memory": {
+          "memory_id": "410a38d7-cbef-44db-8516-6eea395cd4c9",
+          "content": "노트북은 발열 때문에 불편했어.",
+          "relevance": 0.95,
+          "reason": "Same original Object report, not an independent fact",
+          "confidence": 0.95,
+          "created_at": null,
+          "updated_at": null
+        },
+        "fingerprint": "6cf8623251d9afb961e139053910d71deef126ef99515f97f0c2a3212fe01eb0",
+        "sha256": "281ae8170fdb2b5123511a1aefd50f079f8ed1853410b6d3da7a062a1abc3568",
+        "body": {
+          "text": "개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "7feed029-ea17-46ad-844e-5ea4e4eb7010",
+          "request_id": "666e0588-0ab2-4f70-b7dd-a0b6260820d1"
+        }
+      },
+      "requests": [
+        {
+          "SQL": 1041,
+          "DML": 15,
+          "http": 200,
+          "reply_chars": 212
+        }
+      ],
+      "recommendation_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          29860
+        ]
+      ],
+      "schema_chars": [
+        [
+          7255
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [],
+      "task_plans": []
+    },
+    "after": {
+      "id": "PRPAIRED",
+      "status": "PASS",
+      "snapshot": {
+        "uid": "25b34930-15d4-4b6e-847b-8a3059d6b3b1",
+        "oid": "34cac2c8-c360-4b0e-8235-aeadf53c6ac2",
+        "cid": "7feed029-ea17-46ad-844e-5ea4e4eb7010",
+        "memory": {
+          "memory_id": "410a38d7-cbef-44db-8516-6eea395cd4c9",
+          "content": "노트북은 발열 때문에 불편했어.",
+          "relevance": 0.95,
+          "reason": "Same original Object report, not an independent fact",
+          "confidence": 0.95,
+          "created_at": null,
+          "updated_at": null
+        },
+        "fingerprint": "6cf8623251d9afb961e139053910d71deef126ef99515f97f0c2a3212fe01eb0",
+        "sha256": "281ae8170fdb2b5123511a1aefd50f079f8ed1853410b6d3da7a062a1abc3568",
+        "body": {
+          "text": "개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "7feed029-ea17-46ad-844e-5ea4e4eb7010",
+          "request_id": "666e0588-0ab2-4f70-b7dd-a0b6260820d1"
+        }
+      },
+      "requests": [
+        {
+          "SQL": 1041,
+          "DML": 15,
+          "http": 200,
+          "reply_chars": 212
+        }
+      ],
+      "recommendation_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          29860
+        ]
+      ],
+      "schema_chars": [
+        [
+          7255
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [],
+      "task_plans": []
+    }
+  },
+  "planned_read": {
+    "before": {
+      "id": "TPPAIRED",
+      "status": "FAIL",
+      "snapshot": {
+        "uid": "8ee73e47-0c18-4dc5-85e9-9b991a4b8b4b",
+        "oid": "a7938b6c-288e-4a6c-8cfb-24943e24ea55",
+        "cid": "c7f229a3-ed91-4203-a057-7fec27606ad3",
+        "fingerprint": "a60be5a08886a071b2906bd6aaae763e6e9dc5decd568a13a83b32b7e64e13e4",
+        "sha256": "8c832ba6d5e14d8beb6523ed31ff567753d948fb82af9305f5d1854a3e7b3fac",
+        "body": {
+          "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+          "conversation_id": "c7f229a3-ed91-4203-a057-7fec27606ad3",
+          "request_id": "f8082b6b-088a-4d95-ab37-5af1fe33dfdb"
+        }
+      },
+      "requests": [
+        {
+          "SQL": 603,
+          "DML": 14,
+          "http": 200,
+          "reply_chars": 103
+        }
+      ],
+      "recommendation_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          28651
+        ]
+      ],
+      "schema_chars": [
+        [
+          6839
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [],
+      "task_plans": [
+        null
+      ]
+    },
+    "after": {
+      "id": "TPPAIRED",
+      "status": "PASS",
+      "snapshot": {
+        "uid": "8ee73e47-0c18-4dc5-85e9-9b991a4b8b4b",
+        "oid": "a7938b6c-288e-4a6c-8cfb-24943e24ea55",
+        "cid": "c7f229a3-ed91-4203-a057-7fec27606ad3",
+        "fingerprint": "a60be5a08886a071b2906bd6aaae763e6e9dc5decd568a13a83b32b7e64e13e4",
+        "sha256": "8c832ba6d5e14d8beb6523ed31ff567753d948fb82af9305f5d1854a3e7b3fac",
+        "body": {
+          "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+          "conversation_id": "c7f229a3-ed91-4203-a057-7fec27606ad3",
+          "request_id": "f8082b6b-088a-4d95-ab37-5af1fe33dfdb"
+        }
+      },
+      "requests": [
+        {
+          "SQL": 603,
+          "DML": 14,
+          "http": 200,
+          "reply_chars": 103
+        }
+      ],
+      "recommendation_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          28651
+        ]
+      ],
+      "schema_chars": [
+        [
+          6839
+        ]
+      ],
+      "provider_calls": [
+        {
+          "schedule": 1,
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [],
+      "task_plans": [
+        {
+          "tasks": {
+            "schedule": "completed",
+            "judge": "completed"
+          },
+          "order": [
+            "schedule",
+            "judge"
+          ],
+          "error": null,
+          "completed_action_orders": [],
+          "attempted_action_orders": [],
+          "fingerprint": "e465a13aeedf85ef887ac5f76914d46eb20a1ce57012af30f4ff0dc3a31284ea"
+        }
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "TP01",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 603,
+          "DML": 14,
+          "http": 200,
+          "reply_chars": 103
+        }
+      ],
+      "recommendation_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          28651
+        ]
+      ],
+      "schema_chars": [
+        [
+          6839
+        ]
+      ],
+      "provider_calls": [],
+      "output_chars": [],
+      "task_plans": [
+        {
+          "tasks": {
+            "schedule": "completed",
+            "judge": "completed"
+          },
+          "order": [
+            "schedule",
+            "judge"
+          ],
+          "error": null,
+          "completed_action_orders": [],
+          "attempted_action_orders": [],
+          "fingerprint": "fe73038463ce8f3b99b2cbc53ffe40660ca9e7dc0a422e0be2755847c459ae19"
+        }
+      ]
+    },
+    {
+      "id": "TP02",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 668,
+          "DML": 18,
+          "http": 200,
+          "reply_chars": 103
+        },
+        {
+          "SQL": 48,
+          "DML": 1,
+          "http": 200,
+          "reply_chars": 103
+        }
+      ],
+      "recommendation_calls": [
+        1,
+        0
+      ],
+      "input_chars": [
+        [
+          28651
+        ],
+        []
+      ],
+      "schema_chars": [
+        [
+          6839
+        ],
+        []
+      ],
+      "provider_calls": [],
+      "output_chars": [],
+      "task_plans": [
+        {
+          "tasks": {
+            "body": "completed",
+            "body_read": "completed",
+            "schedule": "completed",
+            "judge": "completed"
+          },
+          "order": [
+            "body",
+            "body_read",
+            "schedule",
+            "judge"
+          ],
+          "error": null,
+          "completed_action_orders": [
+            1
+          ],
+          "attempted_action_orders": [
+            1
+          ],
+          "fingerprint": "72674eac8cbc5f4d82de8997fac42ebff70bfc26bbea0733a2702e06f6c1784d"
+        },
+        null
+      ]
+    },
+    {
+      "id": "TP03",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 105,
+          "DML": 6,
+          "http": 200,
+          "reply_chars": 32
+        }
+      ],
+      "recommendation_calls": [
+        0
+      ],
+      "input_chars": [
+        []
+      ],
+      "schema_chars": [
+        []
+      ],
+      "provider_calls": [],
+      "output_chars": [],
+      "task_plans": [
+        {
+          "tasks": {
+            "schedule": "failed",
+            "judge": "held"
+          },
+          "order": [
+            "schedule",
+            "judge"
+          ],
+          "error": null,
+          "completed_action_orders": [],
+          "attempted_action_orders": [],
+          "fingerprint": "7988d00d1fd683cbc4de4308f3c100cf59e65207cfaf212eb6b5d7ac44008fcf"
+        }
+      ]
+    },
+    {
+      "id": "TP04",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 90,
+          "DML": 7,
+          "http": 200,
+          "reply_chars": 32
+        }
+      ],
+      "recommendation_calls": [
+        0
+      ],
+      "input_chars": [
+        []
+      ],
+      "schema_chars": [
+        []
+      ],
+      "provider_calls": [],
+      "output_chars": [],
+      "task_plans": [
+        {
+          "tasks": {
+            "body": "failed",
+            "body_read": "pending",
+            "schedule": "pending",
+            "judge": "held"
+          },
+          "order": [
+            "body",
+            "body_read",
+            "schedule",
+            "judge"
+          ],
+          "error": null,
+          "completed_action_orders": [],
+          "attempted_action_orders": [
+            1
+          ],
+          "fingerprint": "c88cee102337e81847809a6ebbcb856506948db8df229e71cb2dca86525bcd6a"
+        }
+      ]
+    },
+    {
+      "id": "TP05",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 62,
+          "DML": 6,
+          "http": 200,
+          "reply_chars": 32
+        }
+      ],
+      "recommendation_calls": [
+        0
+      ],
+      "input_chars": [
+        []
+      ],
+      "schema_chars": [
+        []
+      ],
+      "provider_calls": [],
+      "output_chars": [],
+      "task_plans": [
+        {
+          "tasks": {
+            "schedule": "blocked",
+            "judge": "held"
+          },
+          "order": [],
+          "error": "task_cycle",
+          "completed_action_orders": [],
+          "attempted_action_orders": [],
+          "fingerprint": "48011a1230be5ffe77f266f6bb4ce8c335c0a6892060105a980bffa73bddc308"
+        }
+      ]
+    },
+    {
+      "id": "TP06",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 62,
+          "DML": 6,
+          "http": 200,
+          "reply_chars": 32
+        }
+      ],
+      "recommendation_calls": [
+        0
+      ],
+      "input_chars": [
+        []
+      ],
+      "schema_chars": [
+        []
+      ],
+      "provider_calls": [],
+      "output_chars": [],
+      "task_plans": [
+        {
+          "tasks": {
+            "schedule": "blocked",
+            "judge": "held"
+          },
+          "order": [],
+          "error": "duplicate_task",
+          "completed_action_orders": [],
+          "attempted_action_orders": [],
+          "fingerprint": "e8c96932e391c3154aca8f01ad91e6aec902aa33e93b33fe051b0fc42386b13c"
+        }
+      ]
+    },
+    {
+      "id": "TP07",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 62,
+          "DML": 6,
+          "http": 200,
+          "reply_chars": 32
+        }
+      ],
+      "recommendation_calls": [
+        0
+      ],
+      "input_chars": [
+        []
+      ],
+      "schema_chars": [
+        []
+      ],
+      "provider_calls": [],
+      "output_chars": [],
+      "task_plans": [
+        {
+          "tasks": {
+            "schedule": "blocked",
+            "judge": "held"
+          },
+          "order": [],
+          "error": "task_source_mismatch",
+          "completed_action_orders": [],
+          "attempted_action_orders": [],
+          "fingerprint": "5c450e0997031eeb284c600f21880e5987c2b85d101ba1529a500469e0a7c8b0"
+        }
+      ]
+    },
+    {
+      "id": "TP08",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 472,
+          "DML": 14,
+          "http": 200,
+          "reply_chars": 103
+        }
+      ],
+      "recommendation_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          27846
+        ]
+      ],
+      "schema_chars": [
+        [
+          6824
+        ]
+      ],
+      "provider_calls": [],
+      "output_chars": [],
+      "task_plans": [
+        {
+          "tasks": {
+            "schedule": "completed",
+            "judge": "completed",
+            "unrelated": "failed"
+          },
+          "order": [
+            "schedule",
+            "judge",
+            "unrelated"
+          ],
+          "error": null,
+          "completed_action_orders": [],
+          "attempted_action_orders": [],
+          "fingerprint": "24e90f17f06005abe427e2cd200c0f0feb83ce76010dce568395cc13fc9bbc08"
+        }
+      ]
+    },
+    {
+      "id": "TP09",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 68,
+          "DML": 6,
+          "http": 200,
+          "reply_chars": 32
+        }
+      ],
+      "recommendation_calls": [
+        0
+      ],
+      "input_chars": [
+        []
+      ],
+      "schema_chars": [
+        []
+      ],
+      "provider_calls": [],
+      "output_chars": [],
+      "task_plans": [
+        {
+          "tasks": {
+            "change": "approval_required",
+            "schedule": "pending",
+            "judge": "held"
+          },
+          "order": [
+            "change",
+            "schedule",
+            "judge"
+          ],
+          "error": null,
+          "completed_action_orders": [],
+          "attempted_action_orders": [],
+          "fingerprint": "b72d1facc1cc405490df9db57e199b140e5a972da3a9d0b155cfa1b2fbc5a1c2"
+        }
+      ]
+    },
+    {
+      "id": "TP10",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 603,
+          "DML": 14,
+          "http": 200,
+          "reply_chars": 103
+        }
+      ],
+      "recommendation_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          28651
+        ]
+      ],
+      "schema_chars": [
+        [
+          6839
+        ]
+      ],
+      "provider_calls": [],
+      "output_chars": [],
+      "task_plans": [
+        {
+          "tasks": {
+            "state": "completed",
+            "schedule": "completed",
+            "judge": "completed"
+          },
+          "order": [
+            "state",
+            "schedule",
+            "judge"
+          ],
+          "error": null,
+          "completed_action_orders": [],
+          "attempted_action_orders": [],
+          "fingerprint": "e429e0d93144d0f4fbe80f94bb73c340361a3c0537e69841bdf1a85e282f87ea"
+        }
+      ]
+    }
+  ],
+  "compound": [
+    {
+      "id": "GR01",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 635,
+          "DML": 14,
+          "http": 200,
+          "reply_chars": 131
+        }
+      ],
+      "recommendation_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          26158
+        ]
+      ],
+      "schema_chars": [
+        [
+          4387
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1044
+      ],
+      "task_plans": []
+    },
+    {
+      "id": "GR02",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 754,
+          "DML": 14,
+          "http": 200,
+          "reply_chars": 131
+        }
+      ],
+      "recommendation_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28758
+        ]
+      ],
+      "schema_chars": [
+        [
+          4387,
+          4387
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034,
+        1044
+      ],
+      "task_plans": []
+    },
+    {
+      "id": "GR03",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 635,
+          "DML": 14,
+          "http": 200,
+          "reply_chars": 110
+        }
+      ],
+      "recommendation_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          26158
+        ]
+      ],
+      "schema_chars": [
+        [
+          4387
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1039
+      ],
+      "task_plans": []
+    },
+    {
+      "id": "GR04",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 407,
+          "DML": 6,
+          "http": 200,
+          "reply_chars": 32
+        }
+      ],
+      "recommendation_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28758
+        ]
+      ],
+      "schema_chars": [
+        [
+          4387,
+          4387
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034,
+        1034
+      ],
+      "task_plans": []
+    },
+    {
+      "id": "GR05",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 248,
+          "DML": 4,
+          "http": 403,
+          "reply_chars": 0
+        }
+      ],
+      "recommendation_calls": [
+        1
+      ],
+      "input_chars": [
+        [
+          26158
+        ]
+      ],
+      "schema_chars": [
+        [
+          4387
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034
+      ],
+      "task_plans": []
+    },
+    {
+      "id": "GR06",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 754,
+          "DML": 14,
+          "http": 200,
+          "reply_chars": 131
+        },
+        {
+          "SQL": 15,
+          "DML": 1,
+          "http": 409,
+          "reply_chars": 0
+        }
+      ],
+      "recommendation_calls": [
+        2,
+        0
+      ],
+      "input_chars": [
+        [
+          26158,
+          28758
+        ],
+        []
+      ],
+      "schema_chars": [
+        [
+          4387,
+          4387
+        ],
+        []
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        {}
+      ],
+      "output_chars": [
+        1034,
+        1044
+      ],
+      "task_plans": []
+    },
+    {
+      "id": "GR07",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 392,
+          "DML": 6,
+          "http": 200,
+          "reply_chars": 32
+        }
+      ],
+      "recommendation_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28758
+        ]
+      ],
+      "schema_chars": [
+        [
+          4387,
+          4387
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034,
+        1043
+      ],
+      "task_plans": []
+    },
+    {
+      "id": "GR08",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 348,
+          "DML": 6,
+          "http": 403,
+          "reply_chars": 0
+        }
+      ],
+      "recommendation_calls": [
+        2
+      ],
+      "input_chars": [
+        [
+          26158,
+          28758
+        ]
+      ],
+      "schema_chars": [
+        [
+          4387,
+          4387
+        ]
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        }
+      ],
+      "output_chars": [
+        1034,
+        1044
+      ],
+      "task_plans": []
+    },
+    {
+      "id": "GR09",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 741,
+          "DML": 14,
+          "http": 403,
+          "reply_chars": 0
+        },
+        {
+          "SQL": 22,
+          "DML": 1,
+          "http": 200,
+          "reply_chars": 131
+        }
+      ],
+      "recommendation_calls": [
+        2,
+        0
+      ],
+      "input_chars": [
+        [
+          26158,
+          28758
+        ],
+        []
+      ],
+      "schema_chars": [
+        [
+          4387,
+          4387
+        ],
+        []
+      ],
+      "provider_calls": [
+        {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        {}
+      ],
+      "output_chars": [
+        1034,
+        1044
+      ],
+      "task_plans": []
+    },
+    {
+      "id": "GR10",
+      "status": "PASS",
+      "snapshot": null,
+      "requests": [
+        {
+          "SQL": 83,
+          "DML": 6,
+          "http": 200,
+          "reply_chars": 9
+        }
+      ],
+      "recommendation_calls": [
+        0
+      ],
+      "input_chars": [
+        []
+      ],
+      "schema_chars": [
+        []
+      ],
+      "provider_calls": [
+        {}
+      ],
+      "output_chars": [],
+      "task_plans": []
+    }
+  ],
+  "model_counts": "Recommendation adapter callbacks; routing/analyzer/general reply are controlled synthetic boundaries.",
+  "sql_scope": "c.request actual /chat instrumentation; TP observers read BodyStateEvent once per model callback, included in SQL.",
+  "actual_model": "NOT_RUN",
+  "speedup": "NOT_CLAIMED",
+  "routing_schema": {
+    "before": {
+      "schema_chars": 17020
+    },
+    "after": {
+      "schema_chars": 18373
+    },
+    "scope": "Static routing schema size only; routing inference is synthetic, tokens and real-model cost NOT_RUN."
+  }
+}

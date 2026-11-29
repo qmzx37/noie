@@ -1,0 +1,211 @@
+{
+  "product": "0734400e5ea47a00254cd270011ab2b39631451e",
+  "tasks": [
+    {
+      "id": "TP01",
+      "before": "FAIL",
+      "after": "PASS",
+      "run": "tasks-source-final"
+    },
+    {
+      "id": "TP02",
+      "before": "FAIL",
+      "after": "PASS",
+      "run": "tasks-source-final"
+    },
+    {
+      "id": "TP03",
+      "before": "FAIL",
+      "after": "PASS",
+      "run": "tasks-source-final"
+    },
+    {
+      "id": "TP04",
+      "before": "FAIL",
+      "after": "PASS",
+      "run": "tasks-source-final"
+    },
+    {
+      "id": "TP05",
+      "before": "FAIL",
+      "after": "PASS",
+      "run": "tasks-source-final"
+    },
+    {
+      "id": "TP06",
+      "before": "FAIL",
+      "after": "PASS",
+      "run": "tasks-source-final"
+    },
+    {
+      "id": "TP07",
+      "before": "FAIL",
+      "after": "PASS",
+      "run": "tasks-source-final"
+    },
+    {
+      "id": "TP08",
+      "before": "FAIL",
+      "after": "PASS",
+      "run": "tasks-source-final"
+    },
+    {
+      "id": "TP09",
+      "before": "NOT_RUN",
+      "after": "PASS",
+      "run": "tasks-source-final"
+    },
+    {
+      "id": "TP10",
+      "before": "NOT_RUN",
+      "after": "PASS",
+      "run": "tasks-source-final"
+    },
+    {
+      "id": "TP11",
+      "before": "NOT_RUN",
+      "after": "PASS",
+      "run": "task-recovery"
+    },
+    {
+      "id": "TP12",
+      "before": "NOT_RUN",
+      "after": "PASS",
+      "run": "task-recovery"
+    },
+    {
+      "id": "TP13",
+      "before": "NOT_RUN",
+      "after": "PASS",
+      "run": "routing-adapter"
+    },
+    {
+      "id": "TP14",
+      "before": "NOT_RUN",
+      "after": "PASS",
+      "run": "span-boundaries"
+    },
+    {
+      "id": "TP15",
+      "before": "NOT_RUN",
+      "after": "PASS",
+      "run": "span-boundaries"
+    }
+  ],
+  "compound": [
+    {
+      "id": "GR01",
+      "status": "PASS",
+      "run": "compound"
+    },
+    {
+      "id": "GR02",
+      "status": "PASS",
+      "run": "compound"
+    },
+    {
+      "id": "GR03",
+      "status": "PASS",
+      "run": "compound"
+    },
+    {
+      "id": "GR04",
+      "status": "PASS",
+      "run": "compound"
+    },
+    {
+      "id": "GR05",
+      "status": "PASS",
+      "run": "compound"
+    },
+    {
+      "id": "GR06",
+      "status": "PASS",
+      "run": "compound"
+    },
+    {
+      "id": "GR07",
+      "status": "PASS",
+      "run": "compound"
+    },
+    {
+      "id": "GR08",
+      "status": "PASS",
+      "run": "compound"
+    },
+    {
+      "id": "GR09",
+      "status": "PASS",
+      "run": "compound"
+    },
+    {
+      "id": "GR10",
+      "status": "PASS",
+      "run": "compound"
+    },
+    {
+      "id": "GR11",
+      "status": "PASS",
+      "run": "fresh-request"
+    }
+  ],
+  "web": [
+    {
+      "id": "TPWEB01-read",
+      "status": "PASS",
+      "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "auto_chat": 0,
+      "recommendation_delta": 1,
+      "body_delta": 0,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    },
+    {
+      "id": "TPWEB02-dependent-record",
+      "status": "PASS",
+      "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "auto_chat": 0,
+      "recommendation_delta": 1,
+      "body_delta": 1,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    },
+    {
+      "id": "TPWEB03-held",
+      "status": "PASS",
+      "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+      "auto_chat": 0,
+      "recommendation_delta": 0,
+      "body_delta": 0,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "storage_preserved": true
+    }
+  ],
+  "execution": "RAM/ASGI actual product paths with controlled model boundaries; Chrome actual headless browser.",
+  "unique_counts": "Do not sum overlapping runs; TP01-10, TP11-12, TP13 and TP14-15 are separate runs.",
+  "legacy": {
+    "status": "FAIL/HOLD",
+    "test": "CollaborationTests.test_action_limits",
+    "baseline": "34 PASS/1 FAIL in preserved earlier evidence",
+    "assertion_changed": false,
+    "reason": "Existing contextual category filter excludes rest as other_goal; not a graph ordering defect and not declared a bad Assertion."
+  },
+  "remaining": {
+    "D3": "PARTIAL",
+    "actual_model": "NOT_RUN",
+    "PostgreSQL": "NOT_RUN/concurrency HOLD",
+    "iPhone": "NOT_RUN",
+    "multiple_final_answers": "NOT_IMPLEMENTED",
+    "per_subquestion_read_composition": "NOT_IMPLEMENTED",
+    "result_derived_tool_chaining": "NOT_IMPLEMENTED",
+    "safe_shared_response_partial_reuse": "HOLD",
+    "durable_graph_approval_continuation": "NOT_IMPLEMENTED; existing domain approval flows preserved",
+    "Object_compatibility": "HOLD",
+    "Safe_Mode_adoption": "HOLD",
+    "Behavior": "HOLD",
+    "Release": "BLOCKED"
+  }
+}

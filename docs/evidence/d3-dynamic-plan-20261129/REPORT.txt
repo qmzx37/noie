@@ -1,0 +1,145 @@
+NOIE D-3: bounded compound task dependencies and general reconsideration
+Date: 2026-11-29 Asia/Seoul
+
+BASE / VERDICT
+Branch: dev/noie-d3-resumed-20261129
+Worktree: C:\Users\qmzx3\noie-worktrees\d3-resumed-20261129
+Start HEAD: 5aac0bdb09eb7ebea20930856c4bf21ea7f8aa57, clean.
+Prior products 1d972404c0495fabcc5cb9d1a269ac3c808c0ecd and
+7586b777bc9e3ba947d58cbc747da5937e1d7e60 are preserved ancestors.
+Product: 0734400e5ea47a00254cd270011ab2b39631451e
+Document/evidence commit is the descendant containing this report; see git log.
+Bounded dependency and repair contracts PASS as specified below; D-3 PARTIAL.
+No autonomous model/general planner/SELF/partial shared-response completion claim.
+
+ACTUAL GAP AND PRODUCT CHANGES
+Existing routing only carried linear execution_order. Background Records happened
+after response, so a judgment could not depend on a completed current report.
+Existing Lv4 already repaired ordinary candidates; the missing general integration
+was a source-bound task graph, prerequisite outcomes and graph-to-repair binding.
+
+agent/task_plan.py: new request-local strict request-tasks-v1 contract (max12 tasks).
+Exact original spans, domain purpose, action order/type, reference uniqueness,
+acyclicity and supported dependency forms checked. No DB/tool/approval capability.
+agent/schemas.py, orchestrator.py: nullable compound plan in existing routing output;
+not in recommendation-only/relationship-only output. Simple requests stay null.
+chat_agent_integration_service.py: use existing guarded Record/Gateway/Executor for
+required report first; release dependent work only on completed result. Deterministic
+action IDs and independent transactions preserved. Background skips already attempted
+prerequisites, including failed ones; no silent second execution.
+context_bridge.py: selected source ordering and outcome tracking, once per source;
+original bounds/projections/ownership checks unchanged. Mandatory existing context
+cannot be removed by a model plan. Schedule/Goal failures still fail closed.
+main.py: request-local plan scope around existing final judgment only; no UI change.
+reconsideration.py, lv4_production_service.py: existing shared one-extra-generation
+loop plus exact task/owner/message/input/outcome hash; changed plan blocks second
+transmission. Same State hash permits safe reuse; Critic/Arbitrator/Guard remain fresh.
+No inherited approval, execution authority or Receipt, no new schema/table/API endpoint.
+
+EXPECTED CONTRACTS AND RESULTS
+Case inputs/assertions are in backend/evals/d3_task_plan_tests.py and
+backend/evals/d3_compound_reconsideration_tests.py. Test candidates are synthetic;
+source-bound domain APIs, /chat, persistence, validators and recovery are real RAM/ASGI.
+
+TP01: Schedule read precedes judgment, correct supported short-study response PASS.
+TP02: explicit Body report -> real Record -> read -> judgment; one Body write,
+      same-key replay identical with no duplicate domain write PASS.
+TP03: required provider failure -> no generation/recommendation PASS.
+TP04: prerequisite Executor failure -> no judgment, no background auto-retry PASS.
+TP05: cyclic/unsupported dependency rejected, no generation PASS.
+TP06: duplicate tasks rejected PASS.
+TP07: unrequested/changed source span rejected PASS.
+TP08: optional Body-read failure does not block supported independent Schedule judgment PASS.
+TP09: attempted mutation escalation waits for approval, no auto-change PASS.
+TP10: ordered read dependencies respected PASS.
+TP11: post-completion response exception with prerequisite Record -> sealed replay,
+      model0 and unchanged DB fingerprint PASS.
+TP12: explicit clarification prerequisite -> no generation or domain change PASS.
+TP13: actual routing structured-output adapter -> plan -> /chat persistence PASS.
+TP14: out-of-range source end rejected PASS.
+TP15: unsupported repeated same-source dependent read rejected PASS.
+
+Corrected baseline TP01-08 8 FAIL -> candidate 8 PASS, identical original assertions.
+These fail new feature contracts; do not describe every baseline failure as an unsafe
+write. Baseline TP04 also refuses the controlled recommendation Executor call (503).
+First before/after-initial runs used an overwritten nested test patch; preserve them
+as runner diagnostics, not valid product before/after evidence. Fixed injection then
+ran against preserved 5aac0bd worktree. No Assertion was relaxed.
+Final TP01-10 10 PASS; TP11-12 2 PASS, TP13 1 PASS, TP14-15 2 PASS in separate runs.
+Do not relabel as one integrated15-case run or add overlapping reruns to unique counts.
+
+GR01-10 same execution 10 PASS: normal/no retry; bounded general repair with task
+hash; valid independent alternative/no extra call; repeated failure stop; changed
+graph blocks second call403; sealed revoked response replay409/display restricted;
+forged execution authority refused; retry-time source revocation403; response loss
+and sealed reuse; ordinary greeting with no Recommendation generation.
+GR11 separate PASS: after revocation, fresh request can use independent valid evidence.
+Baseline GR01-02 fail new graph binding assertions, not the old loop's ability to repair.
+One shared request budget is unchanged; Profile/general paths do not get separate limits.
+Direct specialized impact8 PASS includes PRBUDGET unit scope, not PG concurrency.
+Record failure-isolation DC09 1 PASS. No full PR01-10 or A-D rerun.
+
+LEGACY FAIL REVIEW
+Prior collaboration34 PASS/1 FAIL and matching baseline evidence preserved in
+docs/evidence/d3-profile-reconsideration-20261129. test_action_limits uses raw
+FakeReasoner development/rest alternatives; existing contextual_candidate_order
+filters rest as other_goal. New dependency ordering does not alter that filter.
+It is not classified as a bad Assertion or claimed fixed. This candidate-selection
+discrepancy remains separate FAIL/HOLD, not a newly passing task safety contract.
+The original filter and original test are byte-identical to the starting baseline.
+
+ACTUAL CHROME EXPO WEB
+TPWEB01-read, TPWEB02-dependent-record, TPWEB03-held: 3/3 PASS.
+Final execution uses committed product, Chrome158.0.8127.38 headless, isolated profile,
+unchanged accepted Expo assets, synthetic auth/model and loopback RAM/ASGI broker.
+DOM, screenshots, raw sessions JSON and entire DB fingerprints compared. Reload
+auto-/chat0; saved JSON preserved; new Daily0/GoalProgress0; report case intended
+Body delta1. No achievement-card misclassification or new Place/Object UI.
+Latest valid reply restores. Earlier normal reply is hidden after the new state
+invalidates its source, following existing policy; not all old replies are promised visible.
+Observed suggestion: a supported5-minute study choice within the recorded Schedule
+window and reported Body burden. Fatigue is not interpreted as a prohibition.
+Required read failure displays existing safe hold, not a false successful suggestion.
+First-paint-wide transient-exposure/native restart certification NOT_RUN.
+Worker and loopback servers stopped; external connections blocked/stubbed.
+Missing Playwright import was recovered by copying existing offline runtime; no download.
+
+COSTS (SEE COSTS.json FOR RAW CASE BREAKDOWN)
+Same normal serialized DB/user/request: SQL1041->1041, DML15->15, Recommendation
+callbacks1->1, input29860/schema7255 chars unchanged.
+Same planned-read DB/user/request: SQL603->603, DML14->14, callback1->1,
+input28651/schema6839/reply103 chars unchanged; same seven providers once each.
+DB sha256: 8c832ba6d5e14d8beb6523ed31ff567753d948fb82af9305f5d1854a3e7b3fac
+Schedule read moves first; no extra provider query for this graph.
+TP SQL includes one observational Body row-count SELECT per callback.
+Separate generated samples: prerequisite Record668SQL; failed prerequisite90SQL/
+model0; general repair754SQL/model2; invalid repeat407SQL/model2.
+General repair inputs26158/28758 and outputs1034/1044 characters; no third generation.
+Static initial routing schema17020->18373 characters (+1353); not a token measurement.
+Recommendation callbacks exclude controlled analyzer/general reply/routing boundaries.
+TP13 also exercises one synthetic initial routing adapter call. Actual model cost,
+autonomous planning, production latency and overall speedup are NOT_RUN/not claimed.
+Existing1041/common Object4571/Place2339 costs remain unresolved D-common work.
+
+LIMITS / HANDOFF
+One existing final judgment, multiple bounded read/report dependencies. No generic
+multi-answer synthesis, arbitrary per-task subquestions, repeated source requery,
+post-judgment Tool chaining or derived automatic Records. These reject/hold rather
+than pretend success. Read-only multi-question answering is not newly implemented.
+Domain approval waits remain with existing flows, not a new durable graph workflow.
+Pre-seal revoked shared-source output is blocked; safe partial reuse HOLD. Post-seal
+responses/Receipts are not rewritten; fresh requests use fresh independent sources.
+SELF helper separation is possible at the in-process plan boundary, but actor-specific
+access, data stores and actual reuse are NOT_RUN; no shared user/SELF memory.
+Actual model, PostgreSQL Migration/concurrency and iPhone retain final integration status.
+Object compatibility HOLD / PostgreSQL concurrency HOLD / Safe Mode adoption HOLD /
+Behavior HOLD / shared-response partial reuse HOLD / Release BLOCKED unchanged.
+D-3 -> D common -> independent H12 -> A-D integration -> iPhone -> approved operations.
+No A-common stage/full Agent redevelopment/new shutdown condition added.
+
+SOURCE AND SAFETY
+10 changed Python files AST PASS; diff checks PASS; product/source blobs verified.
+12 protected common files and original legacy test unchanged; mobile97/Web assets3
+unchanged. TypeScript NOT_RUN (no mobile source delta). Original evidence/fixtures
+and all existing FAIL/NOT_RUN preserved. No production API/DB/Migration, paid call,
+model download, push, merge or deployment. Product and handoff commits are separate.
