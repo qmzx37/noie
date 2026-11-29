@@ -188,6 +188,9 @@ def fetch_memory_candidates(user_id: UUID) -> list[MemoryRetrievalCandidate]:
                     .limit(MAX_MEMORY_CORE_SCAN if core else MAX_MEMORY_CANDIDATES)
                 ).all()
             )
+            from memory_dependency_current import valid_ids
+            usable=valid_ids(db,user_id,memories)
+            memories=[m for m in memories if m.id in usable]
             references: dict[UUID, set[UUID]] = {}
             temporal_contexts = {}
             if core and memories:
@@ -212,18 +215,18 @@ def fetch_memory_candidates(user_id: UUID) -> list[MemoryRetrievalCandidate]:
                     grouped[mid].append(SimpleNamespace(id=row.id,content=view,created_at=row.created_at,
                         role=row.role,user_id=row.user_id))
                 temporal_contexts = {m.id: temporal_view(m, grouped[m.id], now) for m in memories}
-                from memory_temporal import revised_source_pairs
-                revised = revised_source_pairs(db,user_id,[row.id for _,row in source_rows])
                 history = historical_question(binding[1])
                 eligible = [m for m in memories if temporal_contexts[m.id]['report_times_valid']
-                    and (history or not any((row.id,m.kind) in revised for row in grouped[m.id]))
                     and (m.kind not in {'preference', 'value'} or temporal_contexts[m.id]['scope'] in
                         ({'past','current','contextual'} if history else {'current'}))]
                 # 동일 명제 축의 충돌은 저장 순서로 해결하지 않습니다. 명시적 정정을 요구합니다.
                 from agent.semantic_grounding import _source_propositions
+                from memory_use_policy_service import _exact_scope
                 axes = {}
                 for m in eligible:
-                    claims = tuple(p for row in grouped[m.id] for p in _source_propositions(row.content))
+                    # 완전한 원문 절에 결속된 기억에만 그 절의 충돌을 적용합니다.
+                    claims = tuple(p for row in grouped[m.id] for p in _source_propositions(
+                        m.content if _exact_scope(row,m) is not None else row.content))
                     for claim in claims:
                         if claim[0] == 'preference':
                             axes.setdefault((claim[0], claim[2]), []).append((m.id, claim))

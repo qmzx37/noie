@@ -164,6 +164,8 @@ def _source_snapshot(db, source, now, *, question=None):
             Memory.id.not_in(pending_memory_correction_ids(db, source.owner_id))).execution_options(populate_existing=True))
         if row is None:
             raise ValueError("source_invalid")
+        from memory_dependency_current import valid_ids
+        if row.id not in valid_ids(db,source.owner_id,[row]):raise ValueError('source_invalid')
         from memory_use_policy_service import check_memory_view, require_source_use
         check_memory_view(row, purpose="RECOMMENDATION")
         messages = list(db.scalars(select(Message).join(MemoryEvidence, MemoryEvidence.message_id == Message.id)
@@ -176,11 +178,6 @@ def _source_snapshot(db, source, now, *, question=None):
             raise ValueError("source_invalid")
         for message in messages:
             require_source_use(db, source.owner_id, message, "RECOMMENDATION")
-        from memory_temporal import memory_core_enabled, revised_source_pairs
-        if memory_core_enabled():
-            revised = revised_source_pairs(db, source.owner_id, [message.id for message in messages])
-            if any((message.id, row.kind) in revised for message in messages):
-                raise ValueError("source_invalid")
         return row.content, row.updated_at, tuple((m.id, m.content, m.created_at) for m in messages)
     place = db.get(PlaceEvent, source.record_id, populate_existing=True)
     from models.place_memory import PlaceEventIdentityLink, PlaceReportRevision

@@ -270,6 +270,8 @@ def validate_grants(db, user_id, grants):
     rows = {row.id: row for row in db.scalars(select(Memory).join(User).where(Memory.id.in_(ids),
         Memory.user_id == user_id, User.deleted_at.is_(None), Memory.deleted_at.is_(None),
         Memory.status == "active", owned_memory_evidence(),unchanged_memory()).execution_options(populate_existing=True))}
+    from memory_dependency_current import valid_ids
+    if valid_ids(db,user_id,rows.values())!=ids:raise MemoryUseDenied('memory_dependency_changed')
     all_anchors={row.id:[a for r in row.use_policy_rules.get("explicit_rules",[]) for a in r.get("anchors",[])] for row in rows.values()}
     source_ids={UUID(a["message_id"]) for anchors in all_anchors.values() for a in anchors}
     source_rows={}
@@ -377,6 +379,56 @@ def reject_unbound_reuse(db,user_id,material):
         raise MemoryUseDenied("memory_use_legacy_material_unbound")
 
 
+def _inherited_source_anchors(db,owner,row,source,bits):
+    """파생 기억의 제한을 무관한 원문 절로 역전파하지 않습니다. 모호한 관계는 계속 보류합니다."""
+    if row.use_policy_rules.get('explicit_rules') or not row.use_policy_rules.get('effective_claims'):return None
+    from memory_dependency_current import checked_rows
+    rows,edges=checked_rows(db,owner,{row.id})
+    owned=set(db.scalars(select(Memory.id).where(Memory.id.in_(rows),Memory.user_id==owner,owned_memory_evidence())))
+    if owned!=set(rows):return None
+    pairs=db.execute(select(MemoryEvidence.memory_id,MemoryEvidence.message_id).where(
+        MemoryEvidence.memory_id.in_(rows)).limit(MAX_EVIDENCE_READ_ITEMS+1)).all()
+    if len(pairs)>MAX_EVIDENCE_READ_ITEMS:raise MemoryUseDenied('memory_use_budget')
+    sources={mid:{sid for rid,sid in pairs if rid==mid} for mid in rows}
+    def resolve(mid,seen):
+        if mid in seen:return None
+        current=rows.get(mid)
+        if current is None:return None
+        if not current.effective_use_deny_mask & bits:return []
+        if current.use_policy_rules.get('explicit_rules'):
+            if source.id not in sources[mid]:return []
+            return _anchors_for_source(current,source,bits) or None
+        incoming=[e for e in edges if e.child_memory_id==mid]
+        claims=current.use_policy_rules.get('effective_claims',[])
+        if not incoming or {str(e.parent_memory_id) for e in incoming}!={c.get('parent') for c in claims}:return None
+        if current.use_policy_rules.get('schema')!=STATE_SCHEMA:return None
+        anchors=[]
+        inherited=0
+        for edge in incoming:
+            parent=rows.get(edge.parent_memory_id)
+            if (parent is None or content_hash(parent.content)!=edge.parent_content_sha256
+                    or content_hash(current.content)!=edge.child_content_sha256 or edge.provenance_sha256!=digest((str(parent.id),
+                        str(current.id),edge.parent_scope_key,edge.child_scope_key))):return None
+            contribution=_mask(parent)
+            if edge.parent_scope_key!='memory':
+                contribution=0
+                for rule in parent.use_policy_rules.get('explicit_rules',[]):
+                    if rule['scope_key']==edge.parent_scope_key:contribution|=rule['deny_mask']
+                for claim in parent.use_policy_rules.get('effective_claims',[]):contribution|=claim.get('deny_mask',parent.effective_use_deny_mask)
+            if not any(c.get('parent')==str(parent.id) and c.get('relation')==edge.relation_kind
+                    and c.get('deny_mask')==contribution for c in claims):return None
+            inherited|=contribution
+            if not contribution & bits:continue
+            if edge.parent_scope_key!='memory' and parent.use_policy_rules.get('explicit_rules'):
+                part=(_anchors_for_source(parent,source,bits,edge.parent_scope_key) or None) if source.id in sources[parent.id] else []
+            else:part=resolve(parent.id,seen|{mid})
+            if part is None:return None
+            anchors.extend(part)
+        if inherited!=_mask(current):return None
+        return anchors
+    return resolve(row.id,set())
+
+
 def source_view(db,user_id,source,purpose=None,*,track=True,_rows=None,_daily_checked=False):
     if purpose!='PERSONALIZATION_MAINTENANCE' and not _daily_checked:
         from agent.daily_revision_service import unchanged_source
@@ -391,7 +443,8 @@ def source_view(db,user_id,source,purpose=None,*,track=True,_rows=None,_daily_ch
     blocked=[]
     for row in rows:
         relevant=_anchors_for_source(row,source,bits)
-        if not relevant:
+        if not relevant:relevant=_inherited_source_anchors(db,user_id,row,source,bits)
+        if relevant is None:
             blocked.append((0,len(source.content)));continue
         for anchor in relevant:
             if not _validate_anchor(source,anchor):
@@ -648,6 +701,8 @@ def use_selected(db, user_id, items, purpose=None):
         return []
     rows = {r.id: r for r in db.scalars(select(Memory).where(Memory.id.in_(ids), Memory.user_id == user_id,
         Memory.deleted_at.is_(None), Memory.status == "active", owned_memory_evidence()))}
+    from memory_dependency_current import valid_ids
+    if valid_ids(db,user_id,rows.values())!=set(ids):raise MemoryUseDenied('memory_dependency_changed')
     result = []
     for item in items:
         row = rows.get(item.memory_id)

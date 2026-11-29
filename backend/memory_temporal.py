@@ -129,8 +129,8 @@ def read_temporal_memory(db, user_id, memory_id):
         now = now.replace(tzinfo=timezone.utc)  # SQLite 서버 함수의 UTC 계약에만 적용합니다.
     sources = [link.message for link in memory.evidence]
     view = temporal_view(memory, sources, now)
-    revised = revised_source_pairs(db, user_id, [row.id for row in sources])
-    view['revision_status'] = 'REVISED_SOURCE' if any((row.id,memory.kind) in revised for row in sources) else 'UNCHANGED'
+    from memory_dependency_current import valid_ids
+    view['revision_status'] = 'REVISED_SOURCE' if memory.id not in valid_ids(db,user_id,[memory]) else 'UNCHANGED'
     if view['revision_status'] == 'REVISED_SOURCE':
         view['current_eligible'] = False
     view.update(version=_correction_version(db, memory), supersedes_memory_id=str(memory.supersedes_memory_id)
