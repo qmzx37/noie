@@ -955,7 +955,10 @@ def project_lv4_decision(result, text):
     if not relationship_inputs:
         # Suggest Receipt는 추천 저장만 증명합니다. 모델 결론/과거 수행 문구를 복제하지 않습니다.
         arbitration_reason = getattr(result, '_arbitration_reason', None)
-        reason = (reviewed_reason[1] if complete and reviewed_reason is not None
+        conditional = opinion.resolution is not None and opinion.resolution.outcome == 'conditional' and opinion.resolution.considerations
+        reason = (arbitration_reason[1] if complete and conditional and arbitration_reason is not None
+            and arbitration_reason[0] == _decision_fingerprint(checked, text) else
+            reviewed_reason[1] if complete and reviewed_reason is not None
             and reviewed_reason[0] == _decision_fingerprint(checked, text) else
             arbitration_reason[1] if complete and arbitration_reason is not None
             and arbitration_reason[0] == _decision_fingerprint(checked, text) else

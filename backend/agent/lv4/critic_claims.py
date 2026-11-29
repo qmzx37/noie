@@ -2,7 +2,7 @@
 import hashlib
 import json
 
-from .schemas import ClaimIssue,ClaimReview,OpinionEvidence,OpinionRisk
+from .schemas import ClaimIssue,ClaimReview,OpinionEvidence,OpinionRisk,ReviewedArgument
 from .critic_arguments import CODES as ARGUMENT_CODES, review_arguments
 
 ISOLATED_CODES={'unverified_outcome_guarantee','unverified_completion','missing_comparison_constraint','duplicate_alternative','unverifiable_candidate'} | (ARGUMENT_CODES-{'unbound_argument'})
@@ -95,7 +95,20 @@ def review_claims(request,checker,baseline):
             for index in range(len(rec.suggested_actions)):
                 arguments.setdefault(('candidate',index),[]).extend(issues)
             break
-    rows=[row.model_copy(update={'issues':tuple([*row.issues,*arguments.get((row.location,row.candidate_index),[])][:8])}) for row in rows]
+    facts={f.key:f for f in request.semantic_facts}
+    available={e.evidence_ref for e in rec.evidence if e.source_type!='opinion'}
+    bound=[]
+    for row in rows:
+        reviewed=[]
+        for check in rec.reasoning_checks:
+            if ((check.location,check.candidate_index)!=(row.location,row.candidate_index)
+                    or check.text not in row.reviewed_text or any(k not in facts for k in check.premise_keys)):
+                continue
+            refs=tuple(dict.fromkeys(facts[k].source_ref for k in check.premise_keys))
+            if set(refs)<=available:reviewed.append(ReviewedArgument(check=check,evidence_refs=refs))
+        bound.append(row.model_copy(update={'issues':tuple([*row.issues,*arguments.get((row.location,row.candidate_index),[])][:8]),
+            'reviewed_arguments':tuple(reviewed)}))
+    rows=bound
     added.extend(OpinionRisk(code=i.code,summary=i.summary) for issues in arguments.values() for i in issues)
     risks=list({r.code:r for r in [*baseline.risks,*added]}.values())
     if len(risks)>8:risks=risks[:7]+[OpinionRisk(code='additional_concerns',summary='추가 검토 항목은 claim_reviews에서 확인하세요.')]

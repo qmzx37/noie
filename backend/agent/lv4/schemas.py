@@ -115,17 +115,27 @@ class ReasoningCheck(ContractModel):
         return self
 
 
+class ReviewedArgument(ContractModel):
+    """Critic이 실제 원문/제공된 전제에 연결한 주장. 참/선호/실행 승인이 아닙니다."""
+    check: ReasoningCheck
+    evidence_refs: tuple[ShortText, ...] = Field(min_length=1, max_length=6)
+
+
 class ClaimReview(ContractModel):
     input_sha256: Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')]
     location: Literal['candidate','rationale']
     candidate_index: Annotated[int, Field(strict=True, ge=0, le=3)] | None = None
     reviewed_text: Annotated[str, StringConstraints(strict=True,min_length=1,max_length=600)]
     issues: tuple[ClaimIssue, ...] = Field(default=(), max_length=8)
+    reviewed_arguments: tuple[ReviewedArgument, ...] = Field(default=(), max_length=6)
 
     @model_validator(mode='after')
     def target_kind(self):
         if (self.location=='candidate') != (self.candidate_index is not None):
             raise ValueError('Candidate reviews need an index; shared rationale reviews do not')
+        if any(a.check.location!=self.location or a.check.candidate_index!=self.candidate_index
+                or a.check.text not in self.reviewed_text for a in self.reviewed_arguments):
+            raise ValueError('Reviewed argument target mismatch')
         return self
 
 
@@ -143,6 +153,11 @@ class DecisionRepair(ContractModel):
     issue: ClaimIssue
 
 
+class DecisionConsideration(ReviewedArgument):
+    candidate_id: Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')] | None = None
+    status: Literal['conditional','unverified_comparison']
+
+
 class DecisionResolution(ContractModel):
     """판단과 재검토 요청의 감사 계약입니다. 사용자 승인/실행 권한이 아닙니다."""
     input_sha256: Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')]
@@ -150,6 +165,7 @@ class DecisionResolution(ContractModel):
     selected_candidate_ids: tuple[Annotated[str, StringConstraints(pattern=r'^[0-9a-f]{64}$')], ...] = Field(default=(), max_length=2)
     candidates: tuple[CandidateDecision, ...] = Field(max_length=4)
     repairs: tuple[DecisionRepair, ...] = Field(default=(), max_length=8)
+    considerations: tuple[DecisionConsideration, ...] = Field(default=(), max_length=6)
     execution_authority: Literal['none'] = 'none'
     rerun_authority: Literal['none'] = 'none'
 
@@ -168,6 +184,8 @@ class DecisionResolution(ContractModel):
         if any((r.scope=='candidate')!=(r.candidate_id is not None) or
                 (r.candidate_id is not None and r.candidate_id not in {c.candidate_id for c in self.candidates})
                 for r in self.repairs):raise ValueError('Repair target mismatch')
+        if any(a.candidate_id is not None and a.candidate_id not in {c.candidate_id for c in self.candidates}
+                for a in self.considerations):raise ValueError('Consideration target mismatch')
         return self
 
 
