@@ -1,0 +1,4753 @@
+{
+  "base": "788bfd6ae72b0800afc8658245a34e9e43894ce6",
+  "product": "121041ae42c010ef017d56571a19ffb236a7a41c",
+  "correction_commit": "d05f322bcb30f0c2bc4c35b1fbca33287b1fe44c",
+  "verification_commit": "b842820c0ede6d0ad088d93107d25ef9a8fbc109",
+  "branch": "dev/noie-a2-memory-20261129",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129",
+  "product_scope": "Memory correction compatibility and feature-flagged source-only recall; no schema, API, mobile or common Guard changes",
+  "source_manifest": [
+    {
+      "path": "backend/memory_ownership.py",
+      "sha256": "e068ff701cf2c133d1fe207275f2bd28564a34b8d1ad3cf028ff283ac4ac2476",
+      "working_blob": "0fd8f333819dff3cd82d2682a0e745c585d05c75",
+      "commit_blob": "0fd8f333819dff3cd82d2682a0e745c585d05c75"
+    },
+    {
+      "path": "backend/memory_reconciliation_service.py",
+      "sha256": "b39136d96561242c6a2e815c283e94c0fcc71bbf3c884a1a390902b2955168cf",
+      "working_blob": "5a39f62c361a50fc8ddccff7ba100c7abd876e1e",
+      "commit_blob": "5a39f62c361a50fc8ddccff7ba100c7abd876e1e"
+    },
+    {
+      "path": "backend/memory_retriever.py",
+      "sha256": "c5b4a2ff9ce4907ff64b6d1a14ddf8c2d35c70b7ceeaab020acc9f2930dc654b",
+      "working_blob": "0c651acfdc2cc34c088d70fc45be77f2868a8a95",
+      "commit_blob": "0c651acfdc2cc34c088d70fc45be77f2868a8a95"
+    },
+    {
+      "path": "backend/memory_schemas.py",
+      "sha256": "ac857956ddaad3c56aa154b5c8b0c027bbce52fc9f1dab6b4aa509a7163fbae5",
+      "working_blob": "4d484748514495197511808e844a297ab756fb9d",
+      "commit_blob": "4d484748514495197511808e844a297ab756fb9d"
+    },
+    {
+      "path": "backend/memory_source_context.py",
+      "sha256": "cab89d7d9dfa88f2ff5bf553447be3a9f1df79c4c299882e1e5c29d93d793ca1",
+      "working_blob": "f4903dc7a977541908c6ca310889e30fc11469f6",
+      "commit_blob": "f4903dc7a977541908c6ca310889e30fc11469f6"
+    },
+    {
+      "path": "backend/evals/a2_memory_tests.py",
+      "sha256": "45f97a62a9a3ec52b77db328ebd261587b85beac074a5560621de97fbb0db765",
+      "working_blob": "57f64ef60152a7cd21c14381493e1ec4da89a867",
+      "commit_blob": "57f64ef60152a7cd21c14381493e1ec4da89a867"
+    }
+  ],
+  "original_rm04_assertions_unchanged": true,
+  "runs": [
+    {
+      "name": "before-rm04",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\before-rm04\\EVIDENCE.json",
+      "sha256": "7d1dda90b7eeb108f42648e61d80ca8d6f7ccd81f0ec5320badb4914e113dee0",
+      "results": [
+        {
+          "id": "RM04",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d3_joint_tests.py\", line 408, in <lambda>\n    RM04=lambda c:relation_memory(c,'corrected'),RM05=lambda c:relation_memory(c,'current'),RM06=lambda c:relation_memory(c,'negated'),RM07=lambda c:relation_memory(c,'mismatch'),RM08=lambda c:relation_memory(c,'omitted'),RM09=lambda c:relation_memory(c,'unbound'),NJ01=nullable)\n                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d3_joint_tests.py\", line 376, in relation_memory\n    updated=c.request(f'/memories/{memory.id}/corrections',dict(source_message_id=str(mid),\n        source_text_sha256=sha256(text.encode()).hexdigest(),target_version=target.json()['version'],\n        replacement_content=text,scope='long_term'))\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 60, in request\n    response = self.call('POST', path, body)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\proposal_view_tests.py\", line 41, in call\n    return asyncio.run(invoke(),loop_factory=MemoryLoop)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\asyncio\\runners.py\", line 204, in run\n    return runner.run(main)\n           ~~~~~~~~~~^^^^^^\n  File \"C:\\Python314\\Lib\\asyncio\\runners.py\", line 127, in run\n    return self._loop.run_until_complete(task)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Python314\\Lib\\asyncio\\base_events.py\", line 719, in run_until_complete\n    return future.result()\n           ~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\proposal_view_tests.py\", line 40, in invoke\n    return await client.request(method,path,json=body) if body is not None else await client.request(method,path)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\httpx\\_client.py\", line 1540, in request\n    return await self.send(request, auth=auth, follow_redirects=follow_redirects)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\httpx\\_client.py\", line 1629, in send\n    response = await self._send_handling_auth(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\httpx\\_client.py\", line 1657, in _send_handling_auth\n    response = await self._send_handling_redirects(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\httpx\\_client.py\", line 1694, in _send_handling_redirects\n    response = await self._send_single_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\httpx\\_client.py\", line 1730, in _send_single_request\n    response = await transport.handle_async_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\httpx\\_transports\\asgi.py\", line 170, in handle_async_request\n    await self.app(scope, receive, send)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\fastapi\\applications.py\", line 1138, in __call__\n    await super().__call__(scope, receive, send)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\applications.py\", line 107, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\middleware\\errors.py\", line 186, in __call__\n    raise exc\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\middleware\\errors.py\", line 164, in __call__\n    await self.app(scope, receive, _send)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\middleware\\cors.py\", line 87, in __call__\n    await self.app(scope, receive, send)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\security_rate_limit.py\", line 139, in __call__\n    await self.app(scope, receive, send)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\middleware\\exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\fastapi\\middleware\\asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\routing.py\", line 716, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\routing.py\", line 736, in app\n    await route.handle(scope, receive, send)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\routing.py\", line 290, in handle\n    await self.app(scope, receive, send)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\fastapi\\routing.py\", line 121, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\fastapi\\routing.py\", line 107, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\fastapi\\routing.py\", line 426, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\fastapi\\routing.py\", line 316, in run_endpoint_function\n    return await run_in_threadpool(dependant.call, **values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\starlette\\concurrency.py\", line 32, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\anyio\\to_thread.py\", line 63, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\anyio\\_backends\\_asyncio.py\", line 2502, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\anyio\\_backends\\_asyncio.py\", line 986, in run\n    result = context.run(func, *args)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\memory_router.py\", line 162, in post_memory_correction\n    return correct_memory(db, owner, memory_id, data)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\memory_service.py\", line 1365, in correct_memory\n    require_automatic_memory_scope(db, user_id, source.id)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\memory_reconciliation_service.py\", line 77, in require_automatic_memory_scope\n    from agent.preference_confirmation_service import held_for_confirmation\nModuleNotFoundError: No module named 'agent.preference_confirmation_service'\n",
+          "details": []
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "after-rm04",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\after-rm04\\EVIDENCE.json",
+      "sha256": "1af9b96e9dfb67c89d5885b711b09383d44950abe8e33e76846b4fea03cf12a4",
+      "results": [
+        {
+          "id": "RM04",
+          "status": "PASS",
+          "error": null,
+          "details": []
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "baseline-recall",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\baseline-recall\\EVIDENCE.json",
+      "sha256": "5d0358cdd48930f676de29f05e5948c58486b6ef9ae0e08f7654fb28749b6184",
+      "results": [
+        {
+          "id": "A01",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-orchestrator-20261128\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 164, in <lambda>\n    return dict(A01=lambda c:recall(c,0),A25=recall,A100=lambda c:recall(c,100),A02=ambiguous,A03=stale_source,\n                             ~~~~~~^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 88, in recall\n    value,data=send(c,'노트북을 교체할지 사용 경험을 고려해서 알려줘.',expect_selected=[target])\n               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 70, in send\n    if expect_selected is not None:c.assertEqual(set(result['selected']),{str(i) for i in expect_selected})\n                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1185, in assertSetEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Items in the second set but not the first:\n'a6ac8be6-9316-4cd0-8c60-7acd3705ca56'\n",
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "5d75b061-9fcf-4e48-9f45-eb755c584a3a",
+                "user_message_id": "4a3bdc46-b089-48a8-800d-333a89bd6f55",
+                "request_id": "cc7ddf8a-73f6-476d-8859-4e5fd7f81ca2"
+              },
+              "SQL": 212,
+              "SELECT": 206,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                315
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A25",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-orchestrator-20261128\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 88, in recall\n    value,data=send(c,'노트북을 교체할지 사용 경험을 고려해서 알려줘.',expect_selected=[target])\n               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 70, in send\n    if expect_selected is not None:c.assertEqual(set(result['selected']),{str(i) for i in expect_selected})\n                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1185, in assertSetEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Items in the second set but not the first:\n'ef495bdb-82cf-4bba-853c-cf1bf5f034db'\n",
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "3bf31a14-c2c0-4830-922f-2957942a770c",
+                "user_message_id": "456bac09-a997-4cfc-9e6f-7032cbdb66db",
+                "request_id": "d7dbfd88-245a-4821-906b-cd09def610d9"
+              },
+              "SQL": 212,
+              "SELECT": 206,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                5405
+              ],
+              "selected": [],
+              "candidate_counts": [
+                25
+              ],
+              "literal_report_offered": [
+                false
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A100",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-orchestrator-20261128\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 164, in <lambda>\n    return dict(A01=lambda c:recall(c,0),A25=recall,A100=lambda c:recall(c,100),A02=ambiguous,A03=stale_source,\n                                                                  ~~~~~~^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 88, in recall\n    value,data=send(c,'노트북을 교체할지 사용 경험을 고려해서 알려줘.',expect_selected=[target])\n               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 70, in send\n    if expect_selected is not None:c.assertEqual(set(result['selected']),{str(i) for i in expect_selected})\n                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1185, in assertSetEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Items in the second set but not the first:\n'878bcb27-ecee-47e6-8273-3bc8e4a8731f'\n",
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "3667979a-b43a-40cd-a10e-03ad8163f2b5",
+                "user_message_id": "b53a1498-a74d-4437-8809-1fca97bf4482",
+                "request_id": "2844dc89-2a1c-4cb9-9604-85949dc4ad9c"
+              },
+              "SQL": 212,
+              "SELECT": 206,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                5413
+              ],
+              "selected": [],
+              "candidate_counts": [
+                25
+              ],
+              "literal_report_offered": [
+                false
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A04",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d3-orchestrator-20261128\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 109, in current_only\n    c.assertEqual(data['selector_calls'],0);c.assertEqual(data['offered'],[])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 1 != 0\n",
+          "details": [
+            {
+              "request": "지금 공부할 시간이 10분밖에 없어. 공부할지 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "지금 공부할 시간이 10분밖에 없어. 공부할지 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "b43634fd-4c94-4288-92ba-3d16dcbe9ae6",
+                "user_message_id": "b6c8a057-8980-4431-8de3-24740d054dc1",
+                "request_id": "11cedc25-7d26-45cd-8a8d-2003a44232ff"
+              },
+              "SQL": 106,
+              "SELECT": 100,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                329
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                false
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "focused-01",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\focused-01\\EVIDENCE.json",
+      "sha256": "73b22f4d8eb6306bdc0ccea78a5b3944c25e8f518857fa890560f48c87af979c",
+      "results": [
+        {
+          "id": "A01",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 162, in <lambda>\n    return dict(A01=lambda c:recall(c,0),A25=recall,A100=lambda c:recall(c,100),A02=ambiguous,A03=stale_source,\n                             ~~~~~~^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 88, in recall\n    value,data=send(c,'노트북을 교체할지 사용 경험을 고려해서 알려줘.',expect_selected=[target])\n               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 70, in send\n    if expect_selected is not None:c.assertEqual(set(result['selected']),{str(i) for i in expect_selected})\n                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1185, in assertSetEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Items in the second set but not the first:\n'4dd24702-cbee-4483-ba29-44cc2721758d'\n",
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "3673795c-fa37-47b6-b73e-086463ddc6a5",
+                "user_message_id": "45954da0-606d-4bd0-b56f-8b4d5b855519",
+                "request_id": "d7d0de22-1044-4889-ad35-1b95fccaba2d"
+              },
+              "SQL": 224,
+              "SELECT": 218,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A25",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 88, in recall\n    value,data=send(c,'노트북을 교체할지 사용 경험을 고려해서 알려줘.',expect_selected=[target])\n               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 70, in send\n    if expect_selected is not None:c.assertEqual(set(result['selected']),{str(i) for i in expect_selected})\n                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1185, in assertSetEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Items in the second set but not the first:\n'5996048b-5243-400f-bd11-f21f5f3cfdc9'\n",
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "f2e4b1e7-ea48-4a92-92fd-134663004a15",
+                "user_message_id": "3649b94a-d208-47c4-9e67-4ce62ba9c8a5",
+                "request_id": "076c14c7-2c1a-41af-9bf4-a93f1e84ac2a"
+              },
+              "SQL": 224,
+              "SELECT": 218,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A100",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 162, in <lambda>\n    return dict(A01=lambda c:recall(c,0),A25=recall,A100=lambda c:recall(c,100),A02=ambiguous,A03=stale_source,\n                                                                  ~~~~~~^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 88, in recall\n    value,data=send(c,'노트북을 교체할지 사용 경험을 고려해서 알려줘.',expect_selected=[target])\n               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 70, in send\n    if expect_selected is not None:c.assertEqual(set(result['selected']),{str(i) for i in expect_selected})\n                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1185, in assertSetEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Items in the second set but not the first:\n'8f4b76fe-60cf-451d-ac8f-d0e7a0568aca'\n",
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "d0b6152d-07b6-4d84-bf7c-32a27f927acb",
+                "user_message_id": "f3093445-4d2e-4d65-80f8-73848e76ac7c",
+                "request_id": "6a921bde-cb07-4523-81e4-04b64ee91d07"
+              },
+              "SQL": 224,
+              "SELECT": 218,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A02",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "어느 사물의 기억인지 임의로 연결하지 않을게요. “사물 목록을 보여줘”로 대상을 먼저 선택해 주세요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "2dcd34c3-dead-4c9a-b05a-814f6b90d241",
+                "user_message_id": "fe9a1d83-d52d-4202-a3db-dd38f2623351",
+                "request_id": "5dcefd9c-0282-439b-8ab4-1a47ca3340b0"
+              },
+              "SQL": 55,
+              "SELECT": 49,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A03",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "12b162be-4e6c-45fe-8da4-b4ad832c1c09",
+                "user_message_id": "c710c3d5-f1bc-4b4f-85dc-5a39ab7a112d",
+                "request_id": "94fc96bc-0762-401e-858d-871f5fca2f01"
+              },
+              "SQL": 166,
+              "SELECT": 160,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A04",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "지금 10분 동안 공부를 시작할지 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "지금 10분 동안 공부를 시작할지 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "9cd75a7b-d78b-4e59-8b3a-61ed4145887e",
+                "user_message_id": "5a8c88e3-3093-4fed-b58a-ed3bce31f203",
+                "request_id": "3a6cfa25-2c69-405f-a02b-7a326aeb61cf"
+              },
+              "SQL": 76,
+              "SELECT": 70,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A05",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 116, in legacy_hold\n    row=AgentAction(user_id=c.uid,conversation_id=c.cid,message_id=mid,type='preference',tool_name='confirm_current_turn_preference',\n        status='pending_confirmation',mode='suggest',arguments={},requires_confirmation=True,metadata_={})\n  File \"<sqlalchemy generated __init__ for class models.agent_action.AgentAction>\", line 4, in __init__\n    return new_state._initialize_instance(self, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\state.py\", line 597, in _initialize_instance\n    with util.safe_reraise():\n         ~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\util\\langhelpers.py\", line 166, in __exit__\n    raise exc_value.with_traceback(exc_tb)\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\state.py\", line 595, in _initialize_instance\n    manager.original_init(*mixed[1:], **kwargs)\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Roaming\\Python\\Python314\\site-packages\\sqlalchemy\\orm\\decl_base.py\", line 2287, in _declarative_constructor\n    raise TypeError(\n        \"%r is an invalid keyword argument for %s\" % (k, cls_.__name__)\n    )\nTypeError: 'type' is an invalid keyword argument for AgentAction\n",
+          "details": []
+        },
+        {
+          "id": "A07",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 150, in correction_cache\n    c.assertEqual(detail.status_code,404);c.assertEqual(c.fingerprint(),before)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 422 != 404\n",
+          "details": [
+            {
+              "invalidated_replay": {
+                "http": 409,
+                "body": {
+                  "detail": "request_id를 새로 생성해 다시 요청해 주세요."
+                }
+              },
+              "display": {
+                "http": 200,
+                "body": {
+                  "conversation_id": "7c8b0168-56f1-498a-b47a-6d4c4bb0b6bf",
+                  "message_id": "ab5674f2-6eb7-4944-aa56-c7c5546268a7",
+                  "content_role": "proposal",
+                  "state": "restricted",
+                  "reply": null
+                }
+              },
+              "detail_http": 422,
+              "invalidation": "explicit correction"
+            }
+          ]
+        },
+        {
+          "id": "A08",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 163, in <lambda>\n    A04=current_only,A05=legacy_hold,A07=correction_cache,A08=lambda c:correction_cache(c,True),A09=unbound,\n                                                                       ~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 150, in correction_cache\n    c.assertEqual(detail.status_code,404);c.assertEqual(c.fingerprint(),before)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 422 != 404\n",
+          "details": [
+            {
+              "invalidated_replay": {
+                "http": 409,
+                "body": {
+                  "detail": "request_id를 새로 생성해 다시 요청해 주세요."
+                }
+              },
+              "display": {
+                "http": 200,
+                "body": {
+                  "conversation_id": "cb194513-c6ca-4078-98a7-82b82ea09ad8",
+                  "message_id": "8c088ff6-5b9a-490f-88c1-9994b4ca4d10",
+                  "content_role": "proposal",
+                  "state": "restricted",
+                  "reply": null
+                }
+              },
+              "detail_http": 422,
+              "invalidation": "purpose restriction, not content withdrawal"
+            }
+          ]
+        },
+        {
+          "id": "A09",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 159, in unbound\n    _,data=send(c,'노트북을 교체할지 사용 경험을 고려해서 알려줘.',expect_selected=[target])\n           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 70, in send\n    if expect_selected is not None:c.assertEqual(set(result['selected']),{str(i) for i in expect_selected})\n                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1185, in assertSetEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Items in the second set but not the first:\n'17d6f186-2222-4a76-8953-383f2eb7f6d8'\n",
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "2d9d0f0b-4ef7-41b4-b915-45526e118297",
+                "user_message_id": "69ed4732-65d6-4e88-84dc-d3fdd51061ee",
+                "request_id": "8008acf1-8ce6-4763-b99b-fe51165e2925"
+              },
+              "SQL": 224,
+              "SELECT": 218,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "focused-02",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\focused-02\\EVIDENCE.json",
+      "sha256": "c5bdf5169a6566733f8cbd7df96584fd7253721f399eca1e39a2977670553914",
+      "results": [
+        {
+          "id": "A01",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "746f67d4-3ea6-43c0-853d-4fc74696ad92",
+                "user_message_id": "bd5c1ae3-4311-4909-9aad-6a82d2595648",
+                "request_id": "285db49b-a329-46f5-bbef-c2a056be41a2"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                424
+              ],
+              "selected": [
+                "c92f859c-3875-4cef-a5eb-c17f8aa24d80"
+              ],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A25",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "410b15ac-d380-4d40-90fb-6dbc9ade5341",
+                "user_message_id": "b827ec2f-248b-4d1b-a298-d8f81102c638",
+                "request_id": "c9b43c4d-c2b7-4214-be85-0e7bb61a4612"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                5502
+              ],
+              "selected": [
+                "04e3b79e-c517-44f6-8481-bb139061f397"
+              ],
+              "candidate_counts": [
+                25
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A100",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "7afd8715-4e67-489c-966f-93a02fb96cd6",
+                "user_message_id": "5f88009e-4cca-4c4a-a3c1-8c08688528a5",
+                "request_id": "ac53782d-9597-4d9f-8c71-663771220fdf"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                5511
+              ],
+              "selected": [
+                "6dc03aee-f566-4646-be10-132dba6e31c3"
+              ],
+              "candidate_counts": [
+                25
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A02",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "어느 사물의 기억인지 임의로 연결하지 않을게요. “사물 목록을 보여줘”로 대상을 먼저 선택해 주세요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "ec770be1-54b0-4e7a-9bf1-7a5568da7354",
+                "user_message_id": "316f502e-452b-437e-ab22-766abdcea687",
+                "request_id": "a27bc9fd-f547-4258-8d08-1c29646b7060"
+              },
+              "SQL": 91,
+              "SELECT": 85,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                315
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A03",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "c151eb76-8f43-48c3-95d2-42511d28b4cb",
+                "user_message_id": "fc35304c-127f-4123-9461-8b61a7275504",
+                "request_id": "68b51c66-0da5-4a1a-8e42-e73afa2e914d"
+              },
+              "SQL": 166,
+              "SELECT": 160,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A04",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 109, in current_only\n    c.assertEqual(data['selector_calls'],0);c.assertEqual(data['offered'],[])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 1 != 0\n",
+          "details": [
+            {
+              "request": "지금 10분 동안 공부를 시작할지 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "지금 10분 동안 공부를 시작할지 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "6f6cd0b4-6908-4b6a-b5d4-0e3de60a4c53",
+                "user_message_id": "aa2ee6d3-ad68-409b-91b2-0b2e5853eed2",
+                "request_id": "639b6a45-a1e6-49e1-9aad-687766581e41"
+              },
+              "SQL": 112,
+              "SELECT": 106,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                312
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                false
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A05",
+          "status": "PASS",
+          "error": null,
+          "details": []
+        },
+        {
+          "id": "A07",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "invalidated_replay": {
+                "http": 409,
+                "body": {
+                  "detail": "request_id를 새로 생성해 다시 요청해 주세요."
+                }
+              },
+              "display": {
+                "http": 200,
+                "body": {
+                  "conversation_id": "b7e4c462-3820-4731-8212-2b5aecb6df37",
+                  "message_id": "c8adfcfb-df6b-4ebd-9de0-9315a764325f",
+                  "content_role": "proposal",
+                  "state": "restricted",
+                  "reply": null
+                }
+              },
+              "detail_http": 404,
+              "invalidation": "explicit correction"
+            }
+          ]
+        },
+        {
+          "id": "A08",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "invalidated_replay": {
+                "http": 409,
+                "body": {
+                  "detail": "request_id를 새로 생성해 다시 요청해 주세요."
+                }
+              },
+              "display": {
+                "http": 200,
+                "body": {
+                  "conversation_id": "58950a0c-878f-4b77-a224-e5d350926bd7",
+                  "message_id": "7b42bada-4fc7-4358-9f7a-4e0dd1703a06",
+                  "content_role": "proposal",
+                  "state": "restricted",
+                  "reply": null
+                }
+              },
+              "detail_http": 404,
+              "invalidation": "purpose restriction, not content withdrawal"
+            }
+          ]
+        },
+        {
+          "id": "A09",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "8b3d2cd3-0531-4be9-8462-96434fa94d6d",
+                "user_message_id": "29678262-54fd-4fcc-a94d-f9b49a72ade0",
+                "request_id": "77d53734-2d05-4982-9029-35a849203e75"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                624
+              ],
+              "selected": [
+                "63bca6c5-005e-44fb-847c-4fbf90283b95"
+              ],
+              "candidate_counts": [
+                2
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "focused-03",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\focused-03\\EVIDENCE.json",
+      "sha256": "0a732c0252b6b16aa23db0e081bef56558f98fa8c86baac9941e5cd92b164947",
+      "results": [
+        {
+          "id": "A04",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "지금 공부할 시간이 10분밖에 없어. 공부할지 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "지금 공부할 시간이 10분밖에 없어. 공부할지 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "04189914-5a20-47d3-924a-5424e9126345",
+                "user_message_id": "09482b8d-2e4d-44c9-b7ac-ad9b2ca0fd81",
+                "request_id": "3f18f385-6f0b-4939-b3c5-53dce869ff33"
+              },
+              "SQL": 62,
+              "SELECT": 56,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A10",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 169, in race\n    _,data=send(c,'노트북 사용 경험을 알려줘.',selection_mutate=change,expect_selected=[])\n           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 65, in send\n    value=c.request('/chat',body or dict(text=text,conversation_id=str(c.cid),request_id=str(uuid4())))\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 403 != 200 : {\"detail\":\"채팅 저장 권한을 확인할 수 없습니다.\"}\n",
+          "details": []
+        },
+        {
+          "id": "A11",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북 사용 경험을 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북 사용 경험을 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "7d5ce6fd-09a2-45b3-99bc-ec0fc6a67a42",
+                "user_message_id": "338f4240-ba87-41a5-a057-4d3b33a8f520",
+                "request_id": "e557b878-51a8-4e2a-a26f-ff1cd417afeb"
+              },
+              "SQL": 78,
+              "SELECT": 72,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A12",
+          "status": "PASS",
+          "error": null,
+          "details": []
+        },
+        {
+          "id": "A13",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "내 카페 선호를 고려해 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "내 카페 선호를 고려해 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "abf52068-f395-4bd5-a45c-4efe12f76cb1",
+                "user_message_id": "e7559f0d-2f2c-45d1-ac49-294e0e3aa4a2",
+                "request_id": "7eb82d36-6321-4000-9db8-cf94815bdcd7"
+              },
+              "SQL": 94,
+              "SELECT": 88,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A14",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "오늘 하늘이 예쁘네.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "오늘 하늘이 예쁘네.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "75b9688e-1c62-428f-914b-2d5d00c00948",
+                "user_message_id": "f1a0bfda-eca6-44df-a8e5-ed460e8cbce7",
+                "request_id": "6960aca8-dcd4-4113-8de2-1b88d7cc2591"
+              },
+              "SQL": 106,
+              "SELECT": 100,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                276
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "focused-final",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\focused-final\\EVIDENCE.json",
+      "sha256": "dfaeac66608b548e6f71dcee7d092c963bbc6504c65ec747bc9b96cc400d3adb",
+      "results": [
+        {
+          "id": "A01",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "857c9376-a611-456a-8044-fc97eb25e5ed",
+                "user_message_id": "44a3d741-eca2-4d7d-aa14-edeef351a5d3",
+                "request_id": "7d0d040c-3d94-424a-9e4a-3dbe9f97a276"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                424
+              ],
+              "selected": [
+                "e5786c00-dd37-420f-b3be-149c216ac5d7"
+              ],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A25",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "029fdb30-becc-4ca7-b2ad-9fd683fc15ed",
+                "user_message_id": "3cedd504-b9c8-4d85-a3fe-7a1b80c7bf58",
+                "request_id": "c761be61-4535-46b9-a06d-1de140e37c03"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                5503
+              ],
+              "selected": [
+                "c4376744-9937-44c2-9675-0f61cd875326"
+              ],
+              "candidate_counts": [
+                25
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A100",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "0c45a013-7b02-4261-9738-9ca7a7b25c9e",
+                "user_message_id": "b23cb2a9-793d-4613-aa71-cf1353247952",
+                "request_id": "b941e765-debb-49c8-b8a7-7b414e52fe31"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                5509
+              ],
+              "selected": [
+                "0a436320-beef-42c2-adba-017c260e62c3"
+              ],
+              "candidate_counts": [
+                25
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A02",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "어느 사물의 기억인지 임의로 연결하지 않을게요. “사물 목록을 보여줘”로 대상을 먼저 선택해 주세요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "4c59c595-aab9-4b5b-9915-b9c5280ff3ed",
+                "user_message_id": "b9ffa434-8441-4d8e-8c0d-e8c0c873e628",
+                "request_id": "5ec66247-4e21-49d1-bf29-dac2c18124d6"
+              },
+              "SQL": 91,
+              "SELECT": 85,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                315
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A03",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "2c7e0ff6-5d3a-4330-9d89-eedd2426b3d9",
+                "user_message_id": "f04c0c1c-543e-472c-8de5-bbb3c3b1a924",
+                "request_id": "f15954d0-717a-4963-af6f-663ae4726646"
+              },
+              "SQL": 166,
+              "SELECT": 160,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A04",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "지금 공부할 시간이 10분밖에 없어. 공부할지 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "지금 공부할 시간이 10분밖에 없어. 공부할지 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "a771f2a4-7c26-41b7-8645-638120ff15c9",
+                "user_message_id": "f5ea61f3-d2dc-43af-a903-a0196a0c6497",
+                "request_id": "1134fde9-81c2-44da-80c8-ba548c9db776"
+              },
+              "SQL": 62,
+              "SELECT": 56,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A05",
+          "status": "PASS",
+          "error": null,
+          "details": []
+        },
+        {
+          "id": "A07",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "invalidated_replay": {
+                "http": 409,
+                "body": {
+                  "detail": "request_id를 새로 생성해 다시 요청해 주세요."
+                }
+              },
+              "display": {
+                "http": 200,
+                "body": {
+                  "conversation_id": "4c0697e5-9136-4393-8c65-3678ea1254e6",
+                  "message_id": "bf9ae081-1a64-48f0-84b4-6e5274c7e37a",
+                  "content_role": "proposal",
+                  "state": "restricted",
+                  "reply": null
+                }
+              },
+              "detail_http": 404,
+              "invalidation": "explicit correction"
+            }
+          ]
+        },
+        {
+          "id": "A08",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "invalidated_replay": {
+                "http": 409,
+                "body": {
+                  "detail": "request_id를 새로 생성해 다시 요청해 주세요."
+                }
+              },
+              "display": {
+                "http": 200,
+                "body": {
+                  "conversation_id": "6f404d86-a319-43f2-80a3-1f3dc0b9944b",
+                  "message_id": "63fec357-e890-4533-b1b4-2d8f981c3552",
+                  "content_role": "proposal",
+                  "state": "restricted",
+                  "reply": null
+                }
+              },
+              "detail_http": 404,
+              "invalidation": "purpose restriction, not content withdrawal"
+            }
+          ]
+        },
+        {
+          "id": "A09",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "04539794-6e6f-49b3-8250-ac4b8862b957",
+                "user_message_id": "2d6e519d-c94a-46b0-9ab4-feef05da316f",
+                "request_id": "4907897c-1095-4446-8851-0a1d8b7e642c"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                624
+              ],
+              "selected": [
+                "eac03f01-b8b4-4f31-a6f7-4b18570b3384"
+              ],
+              "candidate_counts": [
+                2
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A10",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북 사용 경험을 알려줘.",
+              "response": {
+                "detail": "채팅 저장 권한을 확인할 수 없습니다."
+              },
+              "SQL": 201,
+              "SELECT": 196,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                395
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A11",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북 사용 경험을 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북 사용 경험을 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "7759a434-5271-4401-afff-446a84e938ce",
+                "user_message_id": "2eba7c0e-d756-4340-b280-e814eba81853",
+                "request_id": "8e89e5a2-fa30-4604-91d2-4c014a516170"
+              },
+              "SQL": 78,
+              "SELECT": 72,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A12",
+          "status": "PASS",
+          "error": null,
+          "details": []
+        },
+        {
+          "id": "A13",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "내 카페 선호를 고려해 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "내 카페 선호를 고려해 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "961ae442-371e-4ef0-a424-845a2ff0f3cb",
+                "user_message_id": "eaa80793-7c86-48bd-9b2f-96e72afac675",
+                "request_id": "a2ae7384-335c-4835-a1c8-576fd02cad6f"
+              },
+              "SQL": 94,
+              "SELECT": 88,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A14",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "오늘 하늘이 예쁘네.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "오늘 하늘이 예쁘네.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "dfc4202b-c54f-434d-9260-465561bc0d2d",
+                "user_message_id": "d4f5843a-5145-4713-9464-6655429670ae",
+                "request_id": "a866e04d-6323-4be0-9198-b4177a71ec2e"
+              },
+              "SQL": 106,
+              "SELECT": 100,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                276
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "final-source-regression",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\final-source-regression\\EVIDENCE.json",
+      "sha256": "edd924e481e7db7fc7e4a03ab3dd707f8898dc5da534d556e7ed21f0995631da",
+      "results": [
+        {
+          "id": "A01",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "2198aa49-e902-4658-bb53-ea935dae10a5",
+                "user_message_id": "a73ceeb4-cbc8-4a63-a86d-3a36dfe5cde4",
+                "request_id": "ad2c5962-5121-4d45-80a2-3c606e2d11c4"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                424
+              ],
+              "selected": [
+                "afa62f26-330d-4b0e-8d0b-ba7771796210"
+              ],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A25",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "3ae2f463-63b7-449b-8835-53cf42e26e1d",
+                "user_message_id": "073d8b8b-4846-4fa3-b7c9-77b1f9d81d11",
+                "request_id": "f27c4f6a-0247-462e-b3f6-ac4ef3b5e6a6"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                5502
+              ],
+              "selected": [
+                "4c131790-57ce-4d72-a628-eef77befa46e"
+              ],
+              "candidate_counts": [
+                25
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A100",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "05679f70-a8c9-49ae-8e7a-ddc18f15f4e4",
+                "user_message_id": "b2e1b30c-176c-4860-bc52-a8ee2530234f",
+                "request_id": "14eb21bb-372d-4cbf-ba77-019d3930bb48"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                5508
+              ],
+              "selected": [
+                "d6cf275f-ef14-48f0-8fe2-c7b8961b18f6"
+              ],
+              "candidate_counts": [
+                25
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A02",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "어느 사물의 기억인지 임의로 연결하지 않을게요. “사물 목록을 보여줘”로 대상을 먼저 선택해 주세요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "66c57ae9-7541-4d75-bed6-58858bff596d",
+                "user_message_id": "e076320a-21db-4eb1-8544-664f95b33c06",
+                "request_id": "b6cbf28a-cbcf-430d-a043-650b250fa85d"
+              },
+              "SQL": 91,
+              "SELECT": 85,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                315
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A03",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "19be1651-449a-4dd0-9cc3-e265d2b70cdf",
+                "user_message_id": "de9475c9-87fe-4fc2-9cfa-1590a0d742e4",
+                "request_id": "7ae81bee-c8ef-4393-83e3-c63f5cb0a765"
+              },
+              "SQL": 166,
+              "SELECT": 160,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A04",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "지금 공부할 시간이 10분밖에 없어. 공부할지 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "지금 공부할 시간이 10분밖에 없어. 공부할지 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "a04064f8-5891-4e1d-a292-fcba1f480229",
+                "user_message_id": "eb57df9c-160b-4e7b-beca-c5807044aca1",
+                "request_id": "ce547f4d-dc34-402d-a11b-2960bac3c091"
+              },
+              "SQL": 62,
+              "SELECT": 56,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A05",
+          "status": "PASS",
+          "error": null,
+          "details": []
+        },
+        {
+          "id": "A07",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "invalidated_replay": {
+                "http": 409,
+                "body": {
+                  "detail": "request_id를 새로 생성해 다시 요청해 주세요."
+                }
+              },
+              "display": {
+                "http": 200,
+                "body": {
+                  "conversation_id": "7818e989-7e46-4f51-a3d2-5eb3e3b041bb",
+                  "message_id": "2fcb02b5-ef45-4d07-8bfa-a713a6dd1980",
+                  "content_role": "proposal",
+                  "state": "restricted",
+                  "reply": null
+                }
+              },
+              "detail_http": 404,
+              "invalidation": "explicit correction"
+            }
+          ]
+        },
+        {
+          "id": "A08",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "invalidated_replay": {
+                "http": 409,
+                "body": {
+                  "detail": "request_id를 새로 생성해 다시 요청해 주세요."
+                }
+              },
+              "display": {
+                "http": 200,
+                "body": {
+                  "conversation_id": "9b08d12f-153b-4956-83ca-38db610ca8a8",
+                  "message_id": "fc2129e3-98ac-45b8-b017-6aea6668464b",
+                  "content_role": "proposal",
+                  "state": "restricted",
+                  "reply": null
+                }
+              },
+              "detail_http": 404,
+              "invalidation": "purpose restriction, not content withdrawal"
+            }
+          ]
+        },
+        {
+          "id": "A09",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "af2d1982-ec63-4d51-8ae8-16eb7d32116b",
+                "user_message_id": "9d7f6f69-7fdc-48a1-bbd1-9fc05aa6e81d",
+                "request_id": "53284683-a080-4f1f-9129-955afd07f6fb"
+              },
+              "SQL": 389,
+              "SELECT": 383,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                624
+              ],
+              "selected": [
+                "e7f4da87-e15c-440b-b8aa-8252e6c862a4"
+              ],
+              "candidate_counts": [
+                2
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A10",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북 사용 경험을 알려줘.",
+              "response": {
+                "detail": "채팅 저장 권한을 확인할 수 없습니다."
+              },
+              "SQL": 201,
+              "SELECT": 196,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                395
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A11",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북 사용 경험을 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북 사용 경험을 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "5e84141e-398f-425c-933a-e911c9b80b65",
+                "user_message_id": "81512c7a-b422-4a36-8839-6335efae323a",
+                "request_id": "34d0a281-03a9-47e6-b21e-ea05f226d275"
+              },
+              "SQL": 78,
+              "SELECT": 72,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A12",
+          "status": "PASS",
+          "error": null,
+          "details": []
+        },
+        {
+          "id": "A13",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "내 카페 선호를 고려해 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "내 카페 선호를 고려해 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "5fafb736-fefd-49cd-bd36-f58f20e863da",
+                "user_message_id": "3cc2c76a-e50d-415a-869b-23ed9dfe8a9e",
+                "request_id": "a039e4d6-6ec0-41e7-8b94-d60342fdb587"
+              },
+              "SQL": 94,
+              "SELECT": 88,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A14",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "오늘 하늘이 예쁘네.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "오늘 하늘이 예쁘네.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "44e97c8a-2691-4521-8f4d-46f2f9923e17",
+                "user_message_id": "6119ef0c-976b-40ca-976f-d0c87a4c5157",
+                "request_id": "76b959bb-3831-4920-bdbf-4afe88f6a955"
+              },
+              "SQL": 106,
+              "SELECT": 100,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                276
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A15",
+          "status": "PASS",
+          "error": null,
+          "details": []
+        },
+        {
+          "id": "A16",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "노트북 사용 경험을 알려줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북 사용 경험을 알려줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "a1b329d4-7f25-4a39-bfdb-49465f7966ba",
+                "user_message_id": "51143315-a77d-4ba8-bacd-e857b3cf0b64",
+                "request_id": "aae37ee9-8965-435f-af9d-0fa68864bbc3"
+              },
+              "SQL": 301,
+              "SELECT": 295,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A17",
+          "status": "PASS",
+          "error": null,
+          "details": []
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "place-source",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\place-source\\EVIDENCE.json",
+      "sha256": "40991b57ff07fafb75f480c1675871b3ed5f71fe52d8938254f38a8ad27c3d19",
+      "results": [
+        {
+          "id": "MP01",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\place_suggestion_tests.py\", line 590, in run\n    try:c.setUp();cases[key](c)\n                  ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 256, in check\n    assert data['selected']\n           ~~~~^^^^^^^^^^^^\nAssertionError\n",
+          "details": [
+            {
+              "request": "독서할 장소를 내 경험에 맞춰 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "독서할 장소를 내 경험에 맞춰 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "90cdda25-ba82-482f-a640-6ef9bae1e383",
+                "user_message_id": "7e615180-80d6-441b-814e-01416593e31a",
+                "request_id": "d9b5b59e-6d02-4b0d-b49e-36a870ed052c"
+              },
+              "SQL": 120,
+              "SELECT": 114,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "place-source-fixed",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\place-source-fixed\\EVIDENCE.json",
+      "sha256": "3345ff15c39a6ffd7646b28d32684396734cc87abfa47e5a0eb887b450223aac",
+      "results": [
+        {
+          "id": "MP01",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "독서할 장소를 내 경험에 맞춰 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "독서할 장소를 내 경험에 맞춰 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "0d7fac93-d2ef-489b-80be-474e26257726",
+                "user_message_id": "605a2eb1-e633-4830-ad87-cf52949ae0fc",
+                "request_id": "aa28f69e-017e-47e1-9b73-6a19e0d7b1c9"
+              },
+              "SQL": 297,
+              "SELECT": 291,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                747
+              ],
+              "selected": [
+                "a4ee69da-eeeb-404b-9c24-93319bc5ff3c",
+                "0ea4c3f6-6074-4c04-a6e4-b917fd8847d6"
+              ],
+              "candidate_counts": [
+                2
+              ],
+              "literal_report_offered": [
+                false
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "safe-wrapper-check",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\safe-wrapper-check\\EVIDENCE.json",
+      "sha256": "35544abc1ac810fc28d0ce3f0751f6c8055b15d91c3a5dd971e7dced749c2e9c",
+      "results": [
+        {
+          "id": "A04",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "지금 공부할 시간이 10분밖에 없어. 공부할지 추천해줘.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "지금 공부할 시간이 10분밖에 없어. 공부할지 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "c9ae4698-899b-4f3a-a3e4-9c8cd1b95d3a",
+                "user_message_id": "69d2970e-0070-4835-8272-88b9c9cf22f7",
+                "request_id": "53190678-54a6-4410-84c0-90c4e95bf693"
+              },
+              "SQL": 62,
+              "SELECT": 56,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        },
+        {
+          "id": "A14",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "오늘 하늘이 예쁘네.",
+              "response": {
+                "reply": "지금 말씀하신 내용을 확인했어요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "오늘 하늘이 예쁘네.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "0ef5ae63-ba64-4d7f-9d4c-f254e4c9de58",
+                "user_message_id": "d3177c38-70e0-4c36-9a48-6e128550bbcf",
+                "request_id": "ed48a384-b9cf-4aab-8fad-499b033989bb"
+              },
+              "SQL": 106,
+              "SELECT": 100,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                276
+              ],
+              "selected": [],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "complete-path",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\complete-path\\EVIDENCE.json",
+      "sha256": "71dcd61a1ceee5dc72f1622d754e6d17904fcb57bfa0e18fc32c8b9231fb0b6d",
+      "results": [
+        {
+          "id": "A18",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 252, in complete_path\n    c.assertIn('발열',value['reply']);c.assertIn('구매·교체를 결정하기 전에',value['reply'])\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1192, in assertIn\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: '발열' not found in '추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.'\n",
+          "details": [
+            {
+              "request": "노트북 사용 경험과 불편 이유를 고려해 구매나 교체를 추천해줘.",
+              "response": {
+                "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북 사용 경험과 불편 이유를 고려해 구매나 교체를 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "d1878f03-802f-411f-a571-9418621463a9",
+                "user_message_id": "710f4fc0-6bfc-4242-be52-1ab3cdbb9070",
+                "request_id": "37c8fa99-03f2-4cb8-9ab6-15307da5face"
+              },
+              "SQL": 563,
+              "SELECT": 557,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                445
+              ],
+              "selected": [
+                "befee14b-d755-4fcf-a5f6-112fdcc6bfa6"
+              ],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [
+                "FAILED"
+              ],
+              "judgment_evidence_types": [
+                [
+                  "utterance",
+                  "memory"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "complete-path-diagnostic",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\complete-path-diagnostic\\EVIDENCE.json",
+      "sha256": "77baf13ee27830a0b6f43e2b36ef9cc5ba7bd51aada1951a988c583fd1d3e1ec",
+      "results": [
+        {
+          "id": "A18",
+          "status": "FAIL",
+          "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\a2-memory-20261129\\backend\\evals\\a2_memory_tests.py\", line 260, in complete_path\n    c.assertIn('발열',value['reply']);c.assertIn('구매·교체를 결정하기 전에',value['reply'])\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1192, in assertIn\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: '발열' not found in '추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.'\n",
+          "details": [
+            {
+              "request": "노트북 사용 경험과 불편 이유를 고려해 구매나 교체를 추천해줘.",
+              "response": {
+                "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "노트북 사용 경험과 불편 이유를 고려해 구매나 교체를 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "0134115b-1fff-425a-8633-d789ebdf898a",
+                "user_message_id": "13f872c7-973a-410f-914e-1f41e26d9e35",
+                "request_id": "c2f0961e-b386-4fff-8262-3cd301ede704"
+              },
+              "SQL": 563,
+              "SELECT": 557,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                445
+              ],
+              "selected": [
+                "ec53fbb7-8ff6-4df7-b30e-732281111813"
+              ],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [
+                "FAILED"
+              ],
+              "judgment_evidence_types": [
+                [
+                  "utterance",
+                  "memory"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A19",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "request": "업무기기 사용 경험과 불편 이유를 고려해 구매나 교체를 추천해줘.",
+              "response": {
+                "reply": "보고하신 \"업무기기는 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"업무기기\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "업무기기 사용 경험과 불편 이유를 고려해 구매나 교체를 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "7ac7df65-f80e-4b08-92ac-58208f18ebea",
+                "user_message_id": "94148cf1-f9ee-421a-a248-3d7c464a3cfe",
+                "request_id": "1c06acd1-81a5-4b53-8ef0-66899970780d",
+                "proposal_view": {
+                  "content_role": "proposal",
+                  "activity_evidence": "not_established_by_this_proposal",
+                  "execution_authority": "none"
+                }
+              },
+              "SQL": 1244,
+              "SELECT": 1229,
+              "selector_calls": 1,
+              "selector_input_bytes": [
+                448
+              ],
+              "selected": [
+                "fd09b787-8d69-415a-b4d6-5ab7a6d211ec"
+              ],
+              "candidate_counts": [
+                1
+              ],
+              "literal_report_offered": [
+                true
+              ],
+              "pipeline_status": [
+                "COMPLETED"
+              ],
+              "judgment_evidence_types": [
+                [
+                  "utterance",
+                  "object",
+                  "memory"
+                ]
+              ]
+            },
+            {
+              "request": "업무기기 사용 경험과 불편 이유를 고려해 구매나 교체를 추천해줘.",
+              "response": {
+                "reply": "보고하신 \"업무기기는 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"업무기기\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+                "state_summary": "Synthetic",
+                "analysis": {
+                  "input": "업무기기 사용 경험과 불편 이유를 고려해 구매나 교체를 추천해줘.",
+                  "user_view": {
+                    "primary_axis": {
+                      "like": "Mid",
+                      "dislike": "Low"
+                    },
+                    "emotion_axis": {
+                      "F": "Low",
+                      "A": "Low",
+                      "D": "Low",
+                      "J": "Low",
+                      "C": "Low",
+                      "G": "Low",
+                      "T": "Low",
+                      "R": "Low"
+                    },
+                    "state_summary": "Synthetic",
+                    "emotionOwner": null,
+                    "analysisPerspective": null,
+                    "subjectScope": null,
+                    "selfRelevance": null
+                  },
+                  "admin_view": {
+                    "primary_axis": {
+                      "like": 0.4,
+                      "dislike": 0.1
+                    },
+                    "emotion_axis": {
+                      "F": 0.1,
+                      "A": 0.1,
+                      "D": 0.1,
+                      "J": 0.1,
+                      "C": 0.1,
+                      "G": 0.1,
+                      "T": 0.1,
+                      "R": 0.1
+                    }
+                  },
+                  "source": "rule_based",
+                  "save_decision": null,
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "source": "rule_based",
+                "checkpoint_draft": null,
+                "conversation_id": "7ac7df65-f80e-4b08-92ac-58208f18ebea",
+                "user_message_id": "94148cf1-f9ee-421a-a248-3d7c464a3cfe",
+                "request_id": "1c06acd1-81a5-4b53-8ef0-66899970780d",
+                "proposal_view": {
+                  "content_role": "proposal",
+                  "activity_evidence": "not_established_by_this_proposal",
+                  "execution_authority": "none"
+                }
+              },
+              "SQL": 142,
+              "SELECT": 141,
+              "selector_calls": 0,
+              "selector_input_bytes": [],
+              "selected": [],
+              "candidate_counts": [],
+              "literal_report_offered": [],
+              "pipeline_status": [],
+              "judgment_evidence_types": []
+            }
+          ]
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    },
+    {
+      "name": "correction-recovery",
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\correction-recovery\\EVIDENCE.json",
+      "sha256": "83171f6e863e99520cf5bd99351f1c9fff326d0934f3e209a161391153a0b792",
+      "results": [
+        {
+          "id": "A20",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "correction_recovery": "insert then transaction rollback",
+              "recovered_memory_id": "7aa0fdd4-3687-4ca5-b448-2f7646d74012",
+              "duplicate_successors": 0,
+              "domain_writes": 0
+            }
+          ]
+        },
+        {
+          "id": "A21",
+          "status": "PASS",
+          "error": null,
+          "details": [
+            {
+              "correction_recovery": "API commit completed then response exception",
+              "recovered_memory_id": "ffa701ca-194d-4b43-a050-7024f57d49b6",
+              "duplicate_successors": 0,
+              "domain_writes": 0
+            }
+          ]
+        }
+      ],
+      "actual_model": "NOT_RUN"
+    }
+  ],
+  "web": {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-a2-memory-deepening-20261129-1\\web-tools\\web-memory-03",
+    "browser": {
+      "version": "158.0.8127.38",
+      "headless": true,
+      "page_errors": [],
+      "results": [
+        {
+          "id": "MWEB01",
+          "status": "PASS",
+          "old_hidden": true,
+          "auto_chat": 0,
+          "storage_preserved": true,
+          "correction": "Actual explicit Memory correction API, controller invocation; no new mobile correction UI"
+        },
+        {
+          "id": "MWEB02",
+          "status": "PASS",
+          "reply": "연락 여부와 시점은 직접 선택할 수 있어요. 초안 작성만 제안하며 메시지를 보내지는 않아요.\n- 선택 후보: 그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?\n- 선택 후보: 보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?",
+          "auto_chat": 0,
+          "storage_preserved": true
+        },
+        {
+          "id": "MWEB03",
+          "status": "PASS",
+          "old_hidden": true,
+          "auto_chat": 0,
+          "storage_preserved": true,
+          "scope": "Recommendation-use restriction, not content withdrawal"
+        }
+      ],
+      "actual_model": "NOT_RUN",
+      "native": "NOT_RUN"
+    },
+    "cleanup": {
+      "worker_stopped": true,
+      "servers_stopped": true
+    },
+    "http": [
+      {
+        "method": "GET",
+        "path": "/account",
+        "status": 200,
+        "SQL": null,
+        "DML": null
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "status": 200,
+        "SQL": 975,
+        "DML": 14
+      },
+      {
+        "method": "POST",
+        "path": "/extract-daily-trace",
+        "status": 200,
+        "SQL": null,
+        "DML": null
+      },
+      {
+        "method": "GET",
+        "path": "/account",
+        "status": 200,
+        "SQL": null,
+        "DML": null
+      },
+      {
+        "method": "GET",
+        "path": "/recommendations/display?conversation_id=3ba87d13-38f3-4fd9-ac8e-518d9dc65f58&message_id=5ab87cbd-49c6-4180-af55-16a261b4ccfe",
+        "status": 200,
+        "SQL": 7,
+        "DML": 0
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "status": 200,
+        "SQL": 1049,
+        "DML": 14
+      },
+      {
+        "method": "POST",
+        "path": "/extract-daily-trace",
+        "status": 200,
+        "SQL": null,
+        "DML": null
+      },
+      {
+        "method": "GET",
+        "path": "/account",
+        "status": 200,
+        "SQL": null,
+        "DML": null
+      },
+      {
+        "method": "GET",
+        "path": "/recommendations/display?conversation_id=3ba87d13-38f3-4fd9-ac8e-518d9dc65f58&message_id=5ab87cbd-49c6-4180-af55-16a261b4ccfe",
+        "status": 200,
+        "SQL": 7,
+        "DML": 0
+      },
+      {
+        "method": "GET",
+        "path": "/recommendations/display?conversation_id=3ba87d13-38f3-4fd9-ac8e-518d9dc65f58&message_id=9460388e-bad8-4287-b363-354d787922aa",
+        "status": 200,
+        "SQL": 32,
+        "DML": 0
+      },
+      {
+        "method": "GET",
+        "path": "/account",
+        "status": 200,
+        "SQL": null,
+        "DML": null
+      },
+      {
+        "method": "GET",
+        "path": "/recommendations/display?conversation_id=3ba87d13-38f3-4fd9-ac8e-518d9dc65f58&message_id=5ab87cbd-49c6-4180-af55-16a261b4ccfe",
+        "status": 200,
+        "SQL": 7,
+        "DML": 0
+      },
+      {
+        "method": "GET",
+        "path": "/recommendations/display?conversation_id=3ba87d13-38f3-4fd9-ac8e-518d9dc65f58&message_id=9460388e-bad8-4287-b363-354d787922aa",
+        "status": 200,
+        "SQL": 8,
+        "DML": 0
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "web-tools\\web-memory-03\\backend\\ASGI.json",
+        "sha256": "d3460f39a6b2ddc1c6543e0e16ee6e7afce3634e28e612d0c4fba8c6df24f8d2"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\backend\\EVIDENCE.json",
+        "sha256": "a09717e0c74d49caa7a6978f31f1a57f27ec21a1f046f52036a626614dbe3124"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\BROWSER.json",
+        "sha256": "f94c1e4a1adee3273751fc31f5775b675ecb00bbbe08ef90cd9a21f61775ee94"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\ENVIRONMENT.json",
+        "sha256": "92b74c760d2e932e6a7581c27533ba3899052cf23e78669dd45bfdce2774da2b"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\EVIDENCE.json",
+        "sha256": "00726e23f0f18ef2a90d12d6a3a9f65073da4d08f1f296d014c7710d3267ee4b"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\logs\\backend.txt",
+        "sha256": "ca7dba80a5f62b1ac9d4b1113d6719b7a757c4b831e4d5fd0c7f6cd878a713eb"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\MWEB01-before.json",
+        "sha256": "aeabc2209c8ecfe5f7a6925a5d7dfad15094c352684afee6c6b80a853b9ba183"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\MWEB01-corrected-restore.json",
+        "sha256": "8fe0193e02d134ad57b1422aab6335993f4b2287dabbb91939337db7df9f7a74"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\MWEB02-corrected-reply.json",
+        "sha256": "3bed6783db0556577fbbe52f0978495b353483cfd88ed3355c485a9d6f8e5e6f"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\MWEB02-valid-restore.json",
+        "sha256": "3bed6783db0556577fbbe52f0978495b353483cfd88ed3355c485a9d6f8e5e6f"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\MWEB03-restricted-restore.json",
+        "sha256": "482cac3ac3630cb716c7c7cd6adc55aea5359f0b8d9778d73120c1f7fda29a8e"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\screenshots\\MWEB01-before.png",
+        "sha256": "b1a0f5e486ba94a0e8bdcf8219ca74b2bea7e3e76ffbef5216225f98c8f7aeb2"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\screenshots\\MWEB01-corrected-restore.png",
+        "sha256": "24a092cff4bc3ac5b085ffac52bf61ce5979abc0fe3f7ddb2dd2030b1992b334"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\screenshots\\MWEB02-corrected-reply.png",
+        "sha256": "c9c17961c0fb0dad6367c38414e4a479c185218483356e7428968b5002e0d657"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\screenshots\\MWEB02-valid-restore.png",
+        "sha256": "7706333b1609009877352ee9b6034c02789d915f15ab25311ff6097e24f36ad1"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\screenshots\\MWEB03-restricted-restore.png",
+        "sha256": "97a51aa2cc6bf5c2ed81eb7615345862eb455f03b345c2247023a41dadaa196f"
+      },
+      {
+        "path": "web-tools\\web-memory-03\\SETUP.json",
+        "sha256": "96851256dffe1c883782505c436a7e991f8154c5acc59c8e2e3e6726d339d197"
+      }
+    ]
+  },
+  "interpretation": {
+    "recall": "Synthetic selector consumes new source hints; baseline A01 already offered the literal report. A25/A100 did not. Not a real model semantic-recall benchmark.",
+    "retraction": "Purpose restriction is tested; independent content-withdrawal API is not claimed.",
+    "alias_failure": "A18 retains FAIL. Memory selected, Object evidence omitted by canonical-name consumer. A19 canonical-name end-to-end PASS is separate.",
+    "cost": "1/26/101 Memories: 212 to 389 SQL, fixed count in these fixtures, not a speed improvement.",
+    "web": "Synthetic selected Memory and structured model output, actual backend correction API and Chrome DOM/storage; new retrieval independently exercised by RAM tests.",
+    "harness": "focused-01 had invalid int importance/action fixture; A10 expected 200 was corrected to existing 403 fail-closed; Web memory-02 incorrectly banned an independent draft alternative. All originals retained."
+  },
+  "preserved": {
+    "object_legacy": "HOLD",
+    "postgres_concurrency": "HOLD",
+    "safe_mode": "HOLD",
+    "behavior": "HOLD",
+    "release": "BLOCKED",
+    "real_model": "NOT_RUN",
+    "postgres_migration": "NOT_RUN",
+    "iphone": "NOT_RUN",
+    "d3_development": "PAUSED"
+  }
+}
