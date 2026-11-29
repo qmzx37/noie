@@ -266,11 +266,39 @@ def cases(previous, env):
             send(c,data['request'],joint=True,body=dict(text=data['request'],conversation_id=str(c.cid),request_id=value['request_id']))
             c.assertEqual(c.fingerprint(),fingerprint)
 
+        def correction_recovery(c,committed=False):
+            import memory_service as service,memory_router as router
+            from sqlalchemy.exc import SQLAlchemyError
+            target=memory(c,'나는 아침에 공부하는 것을 선호해.',kind='preference')
+            text='나는 저녁에 공부하는 것을 선호해.';source=c.message(text)
+            version=c.call('GET',f'/memories/{target}/correction-target').json()['version']
+            body=dict(source_message_id=str(source),source_text_sha256=sha256(text.encode()).hexdigest(),target_version=version,
+                replacement_content=text,scope='long_term')
+            fingerprint=c.fingerprint()
+            original=router.correct_memory if committed else service.create_memory_in_transaction
+            def fail(*args,**kw):
+                original(*args,**kw)
+                if committed:raise service.MemoryDatabaseError()
+                raise SQLAlchemyError('synthetic rollback before correction commit')
+            with patch.object(router if committed else service,'correct_memory' if committed else 'create_memory_in_transaction',side_effect=fail):
+                c.request(f'/memories/{target}/corrections',body,500)
+            if not committed:c.assertEqual(c.fingerprint(),fingerprint)
+            c.assertEqual(len(c.rows(Memory)),2 if committed else 1)
+            value=c.request(f'/memories/{target}/corrections',body)
+            c.assertEqual(len(c.rows(Memory)),2)
+            fingerprint=c.fingerprint();again=c.request(f'/memories/{target}/corrections',body)
+            c.assertEqual(value,again);c.assertEqual(c.fingerprint(),fingerprint)
+            c.assertEqual(len(c.rows(AgentAction)),0);c.assertEqual(c.rows(Recommendation),[])
+            c.assertEqual(c.rows(DailyLifeEvent),[]);c.assertEqual(c.rows(GoalProgressEvent),[])
+            c.observations.append(dict(correction_recovery='API commit completed then response exception' if committed else 'insert then transaction rollback',
+                recovered_memory_id=value['id'],duplicate_successors=0,domain_writes=0))
+
         if env.get('a2_memory_extension'):return env['a2_memory_extension'](locals())
         return dict(A01=lambda c:recall(c,0),A25=recall,A100=lambda c:recall(c,100),A02=ambiguous,A03=stale_source,
             A04=current_only,A05=legacy_hold,A07=correction_cache,A08=lambda c:correction_cache(c,True),A09=unbound,
             A10=race,A11=restricted_source,A12=foreign,A13=conflict,A14=casual,A15=hint_privacy,A16=no_forced_choice,A17=pending_scope,A18=complete_path,
             A19=lambda c:complete_path(c,True),
+            A20=correction_recovery,A21=lambda c:correction_recovery(c,True),
             RM04=lambda c:h['relation_memory'](c,'corrected'))
 
     return object_cases(previous,{**env,'joint_test_extension':extend})
