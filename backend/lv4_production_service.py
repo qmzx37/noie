@@ -41,6 +41,31 @@ def _emit(outcome, reason):
 
 
 def _run_pipeline(context, *, candidate_state_evaluation=True):
+    """최초 검토 이후 필요한 경우에만 추가 생성 1회. 도메인 실행은 재수행하지 않습니다."""
+    from agent.lv4.reconsideration import (
+        prepare_reconsideration, reconsideration_scope, candidate_signature,
+    )
+    result = _run_pipeline_once(context, candidate_state_evaluation=candidate_state_evaluation)
+    result._reconsideration_trace = dict(attempts=0, stop='not_required')
+    request = prepare_reconsideration(result, context)
+    if request is None:
+        return result
+    # 각 시도는 새 reasoner/read/검토를 만듭니다. 첫 시도의 private seal/material은 이전하지 않습니다.
+    with reconsideration_scope(request):
+        revised = _run_pipeline_once(context, candidate_state_evaluation=candidate_state_evaluation)
+    rec = revised.recommendation_opinion
+    stop = ('model_failure' if revised.pipeline_status != 'COMPLETED' else
+        'profile_changed' if rec is None or rec.candidate_contract != 'bounded_behavior' else
+        'repeated_candidate' if candidate_signature(result) == candidate_signature(revised) else
+        'reviewed')
+    if stop != 'reviewed':
+        result._reconsideration_trace = dict(attempts=1, stop=stop, input_sha256=request.input_sha256)
+        return result
+    revised._reconsideration_trace = dict(attempts=1, stop='reviewed', input_sha256=request.input_sha256)
+    return revised
+
+
+def _run_pipeline_once(context, *, candidate_state_evaluation=True):
     """새 판단 규칙 없이 기존 네 Specialist를 연결하고 SDK 전송 직전 소유권을 재검사합니다."""
     if context._current_only:
         if (not current_only_request(context.current_utterance, context.reference_time)
@@ -118,6 +143,11 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
         except Exception:
             access_denied = True
             raise PrivateModelAccessDenied from None
+        from agent.lv4.reconsideration import current_reconsideration, source_signature
+        repair = current_reconsideration(context.current_utterance)
+        if repair is not None and source_signature(prepared) != repair.source_snapshot_sha256:
+            access_denied = True
+            raise PrivateModelAccessDenied
         links = prepared
         state_refs = {"body_source": "body", "emotion_source": "emotion", "cognitive_source": "cognitive"}
         verified = {(link.domain, link.evidence_ref) for link in prepared if link.validity == "VERIFIED_SOURCE"}
