@@ -1,0 +1,84 @@
+{
+  "installedAt": 10.899999976158142,
+  "readyState": "loading",
+  "mutationCount": 24,
+  "exposures": [],
+  "firstTexts": [
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "계정 삭제"
+    },
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "로그아웃"
+    },
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "noie"
+    },
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "+ 새 채팅"
+    },
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "꿈의 조각"
+    },
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "감정 창고"
+    },
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "하루의 흔적"
+    },
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "프로젝트"
+    },
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "+ 새 프로젝트"
+    },
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "채팅 목록"
+    },
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "새 채팅"
+    },
+    {
+      "at": 109.39999997615814,
+      "kind": "added",
+      "text": "15:08"
+    }
+  ],
+  "responses": [
+    {
+      "at": 207.5,
+      "status": 200
+    }
+  ],
+  "storage": [
+    {
+      "at": 114.7999999821186,
+      "operation": "setItem",
+      "valueChanged": false,
+      "value": "[{\"id\":\"place-web\",\"title\":\"Place 채팅 검증\",\"messages\":[{\"id\":\"user-1795932512114-9fo93c6uri\",\"role\":\"user\",\"text\":\"현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.\",\"createdAt\":\"2026-11-29T06:08:32.114Z\"},{\"id\":\"assistant-1795932512114-w6nt9b360u\",\"role\":\"assistant\",\"text\":\"기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"reply\":\"기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"ff7e9aff-3b8f-4470-9ad8-dcc800539931\",\"messageId\":\"157a96ab-fe7e-472a-a6f2-7d29c57b062e\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.\",\"normalizedText\":\"현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘\",\"confidence\":1,\"reason\":\"원문에 결속된 완료 보고 확인 없음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T06:08:32.114Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T06:08:33.032Z\",\"backendConversationId\":\"ff7e9aff-3b8f-4470-9ad8-dcc800539931\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+    }
+  ],
+  "blockedSockets": [],
+  "initialSessions": "[{\"id\":\"place-web\",\"title\":\"Place 채팅 검증\",\"messages\":[{\"id\":\"user-1795932512114-9fo93c6uri\",\"role\":\"user\",\"text\":\"현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.\",\"createdAt\":\"2026-11-29T06:08:32.114Z\"},{\"id\":\"assistant-1795932512114-w6nt9b360u\",\"role\":\"assistant\",\"text\":\"기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"reply\":\"기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\\n- 선택 후보: 5분 공부해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"ff7e9aff-3b8f-4470-9ad8-dcc800539931\",\"messageId\":\"157a96ab-fe7e-472a-a6f2-7d29c57b062e\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.\",\"normalizedText\":\"현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘\",\"confidence\":1,\"reason\":\"원문에 결속된 완료 보고 확인 없음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-29T06:08:32.114Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T06:08:33.032Z\",\"backendConversationId\":\"ff7e9aff-3b8f-4470-9ad8-dcc800539931\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+}

@@ -1,0 +1,34 @@
+{
+  "version": "158.0.8127.38",
+  "headless": true,
+  "results": [
+    {
+      "id": "LOGWEB01",
+      "status": "PASS",
+      "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "recommendation_delta": 1,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0
+    },
+    {
+      "id": "LOGWEB02",
+      "status": "PASS",
+      "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "recommendation_delta": 1,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0,
+      "source_change_restore_restricted": true
+    }
+  ],
+  "page_errors": [],
+  "actual_model": "NOT_RUN",
+  "native": "NOT_RUN"
+}

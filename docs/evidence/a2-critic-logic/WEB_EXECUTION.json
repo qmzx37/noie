@@ -1,0 +1,548 @@
+{
+  "results": [
+    {
+      "id": "LOGWEB01",
+      "status": "PASS",
+      "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "recommendation_delta": 1,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0
+    },
+    {
+      "id": "LOGWEB02",
+      "status": "PASS",
+      "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "recommendation_delta": 1,
+      "daily": 0,
+      "goal_progress": 0,
+      "local_daily": 0,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "wrong_claim_DOM_exposures": 0,
+      "source_change_restore_restricted": true
+    }
+  ],
+  "HTTP": [
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "f13c6e60-bc13-48ae-9109-d924e3a95d63"
+      }
+    },
+    {
+      "stage": "LOGWEB01",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+        "messages": [],
+        "request_id": "4afde170-82f8-466b-9f19-561677e1b345"
+      },
+      "asgi_status": 200,
+      "SQL": 631,
+      "DML": 14,
+      "status": 200,
+      "response": {
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "ff7e9aff-3b8f-4470-9ad8-dcc800539931",
+        "user_message_id": "157a96ab-fe7e-472a-a6f2-7d29c57b062e",
+        "request_id": "4afde170-82f8-466b-9f19-561677e1b345",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "stage": "LOGWEB01",
+      "method": "POST",
+      "path": "/extract-daily-trace",
+      "body": {
+        "text": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+        "current_date": "2026-11-29"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "stage": "LOGWEB01",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "f13c6e60-bc13-48ae-9109-d924e3a95d63"
+      }
+    },
+    {
+      "stage": "LOGWEB01",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=ff7e9aff-3b8f-4470-9ad8-dcc800539931&message_id=157a96ab-fe7e-472a-a6f2-7d29c57b062e",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 30,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "ff7e9aff-3b8f-4470-9ad8-dcc800539931",
+        "message_id": "157a96ab-fe7e-472a-a6f2-7d29c57b062e",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "LOGWEB02",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘."
+          },
+          {
+            "role": "assistant",
+            "content": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+          }
+        ],
+        "request_id": "1eed7dd2-66f3-4db2-88cb-74e8bd93711e",
+        "conversation_id": "ff7e9aff-3b8f-4470-9ad8-dcc800539931"
+      },
+      "asgi_status": 200,
+      "SQL": 695,
+      "DML": 14,
+      "status": 200,
+      "response": {
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "ff7e9aff-3b8f-4470-9ad8-dcc800539931",
+        "user_message_id": "08db5ff4-db70-4b88-8f53-e9a110f9daf2",
+        "request_id": "1eed7dd2-66f3-4db2-88cb-74e8bd93711e",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "stage": "LOGWEB02",
+      "method": "POST",
+      "path": "/extract-daily-trace",
+      "body": {
+        "text": "현재 몸 상태를 참고해서 공부를 짧게 시작할지 추천해줘.",
+        "current_date": "2026-11-29"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "stage": "LOGWEB02",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "f13c6e60-bc13-48ae-9109-d924e3a95d63"
+      }
+    },
+    {
+      "stage": "LOGWEB02",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=ff7e9aff-3b8f-4470-9ad8-dcc800539931&message_id=157a96ab-fe7e-472a-a6f2-7d29c57b062e",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 30,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "ff7e9aff-3b8f-4470-9ad8-dcc800539931",
+        "message_id": "157a96ab-fe7e-472a-a6f2-7d29c57b062e",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "LOGWEB02",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=ff7e9aff-3b8f-4470-9ad8-dcc800539931&message_id=08db5ff4-db70-4b88-8f53-e9a110f9daf2",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 34,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "ff7e9aff-3b8f-4470-9ad8-dcc800539931",
+        "message_id": "08db5ff4-db70-4b88-8f53-e9a110f9daf2",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 5분 공부해볼까요?"
+      }
+    },
+    {
+      "stage": "LOGWEB02-source-changed",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "f13c6e60-bc13-48ae-9109-d924e3a95d63"
+      }
+    },
+    {
+      "stage": "LOGWEB02-source-changed",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=ff7e9aff-3b8f-4470-9ad8-dcc800539931&message_id=157a96ab-fe7e-472a-a6f2-7d29c57b062e",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 11,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "ff7e9aff-3b8f-4470-9ad8-dcc800539931",
+        "message_id": "157a96ab-fe7e-472a-a6f2-7d29c57b062e",
+        "content_role": "proposal",
+        "state": "restricted",
+        "reply": null
+      }
+    },
+    {
+      "stage": "LOGWEB02-source-changed",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=ff7e9aff-3b8f-4470-9ad8-dcc800539931&message_id=08db5ff4-db70-4b88-8f53-e9a110f9daf2",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 11,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "ff7e9aff-3b8f-4470-9ad8-dcc800539931",
+        "message_id": "08db5ff4-db70-4b88-8f53-e9a110f9daf2",
+        "content_role": "proposal",
+        "state": "restricted",
+        "reply": null
+      }
+    }
+  ],
+  "browser_requests": [
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB01",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/chat",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB01",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/extract-daily-trace",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB01",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "LOGWEB01",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB01",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=ff7e9aff-3b8f-4470-9ad8-dcc800539931&message_id=157a96ab-fe7e-472a-a6f2-7d29c57b062e",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB02",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/chat",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB02",
+      "method": "POST",
+      "url": "https://127.0.0.1:19443/extract-daily-trace",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB02",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "LOGWEB02",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB02",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=ff7e9aff-3b8f-4470-9ad8-dcc800539931&message_id=157a96ab-fe7e-472a-a6f2-7d29c57b062e",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB02",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=ff7e9aff-3b8f-4470-9ad8-dcc800539931&message_id=08db5ff4-db70-4b88-8f53-e9a110f9daf2",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB02-source-changed",
+      "method": "GET",
+      "url": "https://noie-restore-auth.invalid/auth/v1/user"
+    },
+    {
+      "stage": "LOGWEB02-source-changed",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/account",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB02-source-changed",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=ff7e9aff-3b8f-4470-9ad8-dcc800539931&message_id=157a96ab-fe7e-472a-a6f2-7d29c57b062e",
+      "status": 200
+    },
+    {
+      "stage": "LOGWEB02-source-changed",
+      "method": "GET",
+      "url": "https://127.0.0.1:19443/recommendations/display?conversation_id=ff7e9aff-3b8f-4470-9ad8-dcc800539931&message_id=08db5ff4-db70-4b88-8f53-e9a110f9daf2",
+      "status": 200
+    }
+  ],
+  "blocked": [
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.gstatic.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "LOGWEB01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "LOGWEB01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "LOGWEB01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "LOGWEB01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "LOGWEB01",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "LOGWEB02",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "LOGWEB02",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "LOGWEB02",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "LOGWEB02",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "LOGWEB02-source-changed",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "LOGWEB02-source-changed",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "LOGWEB02-source-changed",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    }
+  ],
+  "cleanup": {
+    "worker_stopped": true,
+    "servers_stopped": true
+  }
+}

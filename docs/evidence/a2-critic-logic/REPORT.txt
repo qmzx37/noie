@@ -1,0 +1,153 @@
+NOIE LAB 7.0 - Critic argument, meaning and causal-boundary deepening
+Date: 2026-11-29 Asia/Seoul
+Branch: dev/noie-a2-critic-20261129
+Worktree: C:\Users\qmzx3\noie-worktrees\a2-critic-20261129
+Started at 687747bc0bb32462f081e77334eb0d805e05ca3b, clean.
+Prior product 84582aef6d4a0270418e8f30bdcf6a7e5b93a0f4 is preserved/adopted.
+Main product: 4895dec22f1e5eb1b7f73043e793a29ace370c75.
+Final product: 9cfeaf3e4c26c86f147470133c54ea93c69f3249.
+Exact ten-file blob checks: EVIDENCE.json.
+
+1. Existing ability and actual gap
+The previous Critic detects bounded source/state/intent conflicts and provides
+claim-local correction directions. It does not infer arbitrary sentence meaning.
+It had no channel for distinguishing an ungrounded claim from an explicit typed
+contradiction, or observation from a causal argument. Valid IDs never established
+semantic entailment. Existing CR01-18 results are preserved, not rerun as a suite.
+
+2. Product changes
+Added SemanticFact, ReasoningCheck and claim_text/required_condition/impact on
+ClaimIssue. Facts are an ephemeral bounded projection of already purpose-selected
+source DTOs, not a new DB, source record, Agent or independent logic framework.
+State slots reuse existing parsing; Object current/history and Place report
+fields preserve subject and time. Schedule is only a necessary time constraint.
+Memory/Relationship summary text remains UNKNOWN semantic basis, not verified
+user fact. No objective causal relation or invented causal probability is issued.
+
+Recommendation adapter includes at most32 facts and at most6 argument mappings
+in an existing generation, only when fact context exists. Legacy outputs may omit
+the additive mapping field. Server-owned expression profiles require empty
+mappings and retain their existing validation. The collaboration pipeline builds
+the Critic fact catalog independently from the current selected source context,
+not from model-provided facts or permissions. No extra model/DB calls are added.
+Original candidate indices are remapped by exact original action when existing
+Recommendation ordering changes. No new action is invented.
+
+The Critic distinguishes missing premise, wrong subject, unsupported predicate,
+same-slot contradiction, time expansion, conditional-to-fact promotion,
+report-to-objective expansion, universal generalization, necessary-not-sufficient,
+unsupported best ranking, conflicting premises and inconsistent claims.
+Observation/sequence/user interpretation cannot verify a cause; hypotheses remain
+uncertain instead of being called false. An exact text-span binding is mandatory
+but does not prove the model's interpretation of that span is correct.
+
+Correction output identifies the claim, candidate/shared scope, source refs and
+what must be checked, removed, kept conditional or reconsidered. Narrow existing
+Arbitrator isolation retains independent original alternatives and can drop an
+unsupported shared reason. It cannot publish arbitrary replacement text or grant
+execution/approval authority. Unbound mappings conservatively withhold selection.
+Existing important-comparison-constraint checking is reused, not replaced by an
+all-references-must-be-used policy. Irrelevant optional information is not forced.
+
+3. Structural evaluation, not real-model intelligence
+LS01-13 are thirteen focused contract GROUPS, including logical contrasts and
+consumer/correction-quality checks. Inputs/Assertions and original runner hash were
+frozen before product changes. Before13 FAIL (new contract channel absent),
+after13 PASS. These failures are missing bounded contract capability, not proof
+that the old model misclassified thirteen natural-language requests.
+Results include missing versus contradictory evidence, same source/different
+predicate, necessary versus sufficient, instance versus universal, exclusion versus
+best, historical versus current, cause versus hypothesis, simultaneous conflicts,
+subjective preference versus objective expansion, conditional promotion and wrong
+subject. LS12 separately verifies independent candidate preservation; LS13 checks
+correction quality. They are not added again as accuracy samples.
+After exact-input deduplication, 23 independently labelled structural observations
+contain15 erroneous/8 normal inputs, FP0/FN0. LS12 consumer/LS13 direction checks
+are excluded from this accuracy sample. These are observations inside test groups,
+not23 extra PASS cases and not a general natural-language accuracy score.
+
+Actual /chat LP01-04 PASS: bad causal reason removed, bad causal candidate excluded
+with valid sibling preserved, valid report-slot reasoning accepted, and modified
+source blocks sealed resend (409) and display (restricted). LP05-06 PASS: forged
+causal authority/confidence and unbound targets rejected; distinct subject/time
+catalogs retained. These six are product/contract groups, not six real-model tests.
+LP01 sealed retransmission returns same response with no duplicate Recommendation.
+Daily and Goal Progress remain zero. Recommendation storage uses the existing
+Action/Receipt path; it is not evidence of performance or external execution.
+Direct regressions: six selected old Critic cases PASS; two joint and two proof
+cases PASS; simple dialogue CR27 PASS (no model generation or deep claim review).
+
+4. Errors preserved and fixed
+Initial launcher could not create the missing parent folder; no case ran.
+Fixture-only errors: wrong post/request helper, missing SelectedMemory fields,
+then missing exact evidence_message_ids. Original failures remain in Temp logs.
+State-only ordinary product mode intentionally excludes those facts from the
+model; that policy was not weakened. The actual replay fixture uses authorized
+Memory plus its existing purpose-specific source path, not fabricated state refs.
+This exposed a new implementation error: the catalog's internal State opinion
+omitted required confidence=None. adapter-diagnostic preserves the traceback;
+fixing it enabled the actual model boundary. No user data or guard was relaxed.
+Final review then reproduced LP07: equal reported State values0.2/0.20/0.200
+were falsely contradicted by string comparison. The follow-up fix uses exact
+Decimal equality only on the existing numeric State axes, with no rounding or
+general string-to-number coercion. LP07 FAIL->PASS; current actual /chat LP03 PASS;
+LS01/02/08 direct impact3 PASS. The original 23-observation FP0 result is retained
+as a sample result, not used to conceal this separate newly discovered false
+positive. The source/causal browser branches return before this scalar comparator
+and were not rerun; earlier2 Web PASS are reused at the main product boundary.
+
+5. Actual Chrome Web
+Chrome158.0.8127.38, headless1365x1000, loopback RAM-ASGI, synthetic account/model.
+LOGWEB01 shared unsupported causal reason and LOGWEB02 unsupported primary with
+safe alternative: same execution2 PASS. Server reply in both:
+  기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.
+  - 선택 후보: 5분 공부해볼까요?
+Monitored causal phrase DOM exposures0; first/reloaded response and stored sessions
+observed. Each request Recommendation+1, Daily/GoalProgress/localDaily0. Reload
+auto-chat0, session JSON unchanged, DB fingerprint unchanged. After source text
+change, both old responses restore as '현재 표시할 수 없는 이전 응답이에요.';
+restricted display responses observed, no write/retry induced by restore.
+Screen images and DOM/JSON are preserved. No new UI or save clicks.
+Unchanged adopted mobile artifact reused; canonical source match verified.
+Workers and local test servers stopped. Native/iPhone NOT_RUN.
+
+6. Costs
+Preserve prior SQL373->373 and generation1->1 as a DIFFERENT fixture.
+New identical Memory+Body LCOST fixture: SQL631->631, DML14->14;
+synthetic generation1->1, input26,449->27,784 chars, schema5,283->7,106 chars,
+synthetic output527->551 chars. Provider bridge calls memory/emotion/body/
+cognitive/schedule/object/goal remain1 each. Critic outer calls1; zero declared
+claims in LCOST, no fact catalog passed to the Critic; input2,431->2,501,
+output663->687 chars from additive contract defaults.
+LP01/02/03 each initial /chat SQL631/DML14. One-claim/two-fact reviews have
+input3,223/3,390/3,215 and output1,250/1,853/687 chars respectively; candidate
+counts1/2/1. No added Critic DB/model calls. Output size and pure checking grow.
+Sealed resend SQL22/DML1, invalid-source resend SQL17/DML1; domain fingerprints
+stay unchanged, not a claim of literally zero SQL UPDATE statements.
+No latency or production-speed improvement claim; common high SQL costs remain.
+
+7. A/B/C and remaining depth
+A: bounded structured fact/argument consistency PASS in the stated contracts.
+B: injected model mappings processed through actual adapter/Critic/Arbitrator/
+storage/restore PASS in the stated scenarios. Mapping truth/completeness is not
+established by exact spans, valid IDs, Confidence or source ownership.
+C: real model independent decomposition, entailment, causal mistake discovery,
+generalization and comparison bias recognition NOT_RUN, final integration.
+A model can omit or mislabel a claim. The existing final Suggest/source guards
+still apply; no new mapping is permission to publish a free-form assertion.
+General causal knowledge and confirmed external causal evidence are not available
+in current source contracts. No existing fact can be promoted to verified cause.
+Independent C-evaluation scenarios and FP/FN rubric are permanently handed off;
+expected labels must not be inserted into the model input as discovered reviews.
+Critic overall PARTIAL, not critical thinking complete. No full Arbitrator, D3
+replanner, new inference engine, source schema, Migration or mobile development.
+
+8. Preservation and local commits
+Ten verified product/test files, AST10 and staged diff --check PASS. Commit blobs,
+mobile equivalence, source hashes and selected raw-log hashes: EVIDENCE.json.
+Product and handoff hashes/final status: FINAL_GIT.json after documentation commit.
+Original Recommendation worktree and prior evidence preserved. No remote action.
+Object compatibility HOLD / PostgreSQL concurrency HOLD / Safe Mode HOLD /
+Behavior HOLD / Release BLOCKED. Existing model/PG Migration/iPhone integration
+transfer unchanged. No production connection, model download, paid call, migration,
+push, merge or deployment. Roadmap and independent H12 stage unchanged.

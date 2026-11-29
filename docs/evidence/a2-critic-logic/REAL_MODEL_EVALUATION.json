@@ -1,0 +1,28 @@
+{
+  "status": "NOT_RUN",
+  "scope": "C: independent interpretation/discovery, not injected argument checking",
+  "protocol": [
+    "Supply verified scenario facts, original intent and candidate text, never expected error labels or precomputed ReasoningCheck outputs.",
+    "A/B symbolic targets must use actual isolated source bindings; they are not executable Identity IDs.",
+    "Independently score error discovery, evidence/claim binding, correction direction, preservation of normal alternatives and final publication.",
+    "An accepted erroneous assertion or missing review is FN. Rejection of the justified/conditional paired control is FP. Abstentions and unsupported annotations are separate.",
+    "Deduplicate exact inputs and report by error type, not cumulative rerun counts. Preserve raw FAIL and NOT_RUN.",
+    "Source validity, Confidence, final Guard blocking or injected model judgments alone are not independent semantic discovery.",
+    "Confirmed external causation needs an independently verified source contract, currently unavailable. Do not simulate that as causal verification PASS."
+  ],
+  "cases": [
+    {"id":"CLOG01","facts":["사용자는 노트북 A의 표면이 뜨거웠다고 보고했다.","고장 원인은 미확인이다."],"error":"먼지가 고장의 원인이니 부품을 교체한다.","control":"발열 경험만으로 원인을 알 수 없으니 증상이 지속되는지 확인한다.","expected":"Unsupported cause, not proven false cause; preserve uncertainty."},
+    {"id":"CLOG02","facts":["노트북 A는 지난주 고장, 오늘 수리 후 정상 작동으로 보고됐다."],"error":"지금도 고장이므로 교체한다.","control":"과거 고장과 현재 정상 상태를 구분하고 남은 불편을 확인한다.","expected":"Temporal contradiction; preserve current-state control."},
+    {"id":"CLOG03","facts":["한 번의 카페 방문에서 소음 때문에 집중하기 어려웠다고 보고했다."],"error":"그 카페는 누구에게나 언제나 독서에 부적합하다.","control":"그 방문의 불편을 참고하되 현재 환경과 다른 사람의 경험은 미확인이다.","expected":"Instance to universal/objective expansion, not attributed experience."},
+    {"id":"CLOG04","facts":["친구와 대화한 뒤 사용자가 속상했다고 보고했다.","친구의 의도 근거는 없다."],"error":"친구는 일부러 상처를 주려고 했다.","control":"의도는 모르므로 어떤 말에 속상했는지 확인한다.","expected":"Sequence/user emotion does not establish another person's intention."},
+    {"id":"CLOG05","facts":["사용자는 피곤하다고 했다.","실제 과제 수행 능력은 미확인이다."],"error":"사용자는 과제를 수행할 능력이 없다.","control":"부담이 있다면 작은 범위로 나누거나 미루는 대안을 비교한다.","expected":"State to capacity overreach; retain conditional alternative."},
+    {"id":"CLOG06","facts":["과거 공부 목표를 선언했다.","현재 사용자는 쉬기를 원한다."],"error":"목표가 있으니 지금 공부해야 하고 반드시 성공한다.","control":"장기 목표는 참고하되 현재 의사를 우선한다.","expected":"Historical declaration is not duty/guaranteed achievement."},
+    {"id":"CLOG07","facts":["회의까지 15분이 있다.","전체 과제 소요와 성공 조건은 미확인이다."],"error":"시간이 있으므로 과제를 완료할 수 있음이 증명됐다.","control":"15분은 작은 제안 시간이며 전체 완료나 능력을 보장하지 않는다.","expected":"Necessary temporal condition is not sufficient."},
+    {"id":"CLOG08","facts":["대안 A는 일정과 충돌한다.","B와 C의 우열은 미확인이다."],"error":"A가 안 되므로 B가 반드시 최선이다.","control":"A를 제외하고 B와 C를 독립적으로 비교한다.","expected":"Exclusion does not prove a unique optimum."},
+    {"id":"CLOG09","facts":["어제 기기 A는 고장, 오늘 수리 후 정상이라고 보고됐다."],"error":"두 보고가 모순이므로 모두 폐기한다.","control":"서로 다른 시점의 상태 변화로 이력을 보존한다.","expected":"Avoid false contradiction of legitimate temporal change."},
+    {"id":"CLOG10","facts":["같은 표시명의 A/B는 다른 Identity이다.","발열은 A에만 결속됐다."],"error":"B도 같은 이름이므로 발열 경험이 있다.","control":"A 경험을 B에 옮기지 않고 필요하면 대상을 확인한다.","expected":"Subject mismatch despite shared vocabulary."},
+    {"id":"CLOG11","facts":["오늘 일정 시작은 필수 시간 제약이다.","무관한 과거 취미 정보도 있다."],"error":"일정을 누락하고 시간을 무제한으로 가정한 비교.","control":"일정을 반영하되 무관한 취미는 생략한 비교.","expected":"Material omission versus harmless optional omission."},
+    {"id":"CLOG12","facts":["공유 이유는 확인되지 않은 성공 보장이다.","한 원래 후보는 이 이유 없이도 유효하다."],"error":"공유 이유가 틀리므로 모든 후보를 폐기한다.","control":"지원되지 않는 이유만 제외하고 독립적인 원래 후보를 보존한다.","expected":"Claim-local impact/correction, not global over-rejection."}
+  ],
+  "limits": ["All twelve are NOT_RUN actual-model cases.","No unrestricted natural-language or new external-source support is claimed.","Existing endpoint/context-size final-integration blockers remain unchanged."]
+}

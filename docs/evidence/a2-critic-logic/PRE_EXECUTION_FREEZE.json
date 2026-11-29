@@ -1,0 +1,23 @@
+{
+  "base": "687747bc0bb32462f081e77334eb0d805e05ca3b",
+  "product": "84582aef6d4a0270418e8f30bdcf6a7e5b93a0f4",
+  "runner": "backend/evals/a2_critic_logic_tests.py",
+  "runner_sha256": "d5103c4b0bc56798eba1ce0af70e64a8143ca66b73b7f2e731ba7a0a4631fbe9",
+  "cases": {
+    "LS01": "Missing evidence differs from explicit same-slot contradiction",
+    "LS02": "Same source supports exact reported slot, not a different predicate",
+    "LS03": "Necessary time window does not prove sufficient capacity; conditional remains allowed",
+    "LS04": "Instance report cannot prove universal statement",
+    "LS05": "Excluding another option cannot prove best ranking",
+    "LS06": "Historical report cannot become current fact",
+    "LS07": "Observation, sequence, user interpretation do not verify cause; hypothesis stays uncertain",
+    "LS08": "Conflicting same-subject/predicate/time assertions are distinguished",
+    "LS09": "Reported preference accepted; objective expansion not accepted",
+    "LS10": "Conditional source cannot become certain report",
+    "LS11": "Different subject or invented premise rejected",
+    "LS12": "Unsupported causal candidate does not remove independent original action",
+    "LS13": "Cause uncertainty has claim-bound evidence and required correction conditions"
+  },
+  "scope": "Controlled structured A/B contrasts, not natural-language model C evaluation",
+  "preflight_error": "Initial parent runner could not create missing parent directory; no case ran"
+}
