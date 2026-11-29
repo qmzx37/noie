@@ -1,0 +1,39 @@
+{
+  "base": "d8f901b69690840bcef770c94edfcd76ee17f6a8",
+  "product": "6a5f6c0f4ebf89bd8c382e9a0d0793722e2d19b3",
+  "blobs": [
+    {
+      "path": "backend/agent/lv4/schemas.py",
+      "blob": "eb49f0ca312e406ed4fd738920aee39aa09c2e14",
+      "canonical_sha256": "e200d354239ab71ba0b2703a12b332d9295b98682ad7bc87791feea0585f954e"
+    },
+    {
+      "path": "backend/agent/lv4/critic_claims.py",
+      "blob": "c78a534a422ed5b5bf35e614d49d7e4c4081786b",
+      "canonical_sha256": "b2b3958705267111f96c665bca181eb07f55b5206a11f3a99fbe2955664fe385"
+    },
+    {
+      "path": "backend/agent/lv4/arbitration.py",
+      "blob": "97497d3b7c0779362832a14932cb053ba8ceb9f4",
+      "canonical_sha256": "30524c8cb182bc939f6ddcf94937bf7d16ba19d8ad2754526c25f0aa7e165776"
+    },
+    {
+      "path": "backend/lv4_production_service.py",
+      "blob": "7d8c4c61f3f785eb32603f16d9f66f1d77819e5f",
+      "canonical_sha256": "617d939eb543c427d68199f0cb99c80668716922aaca7ed76a4c4bd34b0c0c26"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_value_tests.py",
+      "blob": "0d8744268501944e030b45a27beedc83d13494a4",
+      "canonical_sha256": "91e476c6fb433a902db3e723a06bef60d01bcbc317b5949c169c3ccd00240929"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_value_product_tests.py",
+      "blob": "5f77d77d4b1f29dfad2af21be6b5155e5f5916ca",
+      "canonical_sha256": "b238a8fdd69da5f992885c84fe4a620e98c1d2bb3ae0c7f474819faf55e09ff3"
+    }
+  ],
+  "mobile_changed": false,
+  "migrations_changed": false,
+  "source_equal": true
+}

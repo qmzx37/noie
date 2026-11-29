@@ -115,3 +115,64 @@ PostgreSQL concurrency HOLD / Safe Mode adoption HOLD / Behavior HOLD /
 Release BLOCKED. Prior C/D-1 local closures and all historical FAIL/NOT_RUN remain.
 No production credentials/API/DB, Migration, model download, paid call, push,
 merge or deployment. Original Critic worktree and previous evidence are untouched.
+
+## Second Deepening: Conditional Comparison
+
+Base `d8f901b69690840bcef770c94edfcd76ee17f6a8`; product
+`6a5f6c0f4ebf89bd8c382e9a0d0793722e2d19b3`. Same branch/worktree.
+The previous acceptance and raw failures remain unchanged. See the new
+[report](evidence/a2-arbitrator-values-20261129/REPORT.txt) and
+[evidence](evidence/a2-arbitrator-values-20261129/EVIDENCE.json).
+
+Critic now retains only reviewed argument/premise references actually supplied
+for that exact candidate/rationale; it does not change its verdict or certify
+natural-language entailment. Arbitrator preserves accepted conditional/hypothetic
+premises in `DecisionConsideration`. Exact candidate ID, original check and source
+references survive ordering. A bounded comparison error such as unknown eligibility
+being declared failure is not evidence that its independent atomic action failed.
+Only the explicit comparison issue family is repairable, after the existing atomic
+grammar check. Hard time violations, missing sources, wrong subject, unsupported
+completion and other errors remain blocking. No action or sealed reply is rewritten.
+
+The final fixed explanation states that comparison/premises remain unconfirmed
+and does not invent a winner. Its existing in-process decision fingerprint and
+whole-source guards remain mandatory. No DB, model call, approval, Planner, API or
+UI was added. The decision DTO confers neither execution nor rerun authority.
+
+Independent controlled labels V01-12: baseline 6 PASS/6 FAIL. Final V01-13 in one
+run: 12 PASS/1 FAIL; VPROOF is a separate additional contract PASS. Five reproduced
+failures improved. V07's original FAIL is explicitly preserved: the frozen
+expectation demanded rejecting development from fatigue alone without a common
+purpose. Existing same-goal selection does not justify ranking unrelated goals or
+declaring inability. V13's explicit common-purpose contrast passed before and
+after. V07 is not silently weakened or made a new mandatory acceptance condition.
+Universal cross-goal value judgment remains unverified, not a new score/weight rule.
+
+Actual RAM/ASGI Q01-09: 9 PASS; two independent source Messages supporting one
+conditional comparison Q10: separate 1 PASS. Whole-input revocation during model
+processing (phase A) blocks publication with 403 even with per-candidate sources.
+Phase B sealed replay returns 409/display restricted and does not mutate the old
+receipt. Phase C new explicit request with independently valid fixture sources
+succeeds. The fixture explicitly creates/selects those new sources; this does not
+prove independent real-model generation or automatic Memory retrieval intelligence.
+
+Direct regressions 18 PASS, legacy Arbitrator 39 PASS, actual Chrome 4 PASS are
+separate scopes. Browser verifies conditional alternatives, reload, restricted
+restore (zero watched-text DOM exposures) and a fresh source-backed request.
+Storage JSON preserved, no automatic `/chat`/Daily/Goal Progress. Unchanged accepted
+mobile77/Web3 hashes and six source ASTs match. Workers and loopback hosts stopped.
+Initial runner keyword/routing/all-missing-fixture errors and all original raw FAIL
+results are retained rather than counted as product fixes.
+
+Old SQL631/one model remains prior evidence. New identical comparison Fixture is
+SQL634 -> 634, one model -> one model, model input26,164/schema4,387 unchanged.
+Internal review/decision serialization grows with retained references. No additional
+DB/model lookup, no latency improvement claim. Common SQL costs stay unresolved.
+
+Pure judgment on a synthetic alternative statement was exercised without shared
+private data or authority; SELF itself and its reuse readiness remain unimplemented.
+Arbitrator overall PARTIAL. Partial sealed response salvage HOLD, actual-model
+independent value/conflict judgment NOT_RUN, specialized whole-set profile work
+and D-3 rerun integration remain pending their existing scope/approval. Preserve
+D common and independent H12; do not add an A-common phase. Object compatibility /
+PostgreSQL concurrency / Safe Mode / Behavior HOLD, Release BLOCKED unchanged.

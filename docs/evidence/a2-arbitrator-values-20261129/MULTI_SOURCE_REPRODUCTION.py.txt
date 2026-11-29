@@ -1,0 +1,42 @@
+"""One separate actual /chat contrast for two independent source Messages."""
+import sys
+from pathlib import Path
+WORK=Path(r'C:\Users\qmzx3\noie-worktrees\a2-arbitrator-20261129')
+sys.path.insert(0,str(WORK/'backend/evals'))
+def cases(previous,env):
+    from a2_arbitrator_value_product_tests import cases as parent
+    def extension(h):
+        def multiple(c):
+            from models import Recommendation,DailyLifeEvent,GoalProgressEvent
+            h['h']['seed'](c);one=c.logic_memory;two=h['independent'](c)
+            c.assertNotEqual(one.memory_id,two.memory_id)
+            c.assertTrue(one.evidence_message_ids.isdisjoint(two.evidence_message_ids))
+            def writer(data):
+                facts=[f for f in data['review_facts'] if f['source_ref'] in {'memory_0','memory_1'}]
+                c.assertEqual(len(facts),2)
+                return dict(needs_action=True,needs_user_input=False,input_question=None,future_work=None,
+                    reasoning_checks=[dict(location='candidate',candidate_index=0,text=h['first'],
+                        premise_keys=[f['key'] for f in facts],subject_ref='candidate_0',predicate='ranking',
+                        value='preferred',time_scope='current',basis='conditional')],
+                    actions=[dict(type='recommendation',intent='suggest_recommendation',mode='suggest',reason='Synthetic conditional comparison',
+                        confidence=.8,requires_confirmation=False,execution_order=1,arguments=dict(primary_action=h['first'],
+                        alternative_action=h['second'],rationale='두 보고를 참고한 조건부 비교 후보입니다.',confidence=.8,recommendation_kind='tradeoff'))],
+                    used_evidence_refs=[e['evidence_ref'] for e in data['recommendation_evidence']])
+            with h['base']['providers'](c):
+                value=h['base']['long']['structured'](c,h['question'],writer,memories=[one,two])
+            c.expected_recommendations=1;c.assertEqual(len(c.rows(Recommendation)),1)
+            c.assertIn(h['first'],value['reply']);c.assertIn(h['second'],value['reply'])
+            node=next(o for o in reversed(c.observations) if o.get('pipeline'))['pipeline'][0]['result']
+            choice=node['arbitrator_opinion']['resolution']['considerations'][0]
+            c.assertEqual(set(choice['evidence_refs']),{'memory_0','memory_1'})
+            c.assertEqual(node['arbitrator_opinion']['resolution']['outcome'],'conditional')
+            c.assertEqual(c.rows(DailyLifeEvent),[]);c.assertEqual(c.rows(GoalProgressEvent),[])
+            c.observations.append(dict(independent_memory_ids=[str(one.memory_id),str(two.memory_id)],
+                scope='Two provenances support a conditional comparison, not objective preference or success probability'))
+        return {'Q10':multiple}
+    return parent(previous,{**env,'value_product_extension':extension})
+if '--child' in sys.argv:
+    from d2_object_acceptance_tests import run
+    raise SystemExit(run(cases))
+from behavior_reply_safety_tests import parent
+raise SystemExit(parent(__file__))

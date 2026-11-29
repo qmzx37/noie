@@ -1,0 +1,86 @@
+[
+  {
+    "id": "V01",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "V02",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "V03",
+    "before": "PASS",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "V04",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "V05",
+    "before": "PASS",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "V06",
+    "before": "PASS",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "V07",
+    "before": "FAIL",
+    "after": "FAIL",
+    "scope": "FAIL preserved; cross-goal fatigue-only exclusion is not an existing mandatory contract; acceptance HOLD"
+  },
+  {
+    "id": "V08",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "V09",
+    "before": "PASS",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "V10",
+    "before": "FAIL",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "V11",
+    "before": "PASS",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "V12",
+    "before": "PASS",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "V13",
+    "before": "separate or new contract",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  },
+  {
+    "id": "VPROOF",
+    "before": "separate or new contract",
+    "after": "PASS",
+    "scope": "Bounded controlled comparison PASS; actual model NOT_RUN"
+  }
+]

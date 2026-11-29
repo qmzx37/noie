@@ -1,0 +1,505 @@
+{
+  "routed-before/Q01": [
+    {
+      "synthetic_output_chars": 807
+    },
+    {
+      "SQL": 634,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26164
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 1,
+      "arbitrator_calls": 1,
+      "review_sizes": [
+        {
+          "input_chars": 3196,
+          "output_chars": 833,
+          "candidates": 2,
+          "frames": 3
+        }
+      ],
+      "decision_sizes": [
+        {
+          "input_chars": 3401,
+          "output_chars": 1800
+        }
+      ]
+    }
+  ],
+  "routed-before/Q02": [
+    {
+      "synthetic_output_chars": 805
+    },
+    {
+      "SQL": 634,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26164
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 1,
+      "arbitrator_calls": 1,
+      "review_sizes": [
+        {
+          "input_chars": 3194,
+          "output_chars": 1339,
+          "candidates": 2,
+          "frames": 3
+        }
+      ],
+      "decision_sizes": [
+        {
+          "input_chars": 3905,
+          "output_chars": 2146
+        }
+      ]
+    }
+  ],
+  "routed-before/Q08": [
+    {
+      "synthetic_output_chars": 570
+    },
+    {
+      "SQL": 634,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26164
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 1,
+      "arbitrator_calls": 1,
+      "review_sizes": [
+        {
+          "input_chars": 2536,
+          "output_chars": 833,
+          "candidates": 2,
+          "frames": 3
+        }
+      ],
+      "decision_sizes": [
+        {
+          "input_chars": 3135,
+          "output_chars": 1800
+        }
+      ]
+    }
+  ],
+  "product-final/Q01": [
+    {
+      "synthetic_output_chars": 807
+    },
+    {
+      "SQL": 634,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26164
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 1,
+      "arbitrator_calls": 1,
+      "review_sizes": [
+        {
+          "input_chars": 3196,
+          "output_chars": 1210,
+          "candidates": 2,
+          "frames": 3
+        }
+      ],
+      "decision_sizes": [
+        {
+          "input_chars": 3778,
+          "output_chars": 2284
+        }
+      ]
+    }
+  ],
+  "product-final/Q02": [
+    {
+      "synthetic_output_chars": 805
+    },
+    {
+      "SQL": 634,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26164
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 1,
+      "arbitrator_calls": 1,
+      "review_sizes": [
+        {
+          "input_chars": 3194,
+          "output_chars": 1714,
+          "candidates": 2,
+          "frames": 3
+        }
+      ],
+      "decision_sizes": [
+        {
+          "input_chars": 4280,
+          "output_chars": 2815
+        }
+      ]
+    }
+  ],
+  "product-final/Q03": [
+    {
+      "synthetic_output_chars": 805
+    },
+    {
+      "SQL": 634,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26164
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 1,
+      "arbitrator_calls": 1,
+      "review_sizes": [
+        {
+          "input_chars": 3194,
+          "output_chars": 1714,
+          "candidates": 2,
+          "frames": 3
+        }
+      ],
+      "decision_sizes": [
+        {
+          "input_chars": 4280,
+          "output_chars": 2815
+        }
+      ]
+    },
+    {
+      "SQL": 22,
+      "DML": 1,
+      "http": 200
+    },
+    {
+      "model_calls": 0,
+      "input_chars": [],
+      "schema_chars": []
+    },
+    {
+      "critic_calls": 0,
+      "arbitrator_calls": 0,
+      "review_sizes": [],
+      "decision_sizes": []
+    }
+  ],
+  "product-final/Q04": [
+    {
+      "synthetic_output_chars": 807
+    },
+    {
+      "SQL": 228,
+      "DML": 6,
+      "http": 403
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26164
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 0,
+      "arbitrator_calls": 0,
+      "review_sizes": [],
+      "decision_sizes": []
+    }
+  ],
+  "product-final/Q05": [
+    {
+      "synthetic_output_chars": 805
+    },
+    {
+      "SQL": 634,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26164
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 1,
+      "arbitrator_calls": 1,
+      "review_sizes": [
+        {
+          "input_chars": 3194,
+          "output_chars": 1714,
+          "candidates": 2,
+          "frames": 3
+        }
+      ],
+      "decision_sizes": [
+        {
+          "input_chars": 4280,
+          "output_chars": 2815
+        }
+      ]
+    },
+    {
+      "SQL": 15,
+      "DML": 1,
+      "http": 409
+    },
+    {
+      "model_calls": 0,
+      "input_chars": [],
+      "schema_chars": []
+    },
+    {
+      "critic_calls": 0,
+      "arbitrator_calls": 0,
+      "review_sizes": [],
+      "decision_sizes": []
+    },
+    {
+      "synthetic_output_chars": 807
+    },
+    {
+      "SQL": 634,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26174
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 1,
+      "arbitrator_calls": 1,
+      "review_sizes": [
+        {
+          "input_chars": 3211,
+          "output_chars": 1210,
+          "candidates": 2,
+          "frames": 3
+        }
+      ],
+      "decision_sizes": [
+        {
+          "input_chars": 3783,
+          "output_chars": 2289
+        }
+      ]
+    }
+  ],
+  "product-final/Q06": [
+    {
+      "synthetic_output_chars": 1057
+    },
+    {
+      "SQL": 241,
+      "DML": 6,
+      "http": 403
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26555
+      ],
+      "schema_chars": [
+        4399
+      ]
+    },
+    {
+      "critic_calls": 0,
+      "arbitrator_calls": 0,
+      "review_sizes": [],
+      "decision_sizes": []
+    }
+  ],
+  "product-final/Q07": [
+    {
+      "synthetic_output_chars": 1041
+    },
+    {
+      "SQL": 287,
+      "DML": 6,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26164
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 1,
+      "arbitrator_calls": 1,
+      "review_sizes": [
+        {
+          "input_chars": 3458,
+          "output_chars": 1644,
+          "candidates": 2,
+          "frames": 3
+        }
+      ],
+      "decision_sizes": [
+        {
+          "input_chars": 4474,
+          "output_chars": 2200
+        }
+      ]
+    }
+  ],
+  "product-final/Q08": [
+    {
+      "synthetic_output_chars": 570
+    },
+    {
+      "SQL": 634,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26164
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 1,
+      "arbitrator_calls": 1,
+      "review_sizes": [
+        {
+          "input_chars": 2536,
+          "output_chars": 905,
+          "candidates": 2,
+          "frames": 3
+        }
+      ],
+      "decision_sizes": [
+        {
+          "input_chars": 3207,
+          "output_chars": 1820
+        }
+      ]
+    }
+  ],
+  "product-final/Q09": [
+    {
+      "synthetic_output_chars": 805
+    },
+    {
+      "SQL": 634,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26164
+      ],
+      "schema_chars": [
+        4387
+      ]
+    },
+    {
+      "critic_calls": 1,
+      "arbitrator_calls": 1,
+      "review_sizes": [
+        {
+          "input_chars": 3194,
+          "output_chars": 1378,
+          "candidates": 2,
+          "frames": 3
+        }
+      ],
+      "decision_sizes": [
+        {
+          "input_chars": 3944,
+          "output_chars": 2130
+        }
+      ]
+    }
+  ],
+  "multi-source/Q10": [
+    {
+      "SQL": 676,
+      "DML": 14,
+      "http": 200
+    },
+    {
+      "model_calls": 1,
+      "input_chars": [
+        26555
+      ],
+      "schema_chars": [
+        4399
+      ]
+    }
+  ]
+}

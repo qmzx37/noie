@@ -1,0 +1,20 @@
+{
+  "base": "d8f901b69690840bcef770c94edfcd76ee17f6a8",
+  "scope": "New V01-V12 controlled comparisons, not actual-model intelligence",
+  "expectations": {
+    "V01": "Accepted conditional ranking remains conditional; exact premise and candidate retained",
+    "V02": "Unknown eligibility assessment cannot discard independently valid atomic action",
+    "V03": "Witnessed hard time violation remains excluded despite uncertain comparison",
+    "V04": "Changing confidence cannot repair unsupported premise or remove a valid option",
+    "V05": "Current explicit rest decision overrides prior long-term development goal",
+    "V06": "Only changing time window changes valid original candidate set",
+    "V07": "Low/high current fatigue changes permissible long action; rest retained",
+    "V08": "Reordered candidate/check targets preserve identity; unrelated fact does not decide preference",
+    "V09": "All cited premises missing -> hold, not conditional salvage",
+    "V10": "Hypothesis is conditional; contradicted assertion cannot be adopted as current fact",
+    "V11": "Valid alternative avoids rerun; all unsafe originals request reconsideration without authority",
+    "V12": "Pure contract on synthetic other subject; no data sharing or SELF readiness claim"
+  },
+  "actual_model": "NOT_RUN",
+  "revocation": "A/B shared generation remains fail-closed; C fresh independent source must be tested separately"
+}
