@@ -19,6 +19,7 @@ from agent.cognitive_state_schemas import COGNITIVE_AXES, RecordCognitiveStateAr
 from agent.recommendation_schemas import RecommendationArguments
 from agent.relationship_schemas import RecordRelationshipArguments
 from agent.thing_candidate_adapter import ObjectCandidate
+from agent.task_plan import RequestTasks
 
 
 AgentType = Literal[
@@ -137,6 +138,8 @@ class OrchestratorResult(BaseModel):
     needs_action: bool
     actions: list[OrchestratorAction] = Field(max_length=12)
     object_candidate: ObjectCandidate | None = None
+    task_plan: RequestTasks | None = None
+    _task_runtime: object | None = PrivateAttr(default=None)
     _prepared_chat_recommendation: object | None = PrivateAttr(default=None)
     _memory_use_authority: dict | None = PrivateAttr(default=None)
 

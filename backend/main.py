@@ -1769,8 +1769,10 @@ def _chat_with_memory_use_policy(request, background_tasks, principal, original_
     final_decision = None
     if not request.is_project:
         try:
-            final_decision = try_lv4_production_decision(context=persistence_context, text=text, memories=relevant_memories,
-                fallback_candidate=prepared.arguments if prepared is not None else None)
+            from agent.task_plan import task_scope
+            with task_scope(getattr(prepared_routing, '_task_runtime', None)):
+                final_decision = try_lv4_production_decision(context=persistence_context, text=text, memories=relevant_memories,
+                    fallback_candidate=prepared.arguments if prepared is not None else None)
         except PrivateModelAccessDenied:
             # 새 SDK 경계도 기존 권한 거부와 동일하게 요청을 정리하고 안전한 403으로 전달합니다.
             mark_chat_request_failed(persistence_context)

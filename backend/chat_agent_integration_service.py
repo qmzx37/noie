@@ -104,6 +104,14 @@ def prepare_chat_recommendation(
         # 추가 개인 상태 없이 판단한 Record 결과를 유지하며 추천 필요성부터 확인합니다.
         routing = orchestrate_with_openai(message.content, memories, reference_time=message.created_at)
         routing._memory_use_authority = authority_sidecar(SimpleNamespace(user_id=user_id, request_id=request_id))
+        if routing.task_plan is not None:
+            from agent.task_plan import TaskRuntime
+            runtime = TaskRuntime(routing.task_plan, user_id, message.id, message.content).validate(routing.actions)
+            routing._task_runtime = runtime
+            runtime.prerequisites(lambda orders: run_chat_agent_integration(message.id, request_id, routing,
+                only_orders=orders))
+            # The existing Lv4 consumer owns judgment; avoid a second Lv3 judgment path.
+            return routing, None
         candidates = [item for item in routing.actions if item.intent == "suggest_recommendation"]
         if not candidates or not recommendation_needed(message.content):
             return routing, None
@@ -293,7 +301,8 @@ def run_chat_agent_integration(
     message_id: UUID,
     request_id: UUID | None = None,
     prepared_routing: OrchestratorResult | None = None,
-) -> None:
+    *, only_orders=None,
+) -> dict[int, str] | None:
     from memory_use_policy_service import usage_scope, chat_purpose, require_source_use, worker_write_scope
     try:
         source, owner, _ = _load_user_message(message_id)
@@ -301,12 +310,12 @@ def run_chat_agent_integration(
             with SessionLocal() as db:
                 require_source_use(db, owner, source, "MIXED")
             with worker_write_scope():
-                return _run_chat_agent_with_memory_policy(message_id, request_id, prepared_routing)
+                return _run_chat_agent_with_memory_policy(message_id, request_id, prepared_routing, only_orders=only_orders)
     except Exception as error:
         print(f"[noie] chat agent integration failed: error={type(error).__name__}")
 
 
-def _run_chat_agent_with_memory_policy(message_id, request_id=None, prepared_routing=None):
+def _run_chat_agent_with_memory_policy(message_id, request_id=None, prepared_routing=None, *, only_orders=None):
     """Agent 실패를 chat 응답과 격리하고 허용된 record Tool만 자동 실행합니다."""
 
     try:
@@ -326,7 +335,17 @@ def _run_chat_agent_with_memory_policy(message_id, request_id=None, prepared_rou
             # 이미 응답 전 판단한 경우에는 추가 OpenAI 호출 없이 같은 후보를 재사용합니다.
             routing = orchestrate_with_openai(message.content, memory_context, reference_time=message.created_at)
         allowed_actions: list[GatewayAction] = []
+        runtime = getattr(routing, '_task_runtime', None)
+        if runtime is not None and runtime.error:
+            return {}
         for action in routing.actions:
+            if only_orders is not None and action.execution_order not in only_orders:
+                continue
+            if runtime is not None and only_orders is None and action.execution_order in runtime.attempted_orders:
+                continue
+            if runtime is not None and any(t.action_order == action.execution_order
+                    and any(runtime.tasks[d] != 'completed' for d in t.depends_on) for t in runtime.plan.tasks):
+                continue
             verify_usage(session_factory=SessionLocal)
             if action.type=='schedule':
                 continue  # Schedule chat mutations must use the bound Preview/Approval path.
@@ -375,11 +394,13 @@ def _run_chat_agent_with_memory_policy(message_id, request_id=None, prepared_rou
                 )
 
         # 각 Tool은 독립 transaction이므로 하나의 실패가 다른 성공을 되돌리지 않습니다.
+        outcomes = {}
         for action in saved_actions:
             if action.tool_name not in AUTO_EXECUTE_TOOLS or action.mode != "record" or action.requires_confirmation:
                 continue
             try:
-                execute_action(action.action_id, user_id)
+                outcome = execute_action(action.action_id, user_id)
+                outcomes[action.execution_order] = outcome.action.status
             except Exception as error:
                 print(
                     "[noie] chat agent executor failed: "
@@ -393,6 +414,7 @@ def _run_chat_agent_with_memory_policy(message_id, request_id=None, prepared_rou
                         message_id=message_id,plans=[plan]))
             except Exception as error:
                 print(f'[noie] Place review proposal unavailable: error={type(error).__name__}')
+        return outcomes
     except Exception as error:
         # 내부 메시지, API key, DB URL은 로그에 포함하지 않고 오류 종류만 남깁니다.
         print(

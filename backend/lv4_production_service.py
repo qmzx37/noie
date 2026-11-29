@@ -158,6 +158,12 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
             raise PrivateModelAccessDenied from None
         from agent.lv4.reconsideration import current_reconsideration, source_signature
         repair = current_reconsideration(context.current_utterance)
+        if repair is not None and repair.task_plan_sha256 is not None:
+            from agent.task_plan import current_task_plan
+            active_plan = current_task_plan()
+            if active_plan is None or active_plan.fingerprint() != repair.task_plan_sha256:
+                access_denied = True
+                raise PrivateModelAccessDenied
         if repair is not None and source_signature(prepared) != repair.source_snapshot_sha256:
             access_denied = True
             raise PrivateModelAccessDenied
@@ -1089,6 +1095,16 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
         _emit("fallback", "missing_context")
         return deferred_lv4_decision("TECHNICAL_FAILURE")
     try:
+        from agent.task_plan import current_task_plan
+        task_plan = current_task_plan()
+        if task_plan is not None:
+            if (task_plan.owner != context.user_id or task_plan.message_id != context.user_message_id
+                    or task_plan.question != text):
+                raise PrivateModelAccessDenied
+            if task_plan.error or any(task_plan.tasks[k] in {'failed', 'blocked', 'approval_required', 'needs_input'}
+                    for k in task_plan.required()):
+                task_plan.finish(False)
+                return deferred_lv4_decision()
         # 기존 Shadow의 읽기 전용 Bridge factory만 재사용합니다. Shadow 예약/allowlist는 호출하지 않습니다.
         # 최초 소유자를 고정하며 dev-user로 재선택하거나 DB transaction을 모델 통신 중 유지하지 않습니다.
         with private_model_access_scope(lambda: require_active_chat_user(context.user_id)):
@@ -1098,10 +1114,18 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             selected = () if current_only else tuple({"content": item.content, "relevance": item.relevance,
                               "confidence": getattr(item, "confidence", None),
                               "_source_message_ids": tuple(str(x) for x in (getattr(item,'evidence_message_ids',None) or ()))} for item in memories[:4])
+            options = {} if task_plan is None else dict(selected_sources=task_plan.sources(), task_runtime=task_plan)
             bridge = _make_bridge(context.user_id, selected).build(
                 user_id=context.user_id, current_utterance=text, reference_time=reference_time, current_only=current_only,
-            )
-            if any(d.source in {'schedule','goal'} and d.status=='failed' for d in bridge.diagnostics):
+                **options)
+            if task_plan is not None:
+                task_plan.reads(bridge.diagnostics)
+                if not task_plan.judgment_ready():
+                    task_plan.finish(False)
+                    return deferred_lv4_decision()
+            if any(d.source in {'schedule','goal'} and (d.status == 'failed' or
+                    (task_plan is not None and d.status == 'skipped' and d.source in task_plan.sources()))
+                    for d in bridge.diagnostics):
                 return deferred_lv4_decision()
             body_origin = bridge.context._body_origin
             emotion_origin = bridge.context._emotion_origin
@@ -1168,6 +1192,8 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             # pipeline의 partial 실패가 내부 권한 거부를 숨겨도 이 경계에서 다시 fail-closed합니다.
             require_private_model_access()
             decision = project_lv4_decision(result, text)
+            if task_plan is not None:
+                task_plan.finish(decision.status == 'ADOPTED')
             if not current_only and decision.status == "TECHNICAL_FAILURE" and _safe_lv3_fallback(pipeline_context, fallback_candidate):
                 decision = replace(decision, reply=None, fallback_approved=True)
         _emit("adopted" if decision.status == "ADOPTED" else "deferred", decision.status.lower())

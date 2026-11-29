@@ -67,7 +67,8 @@ class Lv4ContextBridge:
             raise TypeError("provider는 callable 또는 None이어야 합니다.")
         self._providers = providers
 
-    def build(self, *, user_id: UUID, current_utterance: str, reference_time: datetime, current_only: bool = False) -> ContextBridgeResult:
+    def build(self, *, user_id: UUID, current_utterance: str, reference_time: datetime, current_only: bool = False,
+            selected_sources=None, task_runtime=None) -> ContextBridgeResult:
         """원문을 수정하지 않고 실패한 source만 unknown으로 남기며 진단을 반환합니다."""
         user_id = TypeAdapter(UUID).validate_python(user_id)
         question = TypeAdapter(ShortText).validate_python(current_utterance)
@@ -76,7 +77,10 @@ class Lv4ContextBridge:
             raise ValueError("current_only_request_not_independent")
         values, diagnostics = {}, []
         memory_rows=[]
-        for source in SOURCES + (('goal',) if self._providers.goal is not None else ()):
+        sources = SOURCES + (('goal',) if self._providers.goal is not None else ())
+        if task_runtime is not None:
+            sources = task_runtime.source_order(sources)
+        for source in sources:
             provider = getattr(self._providers, source)
             unrelated_relationship = source == "relationship" and not relationship_context_requested(question)
             unrelated_state = source in {"emotion", "body", "cognitive"} and not state_context_requested(question)
@@ -84,7 +88,7 @@ class Lv4ContextBridge:
             unrelated_object = source == "object" and not requested_facets(question)
             from .goal_context import requested as goal_requested
             unrelated_goal = source == 'goal' and not goal_requested(question)
-            if current_only or unrelated_goal or unrelated_relationship or unrelated_state or unrelated_schedule or unrelated_object or (not recommendation_needed(question) and source != 'object' and not (source == "relationship" and relationship_history_question(question))) or (source == "place" and not place_question(question)):
+            if (task_runtime is not None and not task_runtime.may_read(source)) or (selected_sources is not None and source not in selected_sources) or current_only or unrelated_goal or unrelated_relationship or unrelated_state or unrelated_schedule or unrelated_object or (not recommendation_needed(question) and source != 'object' and not (source == "relationship" and relationship_history_question(question))) or (source == "place" and not place_question(question)):
                 status, selected = "skipped", []
             elif provider is None:
                 status, selected = "not_configured", []
@@ -108,6 +112,8 @@ class Lv4ContextBridge:
                     status, selected = "failed", []
             values[source] = selected
             diagnostics.append(ProviderDiagnostic(source=source, status=status, count=len(selected)))
+            if task_runtime is not None:
+                task_runtime.note_read(source, status)
         if len(values['object'])==1 and memory_rows:
             import json
             item=values['object'][0];origin=item._origin

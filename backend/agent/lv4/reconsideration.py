@@ -1,7 +1,7 @@
 """서버 소유의 한 번짜리 재판단 입력. 승인/실행/영속 변경 권한이 아닙니다."""
 from contextlib import contextmanager
 from contextvars import ContextVar
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from hashlib import sha256
 import json
 
@@ -45,6 +45,7 @@ class ReconsiderationRequest:
     profile_candidate_json: str | None = None
     state_input_sha256: str | None = None
     state_opinion: object | None = None
+    task_plan_sha256: str | None = None
 
     def payload(self):
         value = dict(attempt=1, input_sha256=self.input_sha256,
@@ -53,6 +54,8 @@ class ReconsiderationRequest:
             repairs=[r.model_dump(mode='json') if hasattr(r, 'model_dump') else r for r in self.repairs], execution_authority='none')
         if self.profile_candidate_json is not None:
             value.update(profile=self.profile, previous_profile_candidate=json.loads(self.profile_candidate_json))
+        if self.task_plan_sha256 is not None:
+            value['task_plan_sha256'] = self.task_plan_sha256
         return value
 
 
@@ -78,6 +81,15 @@ def current_reconsideration(question):
 
 
 def prepare_reconsideration(result, context):
+    request = _prepare_reconsideration(result, context)
+    from agent.task_plan import current_task_plan
+    plan = current_task_plan()
+    if request is not None and plan is not None:
+        return replace(request, task_plan_sha256=plan.fingerprint())
+    return request
+
+
+def _prepare_reconsideration(result, context):
     """현재 검토와 전용 whole-set 계약으로 선택하며 정상 대안/확인 질문은 재호출하지 않습니다."""
     from .profile_reconsideration import prepare
     specialized = prepare(result, context)
@@ -97,5 +109,8 @@ def prepare_reconsideration(result, context):
             or any(r.scope == 'review' or r.issue.disposition == 'ask_user' for r in actual.repairs)):
         return None
     # claim_checks는 실패한 모델 주장입니다. 유효한 사실이나 실제 source로 승격하지 않습니다.
+    from .schemas import AgentOpinion
     return ReconsiderationRequest(context.current_utterance, actual.input_sha256,
-        source_signature(result.evidence_read_links), actual.repairs, tuple(rec.suggested_actions))
+        source_signature(result.evidence_read_links), actual.repairs, tuple(rec.suggested_actions),
+        state_input_sha256=digest(context.state_context.model_dump(mode='json')),
+        state_opinion=AgentOpinion.model_validate(result.state_opinion.model_dump()))

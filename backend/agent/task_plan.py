@@ -1,0 +1,228 @@
+"""Request-local dependencies for existing routing; never an execution capability."""
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass, field
+from hashlib import sha256
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+Source = Literal['current', 'memory', 'body', 'emotion', 'cognitive', 'schedule',
+    'relationship', 'place', 'object', 'goal']
+
+
+class RequestTask(BaseModel):
+    model_config = ConfigDict(extra='forbid', frozen=True)
+    task_id: str = Field(min_length=1, max_length=40, pattern=r'^[a-z][a-z0-9_]*$')
+    kind: Literal['read', 'record', 'judge', 'change', 'clarify']
+    source: Source
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+    text: str = Field(min_length=1, max_length=500)
+    depends_on: tuple[str, ...] = Field(default=(), max_length=8)
+    action_order: int | None = Field(default=None, ge=1, le=12)
+
+
+class RequestTasks(BaseModel):
+    model_config = ConfigDict(extra='forbid', frozen=True)
+    version: Literal['request-tasks-v1']
+    tasks: tuple[RequestTask, ...] = Field(min_length=1, max_length=12)
+
+
+@dataclass
+class TaskRuntime:
+    plan: RequestTasks
+    owner: object
+    message_id: object
+    question: str
+    tasks: dict = field(default_factory=dict)
+    order: list = field(default_factory=list)
+    error: str | None = None
+    completed_orders: set = field(default_factory=set)
+    attempted_orders: set = field(default_factory=set)
+
+    def validate(self, actions):
+        try:
+            keys = [t.task_id for t in self.plan.tasks]
+            if len(keys) != len(set(keys)):
+                raise ValueError('duplicate_task')
+            seen, active, normalized, action_orders, read_sources = set(), set(), set(), set(), set()
+            nodes = {t.task_id: t for t in self.plan.tasks}
+            from agent.recommendation_context import recommendation_needed
+            from agent.lv4.place_context import place_question
+            from agent.lv4.object_context import requested_facets
+            from agent.lv4.recommendation_specialist import state_context_requested, schedule_context_requested
+            from agent.lv4.recommendation_context import relationship_context_requested
+            from agent.lv4.goal_context import requested as goal_requested
+            domains = dict(place=place_question, object=requested_facets, schedule=schedule_context_requested,
+                relationship=relationship_context_requested, goal=goal_requested,
+                **{name: state_context_requested for name in ('body', 'emotion', 'cognitive')})
+            for task in self.plan.tasks:
+                if not 0 <= task.start < task.end <= len(self.question) or self.question[task.start:task.end] != task.text:
+                    raise ValueError('task_source_mismatch')
+                key = (task.kind, task.source, task.start, task.end)
+                if key in normalized or len(set(task.depends_on)) != len(task.depends_on):
+                    raise ValueError('duplicate_task')
+                normalized.add(key)
+                if task.kind == 'judge' and (task.source != 'current' or not recommendation_needed(task.text)):
+                    raise ValueError('judgment_not_requested')
+                if task.kind == 'read' and (task.source == 'current' or
+                        (task.source in domains and not domains[task.source](task.text))):
+                    raise ValueError('read_not_requested')
+                if task.kind == 'read':
+                    if task.source in read_sources:
+                        raise ValueError('repeated_source_read_not_supported')
+                    read_sources.add(task.source)
+                if task.kind in {'record', 'change'}:
+                    matches = [a for a in actions if a.execution_order == task.action_order]
+                    if len(matches) != 1 or task.action_order in action_orders:
+                        raise ValueError('action_not_bound')
+                    action_orders.add(task.action_order)
+                    action = matches[0]
+                    expected = {'body_state': 'body', 'cognitive_state': 'cognitive', 'dream_goal': 'goal',
+                        'daily_life': 'current'}.get(action.type, action.type)
+                    if expected != task.source or action.mode != ('record' if task.kind == 'record' else 'execute'):
+                        raise ValueError('action_kind_mismatch')
+                elif task.action_order is not None:
+                    raise ValueError('unexpected_action_binding')
+                if any(dep not in nodes for dep in task.depends_on):
+                    raise ValueError('unknown_dependency')
+                if task.kind == 'record' and any(nodes[d].kind != 'record' for d in task.depends_on):
+                    raise ValueError('derived_record_not_supported')
+                if task.kind == 'read' and any(nodes[d].kind == 'judge' for d in task.depends_on):
+                    raise ValueError('post_judgment_read_not_supported')
+            if sum(t.kind == 'judge' for t in self.plan.tasks) > 1:
+                raise ValueError('multiple_judgment_outputs_not_supported')
+            def visit(key):
+                if key in active:
+                    raise ValueError('task_cycle')
+                if key in seen:
+                    return
+                active.add(key)
+                for dep in nodes[key].depends_on:
+                    visit(dep)
+                active.remove(key)
+                seen.add(key)
+                self.order.append(key)
+            for key in keys:
+                visit(key)
+            self.tasks = {key: 'pending' for key in self.order}
+        except ValueError as error:
+            self.error = str(error)
+            self.tasks = {t.task_id: 'blocked' for t in self.plan.tasks}
+        return self
+
+    def ancestors(self, key):
+        nodes = {t.task_id: t for t in self.plan.tasks}
+        result = set()
+        def visit(current):
+            for dep in nodes[current].depends_on:
+                if dep not in result:
+                    result.add(dep)
+                    visit(dep)
+        if self.error is None:
+            visit(key)
+        return result
+
+    def required(self):
+        return set().union(*(self.ancestors(t.task_id) for t in self.plan.tasks if t.kind == 'judge'))
+
+    def prerequisites(self, run):
+        if self.error:
+            return
+        required = self.required()
+        for key in self.order:
+            task = next(t for t in self.plan.tasks if t.task_id == key)
+            if task.kind == 'change':
+                self.tasks[key] = 'approval_required'
+            elif task.kind == 'clarify':
+                self.tasks[key] = 'needs_input'
+            elif task.kind == 'record' and key in required:
+                if any(self.tasks[d] != 'completed' for d in task.depends_on):
+                    self.tasks[key] = 'blocked'
+                else:
+                    self.attempted_orders.add(task.action_order)
+                    outcomes = run((task.action_order,)) or {}
+                    self.tasks[key] = 'completed' if outcomes.get(task.action_order) == 'completed' else 'failed'
+                    if self.tasks[key] == 'completed':
+                        self.completed_orders.add(task.action_order)
+
+    def sources(self):
+        if self.error:
+            return set()
+        # A model plan may narrow optional work, never suppress existing safety context.
+        from agent.lv4.recommendation_specialist import state_context_requested, schedule_context_requested
+        from agent.lv4.place_context import place_question
+        from agent.lv4.object_context import requested_facets
+        from agent.lv4.recommendation_context import relationship_context_requested
+        from agent.lv4.goal_context import requested as goal_requested
+        required = {'memory'}
+        for source, requested in (('place', place_question), ('object', requested_facets),
+                ('schedule', schedule_context_requested), ('relationship', relationship_context_requested),
+                ('goal', goal_requested)):
+            if requested(self.question):
+                required.add(source)
+        if state_context_requested(self.question):
+            required.update(('body', 'emotion', 'cognitive'))
+        return required | {t.source for t in self.plan.tasks if t.kind == 'read'}
+
+    def source_order(self, defaults):
+        nodes = {t.task_id: t for t in self.plan.tasks}
+        return tuple(dict.fromkeys([nodes[k].source for k in self.order if nodes[k].kind == 'read'] + list(defaults)))
+
+    def may_read(self, source):
+        rows = [t for t in self.plan.tasks if t.kind == 'read' and t.source == source]
+        return not rows or any(all(self.tasks[d] == 'completed' for d in t.depends_on) for t in rows)
+
+    def note_read(self, source, status):
+        for task in self.plan.tasks:
+            if task.kind == 'read' and task.source == source:
+                self.tasks[task.task_id] = ('blocked' if any(self.tasks[d] != 'completed' for d in task.depends_on)
+                    else 'completed' if status == 'loaded' else 'missing' if status in {'empty', 'filtered'} else 'failed')
+
+    def reads(self, diagnostics):
+        statuses = {d.source: d.status for d in diagnostics}
+        for key in self.order:
+            task = next(t for t in self.plan.tasks if t.task_id == key)
+            if task.kind != 'read':
+                continue
+            if any(self.tasks[d] != 'completed' for d in task.depends_on):
+                self.tasks[key] = 'blocked'
+            else:
+                status = statuses.get(task.source, 'skipped')
+                self.tasks[key] = 'completed' if status == 'loaded' else 'missing' if status in {'empty', 'filtered'} else 'failed'
+
+    def judgment_ready(self):
+        return self.error is None and any(t.kind == 'judge' and
+            all(self.tasks[d] == 'completed' for d in self.ancestors(t.task_id)) for t in self.plan.tasks)
+
+    def finish(self, success):
+        for task in self.plan.tasks:
+            if task.kind == 'judge':
+                self.tasks[task.task_id] = 'completed' if success else 'held'
+
+    def fingerprint(self):
+        from agent.lv4.reconsideration import digest
+        return digest(dict(plan=self.plan.model_dump(mode='json'), owner=str(self.owner), message=str(self.message_id),
+            input_sha256=sha256(self.question.encode()).hexdigest(), tasks=self.tasks))
+
+    def audit(self):
+        return dict(tasks=self.tasks.copy(), order=self.order[:], error=self.error,
+            completed_action_orders=sorted(self.completed_orders), attempted_action_orders=sorted(self.attempted_orders),
+            fingerprint=self.fingerprint())
+
+
+_runtime = ContextVar('noie_request_tasks', default=None)
+
+
+@contextmanager
+def task_scope(runtime):
+    token = _runtime.set(runtime)
+    try:
+        yield
+    finally:
+        _runtime.reset(token)
+
+
+def current_task_plan():
+    return _runtime.get()

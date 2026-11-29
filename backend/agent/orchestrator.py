@@ -268,6 +268,10 @@ ORCHESTRATOR_OUTPUT_SCHEMA["properties"]["actions"]["items"]["properties"]["argu
 from agent.thing_candidate_adapter import ObjectCandidate
 ORCHESTRATOR_OUTPUT_SCHEMA['properties']['object_candidate']={'anyOf':[_schedule_output_schema(ObjectCandidate),{'type':'null'}]}
 ORCHESTRATOR_OUTPUT_SCHEMA['required'].append('object_candidate')
+from agent.task_plan import RequestTasks
+ORCHESTRATOR_OUTPUT_SCHEMA['properties']['task_plan'] = {
+    'anyOf': [_schedule_output_schema(RequestTasks), {'type': 'null'}]}
+ORCHESTRATOR_OUTPUT_SCHEMA['required'].append('task_plan')
 
 
 def relationship_output_schema() -> dict:
@@ -275,6 +279,8 @@ def relationship_output_schema() -> dict:
     schema = deepcopy(ORCHESTRATOR_OUTPUT_SCHEMA)
     schema['properties'].pop('object_candidate')
     schema['required'].remove('object_candidate')
+    schema['properties'].pop('task_plan')
+    schema['required'].remove('task_plan')
     actions = schema["properties"]["actions"]
     actions["maxItems"] = 1
     fields = actions["items"]["properties"]
@@ -326,6 +332,8 @@ def recommendation_output_schema() -> dict:
     schema = deepcopy(ORCHESTRATOR_OUTPUT_SCHEMA)
     schema['properties'].pop('object_candidate')
     schema['required'].remove('object_candidate')
+    schema['properties'].pop('task_plan')
+    schema['required'].remove('task_plan')
     actions = schema["properties"]["actions"]
     actions["maxItems"] = 1
     fields = actions["items"]["properties"]
@@ -487,7 +495,12 @@ def orchestrate_with_openai(
         purpose = "\n이번 호출은 현재 문장의 Relationship 근거만 판단한다. 다른 action은 금지다. 근거 없으면 actions=[]이다. 한 action records[]에 모든 명시적 관계를 모은다."
         output_schema = relationship_output_schema()
     else:
-        purpose = (" Object reports may use object_candidate with operation=record/correct/withdraw, exact target_span and typed payload from the CURRENT utterance only. "
+        purpose = (" For explicit compound requests only, task_plan may decompose requested reads, records, a single judgment, changes or clarification. "
+            "Use exact Python character spans from current_user_utterance, unique task_id and depends_on references. "
+            "Bind record/change action_order to an existing action; NEVER create authority or infer consent. "
+            "A read dependency is required only if its result is necessary. Unrelated tasks stay independent. "
+            "No cycles, duplicate tasks or unrequested tasks. task_plan=null for simple conversation. "
+            " Object reports may use object_candidate with operation=record/correct/withdraw, exact target_span and typed payload from the CURRENT utterance only. "
             "Never generate IDs, revisions, ownership from usage, or approval. Questions/hypotheticals are not events. "
             "Correction/withdrawal is only a proposal requiring server-selected report and explicit approval. Otherwise object_candidate=null. "
             "Object candidates are not actions and must not be duplicated as Daily or other domain actions.")
