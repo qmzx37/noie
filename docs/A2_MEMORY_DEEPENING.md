@@ -84,3 +84,7 @@ Correction removed the old draft-preference rule; this does not prove that every
 
 C local closure and D1/D2 checkpoints remain. Object legacy compatibility HOLD, PostgreSQL concurrency HOLD, Safe Mode adoption HOLD, Behavior HOLD, Release BLOCKED. Real model, actual PostgreSQL Migration and iPhone remain in final integration. Prior E02/PN01/string failures and semantic PASS distinctions are not changed.
 Next stages remain A2 Recommendation, Critic, Arbitrator, D3 resumption, D common work, H12 common transition work, final A-D integration and iPhone; none was started here.
+
+## Subsequent Increment
+
+The approved second increment resolves A18 and the recorded-source generalization gaps within its tested scope. See [A2_MEMORY_SELECTION.md](A2_MEMORY_SELECTION.md). The original results and limitations above are historical records and have not been relabelled.
