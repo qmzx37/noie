@@ -74,12 +74,12 @@ MEMORY_SCOPE_DEFERRED_REASON = "preference_original_turn_scope_deferred"
 
 
 def require_automatic_memory_scope(db, user_id, message_id):
-    from agent.preference_confirmation_service import held_for_confirmation
+    from memory_ownership import original_turn_preference_held
     pending = db.execute(select(Message.metadata_["memory_correction_pending"].as_string(),
             Message.metadata_["memory_correction_resolution_source"].as_string())
         .where(Message.id == message_id, Message.user_id == user_id, Message.role == "user"))
     pending = pending.one_or_none()
-    if (pending is not None and any(value is not None for value in pending)) or held_for_confirmation(db, user_id, message_id):
+    if (pending is not None and any(value is not None for value in pending)) or original_turn_preference_held(db, user_id, message_id):
         raise MemorySourceScopeDeferred
 
 

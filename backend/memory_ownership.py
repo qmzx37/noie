@@ -13,6 +13,14 @@ from uuid import UUID
 from resource_budget import ResourceBudgetExceeded, MAX_READ_CONTENT_CHARS, MAX_EVIDENCE_READ_ITEMS
 
 
+def original_turn_preference_held(db, user_id, message_id):
+    """과거 1회 선호 확인은 완료·거절 후에도 장기 기억 저장 권한이 아닙니다."""
+    from models.agent_action import AgentAction
+    return db.scalar(select(AgentAction.id).where(
+        AgentAction.tool_name == 'confirm_current_turn_preference',
+        AgentAction.user_id == user_id, AgentAction.message_id == message_id).limit(1)) is not None
+
+
 def pending_memory_correction_ids(db, user_id):
     """Pending source-bound doubts withhold context; they do not invalidate a Memory."""
     rows = db.execute(select(Message.id, Message.content, Message.metadata_, Conversation.id,
