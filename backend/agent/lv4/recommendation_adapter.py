@@ -117,6 +117,13 @@ class OpenAIRecommendationAdapter:
                 'Place uses validated PlaceSuggestion as target; with load or schedule choose defer_place, not an immediate visit. '
                 'Object check_use checks current purpose before purchase/replacement; continue_use requires a current working report; repair/replacement review requires a current broken report. '
                 'Include all supplied time/state constraints in context_refs and exactly supplied used_evidence_refs. Server verifies every choice, dropping only invalid independent options. No free-form rationale.')
+            purpose += (' For a genuine comparison use comparison=alternatives with two meaningfully distinct operations for the same decision problem. '
+                'Do not inflate aliases, repeated operations or differently worded identical actions into alternatives. '
+                'Use comparison=null for one sufficient suggestion or independent cross-domain suggestions. '
+                'Repair-information and replacement-information are alternatives, not sequential instructions. '
+                'defer_decision is an Object alternative to decide later, not a completed action. '
+                'Current explicit refusals are hard exclusions; past preferences and long-term declarations are context, not commands. '
+                'Never invent prices, success rates, durations or a universal best choice. The server supplies conditional comparison reasons and unknowns.')
         if object_mode:
             purpose += (' Object clarification may select object_question with purpose=experience_followup/condition_check/replacement_check/ownership_check and object_ref from supplied Object evidence. '
                 'Only choose a purpose supported by the CURRENT request and relevant direct report. No public wording, new facts, objective specifications, prices, causes, IDs, revisions or approval. '

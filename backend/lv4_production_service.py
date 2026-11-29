@@ -160,7 +160,7 @@ def _run_pipeline(context, *, candidate_state_evaluation=True):
             if set(model_refs)!=supplied_refs:raise PrivateModelAccessDenied
             material,rejected=compile_material(result.joint,context,model_evidence,prepared)
             joint_materials.append((material,rejected))
-            result=result.model_copy(update={'recommendation':material.arguments()})
+            result=result.model_copy(update={'recommendation':material.arguments(),'joint':material.plan})
         if result.future_work is not None:
             future_choices.append(result.future_work)
         if result.place_question is not None:
@@ -658,6 +658,8 @@ def _evidence_complete(result, checked):
         from agent.lv4.relationship_source import validate_relationship_provenance
         try:validate_relationship_provenance(links,{'relationship_provenance':relationship_provenance})
         except ValueError:return False
+    from agent.joint_judgment import reviewed_opinion
+    if relationship_provenance is not None or reviewed_opinion(checked.recommendation_opinion):
         candidate = getattr(result,'_recommendation_candidate',None)
         if candidate is None:return False
         review_chunks = {f'recommendation_rationale_{i//500}':candidate.rationale[i:i+500] for i in range(0,len(candidate.rationale),500)}

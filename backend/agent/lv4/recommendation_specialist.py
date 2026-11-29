@@ -463,7 +463,15 @@ class RecommendationSpecialist(SpecialistAgent):
             opinion=AgentOpinion(agent_name='recommendation',conclusion=args.primary_action,confidence=args.confidence,
                 evidence=list(available.values()),suggested_actions=[dict(type='recommendation',intent='suggest_recommendation',mode='suggest',summary=s)
                     for s in (args.primary_action,args.alternative_action) if s],result_status='OK')
-            return opinion.model_copy(update={'risks':[OpinionRisk(code='joint_source_contract',summary=opinion_stamp(opinion))]})
+            if decision.joint.comparison:
+                from agent.joint_judgment import assessments
+                trace=json.dumps(assessments(decision.joint,{ref:{'domain':e.source_type} for ref,e in available.items()}),
+                    ensure_ascii=False,separators=(',',':'))
+                opinion=opinion.model_copy(update={'evidence':[*opinion.evidence,*[
+                    OpinionEvidence(source_type='opinion',evidence_ref=f'recommendation_rationale_{i//500}',
+                        summary=args.rationale[i:i+500],interpretation=True) for i in range(0,len(args.rationale),500)]],
+                    'risks':[OpinionRisk(code='candidate_comparison',summary=trace[i:i+500]) for i in range(0,len(trace),500)]})
+            return opinion.model_copy(update={'risks':[*opinion.risks,OpinionRisk(code='joint_source_contract',summary=opinion_stamp(opinion))]})
         if self._product_state_evaluation and any(available[ref].source_type == "state" for ref in decision.used_evidence_refs):
             raise ValueError("candidate_model_state_ref_not_supplied")
         # adapter 밖에서 주입된 일반 조언도 명백한 대상 누락을 숨길 수 없게 계약을 검사합니다.

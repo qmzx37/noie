@@ -10,7 +10,7 @@ PROFILE='joint-judgment-v1'
 
 
 class JointOption(ContractModel):
-    operation:Literal['consider_place','defer_place','continue_use','check_use','review_repair','review_replacement']
+    operation:Literal['consider_place','defer_place','continue_use','check_use','review_repair','review_replacement','defer_decision']
     place:PlaceSuggestion|None=None
     object_ref:Literal['object_0']|None=None
     context_refs:tuple[ShortText,...]=Field(default=(),max_length=6)
@@ -28,6 +28,13 @@ class JointOption(ContractModel):
 class JointPlan(ContractModel):
     version:Literal['joint-judgment-v1']
     choices:tuple[JointOption,...]=Field(min_length=1,max_length=2)
+    comparison:Literal['alternatives']|None=None
+
+    @model_validator(mode='after')
+    def comparison_scope(self):
+        if self.comparison and len({bool(c.place) for c in self.choices})!=1:
+            raise ValueError('joint_comparison_different_problems')
+        return self
 
 
 class Material(ContractModel):
@@ -39,9 +46,11 @@ class Material(ContractModel):
 
     def arguments(self):
         from agent.recommendation_schemas import RecommendationArguments
-        pairs=[render(option,self.question,self.rows,self.captured_at) for option in self.plan.choices]
+        pairs=[render(option,self.question,self.rows,self.captured_at,comparison=bool(self.plan.comparison)) for option in self.plan.choices]
         if len({p[0] for p in pairs})!=len(pairs):raise ValueError('joint_duplicate_choice')
         rationale=' '.join(dict.fromkeys([*(p[2] for p in pairs if p[2]),*(p[1] for p in pairs)]))
+        if self.plan.comparison:
+            rationale+=' '+comparison_text(self.plan,self.rows)
         return RecommendationArguments(primary_action=pairs[0][0],alternative_action=pairs[1][0] if len(pairs)==2 else None,
             rationale=rationale,confidence=.7,recommendation_kind='tradeoff' if len(pairs)==2 else 'direct')
 
@@ -50,10 +59,46 @@ class Material(ContractModel):
         return '\n'.join([args.rationale,'- 선택 후보: '+args.primary_action,*(['- 선택 후보: '+args.alternative_action] if args.alternative_action else [])])
 
 
-def render(option,question,rows,now):
+def declined_operations(question):
+    """현재 자신의 명시적 거부만 읽습니다. 선호 점수나 과거 보고는 금지 조건이 아닙니다."""
+    import re
+    from agent.lv4.recommendation_specialist import _context_clauses
+    verbs={'review_repair':'수리','review_replacement':'교체','continue_use':'사용'}
+    clauses=_context_clauses(question,nominal_subjects=tuple(verbs.values()))
+    return {op for op,verb in verbs.items() for clause in clauses if not re.search(r'["“”‘’]',clause)
+        and re.search(re.escape(verb)+r'(?:는|은|를|을)?(?:하지마|하지않|안할|원치않)',clause)}
+
+
+def assessments(plan,rows):
+    """후보의 차이와 근거 의존성을 검토용으로 노출합니다. 순위나 비용을 발명하지 않습니다."""
+    tradeoffs={
+        'review_repair':('repair_information','수리 가능 여부와 견적을 먼저 확인하는 대안'),
+        'review_replacement':('replacement_information','교체 후보와 비용을 먼저 확인하는 대안'),
+        'continue_use':('maintain','보고된 정상 작동을 전제로 사용을 이어가며 경험을 살피는 대안'),
+        'check_use':('check_before_change','구매·교체 전 현재 용도의 불편을 확인하는 대안'),
+        'defer_decision':('defer','지금 결정을 보류하고 이후 다시 비교하는 대안'),
+        'consider_place':('visit','보고한 장소에서 현재 목적의 활동을 시도하는 대안'),
+        'defer_place':('defer_visit','지금 이동하지 않고 이후 장소 이용을 검토하는 대안')}
+    return [dict(candidate=f'candidate_{i}',operation=c.operation,target_ref=c.object_ref or c.place.preference_ref,
+        distinction=tradeoffs[c.operation][0],tradeoff=tradeoffs[c.operation][1],evidence_refs=c.refs(),
+        hard_constraint_refs=[r for r in c.refs() if rows[r]['domain']=='schedule'],
+        reported_context_refs=[r for r in c.refs() if rows[r]['domain']!='schedule'],
+        uncertainty='현재 영업·이동시간·환경은 미확인' if c.place else '견적·가격·사양·고장 원인·소요 시간은 미확인',
+        ranking='unranked') for i,c in enumerate(plan.choices)]
+
+
+def comparison_text(plan,rows):
+    items=assessments(plan,rows)
+    return ('대안 비교: '+' / '.join(f'{i+1}안은 {item["tradeoff"]}' for i,item in enumerate(items))+
+        '. 비용·소요 시간·결과의 우열은 확인하지 않았으므로 순위를 확정하지 않았어요. '
+        '각 후보는 별도 선택이며 순서대로 실행하는 계획이나 실행 승인이 아니에요.')
+
+
+def render(option,question,rows,now,*,comparison=False):
     from agent.lv4.state_specialist import fuse_state
     refs=option.refs()
     if any(ref not in rows for ref in refs):raise ValueError('joint_unknown_ref')
+    if option.operation in declined_operations(question):raise ValueError('joint_current_decline')
     selected={ref:rows[ref] for ref in refs}
     states=[OpinionEvidence(source_type='state',evidence_ref=ref,summary=r['summary'],interpretation=True)
         for ref,r in selected.items() if r['domain'] in {'body','emotion','cognitive'}]
@@ -120,7 +165,7 @@ def render(option,question,rows,now):
         active=[f for f in facts if f['scope']=='current']
         facts=active or facts
         if len({f['value'] for f in facts})>1:raise ValueError('joint_object_evaluation_conflict')
-        if item['use_unavailable'] and option.operation!='check_use':raise ValueError('joint_current_use_unavailable')
+        if item['use_unavailable'] and option.operation not in {'check_use','defer_decision'}:raise ValueError('joint_current_use_unavailable')
         if option.operation=='continue_use' and current.get('condition')!='working':raise ValueError('joint_working_unconfirmed')
         if option.operation in {'review_repair','review_replacement'} and current.get('condition')!='broken':
             raise ValueError('joint_current_fault_unconfirmed')
@@ -129,7 +174,8 @@ def render(option,question,rows,now):
         operations={'continue_use':f'{label}의 사용을 이어가며 보고한 경험이 현재 용도에서도 이어지는지 확인해 보세요.',
             'check_use':f'{label}의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.',
             'review_repair':f'{label}의 수리 가능 여부를 확인하는 쪽을 검토해 보세요.',
-            'review_replacement':f'{label}의 수리 가능 여부와 교체 대안을 비교해 보세요.'}
+            'review_replacement':(f'{label}의 교체 후보와 비용을 확인하는 쪽을 검토해 보세요.' if comparison else f'{label}의 수리 가능 여부와 교체 대안을 비교해 보세요.'),
+            'defer_decision':f'{label}의 구매·교체 결정을 보류하고, 이후 현재 용도와 불편을 다시 확인해 보세요.'}
         action=('일정을 마친 뒤, ' if timed else '')+operations[option.operation]
         quote=json.dumps(facts[-1]['quote'],ensure_ascii=False)
         reason=f'보고하신 {quote} 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. '
@@ -162,20 +208,24 @@ def compile_material(plan,context,evidence,links):
             row['identity']=str(ident) if ident is not None else None
         if link.domain in {'body','emotion','cognitive'}:row['confidence']=getattr(context.state_context,link.domain).confidence
         rows[ref]=row
-    valid=[];rejected=[]
+    valid=[];rejected=[];seen=set()
     for i,option in enumerate(plan.choices):
         try:
             # Missing a supplied state/time constraint cannot authorize immediate activity.
             required={ref for ref,r in rows.items() if r['domain'] in {'body','emotion','cognitive','schedule'}}
             if not required<=set(option.refs()):raise ValueError('joint_constraint_omitted')
-            render(option,context.current_utterance,rows,context.reference_time)
+            render(option,context.current_utterance,rows,context.reference_time,comparison=bool(plan.comparison))
+            target=rows[option.object_ref].get('question_reference',{}).get('identity_id',option.object_ref) if option.object_ref else rows[option.place.preference_ref]['identity']
+            key=(target,option.operation)
+            if key in seen:raise ValueError('joint_duplicate_meaning')
+            seen.add(key)
             valid.append(option)
         except (ValueError,KeyError,TypeError) as error:rejected.append((i,str(error)))
     if not valid:raise ValueError('joint_no_supported_choice')
     proofs=tuple(SourceBinding(domain=link.domain,evidence_ref=ref,owner_id=link.owner_id,record_id=link.record_id,
         message_ids=link.message_ids,snapshot_sha256=digest(link.snapshot),usage='MODEL_REPORTED_USED').model_dump(mode='json')
         for ref,link in sources.items())
-    result=Material(plan=JointPlan(version=PROFILE,choices=tuple(valid)),question=context.current_utterance,
+    result=Material(plan=JointPlan(version=PROFILE,choices=tuple(valid),comparison=plan.comparison if len(valid)>1 else None),question=context.current_utterance,
         captured_at=context.reference_time,rows=rows,sources=proofs)
     result.arguments()
     return result,rejected
