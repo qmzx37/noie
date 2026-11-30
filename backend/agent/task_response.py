@@ -5,7 +5,7 @@ import json
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field,model_serializer
 from agent.task_plan import RequestTasks
 from agent.chat_recommendation_binding import SourceBinding, digest
 
@@ -37,6 +37,13 @@ class Material(BaseModel):
     plan: RequestTasks
     input_sha256: str
     parts: tuple[Part,...] = Field(min_length=1,max_length=12)
+    expression_version: Literal['task-expression-v1','task-expression-v2']='task-expression-v1'
+
+    @model_serializer(mode='wrap')
+    def preserve_old_seals(self,handler):
+        value=handler(self)
+        if self.expression_version=='task-expression-v1':value.pop('expression_version',None)
+        return value
 
 
 def marked(decision):
@@ -44,10 +51,8 @@ def marked(decision):
 
 
 def query_for(plan, task):
-    if task.result_from:
-        parent=next(t for t in plan.tasks if t.task_id==task.result_from)
-        return parent.text+'\n'+task.text
-    return task.text
+    from agent.task_plan import task_query
+    return task_query(plan,task)
 
 
 def snapshot(db, binding, query, now):
@@ -124,10 +129,24 @@ def read_part(runtime,task,parts,factory,memories):
 
 def render(material):
     by_id={t.task_id:t for t in material.plan.tasks};sections=[]
+    parts={p.task_id:p for p in material.parts}
     for part in material.parts:
         task=by_id[part.task_id]
         if not task.answer and task.kind!='judge':continue
-        if part.status!='completed':body=STATUSES[part.status]
+        if material.expression_version=='task-expression-v2' and part.status=='needs_input' and task.kind=='judge':
+            body='이 판단은 아직 진행하지 않았어요. 한 요청에는 추천 한 건만 저장할 수 있어서, 이 질문을 별도로 보내 주세요.'
+        elif material.expression_version=='task-expression-v2' and part.status=='blocked' and task.depends_on:
+            missing=[by_id[d] for d in task.depends_on if parts[d].status=='empty']
+            failed=[by_id[d] for d in task.depends_on if parts[d].status=='failed']
+            if missing:
+                prompts={'object':'대상 사물과 판단에 사용할 경험을 알려 주세요. 이름이 같다면 어느 사물인지 구분해 주세요.',
+                    'goal':'어떤 목표를 뜻하는지와 판단에 사용할 원문을 알려 주세요.',
+                    'schedule':'판단에 필요한 일정과 시간 범위를 알려 주세요.',
+                    'memory':'어떤 경험을 참고하면 좋을지 알려 주세요.'}
+                body='이번 요청에서 확인할 수 있는 선행 근거가 부족해 판단하지 않았어요. '+prompts.get(missing[0].source,'대상과 근거를 알려 주세요.')
+            elif failed:body='선행 조회 결과를 확인하지 못해 이 판단은 진행하지 않았어요. 저장된 근거가 없다고 단정하지는 않았어요.'
+            else:body=STATUSES[part.status]
+        elif part.status!='completed':body=STATUSES[part.status]
         elif part.judgment is not None:body=part.judgment['reply']
         elif task.kind=='record':body='요청하신 보고를 기록했어요. 다른 작업의 완료를 뜻하지는 않아요.'
         else:body='\n'.join(part.facts)
@@ -140,7 +159,8 @@ def validate_expression(material):
     if (material.plan.version!='request-tasks-v2' or len(nodes)!=len(material.plan.tasks)
             or len(set(p.task_id for p in material.parts))!=len(material.parts)
             or set(nodes)!={p.task_id for p in material.parts}
-            or sum(t.kind=='judge' for t in material.plan.tasks)>1):
+            or sum(p.judgment is not None for p in material.parts)>1
+            or (material.expression_version=='task-expression-v1' and sum(t.kind=='judge' for t in material.plan.tasks)>1)):
         raise ValueError('task_parts_invalid')
     seen=set()
     for part in material.parts:
@@ -148,9 +168,12 @@ def validate_expression(material):
         if task is None:raise ValueError('task_part_unbound')
         if any(d not in seen for d in task.depends_on):raise ValueError('task_dependency_order_invalid')
         seen.add(task.task_id)
-        if task.result_from is not None and (task.tool!='object_detail' or task.result_from not in task.depends_on
+        if task.result_from is not None and (task.tool!='object_detail' and task.kind!='judge' or task.result_from not in task.depends_on
                 or nodes[task.result_from].source!='object' or nodes[task.result_from].tool!='context'):
             raise ValueError('task_tool_changed')
+        if task.kind=='judge' and task.result_from is not None:
+            from agent.lv4.object_context import unresolved_reference
+            if not unresolved_reference(task.text):raise ValueError('task_judgment_reference_changed')
         if part.status!='completed' and (part.sources or part.facts or part.judgment or part.action_proof):raise ValueError('task_failed_claims')
         if part.judgment is not None:
             from lv4_production_service import validate_suggest_reply
@@ -172,7 +195,7 @@ def validate_sources(db,owner,task,part,plan):
         if part.judgment is not None:
             from agent.joint_judgment import validate_material
             value=part.judgment
-            validate_material(db,owner,task.text,value['arguments'],value['reply'],value['decision'],part.sources)
+            validate_material(db,owner,query_for(plan,task),value['arguments'],value['reply'],value['decision'],part.sources)
             return
         values=[]
         for binding in part.sources:
@@ -218,6 +241,13 @@ def require_dependencies(runtime,task,part,parts):
 
 
 def compose(runtime,context,factory,memories):
+    from resource_budget import model_budget_scope
+    # HTTP 공통 한도가 비활성화돼도 각 판단이 재판단 예산을 새로 만들지 않습니다.
+    with model_budget_scope():
+        return _compose(runtime,context,factory,memories)
+
+
+def _compose(runtime,context,factory,memories):
     if runtime is None or runtime.plan.version!='request-tasks-v2':return None
     nodes={t.task_id:t for t in runtime.plan.tasks};parts={};arguments=None
     if runtime.error:
@@ -230,19 +260,25 @@ def compose(runtime,context,factory,memories):
                 try:part=read_part(runtime,task,parts,factory,memories)
                 except Exception:part=Part(task_id=key,status='failed')
             elif task.kind=='judge':
-                from agent.task_plan import task_scope
-                from lv4_production_service import try_lv4_production_decision
-                runtime.active_task=key
-                with task_scope(runtime):value=try_lv4_production_decision(context=context,text=runtime.question,memories=memories)
-                runtime.active_task=None
-                from agent.joint_judgment import marked as joint_marked
-                if value.recommendation is not None and value.evidence_complete and joint_marked(value.audit()):
-                    bindings=tuple(_binding(l.domain,l.evidence_ref,runtime.owner,l.record_id,l.message_ids,l.snapshot,l.usage)
-                        for l in value.evidence_links if l.validity=='VERIFIED_SOURCE')
-                    part=Part(task_id=key,status='completed',sources=bindings,judgment=dict(reply=value.reply,
-                        arguments=value.recommendation.model_dump(mode='json'),decision=value.audit(),source='lv4',
-                        relationship_bound=any(l.domain=='relationship' for l in value.evidence_links)))
-                else:part=Part(task_id=key,status='held')
+                if any(p.judgment is not None for p in parts.values()):
+                    part=Part(task_id=key,status='needs_input')
+                else:
+                    from agent.task_plan import task_scope
+                    from lv4_production_service import try_lv4_production_decision
+                    runtime.active_task=key
+                    try:
+                        with task_scope(runtime):value=try_lv4_production_decision(context=context,text=runtime.question,memories=memories)
+                    finally:runtime.active_task=None
+                    from agent.joint_judgment import marked as joint_marked
+                    if value.recommendation is not None and value.evidence_complete and joint_marked(value.audit()):
+                        bindings=tuple(_binding(l.domain,l.evidence_ref,runtime.owner,l.record_id,l.message_ids,l.snapshot,l.usage)
+                            for l in value.evidence_links if l.validity=='VERIFIED_SOURCE')
+                        part=Part(task_id=key,status='completed',sources=bindings,judgment=dict(reply=value.reply,
+                            arguments=value.recommendation.model_dump(mode='json'),decision=value.audit(),source='lv4',
+                            relationship_bound=any(l.domain=='relationship' for l in value.evidence_links)))
+                        try:require_dependencies(runtime,task,part,parts)
+                        except ValueError:part=Part(task_id=key,status='unavailable')
+                    else:part=Part(task_id=key,status='held')
             elif task.kind=='record' and runtime.tasks[key]=='completed':
                 from models import AgentAction
                 from sqlalchemy import select
@@ -255,7 +291,8 @@ def compose(runtime,context,factory,memories):
                 'failed' if task.kind=='record' else 'needs_input')
             parts[key]=part;runtime.tasks[key]=part.status
         parts=seal_parts(runtime,parts,factory)
-    material=Material(plan=runtime.plan,input_sha256=sha256(runtime.question.encode()).hexdigest(),parts=tuple(parts.values()))
+    material=Material(plan=runtime.plan,input_sha256=sha256(runtime.question.encode()).hexdigest(),parts=tuple(parts.values()),
+        expression_version='task-expression-v2')
     validate_expression(material)
     judgments=[p for p in material.parts if p.status=='completed' and p.judgment]
     if judgments:

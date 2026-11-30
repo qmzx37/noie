@@ -495,9 +495,11 @@ def orchestrate_with_openai(
         purpose = "\n이번 호출은 현재 문장의 Relationship 근거만 판단한다. 다른 action은 금지다. 근거 없으면 actions=[]이다. 한 action records[]에 모든 명시적 관계를 모은다."
         output_schema = relationship_output_schema()
     else:
-        purpose = (" For explicit compound requests only, task_plan may decompose requested reads, records, a single judgment, changes or clarification. "
+        purpose = (" For explicit compound requests only, task_plan may decompose requested reads, records, judgment purposes, changes or clarification. "
             "Use request-tasks-v2 with answer=true for each independent question to answer separately; supporting reads use answer=false. "
             "Read tools are context or object_detail only; object_detail.result_from must name one prior object context read in depends_on. "
+            "For an explicit follow-up object judgment with an unresolved object pronoun, result_from may bind its necessary prior object context read. "
+            "Keep independent judgment purposes separate. At most one completed Recommendation is stored per request; remaining purposes are explicitly unfinished. "
             "Never put tool arguments, Identity IDs or an approval in a task. Preserve separate question spans and dependency failures. "
             "Use exact Python character spans from current_user_utterance, unique task_id and depends_on references. "
             "Bind record/change action_order to an existing action; NEVER create authority or infer consent. "

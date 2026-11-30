@@ -100,13 +100,19 @@ class TaskRuntime:
                             or nodes[task.result_from].source != 'object' or nodes[task.result_from].kind != 'read'
                             or nodes[task.result_from].tool != 'context'):
                         raise ValueError('read_tool_binding_invalid')
+                elif task.result_from is not None and task.kind=='judge':
+                    from agent.lv4.object_context import unresolved_reference
+                    parent=nodes.get(task.result_from)
+                    if (parent is None or parent.kind!='read' or parent.source!='object' or parent.tool!='context'
+                            or task.result_from not in task.depends_on or not unresolved_reference(task.text)):
+                        raise ValueError('judgment_result_binding_invalid')
                 elif task.result_from is not None:
                     raise ValueError('unexpected_result_argument')
                 if task.kind == 'record' and any(nodes[d].kind != 'record' for d in task.depends_on):
                     raise ValueError('derived_record_not_supported')
                 if task.kind == 'read' and any(nodes[d].kind == 'judge' for d in task.depends_on):
                     raise ValueError('post_judgment_read_not_supported')
-            if sum(t.kind == 'judge' for t in self.plan.tasks) > 1:
+            if self.plan.version=='request-tasks-v1' and sum(t.kind == 'judge' for t in self.plan.tasks) > 1:
                 raise ValueError('multiple_judgment_outputs_not_supported')
             def visit(key):
                 if key in active:
@@ -119,7 +125,7 @@ class TaskRuntime:
                 active.remove(key)
                 seen.add(key)
                 self.order.append(key)
-            for key in keys:
+            for key in sorted(keys,key=lambda k:(nodes[k].start,nodes[k].end,k)) if self.plan.version=='request-tasks-v2' else keys:
                 visit(key)
             self.tasks = {key: 'pending' for key in self.order}
         except ValueError as error:
@@ -144,7 +150,7 @@ class TaskRuntime:
             and (self.active_task is None or self.active_task == t.task_id)))
 
     def query(self):
-        return next(t.text for t in self.plan.tasks if t.task_id == self.active_task) if self.active_task else self.question
+        return task_query(self.plan,next(t for t in self.plan.tasks if t.task_id==self.active_task)) if self.active_task else self.question
 
     def prerequisites(self, run):
         if self.error:
@@ -216,11 +222,12 @@ class TaskRuntime:
 
     def judgment_ready(self):
         return self.error is None and any(t.kind == 'judge' and
+            (self.active_task is None or self.active_task==t.task_id) and
             all(self.tasks[d] == 'completed' for d in self.ancestors(t.task_id)) for t in self.plan.tasks)
 
     def finish(self, success):
         for task in self.plan.tasks:
-            if task.kind == 'judge':
+            if task.kind == 'judge' and (self.active_task is None or self.active_task==task.task_id):
                 self.tasks[task.task_id] = 'completed' if success else 'held'
 
     def fingerprint(self):
@@ -235,6 +242,14 @@ class TaskRuntime:
 
 
 _runtime = ContextVar('noie_request_tasks', default=None)
+
+
+def task_query(plan,task):
+    """검증된 선행 조회와 후속 질문의 원문만 사용하며 이름이나 ID를 추측하지 않습니다."""
+    if task.result_from:
+        parent=next(t for t in plan.tasks if t.task_id==task.result_from)
+        return parent.text+'\n'+task.text
+    return task.text
 
 
 @contextmanager
