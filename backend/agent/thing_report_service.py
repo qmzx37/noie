@@ -235,19 +235,19 @@ def bind(db,data,plan,values):
 
 
 def temporal_state(values):
-    """Only explicit current self reports compete; event history is not a legal state."""
+    """Compare source report clocks, not acceptance order or inferred event time."""
     candidates={}
     for row in values:
         if row['withdrawn']:continue
         for f in row['facts']:
             if f['subject']=='self' and f['basis']=='direct' and f['temporal']=='current':
-                candidates.setdefault(f['facet'],[]).append((row['recorded_at'],f['value']))
+                candidates.setdefault(f['facet'],[]).append((row['reported_at'],f['value']))
     result={}
     for facet,items in candidates.items():
         newest=max(at for at,_ in items);current={value for at,value in items if at==newest}
         result[facet]=next(iter(current)) if len(current)==1 else None
     for invalidates,event in [('ownership','disposition'),('condition','repair')]:
-        newer=[r['recorded_at'] for r in values for f in r['facts'] if not r['withdrawn'] and f['subject']=='self' and f['basis']=='direct' and f['facet']==event]
+        newer=[r['reported_at'] for r in values for f in r['facts'] if not r['withdrawn'] and f['subject']=='self' and f['basis']=='direct' and f['facet']==event]
         if invalidates in candidates and newer and max(newer)>max(at for at,_ in candidates[invalidates]):result[invalidates]=None
     return result
 
@@ -255,6 +255,6 @@ def temporal_state(values):
 def current_use_unavailable(values, current):
     """Existing replacement-advice exclusion, shared without inferring ownership from use."""
     facts=[(r,f) for r in values for f in r['facts'] if not r['withdrawn'] and f['subject']=='self' and f['basis']=='direct']
-    disposed=[r['recorded_at'] for r,f in facts if f['facet']=='disposition']
-    current_use=[r['recorded_at'] for r,f in facts if f['temporal']=='current' and f['facet'] in {'usage','ownership'}]
+    disposed=[r['reported_at'] for r,f in facts if f['facet']=='disposition']
+    current_use=[r['reported_at'] for r,f in facts if f['temporal']=='current' and f['facet'] in {'usage','ownership'}]
     return bool(current.get('ownership')=='not_owns' or (disposed and (not current_use or max(disposed)>max(current_use))))

@@ -8,6 +8,7 @@ from pydantic import PrivateAttr
 from sqlalchemy import select
 from .schemas import ContractModel, ShortText
 from agent.thing_transition_schemas import digest
+from agent.place_read_scope import readonly
 
 
 class ObjectContext(ContractModel):
@@ -75,6 +76,7 @@ def requested_facets(question):
     return facets
 
 
+@readonly
 def read(db, owner, question, *, purpose='GENERAL_PERSONALIZATION', _matches=None):
     """Only one exact named Identity; no last-mentioned/pronoun/label-equality inference."""
     from agent.thing_report_service import reports, temporal_state, current_use_unavailable
@@ -91,7 +93,7 @@ def read(db, owner, question, *, purpose='GENERAL_PERSONALIZATION', _matches=Non
     # Current state is a projection, not an old quote restated as current fact.
     current={k:v for k,v in state.items() if k in facets}
     history=[]
-    ordered=list(reversed(facts))
+    ordered=sorted(facts,key=lambda pair:pair[0]['reported_at'],reverse=True)
     if any(word in question for word in ('평가','불편','만족','이유','경험')):
         # A bounded projection must retain the requested reason, not only newer state updates.
         ordered.sort(key=lambda pair:not (pair[1]['facet']=='evaluation' and pair[1]['reason_text']))

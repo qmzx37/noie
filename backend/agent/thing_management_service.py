@@ -59,6 +59,8 @@ def validate_request_source(db, action):
     except MemoryUseDenied:raise ObjectIdentityError from None
 
 
+@memo('object.thing_history', lambda db, identity, original_alias, original_link, creation:
+      (identity['user_id'], identity['id'], identity['revision'], original_alias['id'], original_link['id'], creation.id))
 def validate_thing_history(db, identity, original_alias, original_link, creation):
     """Replay exact approved receipts; missing history or unexplained rows fail closed."""
     from agent.thing_effective_service import has_applications, replay_effective_history
