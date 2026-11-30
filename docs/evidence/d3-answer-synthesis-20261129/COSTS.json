@@ -1,0 +1,265 @@
+{
+  "normal": {
+    "before": {
+      "SQL": 1041,
+      "DML": 15,
+      "generation_callbacks": 1,
+      "input_chars": [
+        29860
+      ],
+      "schema_chars": [
+        7255
+      ],
+      "provider_calls": {
+        "memory": 1,
+        "emotion": 1,
+        "body": 1,
+        "cognitive": 1,
+        "schedule": 1,
+        "relationship": 1,
+        "object": 1,
+        "goal": 1
+      },
+      "reply": "과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+      "response_chars": 1309
+    },
+    "after": {
+      "SQL": 1041,
+      "DML": 15,
+      "generation_callbacks": 1,
+      "input_chars": [
+        29860
+      ],
+      "schema_chars": [
+        7255
+      ],
+      "provider_calls": {
+        "memory": 1,
+        "emotion": 1,
+        "body": 1,
+        "cognitive": 1,
+        "schedule": 1,
+        "relationship": 1,
+        "object": 1,
+        "goal": 1
+      },
+      "reply": "과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+      "response_chars": 1309
+    },
+    "exact_reply_equal": true
+  },
+  "v1_plan": {
+    "before": {
+      "SQL": 603,
+      "DML": 14,
+      "generation_callbacks": 1,
+      "input_chars": [
+        28651
+      ],
+      "schema_chars": [
+        6839
+      ],
+      "provider_calls": {
+        "schedule": 1,
+        "memory": 1,
+        "emotion": 1,
+        "body": 1,
+        "cognitive": 1,
+        "object": 1,
+        "goal": 1
+      },
+      "reply": "확인된 22분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "response_chars": 1188
+    },
+    "after": {
+      "SQL": 603,
+      "DML": 14,
+      "generation_callbacks": 1,
+      "input_chars": [
+        28651
+      ],
+      "schema_chars": [
+        6839
+      ],
+      "provider_calls": {
+        "schedule": 1,
+        "memory": 1,
+        "emotion": 1,
+        "body": 1,
+        "cognitive": 1,
+        "object": 1,
+        "goal": 1
+      },
+      "reply": "확인된 21분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+      "response_chars": 1188
+    },
+    "exact_reply_equal": false,
+    "reference_time_note": "Wall clock was not frozen. The same stored Schedule window shrank from 22 to 21 minutes; the 5-minute candidate and original Assertions stayed PASS. Not byte-identical replies."
+  },
+  "new_synthesis_duplicate_read": {
+    "before": {
+      "SQL": 1259,
+      "DML": 14,
+      "generation_callbacks": 1,
+      "input_chars": [
+        29850
+      ],
+      "schema_chars": [
+        7255
+      ],
+      "provider_calls": {
+        "memory": 1,
+        "emotion": 1,
+        "body": 1,
+        "cognitive": 1,
+        "schedule": 1,
+        "relationship": 1,
+        "object": 1,
+        "goal": 1
+      },
+      "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+      "response_chars": 837
+    },
+    "after": {
+      "SQL": 1047,
+      "DML": 14,
+      "generation_callbacks": 1,
+      "input_chars": [
+        29850
+      ],
+      "schema_chars": [
+        7255
+      ],
+      "provider_calls": {
+        "memory": 1,
+        "emotion": 1,
+        "body": 1,
+        "cognitive": 1,
+        "schedule": 1,
+        "relationship": 1,
+        "object": 1,
+        "goal": 1
+      },
+      "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+      "response_chars": 837
+    },
+    "exact_reply_equal": true
+  },
+  "samples": {
+    "DS01": {
+      "SQL": 274,
+      "DML": 6,
+      "generation_callbacks": 0,
+      "input_chars": [],
+      "schema_chars": [],
+      "provider_calls": {},
+      "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)",
+      "response_chars": 530
+    },
+    "DS02": {
+      "SQL": 1047,
+      "DML": 14,
+      "generation_callbacks": 1,
+      "input_chars": [
+        29850
+      ],
+      "schema_chars": [
+        7255
+      ],
+      "provider_calls": {
+        "memory": 1,
+        "emotion": 1,
+        "body": 1,
+        "cognitive": 1,
+        "schedule": 1,
+        "relationship": 1,
+        "object": 1,
+        "goal": 1
+      },
+      "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+      "response_chars": 837
+    },
+    "DS03": {
+      "SQL": 106,
+      "DML": 6,
+      "generation_callbacks": 0,
+      "input_chars": [],
+      "schema_chars": [],
+      "provider_calls": {},
+      "reply": "질문: 노트북 사용 경험은 어땠어?\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)",
+      "response_chars": 504
+    },
+    "DS05": {
+      "SQL": 235,
+      "DML": 6,
+      "generation_callbacks": 0,
+      "input_chars": [],
+      "schema_chars": [],
+      "provider_calls": {},
+      "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 그 친구와의 관계 기록을 바꿔줘.\n승인 절차가 필요한 변경이라 실행하지 않았어요. 기존 확인 절차에서 대상을 확인해 주세요.",
+      "response_chars": 521
+    },
+    "DS09": {
+      "SQL": 466,
+      "DML": 6,
+      "generation_callbacks": 0,
+      "input_chars": [],
+      "schema_chars": [],
+      "provider_calls": {},
+      "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 그 사물의 사용 경험을 더 확인해줘.\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)",
+      "response_chars": 541
+    },
+    "DS11": {
+      "SQL": 1163,
+      "DML": 14,
+      "generation_callbacks": 2,
+      "input_chars": [
+        28129,
+        29616
+      ],
+      "schema_chars": [
+        7245,
+        7245
+      ],
+      "provider_calls": {
+        "memory": 1,
+        "object": 1
+      },
+      "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 노트북 사용 경험을 참고해 구매나 교체를 추천해줘.\n보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+      "response_chars": 781
+    },
+    "DS14": {
+      "SQL": 182,
+      "DML": 1,
+      "generation_callbacks": 0,
+      "input_chars": [],
+      "schema_chars": [],
+      "provider_calls": {},
+      "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 노트북 사용 경험을 참고해 구매나 교체를 추천해줘.\n보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+      "response_chars": 781
+    },
+    "DS25": {
+      "SQL": 181,
+      "DML": 1,
+      "generation_callbacks": 0,
+      "input_chars": [],
+      "schema_chars": [],
+      "provider_calls": {},
+      "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 노트북 사용 경험을 참고해 구매나 교체를 추천해줘.\n보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+      "response_chars": 781
+    }
+  },
+  "caveats": [
+    "Same serialized DB/user/request per pair. Different operations must not be compared as speedups.",
+    "SQL includes fixture observers. Cached replay can issue a no-net-change locking UPDATE (DML1); DB fingerprint is unchanged.",
+    "Generation counts refer to Recommendation adapter callbacks, not all production model phases.",
+    "Routing/analyzer/reply/background Memory are controlled/stubbed except DS16 actual routing adapter with synthetic client.",
+    "No tokenizer, latency or production performance claim. Common high SQL remains D-common work."
+  ],
+  "routing_schema": {
+    "before_chars": 18373,
+    "after_chars": 18650,
+    "measure": "json.dumps default encoding/spacing, same as prior COSTS; not tokens",
+    "actual_routing_callbacks": 1
+  }
+}

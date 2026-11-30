@@ -1,0 +1,732 @@
+{
+  "version": "158.0.8127.38",
+  "headless": true,
+  "results": [
+    {
+      "id": "DSWEB01-independent",
+      "status": "PASS",
+      "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)",
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "recommendation_delta": 0
+    },
+    {
+      "id": "DSWEB02-integrated",
+      "status": "PASS",
+      "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "recommendation_delta": 1
+    },
+    {
+      "id": "DSWEB03-partial",
+      "status": "PASS",
+      "reply": "질문: 노트북 사용 경험은 어땠어?\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)",
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "recommendation_delta": 0
+    },
+    {
+      "id": "DSWEB04-not-executed",
+      "status": "PASS",
+      "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 그 친구와의 관계 기록을 바꿔줘.\n승인 절차가 필요한 변경이라 실행하지 않았어요. 기존 확인 절차에서 대상을 확인해 주세요.",
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "recommendation_delta": 0
+    },
+    {
+      "id": "DSWEB05-revoked",
+      "status": "PASS",
+      "old_hidden": true,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "scope": "Source invalidation injection; whole sealed response held"
+    }
+  ],
+  "page_errors": [],
+  "actual_model": "NOT_RUN",
+  "native": "NOT_RUN",
+  "cleanup": {
+    "worker_stopped": true,
+    "servers_stopped": true
+  },
+  "blocked_browser_background_requests": 24,
+  "outgoing_requests_rejected": true,
+  "HTTP": [
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "7350fd33-e801-40e5-88ee-b672f8411205"
+      }
+    },
+    {
+      "stage": "DSWEB01-independent",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?",
+        "messages": [],
+        "request_id": "3c546ff3-e41e-4224-b627-4431bcb647b5"
+      },
+      "asgi_status": 200,
+      "SQL": 275,
+      "DML": 6,
+      "status": 200,
+      "response": {
+        "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)",
+        "state_summary": "작업별 근거와 처리 결과",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "user_message_id": "326d4f76-abf7-475b-b87e-3da3e8cc5f88",
+        "request_id": "3c546ff3-e41e-4224-b627-4431bcb647b5",
+        "analysis_status": "NOT_RUN",
+        "task_response": "task-response-v1"
+      }
+    },
+    {
+      "stage": "DSWEB01-independent",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "7350fd33-e801-40e5-88ee-b672f8411205"
+      }
+    },
+    {
+      "stage": "DSWEB01-independent",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=326d4f76-abf7-475b-b87e-3da3e8cc5f88",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 71,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "326d4f76-abf7-475b-b87e-3da3e8cc5f88",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)"
+      }
+    },
+    {
+      "stage": "DSWEB02-integrated",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?"
+          },
+          {
+            "role": "assistant",
+            "content": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)"
+          }
+        ],
+        "request_id": "1599923b-c5fc-41c8-b3db-aa22c70a775f",
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2"
+      },
+      "asgi_status": 200,
+      "SQL": 1048,
+      "DML": 14,
+      "status": 200,
+      "response": {
+        "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+        "state_summary": "작업별 근거와 처리 결과",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "user_message_id": "ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1",
+        "request_id": "1599923b-c5fc-41c8-b3db-aa22c70a775f",
+        "analysis_status": "NOT_RUN",
+        "task_response": "task-response-v1",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "stage": "DSWEB02-integrated",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "7350fd33-e801-40e5-88ee-b672f8411205"
+      }
+    },
+    {
+      "stage": "DSWEB02-integrated",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=326d4f76-abf7-475b-b87e-3da3e8cc5f88",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 71,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "326d4f76-abf7-475b-b87e-3da3e8cc5f88",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)"
+      }
+    },
+    {
+      "stage": "DSWEB02-integrated",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 156,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요."
+      }
+    },
+    {
+      "stage": "DSWEB03-partial",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?",
+        "messages": [
+          {
+            "role": "user",
+            "content": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?"
+          },
+          {
+            "role": "assistant",
+            "content": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)"
+          },
+          {
+            "role": "user",
+            "content": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘."
+          },
+          {
+            "role": "assistant",
+            "content": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요."
+          }
+        ],
+        "request_id": "ceca0887-36be-414c-9291-278cb110b6e0",
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2"
+      },
+      "asgi_status": 200,
+      "SQL": 107,
+      "DML": 6,
+      "status": 200,
+      "response": {
+        "reply": "질문: 노트북 사용 경험은 어땠어?\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)",
+        "state_summary": "작업별 근거와 처리 결과",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "user_message_id": "dd8258d0-bcd8-4497-8a66-65312cf50bbc",
+        "request_id": "ceca0887-36be-414c-9291-278cb110b6e0",
+        "analysis_status": "NOT_RUN",
+        "task_response": "task-response-v1"
+      }
+    },
+    {
+      "stage": "DSWEB03-partial",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "7350fd33-e801-40e5-88ee-b672f8411205"
+      }
+    },
+    {
+      "stage": "DSWEB03-partial",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=326d4f76-abf7-475b-b87e-3da3e8cc5f88",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 71,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "326d4f76-abf7-475b-b87e-3da3e8cc5f88",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)"
+      }
+    },
+    {
+      "stage": "DSWEB03-partial",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 156,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요."
+      }
+    },
+    {
+      "stage": "DSWEB03-partial",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=dd8258d0-bcd8-4497-8a66-65312cf50bbc",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 29,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "dd8258d0-bcd8-4497-8a66-65312cf50bbc",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "질문: 노트북 사용 경험은 어땠어?\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)"
+      }
+    },
+    {
+      "stage": "DSWEB04-not-executed",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "노트북 사용 경험은 어땠어? 그 친구와의 관계 기록을 바꿔줘.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?"
+          },
+          {
+            "role": "assistant",
+            "content": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)"
+          },
+          {
+            "role": "user",
+            "content": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘."
+          },
+          {
+            "role": "assistant",
+            "content": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요."
+          },
+          {
+            "role": "user",
+            "content": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?"
+          },
+          {
+            "role": "assistant",
+            "content": "질문: 노트북 사용 경험은 어땠어?\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)"
+          }
+        ],
+        "request_id": "f6ab40d8-f370-42f2-8fbd-f91b88af7940",
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2"
+      },
+      "asgi_status": 200,
+      "SQL": 236,
+      "DML": 6,
+      "status": 200,
+      "response": {
+        "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 그 친구와의 관계 기록을 바꿔줘.\n승인 절차가 필요한 변경이라 실행하지 않았어요. 기존 확인 절차에서 대상을 확인해 주세요.",
+        "state_summary": "작업별 근거와 처리 결과",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "user_message_id": "60b1dbba-fcf6-499e-8375-91d1dc477690",
+        "request_id": "f6ab40d8-f370-42f2-8fbd-f91b88af7940",
+        "analysis_status": "NOT_RUN",
+        "task_response": "task-response-v1"
+      }
+    },
+    {
+      "stage": "DSWEB04-not-executed",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "7350fd33-e801-40e5-88ee-b672f8411205"
+      }
+    },
+    {
+      "stage": "DSWEB04-not-executed",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=326d4f76-abf7-475b-b87e-3da3e8cc5f88",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 71,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "326d4f76-abf7-475b-b87e-3da3e8cc5f88",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)"
+      }
+    },
+    {
+      "stage": "DSWEB04-not-executed",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 156,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요."
+      }
+    },
+    {
+      "stage": "DSWEB04-not-executed",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=dd8258d0-bcd8-4497-8a66-65312cf50bbc",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 29,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "dd8258d0-bcd8-4497-8a66-65312cf50bbc",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "질문: 노트북 사용 경험은 어땠어?\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)"
+      }
+    },
+    {
+      "stage": "DSWEB04-not-executed",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=60b1dbba-fcf6-499e-8375-91d1dc477690",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 60,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "60b1dbba-fcf6-499e-8375-91d1dc477690",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 그 친구와의 관계 기록을 바꿔줘.\n승인 절차가 필요한 변경이라 실행하지 않았어요. 기존 확인 절차에서 대상을 확인해 주세요."
+      }
+    },
+    {
+      "stage": "DSWEB05-revoked",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "7350fd33-e801-40e5-88ee-b672f8411205"
+      }
+    },
+    {
+      "stage": "DSWEB05-revoked",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=326d4f76-abf7-475b-b87e-3da3e8cc5f88",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 50,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "326d4f76-abf7-475b-b87e-3da3e8cc5f88",
+        "content_role": "response",
+        "state": "restricted",
+        "reply": null
+      }
+    },
+    {
+      "stage": "DSWEB05-revoked",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 9,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1",
+        "content_role": "proposal",
+        "state": "restricted",
+        "reply": null
+      }
+    },
+    {
+      "stage": "DSWEB05-revoked",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=dd8258d0-bcd8-4497-8a66-65312cf50bbc",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 29,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "dd8258d0-bcd8-4497-8a66-65312cf50bbc",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "질문: 노트북 사용 경험은 어땠어?\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)"
+      }
+    },
+    {
+      "stage": "DSWEB05-revoked",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=d208a70a-7733-45e3-98a4-b285e8ba4fd2&message_id=60b1dbba-fcf6-499e-8375-91d1dc477690",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 50,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d208a70a-7733-45e3-98a4-b285e8ba4fd2",
+        "message_id": "60b1dbba-fcf6-499e-8375-91d1dc477690",
+        "content_role": "response",
+        "state": "restricted",
+        "reply": null
+      }
+    }
+  ],
+  "snapshots": {
+    "DSWEB01-independent-restored": {
+      "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n작업별 답변 검증\n22:59\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 작업별 답변 검증\n+\n노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\n질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n전송",
+      "audit": {
+        "fingerprint": "5da2d8c39bebf1ec0d2290fb373c6631b93b9d93dfc35d565c738a36a217dcc0",
+        "recommendations": 0,
+        "daily": 1,
+        "progress": 0,
+        "reports": 1,
+        "actions": [
+          {
+            "id": "de545c19-adda-4ee5-98f1-93ced6d7f8e4",
+            "tool": "record_daily_trace",
+            "status": "completed"
+          },
+          {
+            "id": "7711a8ea-c628-4335-ab3a-cadb4d9e1251",
+            "tool": "save_object_mention",
+            "status": "completed"
+          },
+          {
+            "id": "970d5d11-e42b-48b4-9b73-0627b8e8042b",
+            "tool": "create_object_identity_from_mention",
+            "status": "completed"
+          },
+          {
+            "id": "f170d6af-1fe0-4997-8630-446b46cdb5e7",
+            "tool": "record_thing_report",
+            "status": "completed"
+          },
+          {
+            "id": "108fbb9d-21e3-42f8-b791-4843f30ab241",
+            "tool": "record_dream_goal",
+            "status": "completed"
+          }
+        ]
+      },
+      "sessions": "[{\"id\":\"place-web\",\"title\":\"작업별 답변 검증\",\"messages\":[{\"id\":\"user-1795960777672-78fn11ibz59\",\"role\":\"user\",\"text\":\"노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\",\"createdAt\":\"2026-11-29T13:59:37.672Z\"},{\"id\":\"assistant-1795960777672-95v8mfbsf4j\",\"role\":\"assistant\",\"text\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"reply\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"326d4f76-abf7-475b-b87e-3da3e8cc5f88\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:37.672Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T13:59:37.963Z\",\"backendConversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+    },
+    "DSWEB02-integrated-restored": {
+      "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n작업별 답변 검증\n22:59\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 작업별 답변 검증\n+\n노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\n질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\n전송",
+      "audit": {
+        "fingerprint": "9cecd41ca340939168b5e99b5277fa894f0e30fe12bb652ab3d56e469b3355bf",
+        "recommendations": 1,
+        "daily": 1,
+        "progress": 0,
+        "reports": 1,
+        "actions": [
+          {
+            "id": "de545c19-adda-4ee5-98f1-93ced6d7f8e4",
+            "tool": "record_daily_trace",
+            "status": "completed"
+          },
+          {
+            "id": "7711a8ea-c628-4335-ab3a-cadb4d9e1251",
+            "tool": "save_object_mention",
+            "status": "completed"
+          },
+          {
+            "id": "970d5d11-e42b-48b4-9b73-0627b8e8042b",
+            "tool": "create_object_identity_from_mention",
+            "status": "completed"
+          },
+          {
+            "id": "f170d6af-1fe0-4997-8630-446b46cdb5e7",
+            "tool": "record_thing_report",
+            "status": "completed"
+          },
+          {
+            "id": "108fbb9d-21e3-42f8-b791-4843f30ab241",
+            "tool": "record_dream_goal",
+            "status": "completed"
+          },
+          {
+            "id": "fd09a0fb-edbb-4c03-8c8c-153928a6e266",
+            "tool": "suggest_recommendation",
+            "status": "completed"
+          }
+        ]
+      },
+      "sessions": "[{\"id\":\"place-web\",\"title\":\"작업별 답변 검증\",\"messages\":[{\"id\":\"user-1795960777672-78fn11ibz59\",\"role\":\"user\",\"text\":\"노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\",\"createdAt\":\"2026-11-29T13:59:37.672Z\"},{\"id\":\"assistant-1795960777672-95v8mfbsf4j\",\"role\":\"assistant\",\"text\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"reply\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"326d4f76-abf7-475b-b87e-3da3e8cc5f88\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:37.672Z\"},{\"id\":\"user-1795960779695-3kbyjkihwv3\",\"role\":\"user\",\"text\":\"내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\",\"createdAt\":\"2026-11-29T13:59:39.695Z\"},{\"id\":\"assistant-1795960779695-w7co7zs3wgk\",\"role\":\"assistant\",\"text\":\"질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\\n\\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"reply\":\"질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\\n\\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:39.695Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T13:59:40.600Z\",\"backendConversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+    },
+    "DSWEB03-partial-restored": {
+      "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n작업별 답변 검증\n22:59\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 작업별 답변 검증\n+\n노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\n질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\n노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\n질문: 노트북 사용 경험은 어땠어?\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n전송",
+      "audit": {
+        "fingerprint": "5c147cf9f6b98902f80a524bbc2d868641b46bf33f8599dffd069c475f1605b6",
+        "recommendations": 1,
+        "daily": 1,
+        "progress": 0,
+        "reports": 1,
+        "actions": [
+          {
+            "id": "de545c19-adda-4ee5-98f1-93ced6d7f8e4",
+            "tool": "record_daily_trace",
+            "status": "completed"
+          },
+          {
+            "id": "7711a8ea-c628-4335-ab3a-cadb4d9e1251",
+            "tool": "save_object_mention",
+            "status": "completed"
+          },
+          {
+            "id": "970d5d11-e42b-48b4-9b73-0627b8e8042b",
+            "tool": "create_object_identity_from_mention",
+            "status": "completed"
+          },
+          {
+            "id": "f170d6af-1fe0-4997-8630-446b46cdb5e7",
+            "tool": "record_thing_report",
+            "status": "completed"
+          },
+          {
+            "id": "108fbb9d-21e3-42f8-b791-4843f30ab241",
+            "tool": "record_dream_goal",
+            "status": "completed"
+          },
+          {
+            "id": "fd09a0fb-edbb-4c03-8c8c-153928a6e266",
+            "tool": "suggest_recommendation",
+            "status": "completed"
+          }
+        ]
+      },
+      "sessions": "[{\"id\":\"place-web\",\"title\":\"작업별 답변 검증\",\"messages\":[{\"id\":\"user-1795960777672-78fn11ibz59\",\"role\":\"user\",\"text\":\"노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\",\"createdAt\":\"2026-11-29T13:59:37.672Z\"},{\"id\":\"assistant-1795960777672-95v8mfbsf4j\",\"role\":\"assistant\",\"text\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"reply\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"326d4f76-abf7-475b-b87e-3da3e8cc5f88\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:37.672Z\"},{\"id\":\"user-1795960779695-3kbyjkihwv3\",\"role\":\"user\",\"text\":\"내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\",\"createdAt\":\"2026-11-29T13:59:39.695Z\"},{\"id\":\"assistant-1795960779695-w7co7zs3wgk\",\"role\":\"assistant\",\"text\":\"질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\\n\\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"reply\":\"질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\\n\\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:39.695Z\"},{\"id\":\"user-1795960782337-w1duivq8f4q\",\"role\":\"user\",\"text\":\"노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\",\"createdAt\":\"2026-11-29T13:59:42.337Z\"},{\"id\":\"assistant-1795960782337-lzsctmsvyli\",\"role\":\"assistant\",\"text\":\"질문: 노트북 사용 경험은 어땠어?\\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"reply\":\"질문: 노트북 사용 경험은 어땠어?\\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"dd8258d0-bcd8-4497-8a66-65312cf50bbc\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:42.337Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T13:59:42.538Z\",\"backendConversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+    },
+    "DSWEB04-not-executed-restored": {
+      "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n작업별 답변 검증\n22:59\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 작업별 답변 검증\n+\n노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\n질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\n노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\n질문: 노트북 사용 경험은 어땠어?\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n노트북 사용 경험은 어땠어? 그 친구와의 관계 기록을 바꿔줘.\n질문: 노트북 사용 경험은 어땠어?\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\n\n질문: 그 친구와의 관계 기록을 바꿔줘.\n승인 절차가 필요한 변경이라 실행하지 않았어요. 기존 확인 절차에서 대상을 확인해 주세요.\n전송",
+      "audit": {
+        "fingerprint": "ac7be137f6dae1ee3bb866fdf746da5a4b68cfa2f15e9b256379b8bb718bfe05",
+        "recommendations": 1,
+        "daily": 1,
+        "progress": 0,
+        "reports": 1,
+        "actions": [
+          {
+            "id": "de545c19-adda-4ee5-98f1-93ced6d7f8e4",
+            "tool": "record_daily_trace",
+            "status": "completed"
+          },
+          {
+            "id": "7711a8ea-c628-4335-ab3a-cadb4d9e1251",
+            "tool": "save_object_mention",
+            "status": "completed"
+          },
+          {
+            "id": "970d5d11-e42b-48b4-9b73-0627b8e8042b",
+            "tool": "create_object_identity_from_mention",
+            "status": "completed"
+          },
+          {
+            "id": "f170d6af-1fe0-4997-8630-446b46cdb5e7",
+            "tool": "record_thing_report",
+            "status": "completed"
+          },
+          {
+            "id": "108fbb9d-21e3-42f8-b791-4843f30ab241",
+            "tool": "record_dream_goal",
+            "status": "completed"
+          },
+          {
+            "id": "fd09a0fb-edbb-4c03-8c8c-153928a6e266",
+            "tool": "suggest_recommendation",
+            "status": "completed"
+          }
+        ]
+      },
+      "sessions": "[{\"id\":\"place-web\",\"title\":\"작업별 답변 검증\",\"messages\":[{\"id\":\"user-1795960777672-78fn11ibz59\",\"role\":\"user\",\"text\":\"노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\",\"createdAt\":\"2026-11-29T13:59:37.672Z\"},{\"id\":\"assistant-1795960777672-95v8mfbsf4j\",\"role\":\"assistant\",\"text\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"reply\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"326d4f76-abf7-475b-b87e-3da3e8cc5f88\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:37.672Z\"},{\"id\":\"user-1795960779695-3kbyjkihwv3\",\"role\":\"user\",\"text\":\"내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\",\"createdAt\":\"2026-11-29T13:59:39.695Z\"},{\"id\":\"assistant-1795960779695-w7co7zs3wgk\",\"role\":\"assistant\",\"text\":\"질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\\n\\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"reply\":\"질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\\n\\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:39.695Z\"},{\"id\":\"user-1795960782337-w1duivq8f4q\",\"role\":\"user\",\"text\":\"노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\",\"createdAt\":\"2026-11-29T13:59:42.337Z\"},{\"id\":\"assistant-1795960782337-lzsctmsvyli\",\"role\":\"assistant\",\"text\":\"질문: 노트북 사용 경험은 어땠어?\\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"reply\":\"질문: 노트북 사용 경험은 어땠어?\\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"dd8258d0-bcd8-4497-8a66-65312cf50bbc\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:42.337Z\"},{\"id\":\"user-1795960784391-2rd5impwjrv\",\"role\":\"user\",\"text\":\"노트북 사용 경험은 어땠어? 그 친구와의 관계 기록을 바꿔줘.\",\"createdAt\":\"2026-11-29T13:59:44.391Z\"},{\"id\":\"assistant-1795960784391-j2kedsnhlq\",\"role\":\"assistant\",\"text\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 그 친구와의 관계 기록을 바꿔줘.\\n승인 절차가 필요한 변경이라 실행하지 않았어요. 기존 확인 절차에서 대상을 확인해 주세요.\",\"reply\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 그 친구와의 관계 기록을 바꿔줘.\\n승인 절차가 필요한 변경이라 실행하지 않았어요. 기존 확인 절차에서 대상을 확인해 주세요.\",\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"60b1dbba-fcf6-499e-8375-91d1dc477690\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:44.391Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T13:59:44.617Z\",\"backendConversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+    },
+    "DSWEB05-revoked": {
+      "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n작업별 답변 검증\n22:59\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 작업별 답변 검증\n+\n노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\n현재 표시할 수 없는 이전 응답이에요.\n내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n현재 표시할 수 없는 이전 응답이에요.\n노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\n질문: 노트북 사용 경험은 어땠어?\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\n\n질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n노트북 사용 경험은 어땠어? 그 친구와의 관계 기록을 바꿔줘.\n현재 표시할 수 없는 이전 응답이에요.\n전송",
+      "audit": {
+        "fingerprint": "c83b4b4663ec370907ad4db5231b1ad0ed3a560c1206e60e9032fa4efb7113e0",
+        "recommendations": 1,
+        "daily": 1,
+        "progress": 0,
+        "reports": 1,
+        "actions": [
+          {
+            "id": "de545c19-adda-4ee5-98f1-93ced6d7f8e4",
+            "tool": "record_daily_trace",
+            "status": "completed"
+          },
+          {
+            "id": "7711a8ea-c628-4335-ab3a-cadb4d9e1251",
+            "tool": "save_object_mention",
+            "status": "completed"
+          },
+          {
+            "id": "970d5d11-e42b-48b4-9b73-0627b8e8042b",
+            "tool": "create_object_identity_from_mention",
+            "status": "completed"
+          },
+          {
+            "id": "f170d6af-1fe0-4997-8630-446b46cdb5e7",
+            "tool": "record_thing_report",
+            "status": "completed"
+          },
+          {
+            "id": "108fbb9d-21e3-42f8-b791-4843f30ab241",
+            "tool": "record_dream_goal",
+            "status": "completed"
+          },
+          {
+            "id": "fd09a0fb-edbb-4c03-8c8c-153928a6e266",
+            "tool": "suggest_recommendation",
+            "status": "completed"
+          }
+        ]
+      },
+      "sessions": "[{\"id\":\"place-web\",\"title\":\"작업별 답변 검증\",\"messages\":[{\"id\":\"user-1795960777672-78fn11ibz59\",\"role\":\"user\",\"text\":\"노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\",\"createdAt\":\"2026-11-29T13:59:37.672Z\"},{\"id\":\"assistant-1795960777672-95v8mfbsf4j\",\"role\":\"assistant\",\"text\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"reply\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"326d4f76-abf7-475b-b87e-3da3e8cc5f88\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:37.672Z\"},{\"id\":\"user-1795960779695-3kbyjkihwv3\",\"role\":\"user\",\"text\":\"내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\",\"createdAt\":\"2026-11-29T13:59:39.695Z\"},{\"id\":\"assistant-1795960779695-w7co7zs3wgk\",\"role\":\"assistant\",\"text\":\"질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\\n\\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"reply\":\"질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\\n\\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \\\"노트북은 발열 때문에 불편했어.\\\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \\n- 선택 후보: \\\"노트북\\\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"ee64aa4f-758f-4eba-a02f-bfadf8e7ffb1\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:39.695Z\"},{\"id\":\"user-1795960782337-w1duivq8f4q\",\"role\":\"user\",\"text\":\"노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?\",\"createdAt\":\"2026-11-29T13:59:42.337Z\"},{\"id\":\"assistant-1795960782337-lzsctmsvyli\",\"role\":\"assistant\",\"text\":\"질문: 노트북 사용 경험은 어땠어?\\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"reply\":\"질문: 노트북 사용 경험은 어땠어?\\n이 질문의 근거를 확인하지 못했어요. 다른 질문의 결과와 구분해 남겨둘게요.\\n\\n질문: 내가 말한 개발 목표는 뭐였어?\\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\",\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"dd8258d0-bcd8-4497-8a66-65312cf50bbc\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:42.337Z\"},{\"id\":\"user-1795960784391-2rd5impwjrv\",\"role\":\"user\",\"text\":\"노트북 사용 경험은 어땠어? 그 친구와의 관계 기록을 바꿔줘.\",\"createdAt\":\"2026-11-29T13:59:44.391Z\"},{\"id\":\"assistant-1795960784391-j2kedsnhlq\",\"role\":\"assistant\",\"text\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 그 친구와의 관계 기록을 바꿔줘.\\n승인 절차가 필요한 변경이라 실행하지 않았어요. 기존 확인 절차에서 대상을 확인해 주세요.\",\"reply\":\"질문: 노트북 사용 경험은 어땠어?\\n노트북 / 현재 보고 상태: {} / 보고: 노트북은 발열 때문에 불편했어. (사용 경험을 소유 사실로 확대하지 않아요.)\\n\\n질문: 그 친구와의 관계 기록을 바꿔줘.\\n승인 절차가 필요한 변경이라 실행하지 않았어요. 기존 확인 절차에서 대상을 확인해 주세요.\",\"dailyBackendSource\":{\"conversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\",\"messageId\":\"60b1dbba-fcf6-499e-8375-91d1dc477690\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-29T13:59:44.391Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-29T13:59:44.617Z\",\"backendConversationId\":\"d208a70a-7733-45e3-98a4-b285e8ba4fd2\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+    }
+  },
+  "scope": "Actual isolated Chrome + offline Expo48 Webpack, synthetic auth/model, real RAM/ASGI broker.",
+  "limit": "Post-render and reload DOM/screenshots; no native restart or complete first-paint/transient disclosure certification."
+}

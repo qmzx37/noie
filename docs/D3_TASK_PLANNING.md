@@ -131,3 +131,7 @@ PostgreSQL concurrency HOLD, Safe Mode adoption HOLD, Behavior HOLD and Release
 BLOCKED. Keep D-3 -> D common -> independent H12 -> A-D integration -> iPhone ->
 approved operations. No full Agent redevelopment or A-common stage was added.
 No production access, migration, download, paid model call, push, merge or deploy.
+
+Follow-up: [source-bound task answers and joint synthesis](D3_TASK_SYNTHESIS.md)
+records the separately verified v2 extension. The original v1 results and limits
+above remain preserved as the evidence for their named product commit.

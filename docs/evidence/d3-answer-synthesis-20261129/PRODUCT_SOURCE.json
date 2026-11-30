@@ -1,0 +1,104 @@
+{
+  "base": "191b7ae02c879997bcb1d6a28813e9f35d174f0a",
+  "branch": "dev/noie-d3-resumed-20261129",
+  "files": [
+    {
+      "path": "backend/agent/chat_recommendation_binding.py",
+      "sha256": "6bcb6991b7cc7d1868920190e91aaeda835648d5f2be837cec67fee917e4d41f",
+      "git_blob": "7b6d7474d61ddf32cf22ebde3210052a74da3f96"
+    },
+    {
+      "path": "backend/agent/joint_judgment.py",
+      "sha256": "d6be215615b949a73885c063ee927d2b3d87cb7ad38dd122b58e0a4aed8f6239",
+      "git_blob": "a6ffec954da4f7a1be565286a8d46edfeed535b8"
+    },
+    {
+      "path": "backend/agent/lv4/goal_context.py",
+      "sha256": "2436833ee0aa09c75a78f5fce2498a7a7d45c78ce371806ff9d63ca5f8446b51",
+      "git_blob": "1fcfb79736c4e3baa16c8d3e0f21e7d9517056e0"
+    },
+    {
+      "path": "backend/agent/orchestrator.py",
+      "sha256": "e0df749c99bb716f21f75d0171f6114ba083468fd422b2d8dbcdaa1e26dd030e",
+      "git_blob": "3bd021ef06ba121a62da52e777b34627abb8dd36"
+    },
+    {
+      "path": "backend/agent/recommendation_service.py",
+      "sha256": "5032a0ef105e857fb2e9d98c1cec51956a9a3cc0adb450ba95a9f1a1042d2317",
+      "git_blob": "5197e298855a578f89e83f254fc7bb8973b042f5"
+    },
+    {
+      "path": "backend/agent/task_plan.py",
+      "sha256": "7ac420cb3f9277cb1b3a0f919f3d5a391f4b66ceb90eccd4b56df4895046a6ed",
+      "git_blob": "facdb58424464189e435216c3c8e5214ee13cc55"
+    },
+    {
+      "path": "backend/agent/task_response.py",
+      "sha256": "fdea5a313eb752f0540493eb957181b6c4e18b5c0e50f5e7394e507113cf8ea5",
+      "git_blob": "6638ee41f4cb057e1b35439e7d5bc0cde632ea54"
+    },
+    {
+      "path": "backend/agent/task_response_binding.py",
+      "sha256": "caf253d1febc704f73b006784b682ea64548881a699a928399036d2c49aae031",
+      "git_blob": "a1be105283b11581cca1911d9aefe97fda3c4839"
+    },
+    {
+      "path": "backend/chat_persistence_service.py",
+      "sha256": "2be7d5de80dd80f352c64d168f774ec801bb18f5b7c955747e7da484df4e9dc2",
+      "git_blob": "0a0e4722aace9ffe983c805dd955166377a7bfef"
+    },
+    {
+      "path": "backend/chat_recovery_service.py",
+      "sha256": "9099193bd726befc8d1ee57dd947f8791ea231a6f1baf23e22746a1b0dc216e4",
+      "git_blob": "1ef3bd14c0693ed88caed9bc1a606da6f6f7eef7"
+    },
+    {
+      "path": "backend/lv4_production_service.py",
+      "sha256": "9fa4d7b4ecf4fd4a70e4182418917ec44436e329fec1763fdc7d0a12dfa9a9f5",
+      "git_blob": "877171120d9605e3e3a6f214ce120fd0a7179d9c"
+    },
+    {
+      "path": "backend/main.py",
+      "sha256": "2abaf7cd9c01de7e640ec37ddbefcffec428ae6cfe929b518a13f36481ac9fe3",
+      "git_blob": "17cb21940bfb0dae3a6c9e5ee6179624f728751d"
+    },
+    {
+      "path": "backend/memory_use_policy_service.py",
+      "sha256": "e3cf2e0df75be2a78447eec3f61778833405d6700b13c5e779e12ee945f13c7d",
+      "git_blob": "9c70b9a2386ff36447a10e9ec56c0553316effe0"
+    },
+    {
+      "path": "backend/schemas.py",
+      "sha256": "e2cbd32d608b05316bfc7bd9c8c8b4cafdbcd680bda87209d21cad705645041a",
+      "git_blob": "be15c1217433a148fc87ac954ee2f71eef117a03"
+    },
+    {
+      "path": "backend/evals/d3_synthesis_tests.py",
+      "sha256": "fc7b51fee23e242619328bee82d91bc69b2cb2737f6de73c8c417317acfbdc02",
+      "git_blob": "b1755119c095cb4c060418940f7424fcad1a0548"
+    },
+    {
+      "path": "mobile/App.tsx",
+      "sha256": "ca504e9648464386f4724200e03023d7a2169464fbeb5bb154168452aa722e51",
+      "git_blob": "64ca18017c1189829f5c2df1cc9247ed3ddb5f75"
+    },
+    {
+      "path": "mobile/src/noie/types.ts",
+      "sha256": "3037b0fdea8c23d83611514d0699e7d4746466cbadb6cd57b5fca93055d490ec",
+      "git_blob": "a97929a5d369df1ea65eaf7ef7cd3a6aaed3b776"
+    },
+    {
+      "path": "mobile/tests/objectDialogueChecks.cjs",
+      "sha256": "467bd65cb548c45e7ae978bc103173a6617ca055d38ce05791416d9237e7da33",
+      "git_blob": "bd7d57aef7865c922c854d2d5c38a1aa0dbaf3f4"
+    },
+    {
+      "path": "mobile/tests/taskResponseChecks.cjs",
+      "sha256": "4f2b9a776c4204e511068f72e35ed4eff944decbd4facccabc44d394d8a06dbf",
+      "git_blob": "1286f441dc3fb652fc0ac0e4a154d38d97b9a7f4"
+    }
+  ],
+  "product_commit": "7e110ab44805bbd00001f73211eb5c9bdd130862",
+  "verified_commit_blobs_match": true,
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129"
+}

@@ -1,0 +1,174 @@
+{
+  "product_commit": "7e110ab44805bbd00001f73211eb5c9bdd130862",
+  "scope": "Controlled-model RAM/ASGI; not autonomous real-model reasoning",
+  "same_execution": [
+    {
+      "id": "DS01",
+      "status": "PASS",
+      "assertion": "Separate factual Object and declared Goal answers; exact original question labels, no Recommendation/domain writes.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS02",
+      "status": "PASS",
+      "assertion": "A single scoped joint judgment actually uses Goal and Object in its final reason and saves one existing Recommendation.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS03",
+      "status": "PASS",
+      "assertion": "Injected Object read failure preserves independently verified Goal answer.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS04",
+      "status": "PASS",
+      "assertion": "Failed Object predecessor blocks its dependent Goal task.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS05",
+      "status": "PASS",
+      "assertion": "Valid answer plus explicit approval-required/not-executed change status; no pending approval token is issued by this plan.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS06",
+      "status": "PASS",
+      "assertion": "Independent factual reads invoke no State/Critic/Arbitrator or Recommendation generator; overlaps DS01.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS07",
+      "status": "PASS",
+      "assertion": "Omitting the required Goal from the joint choice holds that judgment; independent Goal answer remains.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS08",
+      "status": "PASS",
+      "assertion": "Same question after an actual supported Object repair report changes check_use to continue_use, retaining past evaluation.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS09",
+      "status": "PASS",
+      "assertion": "Verified Object context Identity is consumed by existing read_thing; a fresh source projection seals the detail.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS10",
+      "status": "PASS",
+      "assertion": "Unknown Tool and extra model Identity argument rejected at routing model boundary; no execution.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS11",
+      "status": "PASS",
+      "assertion": "One failed structured choice followed by one valid repair, no third generation.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS12",
+      "status": "PASS",
+      "assertion": "Source content invalidation before seal removes Object answer but preserves independent Goal answer.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS13",
+      "status": "PASS",
+      "assertion": "After source invalidation, replay409 and display restricted; whole old response held, not partially reused.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS14",
+      "status": "PASS",
+      "assertion": "Same sealed request yields exact same response, zero new generation and identical DB fingerprint.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS15",
+      "status": "PASS",
+      "assertion": "Unchanged AR15 actual Gateway/confirm/execute: approval for one Schedule target cannot approve another.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS16",
+      "status": "PASS",
+      "assertion": "Real routing Structured Output adapter with synthetic local client returns v2; actual /chat consumes it.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS17",
+      "status": "PASS",
+      "assertion": "Exception after actual completion commit; same-request replay uses persisted read response without generation or writes.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS18",
+      "status": "PASS",
+      "assertion": "Deterministic independent-read scope rejects other owner and prohibits private model transmission; unit boundary only.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS19",
+      "status": "PASS",
+      "assertion": "Explicit Body Record completes before result composition; independent Object answer preserved.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS20",
+      "status": "PASS",
+      "assertion": "Record Executor failure attempts once; no background retry or false completed record; Object answer survives.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS21",
+      "status": "PASS",
+      "assertion": "Removing assistant task material/marker cannot replay as an ordinary response.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS22",
+      "status": "PASS",
+      "assertion": "Repeated invalid repair stops after two Recommendation callbacks and preserves independent Goal answer.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS23",
+      "status": "PASS",
+      "assertion": "Actual Memory policy restriction before seal excludes its Object source while independent Goal survives.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS24",
+      "status": "PASS",
+      "assertion": "Controlled Recommendation boundary exception holds judgment without losing independent Goal answer.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS25",
+      "status": "PASS",
+      "assertion": "Actual assistant rollback after Recommendation commit -> explicit Recovery -> same Recommendation/Action -> exact replay; source/assistant stamps preserved.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    },
+    {
+      "id": "DS26",
+      "status": "PASS",
+      "assertion": "Explicit Body Record -> source-owned judgment uses recorded burden; one Body event and one Recommendation.",
+      "assertion_source": "backend/evals/d3_synthesis_tests.py@7e110ab44805bbd00001f73211eb5c9bdd130862"
+    }
+  ],
+  "cost_only": [
+    "DSPAIRED"
+  ],
+  "overlap": "DS01/06 deliberately overlap; do not sum into all-product unique PASS.",
+  "limitations": [
+    "One existing final joint-judgment output; no arbitrary independent multiple Recommendation receipts.",
+    "Direct deterministic read domains: Object, declared Goal, Schedule and bounded selected Memory; other read domains fail safely.",
+    "New v2 judgment supports existing source-owned joint contract only; unsupported expression profiles are held.",
+    "Existing specialized Place/Object/Schedule dialogue still precedes generic planning; not every arbitrary mixed utterance reaches v2.",
+    "Change tasks show approval-required status only; existing domain approval flows own actual approvals.",
+    "Only existing Object context -> read_thing chaining, not a universal registered-Tool execution framework."
+  ]
+}

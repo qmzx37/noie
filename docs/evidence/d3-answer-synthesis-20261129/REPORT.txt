@@ -1,0 +1,110 @@
+NOIE D-3: source-bound answers, joint judgment and bounded existing read chaining
+Started 2026-11-29; final packaging 2026-11-30 KST
+
+BASE / PRODUCT
+Start HEAD: 191b7ae02c879997bcb1d6a28813e9f35d174f0a (initially clean).
+Inherited product: 0734400e5ea47a00254cd270011ab2b39631451e, ancestor confirmed.
+New product: 7e110ab44805bbd00001f73211eb5c9bdd130862.
+Branch: dev/noie-d3-resumed-20261129.
+Worktree: C:\Users\qmzx3\noie-worktrees\d3-resumed-20261129.
+Artifacts: C:\Users\qmzx3\AppData\Local\Temp\noie-d3-answer-synthesis-20261129-1.
+Comparison worktree: Temp\noie-d3-answer-synthesis-baseline-20261129-1 at 191b7ae.
+19 committed product/test blobs match the verified source. No other branch merged.
+This report belongs to the separate handoff commit; see Git for its exact SHA.
+
+CAUSES / CHANGES
+The old one-judgment response path did not answer independent factual subquestions.
+Request-local v2 reuses existing span/DAG validation and action orders, adds answer
+visibility and one server-bound Object detail read chain. No new Agent/table/API
+executor, arbitrary Tool args, guessed Identity or new approval model was created.
+task_response creates deterministic source-owned factual sections and distinct
+failure/blocked/empty/held/approval-required statuses. Each original question,
+source, revision/hash, owner, result and exact final text is sealed together.
+One scoped existing joint judgment uses A roles and the shared reconsideration
+budget; required read results must be used by the selected source-owned choice.
+An independent Goal question is not fed into an unrelated Object judgment.
+Declared Goal reads retain original Message/Action/hash checks and explicitly do
+not claim current lifecycle/progress. Completed Records need exact action proof.
+Unsupported read/profile shapes fail or hold instead of being called completed.
+
+The response serializer initially omitted NOT_RUN; that candidate defect is fixed
+with an explicit display marker, preserving old envelopes. Actual Chrome found
+that analysis-null task replies did not retain the original server Message ID.
+Mobile now retains it through the existing response projection/display lookup.
+No new UI/card/button or storage-origin rewrite was introduced.
+
+New DS25 reproduced Recovery refusal after assistant rollback despite an existing
+Recommendation. Complete deterministic grounding is now explicitly sealed.
+Recovery locks task sources and reuses existing policy, deadlines and committed
+Recommendation/Action. It binds the same source/assistant display stamps. The
+first implementation lost source_stamp=null while assistant_stamp existed because
+sidecar validation refreshed an unflushed source. A transaction-local flush fixes
+that, without partial commit or relaxed checks. The same DS25 Assertion passes.
+
+RESULTS
+Previous product: eight selected original synthesis feature Assertions FAIL.
+Final same execution: DS01-DS26 26 PASS (24 /chat, DS15 actual Gateway approval,
+DS18 scope unit check). DSPAIRED 1 PASS is cost-only, not a new intelligence case.
+DS01/DS06 overlap and are not unique all-product coverage.
+DS25 original Recovery FAIL and intermediate stamp FAIL are preserved separately.
+Direct impact, separate runs: v1 plan 8 PASS, specialized Profile 6 PASS,
+Object joint 4 PASS, Place joint 2 PASS. Later Recovery/normal-cost repeats are
+not summed into unique coverage. Actual model: NOT_RUN throughout.
+Client actual App AST projection 8 PASS and Object API/static 8 PASS; TypeScript,
+Python AST, JS syntax, offline Webpack, diff and committed-source matching PASS.
+The Object static substring check was extended for the extra marker; its existing
+behavioral Assertions remain. No feature Assertion was weakened for PASS.
+Intermediate runner/Fixture errors and original evidence remain in Temp.
+
+ACTUAL CHROME
+Chrome 158.0.8127.38, isolated headless profile, offline Expo48 Webpack from current
+mobile source, synthetic auth/model, localhost real RAM/ASGI broker.
+DSWEB01 independent answers: PASS.
+DSWEB02 integrated Goal/Object judgment: PASS.
+DSWEB03 one failed read, independent answer preserved: PASS.
+DSWEB04 approval-required change not executed: PASS (not an issued approval).
+DSWEB05 invalidated original, whole sealed response hidden: PASS.
+Post-render/reload DOM, screenshots, original sessions JSON and DB checked.
+Automatic reload /chat=0. No extra Recommendation/Record on reload. JSON body,
+timestamp and ordering retained. No false achievement card observed.
+5/5 PASS is Web only, not native restart or a complete transient-render proof.
+Browser background external attempts were rejected by the local proxy; test API
+requests stayed local. Browser worker and all local hosts stopped successfully.
+
+COSTS
+Same serialized normal DB/user/request: SQL1041->1041, DML15->15,
+Recommendation callback1->1, input29860 chars unchanged.
+Same v1 plan DB/user/request: SQL603->603, DML14->14, callback1->1,
+input28651 chars unchanged. Wall time was not frozen: reported remaining time
+22->21 minutes; the 5-minute choice and original Assertions remained PASS.
+New synthesis same snapshot/request/reply: duplicate source read removed within
+the same verification phase, SQL1259->1047, DML14->14, callback1->1,
+input29850 chars unchanged. Stage boundaries and freshness checks retained.
+Routing schema18373->18650 chars. Different operations are not speedup comparisons.
+Replay generation0 and unchanged DB fingerprint; a no-net-change locking UPDATE
+can still count as DML1. No latency, tokenizer or production cost claim.
+Detailed provider, Tool, role, input and per-request observations: COSTS/EVIDENCE.
+
+SCOPE / HANDOFF
+Supported deterministic read domains: Object, declared Goal, Schedule, bounded
+selected Memory. One existing joint judged output/Recommendation per request.
+Limited Tool chain: verified Object context -> existing read_thing, not general
+Tool execution. Other read domains/profile forms safely fail or hold.
+Specialized Place/Object/Schedule dialogue can still precede generic planning;
+not every mixed utterance is supported. Change nodes only report unexecuted
+approval-required status; actual approval belongs to existing domain workflows.
+These are remaining bounded/generalization limits, not completed D-3 intelligence.
+Shared sealed-response partial reuse after revocation remains HOLD. Pre-seal
+independent deterministic answers are isolated; shared private model output and
+parent source grants are not partially reused or weakened.
+The inherited legacy pipeline 34 PASS/1 FAIL is reused, not rerun/fixed. Its raw
+development/rest candidate-ordering discrepancy remains, filter/test unchanged.
+Actual model reasoning, PostgreSQL Migration/independent concurrency, iPhone and
+SELF reuse: NOT_RUN/final integration (concurrency HOLD). No SELF-ready claim.
+Object compatibility HOLD / Safe Mode adoption HOLD / Behavior HOLD /
+shared-response partial-reuse HOLD / PostgreSQL concurrency HOLD /
+Release BLOCKED. D-3 PARTIAL.
+Next: remaining agreed D-3 scope, then D-common efficiency, independent H12,
+A-D integration, iPhone, separately approved operations. No added A-common stage.
+A-C/Place/Object evidence and original FAIL/NOT_RUN are preserved. No production
+DB/API access, Migration, paid model call/download, remote push, merge or deploy.

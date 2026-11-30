@@ -1,0 +1,103 @@
+[
+  {
+    "name": "Python AST and JS syntax",
+    "status": "PASS"
+  },
+  {
+    "name": "git diff --check",
+    "status": "PASS"
+  },
+  {
+    "name": "TypeScript noEmit",
+    "status": "PASS",
+    "source_copy": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\web-tools\\product\\mobile",
+    "runtime_files_match": true
+  },
+  {
+    "status": "PASS",
+    "name": "web",
+    "assetsByChunkName": {
+      "main": [
+        "static/js/bundle.js"
+      ]
+    },
+    "assets": [
+      {
+        "type": "asset",
+        "name": "static/js/bundle.js",
+        "size": 3918874,
+        "emitted": true,
+        "comparedForEmit": false,
+        "cached": false,
+        "info": {
+          "javascriptModule": false,
+          "size": 3918874
+        },
+        "chunkNames": [
+          "main"
+        ],
+        "chunkIdHints": [],
+        "auxiliaryChunkNames": [],
+        "auxiliaryChunkIdHints": []
+      },
+      {
+        "type": "asset",
+        "name": "index.html",
+        "size": 247,
+        "emitted": true,
+        "comparedForEmit": false,
+        "cached": false,
+        "info": {
+          "size": 247
+        },
+        "chunkNames": [],
+        "chunkIdHints": [],
+        "auxiliaryChunkNames": [],
+        "auxiliaryChunkIdHints": []
+      },
+      {
+        "type": "asset",
+        "name": "asset-manifest.json",
+        "size": 141,
+        "emitted": true,
+        "comparedForEmit": false,
+        "cached": false,
+        "info": {
+          "size": 141
+        },
+        "chunkNames": [],
+        "chunkIdHints": [],
+        "auxiliaryChunkNames": [],
+        "auxiliaryChunkIdHints": []
+      }
+    ],
+    "errors": [],
+    "warnings": [
+      {
+        "moduleIdentifier": "C:\\noie\\mobile\\node_modules\\babel-loader\\lib\\index.js??ruleSet[1].rules[1].oneOf[2].use!C:\\noie\\mobile\\node_modules\\source-map-loader\\dist\\cjs.js??ruleSet[1].rules[0].use[0]!C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\web-tools\\product\\mobile\\src\\features\\traces\\DailyTraceSection.tsx",
+        "moduleName": "./src/features/traces/DailyTraceSection.tsx",
+        "loc": "616:24-50",
+        "message": "export 'TRACE_REMINDER_OPTIONS' (imported as 'TRACE_REMINDER_OPTIONS') was not found in '../../constants/appConstants' (possible exports: API_BASE_URL)"
+      },
+      {
+        "moduleIdentifier": "C:\\noie\\mobile\\node_modules\\babel-loader\\lib\\index.js??ruleSet[1].rules[1].oneOf[2].use!C:\\noie\\mobile\\node_modules\\source-map-loader\\dist\\cjs.js??ruleSet[1].rules[0].use[0]!C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\web-tools\\product\\mobile\\src\\features\\traces\\lifeScheduleRoutingLogic.ts",
+        "moduleName": "./src/features/traces/lifeScheduleRoutingLogic.ts",
+        "loc": "428:60-87",
+        "message": "export 'TRACE_REMINDER_OPTIONS' (imported as 'TRACE_REMINDER_OPTIONS') was not found in '../../constants/appConstants' (possible exports: API_BASE_URL)"
+      },
+      {
+        "moduleIdentifier": "C:\\noie\\mobile\\node_modules\\babel-loader\\lib\\index.js??ruleSet[1].rules[1].oneOf[2].use!C:\\noie\\mobile\\node_modules\\source-map-loader\\dist\\cjs.js??ruleSet[1].rules[0].use[0]!C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\web-tools\\product\\mobile\\src\\features\\traces\\traceFeature.ts",
+        "moduleName": "./src/features/traces/traceFeature.ts",
+        "loc": "84:15-42",
+        "message": "export 'TRACE_REMINDER_OPTIONS' (imported as 'TRACE_REMINDER_OPTIONS') was not found in '../../constants/appConstants' (possible exports: API_BASE_URL)"
+      },
+      {
+        "moduleIdentifier": "C:\\noie\\mobile\\node_modules\\babel-loader\\lib\\index.js??ruleSet[1].rules[1].oneOf[2].use!C:\\noie\\mobile\\node_modules\\source-map-loader\\dist\\cjs.js??ruleSet[1].rules[0].use[0]!C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\web-tools\\product\\mobile\\src\\features\\traces\\traceFeature.ts",
+        "moduleName": "./src/features/traces/traceFeature.ts",
+        "loc": "370:15-42",
+        "message": "export 'TRACE_REMINDER_OPTIONS' (imported as 'TRACE_REMINDER_OPTIONS') was not found in '../../constants/appConstants' (possible exports: API_BASE_URL)"
+      }
+    ],
+    "productionAbsent": true
+  }
+]

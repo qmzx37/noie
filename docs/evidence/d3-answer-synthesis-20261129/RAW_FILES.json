@@ -1,0 +1,107 @@
+[
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\accepted\\EVIDENCE.json",
+    "sha256": "578ad70910eef5bf67650eed718b9536127a6aed72e7f26d4276c0fa901016e3",
+    "bytes": 1451433
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\before\\EVIDENCE.json",
+    "sha256": "aa253c182521fb72ea2bc6301a6a93b33d6e4e2a34dfddf62a3b86166a7bf6aa",
+    "bytes": 414716
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\candidate-snapshot\\EVIDENCE.json",
+    "sha256": "e72d1d1b2fd2713b1b2db6cc6d83186075b1d4b65eaa90cf8f27798b41f1f034",
+    "bytes": 65525
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\client-object-impact\\EVIDENCE.json",
+    "sha256": "aa8d3e9247c5a2311be95db7f3995944cf31ea692091cb22a1fb4cd132a682ed",
+    "bytes": 2653
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\client-task\\EVIDENCE.json",
+    "sha256": "93c0b3aeaa94b7faaf5201d279c033ae82a169abab1a9e5b04ff4f3665441b7b",
+    "bytes": 1321
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\extended\\EVIDENCE.json",
+    "sha256": "029ffe1b75c7322eb69897947b947938b30b89cc3586f38602c529561e55544a",
+    "bytes": 480556
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\initial\\EVIDENCE.json",
+    "sha256": "c044f8c11560f0e72c0f30fcd9fb9a20c622b98d62373a0b443387fc0c86b721",
+    "bytes": 529406
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\joint-impact\\EVIDENCE.json",
+    "sha256": "ba12bc55598a74a57245eaf8037f8629a1a504e72892cd185390c96184647aa3",
+    "bytes": 206661
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\normal-cost-final\\EVIDENCE.json",
+    "sha256": "d5ac59f5d71366447be58ae011f7291148057f8f43ac58d652d882a7200403cc",
+    "bytes": 26898
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\place-impact\\EVIDENCE.json",
+    "sha256": "aa1fc9f24e509e654acdc93b56b8d7b278ca711dbb71cc7de490d944213400d4",
+    "bytes": 164988
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\profile-before\\EVIDENCE.json",
+    "sha256": "1fb50a56df62c95b119a1ef7acb823443911a2325252cf2415c3bc143185c06e",
+    "bytes": 26929
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\profile-impact\\EVIDENCE.json",
+    "sha256": "74a85b58a34bca3e4caf98ee941c4c623b6fdfb3ed3f4e8015eba987cbf54e25",
+    "bytes": 298703
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\recovery-before\\EVIDENCE.json",
+    "sha256": "e91f38b34bb29d8ec5bf360700b2e0ec290a060f9f4752bdd59eb1060952fa3f",
+    "bytes": 60435
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\recovery-diagnostic\\EVIDENCE.json",
+    "sha256": "0511a718a0e55c00172debb5330de18944205ec0f54dc6325e044948d4967757",
+    "bytes": 131475
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\recovery-impact-final\\EVIDENCE.json",
+    "sha256": "0bd10232d4c59c1ba852ef726e51636c97136e38f4bc13f5e457f8ff864843f8",
+    "bytes": 65637
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\recovery-stamp-before\\EVIDENCE.json",
+    "sha256": "b210ca597defe4135b29410e6874ebf22e8779f7adcff936731d380ffcf25cf1",
+    "bytes": 62887
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\response-contract\\EVIDENCE.json",
+    "sha256": "1ca2ec773c5f5c162aa7e92ae9985c34dc5998dfee03ffd303819621d6ba4941",
+    "bytes": 201330
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\task-before\\EVIDENCE.json",
+    "sha256": "46a85bb7fedc0d521f23884645388f32a0085f5dbbbdf89cd8126aeaac2ba33f",
+    "bytes": 20918
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\task-impact\\EVIDENCE.json",
+    "sha256": "84b7165827b635c7dd1945339e164e1845fc378c7e1743604d33a07d5b2dc3d1",
+    "bytes": 365778
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\web-tools\\web-final\\EVIDENCE.json",
+    "sha256": "cadd86a4610834faefb7e602e9183d7dba93a2404389f6f50533d66cd7e6ab46",
+    "bytes": 38607
+  },
+  {
+    "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\web-tools\\web-first\\EVIDENCE.json",
+    "sha256": "458ad345e640e05be16c34c482e6a778968812ce6c6084b72987cf66c045b739",
+    "bytes": 7034
+  }
+]

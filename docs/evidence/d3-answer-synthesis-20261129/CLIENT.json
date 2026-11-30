@@ -1,0 +1,171 @@
+[
+  {
+    "run": "client-task",
+    "scope": "Actual App AST projection; not browser/native",
+    "results": [
+      {
+        "id": "task_read",
+        "status": "PASS",
+        "source_bound": true,
+        "no_record_card": true,
+        "source_preserved": true
+      },
+      {
+        "id": "task_judgment",
+        "status": "PASS",
+        "source_bound": true,
+        "no_record_card": true,
+        "source_preserved": true
+      },
+      {
+        "id": "legacy_place",
+        "status": "PASS",
+        "source_bound": true,
+        "no_record_card": true,
+        "source_preserved": true
+      },
+      {
+        "id": "legacy_object",
+        "status": "PASS",
+        "source_bound": true,
+        "no_record_card": true,
+        "source_preserved": true
+      },
+      {
+        "id": "legacy_review",
+        "status": "PASS",
+        "source_bound": true,
+        "no_record_card": true,
+        "source_preserved": true
+      },
+      {
+        "id": "unknown_marker",
+        "status": "PASS",
+        "source_bound": false,
+        "no_record_card": true,
+        "source_preserved": true
+      },
+      {
+        "id": "ordinary_unmarked",
+        "status": "PASS",
+        "source_bound": false,
+        "no_record_card": true,
+        "source_preserved": true
+      },
+      {
+        "id": "missing_id",
+        "status": "PASS",
+        "source_bound": false,
+        "no_record_card": true,
+        "source_preserved": true
+      }
+    ]
+  },
+  {
+    "run": "client-object-impact",
+    "scope": "CLIENT_MOCK plus explicitly named static App checks; not browser or native",
+    "results": [
+      {
+        "id": "ordinary_no_object_reference",
+        "status": "PASS",
+        "calls": [
+          {
+            "url": "http://synthetic.invalid/chat",
+            "body": {
+              "text": "이 사물 변경을 승인할게",
+              "messages": [],
+              "request_id": "synthetic-request-id",
+              "conversation_id": "c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "exact_server_reference_only",
+        "status": "PASS",
+        "calls": [
+          {
+            "url": "http://synthetic.invalid/chat",
+            "body": {
+              "text": "이 사물 변경을 승인할게",
+              "messages": [],
+              "request_id": "synthetic-request-id",
+              "conversation_id": "c",
+              "object_dialogue_ref": "server-ref"
+            }
+          }
+        ]
+      },
+      {
+        "id": "only_one_chat_no_direct_execute",
+        "status": "PASS",
+        "calls": [
+          {
+            "url": "http://synthetic.invalid/chat",
+            "body": {
+              "text": "이 사물 변경을 승인할게",
+              "messages": [],
+              "request_id": "synthetic-request-id",
+              "object_dialogue_ref": "server-ref"
+            }
+          }
+        ]
+      },
+      {
+        "id": "response_preserves_source_fields",
+        "status": "PASS",
+        "calls": [
+          {
+            "url": "http://synthetic.invalid/chat",
+            "body": {
+              "text": "이 사물 변경을 승인할게",
+              "messages": [],
+              "request_id": "synthetic-request-id",
+              "object_dialogue_ref": "server-ref"
+            }
+          }
+        ]
+      },
+      {
+        "id": "loss_no_automatic_retry",
+        "status": "PASS",
+        "calls": [
+          {
+            "url": "http://synthetic.invalid/chat",
+            "body": {
+              "text": "이 사물 변경을 승인할게",
+              "messages": [],
+              "request_id": "synthetic-request-id",
+              "object_dialogue_ref": "ref"
+            }
+          }
+        ]
+      },
+      {
+        "id": "conflict_not_success",
+        "status": "PASS",
+        "calls": [
+          {
+            "url": "http://synthetic.invalid/chat",
+            "body": {
+              "text": "이 사물 변경을 승인할게",
+              "messages": [],
+              "request_id": "synthetic-request-id",
+              "object_dialogue_ref": "ref"
+            }
+          }
+        ]
+      },
+      {
+        "id": "app_binding_static_check",
+        "status": "PASS",
+        "calls": []
+      },
+      {
+        "id": "no_new_object_ui_static_check",
+        "status": "PASS",
+        "calls": []
+      }
+    ]
+  }
+]
