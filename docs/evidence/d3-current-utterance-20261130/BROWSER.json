@@ -1,0 +1,1875 @@
+{
+  "runs": {
+    "web-final": {
+      "browser": {
+        "version": "158.0.8127.38",
+        "headless": true,
+        "results": [
+          {
+            "id": "CUWEB01-current",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 1,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          },
+          {
+            "id": "CUWEB02-repaired",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 1,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          },
+          {
+            "id": "CUWEB03-time-required",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 0,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          },
+          {
+            "id": "CUWEB04-independent",
+            "status": "PASS",
+            "reply": "질문: 지금은 2분밖에 없어. 공부를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\n\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 1,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          },
+          {
+            "id": "CUWEB05-source-changed",
+            "status": "PASS",
+            "old_reply_hidden": true,
+            "independent_reply_preserved": true,
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "scope": "Test controller changed exact root Message; existing source-display409, not explicit restricted DTO or new withdrawal API"
+          }
+        ],
+        "page_errors": [],
+        "actual_model": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "evidence": {
+        "results": [
+          {
+            "id": "CUWEB01-current",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 1,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          },
+          {
+            "id": "CUWEB02-repaired",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 1,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          },
+          {
+            "id": "CUWEB03-time-required",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 0,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          },
+          {
+            "id": "CUWEB04-independent",
+            "status": "PASS",
+            "reply": "질문: 지금은 2분밖에 없어. 공부를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\n\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 1,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          },
+          {
+            "id": "CUWEB05-source-changed",
+            "status": "PASS",
+            "old_reply_hidden": true,
+            "independent_reply_preserved": true,
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "scope": "Test controller changed exact root Message; existing source-display409, not explicit restricted DTO or new withdrawal API"
+          }
+        ],
+        "HTTP": [
+          {
+            "stage": "INIT",
+            "method": "GET",
+            "path": "/account",
+            "body": null,
+            "status": 200,
+            "response": {
+              "user_id": "5e3c9b24-3f73-4259-959f-34d8a18158cc"
+            }
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "POST",
+            "path": "/chat",
+            "body": {
+              "text": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+              "messages": [],
+              "request_id": "abd1f5e4-0d2d-4c4a-8a73-802cf6e1714d"
+            },
+            "asgi_status": 200,
+            "SQL": 365,
+            "DML": 14,
+            "status": 200,
+            "response": {
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?",
+              "state_summary": "작업별 근거와 처리 결과",
+              "analysis": null,
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "user_message_id": "ccad8154-be29-46d3-baa9-e918cf89c6d7",
+              "request_id": "abd1f5e4-0d2d-4c4a-8a73-802cf6e1714d",
+              "analysis_status": "NOT_RUN",
+              "task_response": "task-response-v1",
+              "proposal_view": {
+                "content_role": "proposal",
+                "activity_evidence": "not_established_by_this_proposal",
+                "execution_authority": "none"
+              }
+            }
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "GET",
+            "path": "/account",
+            "body": null,
+            "status": 200,
+            "response": {
+              "user_id": "5e3c9b24-3f73-4259-959f-34d8a18158cc"
+            }
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=ccad8154-be29-46d3-baa9-e918cf89c6d7",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "ccad8154-be29-46d3-baa9-e918cf89c6d7",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+            }
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "POST",
+            "path": "/chat",
+            "body": {
+              "text": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘."
+                },
+                {
+                  "role": "assistant",
+                  "content": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+                }
+              ],
+              "request_id": "4ca605bf-0093-48a3-84c1-948b56e4998d",
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4"
+            },
+            "asgi_status": 200,
+            "SQL": 401,
+            "DML": 14,
+            "status": 200,
+            "response": {
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+              "state_summary": "작업별 근거와 처리 결과",
+              "analysis": null,
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "user_message_id": "5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+              "request_id": "4ca605bf-0093-48a3-84c1-948b56e4998d",
+              "analysis_status": "NOT_RUN",
+              "task_response": "task-response-v1",
+              "proposal_view": {
+                "content_role": "proposal",
+                "activity_evidence": "not_established_by_this_proposal",
+                "execution_authority": "none"
+              }
+            }
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "path": "/account",
+            "body": null,
+            "status": 200,
+            "response": {
+              "user_id": "5e3c9b24-3f73-4259-959f-34d8a18158cc"
+            }
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=ccad8154-be29-46d3-baa9-e918cf89c6d7",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "ccad8154-be29-46d3-baa9-e918cf89c6d7",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+            }
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요."
+            }
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "POST",
+            "path": "/chat",
+            "body": {
+              "text": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘."
+                },
+                {
+                  "role": "assistant",
+                  "content": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+                },
+                {
+                  "role": "user",
+                  "content": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘."
+                },
+                {
+                  "role": "assistant",
+                  "content": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요."
+                }
+              ],
+              "request_id": "33576a69-7c3c-44e4-b203-91e3660a3cc0",
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4"
+            },
+            "asgi_status": 200,
+            "SQL": 143,
+            "DML": 6,
+            "status": 200,
+            "response": {
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?",
+              "state_summary": "작업별 근거와 처리 결과",
+              "analysis": null,
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "user_message_id": "01e430cc-ea2c-44dc-807c-5cac0303498c",
+              "request_id": "33576a69-7c3c-44e4-b203-91e3660a3cc0",
+              "analysis_status": "NOT_RUN",
+              "task_response": "task-response-v1"
+            }
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "path": "/account",
+            "body": null,
+            "status": 200,
+            "response": {
+              "user_id": "5e3c9b24-3f73-4259-959f-34d8a18158cc"
+            }
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=ccad8154-be29-46d3-baa9-e918cf89c6d7",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "ccad8154-be29-46d3-baa9-e918cf89c6d7",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+            }
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요."
+            }
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=01e430cc-ea2c-44dc-807c-5cac0303498c",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 18,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "01e430cc-ea2c-44dc-807c-5cac0303498c",
+              "content_role": "response",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?"
+            }
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "POST",
+            "path": "/chat",
+            "body": {
+              "text": "지금은 2분밖에 없어. 공부를 추천해줘. 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘."
+                },
+                {
+                  "role": "assistant",
+                  "content": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+                },
+                {
+                  "role": "user",
+                  "content": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘."
+                },
+                {
+                  "role": "assistant",
+                  "content": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요."
+                },
+                {
+                  "role": "user",
+                  "content": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘."
+                },
+                {
+                  "role": "assistant",
+                  "content": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?"
+                }
+              ],
+              "request_id": "d8d01081-8c75-462b-b695-184252a67ad6",
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4"
+            },
+            "asgi_status": 200,
+            "SQL": 473,
+            "DML": 14,
+            "status": 200,
+            "response": {
+              "reply": "질문: 지금은 2분밖에 없어. 공부를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\n\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?",
+              "state_summary": "작업별 근거와 처리 결과",
+              "analysis": null,
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "user_message_id": "9344be83-ec1a-4b8a-9fdf-c45923067cf5",
+              "request_id": "d8d01081-8c75-462b-b695-184252a67ad6",
+              "analysis_status": "NOT_RUN",
+              "task_response": "task-response-v1",
+              "proposal_view": {
+                "content_role": "proposal",
+                "activity_evidence": "not_established_by_this_proposal",
+                "execution_authority": "none"
+              }
+            }
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "GET",
+            "path": "/account",
+            "body": null,
+            "status": 200,
+            "response": {
+              "user_id": "5e3c9b24-3f73-4259-959f-34d8a18158cc"
+            }
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=ccad8154-be29-46d3-baa9-e918cf89c6d7",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "ccad8154-be29-46d3-baa9-e918cf89c6d7",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+            }
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요."
+            }
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=01e430cc-ea2c-44dc-807c-5cac0303498c",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 18,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "01e430cc-ea2c-44dc-807c-5cac0303498c",
+              "content_role": "response",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?"
+            }
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=9344be83-ec1a-4b8a-9fdf-c45923067cf5",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "9344be83-ec1a-4b8a-9fdf-c45923067cf5",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 2분밖에 없어. 공부를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\n\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+            }
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "method": "GET",
+            "path": "/account",
+            "body": null,
+            "status": 200,
+            "response": {
+              "user_id": "5e3c9b24-3f73-4259-959f-34d8a18158cc"
+            }
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=ccad8154-be29-46d3-baa9-e918cf89c6d7",
+            "body": null,
+            "asgi_status": 409,
+            "SQL": 4,
+            "DML": 0,
+            "status": 409,
+            "response": {
+              "detail": "suggest_display_unavailable"
+            }
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요."
+            }
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=01e430cc-ea2c-44dc-807c-5cac0303498c",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 18,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "01e430cc-ea2c-44dc-807c-5cac0303498c",
+              "content_role": "response",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?"
+            }
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=9344be83-ec1a-4b8a-9fdf-c45923067cf5",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "617a5286-6643-49ce-b78b-a828623fa7e4",
+              "message_id": "9344be83-ec1a-4b8a-9fdf-c45923067cf5",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 2분밖에 없어. 공부를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\n\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+            }
+          }
+        ],
+        "browser_requests": [
+          {
+            "stage": "INIT",
+            "method": "GET",
+            "url": "https://noie-restore-auth.invalid/auth/v1/user"
+          },
+          {
+            "stage": "INIT",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/account",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "POST",
+            "url": "https://noie-restore-api.invalid/chat",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "GET",
+            "url": "https://noie-restore-auth.invalid/auth/v1/user"
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/account",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=ccad8154-be29-46d3-baa9-e918cf89c6d7",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "POST",
+            "url": "https://noie-restore-api.invalid/chat",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "url": "https://noie-restore-auth.invalid/auth/v1/user"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/account",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=ccad8154-be29-46d3-baa9-e918cf89c6d7",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "POST",
+            "url": "https://noie-restore-api.invalid/chat",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "url": "https://noie-restore-auth.invalid/auth/v1/user"
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/account",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=ccad8154-be29-46d3-baa9-e918cf89c6d7",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=01e430cc-ea2c-44dc-807c-5cac0303498c",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "POST",
+            "url": "https://noie-restore-api.invalid/chat",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "GET",
+            "url": "https://noie-restore-auth.invalid/auth/v1/user"
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/account",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=ccad8154-be29-46d3-baa9-e918cf89c6d7",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=01e430cc-ea2c-44dc-807c-5cac0303498c",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=9344be83-ec1a-4b8a-9fdf-c45923067cf5",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "method": "GET",
+            "url": "https://noie-restore-auth.invalid/auth/v1/user"
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/account",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=ccad8154-be29-46d3-baa9-e918cf89c6d7",
+            "status": 409
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=5fb3075a-ae6d-4b5e-9c2f-92b478448828",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=01e430cc-ea2c-44dc-807c-5cac0303498c",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=617a5286-6643-49ce-b78b-a828623fa7e4&message_id=9344be83-ec1a-4b8a-9fdf-c45923067cf5",
+            "status": 200
+          }
+        ],
+        "blocked": [
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.gstatic.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "accounts.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB01-current",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "accounts.google.com:443"
+          },
+          {
+            "stage": "CUWEB01-current",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB01-current",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "CUWEB01-current",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB01-current",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "accounts.google.com:443"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "CUWEB04-independent",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "CUWEB05-source-changed",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "update.googleapis.com:443"
+          }
+        ],
+        "cleanup": {
+          "worker_stopped": true,
+          "servers_stopped": true
+        }
+      },
+      "snapshots": {
+        "CUWEB01-current-response": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:10\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n전송",
+          "audit": {
+            "fingerprint": "b320b0cd1fbcbaf45cc57051aafd1a639b4b81ed35d37568fd9189b1fefb0703",
+            "recommendations": 1,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "48114e5b-f0b7-4723-8913-ccbbecffc74b",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796029813774-gwussifeymk\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"assistant-1796029813774-10y8us32cvzi\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"ccad8154-be29-46d3-baa9-e918cf89c6d7\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:10:14.405Z\",\"backendConversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB01-current-restored": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:10\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n전송",
+          "audit": {
+            "fingerprint": "b320b0cd1fbcbaf45cc57051aafd1a639b4b81ed35d37568fd9189b1fefb0703",
+            "recommendations": 1,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "48114e5b-f0b7-4723-8913-ccbbecffc74b",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796029813774-gwussifeymk\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"assistant-1796029813774-10y8us32cvzi\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"ccad8154-be29-46d3-baa9-e918cf89c6d7\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:10:14.405Z\",\"backendConversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB02-repaired-response": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:10\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\n전송",
+          "audit": {
+            "fingerprint": "1bd0e3feb18923ae67c7e13c5bbff17a7965520963a46c6375afe1ce21b81a5a",
+            "recommendations": 2,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "48114e5b-f0b7-4723-8913-ccbbecffc74b",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "90ea0e1d-613c-41c4-a77f-32967815d353",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796029813774-gwussifeymk\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"assistant-1796029813774-10y8us32cvzi\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"ccad8154-be29-46d3-baa9-e918cf89c6d7\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"user-1796029816106-d5be9mp1zpb\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"assistant-1796029816106-lv4r6a9fti\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"5fb3075a-ae6d-4b5e-9c2f-92b478448828\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:10:16.774Z\",\"backendConversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB02-repaired-restored": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:10\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\n전송",
+          "audit": {
+            "fingerprint": "1bd0e3feb18923ae67c7e13c5bbff17a7965520963a46c6375afe1ce21b81a5a",
+            "recommendations": 2,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "48114e5b-f0b7-4723-8913-ccbbecffc74b",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "90ea0e1d-613c-41c4-a77f-32967815d353",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796029813774-gwussifeymk\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"assistant-1796029813774-10y8us32cvzi\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"ccad8154-be29-46d3-baa9-e918cf89c6d7\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"user-1796029816106-d5be9mp1zpb\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"assistant-1796029816106-lv4r6a9fti\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"5fb3075a-ae6d-4b5e-9c2f-92b478448828\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:10:16.774Z\",\"backendConversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB03-time-required-response": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:10\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\n전송",
+          "audit": {
+            "fingerprint": "f27096cbbecaa62fd8d0faa50037d8dfb35657210f2462b0efea5b34abc8aef5",
+            "recommendations": 2,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "48114e5b-f0b7-4723-8913-ccbbecffc74b",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "90ea0e1d-613c-41c4-a77f-32967815d353",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796029813774-gwussifeymk\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"assistant-1796029813774-10y8us32cvzi\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"ccad8154-be29-46d3-baa9-e918cf89c6d7\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"user-1796029816106-d5be9mp1zpb\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"assistant-1796029816106-lv4r6a9fti\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"5fb3075a-ae6d-4b5e-9c2f-92b478448828\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"user-1796029818402-302scx3bmuj\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:18.402Z\"},{\"id\":\"assistant-1796029818402-c8rp5ge2uu9\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\",\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"01e430cc-ea2c-44dc-807c-5cac0303498c\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:18.402Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:10:18.670Z\",\"backendConversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB03-time-required-restored": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:10\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\n전송",
+          "audit": {
+            "fingerprint": "f27096cbbecaa62fd8d0faa50037d8dfb35657210f2462b0efea5b34abc8aef5",
+            "recommendations": 2,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "48114e5b-f0b7-4723-8913-ccbbecffc74b",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "90ea0e1d-613c-41c4-a77f-32967815d353",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796029813774-gwussifeymk\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"assistant-1796029813774-10y8us32cvzi\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"ccad8154-be29-46d3-baa9-e918cf89c6d7\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"user-1796029816106-d5be9mp1zpb\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"assistant-1796029816106-lv4r6a9fti\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"5fb3075a-ae6d-4b5e-9c2f-92b478448828\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"user-1796029818402-302scx3bmuj\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:18.402Z\"},{\"id\":\"assistant-1796029818402-c8rp5ge2uu9\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\",\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"01e430cc-ea2c-44dc-807c-5cac0303498c\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:18.402Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:10:18.670Z\",\"backendConversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB04-independent-response": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:10\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\n지금은 2분밖에 없어. 공부를 추천해줘. 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 2분밖에 없어. 공부를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\n\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n전송",
+          "audit": {
+            "fingerprint": "eb5d545881f3406080d523a9899e993074e1b4b9e241fcecbf879a3bca0dbd79",
+            "recommendations": 3,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "48114e5b-f0b7-4723-8913-ccbbecffc74b",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "90ea0e1d-613c-41c4-a77f-32967815d353",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "4ffe898a-ddf5-428d-a02b-396ecd280b94",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796029813774-gwussifeymk\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"assistant-1796029813774-10y8us32cvzi\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"ccad8154-be29-46d3-baa9-e918cf89c6d7\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"user-1796029816106-d5be9mp1zpb\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"assistant-1796029816106-lv4r6a9fti\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"5fb3075a-ae6d-4b5e-9c2f-92b478448828\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"user-1796029818402-302scx3bmuj\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:18.402Z\"},{\"id\":\"assistant-1796029818402-c8rp5ge2uu9\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\",\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"01e430cc-ea2c-44dc-807c-5cac0303498c\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:18.402Z\"},{\"id\":\"user-1796029820384-zj2ef2zpyy\",\"role\":\"user\",\"text\":\"지금은 2분밖에 없어. 공부를 추천해줘. 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:20.384Z\"},{\"id\":\"assistant-1796029820384-vfc6865e438\",\"role\":\"assistant\",\"text\":\"질문: 지금은 2분밖에 없어. 공부를 추천해줘.\\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\\n\\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 2분밖에 없어. 공부를 추천해줘.\\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\\n\\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"9344be83-ec1a-4b8a-9fdf-c45923067cf5\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:20.384Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:10:20.794Z\",\"backendConversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB04-independent-restored": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:10\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\n지금은 2분밖에 없어. 공부를 추천해줘. 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 2분밖에 없어. 공부를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\n\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n전송",
+          "audit": {
+            "fingerprint": "eb5d545881f3406080d523a9899e993074e1b4b9e241fcecbf879a3bca0dbd79",
+            "recommendations": 3,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "48114e5b-f0b7-4723-8913-ccbbecffc74b",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "90ea0e1d-613c-41c4-a77f-32967815d353",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "4ffe898a-ddf5-428d-a02b-396ecd280b94",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796029813774-gwussifeymk\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"assistant-1796029813774-10y8us32cvzi\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"ccad8154-be29-46d3-baa9-e918cf89c6d7\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"user-1796029816106-d5be9mp1zpb\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"assistant-1796029816106-lv4r6a9fti\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"5fb3075a-ae6d-4b5e-9c2f-92b478448828\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"user-1796029818402-302scx3bmuj\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:18.402Z\"},{\"id\":\"assistant-1796029818402-c8rp5ge2uu9\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\",\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"01e430cc-ea2c-44dc-807c-5cac0303498c\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:18.402Z\"},{\"id\":\"user-1796029820384-zj2ef2zpyy\",\"role\":\"user\",\"text\":\"지금은 2분밖에 없어. 공부를 추천해줘. 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:20.384Z\"},{\"id\":\"assistant-1796029820384-vfc6865e438\",\"role\":\"assistant\",\"text\":\"질문: 지금은 2분밖에 없어. 공부를 추천해줘.\\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\\n\\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 2분밖에 없어. 공부를 추천해줘.\\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\\n\\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"9344be83-ec1a-4b8a-9fdf-c45923067cf5\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:20.384Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:10:20.794Z\",\"backendConversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB05-source-changed-restored": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:10\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n이전 응답의 표시 상태를 확인하지 못했어요.\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\n지금은 2분밖에 없어. 공부를 추천해줘. 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 2분밖에 없어. 공부를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\n\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n전송",
+          "audit": {
+            "fingerprint": "9241c0ca2900dec676d97ebeac8e9da8df8f742cb88cad9e55d24064202124dd",
+            "recommendations": 3,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "48114e5b-f0b7-4723-8913-ccbbecffc74b",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "90ea0e1d-613c-41c4-a77f-32967815d353",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "4ffe898a-ddf5-428d-a02b-396ecd280b94",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796029813774-gwussifeymk\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"assistant-1796029813774-10y8us32cvzi\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"ccad8154-be29-46d3-baa9-e918cf89c6d7\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:13.774Z\"},{\"id\":\"user-1796029816106-d5be9mp1zpb\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"assistant-1796029816106-lv4r6a9fti\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"5fb3075a-ae6d-4b5e-9c2f-92b478448828\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:16.106Z\"},{\"id\":\"user-1796029818402-302scx3bmuj\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:18.402Z\"},{\"id\":\"assistant-1796029818402-c8rp5ge2uu9\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n지금 제안할 활동에 쓸 시간 범위를 알려주실래요?\",\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"01e430cc-ea2c-44dc-807c-5cac0303498c\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:18.402Z\"},{\"id\":\"user-1796029820384-zj2ef2zpyy\",\"role\":\"user\",\"text\":\"지금은 2분밖에 없어. 공부를 추천해줘. 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:10:20.384Z\"},{\"id\":\"assistant-1796029820384-vfc6865e438\",\"role\":\"assistant\",\"text\":\"질문: 지금은 2분밖에 없어. 공부를 추천해줘.\\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\\n\\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 2분밖에 없어. 공부를 추천해줘.\\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\\n\\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\",\"messageId\":\"9344be83-ec1a-4b8a-9fdf-c45923067cf5\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:10:20.384Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:10:20.794Z\",\"backendConversationId\":\"617a5286-6643-49ce-b78b-a828623fa7e4\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        }
+      }
+    },
+    "web-time-final": {
+      "browser": {
+        "version": "158.0.8127.38",
+        "headless": true,
+        "results": [
+          {
+            "id": "CUWEB03-time-required",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n말씀하신 시간 범위는 확인했지만 제안 후보의 소요 범위가 없어 이 판단은 보류했어요.",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 0,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          }
+        ],
+        "page_errors": [],
+        "actual_model": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "evidence": {
+        "results": [
+          {
+            "id": "CUWEB03-time-required",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n말씀하신 시간 범위는 확인했지만 제안 후보의 소요 범위가 없어 이 판단은 보류했어요.",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 0,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          }
+        ],
+        "HTTP": [
+          {
+            "stage": "INIT",
+            "method": "GET",
+            "path": "/account",
+            "body": null,
+            "status": 200,
+            "response": {
+              "user_id": "e31f2d04-225b-4bd3-b39a-80fd0ebf3bfd"
+            }
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "POST",
+            "path": "/chat",
+            "body": {
+              "text": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+              "messages": [],
+              "request_id": "1866cc1b-d0f2-40e0-bdf9-4f08f60719f0"
+            },
+            "asgi_status": 200,
+            "SQL": 143,
+            "DML": 6,
+            "status": 200,
+            "response": {
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n말씀하신 시간 범위는 확인했지만 제안 후보의 소요 범위가 없어 이 판단은 보류했어요.",
+              "state_summary": "작업별 근거와 처리 결과",
+              "analysis": null,
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "f3ce78ff-2849-46b2-87a0-f7d6f2cb6c50",
+              "user_message_id": "8726fa42-bb2e-4007-8752-12d00ca684d1",
+              "request_id": "1866cc1b-d0f2-40e0-bdf9-4f08f60719f0",
+              "analysis_status": "NOT_RUN",
+              "task_response": "task-response-v1"
+            }
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "path": "/account",
+            "body": null,
+            "status": 200,
+            "response": {
+              "user_id": "e31f2d04-225b-4bd3-b39a-80fd0ebf3bfd"
+            }
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=f3ce78ff-2849-46b2-87a0-f7d6f2cb6c50&message_id=8726fa42-bb2e-4007-8752-12d00ca684d1",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 18,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "f3ce78ff-2849-46b2-87a0-f7d6f2cb6c50",
+              "message_id": "8726fa42-bb2e-4007-8752-12d00ca684d1",
+              "content_role": "response",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n말씀하신 시간 범위는 확인했지만 제안 후보의 소요 범위가 없어 이 판단은 보류했어요."
+            }
+          }
+        ],
+        "browser_requests": [
+          {
+            "stage": "INIT",
+            "method": "GET",
+            "url": "https://noie-restore-auth.invalid/auth/v1/user"
+          },
+          {
+            "stage": "INIT",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/account",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "POST",
+            "url": "https://noie-restore-api.invalid/chat",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "url": "https://noie-restore-auth.invalid/auth/v1/user"
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/account",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=f3ce78ff-2849-46b2-87a0-f7d6f2cb6c50&message_id=8726fa42-bb2e-4007-8752-12d00ca684d1",
+            "status": 200
+          }
+        ],
+        "blocked": [
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.gstatic.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "accounts.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "accounts.google.com:443"
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "CUWEB03-time-required",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "update.googleapis.com:443"
+          }
+        ],
+        "cleanup": {
+          "worker_stopped": true,
+          "servers_stopped": true
+        }
+      },
+      "snapshots": {
+        "CUWEB03-time-required-response": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:12\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n말씀하신 시간 범위는 확인했지만 제안 후보의 소요 범위가 없어 이 판단은 보류했어요.\n전송",
+          "audit": {
+            "fingerprint": "dd26cd4f61b8d891bf9f57b0ef2070b2cf36bef20dd3a38376e107753eede7f7",
+            "recommendations": 0,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": []
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796029967895-oex2u3a94e\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:12:47.895Z\"},{\"id\":\"assistant-1796029967895-nk9hwuf5t4\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n말씀하신 시간 범위는 확인했지만 제안 후보의 소요 범위가 없어 이 판단은 보류했어요.\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n말씀하신 시간 범위는 확인했지만 제안 후보의 소요 범위가 없어 이 판단은 보류했어요.\",\"dailyBackendSource\":{\"conversationId\":\"f3ce78ff-2849-46b2-87a0-f7d6f2cb6c50\",\"messageId\":\"8726fa42-bb2e-4007-8752-12d00ca684d1\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:12:47.895Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:12:48.146Z\",\"backendConversationId\":\"f3ce78ff-2849-46b2-87a0-f7d6f2cb6c50\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB03-time-required-restored": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:12\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n말씀하신 시간 범위는 확인했지만 제안 후보의 소요 범위가 없어 이 판단은 보류했어요.\n전송",
+          "audit": {
+            "fingerprint": "dd26cd4f61b8d891bf9f57b0ef2070b2cf36bef20dd3a38376e107753eede7f7",
+            "recommendations": 0,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": []
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796029967895-oex2u3a94e\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:12:47.895Z\"},{\"id\":\"assistant-1796029967895-nk9hwuf5t4\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n말씀하신 시간 범위는 확인했지만 제안 후보의 소요 범위가 없어 이 판단은 보류했어요.\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n말씀하신 시간 범위는 확인했지만 제안 후보의 소요 범위가 없어 이 판단은 보류했어요.\",\"dailyBackendSource\":{\"conversationId\":\"f3ce78ff-2849-46b2-87a0-f7d6f2cb6c50\",\"messageId\":\"8726fa42-bb2e-4007-8752-12d00ca684d1\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:12:47.895Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:12:48.146Z\",\"backendConversationId\":\"f3ce78ff-2849-46b2-87a0-f7d6f2cb6c50\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        }
+      }
+    },
+    "web-clock-final": {
+      "browser": {
+        "version": "158.0.8127.38",
+        "headless": true,
+        "results": [
+          {
+            "id": "CUWEB01-current",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 1,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          },
+          {
+            "id": "CUWEB02-repaired",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 1,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          }
+        ],
+        "page_errors": [],
+        "actual_model": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "evidence": {
+        "results": [
+          {
+            "id": "CUWEB01-current",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 1,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          },
+          {
+            "id": "CUWEB02-repaired",
+            "status": "PASS",
+            "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+            "auto_chat": 0,
+            "storage_preserved": true,
+            "recommendation_delta": 1,
+            "daily_delta": 0,
+            "goal_progress_delta": 0,
+            "memory_delta": 0
+          }
+        ],
+        "HTTP": [
+          {
+            "stage": "INIT",
+            "method": "GET",
+            "path": "/account",
+            "body": null,
+            "status": 200,
+            "response": {
+              "user_id": "8243ecf9-b6d5-458d-a72f-ccb31a1b0f49"
+            }
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "POST",
+            "path": "/chat",
+            "body": {
+              "text": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+              "messages": [],
+              "request_id": "ef9bd8c1-1944-45e4-9a2e-60ff96d0a02c"
+            },
+            "asgi_status": 200,
+            "SQL": 365,
+            "DML": 14,
+            "status": 200,
+            "response": {
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?",
+              "state_summary": "작업별 근거와 처리 결과",
+              "analysis": null,
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "f927a4c4-a923-4220-bcfc-a20abdee31ce",
+              "user_message_id": "32364137-d968-4fbd-a5d1-6aa6f5e71ef4",
+              "request_id": "ef9bd8c1-1944-45e4-9a2e-60ff96d0a02c",
+              "analysis_status": "NOT_RUN",
+              "task_response": "task-response-v1",
+              "proposal_view": {
+                "content_role": "proposal",
+                "activity_evidence": "not_established_by_this_proposal",
+                "execution_authority": "none"
+              }
+            }
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "GET",
+            "path": "/account",
+            "body": null,
+            "status": 200,
+            "response": {
+              "user_id": "8243ecf9-b6d5-458d-a72f-ccb31a1b0f49"
+            }
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=f927a4c4-a923-4220-bcfc-a20abdee31ce&message_id=32364137-d968-4fbd-a5d1-6aa6f5e71ef4",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "f927a4c4-a923-4220-bcfc-a20abdee31ce",
+              "message_id": "32364137-d968-4fbd-a5d1-6aa6f5e71ef4",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+            }
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "POST",
+            "path": "/chat",
+            "body": {
+              "text": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘."
+                },
+                {
+                  "role": "assistant",
+                  "content": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+                }
+              ],
+              "request_id": "4c9e820d-09c9-4aff-bd92-778121b44013",
+              "conversation_id": "f927a4c4-a923-4220-bcfc-a20abdee31ce"
+            },
+            "asgi_status": 200,
+            "SQL": 401,
+            "DML": 14,
+            "status": 200,
+            "response": {
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+              "state_summary": "작업별 근거와 처리 결과",
+              "analysis": null,
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "f927a4c4-a923-4220-bcfc-a20abdee31ce",
+              "user_message_id": "738670f4-c205-49d0-9689-88b74d87c5b2",
+              "request_id": "4c9e820d-09c9-4aff-bd92-778121b44013",
+              "analysis_status": "NOT_RUN",
+              "task_response": "task-response-v1",
+              "proposal_view": {
+                "content_role": "proposal",
+                "activity_evidence": "not_established_by_this_proposal",
+                "execution_authority": "none"
+              }
+            }
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "path": "/account",
+            "body": null,
+            "status": 200,
+            "response": {
+              "user_id": "8243ecf9-b6d5-458d-a72f-ccb31a1b0f49"
+            }
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=f927a4c4-a923-4220-bcfc-a20abdee31ce&message_id=32364137-d968-4fbd-a5d1-6aa6f5e71ef4",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "f927a4c4-a923-4220-bcfc-a20abdee31ce",
+              "message_id": "32364137-d968-4fbd-a5d1-6aa6f5e71ef4",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?"
+            }
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "path": "/recommendations/display?conversation_id=f927a4c4-a923-4220-bcfc-a20abdee31ce&message_id=738670f4-c205-49d0-9689-88b74d87c5b2",
+            "body": null,
+            "asgi_status": 200,
+            "SQL": 28,
+            "DML": 0,
+            "status": 200,
+            "response": {
+              "conversation_id": "f927a4c4-a923-4220-bcfc-a20abdee31ce",
+              "message_id": "738670f4-c205-49d0-9689-88b74d87c5b2",
+              "content_role": "proposal",
+              "state": "allowed",
+              "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요."
+            }
+          }
+        ],
+        "browser_requests": [
+          {
+            "stage": "INIT",
+            "method": "GET",
+            "url": "https://noie-restore-auth.invalid/auth/v1/user"
+          },
+          {
+            "stage": "INIT",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/account",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "POST",
+            "url": "https://noie-restore-api.invalid/chat",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "GET",
+            "url": "https://noie-restore-auth.invalid/auth/v1/user"
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/account",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB01-current",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=f927a4c4-a923-4220-bcfc-a20abdee31ce&message_id=32364137-d968-4fbd-a5d1-6aa6f5e71ef4",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "POST",
+            "url": "https://noie-restore-api.invalid/chat",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "url": "https://noie-restore-auth.invalid/auth/v1/user"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/account",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=f927a4c4-a923-4220-bcfc-a20abdee31ce&message_id=32364137-d968-4fbd-a5d1-6aa6f5e71ef4",
+            "status": 200
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "method": "GET",
+            "url": "https://noie-restore-api.invalid/recommendations/display?conversation_id=f927a4c4-a923-4220-bcfc-a20abdee31ce&message_id=738670f4-c205-49d0-9689-88b74d87c5b2",
+            "status": 200
+          }
+        ],
+        "blocked": [
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.gstatic.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "accounts.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "INIT",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB01-current",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "accounts.google.com:443"
+          },
+          {
+            "stage": "CUWEB01-current",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB01-current",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "CUWEB01-current",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "content-autofill.googleapis.com:443"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "accounts.google.com:443"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "www.google.com:443"
+          },
+          {
+            "stage": "CUWEB02-repaired",
+            "kind": "reject_proxy",
+            "method": "CONNECT",
+            "target": "update.googleapis.com:443"
+          }
+        ],
+        "cleanup": {
+          "worker_stopped": true,
+          "servers_stopped": true
+        }
+      },
+      "snapshots": {
+        "CUWEB01-current-response": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:22\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n전송",
+          "audit": {
+            "fingerprint": "0fbe53cf4db6e2ad90ae53642ff0264d8e8fdbbda2a1e90cb7447343341d7fd5",
+            "recommendations": 1,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "5874860c-22ab-40a6-9f67-81b7e451ce04",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796030528572-x1tx2enktuc\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:22:08.572Z\"},{\"id\":\"assistant-1796030528572-8rytlp9b3ct\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"f927a4c4-a923-4220-bcfc-a20abdee31ce\",\"messageId\":\"32364137-d968-4fbd-a5d1-6aa6f5e71ef4\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:22:08.572Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:22:09.030Z\",\"backendConversationId\":\"f927a4c4-a923-4220-bcfc-a20abdee31ce\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB01-current-restored": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:22\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n전송",
+          "audit": {
+            "fingerprint": "0fbe53cf4db6e2ad90ae53642ff0264d8e8fdbbda2a1e90cb7447343341d7fd5",
+            "recommendations": 1,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "5874860c-22ab-40a6-9f67-81b7e451ce04",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796030528572-x1tx2enktuc\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:22:08.572Z\"},{\"id\":\"assistant-1796030528572-8rytlp9b3ct\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"f927a4c4-a923-4220-bcfc-a20abdee31ce\",\"messageId\":\"32364137-d968-4fbd-a5d1-6aa6f5e71ef4\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:22:08.572Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:22:09.030Z\",\"backendConversationId\":\"f927a4c4-a923-4220-bcfc-a20abdee31ce\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB02-repaired-response": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:22\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\n전송",
+          "audit": {
+            "fingerprint": "37a894cf882fed5835c9e9e3604e4ba69b35067e12e519c554c16f3b43c92bd8",
+            "recommendations": 2,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "5874860c-22ab-40a6-9f67-81b7e451ce04",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "89689921-cc9f-4a55-b793-f121468a60b2",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796030528572-x1tx2enktuc\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:22:08.572Z\"},{\"id\":\"assistant-1796030528572-8rytlp9b3ct\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"f927a4c4-a923-4220-bcfc-a20abdee31ce\",\"messageId\":\"32364137-d968-4fbd-a5d1-6aa6f5e71ef4\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:22:08.572Z\"},{\"id\":\"user-1796030530659-b879s6is9fj\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:22:10.659Z\"},{\"id\":\"assistant-1796030530659-4gcd79ahuob\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"f927a4c4-a923-4220-bcfc-a20abdee31ce\",\"messageId\":\"738670f4-c205-49d0-9689-88b74d87c5b2\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:22:10.659Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:22:11.089Z\",\"backendConversationId\":\"f927a4c4-a923-4220-bcfc-a20abdee31ce\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        },
+        "CUWEB02-repaired-restored": {
+          "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n현재 발화 판단 검증\n18:22\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 현재 발화 판단 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\n전송",
+          "audit": {
+            "fingerprint": "37a894cf882fed5835c9e9e3604e4ba69b35067e12e519c554c16f3b43c92bd8",
+            "recommendations": 2,
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "actions": [
+              {
+                "id": "5874860c-22ab-40a6-9f67-81b7e451ce04",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              },
+              {
+                "id": "89689921-cc9f-4a55-b793-f121468a60b2",
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "attempt_count": 1
+              }
+            ]
+          },
+          "sessions": "[{\"id\":\"place-web\",\"title\":\"현재 발화 판단 검증\",\"messages\":[{\"id\":\"user-1796030528572-x1tx2enktuc\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:22:08.572Z\"},{\"id\":\"assistant-1796030528572-8rytlp9b3ct\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\\n- 선택 후보: 5분 개발해볼까요?\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"f927a4c4-a923-4220-bcfc-a20abdee31ce\",\"messageId\":\"32364137-d968-4fbd-a5d1-6aa6f5e71ef4\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:22:08.572Z\"},{\"id\":\"user-1796030530659-b879s6is9fj\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T09:22:10.659Z\"},{\"id\":\"assistant-1796030530659-4gcd79ahuob\",\"role\":\"assistant\",\"text\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"reply\":\"질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"f927a4c4-a923-4220-bcfc-a20abdee31ce\",\"messageId\":\"738670f4-c205-49d0-9689-88b74d87c5b2\"},\"stateSummary\":\"작업별 근거와 처리 결과\",\"createdAt\":\"2026-11-30T09:22:10.659Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:22:11.089Z\",\"backendConversationId\":\"f927a4c4-a923-4220-bcfc-a20abdee31ce\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+        }
+      }
+    }
+  },
+  "distinct_flows": 5,
+  "counts": "Initial5 PASS; corrected known-time/no-repeat-question1 PASS; final report-clock binding normal/repair2 PASS. Overlap, not8 distinct flows.",
+  "limitation": "Post-render/reload DOM/screenshots, not full transient/first-paint proof or native restart. All model outputs controlled."
+}

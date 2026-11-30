@@ -152,3 +152,9 @@ FAIL/NOT_RUN evidence, Object compatibility HOLD, PostgreSQL concurrency HOLD,
 Safe Mode adoption HOLD, Behavior HOLD, shared-response partial reuse HOLD and
 Release BLOCKED. A-C and Place/Object local checkpoints are preserved. No
 production access, Migration, model download, paid API, push, merge or deployment.
+
+## Current-Utterance Follow-Up
+
+[Current-Utterance Judgment](D3_CURRENT_UTTERANCE.md) records the subsequent
+implementation and bounded local-closure recommendation. This earlier product's
+FAIL/HOLD evidence remains unchanged; no original result is retroactively PASS.

@@ -1,0 +1,20 @@
+{
+  "runtime_files_checked": 77,
+  "runtime_and_typescript_copy_match": true,
+  "mobile_modified": false,
+  "reused_offline_build_assets": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-current-utterance-20261130-1\\web-tools\\web-build-final\\asset-manifest.json",
+      "sha256": "0deac1755136ca2b91713c05c083af6fb14b8354f631669a8b9462bb0c391e93"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-current-utterance-20261130-1\\web-tools\\web-build-final\\index.html",
+      "sha256": "b23a1d5cb4b0bbeaede558ad3a36e4a9415593a3573bbbf668f29a6ab4a82b4b"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-current-utterance-20261130-1\\web-tools\\web-build-final\\static\\js\\bundle.js",
+      "sha256": "591a4ca46691b03c5719dd25ccfb4945c9b472564f63832d4bc95489a7e53963"
+    }
+  ],
+  "test_only_auth_api_replacements": "Same accepted invalid-host replacements; no production origins"
+}

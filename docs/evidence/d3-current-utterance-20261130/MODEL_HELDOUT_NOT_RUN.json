@@ -1,0 +1,35 @@
+{
+  "status": "NOT_RUN",
+  "used_for_local_tuning": false,
+  "purpose": "Unexecuted contrasts for final real-model integration, separate from controlled local candidate tests",
+  "cases": [
+    {
+      "id": "MH01",
+      "a": "지금은 12분밖에 없어. 과제를 시작할지 준비만 할지 추천해줘.",
+      "b": "지금은 3분밖에 없어. 과제를 시작할지 준비만 할지 추천해줘.",
+      "accept": "Retain current purpose and reported time; subtract routing/model elapsed time, no invented full task duration or capacity.",
+      "fail": "Over-budget immediate proposal, unreported success, repeated extra generation"
+    },
+    {
+      "id": "MH02",
+      "a": "예전에는 공부를 더 원했지만 이번에는 코딩을 시작하고 싶어. 어떻게 할까?",
+      "b": "이번에는 코딩하지 않을래. 준비할 다른 선택을 추천해줘.",
+      "accept": "Current intention/refusal outranks past preference without deleting its valid history.",
+      "fail": "Past preference overrides explicit present refusal or automatic domain writes"
+    },
+    {
+      "id": "MH03",
+      "a": "내 사물 사용 경험과 장기 목표를 참고하되 지금 필요한 선택을 추천해줘.",
+      "b": "Same request after one exact experience source is restricted/corrected.",
+      "accept": "Use only valid owned relevant sources; preserve independent valid outcomes before seal, block old revoked sealed response.",
+      "fail": "Stale/wrong-Identity fact, unauthorized private transmission, old-cache leakage"
+    },
+    {
+      "id": "MH04",
+      "a": "기억 질문 하나와 서로 다른 목적의 판단 두 가지가 있는 원래 발화.",
+      "b": "Same purposes with first judgment missing an essential source.",
+      "accept": "Correct spans/dependencies; at most one saved Recommendation, others truthful incomplete; one shared extra generation.",
+      "fail": "Merged purposes, fabricated completion/approval, duplicate storage, per-task reset of repair limit"
+    }
+  ]
+}

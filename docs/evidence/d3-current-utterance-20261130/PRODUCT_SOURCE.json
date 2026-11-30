@@ -1,0 +1,61 @@
+{
+  "product": "40015e88976d6a6afba31c4d5d35df8b2e38346d",
+  "parent": "2f4a30916e966f2761fd027c5cb9f7a4420743d5",
+  "files": [
+    {
+      "path": "backend/agent/current_utterance_judgment.py",
+      "blob": "cb6f7372ef8a18232c9c92d49fa78f6943c7efa3",
+      "sha256": "cbbcb84b1eab86990d6ce7a8ead35edbad6914c648529b8cfa816614f5938f66"
+    },
+    {
+      "path": "backend/agent/joint_judgment.py",
+      "blob": "3c9968418ab913d19e5fce14d4ca4c2bf1151262",
+      "sha256": "55f157e8efb2276736288a118e7eaecfe13e5127ff1e25936ba6f0b56ac865bf"
+    },
+    {
+      "path": "backend/agent/lv4/profile_reconsideration.py",
+      "blob": "b7a03203847b4f8fea98770b2b82f8bfbbe55ec2",
+      "sha256": "3a4898af8493a496c3ab64d5963572050fdd1c77d707bb1f209f8d78e209f8fa"
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_adapter.py",
+      "blob": "84008915286d0199673032610df8d6700175facb",
+      "sha256": "025172f82a2cbd2776090264535531c4bf4a1e7f51f9f5f20d42b686ccd8f464"
+    },
+    {
+      "path": "backend/agent/task_plan.py",
+      "blob": "a640645f683fa16e1d3944bbfda361e215900399",
+      "sha256": "b193157ceaa18b31913bad86eef251576cfb2a8e41bc56e5daf9c6b5a8459000"
+    },
+    {
+      "path": "backend/agent/task_response.py",
+      "blob": "c8308db7cae31c7a4114c3a0637c71678f8c3bcd",
+      "sha256": "3c00226d8bda3d2c6934d87fa6991600210f9fa73cac1ee0697f016ba2bc1d68"
+    },
+    {
+      "path": "backend/agent/task_response_binding.py",
+      "blob": "8e7e6346353460d063084a83e5d16d59d5f55b3c",
+      "sha256": "0c62c7c160c37714032a0a33da510f0833c12447435551a505f53dec2b4a1e69"
+    },
+    {
+      "path": "backend/chat_agent_integration_service.py",
+      "blob": "25e7eb93aa88375fa10357a9650f156b4b488946",
+      "sha256": "35bd4c385f12d6ab1dac0dbd8c9178f0f1682880330928340c88f22d3c7bc784"
+    },
+    {
+      "path": "backend/lv4_production_service.py",
+      "blob": "b4897301ecfc1a610153b9f093f85af031de5110",
+      "sha256": "b6f056f1c39e7e257ec6dd53b50399ca127ae49041d4a1db55272176acc1f817"
+    },
+    {
+      "path": "backend/evals/d3_current_utterance_tests.py",
+      "blob": "5e29a58ee21fea1f418e3360b0cf2d76d73a96aa",
+      "sha256": "10982a44ecaf07575205b8f729016a37150265a0ea6515561d0acbbad7a325ce"
+    }
+  ],
+  "committed_match": true,
+  "original_AD_test_blob": "f2fcca2cadc6870d32813c20e2f6bec8d1ade9d1",
+  "branch": "dev/noie-d3-resumed-20261129",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129",
+  "start_clean": true
+}

@@ -1,0 +1,11 @@
+{
+  "Python_AST": "PASS: ten product/test files",
+  "TypeScript": "PASS: offline noEmit, byte-matching accepted mobile copy",
+  "git_diff_check": "PASS",
+  "source_match": true,
+  "original_AD_assertions_unchanged": true,
+  "actual_model": "NOT_RUN",
+  "PostgreSQL": "NOT_RUN",
+  "iPhone": "NOT_RUN",
+  "SELF": "NOT_RUN"
+}

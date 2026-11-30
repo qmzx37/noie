@@ -1,0 +1,320 @@
+{
+  "final_counts": {
+    "FAIL": 1,
+    "PASS": 22
+  },
+  "final_run": "verified: one 23-case execution before last non-task-only Recovery guard",
+  "cases": [
+    {
+      "id": "AD12",
+      "status": "FAIL"
+    },
+    {
+      "id": "AD12S",
+      "status": "PASS"
+    },
+    {
+      "id": "AD12B",
+      "status": "PASS"
+    },
+    {
+      "id": "ADCUR",
+      "status": "PASS"
+    },
+    {
+      "id": "CU01",
+      "status": "PASS"
+    },
+    {
+      "id": "CU02",
+      "status": "PASS"
+    },
+    {
+      "id": "CU03",
+      "status": "PASS"
+    },
+    {
+      "id": "CU04",
+      "status": "PASS"
+    },
+    {
+      "id": "CU05",
+      "status": "PASS"
+    },
+    {
+      "id": "CU06",
+      "status": "PASS"
+    },
+    {
+      "id": "CU07",
+      "status": "PASS"
+    },
+    {
+      "id": "CU08A",
+      "status": "PASS"
+    },
+    {
+      "id": "CU09",
+      "status": "PASS"
+    },
+    {
+      "id": "CU10",
+      "status": "PASS"
+    },
+    {
+      "id": "CU11",
+      "status": "PASS"
+    },
+    {
+      "id": "CU12",
+      "status": "PASS"
+    },
+    {
+      "id": "CULOSS",
+      "status": "PASS"
+    },
+    {
+      "id": "CUEXPIRE",
+      "status": "PASS"
+    },
+    {
+      "id": "CUMUTATE",
+      "status": "PASS"
+    },
+    {
+      "id": "CUELAPSED",
+      "status": "PASS"
+    },
+    {
+      "id": "CUELAPSEDJ",
+      "status": "PASS"
+    },
+    {
+      "id": "CUCLOCK",
+      "status": "PASS"
+    },
+    {
+      "id": "AD12C",
+      "status": "PASS"
+    }
+  ],
+  "original": {
+    "AD12": "FAIL retained; semantic AD12S PASS, expectation review HOLD, no product time-policy relaxation",
+    "AD12B": "Original FAIL -> PASS",
+    "ADCUR": "Original FAIL -> PASS",
+    "CU08": "New test expected restricted DTO after root hash change; original FAIL retained. Existing API contract returns409; CU08A PASS, no assertion replacement"
+  },
+  "current_scope": [
+    {
+      "boundary": "current-only and typed current activity",
+      "result": "PASS",
+      "evidence": [
+        "ADCUR",
+        "CU01",
+        "CU02"
+      ]
+    },
+    {
+      "boundary": "past preference/current intent",
+      "result": "PASS",
+      "evidence": [
+        "CU03"
+      ]
+    },
+    {
+      "boundary": "schedule and multi-domain context",
+      "result": "PASS",
+      "evidence": [
+        "CU04",
+        "CU05"
+      ]
+    },
+    {
+      "boundary": "missing candidate vs supplied information",
+      "result": "PASS",
+      "evidence": [
+        "CU06"
+      ]
+    },
+    {
+      "boundary": "hypothesis/question/other/quote and false completion",
+      "result": "PASS",
+      "evidence": [
+        "CU07",
+        "CU10"
+      ]
+    },
+    {
+      "boundary": "source spans, independent purposes and root changes",
+      "result": "PASS",
+      "evidence": [
+        "CU08A",
+        "CU09",
+        "CUMUTATE"
+      ]
+    },
+    {
+      "boundary": "repair, single recommendation, extra-generation cap",
+      "result": "PASS",
+      "evidence": [
+        "CU11",
+        "AD12C"
+      ]
+    },
+    {
+      "boundary": "rollback, committed loss and replay",
+      "result": "PASS",
+      "evidence": [
+        "CU12",
+        "CULOSS"
+      ]
+    },
+    {
+      "boundary": "report time, expiry and clock mutation",
+      "result": "PASS",
+      "evidence": [
+        "CUELAPSED",
+        "CUELAPSEDJ",
+        "CUEXPIRE",
+        "CUCLOCK"
+      ]
+    }
+  ],
+  "write_separation": {
+    "counts": {
+      "PASS": 17
+    },
+    "domains": [
+      "Activity",
+      "ThingReport",
+      "PlaceEvent",
+      "Memory",
+      "DailyLifeEvent",
+      "GoalProgressEvent"
+    ],
+    "guarantee": "Zero delta from reading/current judgment. New AgentAction delta equals saved Recommendation delta, not execution authority."
+  },
+  "direct_impact": {
+    "adaptive-impact": [
+      {
+        "id": "AD01",
+        "status": "PASS"
+      },
+      {
+        "id": "AD02",
+        "status": "PASS"
+      },
+      {
+        "id": "AD08",
+        "status": "PASS"
+      },
+      {
+        "id": "AD09",
+        "status": "PASS"
+      },
+      {
+        "id": "AD11",
+        "status": "PASS"
+      },
+      {
+        "id": "AD13",
+        "status": "PASS"
+      },
+      {
+        "id": "AD14",
+        "status": "PASS"
+      },
+      {
+        "id": "AD15",
+        "status": "PASS"
+      },
+      {
+        "id": "AD16",
+        "status": "PASS"
+      },
+      {
+        "id": "ADREQ",
+        "status": "PASS"
+      },
+      {
+        "id": "ADCOMPAT",
+        "status": "PASS"
+      },
+      {
+        "id": "ADR2",
+        "status": "PASS"
+      },
+      {
+        "id": "ADLOSS",
+        "status": "PASS"
+      }
+    ],
+    "profile-impact": [
+      {
+        "id": "PRPAIRED",
+        "status": "PASS"
+      },
+      {
+        "id": "PR03",
+        "status": "PASS"
+      },
+      {
+        "id": "PR07",
+        "status": "PASS"
+      },
+      {
+        "id": "PR08",
+        "status": "PASS"
+      }
+    ],
+    "synthesis-impact": [
+      {
+        "id": "DS07",
+        "status": "PASS"
+      },
+      {
+        "id": "DS11",
+        "status": "PASS"
+      },
+      {
+        "id": "DS16",
+        "status": "PASS"
+      },
+      {
+        "id": "DS23",
+        "status": "PASS"
+      },
+      {
+        "id": "DS25",
+        "status": "PASS"
+      },
+      {
+        "id": "DSPAIRED",
+        "status": "PASS"
+      }
+    ],
+    "v1-impact": [
+      {
+        "id": "TP02",
+        "status": "PASS"
+      },
+      {
+        "id": "TP08",
+        "status": "PASS"
+      },
+      {
+        "id": "TP13",
+        "status": "PASS"
+      }
+    ],
+    "non-task-recovery-after": [
+      {
+        "id": "PJ09",
+        "status": "PASS"
+      }
+    ]
+  },
+  "local_acceptance": "Confirmed bounded local contracts satisfied; local closure can be approved. Whole D3 PARTIAL; no automatic next-stage start.",
+  "inherited": "Previous D3/A evidence reused; legacy pipeline34 PASS/1 FAIL and V07 original FAIL/expectation HOLD retained, not rerun",
+  "limitations": "Existing single Recommendation and bounded registered Tools. No universal profiles, unlimited receipts, whole-language or autonomous model PASS."
+}

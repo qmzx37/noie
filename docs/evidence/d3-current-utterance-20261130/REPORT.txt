@@ -1,0 +1,117 @@
+NOIE D-3: current-utterance judgment and bounded local acceptance
+2026-11-30 KST
+Product: 40015e88976d6a6afba31c4d5d35df8b2e38346d
+Parent: 2f4a30916e966f2761fd027c5cb9f7a4420743d5
+Branch: dev/noie-d3-resumed-20261129
+Worktree: C:\Users\qmzx3\noie-worktrees\d3-resumed-20261129
+Raw: C:\Users\qmzx3\AppData\Local\Temp\noie-d3-current-utterance-20261130-1
+Baseline detached worktree: ...\Temp\noie-d3-current-baseline-20261130-1 at2f4a309.
+Handoff SHA: documentation-only commit containing this file; resolve with
+git log -1 -- docs/evidence/d3-current-utterance-20261130/REPORT.txt.
+
+VERDICT
+Confirmed bounded D-3 local development can be closed upon user approval.
+Whole D-3 PARTIAL. No next-stage start or actual-model/operational PASS.
+
+ORIGINAL RESULTS
+Clean accepted product reproduced AD12/AD12B/ADCUR FAIL with original Assertions.
+AD12B and ADCUR now PASS; original AD test blob unchanged. AD12 original FAIL and
+expectation HOLD retained, separate AD12S semantic PASS. This Fixture has no stored
+Schedule or frozen clock; adapter timestamps are aware UTC, KST is display only.
+'지금 10분 있어' is not an explicit maximum under the accepted A parser. The60-
+minute proposal says '60분을 낼 수 있고...' conditionally, not known available time,
+elapsed work, scheduled time or completion. No parser/Assertion policy relaxation.
+CU04 separately uses an actual approved Schedule2 minutes away and reported10:
+the5-minute candidate is blocked and Recommendation0.
+
+CAUSE / PRODUCT FIX
+Deliberate current-only skips of inferred Goal/Schedule were treated as missing
+task requirements. Real failures/explicit prerequisites remain blocked; only the
+existing deliberate-skip case is exempt. Typed activity mode/material also wrongly
+required persistent rows. It now accepts exact current evidence, empty external
+proofs only for source-free activity targets, never fabricated Object/Place refs.
+Composition formerly accepted only joint expressions. Server-issued request-only
+current_utterance_judgment now supports already-Guard-validated short Suggestions,
+checks exact task source/purpose/time/dependencies and forbids foreign profiles.
+No arbitrary free-text bypass, approval transfer, new Memory or domain relation.
+Original Message.created_at now anchors task/reconsideration fingerprints, model
+input and response proofs. In the first development candidate CUELAPSED exposed
+10 reported minutes6 minutes earlier incorrectly admitting5: FAIL->PASS after
+anchoring to report time, not later model invocation. Free and typed paths check
+elapsed time; changing report time invalidates replay. Product never rewrites it.
+Compiler time errors use the existing single shared extra generation and reviewers.
+Source-free results are validated before taking the single stored-result slot.
+Missing model-proposed duration is distinguished from already supplied user time;
+no repeated availability question. Safe holds are not recommendation success.
+Review found an introduced non-task Recovery regression in deadline parsing;
+existing PJ09 FAIL->PASS after returning unchanged behavior for unmarked responses.
+This was a candidate regression, not an old product defect.
+
+FILES / RESPONSIBILITIES
+current_utterance_judgment: strict request material, unchanged Guard, purpose/time.
+joint_judgment: source-free activity-only material and original report clock.
+recommendation_adapter: exact current evidence and server report timestamp input.
+profile_reconsideration: typed time error in existing bounded repair contract.
+task_plan/chat_agent_integration_service: already loaded report time reused.
+task_response: verified current adoption, dependency/slot safety, duration status.
+task_response_binding: clock equality, adoption/Recovery deadline, non-task guard.
+lv4_production_service: deliberate-skip distinction and server material issuance.
+No schema/Migration/mobile/UI/approval-policy changes. Ten product/test files.
+
+ACTUAL VERIFICATION
+Main23 cases:22 PASS /1 original AD12 FAIL. PASS: AD12S AD12B ADCUR CU01 CU02 CU03
+CU04 CU05 CU06 CU07 CU08A CU09 CU10 CU11 CU12 CULOSS CUEXPIRE CUMUTATE CUELAPSED
+CUELAPSEDJ CUCLOCK AD12C. Separate strengthened write-separation17 PASS: no added
+Activity/ThingReport/PlaceEvent/Memory/Daily/Goal Progress; Action delta equals
+saved Suggest Recommendation delta. Counts overlap, not unique intelligence sum.
+CU08 new-test FAIL retained: existing root hash mismatch API returns409, not a200
+restricted DTO; CU08A confirms original API contract. No API/Assertion replacement.
+Current source changed inside first callback ->403/callback1/Recommendation0,
+no second transmission. Time expired/source clock altered -> old response blocked.
+Rollback/committed-response-loss reuse same Recommendation/Action/attempt/result,
+exact replay and DB fingerprint, model0, no duplicates or execution authority.
+CU11 callbacks2 (one repair); CU09/AD12C3 (two initial+one shared repair).
+Direct impact separate runs: adaptive13 PASS, Profile4 PASS (includes cost),
+synthesis6 PASS (includes cost), v1 task3 PASS, non-task Recovery PJ09 PASS.
+Full legacy pipeline/completed Agent suites/model connection audit not repeated.
+
+ACTUAL CHROME
+Chrome158.0.8127.38 headless/Expo48 accepted offline build/fresh isolated profiles/
+synthetic auth+model/actual local RAM-ASGI broker. Initial5 PASS; targeted wording1
+PASS; final report-clock normal/repair2 PASS: five distinct flows, not8 unique or
+one final integrated5-case run. Screenshots visually inspected; DOM/sessions JSON/
+DB compared. Automatic reload /chat0, original local JSON preserved, duplicate
+and domain-write delta0. Invalid old source body hidden, independent valid reply
+still visible.409 is not labelled explicit restricted200. Post-render/reload, not
+first-paint/native certification. Workers/hosts stopped; external attempts blocked.
+
+COST / CHECKS
+Same DB snapshots: normal SQL1041->1041/DML15/callback1/input29860/schema7255;
+synthesis1047->1047/DML14/callback1/input29850/schema7255 (original char convention).
+ADCUR79/held/model0 ->355/recommendation/model1 is changed behavior, not speedup.
+Replay SQL23/DML1 no-net-change lock, model0. Current-only input26066/schema5256
+includes report time; annotation adds no separate DB lookup/model call. Routing
+input23458/schema17840 characters unchanged. Chars are not tokens. API SQL excludes
+outer test assertions; broker SQL includes them. Clock fault injection adds DML.
+No latency/production performance claim; Object4571/Place2339 costs unresolved.
+Python AST10, offline TypeScript noEmit, diff/staged review and committed-source
+match PASS. Mobile77 runtime hashes and accepted build assets unchanged. Original
+fixtures/worktrees/failures preserved. Durable inputs/outputs/reviews/clock and
+DB deltas, browser JSON/screenshots, acceptance/cost/source/build/handoff matrices
+and raw hashes stored here; no profiles/credentials committed.
+
+ACCEPTANCE / REMAINDER
+No confirmed mandatory product defect remains in the agreed bounded local scope:
+purpose-based A cooperation, dependencies/limited Tools, independent results,
+current/history separation, shared repair limit, single Recommendation, source/
+approval/seal/Recovery safety. Current-only gap implemented, not excluded.
+Existing limits do not claim unlimited receipts/Tools/profiles or full language
+understanding. Actual model current understanding/depth/planning/reasoning and SELF
+reuse NOT_RUN; unused model contrast/failure criteria preserved separately.
+Actual PostgreSQL Migration/independent concurrency and iPhone remain integration.
+Legacy34 PASS/1 FAIL, V07 original FAIL/expectation HOLD and A-C/Place/Object original
+results/closures preserved. D-common separately approved next:4571/2339/shared
+costs and endpoint/context/input-size issues; then independent H12, A-D integration,
+iPhone, separately approved operations. Object compatibility/PG concurrency/Safe
+Mode adoption/Behavior/shared-response partial reuse HOLD, Release BLOCKED.
+No production access, Migration, download, paid API, push, merge, deployment or SELF.
