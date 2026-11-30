@@ -324,7 +324,7 @@ def validate_recovery_binding(db, context, row, action, *, response=None, now=No
         return envelope
     schedule_snapshots=[]
     from contextlib import nullcontext
-    with read_scope(db) if any(s.domain=='schedule' for s in envelope.evidence) else nullcontext():
+    with read_scope(db) if any(s.domain in {'schedule','place'} for s in envelope.evidence) else nullcontext():
         for source in envelope.evidence:
             original = db.get(Message,context.user_message_id,populate_existing=True)
             snapshot=_source_snapshot(db, source, now,question=original.content)

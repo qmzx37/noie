@@ -124,20 +124,24 @@ def validate_material(db,owner,source,material):
 
 
 def _validate_material(db,owner,source,material):
-    from agent.chat_recommendation_binding import SourceBinding,_source_snapshot,digest
-    from agent.place_experience_service import read_place_source
+    from agent.chat_recommendation_binding import SourceBinding,digest
+    from agent.place_experience_service import read_place_sources
     from datetime import datetime,timezone
     summaries={};origins={};proofs={}
     now=datetime.now(timezone.utc)
-    for raw in material.sources:
-        link=SourceBinding.model_validate(raw)
-        if link.domain!='place' or link.owner_id!=owner or link.evidence_ref in proofs:
-            raise ValueError('place_suggestion_owner_changed')
-        try:
-            origin=read_place_source(db,owner,link.record_id,now,source.content)
-            if digest(_source_snapshot(db,link,now,question=source.content))!=link.snapshot_sha256:
-                raise ValueError('place_suggestion_source_changed')
-        except PermissionError:raise ValueError('place_suggestion_source_changed') from None
+    links=[SourceBinding.model_validate(raw) for raw in material.sources]
+    if (any(link.domain!='place' or link.owner_id!=owner for link in links)
+            or len({link.evidence_ref for link in links})!=len(links)):
+        raise ValueError('place_suggestion_owner_changed')
+    try:current=read_place_sources(db,owner,(link.record_id for link in links),now,source.content)
+    except PermissionError:raise ValueError('place_suggestion_source_changed') from None
+    for raw,link in zip(material.sources,links):
+        origin=current[link.record_id]
+        # 이 계약은 사용자 preference/visit 보고만 허용합니다. 현재 위치의 별도 snapshot과 혼합하지 않습니다.
+        if (json.loads(origin.summary)['kind'] not in {'preference','visit'}
+                or (origin.source_ids or (origin.message_id,))!=link.message_ids
+                or digest(origin.snapshot)!=link.snapshot_sha256):
+            raise ValueError('place_suggestion_source_changed')
         summaries[link.evidence_ref]=origin.summary;origins[link.evidence_ref]=origin;proofs[link.evidence_ref]=raw
     if select_material(material.candidate,source.content,summaries,origins,proofs)!=material:
         raise ValueError('place_suggestion_material_changed')

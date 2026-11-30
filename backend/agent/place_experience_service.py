@@ -148,11 +148,18 @@ def _report_rows(db, user_id, now, question):
 
 
 def read_place_source(db, user_id, record_id, now, question):
+    return read_place_sources(db,user_id,(record_id,),now,question)[record_id]
+
+
+def read_place_sources(db, user_id, record_ids, now, question):
+    """한 읽기 단계에서 요청한 원천만 돌려줍니다. 이후 검증 단계의 캐시는 아닙니다."""
     from agent.lv4.place_context import place_question
     if not question or not place_question(question):
         raise PermissionError('place_question_unavailable')
+    wanted=set(record_ids);found={}
     for row in report_rows(db, user_id, now, question):
         origin = row.get('_place_origin')
-        if origin is not None and origin.record_id == record_id:
-            return origin
-    raise PermissionError('place_report_source_unavailable')
+        if origin is not None and origin.record_id in wanted:
+            found[origin.record_id]=origin
+    if set(found)!=wanted:raise PermissionError('place_report_source_unavailable')
+    return found

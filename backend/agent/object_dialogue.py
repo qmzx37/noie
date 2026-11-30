@@ -73,6 +73,7 @@ def validate_approval(db,row):
         raise ValueError('object_question_changed')
 
 
+@readonly
 def validate_state(db,principal,conversation,state):
     if not timedelta(0)<=datetime.now(timezone.utc)-datetime.fromisoformat(state['at'])<=timedelta(minutes=15):raise ValueError('object_question_expired')
     for entry in [*state.get('things',[]),*state.get('targets',[])]:
@@ -154,6 +155,7 @@ def prepare(request,context,principal,factory,tool,args):
         return str(saved.action_id)
 
 
+@readonly
 def review(db,principal,conversation,row):
     from agent.object_action_admission import confirm_source,validate_execution
     if row.status=='pending_confirmation':confirm_source(db,row)

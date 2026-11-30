@@ -14,6 +14,7 @@ from agent.object_identity_service import ObjectIdentityError, read_identity_men
 from agent.thing_apply_schemas import APPLY_TOOL, ApplyReceipt, ApplyTransitionArguments, apply_binding
 from agent.thing_management_schemas import ARGUMENTS, ThingOperationReceipt
 from agent.thing_transition_schemas import TransitionPlan, digest, transition_binding
+from agent.place_read_scope import memo
 from models.agent_action import AgentAction
 from models.message import Message
 from models.object_alias import ObjectAlias
@@ -68,6 +69,8 @@ def _component(db, identity_id):
         ids = next_ids
 
 
+@memo('object.effective_history', lambda db, owner, identity_id, *, require_finalized=True:
+      (owner, identity_id, require_finalized))
 def replay_effective_history(db, owner, identity_id, *, require_finalized=True):
     """No mutation: unexplained rows, revision forks, lost proof and cycles reject."""
     from agent.object_identity_service import validate_identity_origin
