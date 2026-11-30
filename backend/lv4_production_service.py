@@ -531,6 +531,7 @@ class Lv4ProductionDecision:
     object_question: dict | None = field(default=None, repr=False)
     place_suggestion: dict | None = field(default=None, repr=False)
     joint_judgment: dict | None = field(default=None,repr=False)
+    current_utterance_judgment: dict | None = field(default=None,repr=False)
 
     def audit(self):
         value = dict(status=self.status, source="lv4", confidence=self.confidence,
@@ -551,6 +552,7 @@ class Lv4ProductionDecision:
         if self.place_suggestion is not None:
             value['place_suggestion']=self.place_suggestion
         if self.joint_judgment is not None:value['joint_judgment']=self.joint_judgment
+        if self.current_utterance_judgment is not None:value['current_utterance_judgment']=self.current_utterance_judgment
         if self.evidence_complete and any(link.domain=='goal' and link.validity=='VERIFIED_SOURCE'
                 and link.evidence_ref=='goal_0' for link in self.evidence_links):
             value['reported_goal']={'version':'declared-goal-context-v1','reference':'goal_0'}
@@ -1136,7 +1138,9 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
                     task_plan.finish(False)
                     return deferred_lv4_decision()
             if any(d.source in {'schedule','goal'} and (d.status == 'failed' or
-                    (task_plan is not None and d.status == 'skipped' and d.source in task_plan.sources()))
+                    (task_plan is not None and d.status == 'skipped' and d.source in task_plan.sources()
+                     and (not current_only or any(t.kind=='read' and t.source==d.source and t.task_id in task_plan.required()
+                         for t in task_plan.plan.tasks))))
                     for d in bridge.diagnostics):
                 return deferred_lv4_decision()
             body_origin = bridge.context._body_origin
@@ -1204,6 +1208,10 @@ def _try_lv4_with_memory_policy(*, context, text, memories, fallback_candidate=N
             # pipeline의 partial 실패가 내부 권한 거부를 숨겨도 이 경계에서 다시 fail-closed합니다.
             require_private_model_access()
             decision = project_lv4_decision(result, text)
+            if (composed and current_only and decision.status=='ADOPTED' and decision.evidence_complete
+                    and not decision.evidence_links and decision.joint_judgment is None):
+                from agent.current_utterance_judgment import Material
+                decision=replace(decision,current_utterance_judgment=Material(question=text,captured_at=task_plan.reported_at).model_dump(mode='json'))
             if task_plan is not None:
                 task_plan.finish(decision.status == 'ADOPTED')
             if not current_only and decision.status == "TECHNICAL_FAILURE" and _safe_lv3_fallback(pipeline_context, fallback_candidate):

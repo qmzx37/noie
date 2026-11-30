@@ -101,7 +101,8 @@ class OpenAIRecommendationAdapter:
         object_mode = any(e.source_type == 'object' for e in evidence)
         from agent.activity_comparison import categories
         activity_mode=(bool(categories(context.current_utterance))
-            and any(e.source_type in {'schedule','goal'} or (e.source_type=='state' and e.evidence_ref in {'body_source','emotion_source','cognitive_source'}) for e in evidence)
+            and any(e.source_type in {'schedule','goal'} or (e.source_type=='state' and e.evidence_ref in {'body_source','emotion_source','cognitive_source'})
+                or (e.source_type=='utterance' and e.evidence_ref=='current' and e.summary==context.current_utterance) for e in evidence)
             and not any(e.source_type=='state' and (e.evidence_ref or '').startswith('behavior_') for e in evidence))
         joint_mode=place_mode or object_mode or activity_mode
         if joint_mode:
@@ -184,6 +185,14 @@ class OpenAIRecommendationAdapter:
                    "reference_time": context.reference_time.isoformat(),
                    "state_opinion": context.state_opinion.model_dump(mode="json", exclude={"evidence", "suggested_actions", "resolution"}) if context.state_opinion else None,
                    "recommendation_evidence": standard_evidence}
+        from agent.task_plan import current_task_plan
+        from .recommendation_specialist import current_only_request
+        runtime=current_task_plan()
+        if (runtime is not None and runtime.active_task is not None and runtime.query()==context.current_utterance
+                and current_only_request(context.current_utterance,context.reference_time)):
+            if runtime.reported_at is None or runtime.reported_at.utcoffset() is None:raise ValueError('current_report_time_missing')
+            payload['utterance_reported_at']=runtime.reported_at.isoformat()
+            purpose+=' Relative time bounds belong to utterance_reported_at, not model-call time. Account for elapsed time using reference_time; do not invent duration, capacity or completion.'
         from .reconsideration import current_reconsideration
         reconsideration = current_reconsideration(context.current_utterance)
         if reconsideration is not None:

@@ -45,6 +45,7 @@ class TaskRuntime:
     attempted_orders: set = field(default_factory=set)
     active_task: str | None = None
     tool_calls: list = field(default_factory=list)
+    reported_at: object | None = None
 
     def validate(self, actions):
         try:
@@ -233,6 +234,7 @@ class TaskRuntime:
     def fingerprint(self):
         from agent.lv4.reconsideration import digest
         return digest(dict(plan=self.plan.model_dump(mode='json'), owner=str(self.owner), message=str(self.message_id),active_task=self.active_task,
+            reported_at=self.reported_at,
             input_sha256=sha256(self.question.encode()).hexdigest(), tasks=self.tasks))
 
     def audit(self):

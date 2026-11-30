@@ -18,13 +18,14 @@ STATUSES = {
     'approval_required': '승인 절차가 필요한 변경이라 실행하지 않았어요. 기존 확인 절차에서 대상을 확인해 주세요.',
     'needs_input': '대상과 요청 내용을 더 확인해야 해서 이 작업은 진행하지 않았어요.',
     'held': '판단 근거를 확인하지 못해 이 제안은 보류했어요.',
+    'duration_unavailable': '말씀하신 시간 범위는 확인했지만 제안 후보의 소요 범위가 없어 이 판단은 보류했어요.',
 }
 
 
 class Part(BaseModel):
     model_config = ConfigDict(extra='forbid')
     task_id: str
-    status: Literal['completed','empty','failed','blocked','unavailable','approval_required','needs_input','held']
+    status: Literal['completed','empty','failed','blocked','unavailable','approval_required','needs_input','held','time_required','duration_unavailable']
     sources: tuple[SourceBinding,...] = Field(default=(),max_length=7)
     facts: tuple[str,...] = Field(default=(),max_length=7)
     judgment: dict | None = None
@@ -133,7 +134,10 @@ def render(material):
     for part in material.parts:
         task=by_id[part.task_id]
         if not task.answer and task.kind!='judge':continue
-        if material.expression_version=='task-expression-v2' and part.status=='needs_input' and task.kind=='judge':
+        if part.status=='time_required':
+            from agent.activity_comparison import READINESS_QUESTION
+            body=READINESS_QUESTION
+        elif material.expression_version=='task-expression-v2' and part.status=='needs_input' and task.kind=='judge':
             body='이 판단은 아직 진행하지 않았어요. 한 요청에는 추천 한 건만 저장할 수 있어서, 이 질문을 별도로 보내 주세요.'
         elif material.expression_version=='task-expression-v2' and part.status=='blocked' and task.depends_on:
             missing=[by_id[d] for d in task.depends_on if parts[d].status=='empty']
@@ -195,6 +199,11 @@ def validate_sources(db,owner,task,part,plan):
         if part.judgment is not None:
             from agent.joint_judgment import validate_material
             value=part.judgment
+            from agent import current_utterance_judgment as current
+            if current.marked(value['decision']):
+                if part.sources:raise ValueError('task_current_judgment_external_source')
+                current.check(value['arguments'],value['reply'],value['decision'],query_for(plan,task))
+                return
             validate_material(db,owner,query_for(plan,task),value['arguments'],value['reply'],value['decision'],part.sources)
             return
         values=[]
@@ -231,8 +240,11 @@ def seal_parts(runtime,parts,factory):
 
 def require_dependencies(runtime,task,part,parts):
     from agent.joint_judgment import Material as Judgment
-    material=Judgment.model_validate(part.judgment['decision']['joint_judgment'])
-    used={ref for choice in material.plan.choices for ref in choice.refs()}
+    from agent.current_utterance_judgment import marked as current_marked
+    if current_marked(part.judgment['decision']):used=set()
+    else:
+        material=Judgment.model_validate(part.judgment['decision']['joint_judgment'])
+        used={ref for choice in material.plan.choices for ref in choice.refs()}
     supplied={(b.domain,b.record_id,b.message_ids) for b in part.sources if b.evidence_ref in used}
     for key in runtime.ancestors(task.task_id):
         previous=parts[key]
@@ -270,14 +282,23 @@ def _compose(runtime,context,factory,memories):
                         with task_scope(runtime):value=try_lv4_production_decision(context=context,text=runtime.question,memories=memories)
                     finally:runtime.active_task=None
                     from agent.joint_judgment import marked as joint_marked
-                    if value.recommendation is not None and value.evidence_complete and joint_marked(value.audit()):
+                    from agent.current_utterance_judgment import marked as current_marked
+                    from agent.activity_comparison import READINESS_QUESTION
+                    if value.recommendation is not None and value.evidence_complete and (joint_marked(value.audit()) or current_marked(value.audit())):
                         bindings=tuple(_binding(l.domain,l.evidence_ref,runtime.owner,l.record_id,l.message_ids,l.snapshot,l.usage)
                             for l in value.evidence_links if l.validity=='VERIFIED_SOURCE')
                         part=Part(task_id=key,status='completed',sources=bindings,judgment=dict(reply=value.reply,
                             arguments=value.recommendation.model_dump(mode='json'),decision=value.audit(),source='lv4',
                             relationship_bound=any(l.domain=='relationship' for l in value.evidence_links)))
-                        try:require_dependencies(runtime,task,part,parts)
+                        try:
+                            if not bindings:
+                                with factory() as db:validate_sources(db,runtime.owner,task,part,runtime.plan)
+                            require_dependencies(runtime,task,part,parts)
                         except ValueError:part=Part(task_id=key,status='unavailable')
+                    elif value.status=='NEEDS_INPUT' and value.reply==READINESS_QUESTION:
+                        from agent.lv4.recommendation_specialist import current_only_request
+                        known_time=current_only_request(query_for(runtime.plan,task),datetime.now(timezone.utc))
+                        part=Part(task_id=key,status='duration_unavailable' if known_time else 'time_required')
                     else:part=Part(task_id=key,status='held')
             elif task.kind=='record' and runtime.tasks[key]=='completed':
                 from models import AgentAction

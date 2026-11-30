@@ -29,6 +29,14 @@ def check(db,context,response,raw):
             raise ValueError('task_response_dependency_changed')
         if part.status=='completed':validate_sources(db,context.user_id,task,part,material.plan)
         if part.judgment is not None:
+            from agent import current_utterance_judgment as current
+            value=part.judgment['decision']
+            if current.marked(value):captured=current.Material.model_validate(value[current.KEY]).captured_at
+            elif not part.sources:
+                from agent.joint_judgment import Material as Joint
+                captured=Joint.model_validate(value['joint_judgment']).captured_at
+            else:captured=None
+            if captured is not None and captured!=source.created_at:raise ValueError('task_report_time_changed')
             from agent.task_response import require_dependencies
             require_dependencies(runtime,task,part,parts)
         if part.action_proof is not None and (part.action_proof.get('message')!=str(source.id)
@@ -64,6 +72,7 @@ def verify(db,context,assistant,response):
 
 
 def adoption_deadline(db,decision,now,*,for_recovery=False):
+    if not marked(decision):return None
     from types import SimpleNamespace
     from datetime import timedelta
     from agent.task_response import bound_sources
@@ -71,6 +80,14 @@ def adoption_deadline(db,decision,now,*,for_recovery=False):
     sources=bound_sources(decision)
     envelope=SimpleNamespace(evidence=sources)
     deadlines=[reader(db,envelope,now) for reader in (body_adoption_deadline,emotion_adoption_deadline,cognitive_adoption_deadline)]
+    from agent import current_utterance_judgment as current
+    material=Material.model_validate(decision['task_response'])
+    for part in material.parts:
+        value=part.judgment
+        if value is not None and current.marked(value['decision']):
+            task=next(t for t in material.plan.tasks if t.task_id==part.task_id)
+            from agent.task_response import query_for
+            deadlines.append(current.check(value['arguments'],value['reply'],value['decision'],query_for(material.plan,task),now=now))
     from models import Message
     for source in sources:
         if for_recovery and source.domain=='place':

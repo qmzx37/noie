@@ -52,9 +52,17 @@ class Material(ContractModel):
     plan:JointPlan
     question:ShortText
     captured_at:AwareDatetime
-    rows:dict[str,dict]=Field(min_length=1,max_length=7)
-    sources:tuple[dict,...]=Field(min_length=1,max_length=7)
+    rows:dict[str,dict]=Field(max_length=7)
+    sources:tuple[dict,...]=Field(max_length=7)
     expression_version:Literal['comparison-v1','comparison-v2']='comparison-v1'
+
+    @model_validator(mode='after')
+    def current_request_only(self):
+        # 외부 근거가 없는 경우에도 기존 활동 목적/시간 검증과 원문 봉인은 필요합니다.
+        if (not self.rows or not self.sources) and (self.rows or self.sources or
+                any(c.activity is None or c.refs() for c in self.plan.choices)):
+            raise ValueError('joint_empty_external_source')
+        return self
 
     def arguments(self):
         from agent.recommendation_schemas import RecommendationArguments
@@ -286,8 +294,13 @@ def compile_material(plan,context,evidence,links):
     proofs=tuple(SourceBinding(domain=link.domain,evidence_ref=ref,owner_id=link.owner_id,record_id=link.record_id,
         message_ids=link.message_ids,snapshot_sha256=digest(link.snapshot),usage='MODEL_REPORTED_USED').model_dump(mode='json')
         for ref,link in sources.items())
+    from agent.task_plan import current_task_plan
+    runtime=current_task_plan();captured=context.reference_time
+    if not rows and runtime is not None and runtime.plan.version=='request-tasks-v2':
+        if runtime.query()!=context.current_utterance or runtime.reported_at is None:raise ValueError('joint_current_report_unbound')
+        captured=runtime.reported_at
     result=Material(plan=JointPlan(version=PROFILE,choices=tuple(valid),comparison=plan.comparison if len(valid)>1 else None),question=context.current_utterance,
-        captured_at=context.reference_time,rows=rows,sources=proofs,expression_version='comparison-v2')
+        captured_at=captured,rows=rows,sources=proofs,expression_version='comparison-v2')
     result.arguments()
     return result,rejected
 

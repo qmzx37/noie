@@ -6,7 +6,8 @@ import json
 REPAIRABLE = {
     'joint-judgment-v1': {'joint_constraint_omitted', 'joint_current_fault_unconfirmed',
         'joint_working_unconfirmed', 'joint_ownership_unconfirmed', 'joint_immediate_visit_unproven',
-        'joint_place_experience_omitted', 'joint_duplicate_meaning', 'joint_current_use_unavailable'},
+        'joint_place_experience_omitted', 'joint_duplicate_meaning', 'joint_current_use_unavailable',
+        'activity_time_unproven'},
     'place-suggestion-v1': {'place_suggestion_experience_omitted', 'place_suggestion_purpose_unconfirmed',
         'place_suggestion_preference_unconfirmed', 'place_suggestion_report_unconfirmed'},
     'place_question': {'place_question_purpose_unconfirmed', 'place_question_report_unconfirmed'},

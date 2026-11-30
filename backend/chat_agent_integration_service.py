@@ -106,7 +106,7 @@ def prepare_chat_recommendation(
         routing._memory_use_authority = authority_sidecar(SimpleNamespace(user_id=user_id, request_id=request_id))
         if routing.task_plan is not None:
             from agent.task_plan import TaskRuntime
-            runtime = TaskRuntime(routing.task_plan, user_id, message.id, message.content).validate(routing.actions)
+            runtime = TaskRuntime(routing.task_plan, user_id, message.id, message.content,reported_at=message.created_at).validate(routing.actions)
             routing._task_runtime = runtime
             runtime.prerequisites(lambda orders: run_chat_agent_integration(message.id, request_id, routing,
                 only_orders=orders))
