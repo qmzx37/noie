@@ -187,6 +187,7 @@ test('HX03: fresh source-bound replies enter readback on reconnect, not automati
   vm.runInNewContext(ts.transpileModule('('+effect+')',{compilerOptions:{target:ts.ScriptTarget.ES2020}}).outputText,box)();
   events.offline();assert.equal(keys.size,0);assert.equal(projectIds.size,0);
   events.online();assert.ok(keys.has('c:m'));assert.ok(projectIds.has('p'));assert.equal(writes,0);
+  assert.doesNotThrow(()=>vm.runInNewContext(ts.transpileModule('('+effect+')',{compilerOptions:{target:ts.ScriptTarget.ES2020}}).outputText,{window:{}})());
 });
 test('H11: browser offline and an unreachable backend are distinct, neither proves rollback', async () => {
   for (const online of [false,true]) {

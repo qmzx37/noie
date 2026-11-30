@@ -462,7 +462,8 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   const [restoredProjectMessages, setRestoredProjectMessages] = useState<Set<string>>(new Set());
   const [restoredProjectViews, setRestoredProjectViews] = useState<RestoredViews>({ sessionId: "", values: {} });
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || typeof window.addEventListener !== "function" ||
+        typeof window.removeEventListener !== "function") return;
     const revisit = () => setConnectionVisit(value => value + 1);
     const reconnect = () => {
       // Fresh server replies also need current rights on return; local-only reports are not synchronized.
