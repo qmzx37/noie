@@ -1,0 +1,47 @@
+{
+  "ready": true,
+  "owner": "2ead5b14-2f43-468d-85f5-e6e59f1f17e2",
+  "conversation": "fc5b3f5e-332d-4a22-b718-415d1fdd5601",
+  "audit": {
+    "fingerprint": "a9a6570eea99441e9dfef2121425191789e79f7e96b64353f3eda1f4b911d372",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 2,
+    "model_calls": 0,
+    "place_links": 3,
+    "place_revisions": 0,
+    "actions": [
+      {
+        "id": "dcfa8f1e-893c-54da-a11a-7704c0796f4a",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "076ed28c-b440-5dde-8de1-79e3e24e2cf5",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "e1a2966e-5d61-490a-ad5f-d62d8bcf59a3",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "0cda8980-2085-44cf-ad8d-cb1b4dfccc4b",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "a8d0cd1e-b01c-4637-90ba-a3982b7c3eaa",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      }
+    ]
+  }
+}

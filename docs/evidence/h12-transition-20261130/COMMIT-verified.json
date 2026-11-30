@@ -1,0 +1,60 @@
+{
+  "product": "bd43851a2b0db4e3341a538fd1df5cf126e9b046",
+  "verified_runtime_file_count": 83,
+  "files": [
+    {
+      "path": "mobile/App.tsx",
+      "sha256": "f8ce8ae535d0ddec5ffb88736d37ae6847edc16c974ff0c403acbd6713270280",
+      "git_blob": "5414b21692a70e8be5daa9fc3ea9048059f115b6",
+      "committed_matches_verified": true
+    },
+    {
+      "path": "mobile/src/auth/chatAuthFetch.ts",
+      "sha256": "549b6dbcfe22dba384c0865e6d316bdd820c5374ebb3a45299a3fdb033a864ec",
+      "git_blob": "2de76f7927a5aaa1ce35a501ef935e167649df05",
+      "committed_matches_verified": true
+    },
+    {
+      "path": "mobile/src/noie/noieApi.ts",
+      "sha256": "387ccb73275370314bd84caf0cc92edd730e4e2d9a70e92a190a456e1550a33c",
+      "git_blob": "e4a85e7b94202629673d6a66f02d1658d555b7ac",
+      "committed_matches_verified": true
+    },
+    {
+      "path": "mobile/src/noie/restoredProposal.ts",
+      "sha256": "41faced659e899e269b8992c591fcca6ceecf9fd972d6c5e9f510b5c779927ec",
+      "git_blob": "8f8af206e53625630ce496223da1049d601a2be5",
+      "committed_matches_verified": true
+    },
+    {
+      "path": "mobile/src/noie/types.ts",
+      "sha256": "00e1e3d7f109634568aa521b1b049cdd922038f05d1b96e8d90431fd3811a1ad",
+      "git_blob": "9cf35fd54f39e26ae8d4e2855f1cc9258e99ed33",
+      "committed_matches_verified": true
+    },
+    {
+      "path": "mobile/tests/auth.test.cjs",
+      "sha256": "39ddd55b29c259b3b7de57fb80beaca614d12632425bd4ee108fb123110648be",
+      "git_blob": "884229c08cf40ab7e5f7ba0c7a4a33c48c4a25f3",
+      "committed_matches_verified": true
+    },
+    {
+      "path": "mobile/src/noie/pendingChat.ts",
+      "sha256": "05c3ef79f29e68b42d57b8aa51705f40668fbfc51af2c0c8922422f12ffc0f93",
+      "git_blob": "3e908ce0ef53bf693e0e3619e3ddeec247ba3262",
+      "committed_matches_verified": true
+    },
+    {
+      "path": "mobile/tests/transition.test.cjs",
+      "sha256": "f64f1989ba441f600e3ee0010c5bb09dad3d48fbc1f5b78c5e8c1a408ff38b3f",
+      "git_blob": "f0c170af1f2060c0d5549569335c8a95a5effbb6",
+      "committed_matches_verified": true
+    },
+    {
+      "path": "backend/evals/h12_transition_tests.py",
+      "sha256": "88e886f26d8662c9e31d1f826fadc2ced1dbf975cece2780cd57a91653ecae69",
+      "git_blob": "a345468279f7d2e129209770f5fecdfc451b7cde",
+      "committed_matches_verified": true
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n20:05\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 연결 전환 검증\n+\n독서할 장소를 추천해줘.\n현재 표시할 수 없는 이전 응답이에요.\n전송",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"65370146-b4de-4716-ba61-1d682411e0c1\",\"messages\":[{\"id\":\"user-1796036740711-s9pl8jt7n6\",\"role\":\"user\",\"text\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T11:05:40.711Z\"},{\"id\":\"assistant-1796036740711-il9n0vuanc\",\"role\":\"assistant\",\"text\":\"직접 보고하신 선호 \\\"나는 독서할 때 Atlas를 좋아해.\\\"와 경험 \\\"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\\\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\\n- 선택 후보: \\\"Atlas 별관\\\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.\",\"reply\":\"직접 보고하신 선호 \\\"나는 독서할 때 Atlas를 좋아해.\\\"와 경험 \\\"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\\\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\\n- 선택 후보: \\\"Atlas 별관\\\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"독서할 장소를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"65370146-b4de-4716-ba61-1d682411e0c1\",\"messageId\":\"5560ad11-5df8-490b-aa5f-99781183e36f\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"독서할 장소를 추천해줘.\",\"normalizedText\":\"독서할 장소를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T11:05:40.711Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:05:41.736Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "e45cedf1082e7a165e6cd18615808ed3ad84ab7d75d8a9a106776daebef46a68",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 3,
+    "model_calls": 1,
+    "place_links": 3,
+    "place_revisions": 0,
+    "actions": [
+      {
+        "id": "6d2af706-8806-5910-b708-c1d3fb305d01",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "63771540-7c54-5b8e-86d8-a4e916db6570",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "10ef4f52-f837-4f8c-95ed-31b9cc2ab156",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "aab71cb4-cea6-442a-b40c-cf3ff5549e6b",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "58d0255f-3cfe-4108-ac2b-719fa08b2e4d",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "643f31f9-46a3-5816-ab0c-e015c77fed18",
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "attempt": 1
+      }
+    ]
+  },
+  "observer": {
+    "installedAt": 8.399999976158142,
+    "readyState": "loading",
+    "mutationCount": 31,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 74,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 74.30000001192093,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 74.30000001192093,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 74.30000001192093,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 74.30000001192093,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 74.30000001192093,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 74.30000001192093,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 74.30000001192093,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 74.30000001192093,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 74.30000001192093,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 74.30000001192093,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 74.30000001192093,
+        "kind": "added",
+        "text": "20:05"
+      }
+    ],
+    "responses": [
+      {
+        "at": 269.5,
+        "status": 200
+      },
+      {
+        "at": 1937.199999988079,
+        "status": 200
+      }
+    ],
+    "storage": [
+      {
+        "at": 79.69999998807907,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"65370146-b4de-4716-ba61-1d682411e0c1\",\"messages\":[{\"id\":\"user-1796036740711-s9pl8jt7n6\",\"role\":\"user\",\"text\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T11:05:40.711Z\"},{\"id\":\"assistant-1796036740711-il9n0vuanc\",\"role\":\"assistant\",\"text\":\"직접 보고하신 선호 \\\"나는 독서할 때 Atlas를 좋아해.\\\"와 경험 \\\"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\\\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\\n- 선택 후보: \\\"Atlas 별관\\\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.\",\"reply\":\"직접 보고하신 선호 \\\"나는 독서할 때 Atlas를 좋아해.\\\"와 경험 \\\"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\\\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\\n- 선택 후보: \\\"Atlas 별관\\\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"독서할 장소를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"65370146-b4de-4716-ba61-1d682411e0c1\",\"messageId\":\"5560ad11-5df8-490b-aa5f-99781183e36f\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"독서할 장소를 추천해줘.\",\"normalizedText\":\"독서할 장소를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T11:05:40.711Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:05:41.736Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"65370146-b4de-4716-ba61-1d682411e0c1\",\"messages\":[{\"id\":\"user-1796036740711-s9pl8jt7n6\",\"role\":\"user\",\"text\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T11:05:40.711Z\"},{\"id\":\"assistant-1796036740711-il9n0vuanc\",\"role\":\"assistant\",\"text\":\"직접 보고하신 선호 \\\"나는 독서할 때 Atlas를 좋아해.\\\"와 경험 \\\"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\\\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\\n- 선택 후보: \\\"Atlas 별관\\\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.\",\"reply\":\"직접 보고하신 선호 \\\"나는 독서할 때 Atlas를 좋아해.\\\"와 경험 \\\"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\\\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\\n- 선택 후보: \\\"Atlas 별관\\\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"독서할 장소를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"65370146-b4de-4716-ba61-1d682411e0c1\",\"messageId\":\"5560ad11-5df8-490b-aa5f-99781183e36f\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"독서할 장소를 추천해줘.\",\"normalizedText\":\"독서할 장소를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T11:05:40.711Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:05:41.736Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}

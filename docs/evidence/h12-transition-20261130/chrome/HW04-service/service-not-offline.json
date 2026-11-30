@@ -1,0 +1,143 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n20:05\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 연결 전환 검증\n+\n독서할 장소를 추천해줘.\n서버가 요청을 마치지 못했어요. 이미 저장된 결과가 있는지는 별도로 확인해야 해요. 서버 처리 결과가 확인되지 않았어요. 연결 후 ‘이전 요청 결과를 확인해줘’라고 요청할 수 있어요. 자동으로 다시 전송하지 않아요.\n전송",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9dce9fdf-c2dd-4f12-bde5-2e1427e4d4fa\",\"messages\":[{\"id\":\"user-1796036750502-277wigrirdf\",\"role\":\"user\",\"text\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T11:05:50.502Z\"},{\"id\":\"assistant-1796036750502-e8isdo323n5\",\"role\":\"assistant\",\"text\":\"서버가 요청을 마치지 못했어요. 이미 저장된 결과가 있는지는 별도로 확인해야 해요. 서버 처리 결과가 확인되지 않았어요. 연결 후 ‘이전 요청 결과를 확인해줘’라고 요청할 수 있어요. 자동으로 다시 전송하지 않아요.\",\"isLoading\":false,\"createdAt\":\"2026-11-30T11:05:50.502Z\",\"pendingChat\":{\"requestId\":\"bc39ff7d-8b85-404b-8376-6faf95e22b20\",\"accountNamespace\":\"noie_u_4f5ad7adc24807962c5f9a9ae8b6b3e5c885659714dd37bcd5b4b55103dd4da7\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796036750502-277wigrirdf\",\"originalText\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T11:05:50.502Z\",\"conversationId\":\"9dce9fdf-c2dd-4f12-bde5-2e1427e4d4fa\"},\"error\":\"서버가 요청을 마치지 못했어요. 이미 저장된 결과가 있는지는 별도로 확인해야 해요. 서버 처리 결과가 확인되지 않았어요. 연결 후 ‘이전 요청 결과를 확인해줘’라고 요청할 수 있어요. 자동으로 다시 전송하지 않아요.\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:05:50.512Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "1fec89b3dd8da17837cf6b10ee8178c15ee91bcdf73d9a6564ed8f0743b33ec6",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 2,
+    "model_calls": 0,
+    "place_links": 3,
+    "place_revisions": 0,
+    "actions": [
+      {
+        "id": "f5ec157f-b77d-5670-ac4e-a42c68a9eff2",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "cfc15515-dbb0-5752-a604-b9d37c9df109",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "7e2db1a3-9925-42d6-8047-fe1281e074e0",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "109857b3-a5a2-4f8d-941a-01fbcf58b178",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "82af3905-a8e2-4577-b9d0-d49d59e88f51",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      }
+    ]
+  },
+  "observer": {
+    "installedAt": 11.800000011920929,
+    "readyState": "loading",
+    "mutationCount": 31,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 173.5,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 173.69999998807907,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 173.69999998807907,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 173.69999998807907,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 173.69999998807907,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 173.69999998807907,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 173.69999998807907,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 173.69999998807907,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 173.69999998807907,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 173.69999998807907,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 173.69999998807907,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 173.69999998807907,
+        "kind": "added",
+        "text": "20:05"
+      }
+    ],
+    "responses": [],
+    "storage": [
+      {
+        "at": 209,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9dce9fdf-c2dd-4f12-bde5-2e1427e4d4fa\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 739.5,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9dce9fdf-c2dd-4f12-bde5-2e1427e4d4fa\",\"messages\":[{\"id\":\"user-1796036750502-277wigrirdf\",\"role\":\"user\",\"text\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T11:05:50.502Z\"},{\"id\":\"assistant-1796036750502-e8isdo323n5\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-11-30T11:05:50.502Z\",\"pendingChat\":{\"requestId\":\"bc39ff7d-8b85-404b-8376-6faf95e22b20\",\"accountNamespace\":\"noie_u_4f5ad7adc24807962c5f9a9ae8b6b3e5c885659714dd37bcd5b4b55103dd4da7\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796036750502-277wigrirdf\",\"originalText\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T11:05:50.502Z\",\"conversationId\":\"9dce9fdf-c2dd-4f12-bde5-2e1427e4d4fa\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:05:50.502Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 739.8000000119209,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9dce9fdf-c2dd-4f12-bde5-2e1427e4d4fa\",\"messages\":[{\"id\":\"user-1796036750502-277wigrirdf\",\"role\":\"user\",\"text\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T11:05:50.502Z\"},{\"id\":\"assistant-1796036750502-e8isdo323n5\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-11-30T11:05:50.502Z\",\"pendingChat\":{\"requestId\":\"bc39ff7d-8b85-404b-8376-6faf95e22b20\",\"accountNamespace\":\"noie_u_4f5ad7adc24807962c5f9a9ae8b6b3e5c885659714dd37bcd5b4b55103dd4da7\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796036750502-277wigrirdf\",\"originalText\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T11:05:50.502Z\",\"conversationId\":\"9dce9fdf-c2dd-4f12-bde5-2e1427e4d4fa\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:05:50.502Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 747.5,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9dce9fdf-c2dd-4f12-bde5-2e1427e4d4fa\",\"messages\":[{\"id\":\"user-1796036750502-277wigrirdf\",\"role\":\"user\",\"text\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T11:05:50.502Z\"},{\"id\":\"assistant-1796036750502-e8isdo323n5\",\"role\":\"assistant\",\"text\":\"서버가 요청을 마치지 못했어요. 이미 저장된 결과가 있는지는 별도로 확인해야 해요. 서버 처리 결과가 확인되지 않았어요. 연결 후 ‘이전 요청 결과를 확인해줘’라고 요청할 수 있어요. 자동으로 다시 전송하지 않아요.\",\"isLoading\":false,\"createdAt\":\"2026-11-30T11:05:50.502Z\",\"pendingChat\":{\"requestId\":\"bc39ff7d-8b85-404b-8376-6faf95e22b20\",\"accountNamespace\":\"noie_u_4f5ad7adc24807962c5f9a9ae8b6b3e5c885659714dd37bcd5b4b55103dd4da7\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796036750502-277wigrirdf\",\"originalText\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T11:05:50.502Z\",\"conversationId\":\"9dce9fdf-c2dd-4f12-bde5-2e1427e4d4fa\"},\"error\":\"서버가 요청을 마치지 못했어요. 이미 저장된 결과가 있는지는 별도로 확인해야 해요. 서버 처리 결과가 확인되지 않았어요. 연결 후 ‘이전 요청 결과를 확인해줘’라고 요청할 수 있어요. 자동으로 다시 전송하지 않아요.\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:05:50.512Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9dce9fdf-c2dd-4f12-bde5-2e1427e4d4fa\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}

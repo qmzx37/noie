@@ -1,0 +1,283 @@
+{
+  "id": "HW02-committed-loss",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "Expo Web actual Chrome transport; localhost synthetic auth + RAM/ASGI controlled model, not real model/native",
+  "status": "PASS",
+  "new_chat_on_reconnect": 0,
+  "new_model_on_recovery": 0,
+  "after": {
+    "fingerprint": "34943e99c948626a2a5019092e72cdebc7190d33f1781145d333fa6415be252d",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 3,
+    "model_calls": 1,
+    "place_links": 3,
+    "place_revisions": 0,
+    "actions": [
+      {
+        "id": "3858f8a1-9896-5025-a1c5-35066259974b",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "2f9cd036-18ef-5b23-a552-e7139a8fe842",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "11be8b64-97a9-4aa2-a0e0-41d99af9842d",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "0ce34ac5-8b76-4f6e-b68e-0444fa28c00b",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "a52cd704-ba1b-4026-b763-60c8db4db2d2",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "6726f5cc-85d9-5726-acdb-af32e992ea47",
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "attempt": 1
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "9a92c19f3bdda72eabe36221b4e3510a3c3131af4bb27d45ede393c07e76abc7",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 2,
+    "model_calls": 0,
+    "place_links": 3,
+    "place_revisions": 0,
+    "actions": [
+      {
+        "id": "3858f8a1-9896-5025-a1c5-35066259974b",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "2f9cd036-18ef-5b23-a552-e7139a8fe842",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "11be8b64-97a9-4aa2-a0e0-41d99af9842d",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "0ce34ac5-8b76-4f6e-b68e-0444fa28c00b",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "a52cd704-ba1b-4026-b763-60c8db4db2d2",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      }
+    ]
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "e0c39c4b-4f09-4e09-9099-7547f6edeb31"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "독서할 장소를 추천해줘.",
+        "messages": [],
+        "request_id": "52971630-9fac-4123-95b5-f61a607ba27e",
+        "conversation_id": "5476ecc1-5baa-4973-a68a-8af673f1f184"
+      },
+      "SQL": 1031,
+      "DML": 15,
+      "status": 200,
+      "response": {
+        "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "독서할 장소를 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "5476ecc1-5baa-4973-a68a-8af673f1f184",
+        "user_message_id": "0b3df96e-6f1b-4f42-ab56-77343aed728a",
+        "request_id": "52971630-9fac-4123-95b5-f61a607ba27e",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      },
+      "wire": "closed_after_ASGI_commit"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "e0c39c4b-4f09-4e09-9099-7547f6edeb31"
+      }
+    },
+    {
+      "path": "/chat/requests/52971630-9fac-4123-95b5-f61a607ba27e/recover",
+      "method": "POST",
+      "body": {},
+      "SQL": 98,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "독서할 장소를 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "5476ecc1-5baa-4973-a68a-8af673f1f184",
+        "user_message_id": "0b3df96e-6f1b-4f42-ab56-77343aed728a",
+        "request_id": "52971630-9fac-4123-95b5-f61a607ba27e",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

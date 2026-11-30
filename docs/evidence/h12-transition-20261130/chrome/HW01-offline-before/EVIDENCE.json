@@ -1,0 +1,248 @@
+{
+  "id": "HW01-offline-before",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "Expo Web actual Chrome transport; localhost synthetic auth + RAM/ASGI controlled model, not real model/native",
+  "status": "PASS",
+  "after": {
+    "fingerprint": "35da37284fee124947aeb28f88eb2e31d930336fd95e7e4c56be18c037254f33",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 3,
+    "model_calls": 1,
+    "place_links": 3,
+    "place_revisions": 0,
+    "actions": [
+      {
+        "id": "d53206fb-621d-5493-b2d1-361c0b2bcce7",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "866df039-a0ef-5a5c-b149-1a5941f61f82",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "5bb5278f-b3ac-4101-94bf-c51ff0616e92",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "75b64081-1deb-4429-bfcd-e76e9cb6ace7",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "652bba4e-b66b-4676-9bf9-282ccd883d56",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "033fe4c9-60b9-53f0-8cd0-3b98ea650b91",
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "attempt": 1
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "54d6c991af581c11565b6263978f4eb475112a629e54bf21ce2038c6f5f3b643",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 2,
+    "model_calls": 0,
+    "place_links": 3,
+    "place_revisions": 0,
+    "actions": [
+      {
+        "id": "d53206fb-621d-5493-b2d1-361c0b2bcce7",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "866df039-a0ef-5a5c-b149-1a5941f61f82",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "5bb5278f-b3ac-4101-94bf-c51ff0616e92",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "75b64081-1deb-4429-bfcd-e76e9cb6ace7",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "652bba4e-b66b-4676-9bf9-282ccd883d56",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      }
+    ]
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "df68cc7f-fc00-432b-94ab-e292cf4ff385"
+      }
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "df68cc7f-fc00-432b-94ab-e292cf4ff385"
+      }
+    },
+    {
+      "path": "/chat/requests/6904811f-bee1-4d8f-86dc-9225f9523867/recover",
+      "method": "POST",
+      "body": {},
+      "SQL": 2,
+      "DML": 0,
+      "status": 404,
+      "response": {
+        "detail": "Not found"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "독서할 장소를 추천해줘.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "독서할 장소를 추천해줘."
+          },
+          {
+            "role": "user",
+            "content": "이전 요청 결과를 확인해줘"
+          },
+          {
+            "role": "assistant",
+            "content": "현재 요청이나 근거를 확인할 수 없어 결과 표시를 보류했어요. 서버 처리 결과가 확인되지 않았어요. 연결 후 ‘이전 요청 결과를 확인해줘’라고 요청할 수 있어요. 자동으로 다시 전송하지 않아요."
+          }
+        ],
+        "request_id": "871e9177-bacf-4e33-bd8a-13440289ef6c",
+        "conversation_id": "8cac7b55-5b63-4b4d-b858-eae3a729e101"
+      },
+      "SQL": 1089,
+      "DML": 15,
+      "status": 200,
+      "response": {
+        "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "독서할 장소를 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "8cac7b55-5b63-4b4d-b858-eae3a729e101",
+        "user_message_id": "212517a2-3150-4bf2-be8a-de1a439f7851",
+        "request_id": "871e9177-bacf-4e33-bd8a-13440289ef6c",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "path": "/extract-daily-trace",
+      "method": "POST",
+      "body": {
+        "text": "독서할 장소를 추천해줘.",
+        "current_date": "2026-11-30"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}
