@@ -117,13 +117,15 @@ test('H10: actual project send handler preserves the request then performs only 
   const helper=product()('pendingChat');let serial=0,calls=0,lookups=0,drafts=0,state=[];const disk=[];
   class Connection extends Error {}
   const box={...helper,activeProject:{id:'project',title:'Test',goal:'Goal'},projectMessages:[],projectInputText:'지금 시작할래.',isProjectSending:false,
+    projectSourceSession: product()('restoredProposal').projectSourceSession, projectResultSelection: {current:null},
     accountNamespace:'owner',createId:()=>String(++serial),getAuthSessionGeneration:()=>0,
     setProjectInputText:()=>{},setIsProjectSending:value=>{box.isProjectSending=value;},setProjects:()=>{},
     setProjectMessages:value=>{state=typeof value==='function'?value(state):value;},
     requestProjectChatReply:async(text,messages,project,prepared)=>{await prepared(rid);calls++;throw new Connection('unreachable');},
     saveJsonValue:async(key,value)=>{disk.push(JSON.parse(JSON.stringify(value)));},STORAGE_KEYS:{projectMessages:'existing-project-key'},
     ChatConnectionError:Connection,ChatPermissionError:class extends Error {},
-    recoverChatReply:async id=>{assert.equal(id,rid);lookups++;return {reply:'sealed project result'};},
+    recoverChatReply:async id=>{assert.equal(id,rid);lookups++;return {reply:'sealed project result',conversation_id:'c',user_message_id:'m'};},
+    proposalViewForReply:()=>undefined,
     hasProjectCheckpointDraftContent:()=>false,setPendingProjectCheckpointDraft:()=>{drafts++;},
   };
   const send=vm.runInNewContext(ts.transpileModule('('+expression+')',{compilerOptions:{target:ts.ScriptTarget.ES2020}}).outputText,box);
@@ -134,6 +136,57 @@ test('H10: actual project send handler preserves the request then performs only 
   await send('이전 요청 결과를 확인해줘');
   assert.equal(calls,1);assert.equal(lookups,1);assert.equal(drafts,0);assert.equal(JSON.stringify(state[0]),source);
   assert.equal(state[1].content,'sealed project result');assert.equal(state[1].pendingChat,undefined);
+});
+test('HX01: multiple pending results require a current explicit selection; reload and owner changes do not select', () => {
+  const api=product()('pendingChat');
+  const other={...failed,id:'second',pendingChat:{...pending,requestId:'00000000-0000-4000-8000-000000000013'}};
+  const s={...session(),messages:[original,failed,other]};
+  const choose=api.selectPendingResult || ((s,owner)=>({target:api.pendingResultTarget(s,owner),reply:'legacy_no_selection'}));
+  const list=choose(s,'owner',1,'이전 요청 결과를 확인해줘');
+  assert.equal(list.target,undefined);assert.match(list.reply,/2번/);
+  assert.equal(api.selectPendingResult(s,'owner',1,'2번 이전 요청 결과를 확인해줘',list.selection).target.id,'second');
+  for(const prior of [undefined,{...list.selection,generation:2},{...list.selection,namespace:'other'},{...list.selection,expiresAt:0}])
+    assert.equal(api.selectPendingResult(s,'owner',1,'2번 이전 요청 결과를 확인해줘',prior).target,undefined);
+  assert.equal(api.isResultLookup('2번'),false);
+  const changed={...s,messages:[{...original,text:'changed'},failed,other]};
+  assert.equal(api.selectPendingResult(changed,'owner',1,'2번 이전 요청 결과를 확인해줘',list.selection).target,undefined);
+});
+test('HX02: project restoration uses the same current source policy, without modifying saved originals', () => {
+  const api=product()('restoredProposal');
+  const messages=[{id:'u',projectId:'p',role:'user',content:'질문',createdAt:'original'},
+    {id:'a',projectId:'p',role:'assistant',content:'old result',createdAt:'original',dailyBackendSource:{conversationId:'c',messageId:'m'}}];
+  if (!api.projectSourceSession) {
+    const app=ts.createSourceFile('App.tsx',fs.readFileSync(path.join(root,'App.tsx'),'utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let init;
+    (function visit(n){if(ts.isVariableDeclaration(n)&&n.name.getText(app)==='activeProjectMessages')init=n.initializer.getText(app);ts.forEachChild(n,visit);})(app);
+    const displayed=vm.runInNewContext(ts.transpileModule('('+init+')',{compilerOptions:{target:ts.ScriptTarget.ES2020}}).outputText,
+      {useMemo:fn=>fn(),activeProjectId:'p',projectMessages:messages,restoredProjectMessages:new Set(messages.map(m=>m.id)),PENDING_CHAT_NOTICE:'uncertain'});
+    assert.notEqual(displayed[1].content,'old result');return;
+  }
+  const bytes=JSON.stringify(messages),source=api.projectSourceSession('p',messages),keys=api.restoredProposalKeys([source]),visit={};
+  const show=values=>api.projectRestoredProject(source,messages,keys,{sessionId:'p',visit,values},visit);
+  assert.notEqual(show({})[1].content,'old result');
+  assert.equal(show({'c:m':{state:'allowed',reply:'verified'}})[1].content,'verified');
+  assert.notEqual(show({'c:m':{state:'restricted'}})[1].content,'old result');
+  assert.match(show({'c:m':{state:'unavailable'}})[1].content,/확인하지 못/);
+  assert.equal(api.projectRestoredProject(source,messages,keys,{sessionId:'p',visit:{},values:{'c:m':{state:'allowed',reply:'old result'}}},visit)[1].content.includes('old result'),false);
+  assert.equal(JSON.stringify(messages),bytes);
+  const collision=[...messages,{...messages[1],projectId:'other',stateSummary:'other project'}];
+  const safe=api.projectRestoredProject(source,collision,keys,{sessionId:'p',visit,values:{'c:m':{state:'allowed',reply:'verified'}}},visit);
+  assert.equal(safe[1].projectId,'p');assert.notEqual(safe[1].stateSummary,'other project');
+});
+test('HX03: fresh source-bound replies enter readback on reconnect, not automatic writes or offline local-save blocking', () => {
+  const app=ts.createSourceFile('App.tsx',fs.readFileSync(path.join(root,'App.tsx'),'utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let effect;
+  (function visit(n){if(ts.isCallExpression(n)&&n.expression.getText(app)==='useEffect'&&n.arguments[0]?.getText(app).includes('window.addEventListener("online"'))effect=n.arguments[0].getText(app);ts.forEachChild(n,visit);})(app);
+  const events={};let keys=new Set(),projectIds=new Set(),writes=0;
+  const box={window:{addEventListener:(name,fn)=>{events[name]=fn;},removeEventListener:()=>{}},
+    sessions:[{id:'s',messages:[{id:'a',role:'assistant',dailyBackendSource:{conversationId:'c',messageId:'m'}}]}],
+    projectMessages:[{id:'p',role:'assistant',content:'body',dailyBackendSource:{conversationId:'c',messageId:'p'}}],
+    proposalSourceKey:product()('restoredProposal').proposalSourceKey,
+    setConnectionVisit:()=>{},setRestoredSources:fn=>{keys=fn(keys);},setRestoredProjectMessages:fn=>{projectIds=fn(projectIds);},
+    fetch:()=>{writes++;throw Error('unexpected network');}};
+  vm.runInNewContext(ts.transpileModule('('+effect+')',{compilerOptions:{target:ts.ScriptTarget.ES2020}}).outputText,box)();
+  events.offline();assert.equal(keys.size,0);assert.equal(projectIds.size,0);
+  events.online();assert.ok(keys.has('c:m'));assert.ok(projectIds.has('p'));assert.equal(writes,0);
 });
 test('H11: browser offline and an unreachable backend are distinct, neither proves rollback', async () => {
   for (const online of [false,true]) {

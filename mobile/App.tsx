@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ChatConnectionError } from "./src/auth/chatAuthFetch";
 import { recoverChatReply } from "./src/noie/noieApi";
-import { isResultLookup, pendingResultTarget, PENDING_CHAT_NOTICE } from "./src/noie/pendingChat";
+import { isResultLookup, selectPendingResult, PENDING_CHAT_NOTICE } from "./src/noie/pendingChat";
+import type { ResultSelection } from "./src/noie/pendingChat";
 import { AuthGate } from "./src/features/auth/AuthGate";
 import { GoalProgressPanel } from "./src/features/dreams/GoalProgressCard";
 import { ScheduleCompletionError } from "./src/noie/scheduleCompletionError";
@@ -60,7 +61,7 @@ import type {
   StartProjectInput,
 } from "./src/noie/types";
 import { proposalViewForReply } from "./src/noie/proposalView";
-import { projectRestoredSession, restoredProposalKeys, readRestoredProposals } from "./src/noie/restoredProposal";
+import { projectRestoredSession, restoredProposalKeys, readRestoredProposals, proposalSourceKey, projectSourceSession, projectRestoredProject } from "./src/noie/restoredProposal";
 import type { RestoredViews } from "./src/noie/restoredProposal";
 import { createProposalDisplayReader } from "./src/noie/proposalDisplayApi";
 import {
@@ -433,6 +434,8 @@ export default function App() {
 }
 
 function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
+  const resultSelection = useRef<ResultSelection | null>(null);
+  const projectResultSelection = useRef<ResultSelection | null>(null);
   const dailyConsentInFlight = useRef(new Set<string>());
   const dailySelection = useRef<DailySelection | null>(null);
   const dailySelectionSerial = useRef(0);
@@ -449,13 +452,6 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   const [restoredSources, setRestoredSources] = useState<Set<string>>(new Set());
   const [restoredViews, setRestoredViews] = useState<RestoredViews>({ sessionId: "", values: {} });
   const [connectionVisit, setConnectionVisit] = useState(0);
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const revisit = () => setConnectionVisit(value => value + 1);
-    window.addEventListener("online", revisit);
-    window.addEventListener("offline", revisit);
-    return () => { window.removeEventListener("online", revisit); window.removeEventListener("offline", revisit); };
-  }, []);
   const [activeSessionId, setActiveSessionId] = useState(fallbackSession.id);
   useEffect(() => { dailySelection.current = null; dailySelectionSerial.current++; }, [activeSessionId]);
   const [dailyTraces, setDailyTraces] = useState<DailyTraceItem[]>([]);
@@ -464,6 +460,22 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   const [projects, setProjects] = useState<NoieProject[]>([]);
   const [projectMessages, setProjectMessages] = useState<NoieProjectMessage[]>([]);
   const [restoredProjectMessages, setRestoredProjectMessages] = useState<Set<string>>(new Set());
+  const [restoredProjectViews, setRestoredProjectViews] = useState<RestoredViews>({ sessionId: "", values: {} });
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const revisit = () => setConnectionVisit(value => value + 1);
+    const reconnect = () => {
+      // Fresh server replies also need current rights on return; local-only reports are not synchronized.
+      setRestoredSources(current => new Set([...current, ...sessions.flatMap(session => session.messages
+        .flatMap(message => { const key = proposalSourceKey(message); return key ? [key] : []; }))]));
+      setRestoredProjectMessages(current => new Set([...current, ...projectMessages.filter(message =>
+        proposalSourceKey({ ...message, text: message.content })).map(message => message.id)]));
+      revisit();
+    };
+    window.addEventListener("online", reconnect);
+    window.addEventListener("offline", revisit);
+    return () => { window.removeEventListener("online", reconnect); window.removeEventListener("offline", revisit); };
+  }, [sessions, projectMessages]);
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [projectInputText, setProjectInputText] = useState("");
   const [isProjectSending, setIsProjectSending] = useState(false);
@@ -518,15 +530,23 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   }, [isHydrated, activeSession?.id, restoredSources, restoredVisit]);
   const activeProject =
     projects.find((project) => project.id === activeProjectId) ?? null;
-  const activeProjectMessages = useMemo(
-    () =>
-      activeProjectId
-        ? projectMessages.filter((message) => message.projectId === activeProjectId).map(message =>
-          restoredProjectMessages.has(message.id) && message.role === "assistant" && (message.isLoading || message.pendingChat)
-            ? { ...message, isLoading: false, content: PENDING_CHAT_NOTICE, error: PENDING_CHAT_NOTICE } : message)
-        : [],
-    [activeProjectId, projectMessages, restoredProjectMessages]
-  );
+  const projectSession = useMemo(() => projectSourceSession(activeProjectId ?? "", projectMessages), [activeProjectId, projectMessages]);
+  const projectKeys = useMemo(() => restoredProposalKeys([{ ...projectSession,
+    messages: projectSession.messages.filter(message => restoredProjectMessages.has(message.id)) }]), [projectSession, restoredProjectMessages]);
+  const projectKeyDigest = JSON.stringify([...projectKeys]);
+  const projectVisit = useMemo(() => ({}), [activeProjectId, restoredProjectMessages, connectionVisit]);
+  useEffect(() => {
+    if (!isHydrated || !activeProjectId) return;
+    let cancelled = false;
+    void readRestoredProposals(projectSession, projectKeys, createProposalDisplayReader(getAuthSessionGeneration())).then(value => {
+      if (!cancelled) setRestoredProjectViews({ ...value, visit: projectVisit });
+    });
+    return () => { cancelled = true; };
+  }, [isHydrated, activeProjectId, projectKeyDigest, projectVisit]);
+  const activeProjectMessages = useMemo(() => projectRestoredProject(projectSession, projectMessages, projectKeys,
+    restoredProjectViews, projectVisit), [projectSession, projectMessages, projectKeys, restoredProjectViews, projectVisit]);
+  useEffect(() => { resultSelection.current = null; }, [activeSessionId]);
+  useEffect(() => { projectResultSelection.current = null; }, [activeProjectId]);
 
   const emotionRecords = useMemo(() => collectEmotionRecords(sessions), [sessions]);
 
@@ -972,9 +992,11 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
 
     try {
       if (!scheduleOverride && isResultLookup(trimmedText)) {
-        const target = pendingResultTarget(activeSession, accountNamespace);
         const generation = getAuthSessionGeneration();
-        let reply = "확인할 이전 요청을 하나로 특정하지 못했어요. 자동으로 다시 전송하지 않았어요.";
+        const choice = selectPendingResult(activeSession, accountNamespace, generation, trimmedText, resultSelection.current);
+        resultSelection.current = choice.selection;
+        const target = choice.target;
+        let reply = choice.reply;
         if (target?.pendingChat) {
           try {
             const data = await recoverChatReply(target.pendingChat.requestId);
@@ -1002,6 +1024,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
           } : message) }));
         return;
       }
+      resultSelection.current = null;
       if (!scheduleOverride) {
         const choice = localDailyChatChoice(trimmedText);
         if (choice) {
@@ -1067,7 +1090,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
             proposalView: proposalViewForReply(chatData.reply, chatData),
             placeDialogueRequestId: chatData.place_dialogue ? chatData.request_id ?? undefined : undefined,
             objectDialogueRequestId: chatData.object_dialogue ? chatData.request_id ?? undefined : undefined,
-            dailyBackendSource: (chatData.place_review || chatData.place_dialogue || chatData.object_dialogue || chatData.task_response === "task-response-v1") && chatData.conversation_id && chatData.user_message_id ? {
+            dailyBackendSource: chatData.conversation_id && chatData.user_message_id ? {
               conversationId: chatData.conversation_id, messageId: chatData.user_message_id,
             } : undefined,
             stateSummary: chatData.state_summary, schedule: chatData.schedule ?? undefined, createdAt: message.createdAt,
@@ -1338,15 +1361,19 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
 
     try {
       if (isResultLookup(trimmedText)) {
-        const target = pendingResultTarget({ id: projectId, title: activeProject.title, createdAt: now, updatedAt: now,
-          messages: projectMessages.filter(message => message.projectId === projectId).map(message => ({ ...message, text: message.content })) }, accountNamespace);
-        let reply = "확인할 이전 요청을 하나로 특정하지 못했어요. 자동으로 다시 전송하지 않았어요.";
+        const choice = selectPendingResult(projectSourceSession(projectId, projectMessages), accountNamespace, requestGeneration,
+          trimmedText, projectResultSelection.current);
+        projectResultSelection.current = choice.selection;
+        const target = choice.target;
+        let reply = choice.reply;
         if (target?.pendingChat) {
           try {
             const data = await recoverChatReply(target.pendingChat.requestId);
             if (requestGeneration !== getAuthSessionGeneration()) return;
             setProjectMessages(current => current.map<NoieProjectMessage>(message => message.id === target.id ? {
               id: message.id, projectId, role: "assistant", content: data.reply, createdAt: message.createdAt,
+              dailyBackendSource: { conversationId: data.conversation_id!, messageId: data.user_message_id! },
+              proposalView: proposalViewForReply(data.reply, data),
             } : message).filter(message => message.id !== assistantMessageId));
             return;
           } catch (error) { reply = `${error instanceof Error ? error.message : "결과를 확인하지 못했어요."} ${PENDING_CHAT_NOTICE}`; }
@@ -1355,6 +1382,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
           ? { id: message.id, projectId, role: "assistant", content: reply, createdAt: message.createdAt } : message));
         return;
       }
+      projectResultSelection.current = null;
       const data = await requestProjectChatReply(
         trimmedText,
         previousMessages,
@@ -1379,6 +1407,10 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
                 projectId,
                 role: "assistant",
                 content: data.reply,
+                dailyBackendSource: data.conversation_id && data.user_message_id ? {
+                  conversationId: data.conversation_id, messageId: data.user_message_id,
+                } : undefined,
+                proposalView: proposalViewForReply(data.reply, data),
                 emotionAdminView: flattenEmotionAdminView(projectAnalysis),
                 stateSummary:
                   data.state_summary || projectAnalysis.user_view.state_summary,

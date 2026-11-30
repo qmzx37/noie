@@ -445,6 +445,8 @@ export type NoieProject = {
 };
 
 export type NoieProjectMessage = {
+  dailyBackendSource?: { conversationId: string; messageId: string };
+  proposalView?: ProposalView;
   pendingChat?: import("./pendingChat").PendingChat;
   id: string;
   projectId: string;

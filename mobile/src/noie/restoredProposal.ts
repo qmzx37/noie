@@ -1,5 +1,5 @@
 import { readProposalView } from "./proposalView";
-import type { ChatMessage, ChatSession } from "./types";
+import type { ChatMessage, ChatSession, NoieProjectMessage } from "./types";
 import { PENDING_CHAT_NOTICE } from "./pendingChat";
 
 export type ProposalSource = { conversationId: string; messageId: string };
@@ -68,4 +68,22 @@ export async function readRestoredProposals(session: ChatSession, keys: Set<stri
     try { values[key] = await read(source); } catch { values[key] = { state: "unavailable" }; }
   }));
   return { sessionId: session.id, values };
+}
+
+export function projectSourceSession(projectId: string, messages: NoieProjectMessage[]): ChatSession {
+  return { id: projectId, title: "", createdAt: "", updatedAt: "", messages: messages.filter(m => m.projectId === projectId)
+    .map(m => ({ ...m, text: m.content })) };
+}
+export function projectRestoredProject(session: ChatSession, messages: NoieProjectMessage[], keys: Set<string>, views: RestoredViews, visit: object): NoieProjectMessage[] {
+  const projected = projectRestoredSession(session, keys, views, visit)!;
+  const originals = new Map(messages.filter(message => message.projectId === session.id).map(message => [message.id, message]));
+  return projected.messages.map((value, i) => {
+    const original = originals.get(session.messages[i].id)!;
+    const notice = value.proposalDisplay === "pending" ? "이전 응답의 현재 근거를 확인하고 있어요."
+      : value.proposalDisplay === "restricted" ? "현재 근거로 표시할 수 없는 이전 응답이에요."
+      : value.proposalDisplay === "unavailable" ? "이전 응답을 서버에서 확인하지 못했어요."
+      : value.proposalDisplay ? "이전 응답의 출처를 확인할 수 없어 표시를 보류했어요." : value.error;
+    return notice ? { ...original, content: notice, error: undefined, isLoading: false, stateSummary: undefined, emotionAdminView: undefined }
+      : { ...original, content: value.text };
+  });
 }
