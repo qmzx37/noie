@@ -172,7 +172,14 @@ def create_model_response(client, *, require_complete=True, reasoning_effort=Non
         # 실제 SDK 및 주입된 실제 client도 숨은 자동 retry를 없앱니다. mock client는 그대로 씁니다.
         if isinstance(getattr(client, "max_retries", None), int):
             client = client.with_options(max_retries=0, timeout=60.0)
-        response = client.responses.create(**kwargs)
+        transport = os.getenv('NOIE_MODEL_TRANSPORT', 'responses')
+        if transport == 'responses':
+            response = client.responses.create(**kwargs)
+        elif transport == 'local_chat_completions':
+            from local_model_transport import create_local_chat_response
+            response = create_local_chat_response(client, **kwargs)
+        else:
+            raise ValueError('unsupported_model_transport')
         output = getattr(response, "output_text", None)
         if isinstance(output, str) and len(output.encode("utf-8")) > MAX_MODEL_OUTPUT_BYTES:
             raise ResourceBudgetExceeded()
