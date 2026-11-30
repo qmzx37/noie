@@ -1,0 +1,1613 @@
+{
+  "id": "C",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "Expo Web actual Chrome transport; localhost synthetic auth + RAM/ASGI controlled model, not real model/native",
+  "stage": "goal-explicit-approval",
+  "status": "PASS",
+  "daily": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+  "goal": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+  "local_only_while_offline": true,
+  "auto_sync": 0,
+  "auto_goal_apply": 0,
+  "chat_calls": 1,
+  "after": {
+    "fingerprint": "661ae61087cfd9c5c241b80b05cd6c7f34debba6735a425adade249e0cb1ea4c",
+    "recommendations": 0,
+    "daily": 1,
+    "progress": 2,
+    "body": 0,
+    "memory": 0,
+    "assistants": 1,
+    "models": 0,
+    "actions": [
+      {
+        "id": "2c635817-019d-4c71-9ce2-4a8c287769e8",
+        "tool": "record_dream_goal",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "dream_goal_recorded",
+          "data": {
+            "dream_goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "748aaffb-c708-4708-9bd9-3acd3270e77b",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "daily_trace_recorded",
+          "data": {
+            "daily_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+        "tool": "link_goal_daily",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "goal_daily_linked",
+          "data": {
+            "link_id": "c166be67-df63-4daa-9883-0c329b450913"
+          }
+        }
+      },
+      {
+        "id": "909a1c0f-a58a-52a8-86cc-b4cf4b3ecc9f",
+        "tool": "update_dream_progress",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "goal_progress_applied",
+          "data": {
+            "event_ids": [
+              "2d40ec2f-b3f1-4049-a23c-c529d06ab3d2",
+              "86c9d232-7dac-4be1-af47-82a36591dfd7"
+            ],
+            "spec_id": "8ca85bac-1003-5bd3-9d29-a9b4ff2008e7"
+          }
+        }
+      }
+    ],
+    "links": [],
+    "requests": [
+      {
+        "id": "de953419-3630-4d60-9d25-2ac7f11c63ba",
+        "status": "completed",
+        "user_message": "bd3cdab1-138a-417d-a243-f709d00712e0"
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "0b1b3b2760a3816a9fb86b2dacf06dc97d7c6bfeaccd2d6df48c9080b8c75acf",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": [
+      {
+        "id": "2c635817-019d-4c71-9ce2-4a8c287769e8",
+        "tool": "record_dream_goal",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "dream_goal_recorded",
+          "data": {
+            "dream_goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+            "recorded": true
+          }
+        }
+      }
+    ],
+    "links": [],
+    "requests": []
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "오늘 운동했어.",
+        "messages": [],
+        "request_id": "de953419-3630-4d60-9d25-2ac7f11c63ba",
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053"
+      },
+      "SQL": 47,
+      "DML": 7,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "현재 보고 내용을 확인했어요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "오늘 운동했어.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "user_message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "request_id": "de953419-3630-4d60-9d25-2ac7f11c63ba"
+      }
+    },
+    {
+      "path": "/extract-daily-trace",
+      "method": "POST",
+      "body": {
+        "text": "오늘 운동했어.",
+        "current_date": "2026-11-30"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=c0d2e753-d2d4-4ca6-9995-2584d03d2053&message_id=bd3cdab1-138a-417d-a243-f709d00712e0",
+      "method": "GET",
+      "body": null,
+      "SQL": 15,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "현재 보고 내용을 확인했어요."
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=c0d2e753-d2d4-4ca6-9995-2584d03d2053&message_id=bd3cdab1-138a-417d-a243-f709d00712e0",
+      "method": "GET",
+      "body": null,
+      "SQL": 15,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "현재 보고 내용을 확인했어요."
+      }
+    },
+    {
+      "path": "/conversations/c0d2e753-d2d4-4ca6-9995-2584d03d2053/messages",
+      "method": "GET",
+      "body": null,
+      "SQL": 3,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": [
+        {
+          "id": "216e74c2-4e06-4cac-ac81-80d04f16fc50",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "일정 생성 요청",
+          "created_at": "2026-11-30T11:55:46Z"
+        },
+        {
+          "id": "6b478543-ac4f-47a4-80b8-b8304cbdcbb7",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "내 목표는 운동 10회 실천하기야.",
+          "created_at": "2026-11-30T11:55:46Z"
+        },
+        {
+          "id": "e6a83305-f96d-4c1b-a315-11ed9f749def",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": null,
+          "role": "assistant",
+          "content": "현재 보고 내용을 확인했어요.",
+          "created_at": "2026-11-30T11:55:48Z"
+        },
+        {
+          "id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "오늘 운동했어.",
+          "created_at": "2026-11-30T11:55:48.374189Z"
+        }
+      ]
+    },
+    {
+      "path": "/messages/bd3cdab1-138a-417d-a243-f709d00712e0/behavior",
+      "method": "GET",
+      "body": null,
+      "SQL": 3,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "source_message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "behaviors": [
+          {
+            "action": "운동",
+            "status": "performed",
+            "evidence": {
+              "source_type": "utterance",
+              "summary": "오늘 운동했어",
+              "evidence_ref": "bd3cdab1-138a-417d-a243-f709d00712e0",
+              "observed_at": "2026-11-30T11:55:48.374189Z",
+              "interpretation": true,
+              "relevance": null
+            },
+            "confidence": null
+          }
+        ],
+        "reason": "recognized"
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=c0d2e753-d2d4-4ca6-9995-2584d03d2053&message_id=bd3cdab1-138a-417d-a243-f709d00712e0",
+      "method": "GET",
+      "body": null,
+      "SQL": 15,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "현재 보고 내용을 확인했어요."
+      }
+    },
+    {
+      "path": "/conversations/c0d2e753-d2d4-4ca6-9995-2584d03d2053/messages",
+      "method": "GET",
+      "body": null,
+      "SQL": 3,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": [
+        {
+          "id": "216e74c2-4e06-4cac-ac81-80d04f16fc50",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "일정 생성 요청",
+          "created_at": "2026-11-30T11:55:46Z"
+        },
+        {
+          "id": "6b478543-ac4f-47a4-80b8-b8304cbdcbb7",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "내 목표는 운동 10회 실천하기야.",
+          "created_at": "2026-11-30T11:55:46Z"
+        },
+        {
+          "id": "e6a83305-f96d-4c1b-a315-11ed9f749def",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": null,
+          "role": "assistant",
+          "content": "현재 보고 내용을 확인했어요.",
+          "created_at": "2026-11-30T11:55:48Z"
+        },
+        {
+          "id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "오늘 운동했어.",
+          "created_at": "2026-11-30T11:55:48.374189Z"
+        }
+      ]
+    },
+    {
+      "path": "/messages/bd3cdab1-138a-417d-a243-f709d00712e0/behavior",
+      "method": "GET",
+      "body": null,
+      "SQL": 3,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "source_message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "behaviors": [
+          {
+            "action": "운동",
+            "status": "performed",
+            "evidence": {
+              "source_type": "utterance",
+              "summary": "오늘 운동했어",
+              "evidence_ref": "bd3cdab1-138a-417d-a243-f709d00712e0",
+              "observed_at": "2026-11-30T11:55:48.374189Z",
+              "interpretation": true,
+              "relevance": null
+            },
+            "confidence": null
+          }
+        ],
+        "reason": "recognized"
+      }
+    },
+    {
+      "path": "/agent/actions/plan",
+      "method": "POST",
+      "body": {
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "plans": [
+          {
+            "action_id": "748aaffb-c708-4708-9bd9-3acd3270e77b",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "tool_name": "record_daily_trace",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 1,
+            "requires_confirmation": false,
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "execution_order": 1,
+            "idempotency_key": "5a7e20e1944ccd60c1eabadc75677527200b1bdb37926e6558fd79bb7ac3d16c",
+            "implemented": true,
+            "can_execute": false,
+            "policy_messages": [],
+            "arguments": {
+              "summary": "오늘 운동했어.",
+              "category": null
+            }
+          }
+        ]
+      },
+      "SQL": 6,
+      "DML": 1,
+      "models": 0,
+      "observed": [],
+      "status": 201,
+      "response": [
+        {
+          "daily_confirmation": null,
+          "daily_revision_review": null,
+          "id": "14af3822-45c8-4b0c-bd0e-6ab8d1d5d313",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+          "action_id": "748aaffb-c708-4708-9bd9-3acd3270e77b",
+          "tool_name": "record_daily_trace",
+          "action_type": "daily_life",
+          "intent": "record_daily_trace",
+          "mode": "record",
+          "status": "ready",
+          "confidence": 1.0,
+          "requires_confirmation": false,
+          "execution_order": 1,
+          "idempotency_key": "5a7e20e1944ccd60c1eabadc75677527200b1bdb37926e6558fd79bb7ac3d16c",
+          "confirmation_status": "not_required",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "rejected_at": null,
+          "processing_started_at": null,
+          "lease_expires_at": null,
+          "attempt_count": 0,
+          "result": null,
+          "arguments": {
+            "summary": "오늘 운동했어.",
+            "category": null
+          },
+          "error_message": null,
+          "created_at": "2026-11-30T11:55:50Z",
+          "updated_at": "2026-11-30T11:55:50Z",
+          "completed_at": null,
+          "cancelled_at": null
+        }
+      ]
+    },
+    {
+      "path": "/recommendations/display?conversation_id=c0d2e753-d2d4-4ca6-9995-2584d03d2053&message_id=bd3cdab1-138a-417d-a243-f709d00712e0",
+      "method": "GET",
+      "body": null,
+      "SQL": 15,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "현재 보고 내용을 확인했어요."
+      }
+    },
+    {
+      "path": "/agent/actions/748aaffb-c708-4708-9bd9-3acd3270e77b/execute",
+      "method": "POST",
+      "body": {
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b"
+      },
+      "SQL": 42,
+      "DML": 4,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "action": {
+          "daily_confirmation": null,
+          "daily_revision_review": null,
+          "id": "14af3822-45c8-4b0c-bd0e-6ab8d1d5d313",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+          "action_id": "748aaffb-c708-4708-9bd9-3acd3270e77b",
+          "tool_name": "record_daily_trace",
+          "action_type": "daily_life",
+          "intent": "record_daily_trace",
+          "mode": "record",
+          "status": "completed",
+          "confidence": 1.0,
+          "requires_confirmation": false,
+          "execution_order": 1,
+          "idempotency_key": "5a7e20e1944ccd60c1eabadc75677527200b1bdb37926e6558fd79bb7ac3d16c",
+          "confirmation_status": "not_required",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "rejected_at": null,
+          "processing_started_at": "2026-11-30T11:55:50.127951Z",
+          "lease_expires_at": null,
+          "attempt_count": 1,
+          "result": {
+            "outcome": "daily_trace_recorded",
+            "data": {
+              "daily_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+              "recorded": true
+            }
+          },
+          "arguments": {
+            "summary": "오늘 운동했어.",
+            "category": null
+          },
+          "error_message": null,
+          "created_at": "2026-11-30T11:55:50Z",
+          "updated_at": "2026-11-30T11:55:50Z",
+          "completed_at": "2026-11-30T11:55:50.152144Z",
+          "cancelled_at": null
+        },
+        "executor_called": true,
+        "fenced": false,
+        "can_retry": false
+      }
+    },
+    {
+      "path": "/daily-life-events/9e8e147f-1504-4b97-97d5-ca1d3cb9081f?user_id=2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+      "method": "GET",
+      "body": null,
+      "SQL": 7,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "agent_action_id": "14af3822-45c8-4b0c-bd0e-6ab8d1d5d313",
+        "summary": "오늘 운동했어.",
+        "category": null,
+        "source": "orchestrator",
+        "metadata": {
+          "extractor_version": "daily-life-v1",
+          "pipeline": "orchestrator-record-daily-trace",
+          "record_kind": "daily_life_event"
+        },
+        "created_at": "2026-11-30T11:55:50Z",
+        "updated_at": "2026-11-30T11:55:50Z",
+        "revision_id": null,
+        "revision_sequence": 0,
+        "revision_digest": "c7c1d334bf150721100893043871ec196b45b1a76a3942e17634f0a3ac12ddf5",
+        "revision_state": "active"
+      }
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=c0d2e753-d2d4-4ca6-9995-2584d03d2053&message_id=bd3cdab1-138a-417d-a243-f709d00712e0",
+      "method": "GET",
+      "body": null,
+      "SQL": 15,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "현재 보고 내용을 확인했어요."
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=c0d2e753-d2d4-4ca6-9995-2584d03d2053&message_id=bd3cdab1-138a-417d-a243-f709d00712e0",
+      "method": "GET",
+      "body": null,
+      "SQL": 15,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "현재 보고 내용을 확인했어요."
+      }
+    },
+    {
+      "path": "/conversations/c0d2e753-d2d4-4ca6-9995-2584d03d2053/messages",
+      "method": "GET",
+      "body": null,
+      "SQL": 3,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": [
+        {
+          "id": "216e74c2-4e06-4cac-ac81-80d04f16fc50",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "일정 생성 요청",
+          "created_at": "2026-11-30T11:55:46Z"
+        },
+        {
+          "id": "6b478543-ac4f-47a4-80b8-b8304cbdcbb7",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "내 목표는 운동 10회 실천하기야.",
+          "created_at": "2026-11-30T11:55:46Z"
+        },
+        {
+          "id": "e6a83305-f96d-4c1b-a315-11ed9f749def",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": null,
+          "role": "assistant",
+          "content": "현재 보고 내용을 확인했어요.",
+          "created_at": "2026-11-30T11:55:48Z"
+        },
+        {
+          "id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "오늘 운동했어.",
+          "created_at": "2026-11-30T11:55:48.374189Z"
+        }
+      ]
+    },
+    {
+      "path": "/messages/bd3cdab1-138a-417d-a243-f709d00712e0/behavior",
+      "method": "GET",
+      "body": null,
+      "SQL": 3,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "source_message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "behaviors": [
+          {
+            "action": "운동",
+            "status": "performed",
+            "evidence": {
+              "source_type": "utterance",
+              "summary": "오늘 운동했어",
+              "evidence_ref": "bd3cdab1-138a-417d-a243-f709d00712e0",
+              "observed_at": "2026-11-30T11:55:48.374189Z",
+              "interpretation": true,
+              "relevance": null
+            },
+            "confidence": null
+          }
+        ],
+        "reason": "recognized"
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=c0d2e753-d2d4-4ca6-9995-2584d03d2053&message_id=bd3cdab1-138a-417d-a243-f709d00712e0",
+      "method": "GET",
+      "body": null,
+      "SQL": 15,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "현재 보고 내용을 확인했어요."
+      }
+    },
+    {
+      "path": "/conversations/c0d2e753-d2d4-4ca6-9995-2584d03d2053/messages",
+      "method": "GET",
+      "body": null,
+      "SQL": 3,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": [
+        {
+          "id": "216e74c2-4e06-4cac-ac81-80d04f16fc50",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "일정 생성 요청",
+          "created_at": "2026-11-30T11:55:46Z"
+        },
+        {
+          "id": "6b478543-ac4f-47a4-80b8-b8304cbdcbb7",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "내 목표는 운동 10회 실천하기야.",
+          "created_at": "2026-11-30T11:55:46Z"
+        },
+        {
+          "id": "e6a83305-f96d-4c1b-a315-11ed9f749def",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": null,
+          "role": "assistant",
+          "content": "현재 보고 내용을 확인했어요.",
+          "created_at": "2026-11-30T11:55:48Z"
+        },
+        {
+          "id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "role": "user",
+          "content": "오늘 운동했어.",
+          "created_at": "2026-11-30T11:55:48.374189Z"
+        }
+      ]
+    },
+    {
+      "path": "/messages/bd3cdab1-138a-417d-a243-f709d00712e0/behavior",
+      "method": "GET",
+      "body": null,
+      "SQL": 3,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "source_message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "behaviors": [
+          {
+            "action": "운동",
+            "status": "performed",
+            "evidence": {
+              "source_type": "utterance",
+              "summary": "오늘 운동했어",
+              "evidence_ref": "bd3cdab1-138a-417d-a243-f709d00712e0",
+              "observed_at": "2026-11-30T11:55:48.374189Z",
+              "interpretation": true,
+              "relevance": null
+            },
+            "confidence": null
+          }
+        ],
+        "reason": "recognized"
+      }
+    },
+    {
+      "path": "/agent/actions/plan",
+      "method": "POST",
+      "body": {
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "plans": [
+          {
+            "action_id": "748aaffb-c708-4708-9bd9-3acd3270e77b",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "tool_name": "record_daily_trace",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 1,
+            "requires_confirmation": false,
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "execution_order": 1,
+            "idempotency_key": "5a7e20e1944ccd60c1eabadc75677527200b1bdb37926e6558fd79bb7ac3d16c",
+            "implemented": true,
+            "can_execute": false,
+            "policy_messages": [],
+            "arguments": {
+              "summary": "오늘 운동했어.",
+              "category": null
+            }
+          }
+        ]
+      },
+      "SQL": 9,
+      "DML": 1,
+      "models": 0,
+      "observed": [],
+      "status": 201,
+      "response": [
+        {
+          "daily_confirmation": null,
+          "daily_revision_review": null,
+          "id": "14af3822-45c8-4b0c-bd0e-6ab8d1d5d313",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+          "action_id": "748aaffb-c708-4708-9bd9-3acd3270e77b",
+          "tool_name": "record_daily_trace",
+          "action_type": "daily_life",
+          "intent": "record_daily_trace",
+          "mode": "record",
+          "status": "completed",
+          "confidence": 1.0,
+          "requires_confirmation": false,
+          "execution_order": 1,
+          "idempotency_key": "5a7e20e1944ccd60c1eabadc75677527200b1bdb37926e6558fd79bb7ac3d16c",
+          "confirmation_status": "not_required",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "rejected_at": null,
+          "processing_started_at": "2026-11-30T11:55:50.127951Z",
+          "lease_expires_at": null,
+          "attempt_count": 1,
+          "result": {
+            "outcome": "daily_trace_recorded",
+            "data": {
+              "daily_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+              "recorded": true
+            }
+          },
+          "arguments": {
+            "summary": "오늘 운동했어.",
+            "category": null
+          },
+          "error_message": null,
+          "created_at": "2026-11-30T11:55:50Z",
+          "updated_at": "2026-11-30T11:55:50Z",
+          "completed_at": "2026-11-30T11:55:50.152144Z",
+          "cancelled_at": null
+        }
+      ]
+    },
+    {
+      "path": "/recommendations/display?conversation_id=c0d2e753-d2d4-4ca6-9995-2584d03d2053&message_id=bd3cdab1-138a-417d-a243-f709d00712e0",
+      "method": "GET",
+      "body": null,
+      "SQL": 15,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "현재 보고 내용을 확인했어요."
+      }
+    },
+    {
+      "path": "/agent/actions/748aaffb-c708-4708-9bd9-3acd3270e77b/execute",
+      "method": "POST",
+      "body": {
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b"
+      },
+      "SQL": 8,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "action": {
+          "daily_confirmation": null,
+          "daily_revision_review": null,
+          "id": "14af3822-45c8-4b0c-bd0e-6ab8d1d5d313",
+          "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+          "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+          "action_id": "748aaffb-c708-4708-9bd9-3acd3270e77b",
+          "tool_name": "record_daily_trace",
+          "action_type": "daily_life",
+          "intent": "record_daily_trace",
+          "mode": "record",
+          "status": "completed",
+          "confidence": 1.0,
+          "requires_confirmation": false,
+          "execution_order": 1,
+          "idempotency_key": "5a7e20e1944ccd60c1eabadc75677527200b1bdb37926e6558fd79bb7ac3d16c",
+          "confirmation_status": "not_required",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "rejected_at": null,
+          "processing_started_at": "2026-11-30T11:55:50.127951Z",
+          "lease_expires_at": null,
+          "attempt_count": 1,
+          "result": {
+            "outcome": "daily_trace_recorded",
+            "data": {
+              "daily_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+              "recorded": true
+            }
+          },
+          "arguments": {
+            "summary": "오늘 운동했어.",
+            "category": null
+          },
+          "error_message": null,
+          "created_at": "2026-11-30T11:55:50Z",
+          "updated_at": "2026-11-30T11:55:50Z",
+          "completed_at": "2026-11-30T11:55:50.152144Z",
+          "cancelled_at": null
+        },
+        "executor_called": false,
+        "fenced": false,
+        "can_retry": false
+      }
+    },
+    {
+      "path": "/daily-life-events/9e8e147f-1504-4b97-97d5-ca1d3cb9081f?user_id=2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+      "method": "GET",
+      "body": null,
+      "SQL": 7,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+        "user_id": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "agent_action_id": "14af3822-45c8-4b0c-bd0e-6ab8d1d5d313",
+        "summary": "오늘 운동했어.",
+        "category": null,
+        "source": "orchestrator",
+        "metadata": {
+          "extractor_version": "daily-life-v1",
+          "pipeline": "orchestrator-record-daily-trace",
+          "record_kind": "daily_life_event"
+        },
+        "created_at": "2026-11-30T11:55:50Z",
+        "updated_at": "2026-11-30T11:55:50Z",
+        "revision_id": null,
+        "revision_sequence": 0,
+        "revision_digest": "c7c1d334bf150721100893043871ec196b45b1a76a3942e17634f0a3ac12ddf5",
+        "revision_state": "active"
+      }
+    },
+    {
+      "path": "/agent/goal-progress/targets",
+      "method": "GET",
+      "body": null,
+      "SQL": 24,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "goals": [
+          {
+            "id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+            "label": "운동 10회 실천하기"
+          }
+        ],
+        "dailies": [
+          {
+            "id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+            "label": "오늘 운동했어."
+          }
+        ]
+      }
+    },
+    {
+      "path": "/agent/goal-progress/goals/9e81c995-8e49-4108-bb13-67bc3f9aa314",
+      "method": "GET",
+      "body": null,
+      "SQL": 22,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "current": {
+          "status": "not_configured",
+          "quantity_progress": null,
+          "reported_state": "unreported",
+          "consistency": null
+        },
+        "definition": null
+      }
+    },
+    {
+      "path": "/agent/goal-progress/preview",
+      "method": "POST",
+      "body": {
+        "request_id": "0374f7c2-e20e-4083-bc59-125eef6623b6",
+        "goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+        "daily_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+        "effects": [
+          {
+            "kind": "configure"
+          },
+          {
+            "kind": "apply",
+            "daily_life_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+            "performed_on": "2026-11-30",
+            "quantity_after": "1",
+            "unit": "count",
+            "user_reported_performed": true
+          }
+        ],
+        "definition": {
+          "target_quantity": "10",
+          "unit": "count",
+          "period_start": "2026-01-01",
+          "period_end": "2026-12-31",
+          "timezone": "UTC"
+        }
+      },
+      "SQL": 141,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "review": {
+          "version": "goal-progress-card-v1",
+          "owner": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "request_id": "0374f7c2-e20e-4083-bc59-125eef6623b6",
+          "goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+          "daily_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+          "link_action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+          "existing_link_id": null,
+          "link_digest": "79db6bef9e4fb6dbc1305b73f5cf11d83755259b9c93ea92cc56db5c56913730",
+          "progress": {
+            "arguments": {
+              "goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+              "spec_id": "8ca85bac-1003-5bd3-9d29-a9b4ff2008e7",
+              "expected_head": 0,
+              "definition": {
+                "target_quantity": "10.000",
+                "unit": "count",
+                "period_start": "2026-01-01",
+                "period_end": "2026-12-31",
+                "timezone": "UTC"
+              },
+              "effects": [
+                {
+                  "kind": "configure",
+                  "daily_life_event_id": null,
+                  "performed_on": null,
+                  "link_id": null,
+                  "root_event_id": null,
+                  "previous_bucket_event_id": null,
+                  "quantity_after": null,
+                  "before_quantity": null,
+                  "intent": "absolute",
+                  "increment": null,
+                  "unit": null,
+                  "user_reported_performed": null,
+                  "evidence_sha256": "d8291a9cbc8f3aa9340e0727a521569466fb428750bf7bf769b631795efb7485",
+                  "reported_state_after": null
+                },
+                {
+                  "kind": "apply",
+                  "daily_life_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+                  "performed_on": "2026-11-30",
+                  "link_id": null,
+                  "link_create_action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+                  "root_event_id": null,
+                  "previous_bucket_event_id": null,
+                  "quantity_after": "1.000",
+                  "before_quantity": "0.000",
+                  "intent": "absolute",
+                  "increment": null,
+                  "unit": "count",
+                  "user_reported_performed": true,
+                  "evidence_sha256": "9e03f499a0570734b37aa79403388e7fcbaa661255069b6ba3051c43c5fb6593",
+                  "reported_state_after": null
+                }
+              ],
+              "unlink_link_id": null,
+              "completion_choice": null,
+              "evidence_digest": "19164c0ccd34fd81cd9db24d49a4fec21deddb39c010d69b75d1a2829137b92b"
+            },
+            "effect_count": 2,
+            "effect_limit": 32,
+            "before_quantity": "0.000",
+            "after_quantity": "1.000",
+            "before_state": "unreported",
+            "after_state": "unreported",
+            "goal_statement": "운동 10회 실천하기",
+            "evidence_status": "MATCHED",
+            "records": [
+              {
+                "daily_life_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+                "summary": "오늘 운동했어.",
+                "category": null,
+                "redacted": false,
+                "performed_on": "2026-11-30",
+                "before_quantity": "0.000",
+                "after_quantity": "1.000",
+                "unit": "count"
+              }
+            ]
+          },
+          "card_digest": "9ad57140d8c25708c90849a8002bd438d90d4f2b93573fe6ef252ee4dc71203b"
+        },
+        "current": {
+          "status": "not_configured",
+          "quantity_progress": null,
+          "reported_state": "unreported",
+          "consistency": null
+        },
+        "definition": null
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=c0d2e753-d2d4-4ca6-9995-2584d03d2053&message_id=bd3cdab1-138a-417d-a243-f709d00712e0",
+      "method": "GET",
+      "body": null,
+      "SQL": 15,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+        "message_id": "bd3cdab1-138a-417d-a243-f709d00712e0",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "현재 보고 내용을 확인했어요."
+      }
+    },
+    {
+      "path": "/agent/goal-progress/cards",
+      "method": "POST",
+      "body": {
+        "version": "goal-progress-card-v1",
+        "owner": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+        "request_id": "0374f7c2-e20e-4083-bc59-125eef6623b6",
+        "goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+        "daily_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+        "link_action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+        "existing_link_id": null,
+        "link_digest": "79db6bef9e4fb6dbc1305b73f5cf11d83755259b9c93ea92cc56db5c56913730",
+        "progress": {
+          "arguments": {
+            "goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+            "spec_id": "8ca85bac-1003-5bd3-9d29-a9b4ff2008e7",
+            "expected_head": 0,
+            "definition": {
+              "target_quantity": "10.000",
+              "unit": "count",
+              "period_start": "2026-01-01",
+              "period_end": "2026-12-31",
+              "timezone": "UTC"
+            },
+            "effects": [
+              {
+                "kind": "configure",
+                "daily_life_event_id": null,
+                "performed_on": null,
+                "link_id": null,
+                "root_event_id": null,
+                "previous_bucket_event_id": null,
+                "quantity_after": null,
+                "before_quantity": null,
+                "intent": "absolute",
+                "increment": null,
+                "unit": null,
+                "user_reported_performed": null,
+                "evidence_sha256": "d8291a9cbc8f3aa9340e0727a521569466fb428750bf7bf769b631795efb7485",
+                "reported_state_after": null
+              },
+              {
+                "kind": "apply",
+                "daily_life_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+                "performed_on": "2026-11-30",
+                "link_id": null,
+                "link_create_action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+                "root_event_id": null,
+                "previous_bucket_event_id": null,
+                "quantity_after": "1.000",
+                "before_quantity": "0.000",
+                "intent": "absolute",
+                "increment": null,
+                "unit": "count",
+                "user_reported_performed": true,
+                "evidence_sha256": "9e03f499a0570734b37aa79403388e7fcbaa661255069b6ba3051c43c5fb6593",
+                "reported_state_after": null
+              }
+            ],
+            "unlink_link_id": null,
+            "completion_choice": null,
+            "evidence_digest": "19164c0ccd34fd81cd9db24d49a4fec21deddb39c010d69b75d1a2829137b92b"
+          },
+          "effect_count": 2,
+          "effect_limit": 32,
+          "before_quantity": "0.000",
+          "after_quantity": "1.000",
+          "before_state": "unreported",
+          "after_state": "unreported",
+          "goal_statement": "운동 10회 실천하기",
+          "evidence_status": "MATCHED",
+          "records": [
+            {
+              "daily_life_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+              "summary": "오늘 운동했어.",
+              "category": null,
+              "redacted": false,
+              "performed_on": "2026-11-30",
+              "before_quantity": "0.000",
+              "after_quantity": "1.000",
+              "unit": "count"
+            }
+          ]
+        },
+        "card_digest": "9ad57140d8c25708c90849a8002bd438d90d4f2b93573fe6ef252ee4dc71203b"
+      },
+      "SQL": 299,
+      "DML": 3,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "review": {
+          "version": "goal-progress-card-v1",
+          "owner": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "request_id": "0374f7c2-e20e-4083-bc59-125eef6623b6",
+          "goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+          "daily_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+          "link_action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+          "existing_link_id": null,
+          "link_digest": "79db6bef9e4fb6dbc1305b73f5cf11d83755259b9c93ea92cc56db5c56913730",
+          "progress": {
+            "arguments": {
+              "goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+              "spec_id": "8ca85bac-1003-5bd3-9d29-a9b4ff2008e7",
+              "expected_head": 0,
+              "definition": {
+                "target_quantity": "10.000",
+                "unit": "count",
+                "period_start": "2026-01-01",
+                "period_end": "2026-12-31",
+                "timezone": "UTC"
+              },
+              "effects": [
+                {
+                  "kind": "configure",
+                  "daily_life_event_id": null,
+                  "performed_on": null,
+                  "link_id": null,
+                  "root_event_id": null,
+                  "previous_bucket_event_id": null,
+                  "quantity_after": null,
+                  "before_quantity": null,
+                  "intent": "absolute",
+                  "increment": null,
+                  "unit": null,
+                  "user_reported_performed": null,
+                  "evidence_sha256": "d8291a9cbc8f3aa9340e0727a521569466fb428750bf7bf769b631795efb7485",
+                  "reported_state_after": null
+                },
+                {
+                  "kind": "apply",
+                  "daily_life_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+                  "performed_on": "2026-11-30",
+                  "link_id": null,
+                  "link_create_action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+                  "root_event_id": null,
+                  "previous_bucket_event_id": null,
+                  "quantity_after": "1.000",
+                  "before_quantity": "0.000",
+                  "intent": "absolute",
+                  "increment": null,
+                  "unit": "count",
+                  "user_reported_performed": true,
+                  "evidence_sha256": "9e03f499a0570734b37aa79403388e7fcbaa661255069b6ba3051c43c5fb6593",
+                  "reported_state_after": null
+                }
+              ],
+              "unlink_link_id": null,
+              "completion_choice": null,
+              "evidence_digest": "19164c0ccd34fd81cd9db24d49a4fec21deddb39c010d69b75d1a2829137b92b"
+            },
+            "effect_count": 2,
+            "effect_limit": 32,
+            "before_quantity": "0.000",
+            "after_quantity": "1.000",
+            "before_state": "unreported",
+            "after_state": "unreported",
+            "goal_statement": "운동 10회 실천하기",
+            "evidence_status": "MATCHED",
+            "records": [
+              {
+                "daily_life_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+                "summary": "오늘 운동했어.",
+                "category": null,
+                "redacted": false,
+                "performed_on": "2026-11-30",
+                "before_quantity": "0.000",
+                "after_quantity": "1.000",
+                "unit": "count"
+              }
+            ]
+          },
+          "card_digest": "9ad57140d8c25708c90849a8002bd438d90d4f2b93573fe6ef252ee4dc71203b"
+        },
+        "confirmation_digest": "ebb614b696b667c94596255af0c46322af78d2b3b65e9e1031a502ebde158340",
+        "confirmations": [
+          {
+            "action_id": "909a1c0f-a58a-52a8-86cc-b4cf4b3ecc9f",
+            "confirmation_id": "d17358f0-9e59-4a70-860e-ed721b694251",
+            "preview_digest": "19164c0ccd34fd81cd9db24d49a4fec21deddb39c010d69b75d1a2829137b92b"
+          },
+          {
+            "action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+            "confirmation_id": "066585a5-cb44-4129-8f9d-3a22ecc3920c",
+            "preview_digest": "79db6bef9e4fb6dbc1305b73f5cf11d83755259b9c93ea92cc56db5c56913730"
+          }
+        ],
+        "state": "NOT_EXECUTED",
+        "steps": [
+          {
+            "action_id": "909a1c0f-a58a-52a8-86cc-b4cf4b3ecc9f",
+            "tool": "update_dream_progress",
+            "status": "pending_confirmation",
+            "attempt_count": 0
+          },
+          {
+            "action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+            "tool": "link_goal_daily",
+            "status": "pending_confirmation",
+            "attempt_count": 0
+          }
+        ],
+        "link_id": null,
+        "link_status": null,
+        "progress_domain_committed": false,
+        "event_ids": [],
+        "atomic_across_actions": false,
+        "current": {
+          "status": "not_configured",
+          "quantity_progress": null,
+          "reported_state": "unreported",
+          "consistency": null
+        },
+        "receipt_is_historical": false,
+        "review_redacted": false
+      }
+    },
+    {
+      "path": "/agent/goal-progress/cards/0374f7c2-e20e-4083-bc59-125eef6623b6/confirm-execute",
+      "method": "POST",
+      "body": {
+        "card_digest": "9ad57140d8c25708c90849a8002bd438d90d4f2b93573fe6ef252ee4dc71203b",
+        "confirmation_digest": "ebb614b696b667c94596255af0c46322af78d2b3b65e9e1031a502ebde158340"
+      },
+      "SQL": 526,
+      "DML": 10,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "review": {
+          "version": "goal-progress-card-v1",
+          "owner": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+          "request_id": "0374f7c2-e20e-4083-bc59-125eef6623b6",
+          "goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+          "daily_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+          "link_action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+          "existing_link_id": null,
+          "link_digest": "79db6bef9e4fb6dbc1305b73f5cf11d83755259b9c93ea92cc56db5c56913730",
+          "progress": {
+            "arguments": {
+              "goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+              "spec_id": "8ca85bac-1003-5bd3-9d29-a9b4ff2008e7",
+              "expected_head": 0,
+              "definition": {
+                "target_quantity": "10.000",
+                "unit": "count",
+                "period_start": "2026-01-01",
+                "period_end": "2026-12-31",
+                "timezone": "UTC"
+              },
+              "effects": [
+                {
+                  "kind": "configure",
+                  "daily_life_event_id": null,
+                  "performed_on": null,
+                  "link_id": null,
+                  "root_event_id": null,
+                  "previous_bucket_event_id": null,
+                  "quantity_after": null,
+                  "before_quantity": null,
+                  "intent": "absolute",
+                  "increment": null,
+                  "unit": null,
+                  "user_reported_performed": null,
+                  "evidence_sha256": "d8291a9cbc8f3aa9340e0727a521569466fb428750bf7bf769b631795efb7485",
+                  "reported_state_after": null
+                },
+                {
+                  "kind": "apply",
+                  "daily_life_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+                  "performed_on": "2026-11-30",
+                  "link_id": null,
+                  "link_create_action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+                  "root_event_id": null,
+                  "previous_bucket_event_id": null,
+                  "quantity_after": "1.000",
+                  "before_quantity": "0.000",
+                  "intent": "absolute",
+                  "increment": null,
+                  "unit": "count",
+                  "user_reported_performed": true,
+                  "evidence_sha256": "9e03f499a0570734b37aa79403388e7fcbaa661255069b6ba3051c43c5fb6593",
+                  "reported_state_after": null
+                }
+              ],
+              "unlink_link_id": null,
+              "completion_choice": null,
+              "evidence_digest": "19164c0ccd34fd81cd9db24d49a4fec21deddb39c010d69b75d1a2829137b92b"
+            },
+            "effect_count": 2,
+            "effect_limit": 32,
+            "before_quantity": "0.000",
+            "after_quantity": "1.000",
+            "before_state": "unreported",
+            "after_state": "unreported",
+            "goal_statement": "운동 10회 실천하기",
+            "evidence_status": "MATCHED",
+            "records": [
+              {
+                "daily_life_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+                "summary": "오늘 운동했어.",
+                "category": null,
+                "redacted": false,
+                "performed_on": "2026-11-30",
+                "before_quantity": "0.000",
+                "after_quantity": "1.000",
+                "unit": "count"
+              }
+            ]
+          },
+          "card_digest": "9ad57140d8c25708c90849a8002bd438d90d4f2b93573fe6ef252ee4dc71203b"
+        },
+        "confirmation_digest": "ebb614b696b667c94596255af0c46322af78d2b3b65e9e1031a502ebde158340",
+        "confirmations": [
+          {
+            "action_id": "909a1c0f-a58a-52a8-86cc-b4cf4b3ecc9f",
+            "confirmation_id": "d17358f0-9e59-4a70-860e-ed721b694251",
+            "preview_digest": "19164c0ccd34fd81cd9db24d49a4fec21deddb39c010d69b75d1a2829137b92b"
+          },
+          {
+            "action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+            "confirmation_id": "066585a5-cb44-4129-8f9d-3a22ecc3920c",
+            "preview_digest": "79db6bef9e4fb6dbc1305b73f5cf11d83755259b9c93ea92cc56db5c56913730"
+          }
+        ],
+        "state": "COMPLETED",
+        "steps": [
+          {
+            "action_id": "909a1c0f-a58a-52a8-86cc-b4cf4b3ecc9f",
+            "tool": "update_dream_progress",
+            "status": "completed",
+            "attempt_count": 1
+          },
+          {
+            "action_id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+            "tool": "link_goal_daily",
+            "status": "completed",
+            "attempt_count": 1
+          }
+        ],
+        "link_id": "c166be67-df63-4daa-9883-0c329b450913",
+        "link_status": "active",
+        "progress_domain_committed": true,
+        "event_ids": [
+          "2d40ec2f-b3f1-4049-a23c-c529d06ab3d2",
+          "86c9d232-7dac-4be1-af47-82a36591dfd7"
+        ],
+        "atomic_across_actions": false,
+        "current": {
+          "status": "evaluated",
+          "spec_id": "8ca85bac-1003-5bd3-9d29-a9b4ff2008e7",
+          "version": 1,
+          "target_quantity": "10.000",
+          "unit": "count",
+          "reported_total": "1.000",
+          "quantity_progress": {
+            "percent": "10.0",
+            "raw_percent": "10.0",
+            "overage": "0.000"
+          },
+          "last_approved_percent": "10.0",
+          "reported_state": "unreported",
+          "consistency": null,
+          "evidence_status": "MATCHED",
+          "independently_verified": false,
+          "basis": "user_confirmed_report",
+          "needs_review": false,
+          "head": 2,
+          "contributions": [
+            {
+              "root_event_id": "86c9d232-7dac-4be1-af47-82a36591dfd7",
+              "event_id": "86c9d232-7dac-4be1-af47-82a36591dfd7",
+              "daily_life_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+              "performed_on": "2026-11-30",
+              "quantity": "1.000",
+              "link_id": "c166be67-df63-4daa-9883-0c329b450913"
+            }
+          ],
+          "delivery": [
+            {
+              "action_id": "909a1c0f-a58a-52a8-86cc-b4cf4b3ecc9f",
+              "status": "completed",
+              "domain_applied": true
+            }
+          ]
+        },
+        "receipt_is_historical": false,
+        "review_redacted": false
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

@@ -1,0 +1,124 @@
+{
+  "ready": true,
+  "owner": "c962fa20-46d9-4f6c-9b7b-8703cc7d66a1",
+  "conversation": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+  "goal_id": null,
+  "audit": {
+    "fingerprint": "3cf63e4d72472c3dc83037f1df3a67687fde3eb5fa4acb86b499ea8c9b4578a4",
+    "recommendations": 0,
+    "daily": 2,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 2,
+    "models": 0,
+    "actions": [
+      {
+        "id": "63690363-9f8a-487b-b3e5-586b4fa43a61",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "daily_trace_recorded",
+          "data": {
+            "daily_event_id": "04446066-9da8-4fd9-b95c-e9d194a27e69",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "35517a7d-0ef0-4c59-b1a9-78976eeeabb4",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_mention_saved",
+          "data": {
+            "mention_id": "e4ae5d27-1ef3-48f4-9995-8e888ba172d4",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "0d16ccaf-5917-4e00-90cb-7c693cbe50a4",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_identity_created",
+          "data": {
+            "identity_id": "a3636b2e-11f3-4fba-91b8-d6db7492f6aa",
+            "alias_id": "aac5acbb-9e49-46a8-b6f2-25af58b9ff16",
+            "link_id": "a727da5f-ea95-4f93-a1cf-8e526a9d760b",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "9bf5bc95-410c-43d2-8db3-273e71bfc361",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "daily_trace_recorded",
+          "data": {
+            "daily_event_id": "6f032bc7-ad7a-460a-b72e-96f2a29316fb",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "d2cedeba-280d-4662-b3df-0337e7d2e74b",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_mention_saved",
+          "data": {
+            "mention_id": "379fed9a-70d5-40b3-975a-0a638a1dc640",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "88e0ceae-2149-4796-9cfc-dd2e1c3c7c24",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_identity_created",
+          "data": {
+            "identity_id": "540349d3-c332-492c-86ff-d8c7bae9e7c2",
+            "alias_id": "aefd7ff1-a192-4875-a210-f199bef084df",
+            "link_id": "69acf596-26a6-46b7-99d0-9dd14475a370",
+            "reused": false
+          }
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "a727da5f-ea95-4f93-a1cf-8e526a9d760b",
+        "identity": "a3636b2e-11f3-4fba-91b8-d6db7492f6aa",
+        "status": "active"
+      },
+      {
+        "id": "69acf596-26a6-46b7-99d0-9dd14475a370",
+        "identity": "540349d3-c332-492c-86ff-d8c7bae9e7c2",
+        "status": "active"
+      }
+    ],
+    "requests": [
+      {
+        "id": "135c1c72-356a-48a4-a44c-66d8c8c075a3",
+        "status": "completed",
+        "user_message": "777440de-c01e-479c-9410-873e0714ca91"
+      },
+      {
+        "id": "702eb95e-7903-459d-b1b6-d59642753bea",
+        "status": "completed",
+        "user_message": "61643530-26f9-4cfc-9565-02f03fe132c7"
+      }
+    ]
+  }
+}

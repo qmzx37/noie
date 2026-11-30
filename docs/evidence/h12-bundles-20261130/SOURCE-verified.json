@@ -1,0 +1,27 @@
+{
+  "base": "9f31e864bbc558584bd35c6fe45b3509301536ad",
+  "runtime_files": 83,
+  "runtime_matches_built_input": true,
+  "files": [
+    {
+      "path": "mobile/App.tsx",
+      "sha256": "b9cb08c507d94d5fade4e792aeb23b8eb021164e90fe1e7b030408da1083618e"
+    },
+    {
+      "path": "mobile/src/noie/pendingChat.ts",
+      "sha256": "a141f70bb31bfbbe859a0d76fd14a8a9855fed5fa2ae4ebd30c8e343ea99aa98"
+    },
+    {
+      "path": "mobile/src/noie/restoredProposal.ts",
+      "sha256": "9655476275a73cf8e3d42ec0b9d40551e0b562fb115212dee9c878fac53c1711"
+    },
+    {
+      "path": "mobile/src/noie/types.ts",
+      "sha256": "e940d6b685ba8a6497fa00166d8ada6f4815860cc2588222a3cfdcd04e65c8f8"
+    },
+    {
+      "path": "mobile/tests/transition.test.cjs",
+      "sha256": "154bbb8cb61f46e747ce4c23526f931d72dd89ddbbd34a17bb4f4d1579711212"
+    }
+  ]
+}

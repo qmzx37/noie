@@ -1,0 +1,342 @@
+{
+  "id": "Multi",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "Expo Web actual Chrome transport; localhost synthetic auth + RAM/ASGI controlled model, not real model/native",
+  "status": "PASS",
+  "expired_selection_write": 0,
+  "new_generation": 0,
+  "after": {
+    "fingerprint": "6f378897c06b772e92afe1e29ff4fb9eede8bd46709673bf2de00515ebe7c741",
+    "recommendations": 2,
+    "daily": 0,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 2,
+    "models": 2,
+    "actions": [
+      {
+        "id": "2104918b-f579-5e73-a93d-fa029b257871",
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "recommendation_suggested",
+          "data": {
+            "recommendation_id": "4c56ff40-bcea-475a-984d-90093d6b16eb",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "6a0b7e98-8754-5422-b838-1bc891b065b2",
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "recommendation_suggested",
+          "data": {
+            "recommendation_id": "400530c0-8ab6-44d5-99eb-664b4022c463",
+            "recorded": true
+          }
+        }
+      }
+    ],
+    "links": [],
+    "requests": [
+      {
+        "id": "2670abb2-3594-4ffb-a855-b2788c2012f7",
+        "status": "completed",
+        "user_message": "19e0c057-c2ba-4777-9cad-25012281b2ab"
+      },
+      {
+        "id": "2c4e2325-7057-434d-aa64-95445d02d9c4",
+        "status": "completed",
+        "user_message": "b6298ccc-9de4-4ca8-9ebe-f01f201e2929"
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "252f64b27eea85691d72bc364fc73e7691001cb1537db6911085464c4bf6cd53",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": [],
+    "links": [],
+    "requests": []
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "32b02337-90c7-4776-80cd-be18415749ea"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "작업 순서를 추천해줘.",
+        "messages": [],
+        "request_id": "2670abb2-3594-4ffb-a855-b2788c2012f7",
+        "conversation_id": "872b9d77-fd60-4d92-85a3-235b75f8600d"
+      },
+      "SQL": 338,
+      "DML": 14,
+      "models": 1,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "앞으로 시도할 수 있는 작업 제안입니다. 실제 수행이나 완료를 뜻하지 않습니다.\n- 선택 후보: 작업 간 의존 관계를 그래프로 정리해 보세요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "작업 순서를 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "872b9d77-fd60-4d92-85a3-235b75f8600d",
+        "user_message_id": "19e0c057-c2ba-4777-9cad-25012281b2ab",
+        "request_id": "2670abb2-3594-4ffb-a855-b2788c2012f7",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      },
+      "wire": "closed_after_ASGI_commit"
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "작업 순서를 추천해줘.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "작업 순서를 추천해줘."
+          }
+        ],
+        "request_id": "2c4e2325-7057-434d-aa64-95445d02d9c4",
+        "conversation_id": "872b9d77-fd60-4d92-85a3-235b75f8600d"
+      },
+      "SQL": 388,
+      "DML": 14,
+      "models": 2,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "앞으로 시도할 수 있는 작업 제안입니다. 실제 수행이나 완료를 뜻하지 않습니다.\n- 선택 후보: 작업 간 의존 관계를 그래프로 정리해 보세요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "작업 순서를 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "872b9d77-fd60-4d92-85a3-235b75f8600d",
+        "user_message_id": "b6298ccc-9de4-4ca8-9ebe-f01f201e2929",
+        "request_id": "2c4e2325-7057-434d-aa64-95445d02d9c4",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      },
+      "wire": "closed_after_ASGI_commit"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "32b02337-90c7-4776-80cd-be18415749ea"
+      }
+    },
+    {
+      "path": "/chat/requests/2c4e2325-7057-434d-aa64-95445d02d9c4/recover",
+      "method": "POST",
+      "body": {},
+      "SQL": 29,
+      "DML": 0,
+      "models": 2,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "앞으로 시도할 수 있는 작업 제안입니다. 실제 수행이나 완료를 뜻하지 않습니다.\n- 선택 후보: 작업 간 의존 관계를 그래프로 정리해 보세요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "작업 순서를 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "872b9d77-fd60-4d92-85a3-235b75f8600d",
+        "user_message_id": "b6298ccc-9de4-4ca8-9ebe-f01f201e2929",
+        "request_id": "2c4e2325-7057-434d-aa64-95445d02d9c4",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

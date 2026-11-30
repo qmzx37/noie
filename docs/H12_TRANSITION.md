@@ -1,5 +1,16 @@
 # H12 Connection Transition Checkpoint
 
+## Superseding A-D Transition Checkpoint
+
+The sections below retain the first checkpoint and its historical PARTIAL result.
+The subsequent authorized A-D H12 work is recorded in
+[H12_BUNDLE_TRANSITIONS.md](H12_BUNDLE_TRANSITIONS.md) and its separate evidence.
+Core product `3b1e597d41e918e7c304910b6272bb14fc589722`, finalized by platform guard
+`9f31e864bbc558584bd35c6fe45b3509301536ad`, resolves the listed multiple-request
+selection and project source/restoration gaps within the tested local scope.
+Do not relabel the original failures or mistake bounded H12 acceptance for final
+A-D integration, real model, PostgreSQL, native or release acceptance.
+
 Date: 2026-11-30 (Asia/Seoul)
 
 - Branch: `dev/noie-h12-transition-20261130`

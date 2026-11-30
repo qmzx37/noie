@@ -1,0 +1,688 @@
+{
+  "id": "DPlan",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "Expo Web actual Chrome transport; localhost synthetic auth + RAM/ASGI controlled model, not real model/native",
+  "independent_ASGI": {
+    "observation": {
+      "current_utterance": "지금은 2분밖에 없어. 공부를 추천해줘. 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+      "graph": {
+        "version": "request-tasks-v2",
+        "tasks": [
+          {
+            "task_id": "first",
+            "kind": "judge",
+            "source": "current",
+            "start": 0,
+            "end": 22,
+            "text": "지금은 2분밖에 없어. 공부를 추천해줘.",
+            "depends_on": [],
+            "action_order": null,
+            "answer": true,
+            "tool": "context",
+            "result_from": null
+          },
+          {
+            "task_id": "second",
+            "kind": "judge",
+            "source": "current",
+            "start": 23,
+            "end": 54,
+            "text": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+            "depends_on": [],
+            "action_order": null,
+            "answer": true,
+            "tool": "context",
+            "result_from": null
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "input": {
+            "current_user_utterance": "지금은 2분밖에 없어. 공부를 추천해줘.",
+            "reference_time": "2026-11-30T11:56:23.429274+00:00",
+            "state_opinion": null,
+            "recommendation_evidence": [
+              {
+                "source_type": "utterance",
+                "summary": "지금은 2분밖에 없어. 공부를 추천해줘.",
+                "evidence_ref": "current",
+                "observed_at": null,
+                "interpretation": false,
+                "relevance": null
+              }
+            ],
+            "utterance_reported_at": "2026-11-30T11:56:23+00:00",
+            "state_evidence_dependencies": []
+          },
+          "output": {
+            "needs_action": true,
+            "actions": [],
+            "used_evidence_refs": [
+              "current"
+            ],
+            "needs_user_input": false,
+            "input_question": null,
+            "future_work": null,
+            "joint": {
+              "version": "joint-judgment-v1",
+              "choices": [
+                {
+                  "operation": "start_activity",
+                  "activity": {
+                    "category": "study",
+                    "minutes": 60
+                  },
+                  "context_refs": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "input": {
+            "current_user_utterance": "지금은 2분밖에 없어. 공부를 추천해줘.",
+            "reference_time": "2026-11-30T11:56:23.429274+00:00",
+            "state_opinion": null,
+            "recommendation_evidence": [
+              {
+                "source_type": "utterance",
+                "summary": "지금은 2분밖에 없어. 공부를 추천해줘.",
+                "evidence_ref": "current",
+                "observed_at": null,
+                "interpretation": false,
+                "relevance": null
+              }
+            ],
+            "utterance_reported_at": "2026-11-30T11:56:23+00:00",
+            "reconsideration": {
+              "attempt": 1,
+              "input_sha256": "51da306e4faddb1dc78e9cf8b3429568aa6105ad5601cb2cc128cdbc2fdc8f1a",
+              "source_snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "previous_candidates": [],
+              "repairs": [
+                {
+                  "candidate_index": 0,
+                  "code": "activity_time_unproven",
+                  "direction": "Recheck the whole typed candidate against supplied source facts and current purpose only."
+                }
+              ],
+              "execution_authority": "none",
+              "profile": "joint-judgment-v1",
+              "previous_profile_candidate": {
+                "version": "joint-judgment-v1",
+                "choices": [
+                  {
+                    "operation": "start_activity",
+                    "place": null,
+                    "object_ref": null,
+                    "activity": {
+                      "category": "study",
+                      "minutes": 60
+                    },
+                    "context_refs": []
+                  }
+                ],
+                "comparison": null
+              },
+              "task_plan_sha256": "8f5973f68cd8f1a4c570bb79d10cfcd290d18065da29012ad68ae77dcf21d1b2"
+            },
+            "state_evidence_dependencies": []
+          },
+          "output": {
+            "needs_action": true,
+            "actions": [],
+            "used_evidence_refs": [
+              "current"
+            ],
+            "needs_user_input": false,
+            "input_question": null,
+            "future_work": null,
+            "joint": {
+              "version": "joint-judgment-v1",
+              "choices": [
+                {
+                  "operation": "start_activity",
+                  "activity": {
+                    "category": "study",
+                    "minutes": 60
+                  },
+                  "context_refs": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "input": {
+            "current_user_utterance": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+            "reference_time": "2026-11-30T11:56:23.534862+00:00",
+            "state_opinion": null,
+            "recommendation_evidence": [
+              {
+                "source_type": "utterance",
+                "summary": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+                "evidence_ref": "current",
+                "observed_at": null,
+                "interpretation": false,
+                "relevance": null
+              }
+            ],
+            "utterance_reported_at": "2026-11-30T11:56:23+00:00",
+            "state_evidence_dependencies": []
+          },
+          "output": {
+            "needs_action": true,
+            "used_evidence_refs": [
+              "current"
+            ],
+            "needs_user_input": false,
+            "input_question": null,
+            "future_work": null,
+            "actions": [
+              {
+                "type": "recommendation",
+                "intent": "suggest_recommendation",
+                "mode": "suggest",
+                "reason": "Controlled bounded current choice",
+                "confidence": 0.8,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "primary_action": "5분 개발해볼까요?",
+                  "alternative_action": null,
+                  "rationale": "현재 선택을 위한 후보예요.",
+                  "confidence": 0.8,
+                  "recommendation_kind": "direct"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "roles": [
+        "critic",
+        "arbitrator",
+        "critic",
+        "arbitrator",
+        "critic",
+        "arbitrator"
+      ],
+      "trace": {
+        "tasks": {
+          "first": "held",
+          "second": "completed"
+        },
+        "order": [
+          "first",
+          "second"
+        ],
+        "error": null,
+        "completed_action_orders": [],
+        "attempted_action_orders": [],
+        "fingerprint": "b7e438bb88c7111468a2817156064b0d12208929786e7857ecc5c349363fb4b0",
+        "tool_calls": []
+      },
+      "response": {
+        "reply": "질문: 지금은 2분밖에 없어. 공부를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\n\n질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 10분 시간 범위 안에 드는 후보를 골랐습니다. 현재 개발 목표에 연결된 기존 후보입니다.\n- 선택 후보: 5분 개발해볼까요?",
+        "state_summary": "작업별 근거와 처리 결과",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "94255526-69a2-4d19-9389-3aa8ee8783ff",
+        "user_message_id": "0404572f-df9b-417f-b9d9-ba078d61977e",
+        "request_id": "562ebcce-23c2-4f95-9a2c-d232822e6fd2",
+        "analysis_status": "NOT_RUN",
+        "task_response": "task-response-v1",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      },
+      "before": {
+        "daily": 0,
+        "progress": 0,
+        "memory": 0,
+        "recommendations": 0,
+        "actions": 0,
+        "activity": 0,
+        "thing": 0,
+        "place": 0
+      },
+      "after": {
+        "daily": 0,
+        "progress": 0,
+        "memory": 0,
+        "recommendations": 1,
+        "actions": 1,
+        "activity": 0,
+        "thing": 0,
+        "place": 0
+      },
+      "actual_model": "NOT_RUN"
+    },
+    "scope": "Separate fresh RAM fixture; original assertions unmodified"
+  },
+  "status": "PASS",
+  "auto_chat": 0,
+  "recovery_new_model": 0,
+  "same_request": "bf79bc54-565f-4730-8807-670ba91ce4f6",
+  "after": {
+    "fingerprint": "9df8b685978f6d2eca2b2c98f7b194619fe8a6ada36f7f11272d979c1a70aa84",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 1,
+    "models": 2,
+    "actions": [
+      {
+        "id": "b50e1d83-612f-5a74-ac31-6e7c34f81b57",
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "recommendation_suggested",
+          "data": {
+            "recommendation_id": "97d03774-3d80-4c5d-a272-687e1045a087",
+            "recorded": true
+          }
+        }
+      }
+    ],
+    "links": [],
+    "requests": [
+      {
+        "id": "bf79bc54-565f-4730-8807-670ba91ce4f6",
+        "status": "completed",
+        "user_message": "0356b303-3312-4d30-9a50-09b6f5053a62"
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "cd0470d255e2f02eb6da576d74840c5826d391fe327e8325342f9d4da41c3797",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": [],
+    "links": [],
+    "requests": []
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "f88ac6ba-e44a-4f4e-8cd5-dad1a7e15009"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+        "messages": [],
+        "request_id": "bf79bc54-565f-4730-8807-670ba91ce4f6",
+        "conversation_id": "9fc273a4-d91d-428a-8e02-c1c3311e4bd1"
+      },
+      "SQL": 407,
+      "DML": 14,
+      "models": 2,
+      "observed": [
+        {
+          "trace": {
+            "tasks": {
+              "judge": "completed"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "4d24e92407acdf420fc3dd623ce613ebf97817e9baf20beb2535c6ef7ee36a60",
+            "tool_calls": []
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+                "reference_time": "2026-11-30T11:56:20.684066+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "utterance_reported_at": "2026-11-30T11:56:20+00:00",
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "activity": {
+                        "category": "development",
+                        "minutes": 60
+                      },
+                      "context_refs": []
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "input": {
+                "current_user_utterance": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+                "reference_time": "2026-11-30T11:56:20.684066+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "utterance_reported_at": "2026-11-30T11:56:20+00:00",
+                "reconsideration": {
+                  "attempt": 1,
+                  "input_sha256": "3764eab454fad849976c53d720d58d7e147a33f3055a909710cde3a60a6ff309",
+                  "source_snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "previous_candidates": [],
+                  "repairs": [
+                    {
+                      "candidate_index": 0,
+                      "code": "activity_time_unproven",
+                      "direction": "Recheck the whole typed candidate against supplied source facts and current purpose only."
+                    }
+                  ],
+                  "execution_authority": "none",
+                  "profile": "joint-judgment-v1",
+                  "previous_profile_candidate": {
+                    "version": "joint-judgment-v1",
+                    "choices": [
+                      {
+                        "operation": "start_activity",
+                        "place": null,
+                        "object_ref": null,
+                        "activity": {
+                          "category": "development",
+                          "minutes": 60
+                        },
+                        "context_refs": []
+                      }
+                    ],
+                    "comparison": null
+                  },
+                  "task_plan_sha256": "cbda8276fe15e13bab0b51a6e323642e4f84939995e67b71be794b1737e077fc"
+                },
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "activity": {
+                        "category": "development",
+                        "minutes": 5
+                      },
+                      "context_refs": []
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "response": {
+        "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+        "state_summary": "작업별 근거와 처리 결과",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "9fc273a4-d91d-428a-8e02-c1c3311e4bd1",
+        "user_message_id": "0356b303-3312-4d30-9a50-09b6f5053a62",
+        "request_id": "bf79bc54-565f-4730-8807-670ba91ce4f6",
+        "analysis_status": "NOT_RUN",
+        "task_response": "task-response-v1",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      },
+      "wire": "closed_after_ASGI_commit"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "f88ac6ba-e44a-4f4e-8cd5-dad1a7e15009"
+      }
+    },
+    {
+      "path": "/chat/requests/bf79bc54-565f-4730-8807-670ba91ce4f6/recover",
+      "method": "POST",
+      "body": {},
+      "SQL": 28,
+      "DML": 0,
+      "models": 2,
+      "observed": [
+        {
+          "trace": {
+            "tasks": {
+              "judge": "completed"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "4d24e92407acdf420fc3dd623ce613ebf97817e9baf20beb2535c6ef7ee36a60",
+            "tool_calls": []
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+                "reference_time": "2026-11-30T11:56:20.684066+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "utterance_reported_at": "2026-11-30T11:56:20+00:00",
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "activity": {
+                        "category": "development",
+                        "minutes": 60
+                      },
+                      "context_refs": []
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "input": {
+                "current_user_utterance": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+                "reference_time": "2026-11-30T11:56:20.684066+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "utterance_reported_at": "2026-11-30T11:56:20+00:00",
+                "reconsideration": {
+                  "attempt": 1,
+                  "input_sha256": "3764eab454fad849976c53d720d58d7e147a33f3055a909710cde3a60a6ff309",
+                  "source_snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "previous_candidates": [],
+                  "repairs": [
+                    {
+                      "candidate_index": 0,
+                      "code": "activity_time_unproven",
+                      "direction": "Recheck the whole typed candidate against supplied source facts and current purpose only."
+                    }
+                  ],
+                  "execution_authority": "none",
+                  "profile": "joint-judgment-v1",
+                  "previous_profile_candidate": {
+                    "version": "joint-judgment-v1",
+                    "choices": [
+                      {
+                        "operation": "start_activity",
+                        "place": null,
+                        "object_ref": null,
+                        "activity": {
+                          "category": "development",
+                          "minutes": 60
+                        },
+                        "context_refs": []
+                      }
+                    ],
+                    "comparison": null
+                  },
+                  "task_plan_sha256": "cbda8276fe15e13bab0b51a6e323642e4f84939995e67b71be794b1737e077fc"
+                },
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "activity": {
+                        "category": "development",
+                        "minutes": 5
+                      },
+                      "context_refs": []
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "status": 200,
+      "response": {
+        "reply": "질문: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+        "state_summary": "작업별 근거와 처리 결과",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "9fc273a4-d91d-428a-8e02-c1c3311e4bd1",
+        "user_message_id": "0356b303-3312-4d30-9a50-09b6f5053a62",
+        "request_id": "bf79bc54-565f-4730-8807-670ba91ce4f6",
+        "analysis_status": "NOT_RUN",
+        "task_response": "task-response-v1",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

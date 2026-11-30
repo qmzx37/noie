@@ -1,0 +1,205 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n20:55\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 연결 전환 검증\n+\n노트북을 교체할지 사용 경험을 고려해서 알려줘.\n현재 표시할 수 없는 이전 응답이에요.\n이전 요청 결과를 확인해줘\n전송",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"3ceabe15-0fcb-43c7-8c30-c8c45f446963\",\"messages\":[{\"id\":\"user-1796039730608-s7foujcdnr\",\"role\":\"user\",\"text\":\"노트북을 교체할지 사용 경험을 고려해서 알려줘.\",\"createdAt\":\"2026-11-30T11:55:30.608Z\"},{\"id\":\"assistant-1796039730608-17tht6nyb97\",\"role\":\"assistant\",\"text\":\"지금 말씀하신 내용을 확인했어요.\",\"reply\":\"지금 말씀하신 내용을 확인했어요.\",\"createdAt\":\"2026-11-30T11:55:30.608Z\",\"dailyBackendSource\":{\"conversationId\":\"3ceabe15-0fcb-43c7-8c30-c8c45f446963\",\"messageId\":\"f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2\"}},{\"id\":\"user-1796039733167-7vccm0a5058\",\"role\":\"user\",\"text\":\"이전 요청 결과를 확인해줘\",\"createdAt\":\"2026-11-30T11:55:33.167Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:55:33.167Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "6ae7951493746fb5bcd9e628ea2897b6cbf74124a07d9baf0ebb7b3054135808",
+    "recommendations": 0,
+    "daily": 1,
+    "progress": 0,
+    "body": 0,
+    "memory": 1,
+    "assistants": 3,
+    "models": 1,
+    "actions": [
+      {
+        "id": "61cde143-938f-47db-a249-33e89f3cde2f",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "daily_trace_recorded",
+          "data": {
+            "daily_event_id": "a5c5dd84-e5be-4e2d-aa69-1c7aaf64b39b",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "23621618-081c-4c50-b6c6-7330dab3922b",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_mention_saved",
+          "data": {
+            "mention_id": "e3f94620-ac08-4dc0-84ee-1a2d9fecfd2c",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "a6071270-d312-4bd8-8956-0df38311b84e",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_identity_created",
+          "data": {
+            "identity_id": "12428ee2-a4b0-487c-833f-b212ac32d51b",
+            "alias_id": "85a5bc88-260d-4231-820c-3c94991d7b29",
+            "link_id": "f78cef97-a039-4f47-b06c-6a5a5e0b5bcb",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "f6a29093-9edf-5526-9e9a-95c32f7200c6",
+        "tool": "record_thing_report",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "thing_report_recorded",
+          "data": {
+            "report_id": "0d94940b-074a-4433-a1a8-c6353432f4d6",
+            "revision": 1,
+            "record_id": "0d94940b-074a-4433-a1a8-c6353432f4d6",
+            "recorded_at": "2026-11-30T11:55:28.852543+00:00",
+            "stored": true
+          }
+        }
+      },
+      {
+        "id": "7f977b78-6fb7-4ab8-b5fc-8cc97d6661b4",
+        "tool": "add_thing_identity_alias",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "thing_operation_completed",
+          "data": {
+            "identity_id": "12428ee2-a4b0-487c-833f-b212ac32d51b",
+            "revision": 2,
+            "record_id": "8278e63a-5a16-44e3-bdcc-372311d85fec",
+            "created": true,
+            "reused": false
+          }
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "f78cef97-a039-4f47-b06c-6a5a5e0b5bcb",
+        "identity": "12428ee2-a4b0-487c-833f-b212ac32d51b",
+        "status": "active"
+      }
+    ],
+    "requests": [
+      {
+        "id": "59308833-b978-4146-ac0c-b680c8713099",
+        "status": "completed",
+        "user_message": "4783e290-58bf-4c1d-82c4-56c55a7fe029"
+      },
+      {
+        "id": "6b6a9b95-82d1-443e-a9b2-066558822465",
+        "status": "completed",
+        "user_message": "4b94c90b-a983-47d6-b248-0e72a69c4b62"
+      },
+      {
+        "id": "64f3d187-abb6-461b-ae08-320913ee8e58",
+        "status": "completed",
+        "user_message": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2"
+      }
+    ]
+  },
+  "observer": {
+    "installedAt": 74.09999996423721,
+    "readyState": "loading",
+    "mutationCount": 30,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 163.30000001192093,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 163.5999999642372,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 163.5999999642372,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 163.5999999642372,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 163.5999999642372,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 163.5999999642372,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 163.5999999642372,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 163.5999999642372,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 163.5999999642372,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 163.5999999642372,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 163.5999999642372,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 163.5999999642372,
+        "kind": "added",
+        "text": "20:55"
+      }
+    ],
+    "responses": [
+      {
+        "at": 275.19999998807907,
+        "status": 200
+      },
+      {
+        "at": 1371.3999999761581,
+        "status": 200
+      },
+      {
+        "at": 1389.0999999642372,
+        "status": 200
+      }
+    ],
+    "storage": [
+      {
+        "at": 168.5999999642372,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"3ceabe15-0fcb-43c7-8c30-c8c45f446963\",\"messages\":[{\"id\":\"user-1796039730608-s7foujcdnr\",\"role\":\"user\",\"text\":\"노트북을 교체할지 사용 경험을 고려해서 알려줘.\",\"createdAt\":\"2026-11-30T11:55:30.608Z\"},{\"id\":\"assistant-1796039730608-17tht6nyb97\",\"role\":\"assistant\",\"text\":\"지금 말씀하신 내용을 확인했어요.\",\"reply\":\"지금 말씀하신 내용을 확인했어요.\",\"createdAt\":\"2026-11-30T11:55:30.608Z\",\"dailyBackendSource\":{\"conversationId\":\"3ceabe15-0fcb-43c7-8c30-c8c45f446963\",\"messageId\":\"f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2\"}},{\"id\":\"user-1796039733167-7vccm0a5058\",\"role\":\"user\",\"text\":\"이전 요청 결과를 확인해줘\",\"createdAt\":\"2026-11-30T11:55:33.167Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:55:33.167Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"3ceabe15-0fcb-43c7-8c30-c8c45f446963\",\"messages\":[{\"id\":\"user-1796039730608-s7foujcdnr\",\"role\":\"user\",\"text\":\"노트북을 교체할지 사용 경험을 고려해서 알려줘.\",\"createdAt\":\"2026-11-30T11:55:30.608Z\"},{\"id\":\"assistant-1796039730608-17tht6nyb97\",\"role\":\"assistant\",\"text\":\"지금 말씀하신 내용을 확인했어요.\",\"reply\":\"지금 말씀하신 내용을 확인했어요.\",\"createdAt\":\"2026-11-30T11:55:30.608Z\",\"dailyBackendSource\":{\"conversationId\":\"3ceabe15-0fcb-43c7-8c30-c8c45f446963\",\"messageId\":\"f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2\"}},{\"id\":\"user-1796039733167-7vccm0a5058\",\"role\":\"user\",\"text\":\"이전 요청 결과를 확인해줘\",\"createdAt\":\"2026-11-30T11:55:33.167Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:55:33.167Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}

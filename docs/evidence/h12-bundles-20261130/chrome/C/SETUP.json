@@ -1,0 +1,33 @@
+{
+  "ready": true,
+  "owner": "2d8fc5d5-e0a7-4c3d-924f-e38707d3ca6b",
+  "conversation": "c0d2e753-d2d4-4ca6-9995-2584d03d2053",
+  "goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+  "audit": {
+    "fingerprint": "0b1b3b2760a3816a9fb86b2dacf06dc97d7c6bfeaccd2d6df48c9080b8c75acf",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": [
+      {
+        "id": "2c635817-019d-4c71-9ce2-4a8c287769e8",
+        "tool": "record_dream_goal",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "dream_goal_recorded",
+          "data": {
+            "dream_goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+            "recorded": true
+          }
+        }
+      }
+    ],
+    "links": [],
+    "requests": []
+  }
+}

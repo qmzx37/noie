@@ -1,0 +1,208 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n20:55\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n+\n꿈의 조각\n내가 향하는 방향\n채팅으로 돌아가기\n전체 진행률\n0%\n꾸준함 0%\n·\n·\n·\n·\n·\n·\n·\n화\n수\n목\n금\n토\n일\n월\n다음 이정표: 마일스톤을 추가하면 다음 이정표를 안내할 수 있어요.\n진행률 근거 보기\n목표 수행 기록\n대상 불러오기\n목표: 운동 10회 실천하기\n일상 기록: 오늘 운동했어.\n처리: 수행량 반영\n반영 후 수행량\n수행 날짜 (YYYY-MM-DD)\n☑ 직접 수행했다고 보고합니다\n목표량\n단위: 회\n기간 시작 (YYYY-MM-DD)\n기간 끝 (YYYY-MM-DD)\n시간대\n함께 반영할 자기 보고 상태: 변경하지 않음\n반영 내용 검토\n요청한 처리를 마쳤습니다.\n운동 10회 실천하기\nGoal 9e81c995-8e49-4108-bb13-67bc3f9aa314 · Daily 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\n새 연결 생성\n목표량 10.000 count · 2026-01-01~2026-12-31 · UTC\n검토 수행량: 0.000 → 1.000\n오늘 운동했어.\n2026-11-30 · 0.000 → 1.000 count\n수량 기준 설정\n수행량 반영\n자기 보고 상태: 미보고 → 미보고\n근거: MATCHED · 수행 사실의 외부 검증이 아닙니다.\n현재 수행량: 1.000\n현재 수치 진행률: 10.0%\n현재 자기 보고 상태: 미보고\n현재 근거: MATCHED\n결과 확인\n아직 꿈의 조각이 없어요.\n채팅에서 되고 싶은 모습이나 목표를 말하면 여기에 모여요.\n오늘의 나\n오늘 이어갈 반복 목표 0개\n＋\n아직 오늘 이어갈 반복 목표가 없어요.\n오늘은 아직 불씨가 남아 있어요.",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messages\":[{\"id\":\"user-1796039748351-xuvm5kl7w2j\",\"role\":\"user\",\"text\":\"오늘 운동했어.\",\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"assistant-1796039748351-91wwo5lxp9\",\"role\":\"assistant\",\"text\":\"현재 보고 내용을 확인했어요.\",\"reply\":\"현재 보고 내용을 확인했어요.\",\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"오늘 운동했어.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyTraceCandidate\":{\"type\":\"record\",\"date\":\"2026-11-30\",\"title\":\"운동했어\",\"memo\":\"하루의 흔적\"},\"dailyTraceStatus\":\"added\",\"dailyTraceNotice\":\"서버에도 기록했어요.\",\"dailyMemoryPolicy\":{\"type\":\"daily_context\",\"shouldSave\":true,\"requiresConfirmation\":true,\"importance\":70,\"label\":\"하루의 흔적\",\"saveTargets\":[\"daily_trace\"]},\"dailyBackendSource\":{\"conversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messageId\":\"bd3cdab1-138a-417d-a243-f709d00712e0\"},\"saveRoutingResult\":{\"route\":\"daily_trace\",\"title\":\"운동했어\",\"originalText\":\"오늘 운동했어.\",\"normalizedText\":\"오늘 운동했어\",\"confidence\":0.84,\"reason\":\"이미 일어난 하루의 행동 또는 사건\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"user-1796039749882-llf5sdkup4g\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"assistant-1796039749882-767blcug8re\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"user-1796039750002-vftmgvdqil\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"assistant-1796039750002-hj8a1p8hufp\",\"role\":\"assistant\",\"text\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"reply\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"user-1796039751384-kiks8cjpy6h\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"assistant-1796039751384-zjz7bqxwo6\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"user-1796039751494-1geskif8eo9\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:51.494Z\"},{\"id\":\"assistant-1796039751494-r8sv29l8qus\",\"role\":\"assistant\",\"text\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"reply\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"createdAt\":\"2026-11-30T11:55:51.494Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:55:51.494Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "661ae61087cfd9c5c241b80b05cd6c7f34debba6735a425adade249e0cb1ea4c",
+    "recommendations": 0,
+    "daily": 1,
+    "progress": 2,
+    "body": 0,
+    "memory": 0,
+    "assistants": 1,
+    "models": 0,
+    "actions": [
+      {
+        "id": "2c635817-019d-4c71-9ce2-4a8c287769e8",
+        "tool": "record_dream_goal",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "dream_goal_recorded",
+          "data": {
+            "dream_goal_id": "9e81c995-8e49-4108-bb13-67bc3f9aa314",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "748aaffb-c708-4708-9bd9-3acd3270e77b",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "daily_trace_recorded",
+          "data": {
+            "daily_event_id": "9e8e147f-1504-4b97-97d5-ca1d3cb9081f",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "6a4d2de9-f005-53d8-adb4-4d6f0b7244a6",
+        "tool": "link_goal_daily",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "goal_daily_linked",
+          "data": {
+            "link_id": "c166be67-df63-4daa-9883-0c329b450913"
+          }
+        }
+      },
+      {
+        "id": "909a1c0f-a58a-52a8-86cc-b4cf4b3ecc9f",
+        "tool": "update_dream_progress",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "goal_progress_applied",
+          "data": {
+            "event_ids": [
+              "2d40ec2f-b3f1-4049-a23c-c529d06ab3d2",
+              "86c9d232-7dac-4be1-af47-82a36591dfd7"
+            ],
+            "spec_id": "8ca85bac-1003-5bd3-9d29-a9b4ff2008e7"
+          }
+        }
+      }
+    ],
+    "links": [],
+    "requests": [
+      {
+        "id": "de953419-3630-4d60-9d25-2ac7f11c63ba",
+        "status": "completed",
+        "user_message": "bd3cdab1-138a-417d-a243-f709d00712e0"
+      }
+    ]
+  },
+  "observer": {
+    "installedAt": 9.199999988079071,
+    "readyState": "loading",
+    "mutationCount": 75,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 76.5,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 76.69999998807907,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 76.69999998807907,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 76.69999998807907,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 76.69999998807907,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 76.69999998807907,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 76.69999998807907,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 76.69999998807907,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 76.69999998807907,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 76.69999998807907,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 76.69999998807907,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 76.69999998807907,
+        "kind": "added",
+        "text": "20:55"
+      }
+    ],
+    "responses": [
+      {
+        "at": 114.69999998807907,
+        "status": 200
+      },
+      {
+        "at": 1219.5,
+        "status": 200
+      },
+      {
+        "at": 1330.5,
+        "status": 200
+      },
+      {
+        "at": 1413.9000000357628,
+        "status": 200
+      },
+      {
+        "at": 2397.800000011921,
+        "status": 200
+      }
+    ],
+    "storage": [
+      {
+        "at": 82.10000002384186,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messages\":[{\"id\":\"user-1796039748351-xuvm5kl7w2j\",\"role\":\"user\",\"text\":\"오늘 운동했어.\",\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"assistant-1796039748351-91wwo5lxp9\",\"role\":\"assistant\",\"text\":\"현재 보고 내용을 확인했어요.\",\"reply\":\"현재 보고 내용을 확인했어요.\",\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"오늘 운동했어.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyTraceCandidate\":{\"type\":\"record\",\"date\":\"2026-11-30\",\"title\":\"운동했어\",\"memo\":\"하루의 흔적\"},\"dailyTraceStatus\":\"added\",\"dailyTraceNotice\":\"서버에도 기록했어요.\",\"dailyMemoryPolicy\":{\"type\":\"daily_context\",\"shouldSave\":true,\"requiresConfirmation\":true,\"importance\":70,\"label\":\"하루의 흔적\",\"saveTargets\":[\"daily_trace\"]},\"dailyBackendSource\":{\"conversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messageId\":\"bd3cdab1-138a-417d-a243-f709d00712e0\"},\"saveRoutingResult\":{\"route\":\"daily_trace\",\"title\":\"운동했어\",\"originalText\":\"오늘 운동했어.\",\"normalizedText\":\"오늘 운동했어\",\"confidence\":0.84,\"reason\":\"이미 일어난 하루의 행동 또는 사건\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"user-1796039749882-llf5sdkup4g\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"assistant-1796039749882-767blcug8re\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"user-1796039750002-vftmgvdqil\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"assistant-1796039750002-hj8a1p8hufp\",\"role\":\"assistant\",\"text\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"reply\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1180.699999988079,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messages\":[{\"id\":\"user-1796039748351-xuvm5kl7w2j\",\"role\":\"user\",\"text\":\"오늘 운동했어.\",\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"assistant-1796039748351-91wwo5lxp9\",\"role\":\"assistant\",\"text\":\"현재 보고 내용을 확인했어요.\",\"reply\":\"현재 보고 내용을 확인했어요.\",\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"오늘 운동했어.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyTraceCandidate\":{\"type\":\"record\",\"date\":\"2026-11-30\",\"title\":\"운동했어\",\"memo\":\"하루의 흔적\"},\"dailyTraceStatus\":\"added\",\"dailyTraceNotice\":\"서버에도 기록했어요.\",\"dailyMemoryPolicy\":{\"type\":\"daily_context\",\"shouldSave\":true,\"requiresConfirmation\":true,\"importance\":70,\"label\":\"하루의 흔적\",\"saveTargets\":[\"daily_trace\"]},\"dailyBackendSource\":{\"conversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messageId\":\"bd3cdab1-138a-417d-a243-f709d00712e0\"},\"saveRoutingResult\":{\"route\":\"daily_trace\",\"title\":\"운동했어\",\"originalText\":\"오늘 운동했어.\",\"normalizedText\":\"오늘 운동했어\",\"confidence\":0.84,\"reason\":\"이미 일어난 하루의 행동 또는 사건\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"user-1796039749882-llf5sdkup4g\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"assistant-1796039749882-767blcug8re\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"user-1796039750002-vftmgvdqil\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"assistant-1796039750002-hj8a1p8hufp\",\"role\":\"assistant\",\"text\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"reply\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"user-1796039751384-kiks8cjpy6h\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"assistant-1796039751384-zjz7bqxwo6\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-11-30T11:55:51.384Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1262.1000000238419,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messages\":[{\"id\":\"user-1796039748351-xuvm5kl7w2j\",\"role\":\"user\",\"text\":\"오늘 운동했어.\",\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"assistant-1796039748351-91wwo5lxp9\",\"role\":\"assistant\",\"text\":\"현재 보고 내용을 확인했어요.\",\"reply\":\"현재 보고 내용을 확인했어요.\",\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"오늘 운동했어.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyTraceCandidate\":{\"type\":\"record\",\"date\":\"2026-11-30\",\"title\":\"운동했어\",\"memo\":\"하루의 흔적\"},\"dailyTraceStatus\":\"added\",\"dailyTraceNotice\":\"서버에도 기록했어요.\",\"dailyMemoryPolicy\":{\"type\":\"daily_context\",\"shouldSave\":true,\"requiresConfirmation\":true,\"importance\":70,\"label\":\"하루의 흔적\",\"saveTargets\":[\"daily_trace\"]},\"dailyBackendSource\":{\"conversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messageId\":\"bd3cdab1-138a-417d-a243-f709d00712e0\"},\"saveRoutingResult\":{\"route\":\"daily_trace\",\"title\":\"운동했어\",\"originalText\":\"오늘 운동했어.\",\"normalizedText\":\"오늘 운동했어\",\"confidence\":0.84,\"reason\":\"이미 일어난 하루의 행동 또는 사건\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"user-1796039749882-llf5sdkup4g\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"assistant-1796039749882-767blcug8re\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"user-1796039750002-vftmgvdqil\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"assistant-1796039750002-hj8a1p8hufp\",\"role\":\"assistant\",\"text\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"reply\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"user-1796039751384-kiks8cjpy6h\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"assistant-1796039751384-zjz7bqxwo6\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:51.384Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1289.300000011921,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messages\":[{\"id\":\"user-1796039748351-xuvm5kl7w2j\",\"role\":\"user\",\"text\":\"오늘 운동했어.\",\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"assistant-1796039748351-91wwo5lxp9\",\"role\":\"assistant\",\"text\":\"현재 보고 내용을 확인했어요.\",\"reply\":\"현재 보고 내용을 확인했어요.\",\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"오늘 운동했어.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyTraceCandidate\":{\"type\":\"record\",\"date\":\"2026-11-30\",\"title\":\"운동했어\",\"memo\":\"하루의 흔적\"},\"dailyTraceStatus\":\"added\",\"dailyTraceNotice\":\"서버에도 기록했어요.\",\"dailyMemoryPolicy\":{\"type\":\"daily_context\",\"shouldSave\":true,\"requiresConfirmation\":true,\"importance\":70,\"label\":\"하루의 흔적\",\"saveTargets\":[\"daily_trace\"]},\"dailyBackendSource\":{\"conversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messageId\":\"bd3cdab1-138a-417d-a243-f709d00712e0\"},\"saveRoutingResult\":{\"route\":\"daily_trace\",\"title\":\"운동했어\",\"originalText\":\"오늘 운동했어.\",\"normalizedText\":\"오늘 운동했어\",\"confidence\":0.84,\"reason\":\"이미 일어난 하루의 행동 또는 사건\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"user-1796039749882-llf5sdkup4g\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"assistant-1796039749882-767blcug8re\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"user-1796039750002-vftmgvdqil\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"assistant-1796039750002-hj8a1p8hufp\",\"role\":\"assistant\",\"text\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"reply\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"user-1796039751384-kiks8cjpy6h\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"assistant-1796039751384-zjz7bqxwo6\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"user-1796039751494-1geskif8eo9\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:51.494Z\"},{\"id\":\"assistant-1796039751494-r8sv29l8qus\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-11-30T11:55:51.494Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:55:51.494Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1369,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messages\":[{\"id\":\"user-1796039748351-xuvm5kl7w2j\",\"role\":\"user\",\"text\":\"오늘 운동했어.\",\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"assistant-1796039748351-91wwo5lxp9\",\"role\":\"assistant\",\"text\":\"현재 보고 내용을 확인했어요.\",\"reply\":\"현재 보고 내용을 확인했어요.\",\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"오늘 운동했어.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyTraceCandidate\":{\"type\":\"record\",\"date\":\"2026-11-30\",\"title\":\"운동했어\",\"memo\":\"하루의 흔적\"},\"dailyTraceStatus\":\"added\",\"dailyTraceNotice\":\"서버에도 기록했어요.\",\"dailyMemoryPolicy\":{\"type\":\"daily_context\",\"shouldSave\":true,\"requiresConfirmation\":true,\"importance\":70,\"label\":\"하루의 흔적\",\"saveTargets\":[\"daily_trace\"]},\"dailyBackendSource\":{\"conversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messageId\":\"bd3cdab1-138a-417d-a243-f709d00712e0\"},\"saveRoutingResult\":{\"route\":\"daily_trace\",\"title\":\"운동했어\",\"originalText\":\"오늘 운동했어.\",\"normalizedText\":\"오늘 운동했어\",\"confidence\":0.84,\"reason\":\"이미 일어난 하루의 행동 또는 사건\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"user-1796039749882-llf5sdkup4g\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"assistant-1796039749882-767blcug8re\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"user-1796039750002-vftmgvdqil\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"assistant-1796039750002-hj8a1p8hufp\",\"role\":\"assistant\",\"text\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"reply\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"user-1796039751384-kiks8cjpy6h\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"assistant-1796039751384-zjz7bqxwo6\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"user-1796039751494-1geskif8eo9\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:51.494Z\"},{\"id\":\"assistant-1796039751494-r8sv29l8qus\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-11-30T11:55:51.494Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:55:51.494Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1464.6000000238419,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messages\":[{\"id\":\"user-1796039748351-xuvm5kl7w2j\",\"role\":\"user\",\"text\":\"오늘 운동했어.\",\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"assistant-1796039748351-91wwo5lxp9\",\"role\":\"assistant\",\"text\":\"현재 보고 내용을 확인했어요.\",\"reply\":\"현재 보고 내용을 확인했어요.\",\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"오늘 운동했어.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyTraceCandidate\":{\"type\":\"record\",\"date\":\"2026-11-30\",\"title\":\"운동했어\",\"memo\":\"하루의 흔적\"},\"dailyTraceStatus\":\"added\",\"dailyTraceNotice\":\"서버에도 기록했어요.\",\"dailyMemoryPolicy\":{\"type\":\"daily_context\",\"shouldSave\":true,\"requiresConfirmation\":true,\"importance\":70,\"label\":\"하루의 흔적\",\"saveTargets\":[\"daily_trace\"]},\"dailyBackendSource\":{\"conversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messageId\":\"bd3cdab1-138a-417d-a243-f709d00712e0\"},\"saveRoutingResult\":{\"route\":\"daily_trace\",\"title\":\"운동했어\",\"originalText\":\"오늘 운동했어.\",\"normalizedText\":\"오늘 운동했어\",\"confidence\":0.84,\"reason\":\"이미 일어난 하루의 행동 또는 사건\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"user-1796039749882-llf5sdkup4g\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"assistant-1796039749882-767blcug8re\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"user-1796039750002-vftmgvdqil\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"assistant-1796039750002-hj8a1p8hufp\",\"role\":\"assistant\",\"text\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"reply\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"user-1796039751384-kiks8cjpy6h\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"assistant-1796039751384-zjz7bqxwo6\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:51.384Z\"},{\"id\":\"user-1796039751494-1geskif8eo9\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:51.494Z\"},{\"id\":\"assistant-1796039751494-r8sv29l8qus\",\"role\":\"assistant\",\"text\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"reply\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"createdAt\":\"2026-11-30T11:55:51.494Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:55:51.494Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messages\":[{\"id\":\"user-1796039748351-xuvm5kl7w2j\",\"role\":\"user\",\"text\":\"오늘 운동했어.\",\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"assistant-1796039748351-91wwo5lxp9\",\"role\":\"assistant\",\"text\":\"현재 보고 내용을 확인했어요.\",\"reply\":\"현재 보고 내용을 확인했어요.\",\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"오늘 운동했어.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyTraceCandidate\":{\"type\":\"record\",\"date\":\"2026-11-30\",\"title\":\"운동했어\",\"memo\":\"하루의 흔적\"},\"dailyTraceStatus\":\"added\",\"dailyTraceNotice\":\"서버에도 기록했어요.\",\"dailyMemoryPolicy\":{\"type\":\"daily_context\",\"shouldSave\":true,\"requiresConfirmation\":true,\"importance\":70,\"label\":\"하루의 흔적\",\"saveTargets\":[\"daily_trace\"]},\"dailyBackendSource\":{\"conversationId\":\"c0d2e753-d2d4-4ca6-9995-2584d03d2053\",\"messageId\":\"bd3cdab1-138a-417d-a243-f709d00712e0\"},\"saveRoutingResult\":{\"route\":\"daily_trace\",\"title\":\"운동했어\",\"originalText\":\"오늘 운동했어.\",\"normalizedText\":\"오늘 운동했어\",\"confidence\":0.84,\"reason\":\"이미 일어난 하루의 행동 또는 사건\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T11:55:48.351Z\"},{\"id\":\"user-1796039749882-llf5sdkup4g\",\"role\":\"user\",\"text\":\"서버에도 기록\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"assistant-1796039749882-767blcug8re\",\"role\":\"assistant\",\"text\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"reply\":\"어느 기록을 서버에도 기록할까요? '2번 서버에도 기록해줘'처럼 번호와 저장 요청을 함께 입력해 주세요.\\n1. 2026-11-30 20:55 · 운동했어\",\"createdAt\":\"2026-11-30T11:55:49.882Z\"},{\"id\":\"user-1796039750002-vftmgvdqil\",\"role\":\"user\",\"text\":\"1번 서버에도 기록해줘\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"assistant-1796039750002-hj8a1p8hufp\",\"role\":\"assistant\",\"text\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"reply\":\"서버에 기록했어요. Daily ID: 9e8e147f-1504-4b97-97d5-ca1d3cb9081f\",\"createdAt\":\"2026-11-30T11:55:50.002Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:55:50.002Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}

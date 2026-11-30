@@ -1,0 +1,108 @@
+{
+  "id": "Project",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "Expo Web actual Chrome transport; localhost synthetic auth + RAM/ASGI controlled model, not real model/native",
+  "status": "FAIL",
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-h12-transition-20261130-1\\web_check.py\", line 6, in case\n    ROOT=Path(__file__).parent\n            ^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "0ca37f82-3deb-42c3-901e-3c6b77211275"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "현재 작업을 정리해줘.",
+        "messages": [],
+        "request_id": "46a86942-b0e1-40a8-9518-35cc1dba9796",
+        "is_project": true,
+        "project_id": "project-h12",
+        "project_name": "프로젝트 연결 시험",
+        "project_goal": "소스 검증",
+        "project_next_action": null,
+        "project_status": "active",
+        "latest_checkpoint": null
+      },
+      "SQL": 59,
+      "DML": 6,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "말씀하신 작업 내용을 확인했어요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "현재 작업을 정리해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "5175d88a-9967-43d1-ad36-00fc727c8fc4",
+        "user_message_id": "5442625a-a727-46a3-8959-627c1f11c265",
+        "request_id": "46a86942-b0e1-40a8-9518-35cc1dba9796"
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

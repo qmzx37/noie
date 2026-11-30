@@ -1,0 +1,849 @@
+{
+  "id": "DObject",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "Expo Web actual Chrome transport; localhost synthetic auth + RAM/ASGI controlled model, not real model/native",
+  "status": "PASS",
+  "auto_apply": 0,
+  "duplicate_apply": 0,
+  "after": {
+    "fingerprint": "05c898487c5e19c83f7bee875f87e787860de077a5ce581a856d51dc21064ae6",
+    "recommendations": 0,
+    "daily": 2,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 9,
+    "models": 0,
+    "actions": [
+      {
+        "id": "63690363-9f8a-487b-b3e5-586b4fa43a61",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "daily_trace_recorded",
+          "data": {
+            "daily_event_id": "04446066-9da8-4fd9-b95c-e9d194a27e69",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "35517a7d-0ef0-4c59-b1a9-78976eeeabb4",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_mention_saved",
+          "data": {
+            "mention_id": "e4ae5d27-1ef3-48f4-9995-8e888ba172d4",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "0d16ccaf-5917-4e00-90cb-7c693cbe50a4",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_identity_created",
+          "data": {
+            "identity_id": "a3636b2e-11f3-4fba-91b8-d6db7492f6aa",
+            "alias_id": "aac5acbb-9e49-46a8-b6f2-25af58b9ff16",
+            "link_id": "a727da5f-ea95-4f93-a1cf-8e526a9d760b",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "9bf5bc95-410c-43d2-8db3-273e71bfc361",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "daily_trace_recorded",
+          "data": {
+            "daily_event_id": "6f032bc7-ad7a-460a-b72e-96f2a29316fb",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "d2cedeba-280d-4662-b3df-0337e7d2e74b",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_mention_saved",
+          "data": {
+            "mention_id": "379fed9a-70d5-40b3-975a-0a638a1dc640",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "88e0ceae-2149-4796-9cfc-dd2e1c3c7c24",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_identity_created",
+          "data": {
+            "identity_id": "540349d3-c332-492c-86ff-d8c7bae9e7c2",
+            "alias_id": "aefd7ff1-a192-4875-a210-f199bef084df",
+            "link_id": "69acf596-26a6-46b7-99d0-9dd14475a370",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "08bbbaf9-c462-5871-98e0-cd3f7ae94936",
+        "tool": "prepare_thing_identity_transition",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "thing_transition_prepared",
+          "data": {
+            "transition_id": "5be4e321-9a5b-4e9e-8e6c-456d3f719b78",
+            "status": "prepared",
+            "contract_revision": 1,
+            "affected_records": 1,
+            "domain_applied": false
+          }
+        }
+      },
+      {
+        "id": "5d72ea8c-a1b7-5225-9c39-b34fd5a76880",
+        "tool": "apply_thing_link_correction",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "thing_link_corrected",
+          "data": {
+            "application_id": "1017c0a4-8e54-4fc8-b14c-e81ffcffde3e",
+            "transition_id": "5be4e321-9a5b-4e9e-8e6c-456d3f719b78",
+            "source_identity_id": "a3636b2e-11f3-4fba-91b8-d6db7492f6aa",
+            "target_identity_id": "540349d3-c332-492c-86ff-d8c7bae9e7c2",
+            "source_before_revision": 1,
+            "source_after_revision": 2,
+            "target_before_revision": 1,
+            "target_after_revision": 2,
+            "affected_records": 1,
+            "contract_revision": 1,
+            "domain_applied": true,
+            "reused": false
+          }
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "a727da5f-ea95-4f93-a1cf-8e526a9d760b",
+        "identity": "a3636b2e-11f3-4fba-91b8-d6db7492f6aa",
+        "status": "superseded"
+      },
+      {
+        "id": "69acf596-26a6-46b7-99d0-9dd14475a370",
+        "identity": "540349d3-c332-492c-86ff-d8c7bae9e7c2",
+        "status": "active"
+      },
+      {
+        "id": "1024e0f4-116f-42fd-a9e4-1de17386f39c",
+        "identity": "540349d3-c332-492c-86ff-d8c7bae9e7c2",
+        "status": "active"
+      }
+    ],
+    "requests": [
+      {
+        "id": "135c1c72-356a-48a4-a44c-66d8c8c075a3",
+        "status": "completed",
+        "user_message": "777440de-c01e-479c-9410-873e0714ca91"
+      },
+      {
+        "id": "702eb95e-7903-459d-b1b6-d59642753bea",
+        "status": "completed",
+        "user_message": "61643530-26f9-4cfc-9565-02f03fe132c7"
+      },
+      {
+        "id": "e3ac1d3e-fab4-4446-8dd4-55e20d51e440",
+        "status": "completed",
+        "user_message": "78bdc129-6051-42ea-9631-659250bfa31f"
+      },
+      {
+        "id": "d8931be7-f6b6-43c1-8e4f-62a6293dfdb6",
+        "status": "completed",
+        "user_message": "2674f2d5-b03a-47f1-a372-424ee90c168e"
+      },
+      {
+        "id": "f041c1ff-a9e9-4662-89a4-1ebc9952b2f7",
+        "status": "completed",
+        "user_message": "a4547e8d-9c60-4223-8eac-0856152575ce"
+      },
+      {
+        "id": "7ddc396c-e216-4ca9-92b8-72216730ceab",
+        "status": "completed",
+        "user_message": "8ee5cad7-cce5-4401-bb40-a261f2538263"
+      },
+      {
+        "id": "d24edcb6-386d-424d-bacd-98140564ddf3",
+        "status": "completed",
+        "user_message": "e153462b-5470-40dc-95bf-44f600f2f4c8"
+      },
+      {
+        "id": "cb3c71f2-7404-44cd-af74-badfe846ce9e",
+        "status": "completed",
+        "user_message": "5630ab33-6140-4026-b060-38759a0f1341"
+      },
+      {
+        "id": "b4938c03-bd18-4922-ac7b-ac3572a78e60",
+        "status": "completed",
+        "user_message": "5ff29d05-6865-4420-a641-185764433ef1"
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "3cf63e4d72472c3dc83037f1df3a67687fde3eb5fa4acb86b499ea8c9b4578a4",
+    "recommendations": 0,
+    "daily": 2,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 2,
+    "models": 0,
+    "actions": [
+      {
+        "id": "63690363-9f8a-487b-b3e5-586b4fa43a61",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "daily_trace_recorded",
+          "data": {
+            "daily_event_id": "04446066-9da8-4fd9-b95c-e9d194a27e69",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "35517a7d-0ef0-4c59-b1a9-78976eeeabb4",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_mention_saved",
+          "data": {
+            "mention_id": "e4ae5d27-1ef3-48f4-9995-8e888ba172d4",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "0d16ccaf-5917-4e00-90cb-7c693cbe50a4",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_identity_created",
+          "data": {
+            "identity_id": "a3636b2e-11f3-4fba-91b8-d6db7492f6aa",
+            "alias_id": "aac5acbb-9e49-46a8-b6f2-25af58b9ff16",
+            "link_id": "a727da5f-ea95-4f93-a1cf-8e526a9d760b",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "9bf5bc95-410c-43d2-8db3-273e71bfc361",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "daily_trace_recorded",
+          "data": {
+            "daily_event_id": "6f032bc7-ad7a-460a-b72e-96f2a29316fb",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "d2cedeba-280d-4662-b3df-0337e7d2e74b",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_mention_saved",
+          "data": {
+            "mention_id": "379fed9a-70d5-40b3-975a-0a638a1dc640",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "88e0ceae-2149-4796-9cfc-dd2e1c3c7c24",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_identity_created",
+          "data": {
+            "identity_id": "540349d3-c332-492c-86ff-d8c7bae9e7c2",
+            "alias_id": "aefd7ff1-a192-4875-a210-f199bef084df",
+            "link_id": "69acf596-26a6-46b7-99d0-9dd14475a370",
+            "reused": false
+          }
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "a727da5f-ea95-4f93-a1cf-8e526a9d760b",
+        "identity": "a3636b2e-11f3-4fba-91b8-d6db7492f6aa",
+        "status": "active"
+      },
+      {
+        "id": "69acf596-26a6-46b7-99d0-9dd14475a370",
+        "identity": "540349d3-c332-492c-86ff-d8c7bae9e7c2",
+        "status": "active"
+      }
+    ],
+    "requests": [
+      {
+        "id": "135c1c72-356a-48a4-a44c-66d8c8c075a3",
+        "status": "completed",
+        "user_message": "777440de-c01e-479c-9410-873e0714ca91"
+      },
+      {
+        "id": "702eb95e-7903-459d-b1b6-d59642753bea",
+        "status": "completed",
+        "user_message": "61643530-26f9-4cfc-9565-02f03fe132c7"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "c962fa20-46d9-4f6c-9b7b-8703cc7d66a1"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "사물 목록을 보여줘",
+        "messages": [],
+        "request_id": "e3ac1d3e-fab4-4446-8dd4-55e20d51e440",
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26"
+      },
+      "SQL": 317,
+      "DML": 8,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "1번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요.",
+        "state_summary": "사물 기억 대화",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "user_message_id": "78bdc129-6051-42ea-9631-659250bfa31f",
+        "request_id": "e3ac1d3e-fab4-4446-8dd4-55e20d51e440",
+        "analysis_status": "NOT_RUN",
+        "object_dialogue": true,
+        "object_dialogue_digest": "d1499e11c04b04212753ff436855d0e9c49f014a855717d4ca7d854dcdc5d576"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "2번 사물을 선택할게",
+        "messages": [
+          {
+            "role": "user",
+            "content": "사물 목록을 보여줘"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+          }
+        ],
+        "request_id": "d8931be7-f6b6-43c1-8e4f-62a6293dfdb6",
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "object_dialogue_ref": "e3ac1d3e-fab4-4446-8dd4-55e20d51e440"
+      },
+      "SQL": 235,
+      "DML": 8,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요.",
+        "state_summary": "사물 기억 대화",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "user_message_id": "2674f2d5-b03a-47f1-a372-424ee90c168e",
+        "request_id": "d8931be7-f6b6-43c1-8e4f-62a6293dfdb6",
+        "analysis_status": "NOT_RUN",
+        "object_dialogue": true,
+        "object_dialogue_digest": "e8c7971aaafbfa55ebb4237088aa95c2f40b2d685b13e587f035ca4fe35ec19f"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "이 사물의 연결을 정정할게",
+        "messages": [
+          {
+            "role": "user",
+            "content": "사물 목록을 보여줘"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+          },
+          {
+            "role": "user",
+            "content": "2번 사물을 선택할게"
+          },
+          {
+            "role": "assistant",
+            "content": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+          }
+        ],
+        "request_id": "f041c1ff-a9e9-4662-89a4-1ebc9952b2f7",
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "object_dialogue_ref": "d8931be7-f6b6-43c1-8e4f-62a6293dfdb6"
+      },
+      "SQL": 215,
+      "DML": 8,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "1번: 기타 / 원문: 기타 연습했어\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요.",
+        "state_summary": "사물 기억 대화",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "user_message_id": "a4547e8d-9c60-4223-8eac-0856152575ce",
+        "request_id": "f041c1ff-a9e9-4662-89a4-1ebc9952b2f7",
+        "analysis_status": "NOT_RUN",
+        "object_dialogue": true,
+        "object_dialogue_digest": "b0f0d9449e8f0e2f8be1223dcfc47a27c6d6210ce9347df0c1fd7430ff5b5d33"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "1번 연결을 정정할게",
+        "messages": [
+          {
+            "role": "user",
+            "content": "사물 목록을 보여줘"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+          },
+          {
+            "role": "user",
+            "content": "2번 사물을 선택할게"
+          },
+          {
+            "role": "assistant",
+            "content": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+          },
+          {
+            "role": "user",
+            "content": "이 사물의 연결을 정정할게"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 기타 / 원문: 기타 연습했어\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요."
+          }
+        ],
+        "request_id": "7ddc396c-e216-4ca9-92b8-72216730ceab",
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "object_dialogue_ref": "f041c1ff-a9e9-4662-89a4-1ebc9952b2f7"
+      },
+      "SQL": 388,
+      "DML": 8,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "1번: 업무 노트북 / 별개의 대상\n“1번 대상으로 옮겨줘”로 정확한 대상을 선택해 주세요. 아직 변경하지 않았어요.",
+        "state_summary": "사물 기억 대화",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "user_message_id": "8ee5cad7-cce5-4401-bb40-a261f2538263",
+        "request_id": "7ddc396c-e216-4ca9-92b8-72216730ceab",
+        "analysis_status": "NOT_RUN",
+        "object_dialogue": true,
+        "object_dialogue_digest": "7df34080b0717bcefb06c4de699efcf575a92dbe53cb43e6181d08ee80b00b1b"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "1번 대상으로 옮겨줘",
+        "messages": [
+          {
+            "role": "user",
+            "content": "사물 목록을 보여줘"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+          },
+          {
+            "role": "user",
+            "content": "2번 사물을 선택할게"
+          },
+          {
+            "role": "assistant",
+            "content": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+          },
+          {
+            "role": "user",
+            "content": "이 사물의 연결을 정정할게"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 기타 / 원문: 기타 연습했어\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요."
+          },
+          {
+            "role": "user",
+            "content": "1번 연결을 정정할게"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 업무 노트북 / 별개의 대상\n“1번 대상으로 옮겨줘”로 정확한 대상을 선택해 주세요. 아직 변경하지 않았어요."
+          }
+        ],
+        "request_id": "d24edcb6-386d-424d-bacd-98140564ddf3",
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "object_dialogue_ref": "7ddc396c-e216-4ca9-92b8-72216730ceab"
+      },
+      "SQL": 511,
+      "DML": 10,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "개인 노트북에서 업무 노트북로 선택한 연결 한 건을 정정할 계획이에요. 이 승인은 계획 저장만 하며 아직 연결을 옮기지 않아요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요.",
+        "state_summary": "사물 기억 대화",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "user_message_id": "e153462b-5470-40dc-95bf-44f600f2f4c8",
+        "request_id": "d24edcb6-386d-424d-bacd-98140564ddf3",
+        "analysis_status": "NOT_RUN",
+        "object_dialogue": true,
+        "object_dialogue_digest": "0935881e5eb4c4852585ad00053d80bf34848b89fbeba062c30e2a677da61d35"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "이 사물 변경을 승인할게",
+        "messages": [
+          {
+            "role": "user",
+            "content": "사물 목록을 보여줘"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+          },
+          {
+            "role": "user",
+            "content": "2번 사물을 선택할게"
+          },
+          {
+            "role": "assistant",
+            "content": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+          },
+          {
+            "role": "user",
+            "content": "이 사물의 연결을 정정할게"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 기타 / 원문: 기타 연습했어\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요."
+          },
+          {
+            "role": "user",
+            "content": "1번 연결을 정정할게"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 업무 노트북 / 별개의 대상\n“1번 대상으로 옮겨줘”로 정확한 대상을 선택해 주세요. 아직 변경하지 않았어요."
+          },
+          {
+            "role": "user",
+            "content": "1번 대상으로 옮겨줘"
+          },
+          {
+            "role": "assistant",
+            "content": "개인 노트북에서 업무 노트북로 선택한 연결 한 건을 정정할 계획이에요. 이 승인은 계획 저장만 하며 아직 연결을 옮기지 않아요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요."
+          }
+        ],
+        "request_id": "cb3c71f2-7404-44cd-af74-badfe846ce9e",
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "object_dialogue_ref": "d24edcb6-386d-424d-bacd-98140564ddf3"
+      },
+      "SQL": 1197,
+      "DML": 16,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "정정 계획을 저장했어요. 연결은 아직 바뀌지 않았어요.\n개인 노트북에서 업무 노트북로 선택한 Mention 연결 한 건만 실제로 옮겨요. 별칭·다른 경험을 합치거나 이동하지 않고 원본과 정정 이력을 보존해요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요.",
+        "state_summary": "사물 기억 대화",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "user_message_id": "5630ab33-6140-4026-b060-38759a0f1341",
+        "request_id": "cb3c71f2-7404-44cd-af74-badfe846ce9e",
+        "analysis_status": "NOT_RUN",
+        "object_dialogue": true,
+        "object_dialogue_digest": "be5648cf838ff62d42ab28484fdfd3d925ead6a978baa24fb1525501fe32b6ea"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=2b09dfc8-ceee-4078-8e6c-a2a2379f4b26&message_id=78bdc129-6051-42ea-9631-659250bfa31f",
+      "method": "GET",
+      "body": null,
+      "SQL": 129,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "message_id": "78bdc129-6051-42ea-9631-659250bfa31f",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "1번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=2b09dfc8-ceee-4078-8e6c-a2a2379f4b26&message_id=2674f2d5-b03a-47f1-a372-424ee90c168e",
+      "method": "GET",
+      "body": null,
+      "SQL": 74,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "message_id": "2674f2d5-b03a-47f1-a372-424ee90c168e",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=2b09dfc8-ceee-4078-8e6c-a2a2379f4b26&message_id=a4547e8d-9c60-4223-8eac-0856152575ce",
+      "method": "GET",
+      "body": null,
+      "SQL": 74,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "message_id": "a4547e8d-9c60-4223-8eac-0856152575ce",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "1번: 기타 / 원문: 기타 연습했어\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요."
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=2b09dfc8-ceee-4078-8e6c-a2a2379f4b26&message_id=8ee5cad7-cce5-4401-bb40-a261f2538263",
+      "method": "GET",
+      "body": null,
+      "SQL": 129,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "message_id": "8ee5cad7-cce5-4401-bb40-a261f2538263",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "1번: 업무 노트북 / 별개의 대상\n“1번 대상으로 옮겨줘”로 정확한 대상을 선택해 주세요. 아직 변경하지 않았어요."
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=2b09dfc8-ceee-4078-8e6c-a2a2379f4b26&message_id=e153462b-5470-40dc-95bf-44f600f2f4c8",
+      "method": "GET",
+      "body": null,
+      "SQL": 178,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "message_id": "e153462b-5470-40dc-95bf-44f600f2f4c8",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "개인 노트북에서 업무 노트북로 선택한 연결 한 건을 정정할 계획이에요. 이 승인은 계획 저장만 하며 아직 연결을 옮기지 않아요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요."
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=2b09dfc8-ceee-4078-8e6c-a2a2379f4b26&message_id=5630ab33-6140-4026-b060-38759a0f1341",
+      "method": "GET",
+      "body": null,
+      "SQL": 160,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "message_id": "5630ab33-6140-4026-b060-38759a0f1341",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "정정 계획을 저장했어요. 연결은 아직 바뀌지 않았어요.\n개인 노트북에서 업무 노트북로 선택한 Mention 연결 한 건만 실제로 옮겨요. 별칭·다른 경험을 합치거나 이동하지 않고 원본과 정정 이력을 보존해요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요."
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "이 사물 변경을 승인할게",
+        "messages": [
+          {
+            "role": "user",
+            "content": "사물 목록을 보여줘"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+          },
+          {
+            "role": "user",
+            "content": "2번 사물을 선택할게"
+          },
+          {
+            "role": "assistant",
+            "content": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+          },
+          {
+            "role": "user",
+            "content": "이 사물의 연결을 정정할게"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 기타 / 원문: 기타 연습했어\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요."
+          },
+          {
+            "role": "user",
+            "content": "1번 연결을 정정할게"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 업무 노트북 / 별개의 대상\n“1번 대상으로 옮겨줘”로 정확한 대상을 선택해 주세요. 아직 변경하지 않았어요."
+          },
+          {
+            "role": "user",
+            "content": "1번 대상으로 옮겨줘"
+          },
+          {
+            "role": "assistant",
+            "content": "개인 노트북에서 업무 노트북로 선택한 연결 한 건을 정정할 계획이에요. 이 승인은 계획 저장만 하며 아직 연결을 옮기지 않아요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요."
+          },
+          {
+            "role": "user",
+            "content": "이 사물 변경을 승인할게"
+          },
+          {
+            "role": "assistant",
+            "content": "정정 계획을 저장했어요. 연결은 아직 바뀌지 않았어요.\n개인 노트북에서 업무 노트북로 선택한 Mention 연결 한 건만 실제로 옮겨요. 별칭·다른 경험을 합치거나 이동하지 않고 원본과 정정 이력을 보존해요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요."
+          }
+        ],
+        "request_id": "b4938c03-bd18-4922-ac7b-ac3572a78e60",
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "object_dialogue_ref": "cb3c71f2-7404-44cd-af74-badfe846ce9e"
+      },
+      "SQL": 1346,
+      "DML": 18,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.",
+        "state_summary": "사물 기억 대화",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "user_message_id": "5ff29d05-6865-4420-a641-185764433ef1",
+        "request_id": "b4938c03-bd18-4922-ac7b-ac3572a78e60",
+        "analysis_status": "NOT_RUN",
+        "object_dialogue": true,
+        "object_dialogue_digest": "3fc0e7b7481f14f29e1c065f0432822574a51335406c4702a2c490db707f2390"
+      },
+      "wire": "closed_after_ASGI_commit"
+    },
+    {
+      "path": "/chat/requests/b4938c03-bd18-4922-ac7b-ac3572a78e60/recover",
+      "method": "POST",
+      "body": {},
+      "SQL": 306,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.",
+        "state_summary": "사물 기억 대화",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "2b09dfc8-ceee-4078-8e6c-a2a2379f4b26",
+        "user_message_id": "5ff29d05-6865-4420-a641-185764433ef1",
+        "request_id": "b4938c03-bd18-4922-ac7b-ac3572a78e60",
+        "analysis_status": "NOT_RUN",
+        "object_dialogue": true,
+        "object_dialogue_digest": "3fc0e7b7481f14f29e1c065f0432822574a51335406c4702a2c490db707f2390"
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

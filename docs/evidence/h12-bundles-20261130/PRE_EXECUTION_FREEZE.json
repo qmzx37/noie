@@ -1,0 +1,22 @@
+{
+  "base": "08dbfed79b9e118b19922dce220546b012558302",
+  "original_H12": "Exact Nov28 text/corpus not recovered in prior approved investigation; current and supplemental user authorization govern this bounded transition work.",
+  "roles": {
+    "A": "Memory, Recommendation, Critic, Arbitrator: LV4_SPEC + adopted A2 handoffs",
+    "B": "Emotion/Body/Cognitive/Relationship record/Action boundaries: B_BACKEND_HANDOFF.txt; Schedule approval is an existing adjacent contract, not a new Agent",
+    "C": "Daily Life, Dream/Goal/GP24, Behavior: C_LOCAL_ACCEPTANCE_MATRIX.json, C_GOAL_DAILY_HANDOFF.txt",
+    "D": "Place, Thing/Object Service and Orchestrator: adopted D1/D2/D3 handoffs"
+  },
+  "cases": [
+    {"id":"HX01","scope":"common","assertion":"Multiple source-bound pending requests are listed read-only; only explicitly numbered result lookup with a live owner/session/auth-generation snapshot selects one; bare numbers, stale/reloaded selection, changed source or another owner never dispatch recovery."},
+    {"id":"HX02","scope":"project","assertion":"New project response stores exact server source IDs; restored response is hidden pending validation, allowed only by matching server response, hidden after restriction/lookup failure/account switch; original JSON is unchanged."},
+    {"id":"HAWEB","scope":"A","input":"노트북을 교체할지 사용 경험을 고려해서 알려줘.","assertion":"Existing A18 source-bound Memory selection passes through actual product model adapter; offline/online does not regenerate or mutate; same committed result recovers by request ID; restricted memory cannot be restored/reused."},
+    {"id":"HBWEB","scope":"B","input":"지금 피곤해.","assertion":"Actual Body record and Action commit once; dropped response and browser offline do not imply rollback; reconnect performs no write; exact cached result/Action reuse preserves one record/attempt/Receipt."},
+    {"id":"HCWEB01","scope":"C","input":"오늘 운동했어.","assertion":"Original C4 report is acknowledged without automatic Daily/GoalProgress; offline existing local save preserves user source/time; reconnect does not sync; explicit natural numbered server command creates exactly one Daily with matching source, surviving reload and retry."},
+    {"id":"HCWEB02","scope":"C","input":"작업 순서를 추천해줘.","assertion":"Existing typed C3 graph-visualization candidate uses actual /chat/recommendation storage; in-flight/committed response loss, Chrome offline/online, explicit recovery do not create another recommendation; source invalidation hides restored answer."},
+    {"id":"HDWEB01","scope":"D","input":"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.","assertion":"Current-utterance graph uses at most one extra generation; browser disconnect/return/result lookup does not reset budget; independent valid result survives held peer, dependent failure is not retried."},
+    {"id":"HDWEB02","scope":"D","input":"사물 목록을 보여줘","assertion":"Object prepare/apply approvals remain distinct; offline return cannot apply a pending change; explicit user action applies once; replay or completed result lookup cannot reuse approval for another target."}
+  ],
+  "not_claimed":"Entire domain functionality, real model understanding, native restart, actual PostgreSQL, final A-D integration or deployment",
+  "protection":"All prior failures and evidence immutable; no new UI, sync framework, Agent, production access or remote Git operation."
+}

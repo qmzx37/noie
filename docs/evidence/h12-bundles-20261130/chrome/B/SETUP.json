@@ -1,0 +1,19 @@
+{
+  "ready": true,
+  "owner": "f5ab69e4-8007-4d01-ae2a-2377266d1d91",
+  "conversation": "f2191241-d15a-4b87-b775-2fdd2d6abbaf",
+  "goal_id": null,
+  "audit": {
+    "fingerprint": "c4386e3f40838d7b83567feed48a49e08106eb421e723cad93c8d5a26497e240",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": [],
+    "links": [],
+    "requests": []
+  }
+}

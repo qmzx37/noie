@@ -1,0 +1,22 @@
+{
+  "product":"9f31e864bbc558584bd35c6fe45b3509301536ad",
+  "core_product":"3b1e597d41e918e7c304910b6272bb14fc589722",
+  "base":"08dbfed79b9e118b19922dce220546b012558302",
+  "scope":"Authorized representative H12 transitions, not final A-D integration",
+  "original_H12":"Exact November28 original not recovered",
+  "rows":[
+    {"bundle":"A","existing_H12":"common only","online_to_offline":"PASS A recall; shared judgment DPlan/C3","offline_support":"local preservation, no offline server retrieval","return":"PASS same result and restricted Memory exclusion","recovery":"PASS no new selector/candidate; current provenance","browser":["A","DPlan shared roles","C3 shared pipeline"],"remaining":"actual model and unenumerated flows; recall is not personalized suggestion success"},
+    {"bundle":"B","existing_H12":"common/approval only","online_to_offline":"PASS Body commit and response loss","offline_support":"uncertain request, preserved input/time","return":"PASS explicit result lookup","recovery":"PASS same Action/attempt/result/fingerprint, Body1","browser":["B"],"remaining":"exhaustive other B variants/native not newly claimed"},
+    {"bundle":"C","existing_H12":"old C local PASS not relabeled","online_to_offline":"PASS local save, typed suggestion commit and generation loss","offline_support":"local1/server0, no false goal completion","return":"PASS explicit Daily1 and same-Daily GP24 approval","recovery":"PASS quantity1 once, no duplicate Daily/recommendation; changed source hidden","browser":["C","C3","CFlight"],"remaining":"C model3 NOT_RUN; whole C exit unchanged; PG/iPhone"},
+    {"bundle":"D","existing_H12":"initial Place transition evidence preserved","online_to_offline":"PASS Object pending apply and judgment loss","offline_support":"no inferred approval/Identity/execution","return":"PASS explicit apply and exact result lookup","recovery":"PASS one extra generation, independent peer preserved in separate ASGI fixture","browser":["DObject","DPlan"],"remaining":"model/PG/native and shared sealed partial reuse HOLD"}
+  ],
+  "Node":{"focused":15,"auth":74,"pass":89,"fail":0},
+  "same_HX_assertions":{"before_fail":3,"after_pass":3},
+  "Chrome":{"pass":9,"fail":0,"cases":["A","B","C","C3","CFlight","DPlan","DObject","Project","Multi"],"separate_fixtures":true},
+  "project_same_Chrome_source_id_assertion":{"before":"FAIL","after":"PASS"},
+  "TypeScript":"PASS","AST":"PASS","diff":"PASS",
+  "bounded_local":"ELIGIBLE_FOR_CLOSURE_ENUMERATED_AUTHORIZED_H12_SCOPE",
+  "not_run":["actual model","actual PostgreSQL Migration/concurrency","iPhone/native restart","SELF"],
+  "holds":["Object history compatibility","PostgreSQL concurrency","Safe Mode adoption","Behavior","shared sealed partial reuse"],
+  "release":"BLOCKED"
+}

@@ -1,0 +1,107 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n프로젝트 연결 시험\n채팅 목록\n연결 전환 검증\n09:00\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n프로젝트 연결 시험\n+\n프로젝트 연결 시험\n프로젝트 작업 공간\n채팅으로 돌아가기\n목표\n수정\n소스 검증\n꿈의 파편에 추가하기\n프로젝트 대화\n현재 작업을 정리해줘.\n이전 응답을 서버에서 확인하지 못했어요.\n프로젝트 보관\n프로젝트 삭제\n전송",
+  "sessions": "[{\"id\":\"project-user-1796039801400-1qmwjv5490b\",\"projectId\":\"project-h12\",\"role\":\"user\",\"content\":\"현재 작업을 정리해줘.\",\"createdAt\":\"2026-11-30T11:56:41.400Z\"},{\"id\":\"project-assistant-1796039801400-29bm6tafj7b\",\"projectId\":\"project-h12\",\"role\":\"assistant\",\"content\":\"말씀하신 작업 내용을 확인했어요.\",\"dailyBackendSource\":{\"conversationId\":\"817c5a72-dae2-465f-8a19-6126feefe3c3\",\"messageId\":\"7bc507cc-588d-41ba-b7bf-05262fb907c3\"},\"emotionAdminView\":{\"like\":0.4,\"dislike\":0.1,\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1},\"stateSummary\":\"합성 상태\",\"source\":\"rule_based\",\"createdAt\":\"2026-11-30T11:56:41.400Z\"}]",
+  "audit": {
+    "fingerprint": "2542bfd5eed70ce5745dc7bd28c550a343e291d805dcb08c6a05e04d0bbe6041",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 1,
+    "models": 0,
+    "actions": [],
+    "links": [],
+    "requests": [
+      {
+        "id": "b2446e59-e38e-4626-92e7-d9904dd182ec",
+        "status": "completed",
+        "user_message": "7bc507cc-588d-41ba-b7bf-05262fb907c3"
+      }
+    ]
+  },
+  "observer": {
+    "installedAt": 53.80000001192093,
+    "readyState": "loading",
+    "mutationCount": 29,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 121.10000002384186,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 121.19999998807907,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 121.19999998807907,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 121.19999998807907,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 121.19999998807907,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 121.19999998807907,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 121.30000001192093,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 121.30000001192093,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 121.30000001192093,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 121.30000001192093,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 121.30000001192093,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 121.30000001192093,
+        "kind": "added",
+        "text": "20:56"
+      }
+    ],
+    "responses": [
+      {
+        "at": 666.1999999880791,
+        "status": 409
+      }
+    ],
+    "storage": [
+      {
+        "at": 126,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"817c5a72-dae2-465f-8a19-6126feefe3c3\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"817c5a72-dae2-465f-8a19-6126feefe3c3\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}

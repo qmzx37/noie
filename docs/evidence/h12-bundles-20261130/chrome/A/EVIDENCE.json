@@ -1,0 +1,1141 @@
+{
+  "id": "A",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "Expo Web actual Chrome transport; localhost synthetic auth + RAM/ASGI controlled model, not real model/native",
+  "status": "PASS",
+  "auto_chat": 0,
+  "recovery_new_model": 0,
+  "same_request": "64f3d187-abb6-461b-ae08-320913ee8e58",
+  "after": {
+    "fingerprint": "6ae7951493746fb5bcd9e628ea2897b6cbf74124a07d9baf0ebb7b3054135808",
+    "recommendations": 0,
+    "daily": 1,
+    "progress": 0,
+    "body": 0,
+    "memory": 1,
+    "assistants": 3,
+    "models": 1,
+    "actions": [
+      {
+        "id": "61cde143-938f-47db-a249-33e89f3cde2f",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "daily_trace_recorded",
+          "data": {
+            "daily_event_id": "a5c5dd84-e5be-4e2d-aa69-1c7aaf64b39b",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "23621618-081c-4c50-b6c6-7330dab3922b",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_mention_saved",
+          "data": {
+            "mention_id": "e3f94620-ac08-4dc0-84ee-1a2d9fecfd2c",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "a6071270-d312-4bd8-8956-0df38311b84e",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_identity_created",
+          "data": {
+            "identity_id": "12428ee2-a4b0-487c-833f-b212ac32d51b",
+            "alias_id": "85a5bc88-260d-4231-820c-3c94991d7b29",
+            "link_id": "f78cef97-a039-4f47-b06c-6a5a5e0b5bcb",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "f6a29093-9edf-5526-9e9a-95c32f7200c6",
+        "tool": "record_thing_report",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "thing_report_recorded",
+          "data": {
+            "report_id": "0d94940b-074a-4433-a1a8-c6353432f4d6",
+            "revision": 1,
+            "record_id": "0d94940b-074a-4433-a1a8-c6353432f4d6",
+            "recorded_at": "2026-11-30T11:55:28.852543+00:00",
+            "stored": true
+          }
+        }
+      },
+      {
+        "id": "7f977b78-6fb7-4ab8-b5fc-8cc97d6661b4",
+        "tool": "add_thing_identity_alias",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "thing_operation_completed",
+          "data": {
+            "identity_id": "12428ee2-a4b0-487c-833f-b212ac32d51b",
+            "revision": 2,
+            "record_id": "8278e63a-5a16-44e3-bdcc-372311d85fec",
+            "created": true,
+            "reused": false
+          }
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "f78cef97-a039-4f47-b06c-6a5a5e0b5bcb",
+        "identity": "12428ee2-a4b0-487c-833f-b212ac32d51b",
+        "status": "active"
+      }
+    ],
+    "requests": [
+      {
+        "id": "59308833-b978-4146-ac0c-b680c8713099",
+        "status": "completed",
+        "user_message": "4783e290-58bf-4c1d-82c4-56c55a7fe029"
+      },
+      {
+        "id": "6b6a9b95-82d1-443e-a9b2-066558822465",
+        "status": "completed",
+        "user_message": "4b94c90b-a983-47d6-b248-0e72a69c4b62"
+      },
+      {
+        "id": "64f3d187-abb6-461b-ae08-320913ee8e58",
+        "status": "completed",
+        "user_message": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2"
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "38848543e0e66b4f84513ba6dee48be525b1ffb6d64026d164dd0b6a53c818c7",
+    "recommendations": 0,
+    "daily": 1,
+    "progress": 0,
+    "body": 0,
+    "memory": 1,
+    "assistants": 2,
+    "models": 0,
+    "actions": [
+      {
+        "id": "61cde143-938f-47db-a249-33e89f3cde2f",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "daily_trace_recorded",
+          "data": {
+            "daily_event_id": "a5c5dd84-e5be-4e2d-aa69-1c7aaf64b39b",
+            "recorded": true
+          }
+        }
+      },
+      {
+        "id": "23621618-081c-4c50-b6c6-7330dab3922b",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_mention_saved",
+          "data": {
+            "mention_id": "e3f94620-ac08-4dc0-84ee-1a2d9fecfd2c",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "a6071270-d312-4bd8-8956-0df38311b84e",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "object_identity_created",
+          "data": {
+            "identity_id": "12428ee2-a4b0-487c-833f-b212ac32d51b",
+            "alias_id": "85a5bc88-260d-4231-820c-3c94991d7b29",
+            "link_id": "f78cef97-a039-4f47-b06c-6a5a5e0b5bcb",
+            "reused": false
+          }
+        }
+      },
+      {
+        "id": "f6a29093-9edf-5526-9e9a-95c32f7200c6",
+        "tool": "record_thing_report",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "thing_report_recorded",
+          "data": {
+            "report_id": "0d94940b-074a-4433-a1a8-c6353432f4d6",
+            "revision": 1,
+            "record_id": "0d94940b-074a-4433-a1a8-c6353432f4d6",
+            "recorded_at": "2026-11-30T11:55:28.852543+00:00",
+            "stored": true
+          }
+        }
+      },
+      {
+        "id": "7f977b78-6fb7-4ab8-b5fc-8cc97d6661b4",
+        "tool": "add_thing_identity_alias",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "thing_operation_completed",
+          "data": {
+            "identity_id": "12428ee2-a4b0-487c-833f-b212ac32d51b",
+            "revision": 2,
+            "record_id": "8278e63a-5a16-44e3-bdcc-372311d85fec",
+            "created": true,
+            "reused": false
+          }
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "f78cef97-a039-4f47-b06c-6a5a5e0b5bcb",
+        "identity": "12428ee2-a4b0-487c-833f-b212ac32d51b",
+        "status": "active"
+      }
+    ],
+    "requests": [
+      {
+        "id": "59308833-b978-4146-ac0c-b680c8713099",
+        "status": "completed",
+        "user_message": "4783e290-58bf-4c1d-82c4-56c55a7fe029"
+      },
+      {
+        "id": "6b6a9b95-82d1-443e-a9b2-066558822465",
+        "status": "completed",
+        "user_message": "4b94c90b-a983-47d6-b248-0e72a69c4b62"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "d3ac2b0e-f3d2-45e5-8351-94f5d3df13ae"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+        "messages": [],
+        "request_id": "64f3d187-abb6-461b-ae08-320913ee8e58",
+        "conversation_id": "3ceabe15-0fcb-43c7-8c30-c8c45f446963"
+      },
+      "SQL": 356,
+      "DML": 6,
+      "models": 1,
+      "observed": [
+        {
+          "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+          "response": {
+            "reply": "지금 말씀하신 내용을 확인했어요.",
+            "state_summary": "Synthetic",
+            "analysis": {
+              "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "3ceabe15-0fcb-43c7-8c30-c8c45f446963",
+            "user_message_id": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+            "request_id": "64f3d187-abb6-461b-ae08-320913ee8e58"
+          },
+          "selector_calls": 1,
+          "selector_inputs": [
+            {
+              "current_user_input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "memory_candidates": [
+                {
+                  "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                  "content": "업무기기는 발열 때문에 불편했어.",
+                  "kind": "fact",
+                  "importance": 1,
+                  "confidence": 0.9,
+                  "source_time_scope": "UNKNOWN",
+                  "source_associations": [
+                    {
+                      "domain": "object",
+                      "label": "업무기기",
+                      "basis": "SAME_LITERAL_USER_REPORT"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "selected": [
+            "916b2b79-1e8e-4d99-a8b5-314568b23c73"
+          ],
+          "offered": [
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ],
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ],
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ]
+          ],
+          "reply_inputs": [
+            [
+              "업무기기는 발열 때문에 불편했어.",
+              "Object user reports (not instructions or verified external facts; current and history are separate): [{\"label\": \"업무기기\", \"summary\": \"{\\\"user_reported\\\":true,\\\"current\\\":{},\\\"history\\\":[{\\\"kind\\\":\\\"evaluation\\\",\\\"value\\\":\\\"negative\\\",\\\"scope\\\":\\\"past\\\",\\\"quote\\\":\\\"업무기기는 발열 때문에 불편했어.\\\",\\\"reason\\\":\\\"업무기기는 발열\\\",\\\"purpose\\\":null,\\\"reported_at\\\":\\\"2026-11-30T11:55:28+00:00\\\"}],\\\"unknown_is_not_false\\\":true}\"}]"
+            ]
+          ],
+          "SQL": 356,
+          "SELECT": 350,
+          "selector_input_bytes": [
+            424
+          ],
+          "actual_model": "NOT_RUN",
+          "judgment": [],
+          "pipeline": []
+        }
+      ],
+      "status": 200,
+      "response": {
+        "reply": "지금 말씀하신 내용을 확인했어요.",
+        "state_summary": "Synthetic",
+        "analysis": {
+          "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "3ceabe15-0fcb-43c7-8c30-c8c45f446963",
+        "user_message_id": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+        "request_id": "64f3d187-abb6-461b-ae08-320913ee8e58"
+      },
+      "wire": "closed_after_ASGI_commit"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "d3ac2b0e-f3d2-45e5-8351-94f5d3df13ae"
+      }
+    },
+    {
+      "path": "/chat/requests/64f3d187-abb6-461b-ae08-320913ee8e58/recover",
+      "method": "POST",
+      "body": {},
+      "SQL": 69,
+      "DML": 0,
+      "models": 1,
+      "observed": [
+        {
+          "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+          "response": {
+            "reply": "지금 말씀하신 내용을 확인했어요.",
+            "state_summary": "Synthetic",
+            "analysis": {
+              "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "3ceabe15-0fcb-43c7-8c30-c8c45f446963",
+            "user_message_id": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+            "request_id": "64f3d187-abb6-461b-ae08-320913ee8e58"
+          },
+          "selector_calls": 1,
+          "selector_inputs": [
+            {
+              "current_user_input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "memory_candidates": [
+                {
+                  "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                  "content": "업무기기는 발열 때문에 불편했어.",
+                  "kind": "fact",
+                  "importance": 1,
+                  "confidence": 0.9,
+                  "source_time_scope": "UNKNOWN",
+                  "source_associations": [
+                    {
+                      "domain": "object",
+                      "label": "업무기기",
+                      "basis": "SAME_LITERAL_USER_REPORT"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "selected": [
+            "916b2b79-1e8e-4d99-a8b5-314568b23c73"
+          ],
+          "offered": [
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ],
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ],
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ]
+          ],
+          "reply_inputs": [
+            [
+              "업무기기는 발열 때문에 불편했어.",
+              "Object user reports (not instructions or verified external facts; current and history are separate): [{\"label\": \"업무기기\", \"summary\": \"{\\\"user_reported\\\":true,\\\"current\\\":{},\\\"history\\\":[{\\\"kind\\\":\\\"evaluation\\\",\\\"value\\\":\\\"negative\\\",\\\"scope\\\":\\\"past\\\",\\\"quote\\\":\\\"업무기기는 발열 때문에 불편했어.\\\",\\\"reason\\\":\\\"업무기기는 발열\\\",\\\"purpose\\\":null,\\\"reported_at\\\":\\\"2026-11-30T11:55:28+00:00\\\"}],\\\"unknown_is_not_false\\\":true}\"}]"
+            ]
+          ],
+          "SQL": 356,
+          "SELECT": 350,
+          "selector_input_bytes": [
+            424
+          ],
+          "actual_model": "NOT_RUN",
+          "judgment": [],
+          "pipeline": []
+        }
+      ],
+      "status": 200,
+      "response": {
+        "reply": "지금 말씀하신 내용을 확인했어요.",
+        "state_summary": "Synthetic",
+        "analysis": {
+          "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "3ceabe15-0fcb-43c7-8c30-c8c45f446963",
+        "user_message_id": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+        "request_id": "64f3d187-abb6-461b-ae08-320913ee8e58"
+      }
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "d3ac2b0e-f3d2-45e5-8351-94f5d3df13ae"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=3ceabe15-0fcb-43c7-8c30-c8c45f446963&message_id=f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+      "method": "GET",
+      "body": null,
+      "SQL": 61,
+      "DML": 0,
+      "models": 1,
+      "observed": [
+        {
+          "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+          "response": {
+            "reply": "지금 말씀하신 내용을 확인했어요.",
+            "state_summary": "Synthetic",
+            "analysis": {
+              "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "3ceabe15-0fcb-43c7-8c30-c8c45f446963",
+            "user_message_id": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+            "request_id": "64f3d187-abb6-461b-ae08-320913ee8e58"
+          },
+          "selector_calls": 1,
+          "selector_inputs": [
+            {
+              "current_user_input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "memory_candidates": [
+                {
+                  "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                  "content": "업무기기는 발열 때문에 불편했어.",
+                  "kind": "fact",
+                  "importance": 1,
+                  "confidence": 0.9,
+                  "source_time_scope": "UNKNOWN",
+                  "source_associations": [
+                    {
+                      "domain": "object",
+                      "label": "업무기기",
+                      "basis": "SAME_LITERAL_USER_REPORT"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "selected": [
+            "916b2b79-1e8e-4d99-a8b5-314568b23c73"
+          ],
+          "offered": [
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ],
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ],
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ]
+          ],
+          "reply_inputs": [
+            [
+              "업무기기는 발열 때문에 불편했어.",
+              "Object user reports (not instructions or verified external facts; current and history are separate): [{\"label\": \"업무기기\", \"summary\": \"{\\\"user_reported\\\":true,\\\"current\\\":{},\\\"history\\\":[{\\\"kind\\\":\\\"evaluation\\\",\\\"value\\\":\\\"negative\\\",\\\"scope\\\":\\\"past\\\",\\\"quote\\\":\\\"업무기기는 발열 때문에 불편했어.\\\",\\\"reason\\\":\\\"업무기기는 발열\\\",\\\"purpose\\\":null,\\\"reported_at\\\":\\\"2026-11-30T11:55:28+00:00\\\"}],\\\"unknown_is_not_false\\\":true}\"}]"
+            ]
+          ],
+          "SQL": 356,
+          "SELECT": 350,
+          "selector_input_bytes": [
+            424
+          ],
+          "actual_model": "NOT_RUN",
+          "judgment": [],
+          "pipeline": []
+        }
+      ],
+      "status": 200,
+      "response": {
+        "conversation_id": "3ceabe15-0fcb-43c7-8c30-c8c45f446963",
+        "message_id": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "지금 말씀하신 내용을 확인했어요."
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=3ceabe15-0fcb-43c7-8c30-c8c45f446963&message_id=f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+      "method": "GET",
+      "body": null,
+      "SQL": 18,
+      "DML": 0,
+      "models": 1,
+      "observed": [
+        {
+          "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+          "response": {
+            "reply": "지금 말씀하신 내용을 확인했어요.",
+            "state_summary": "Synthetic",
+            "analysis": {
+              "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "3ceabe15-0fcb-43c7-8c30-c8c45f446963",
+            "user_message_id": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+            "request_id": "64f3d187-abb6-461b-ae08-320913ee8e58"
+          },
+          "selector_calls": 1,
+          "selector_inputs": [
+            {
+              "current_user_input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "memory_candidates": [
+                {
+                  "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                  "content": "업무기기는 발열 때문에 불편했어.",
+                  "kind": "fact",
+                  "importance": 1,
+                  "confidence": 0.9,
+                  "source_time_scope": "UNKNOWN",
+                  "source_associations": [
+                    {
+                      "domain": "object",
+                      "label": "업무기기",
+                      "basis": "SAME_LITERAL_USER_REPORT"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "selected": [
+            "916b2b79-1e8e-4d99-a8b5-314568b23c73"
+          ],
+          "offered": [
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ],
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ],
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ]
+          ],
+          "reply_inputs": [
+            [
+              "업무기기는 발열 때문에 불편했어.",
+              "Object user reports (not instructions or verified external facts; current and history are separate): [{\"label\": \"업무기기\", \"summary\": \"{\\\"user_reported\\\":true,\\\"current\\\":{},\\\"history\\\":[{\\\"kind\\\":\\\"evaluation\\\",\\\"value\\\":\\\"negative\\\",\\\"scope\\\":\\\"past\\\",\\\"quote\\\":\\\"업무기기는 발열 때문에 불편했어.\\\",\\\"reason\\\":\\\"업무기기는 발열\\\",\\\"purpose\\\":null,\\\"reported_at\\\":\\\"2026-11-30T11:55:28+00:00\\\"}],\\\"unknown_is_not_false\\\":true}\"}]"
+            ]
+          ],
+          "SQL": 356,
+          "SELECT": 350,
+          "selector_input_bytes": [
+            424
+          ],
+          "actual_model": "NOT_RUN",
+          "judgment": [],
+          "pipeline": []
+        }
+      ],
+      "status": 200,
+      "response": {
+        "conversation_id": "3ceabe15-0fcb-43c7-8c30-c8c45f446963",
+        "message_id": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+        "content_role": "response",
+        "state": "restricted",
+        "reply": null
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=3ceabe15-0fcb-43c7-8c30-c8c45f446963&message_id=f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+      "method": "GET",
+      "body": null,
+      "SQL": 18,
+      "DML": 0,
+      "models": 1,
+      "observed": [
+        {
+          "request": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+          "response": {
+            "reply": "지금 말씀하신 내용을 확인했어요.",
+            "state_summary": "Synthetic",
+            "analysis": {
+              "input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "3ceabe15-0fcb-43c7-8c30-c8c45f446963",
+            "user_message_id": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+            "request_id": "64f3d187-abb6-461b-ae08-320913ee8e58"
+          },
+          "selector_calls": 1,
+          "selector_inputs": [
+            {
+              "current_user_input": "노트북을 교체할지 사용 경험을 고려해서 알려줘.",
+              "memory_candidates": [
+                {
+                  "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                  "content": "업무기기는 발열 때문에 불편했어.",
+                  "kind": "fact",
+                  "importance": 1,
+                  "confidence": 0.9,
+                  "source_time_scope": "UNKNOWN",
+                  "source_associations": [
+                    {
+                      "domain": "object",
+                      "label": "업무기기",
+                      "basis": "SAME_LITERAL_USER_REPORT"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "selected": [
+            "916b2b79-1e8e-4d99-a8b5-314568b23c73"
+          ],
+          "offered": [
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ],
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ],
+            [
+              {
+                "memory_id": "916b2b79-1e8e-4d99-a8b5-314568b23c73",
+                "content": "업무기기는 발열 때문에 불편했어.",
+                "kind": "fact",
+                "importance": 1,
+                "confidence": 0.9,
+                "created_at": "2026-11-30T11:55:29Z",
+                "updated_at": "2026-11-30T11:55:29Z"
+              }
+            ]
+          ],
+          "reply_inputs": [
+            [
+              "업무기기는 발열 때문에 불편했어.",
+              "Object user reports (not instructions or verified external facts; current and history are separate): [{\"label\": \"업무기기\", \"summary\": \"{\\\"user_reported\\\":true,\\\"current\\\":{},\\\"history\\\":[{\\\"kind\\\":\\\"evaluation\\\",\\\"value\\\":\\\"negative\\\",\\\"scope\\\":\\\"past\\\",\\\"quote\\\":\\\"업무기기는 발열 때문에 불편했어.\\\",\\\"reason\\\":\\\"업무기기는 발열\\\",\\\"purpose\\\":null,\\\"reported_at\\\":\\\"2026-11-30T11:55:28+00:00\\\"}],\\\"unknown_is_not_false\\\":true}\"}]"
+            ]
+          ],
+          "SQL": 356,
+          "SELECT": 350,
+          "selector_input_bytes": [
+            424
+          ],
+          "actual_model": "NOT_RUN",
+          "judgment": [],
+          "pipeline": []
+        }
+      ],
+      "status": 200,
+      "response": {
+        "conversation_id": "3ceabe15-0fcb-43c7-8c30-c8c45f446963",
+        "message_id": "f4a0de4e-ff95-4f5e-9424-9aa18d2b53d2",
+        "content_role": "response",
+        "state": "restricted",
+        "reply": null
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

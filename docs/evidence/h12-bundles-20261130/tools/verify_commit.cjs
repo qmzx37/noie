@@ -1,0 +1,10 @@
+const fs=require('node:fs'),cp=require('node:child_process'),crypto=require('node:crypto'),path=require('node:path');
+const subject='C:/Users/qmzx3/noie-worktrees/h12-transition-20261130',root=__dirname;
+const source=JSON.parse(fs.readFileSync(path.join(root,'SOURCE-verified.json'),'utf8'));
+const git=(...args)=>cp.execFileSync('git',['-C',subject,...args]);
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+const files=source.files.map(row=>{const current=fs.readFileSync(path.join(subject,row.path));const blob=git('show','HEAD:'+row.path);
+ if(sha(current)!==row.sha256||current.toString('utf8').replace(/\r\n/g,'\n')!==blob.toString('utf8'))throw Error('COMMIT_MISMATCH:'+row.path);
+ return {...row,blob:git('rev-parse','HEAD:'+row.path).toString().trim(),match:true};});
+const result={product:git('rev-parse','HEAD').toString().trim(),runtime_files:source.runtime_files,files};
+fs.writeFileSync(path.join(root,'COMMIT-verified.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));

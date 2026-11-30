@@ -1,0 +1,134 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n20:56\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 연결 전환 검증\n+\n지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\n서버에 연결하지 못했어요. 네트워크와 서버 상태를 구분해 확인해 주세요. 서버 처리 결과가 확인되지 않았어요. 연결 후 ‘이전 요청 결과를 확인해줘’라고 요청할 수 있어요. 자동으로 다시 전송하지 않아요.\n전송",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9fc273a4-d91d-428a-8e02-c1c3311e4bd1\",\"messages\":[{\"id\":\"user-1796039780547-1iibfid4gdv\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T11:56:20.547Z\"},{\"id\":\"assistant-1796039780547-omo6osr7m3\",\"role\":\"assistant\",\"text\":\"서버에 연결하지 못했어요. 네트워크와 서버 상태를 구분해 확인해 주세요. 서버 처리 결과가 확인되지 않았어요. 연결 후 ‘이전 요청 결과를 확인해줘’라고 요청할 수 있어요. 자동으로 다시 전송하지 않아요.\",\"isLoading\":false,\"createdAt\":\"2026-11-30T11:56:20.547Z\",\"pendingChat\":{\"requestId\":\"bf79bc54-565f-4730-8807-670ba91ce4f6\",\"accountNamespace\":\"noie_u_dc6ea680d8e4a29a13a703ff8441a241be4d002dcc152cc5a661ee3d9e865d28\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796039780547-1iibfid4gdv\",\"originalText\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T11:56:20.547Z\",\"conversationId\":\"9fc273a4-d91d-428a-8e02-c1c3311e4bd1\"},\"error\":\"서버에 연결하지 못했어요. 네트워크와 서버 상태를 구분해 확인해 주세요. 서버 처리 결과가 확인되지 않았어요. 연결 후 ‘이전 요청 결과를 확인해줘’라고 요청할 수 있어요. 자동으로 다시 전송하지 않아요.\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:56:21.113Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "9df8b685978f6d2eca2b2c98f7b194619fe8a6ada36f7f11272d979c1a70aa84",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 1,
+    "models": 2,
+    "actions": [
+      {
+        "id": "b50e1d83-612f-5a74-ac31-6e7c34f81b57",
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "recommendation_suggested",
+          "data": {
+            "recommendation_id": "97d03774-3d80-4c5d-a272-687e1045a087",
+            "recorded": true
+          }
+        }
+      }
+    ],
+    "links": [],
+    "requests": [
+      {
+        "id": "bf79bc54-565f-4730-8807-670ba91ce4f6",
+        "status": "completed",
+        "user_message": "0356b303-3312-4d30-9a50-09b6f5053a62"
+      }
+    ]
+  },
+  "observer": {
+    "installedAt": 52.09999996423721,
+    "readyState": "loading",
+    "mutationCount": 31,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 219.0999999642372,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 219.19999998807907,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 219.19999998807907,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 219.19999998807907,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 219.19999998807907,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 219.19999998807907,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 219.19999998807907,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 219.19999998807907,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 219.19999998807907,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 219.19999998807907,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 219.19999998807907,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 219.19999998807907,
+        "kind": "added",
+        "text": "20:56"
+      }
+    ],
+    "responses": [],
+    "storage": [
+      {
+        "at": 254.39999997615814,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9fc273a4-d91d-428a-8e02-c1c3311e4bd1\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 823.8000000119209,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9fc273a4-d91d-428a-8e02-c1c3311e4bd1\",\"messages\":[{\"id\":\"user-1796039780547-1iibfid4gdv\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T11:56:20.547Z\"},{\"id\":\"assistant-1796039780547-omo6osr7m3\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-11-30T11:56:20.547Z\",\"pendingChat\":{\"requestId\":\"bf79bc54-565f-4730-8807-670ba91ce4f6\",\"accountNamespace\":\"noie_u_dc6ea680d8e4a29a13a703ff8441a241be4d002dcc152cc5a661ee3d9e865d28\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796039780547-1iibfid4gdv\",\"originalText\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T11:56:20.547Z\",\"conversationId\":\"9fc273a4-d91d-428a-8e02-c1c3311e4bd1\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:56:20.547Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 824,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9fc273a4-d91d-428a-8e02-c1c3311e4bd1\",\"messages\":[{\"id\":\"user-1796039780547-1iibfid4gdv\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T11:56:20.547Z\"},{\"id\":\"assistant-1796039780547-omo6osr7m3\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-11-30T11:56:20.547Z\",\"pendingChat\":{\"requestId\":\"bf79bc54-565f-4730-8807-670ba91ce4f6\",\"accountNamespace\":\"noie_u_dc6ea680d8e4a29a13a703ff8441a241be4d002dcc152cc5a661ee3d9e865d28\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796039780547-1iibfid4gdv\",\"originalText\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T11:56:20.547Z\",\"conversationId\":\"9fc273a4-d91d-428a-8e02-c1c3311e4bd1\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:56:20.547Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1387.699999988079,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9fc273a4-d91d-428a-8e02-c1c3311e4bd1\",\"messages\":[{\"id\":\"user-1796039780547-1iibfid4gdv\",\"role\":\"user\",\"text\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T11:56:20.547Z\"},{\"id\":\"assistant-1796039780547-omo6osr7m3\",\"role\":\"assistant\",\"text\":\"서버에 연결하지 못했어요. 네트워크와 서버 상태를 구분해 확인해 주세요. 서버 처리 결과가 확인되지 않았어요. 연결 후 ‘이전 요청 결과를 확인해줘’라고 요청할 수 있어요. 자동으로 다시 전송하지 않아요.\",\"isLoading\":false,\"createdAt\":\"2026-11-30T11:56:20.547Z\",\"pendingChat\":{\"requestId\":\"bf79bc54-565f-4730-8807-670ba91ce4f6\",\"accountNamespace\":\"noie_u_dc6ea680d8e4a29a13a703ff8441a241be4d002dcc152cc5a661ee3d9e865d28\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796039780547-1iibfid4gdv\",\"originalText\":\"지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.\",\"createdAt\":\"2026-11-30T11:56:20.547Z\",\"conversationId\":\"9fc273a4-d91d-428a-8e02-c1c3311e4bd1\"},\"error\":\"서버에 연결하지 못했어요. 네트워크와 서버 상태를 구분해 확인해 주세요. 서버 처리 결과가 확인되지 않았어요. 연결 후 ‘이전 요청 결과를 확인해줘’라고 요청할 수 있어요. 자동으로 다시 전송하지 않아요.\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:56:21.113Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"9fc273a4-d91d-428a-8e02-c1c3311e4bd1\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}

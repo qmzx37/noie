@@ -1,0 +1,286 @@
+[
+  {
+    "path": "web-A-final\\A\\EVIDENCE.json",
+    "id": "A",
+    "status": "PASS",
+    "sha256": "d70e7ee553067897350bfe612db80d651e1618615c378b8a2e60ac003b63a995"
+  },
+  {
+    "path": "web-A-finalguard\\A\\EVIDENCE.json",
+    "id": "A",
+    "status": "PASS",
+    "sha256": "f7c2f645a1cda4c94af15a088f58dae4e415e7315bd424a5184c11bc6acb2820"
+  },
+  {
+    "path": "web-A-run1\\A\\EVIDENCE.json",
+    "id": "A",
+    "status": "FAIL",
+    "error": "",
+    "sha256": "08c1b8b0c648bf6502f83fde8d3081c5129ccc0356144ae22c80f8cd69c4a4b9"
+  },
+  {
+    "path": "web-A-run3\\A\\EVIDENCE.json",
+    "id": "A",
+    "status": "PASS",
+    "sha256": "82957ccb1c77a8bb067efc3b2fb78fd2055748a8c36bd13da58896957f427a5c"
+  },
+  {
+    "path": "web-A-verified\\A\\EVIDENCE.json",
+    "id": "A",
+    "status": "PASS",
+    "sha256": "8679d102494156c4f0d58a60dde7a6f0a38e58bcd6cc46d3b39e8158255e9c81"
+  },
+  {
+    "path": "web-B-final\\B\\EVIDENCE.json",
+    "id": "B",
+    "status": "PASS",
+    "sha256": "a89246f732277d2d8f0fbc8ea1efab450b6af0dccda769cc28140dcf8ca88ea8"
+  },
+  {
+    "path": "web-B-finalguard\\B\\EVIDENCE.json",
+    "id": "B",
+    "status": "PASS",
+    "sha256": "e0b6c2ad7a4fc15979b7d1703ebb816a1aa8acb011e0a6a988be325a905cc21d"
+  },
+  {
+    "path": "web-B-run1\\B\\EVIDENCE.json",
+    "id": "B",
+    "status": "PASS",
+    "sha256": "b40474c360a14a3f7ce6945022baa13a215e22b074b1aee07de0e481ecaceba5"
+  },
+  {
+    "path": "web-B-verified\\B\\EVIDENCE.json",
+    "id": "B",
+    "status": "PASS",
+    "sha256": "e1aec4c32ecaeaf8c4cb06eedced7bc23e069b120aa9fdfb6b2721d3b49c7528"
+  },
+  {
+    "path": "web-C-debug1\\C\\EVIDENCE.json",
+    "id": "C",
+    "status": "FAIL",
+    "error": "",
+    "sha256": "fa1321a09bfd04b6c7148a9fd855b41622015763345bc4d7f99e46848cfe2055"
+  },
+  {
+    "path": "web-C-debug2\\C\\EVIDENCE.json",
+    "id": "C",
+    "status": "FAIL",
+    "stage": "explicit-save",
+    "error": "",
+    "sha256": "350d3dce65a053327a862aa3c659c32a8f777ad38590915e37bb88f7db43fc3e"
+  },
+  {
+    "path": "web-C-final\\C\\EVIDENCE.json",
+    "id": "C",
+    "status": "PASS",
+    "stage": "goal-explicit-approval",
+    "sha256": "88f9530c3e6491c392b61b8e063f36a747e7df0b53f347c43ca0c2d537eb964e"
+  },
+  {
+    "path": "web-C-finalguard\\C\\EVIDENCE.json",
+    "id": "C",
+    "status": "PASS",
+    "stage": "goal-explicit-approval",
+    "sha256": "d7def1c3e5dd5d7bad66c44190d31157f11c476057355002c29c41ae2b9ae310"
+  },
+  {
+    "path": "web-C-run1\\C\\EVIDENCE.json",
+    "id": "C",
+    "status": "FAIL",
+    "error": "Locator.click: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"남기기\", exact=True)\n",
+    "sha256": "50a7b900825728bef45cfd055b454908ac37f7e1eb9f81f96ae6b557716cec4c"
+  },
+  {
+    "path": "web-C-run2\\C\\EVIDENCE.json",
+    "id": "C",
+    "status": "FAIL",
+    "error": "Locator.click: Timeout 20000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"남기기\", exact=True)\n",
+    "sha256": "c0e12761c529f37d819e68456515b3ddd59b8f325616a03df0d4870d5ce1bbf2"
+  },
+  {
+    "path": "web-C-run3\\C\\EVIDENCE.json",
+    "id": "C",
+    "status": "FAIL",
+    "error": "",
+    "sha256": "5ee0ed98b7bcf770aa665536313c4c295da214525f1117e8c81d0a9b96937b88"
+  },
+  {
+    "path": "web-C-valid1\\C\\EVIDENCE.json",
+    "id": "C",
+    "status": "PASS",
+    "stage": "goal-explicit-approval",
+    "sha256": "dc7a5832b71082f0ba90b4d50b88382f421c6570252883c7ffe5aa3f1fa4a6a2"
+  },
+  {
+    "path": "web-C-verified\\C\\EVIDENCE.json",
+    "id": "C",
+    "status": "PASS",
+    "stage": "goal-explicit-approval",
+    "sha256": "9d80524667863c5d8a2bfb8dbe1c41846ac0bf00531e051e76290644668d6a04"
+  },
+  {
+    "path": "web-C3-final\\C3\\EVIDENCE.json",
+    "id": "C3",
+    "status": "PASS",
+    "sha256": "61e5a41adac5cc3c4434dd35fd7c8336a5b7f657f68149c1242fa637e40bcac3"
+  },
+  {
+    "path": "web-C3-finalguard\\C3\\EVIDENCE.json",
+    "id": "C3",
+    "status": "PASS",
+    "sha256": "59c378c53e1b2ef54cb6ed34cc14caf4d0056e8d8789cce945a905a124858488"
+  },
+  {
+    "path": "web-C3-run1\\C3\\EVIDENCE.json",
+    "id": "C3",
+    "status": "PASS",
+    "sha256": "9442d7c9f67bf0b5f0e3fab54951d7504bfb4567ca9f7facb43388ed70c45320"
+  },
+  {
+    "path": "web-C3-verified\\C3\\EVIDENCE.json",
+    "id": "C3",
+    "status": "PASS",
+    "sha256": "c8c804b415c42762a321bb0093fe751d576af4b6bbfa90e041dcd661ef789b35"
+  },
+  {
+    "path": "web-CFlight-final\\CFlight\\EVIDENCE.json",
+    "id": "CFlight",
+    "status": "PASS",
+    "sha256": "446cd2d4976f851256921f3dc5ea1bee70610f3d795e3f0a608ccf636db19b86"
+  },
+  {
+    "path": "web-CFlight-finalguard\\CFlight\\EVIDENCE.json",
+    "id": "CFlight",
+    "status": "PASS",
+    "sha256": "7c5feae0db873e61bacd9089a46da62509c30175b6ece4832fc4a2f98eccad87"
+  },
+  {
+    "path": "web-CFlight-run1\\CFlight\\EVIDENCE.json",
+    "id": "CFlight",
+    "status": "FAIL",
+    "error": "",
+    "sha256": "1ee431db05402539d68c94ef279c43047f7f5c0bc3babbee531103e6e6071b7c"
+  },
+  {
+    "path": "web-CFlight-run2\\CFlight\\EVIDENCE.json",
+    "id": "CFlight",
+    "status": "PASS",
+    "sha256": "07a4f357b08388a4e73832443c3bff1efd9c304b5943ee535245a1ed80e8f93d"
+  },
+  {
+    "path": "web-CFlight-verified\\CFlight\\EVIDENCE.json",
+    "id": "CFlight",
+    "status": "PASS",
+    "sha256": "b7a740fab2582606528c6bd47d08b965776170aa365008973cce36e006be2084"
+  },
+  {
+    "path": "web-DObject-final\\DObject\\EVIDENCE.json",
+    "id": "DObject",
+    "status": "PASS",
+    "sha256": "73288b53d554c7dd995d556293799a631975031d1335767bbb2f9fcccef6ea5e"
+  },
+  {
+    "path": "web-DObject-finalguard\\DObject\\EVIDENCE.json",
+    "id": "DObject",
+    "status": "PASS",
+    "sha256": "5d9b15c55fbbd8ea96b604ee97c422176aa3f708f6f0544965c89c9fa1e1fff6"
+  },
+  {
+    "path": "web-DObject-run1\\DObject\\EVIDENCE.json",
+    "id": "DObject",
+    "status": "PASS",
+    "sha256": "be0efe8723356cff927fd0b50fde6130ce86826f3a7ca7ab447ef7c90b9b8231"
+  },
+  {
+    "path": "web-DObject-verified\\DObject\\EVIDENCE.json",
+    "id": "DObject",
+    "status": "PASS",
+    "sha256": "094faf945f2d95fca9fbaae9aad352bb5efe7ee227cc92e38505395782c9081f"
+  },
+  {
+    "path": "web-DPlan-final\\DPlan\\EVIDENCE.json",
+    "id": "DPlan",
+    "status": "PASS",
+    "sha256": "4276967dda8a64c5d366e6ef51f2949db4bf9a6bac370f3587d2e32b91c84348"
+  },
+  {
+    "path": "web-DPlan-finalguard\\DPlan\\EVIDENCE.json",
+    "id": "DPlan",
+    "status": "PASS",
+    "sha256": "accd323be0f07199f682771793759cca1ecce67dac6c3ee715b7142cf49a1182"
+  },
+  {
+    "path": "web-DPlan-run1\\DPlan\\EVIDENCE.json",
+    "id": "DPlan",
+    "status": "FAIL",
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-h12-bundles-20261130-1\\backend_worker.py\", line 54, in serve\n    if op=='independent':h['independent'](c);emit(dict(audit=audit(),observation=c.observations[-1]));continue\n                         ~~~~~~~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\h12-transition-20261130\\backend\\evals\\d3_current_utterance_tests.py\", line 148, in independent\n    c.assertIn('5분 개발',value['reply']);c.assertNotIn('60분',value['reply']);c.assertEqual(len(c.rows(Recommendation)),1)\n                                                                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 2 != 1\n",
+    "sha256": "abaa1606b6b1ce50d83be76f7e06023b5ce3325ef3f7f2e11ac79c9751cb7297"
+  },
+  {
+    "path": "web-DPlan-valid1\\DPlan\\EVIDENCE.json",
+    "id": "DPlan",
+    "status": "PASS",
+    "sha256": "07fc00de662a37d00f2bfe07a0b96bf3d57475eebdb8ebd88c269950850717ae"
+  },
+  {
+    "path": "web-DPlan-verified\\DPlan\\EVIDENCE.json",
+    "id": "DPlan",
+    "status": "PASS",
+    "sha256": "70e6ce2648c16c308a373e44ca1164c67211a1d03d443a24a43a2ad8a1b48854"
+  },
+  {
+    "path": "web-Multi-final\\Multi\\EVIDENCE.json",
+    "id": "Multi",
+    "status": "PASS",
+    "sha256": "e8ddba148d6159afac0193c25db72bfbe3ab2b46cf5a51a01538b6352ba32fde"
+  },
+  {
+    "path": "web-Multi-finalguard\\Multi\\EVIDENCE.json",
+    "id": "Multi",
+    "status": "PASS",
+    "sha256": "fc6f4212d5d750f98137f6087ca1e0bafd5ffff94e315ac61a6dddacb7f52c5e"
+  },
+  {
+    "path": "web-Multi-run1\\Multi\\EVIDENCE.json",
+    "id": "Multi",
+    "status": "PASS",
+    "sha256": "2e67117c5156025064e33ea32a60ff9f115d6fbc7fe05fb2894d7d6b59e8a519"
+  },
+  {
+    "path": "web-Multi-verified\\Multi\\EVIDENCE.json",
+    "id": "Multi",
+    "status": "PASS",
+    "sha256": "c568d4981d7a8bfe9465e0742d7364e7029a18cd7078eb4c9bc9e1bca45c49d7"
+  },
+  {
+    "path": "web-Project-before\\Project\\EVIDENCE.json",
+    "id": "Project",
+    "status": "FAIL",
+    "error": "",
+    "sha256": "8e849da8671f6e890c7b5d908f29ebf598c2d2d037445554affe54297614f99c"
+  },
+  {
+    "path": "web-Project-final\\Project\\EVIDENCE.json",
+    "id": "Project",
+    "status": "PASS",
+    "sha256": "35db5b5481bed90ec328b2b95a9d762dbde504aabc09af4c5e8a48df06fe18f7"
+  },
+  {
+    "path": "web-Project-finalguard\\Project\\EVIDENCE.json",
+    "id": "Project",
+    "status": "PASS",
+    "sha256": "91bbdb3729bf75fc04aebfc720e54b95c8736fde9450dcc958973c78061f9bd1"
+  },
+  {
+    "path": "web-Project-run1\\Project\\EVIDENCE.json",
+    "id": "Project",
+    "status": "PASS",
+    "sha256": "54c64fbe8f45cfaf8425a597d83c758d6043c188a6969a6df4082ae4e115958d"
+  },
+  {
+    "path": "web-Project-verified\\Project\\EVIDENCE.json",
+    "id": "Project",
+    "status": "PASS",
+    "sha256": "4a9d8d990b704d942037db751e4529db680c5eec3c0878e09576f6173697f64e"
+  }
+]

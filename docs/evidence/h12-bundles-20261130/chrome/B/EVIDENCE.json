@@ -1,0 +1,234 @@
+{
+  "id": "B",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "Expo Web actual Chrome transport; localhost synthetic auth + RAM/ASGI controlled model, not real model/native",
+  "status": "PASS",
+  "auto_chat": 0,
+  "recovery_new_model": 0,
+  "same_request": "97495f37-67b2-4224-8f16-2d9ffa6f3986",
+  "after": {
+    "fingerprint": "aa19dde15a94148cd06f4017a30f2a246c6d3502faa8612a77584257136feb65",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "body": 1,
+    "memory": 0,
+    "assistants": 1,
+    "models": 0,
+    "actions": [
+      {
+        "id": "de5e1c33-6a94-5f5b-ac06-064a4fa67ee7",
+        "tool": "record_body_state",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "body_state_recorded",
+          "data": {
+            "body_state_event_id": "421720be-c259-482c-9db4-15b14c68e9d1",
+            "recorded": true
+          }
+        }
+      }
+    ],
+    "links": [],
+    "requests": [
+      {
+        "id": "97495f37-67b2-4224-8f16-2d9ffa6f3986",
+        "status": "completed",
+        "user_message": "3eaa81ae-fb11-4922-a39b-ac2baae2153a"
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "c4386e3f40838d7b83567feed48a49e08106eb421e723cad93c8d5a26497e240",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": [],
+    "links": [],
+    "requests": []
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "f5ab69e4-8007-4d01-ae2a-2377266d1d91"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "지금 피곤해.",
+        "messages": [],
+        "request_id": "97495f37-67b2-4224-8f16-2d9ffa6f3986",
+        "conversation_id": "f2191241-d15a-4b87-b775-2fdd2d6abbaf"
+      },
+      "SQL": 114,
+      "DML": 10,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "장소 보고를 확인했어요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "지금 피곤해.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "f2191241-d15a-4b87-b775-2fdd2d6abbaf",
+        "user_message_id": "3eaa81ae-fb11-4922-a39b-ac2baae2153a",
+        "request_id": "97495f37-67b2-4224-8f16-2d9ffa6f3986"
+      },
+      "wire": "closed_after_ASGI_commit"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "f5ab69e4-8007-4d01-ae2a-2377266d1d91"
+      }
+    },
+    {
+      "path": "/chat/requests/97495f37-67b2-4224-8f16-2d9ffa6f3986/recover",
+      "method": "POST",
+      "body": {},
+      "SQL": 23,
+      "DML": 0,
+      "models": 0,
+      "observed": [],
+      "status": 200,
+      "response": {
+        "reply": "장소 보고를 확인했어요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "지금 피곤해.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "f2191241-d15a-4b87-b775-2fdd2d6abbaf",
+        "user_message_id": "3eaa81ae-fb11-4922-a39b-ac2baae2153a",
+        "request_id": "97495f37-67b2-4224-8f16-2d9ffa6f3986"
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

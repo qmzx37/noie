@@ -1,0 +1,129 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n20:56\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 연결 전환 검증\n+\n작업 순서를 추천해줘.\n이전 응답의 표시 상태를 확인하지 못했어요.\n이전 요청 결과를 확인해줘\n전송",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"652fb480-f37c-421d-9df6-50d20baf9ac6\",\"messages\":[{\"id\":\"user-1796039768892-hijj24vmz5u\",\"role\":\"user\",\"text\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-11-30T11:56:08.892Z\"},{\"id\":\"assistant-1796039768892-4fpi95cdifj\",\"role\":\"assistant\",\"text\":\"앞으로 시도할 수 있는 작업 제안입니다. 실제 수행이나 완료를 뜻하지 않습니다.\\n- 선택 후보: 작업 간 의존 관계를 그래프로 정리해 보세요.\",\"reply\":\"앞으로 시도할 수 있는 작업 제안입니다. 실제 수행이나 완료를 뜻하지 않습니다.\\n- 선택 후보: 작업 간 의존 관계를 그래프로 정리해 보세요.\",\"createdAt\":\"2026-11-30T11:56:08.892Z\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"652fb480-f37c-421d-9df6-50d20baf9ac6\",\"messageId\":\"ede71a2d-7242-44bd-b6b7-6e5bd3e6b0e3\"}},{\"id\":\"user-1796039773021-rdhxi6ktt8g\",\"role\":\"user\",\"text\":\"이전 요청 결과를 확인해줘\",\"createdAt\":\"2026-11-30T11:56:13.021Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:56:13.021Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "dd603f23e287a51974b06fdbfebaff4569c7b95b0deb12629898addc877bd725",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "body": 0,
+    "memory": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": [
+      {
+        "id": "384bd581-41ac-59b8-8b62-b300bde12187",
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "attempt": 1,
+        "result": {
+          "outcome": "recommendation_suggested",
+          "data": {
+            "recommendation_id": "b2757e74-eee3-4520-9329-62c5e0384657",
+            "recorded": true
+          }
+        }
+      }
+    ],
+    "links": [],
+    "requests": [
+      {
+        "id": "1ba21ab2-411e-4433-aa51-34a90e128d07",
+        "status": "completed",
+        "user_message": "ede71a2d-7242-44bd-b6b7-6e5bd3e6b0e3"
+      }
+    ]
+  },
+  "observer": {
+    "installedAt": 10.199999988079071,
+    "readyState": "loading",
+    "mutationCount": 30,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 81.5,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 81.69999998807907,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 81.69999998807907,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 81.69999998807907,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 81.69999998807907,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 81.69999998807907,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 81.69999998807907,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 81.69999998807907,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 81.69999998807907,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 81.69999998807907,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 81.69999998807907,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 81.69999998807907,
+        "kind": "added",
+        "text": "20:56"
+      }
+    ],
+    "responses": [
+      {
+        "at": 160.29999995231628,
+        "status": 200
+      },
+      {
+        "at": 1257.0999999642372,
+        "status": 409
+      },
+      {
+        "at": 1264.5999999642372,
+        "status": 409
+      }
+    ],
+    "storage": [
+      {
+        "at": 86.69999998807907,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"652fb480-f37c-421d-9df6-50d20baf9ac6\",\"messages\":[{\"id\":\"user-1796039768892-hijj24vmz5u\",\"role\":\"user\",\"text\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-11-30T11:56:08.892Z\"},{\"id\":\"assistant-1796039768892-4fpi95cdifj\",\"role\":\"assistant\",\"text\":\"앞으로 시도할 수 있는 작업 제안입니다. 실제 수행이나 완료를 뜻하지 않습니다.\\n- 선택 후보: 작업 간 의존 관계를 그래프로 정리해 보세요.\",\"reply\":\"앞으로 시도할 수 있는 작업 제안입니다. 실제 수행이나 완료를 뜻하지 않습니다.\\n- 선택 후보: 작업 간 의존 관계를 그래프로 정리해 보세요.\",\"createdAt\":\"2026-11-30T11:56:08.892Z\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"652fb480-f37c-421d-9df6-50d20baf9ac6\",\"messageId\":\"ede71a2d-7242-44bd-b6b7-6e5bd3e6b0e3\"}},{\"id\":\"user-1796039773021-rdhxi6ktt8g\",\"role\":\"user\",\"text\":\"이전 요청 결과를 확인해줘\",\"createdAt\":\"2026-11-30T11:56:13.021Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:56:13.021Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"652fb480-f37c-421d-9df6-50d20baf9ac6\",\"messages\":[{\"id\":\"user-1796039768892-hijj24vmz5u\",\"role\":\"user\",\"text\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-11-30T11:56:08.892Z\"},{\"id\":\"assistant-1796039768892-4fpi95cdifj\",\"role\":\"assistant\",\"text\":\"앞으로 시도할 수 있는 작업 제안입니다. 실제 수행이나 완료를 뜻하지 않습니다.\\n- 선택 후보: 작업 간 의존 관계를 그래프로 정리해 보세요.\",\"reply\":\"앞으로 시도할 수 있는 작업 제안입니다. 실제 수행이나 완료를 뜻하지 않습니다.\\n- 선택 후보: 작업 간 의존 관계를 그래프로 정리해 보세요.\",\"createdAt\":\"2026-11-30T11:56:08.892Z\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"dailyBackendSource\":{\"conversationId\":\"652fb480-f37c-421d-9df6-50d20baf9ac6\",\"messageId\":\"ede71a2d-7242-44bd-b6b7-6e5bd3e6b0e3\"}},{\"id\":\"user-1796039773021-rdhxi6ktt8g\",\"role\":\"user\",\"text\":\"이전 요청 결과를 확인해줘\",\"createdAt\":\"2026-11-30T11:56:13.021Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T11:56:13.021Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}
