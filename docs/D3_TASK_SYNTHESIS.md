@@ -149,3 +149,9 @@ and Release BLOCKED. Continue D-3 -> D-common -> independent H12 -> A-D final
 integration -> iPhone -> separately approved operations. No new A-common stage,
 Agent redevelopment, production access, Migration, download, paid model call,
 remote push, merge or deployment was performed.
+
+## Adaptive Follow-Up
+
+The next product and its preserved FAIL/HOLD boundaries are documented in
+[D3 Adaptive Handoff](D3_ADAPTIVE_HANDOFF.md). This document remains the historical
+contract for product `7e110ab`; its original evidence and results are unchanged.

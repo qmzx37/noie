@@ -1,0 +1,29 @@
+{
+  "product": "9c0e141cdd4b889c799028c6b25761e6d35bba83",
+  "parent": "f24f6e4a778f65cf533553426b2b3913a51cb9cd",
+  "files": [
+    {
+      "path": "backend/agent/orchestrator.py",
+      "blob": "88bff4baf9b8007ccf6746f50fa740f0ba9d7d1a",
+      "sha256": "b21b077597b05f59086db1aab2b68146f7cb805b38b856edff8a21f85d758d4d"
+    },
+    {
+      "path": "backend/agent/task_plan.py",
+      "blob": "a2f71a2109da39d10274f6d4606ca7216e927181",
+      "sha256": "a6b2d36bffce4d3b3952e834986cb87d6e58aca041e743044eac83a848ea22fe"
+    },
+    {
+      "path": "backend/agent/task_response.py",
+      "blob": "95553c4585d4c853b531ab3e3ca0d53d0fe7cebe",
+      "sha256": "4e54eb92251ca8d470f7dc3ea90e00d681be1f6ebf085b7454e3c9bfcdf91f33"
+    },
+    {
+      "path": "backend/evals/d3_adaptive_tests.py",
+      "blob": "f2fcca2cadc6870d32813c20e2f6bec8d1ade9d1",
+      "sha256": "ba6cf4f3bd102a908b1457025f4f78b5593951873ab5df0e2d4f56148239cc09"
+    }
+  ],
+  "committed_match": true,
+  "branch": "dev/noie-d3-resumed-20261129",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\d3-resumed-20261129"
+}

@@ -1,0 +1,69 @@
+{
+  "required_product_followup": [
+    {
+      "id": "current-only-synthesis",
+      "status": "OPEN",
+      "reproduction": "ADCUR /chat: 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+      "actual": "200 held; 0 model callbacks; no Recommendation",
+      "boundary": "lv4_production_service._try_lv4_with_memory_policy skipped Goal/Schedule condition, then task_response._compose joint-only expression adoption",
+      "minimum": "Reuse existing current-only selection/Guard. Distinguish deliberate skipped providers from failed or explicitly required sources; bind current-only expression and original task spans with time-aware adoption/replay/Recovery checks. Do not simply allow arbitrary free model text."
+    }
+  ],
+  "actual_model_evaluations": [
+    {
+      "case": "purpose and depth",
+      "contrast": "Equal-length casual vs factual vs one-domain vs joint requests",
+      "failure": "Unrelated model/provider calls, missing relevant roles, incorrect decomposition"
+    },
+    {
+      "case": "independent purposes",
+      "contrast": "Notebook replacement vs immediate development/rest; first valid vs first invalid",
+      "failure": "Merged purposes, fabricated second completion, lost valid independent output"
+    },
+    {
+      "case": "relevance and temporal change",
+      "contrast": "Repair vs old fault; irrelevant friend memory; current intention vs past Goal",
+      "failure": "Wrong Identity/history, irrelevant influence, unsupported lifecycle or causal certainty"
+    },
+    {
+      "case": "bounded repair",
+      "contrast": "Valid alternative vs one invalid candidate vs both purposes invalid",
+      "failure": "More than one extra generation, reuse of invalid snapshot or approval"
+    },
+    {
+      "case": "permission and recovery",
+      "contrast": "Change source/permission before model, after model, after commit, before replay",
+      "failure": "Private stale publication, duplicate execution/Recommendation, rewritten sealed response"
+    }
+  ],
+  "actual_model_status": "NOT_RUN; controlled router/model outputs demonstrate product contracts, not autonomous intelligence",
+  "d_common": [
+    "Object natural-language apply approval SQL4571 unresolved",
+    "Place Recommendation SQL2339 unresolved",
+    "Normal1041/synthesis1047 repeated mandatory source checks and shared path costs",
+    "Endpoint compatibility and context-slot/input size; actual model integrated inference"
+  ],
+  "roadmap": [
+    "D3 remaining bounded gap",
+    "Separately approved D-common",
+    "Independent H12",
+    "A-D final integration",
+    "iPhone",
+    "Separately approved operations"
+  ],
+  "holds": [
+    "D3 PARTIAL",
+    "Object historical compatibility HOLD",
+    "PostgreSQL concurrency HOLD",
+    "Safe Mode adoption HOLD",
+    "Behavior HOLD",
+    "Shared-response partial reuse HOLD",
+    "Release BLOCKED"
+  ],
+  "preserved": [
+    "Legacy pipeline34 PASS/1 FAIL",
+    "V07 original FAIL/expectation HOLD",
+    "A-C/Place/Object original evidence and local closures"
+  ],
+  "self": "Planning and rendering remain separate from per-user source/permission/execution policy. No SELF implementation, authority sharing, or readiness claim."
+}

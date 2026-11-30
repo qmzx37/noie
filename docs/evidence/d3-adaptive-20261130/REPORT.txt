@@ -1,0 +1,117 @@
+NOIE D-3 adaptive purposes and shared bounded reconsideration
+Date: 2026-11-30 KST
+Product: 9c0e141cdd4b889c799028c6b25761e6d35bba83
+Parent: f24f6e4a778f65cf533553426b2b3913a51cb9cd
+Prior accepted product: 7e110ab44805bbd00001f73211eb5c9bdd130862
+Branch: dev/noie-d3-resumed-20261129
+Worktree: C:\Users\qmzx3\noie-worktrees\d3-resumed-20261129
+Raw artifacts: C:\Users\qmzx3\AppData\Local\Temp\noie-d3-adaptive-20261130-1
+Handoff commit: the documentation-only commit containing this report; obtain its
+exact SHA with git log -1 -- docs/evidence/d3-adaptive-20261130/REPORT.txt.
+
+RESULT
+D-3 PARTIAL. Bounded local closure NOT_READY: current-only v2 judgment remains an
+observed integration gap (ADCUR), not silently excluded from acceptance.
+Final single execution: 24 cases, 21 PASS / 3 FAIL. AD14 is Gateway approval;
+other cases use actual RAM/ASGI /chat with controlled router/model outputs.
+Actual model autonomous judgment, PostgreSQL, iPhone and SELF reuse NOT_RUN.
+
+PRODUCT CHANGES
+task_plan.TaskRuntime: preserve independent v2 purposes in exact source order,
+scope readiness/finish/query to active purpose, retain v1 single-judge rule.
+task_query: a necessary unresolved Object follow-up uses the exact predecessor
+and question spans; existing resolver and source checks choose the actual ID.
+task_response._compose: one valid stored judgment, explicit unfinished other
+purposes; held/invalid first result no longer eliminates a later valid result.
+Required predecessor evidence is checked before reserving the slot and at seal.
+compose: one shared model_budget_scope for all purposes even without HTTP budget
+middleware. No per-task extra-generation reset, transferred consent or Receipt.
+render/Material: new expression-v2 prompts distinguish missing vs failed reads;
+old expression-v1 serialization and exact seals remain unchanged.
+orchestrator: existing schema, updated purpose instructions only; no new tools,
+IDs, arbitrary tool arguments, Agent, approval policy, schema or mobile UI.
+
+BEFORE/AFTER
+Original baseline selection: 5 PASS / 8 FAIL. Seven unsupported graph/follow-up
+assertions AD08/09/10/11/13/16/ADEX pass afterward; AD12 original FAIL remains.
+These include missing features and expected safe rejection, not seven claims of
+unauthorized baseline domain writes.
+AD12C intermediate actual budget defect: 4 callbacks, two successful extra
+reservations -> 3 callbacks, reservations [true,false], Recommendation0.
+ADREQ intermediate slot defect: unusable first judgment blocked valid second
+(calls1, second needs_input) -> first unavailable/second completed, calls2,
+Recommendation1. Original before/after Assertions preserved.
+ADCOMPAT uses actual baseline-generated RAM DB/old sealed response: exact replay,
+model0, unchanged DB fingerprint. It is not a modern fixture with fields removed.
+ADR2 and ADLOSS: assistant-save rollback and post-commit response loss recover the
+same Recommendation/Action/attempt/result and exact reply, no new generation.
+
+FINAL PER-CASE
+PASS: AD01 AD02 AD03 AD04 AD05 AD06 AD07 AD08 AD09 AD10 AD11 AD13 AD14 AD15 AD16
+      ADEX AD12C ADCOMPAT ADR2 ADLOSS ADREQ
+FAIL: AD12 AD12B ADCUR
+AD12: 10 minutes reported, not an explicit maximum under existing A parser;
+conditional60 proposal allowed. The test expected zero Recommendation. Preserve
+FAIL and original input/Assertion; acceptance-expectation review HOLD.
+AD12B: explicit maximum activates current-only; total callbacks2 vs expected3,
+safe hold. Not a budget bypass. Original FAIL retained.
+ADCUR: explicit10 maximum, safe5 candidate, expected completed/one generation/
+Recommendation1; actual200/held/model0/Recommendation0. Deliberately skipped
+Goal/Schedule providers fail preflight; composite expression also only admits
+joint. Minimum follow-up: current-only source/time-aware expression adoption,
+seal/replay/Recovery integration, without free-text or required-evidence bypass.
+
+DIRECT IMPACT
+Normal Profile: PRPAIRED PR03 PRBUDGET, 3 PASS (includes cost/budget checks).
+Synthesis: DS04 DS07 DS09 DS11 DS13 DS16 DS19 DS20 DS21 DS23 DS25 DS26 DSPAIRED,
+13 PASS (includes one paired cost check). v1: TP02 TP04 TP08 TP13, 4 PASS.
+Separate runs; overlapping cases are not summed into unique intelligence count.
+Existing sufficient A/Place/Object/Profile evidence reused, no full reruns.
+Legacy pipeline34 PASS/1 FAIL and V07 original FAIL/expectation HOLD preserved.
+
+ACTUAL CHROME EXPO WEB
+Chrome158.0.8127.38, headless, Expo48 accepted offline build, isolated fresh
+profiles, synthetic auth, local RAM/ASGI broker, controlled model. Four flows
+then two flows with ADWEB03 overlap: five unique flows, not six unique or one
+integrated5 run. ADWEB01 purposes,02 independent success after failure,03 bound
+follow-up,04 missing evidence,05 invalid required evidence preserving second.
+Screenshots/DOM/sessions JSON/DB checked. Reload automatic /chat0, exact local
+sessions preserved, Recommendation delta1 only for valid judged result, Daily
+and Goal Progress delta0. Old source-display verification runs on reload.
+Screenshots visually inspected, including latest ADWEB05 restoration. This is
+post-render/reload evidence, not full transient-disclosure/native certification.
+Chrome background external CONNECT attempts were rejected. Worker/host cleanup
+flags true for both runs; no production/model service contacted.
+
+COST AND LIMITS
+Same DB snapshot/request/behavior normal SQL1041->1041, DML15, callback1;
+synthesis SQL1047->1047, DML14, callback1. Prior1259->1047 and v1 SQL603 are reused
+accepted evidence, not new improvement. Simple chat59/zero judgment callbacks;
+Object read229/zero judgment callbacks; Object judgment835/callback1; integrated
+Goal/Object1047/callback1; bound follow-up1087/callback1 in this final Fixture.
+Setup writes are separately identifiable in raw API logs; no cross-Fixture
+performance comparison. Model/Tool/provider/role counts and payload sizes are
+recorded in COSTS.json. Controlled callbacks are not all production model calls.
+Routing input JSON chars23168->23458, schema17840->17840, measured using the same
+serialization (different from earlier schema-length convention). Not token counts.
+No latency or production performance improvement claim. Object4571/Place2339 and
+shared-path costs stay unresolved D-common tasks, not treated as fixed.
+
+CHECKS / SOURCE / HANDOFF
+Python AST4 PASS; offline TypeScript noEmit PASS on byte-matching mobile copy;
+all77 mobile runtime hashes and accepted offline build asset hashes match.
+Mobile/DB models/Migrations unchanged. git diff --check and staged review PASS.
+Four committed product/test blobs equal verified source in PRODUCT_SOURCE.json.
+Original worktrees, failed runs and fixtures preserved; RAW_FILES indexes hashes.
+Durable inputs/outputs/errors/call traces in EVIDENCE; browser observations,
+screenshots and original-storage comparisons in BROWSER; acceptance/cost/source/
+build/integration matrices stored alongside. No profiles or credentials committed.
+Arbitrary multi-Receipt recommendations are not implemented: existing deterministic
+single Recommendation binding and Recovery remain intact; supported later
+purposes are explicitly unfinished, never fabricated as completed.
+Current-only integration gap prevents closure. Actual model contrast/failure
+criteria and D-common tasks are in INTEGRATION_HANDOFF.json. No SELF readiness
+claim. D-common requires separate approval; H12 remains an independent next stage.
+Object compatibility HOLD / PostgreSQL concurrency HOLD / Safe Mode adoption HOLD /
+Behavior HOLD / shared-response partial reuse HOLD / Release BLOCKED maintained.
+No model download, paid API, production DB/API, Migration, push, merge or deploy.

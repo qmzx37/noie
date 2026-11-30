@@ -1,0 +1,346 @@
+{
+  "files": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\before\\EVIDENCE.json",
+      "sha256": "27a29a12b014dea5c241d5f9880ea63bed809f0fbb8a49fe35c4ae20fea465b6",
+      "bytes": 644424
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\before\\EXPECTATIONS.json",
+      "sha256": "fee96806751b3b8d2803216b1c7ab641506a1e094ba21599eab56ae26bb92017",
+      "bytes": 727
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\before\\process.json",
+      "sha256": "d81798b42e6e5f3540d2017fe40398b649e5eba1ec9c1fb0c95295fb84b7a584",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\before\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\before\\stdout.txt",
+      "sha256": "2de79dad2a539c97c3a41e45339b9163ea071f913ddf7b1cbbc152ae8b7365a9",
+      "bytes": 16982
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\scope-budget\\EVIDENCE.json",
+      "sha256": "36acad9019abd3ca4fb3e37ea9bc8ec312fac020d17d3008c3a3e8ea58d75cd7",
+      "bytes": 87088
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\scope-budget\\EXPECTATIONS.json",
+      "sha256": "9a25f1ead1b7c4f03847bfd5e9ea2aa5e0607861a500deecb32ff3c71735f453",
+      "bytes": 839
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\scope-budget\\process.json",
+      "sha256": "d81798b42e6e5f3540d2017fe40398b649e5eba1ec9c1fb0c95295fb84b7a584",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\scope-budget\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\scope-budget\\stdout.txt",
+      "sha256": "d54acf05717b48637f6f9f044b2922db6be382444083983a1fec11206d515a3a",
+      "bytes": 1716
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\dependency-before\\EVIDENCE.json",
+      "sha256": "da0e21b07c82ad948c2c6a9dc1b084a6d8bde3d42367be2832b9af4084c4d67e",
+      "bytes": 65994
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\dependency-before\\EXPECTATIONS.json",
+      "sha256": "a497945012d3d2981cae1317a580ff0420d646c69e59d5a4c416d5012a127671",
+      "bytes": 930
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\dependency-before\\process.json",
+      "sha256": "d81798b42e6e5f3540d2017fe40398b649e5eba1ec9c1fb0c95295fb84b7a584",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\dependency-before\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\dependency-before\\stdout.txt",
+      "sha256": "ba42961da45258713747c995cf52133cbc7987034cd1125e456b021bd1567043",
+      "bytes": 1597
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\current-before\\EVIDENCE.json",
+      "sha256": "388ee8ece2a76cc5da2443b3b8771d1517a34feb1023659873bed64734e4e882",
+      "bytes": 46505
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\current-before\\EXPECTATIONS.json",
+      "sha256": "2e3f96dbb501c99495aa3c4a9ecac20e0e540345cd2a2261481a3a24d9a58183",
+      "bytes": 955
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\current-before\\process.json",
+      "sha256": "d81798b42e6e5f3540d2017fe40398b649e5eba1ec9c1fb0c95295fb84b7a584",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\current-before\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\current-before\\stdout.txt",
+      "sha256": "e5e10843273c6520f33b088036037b99ebed6bc5c95da1c5866f6ac683ecbb44",
+      "bytes": 1503
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\acceptance-final\\EVIDENCE.json",
+      "sha256": "f3bd7149c300c53d7c97a05c837c75d5a094d75a7d3a4fe321ddf796db327e87",
+      "bytes": 1406665
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\acceptance-final\\EXPECTATIONS.json",
+      "sha256": "2e3f96dbb501c99495aa3c4a9ecac20e0e540345cd2a2261481a3a24d9a58183",
+      "bytes": 955
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\acceptance-final\\process.json",
+      "sha256": "d81798b42e6e5f3540d2017fe40398b649e5eba1ec9c1fb0c95295fb84b7a584",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\acceptance-final\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\acceptance-final\\stdout.txt",
+      "sha256": "d7baa6542295d1020821608a8e639670b6dd0a52d90d10e0565f9bce7894aac7",
+      "bytes": 34644
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\normal-before\\EVIDENCE.json",
+      "sha256": "b3c7731ec21c39e1bde7bc3bfbf6e58b3a3143c68c7a76aad1536eb3e7e2eb41",
+      "bytes": 26921
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\normal-before\\process.json",
+      "sha256": "7eb16d959e08c7f74d64efeadc7b71d1ca28665207da613d50567555161b4429",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\normal-before\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\normal-before\\stdout.txt",
+      "sha256": "812d08008ed1e7f693bc66a85c60f900d7e49c73f63633d4bdb8b399c8da6e07",
+      "bytes": 541
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\normal-after\\EVIDENCE.json",
+      "sha256": "5257d05eda7c80d1cb1ec30f6a1d874b5093b352253713c65b995d48489299fd",
+      "bytes": 108313
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\normal-after\\process.json",
+      "sha256": "7eb16d959e08c7f74d64efeadc7b71d1ca28665207da613d50567555161b4429",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\normal-after\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\normal-after\\stdout.txt",
+      "sha256": "5ba27c23c43ebb63bb538b455acdba8bcbf7416511b7470a17c577796e222c07",
+      "bytes": 2150
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\synthesis-before\\EVIDENCE.json",
+      "sha256": "90fd114672beb4ed146886faf05644a7f0b3d2275cd0767edf546558cfd0b974",
+      "bytes": 24075
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\synthesis-before\\process.json",
+      "sha256": "7eb16d959e08c7f74d64efeadc7b71d1ca28665207da613d50567555161b4429",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\synthesis-before\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\synthesis-before\\stdout.txt",
+      "sha256": "4d7d04b0294f87b7cd789aec880eedb056644cf6981d6b133dfcd24969078c78",
+      "bytes": 542
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\synthesis-impact\\EVIDENCE.json",
+      "sha256": "dd72f5ed04143817f29af87f41a57ccdbe0bedc2d359c0394fe570baa24a5a75",
+      "bytes": 766592
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\synthesis-impact\\process.json",
+      "sha256": "7eb16d959e08c7f74d64efeadc7b71d1ca28665207da613d50567555161b4429",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\synthesis-impact\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\synthesis-impact\\stdout.txt",
+      "sha256": "ca60ccdef8c13772525d977f5aea27b68e06e71def019af406816ceb8f4341a3",
+      "bytes": 18647
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\v1-impact\\EVIDENCE.json",
+      "sha256": "0845ec3aea63d586b87d87ea394602c40e65c52614c0856e3aef28494760861b",
+      "bytes": 260631
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\v1-impact\\process.json",
+      "sha256": "7eb16d959e08c7f74d64efeadc7b71d1ca28665207da613d50567555161b4429",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\v1-impact\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\v1-impact\\stdout.txt",
+      "sha256": "bf937d30012cf86b21b14fc78aa9cc90807edfffe5e3e8c0916f29ddb43f238d",
+      "bytes": 2134
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\dependency-after\\EVIDENCE.json",
+      "sha256": "0a0fb860381fd2dba919390b15dae877641ced65d1c557cb21a20bce2af1d17f",
+      "bytes": 286931
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\dependency-after\\EXPECTATIONS.json",
+      "sha256": "a497945012d3d2981cae1317a580ff0420d646c69e59d5a4c416d5012a127671",
+      "bytes": 930
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\dependency-after\\process.json",
+      "sha256": "7eb16d959e08c7f74d64efeadc7b71d1ca28665207da613d50567555161b4429",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\dependency-after\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\dependency-after\\stdout.txt",
+      "sha256": "6ed2815bd0276889d6a2e29f4940764606ee32279d1f6e0baa5896a40c5508f0",
+      "bytes": 5796
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\shared-budget-fixed\\EVIDENCE.json",
+      "sha256": "d15c8fe0405f6d0aa4067fc521729ab9198792d49b4ffc520bd277e8e352461d",
+      "bytes": 202966
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\shared-budget-fixed\\EXPECTATIONS.json",
+      "sha256": "9a25f1ead1b7c4f03847bfd5e9ea2aa5e0607861a500deecb32ff3c71735f453",
+      "bytes": 839
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\shared-budget-fixed\\process.json",
+      "sha256": "7eb16d959e08c7f74d64efeadc7b71d1ca28665207da613d50567555161b4429",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\shared-budget-fixed\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\shared-budget-fixed\\stdout.txt",
+      "sha256": "528863969bca8d23b414b65427c30313471585386f8945eb524e396c5c14023a",
+      "bytes": 4908
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\remaining\\EVIDENCE.json",
+      "sha256": "2d1a664c23885f71079c3700412fb39058f679c27a96d5c74dd120d6676913c3",
+      "bytes": 239574
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\remaining\\EXPECTATIONS.json",
+      "sha256": "9a25f1ead1b7c4f03847bfd5e9ea2aa5e0607861a500deecb32ff3c71735f453",
+      "bytes": 839
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\remaining\\process.json",
+      "sha256": "7eb16d959e08c7f74d64efeadc7b71d1ca28665207da613d50567555161b4429",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\remaining\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\remaining\\stdout.txt",
+      "sha256": "3653d45f254ed9fe27a39c30294f62da84827166585726d8e00097dd0c1fb337",
+      "bytes": 4954
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\old-seal\\EVIDENCE.json",
+      "sha256": "8626dc1738f755545acf2e456aa5de17d82d739a0c59576a4659864f9f102455",
+      "bytes": 45220
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\old-seal\\EXPECTATIONS.json",
+      "sha256": "07becaf7c93668fe7b8d86bf814866a7c38438875337e5ebaa3fc46b4f910c76",
+      "bytes": 813
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\old-seal\\process.json",
+      "sha256": "7eb16d959e08c7f74d64efeadc7b71d1ca28665207da613d50567555161b4429",
+      "bytes": 65
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\old-seal\\stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\old-seal\\stdout.txt",
+      "sha256": "d64c224447115e53de08302bbd361f7ab081aea1c0e34cfad3b57d7465c36254",
+      "bytes": 1503
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\web-tools\\run_web.py",
+      "sha256": "b18dc50d2bc9983d0dd5f8428157f634c935aad8a292423ee14f67c3590fa3f5",
+      "bytes": 4038
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\web-tools\\web_backend.py",
+      "sha256": "bc9f41e3066b0cb53b0f7a7fae5e75822190daf9dd6963e03d45e11482566367",
+      "bytes": 3311
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\web-tools\\web_helpers_original.py",
+      "sha256": "df565fbd5ffbccfae00a1b9e1b05f91e922e7485c0a85b2489519a11405c8d47",
+      "bytes": 14293
+    }
+  ],
+  "originals_unchanged": true,
+  "note": "Durable distilled observations are in EVIDENCE/BROWSER. Original failed runs and detached baseline worktree remain external and untouched; no profiles or personal data committed."
+}

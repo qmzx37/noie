@@ -1,0 +1,268 @@
+{
+  "final_counts": {
+    "PASS": 21,
+    "FAIL": 3
+  },
+  "cases": [
+    {
+      "id": "AD01",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD02",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD03",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD04",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD05",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD06",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD07",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD08",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD09",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD10",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD11",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD12",
+      "status": "FAIL",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": "Original expectation too strong: 10 minutes reported, not an explicit maximum; conditional 60-minute proposal permitted by existing A contract. Assertion FAIL retained; expectation review HOLD."
+    },
+    {
+      "id": "AD13",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD14",
+      "status": "PASS",
+      "scope": "Gateway approval, not /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD15",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD16",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "ADEX",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "AD12B",
+      "status": "FAIL",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": "Explicit maximum triggers current-only; second generation safely skipped. Expected 3 callbacks, actual 2. Not a budget bypass; original FAIL retained."
+    },
+    {
+      "id": "AD12C",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "ADCOMPAT",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "ADR2",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "ADLOSS",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "ADREQ",
+      "status": "PASS",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": null
+    },
+    {
+      "id": "ADCUR",
+      "status": "FAIL",
+      "scope": "RAM/ASGI /chat",
+      "assertion": "backend/evals/d3_adaptive_tests.py; original assertions unchanged",
+      "note": "Current-only request-tasks-v2 is held before generation: skipped inferred Goal/Schedule treated as unavailable; task expression accepts joint only. Confirmed remaining integration gap."
+    }
+  ],
+  "local_close": "NOT_READY: current-only task synthesis gap is not silently excluded",
+  "D3": "PARTIAL",
+  "independent_receipts": "NOT_IMPLEMENTED; at most one complete source-owned joint judgment, others explicitly unfinished",
+  "regressions": {
+    "normal-after": [
+      {
+        "id": "PRPAIRED",
+        "status": "PASS"
+      },
+      {
+        "id": "PR03",
+        "status": "PASS"
+      },
+      {
+        "id": "PRBUDGET",
+        "status": "PASS"
+      }
+    ],
+    "synthesis-impact": [
+      {
+        "id": "DS04",
+        "status": "PASS"
+      },
+      {
+        "id": "DS07",
+        "status": "PASS"
+      },
+      {
+        "id": "DS09",
+        "status": "PASS"
+      },
+      {
+        "id": "DS11",
+        "status": "PASS"
+      },
+      {
+        "id": "DS13",
+        "status": "PASS"
+      },
+      {
+        "id": "DS16",
+        "status": "PASS"
+      },
+      {
+        "id": "DS19",
+        "status": "PASS"
+      },
+      {
+        "id": "DS20",
+        "status": "PASS"
+      },
+      {
+        "id": "DS21",
+        "status": "PASS"
+      },
+      {
+        "id": "DS23",
+        "status": "PASS"
+      },
+      {
+        "id": "DS25",
+        "status": "PASS"
+      },
+      {
+        "id": "DS26",
+        "status": "PASS"
+      },
+      {
+        "id": "DSPAIRED",
+        "status": "PASS"
+      }
+    ],
+    "v1-impact": [
+      {
+        "id": "TP02",
+        "status": "PASS"
+      },
+      {
+        "id": "TP04",
+        "status": "PASS"
+      },
+      {
+        "id": "TP08",
+        "status": "PASS"
+      },
+      {
+        "id": "TP13",
+        "status": "PASS"
+      }
+    ]
+  },
+  "inherited": "Previous synthesis 26 PASS, Chrome5 PASS; old pipeline34 PASS/1 FAIL and V07 FAIL/expectation HOLD preserved, not rerun"
+}

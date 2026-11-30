@@ -1,0 +1,4607 @@
+{
+  "runs": {
+    "before": [
+      {
+        "id": "AD01",
+        "kind": "API",
+        "SQL": 59,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 19,
+        "output_chars": 942,
+        "request": {
+          "text": "안녕. 오늘은 그냥 대화하고 싶어.",
+          "conversation_id": "1ee9ff45-715b-483a-bee1-d0bd92d78dcd",
+          "request_id": "878018e8-60f2-43e6-b648-565bc9b55ea3"
+        }
+      },
+      {
+        "id": "AD01",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "AD01",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD01",
+        "kind": "judgment",
+        "mode": "simple",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [],
+        "model_input_json_chars": []
+      },
+      {
+        "id": "AD02",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "8cc1d3e3-d6cf-4a84-aa60-b958e79b3000",
+          "request_id": "347f3c7c-bf75-4d9c-a06f-dc5c712810d5"
+        }
+      },
+      {
+        "id": "AD02",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "8cc1d3e3-d6cf-4a84-aa60-b958e79b3000",
+          "request_id": "58eff8d6-5fd2-4c0f-b19f-7dd4415bc214"
+        }
+      },
+      {
+        "id": "AD02",
+        "kind": "API",
+        "SQL": 229,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 15,
+        "output_chars": 443,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어?",
+          "conversation_id": "8cc1d3e3-d6cf-4a84-aa60-b958e79b3000",
+          "request_id": "aaaa2512-eb9a-415b-911c-35f77c8f1ab7"
+        }
+      },
+      {
+        "id": "AD02",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "AD02",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD02",
+        "kind": "judgment",
+        "mode": "read",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [
+          {
+            "task": "object",
+            "tool": "context",
+            "source": "object"
+          }
+        ],
+        "model_input_json_chars": []
+      },
+      {
+        "id": "AD02",
+        "kind": "API",
+        "SQL": 835,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 28,
+        "output_chars": 694,
+        "request": {
+          "text": "노트북 사용 경험을 참고해 구매나 교체를 추천해줘.",
+          "conversation_id": "8cc1d3e3-d6cf-4a84-aa60-b958e79b3000",
+          "request_id": "fad51665-38d5-4fd3-9431-3198cb9debce"
+        }
+      },
+      {
+        "id": "AD02",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD02",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD02",
+        "kind": "judgment",
+        "mode": "single",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [],
+        "model_input_json_chars": [
+          1194
+        ]
+      },
+      {
+        "id": "AD03",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "ad9e2299-acef-4421-a039-a7dc7dd82111",
+          "request_id": "e34d28f7-c822-459f-9cc2-5f95c33c3649"
+        }
+      },
+      {
+        "id": "AD03",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "ad9e2299-acef-4421-a039-a7dc7dd82111",
+          "request_id": "4cf9d971-d300-4db1-8583-3c5b04bd91bb"
+        }
+      },
+      {
+        "id": "AD03",
+        "kind": "API",
+        "SQL": 1047,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 837,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "ad9e2299-acef-4421-a039-a7dc7dd82111",
+          "request_id": "aaf83373-f90a-4fe2-9e44-703dbf13011b"
+        }
+      },
+      {
+        "id": "AD03",
+        "kind": "adapter",
+        "input_chars": [
+          29850
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD03",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD03",
+        "kind": "judgment",
+        "mode": "integrated",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1918
+        ]
+      },
+      {
+        "id": "AD04",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "f4692f10-5d51-4947-a97a-66d98db5bcb2",
+          "request_id": "2aa2de9a-ac0d-4ca9-be4b-ca7966e85d9e"
+        }
+      },
+      {
+        "id": "AD04",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "f4692f10-5d51-4947-a97a-66d98db5bcb2",
+          "request_id": "ffc28fd8-31ae-4592-8a3e-7d1a2a66e1fe"
+        }
+      },
+      {
+        "id": "AD04",
+        "kind": "API",
+        "SQL": 59,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 979,
+        "request": {
+          "text": "안녕......................................................",
+          "conversation_id": "f4692f10-5d51-4947-a97a-66d98db5bcb2",
+          "request_id": "3462f6c9-d887-4cc7-aa5c-23a3d69472c9"
+        }
+      },
+      {
+        "id": "AD04",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "AD04",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD04",
+        "kind": "judgment",
+        "mode": "simple",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [],
+        "model_input_json_chars": []
+      },
+      {
+        "id": "AD04",
+        "kind": "API",
+        "SQL": 1047,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 837,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "f4692f10-5d51-4947-a97a-66d98db5bcb2",
+          "request_id": "991a0caf-3e83-40a4-9248-092d4a7dd3e4"
+        }
+      },
+      {
+        "id": "AD04",
+        "kind": "adapter",
+        "input_chars": [
+          29850
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD04",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD04",
+        "kind": "judgment",
+        "mode": "integrated",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1918
+        ]
+      },
+      {
+        "id": "AD06",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "4de28b44-828f-43ab-983c-7a170775b20b",
+          "request_id": "3e357704-bb44-4c4a-9b0e-2511bb72d5a5"
+        }
+      },
+      {
+        "id": "AD06",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "4de28b44-828f-43ab-983c-7a170775b20b",
+          "request_id": "17aaf54f-ed98-440c-ac40-4c17899926b8"
+        }
+      },
+      {
+        "id": "AD06",
+        "kind": "API",
+        "SQL": 835,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 28,
+        "output_chars": 694,
+        "request": {
+          "text": "노트북 사용 경험을 참고해 구매나 교체를 추천해줘.",
+          "conversation_id": "4de28b44-828f-43ab-983c-7a170775b20b",
+          "request_id": "3b0256b8-afea-4979-8e54-36adb5ecea1b"
+        }
+      },
+      {
+        "id": "AD06",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD06",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD06",
+        "kind": "judgment",
+        "mode": "single",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [],
+        "model_input_json_chars": [
+          1194
+        ]
+      },
+      {
+        "id": "AD06",
+        "kind": "API",
+        "SQL": 910,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 28,
+        "output_chars": 694,
+        "request": {
+          "text": "노트북 사용 경험을 참고해 구매나 교체를 추천해줘.",
+          "conversation_id": "4de28b44-828f-43ab-983c-7a170775b20b",
+          "request_id": "70379762-5786-4a4d-941a-4ea0a153b481"
+        }
+      },
+      {
+        "id": "AD06",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD06",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD06",
+        "kind": "judgment",
+        "mode": "single",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [],
+        "model_input_json_chars": [
+          1194
+        ]
+      },
+      {
+        "id": "AD08",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "97531bcc-fd4e-448c-96f2-a72b61689e7d",
+          "request_id": "06ff6608-423c-4681-b5ca-3812cae997c1"
+        }
+      },
+      {
+        "id": "AD08",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "97531bcc-fd4e-448c-96f2-a72b61689e7d",
+          "request_id": "1f14f116-8a59-434f-b71d-00984b218520"
+        }
+      },
+      {
+        "id": "AD08",
+        "kind": "API",
+        "SQL": 32,
+        "DML": 4,
+        "HTTP": 503,
+        "input_chars": 75,
+        "output_chars": 37,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "97531bcc-fd4e-448c-96f2-a72b61689e7d",
+          "request_id": "27c70453-1b09-4d84-85a9-c55b40438502"
+        }
+      },
+      {
+        "id": "AD08",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD09",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "b023fa3c-a234-450a-bf8f-b5df3d0c9517",
+          "request_id": "e6f9bdad-7ac9-49a0-94f3-ab88015bef15"
+        }
+      },
+      {
+        "id": "AD09",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "b023fa3c-a234-450a-bf8f-b5df3d0c9517",
+          "request_id": "a4fbe985-5eb8-4b37-9ece-7dea2755bfed"
+        }
+      },
+      {
+        "id": "AD09",
+        "kind": "API",
+        "SQL": 32,
+        "DML": 4,
+        "HTTP": 503,
+        "input_chars": 43,
+        "output_chars": 37,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 그 사물의 경험을 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "b023fa3c-a234-450a-bf8f-b5df3d0c9517",
+          "request_id": "e0e9f54f-9942-4109-96e5-bc746be6c2f0"
+        }
+      },
+      {
+        "id": "AD09",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD10",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "37d1bbea-2c94-4679-b73b-c48fe90df5e1",
+          "request_id": "784cb2d7-d16a-4bd4-a707-2f500979cad3"
+        }
+      },
+      {
+        "id": "AD10",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "37d1bbea-2c94-4679-b73b-c48fe90df5e1",
+          "request_id": "f0348162-81de-45ad-95ba-9388dec8315f"
+        }
+      },
+      {
+        "id": "AD10",
+        "kind": "API",
+        "SQL": 32,
+        "DML": 4,
+        "HTTP": 503,
+        "input_chars": 44,
+        "output_chars": 37,
+        "request": {
+          "text": "휴대기기 사용 경험은 어땠어? 그 사물의 경험을 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "37d1bbea-2c94-4679-b73b-c48fe90df5e1",
+          "request_id": "b8103673-d1f9-4c49-8eb0-aef3e1af40c4"
+        }
+      },
+      {
+        "id": "AD10",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD11",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "752df237-1116-4984-abe2-853dda87e243",
+          "request_id": "e2c10803-5054-4112-a7b8-9a84530370c0"
+        }
+      },
+      {
+        "id": "AD11",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "752df237-1116-4984-abe2-853dda87e243",
+          "request_id": "259c89d8-8e62-4fd6-94c1-ab95f5ec20e7"
+        }
+      },
+      {
+        "id": "AD11",
+        "kind": "API",
+        "SQL": 32,
+        "DML": 4,
+        "HTTP": 503,
+        "input_chars": 75,
+        "output_chars": 37,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "752df237-1116-4984-abe2-853dda87e243",
+          "request_id": "da0132c0-ca20-4e79-9eaa-e31796cf1a97"
+        }
+      },
+      {
+        "id": "AD11",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD12",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "59f008f0-3091-47de-a40b-1fa3a7cf8702",
+          "request_id": "27a02ca0-c410-46a4-a2ab-77bcd5385ea0"
+        }
+      },
+      {
+        "id": "AD12",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "59f008f0-3091-47de-a40b-1fa3a7cf8702",
+          "request_id": "5a21fb9f-16df-46b0-95d2-6adcf95331f8"
+        }
+      },
+      {
+        "id": "AD12",
+        "kind": "API",
+        "SQL": 32,
+        "DML": 4,
+        "HTTP": 503,
+        "input_chars": 75,
+        "output_chars": 37,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "59f008f0-3091-47de-a40b-1fa3a7cf8702",
+          "request_id": "412b6356-7948-488b-9644-7431c15b8fdc"
+        }
+      },
+      {
+        "id": "AD12",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD13",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "efe1a38a-e1df-4162-92bb-8c32f82a29cb",
+          "request_id": "1b4396ac-f8b8-4d30-ad05-0810d4fd685f"
+        }
+      },
+      {
+        "id": "AD13",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "efe1a38a-e1df-4162-92bb-8c32f82a29cb",
+          "request_id": "5e44edc3-eca8-4ead-ab90-7b00d9921a0f"
+        }
+      },
+      {
+        "id": "AD13",
+        "kind": "API",
+        "SQL": 32,
+        "DML": 4,
+        "HTTP": 503,
+        "input_chars": 75,
+        "output_chars": 37,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "efe1a38a-e1df-4162-92bb-8c32f82a29cb",
+          "request_id": "6927a5a2-975e-475a-beac-e6057212b862"
+        }
+      },
+      {
+        "id": "AD13",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD16",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "cb12f569-b4df-45d0-960f-0241fb870415",
+          "request_id": "7ec72296-fdfc-43a9-a048-dc587818a417"
+        }
+      },
+      {
+        "id": "AD16",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "cb12f569-b4df-45d0-960f-0241fb870415",
+          "request_id": "26f22eee-8ec4-4c0c-a68c-de3ca53e26e9"
+        }
+      },
+      {
+        "id": "AD16",
+        "kind": "API",
+        "SQL": 32,
+        "DML": 4,
+        "HTTP": 503,
+        "input_chars": 75,
+        "output_chars": 37,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "cb12f569-b4df-45d0-960f-0241fb870415",
+          "request_id": "5dc033e7-b36d-4a16-adf9-55ff2789ff8e"
+        }
+      },
+      {
+        "id": "AD16",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "ADEX",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "663cf303-cc70-4401-ac08-e1ff087180a8",
+          "request_id": "71911fc2-e9b3-420c-b58b-0a7a955c1bae"
+        }
+      },
+      {
+        "id": "ADEX",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "663cf303-cc70-4401-ac08-e1ff087180a8",
+          "request_id": "6c35a26e-011b-41fd-bb7e-d1331633bd48"
+        }
+      },
+      {
+        "id": "ADEX",
+        "kind": "API",
+        "SQL": 32,
+        "DML": 4,
+        "HTTP": 503,
+        "input_chars": 43,
+        "output_chars": 37,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 그 사물의 경험을 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "663cf303-cc70-4401-ac08-e1ff087180a8",
+          "request_id": "db551f62-4ec8-4c5a-a25c-153ae10aa00b"
+        }
+      },
+      {
+        "id": "ADEX",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      }
+    ],
+    "scope-budget": [
+      {
+        "id": "AD12C",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "94f0d1b6-f326-43ed-9c69-68b305cf1fae",
+          "request_id": "9ed7a783-5388-42a4-a4f0-da56a23869bc"
+        }
+      },
+      {
+        "id": "AD12C",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "94f0d1b6-f326-43ed-9c69-68b305cf1fae",
+          "request_id": "ca518699-b6fd-41a9-af3e-712df5ca6803"
+        }
+      },
+      {
+        "id": "AD12C",
+        "kind": "API",
+        "SQL": 1306,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 69,
+        "output_chars": 561,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 노트북은 계속 사용할지 별도로 추천해줘.",
+          "conversation_id": "94f0d1b6-f326-43ed-9c69-68b305cf1fae",
+          "request_id": "beb79425-972b-41ae-a497-42f6ae83bd91"
+        }
+      },
+      {
+        "id": "AD12C",
+        "kind": "adapter",
+        "input_chars": [
+          28129,
+          29616,
+          28117,
+          29604
+        ],
+        "schema_chars": [
+          7245,
+          7245,
+          7245,
+          7245
+        ],
+        "calls": 4
+      },
+      {
+        "id": "AD12C",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 2,
+          "object": 2
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD12C",
+        "kind": "judgment",
+        "mode": "budget_objects",
+        "calls": 4,
+        "additional_reservations": [
+          true,
+          true
+        ],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator",
+          "critic",
+          "arbitrator",
+          "state",
+          "critic",
+          "arbitrator",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1194,
+          1984,
+          1182,
+          1972
+        ]
+      },
+      {
+        "id": "ADCOMPAT",
+        "kind": "API",
+        "SQL": 20,
+        "DML": 1,
+        "HTTP": 200,
+        "input_chars": 33,
+        "output_chars": 479,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?",
+          "conversation_id": "dfe9da59-1667-474c-b244-671a3f75471b",
+          "request_id": "097854d6-9c6f-4e65-ae80-31a5250406e1"
+        }
+      },
+      {
+        "id": "ADCOMPAT",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "ADCOMPAT",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      }
+    ],
+    "dependency-before": [
+      {
+        "id": "ADREQ",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "200fe72b-7bc5-43f6-9317-4575e7ff2187",
+          "request_id": "859bba70-84ba-4176-93a5-3b03f5b64cd3"
+        }
+      },
+      {
+        "id": "ADREQ",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "200fe72b-7bc5-43f6-9317-4575e7ff2187",
+          "request_id": "871bbb5e-ed8e-497e-a1cd-f6b533fe6283"
+        }
+      },
+      {
+        "id": "ADREQ",
+        "kind": "API",
+        "SQL": 644,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 85,
+        "output_chars": 623,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "200fe72b-7bc5-43f6-9317-4575e7ff2187",
+          "request_id": "8995af5e-36df-4e00-8e9f-c977c8dead7e"
+        }
+      },
+      {
+        "id": "ADREQ",
+        "kind": "adapter",
+        "input_chars": [
+          29850
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "ADREQ",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "ADREQ",
+        "kind": "judgment",
+        "mode": "omit_required",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1918
+        ]
+      }
+    ],
+    "current-before": [
+      {
+        "id": "ADCUR",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "4f7923aa-7cb5-4eb4-af48-bdb5845a5b1f",
+          "request_id": "51c6374a-8b6a-4ff6-958c-643e9b0e3bbc"
+        }
+      },
+      {
+        "id": "ADCUR",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "4f7923aa-7cb5-4eb4-af48-bdb5845a5b1f",
+          "request_id": "466fcf69-00b4-4ef1-8450-a5807893ca06"
+        }
+      },
+      {
+        "id": "ADCUR",
+        "kind": "API",
+        "SQL": 79,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 31,
+        "output_chars": 418,
+        "request": {
+          "text": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "4f7923aa-7cb5-4eb4-af48-bdb5845a5b1f",
+          "request_id": "a302f38c-63b2-4984-9d7d-2e5d27968afa"
+        }
+      },
+      {
+        "id": "ADCUR",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "ADCUR",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "ADCUR",
+        "kind": "judgment",
+        "mode": "current",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [],
+        "model_input_json_chars": []
+      }
+    ],
+    "acceptance-final": [
+      {
+        "id": "AD01",
+        "kind": "API",
+        "SQL": 59,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 19,
+        "output_chars": 942,
+        "request": {
+          "text": "안녕. 오늘은 그냥 대화하고 싶어.",
+          "conversation_id": "777bdcd0-1896-4357-a0d9-4077b65babd5",
+          "request_id": "4e181edb-198f-43a9-a3ff-9889c23e32ce"
+        }
+      },
+      {
+        "id": "AD01",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "AD01",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD01",
+        "kind": "judgment",
+        "mode": "simple",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [],
+        "model_input_json_chars": []
+      },
+      {
+        "id": "AD02",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "2140980a-51ff-4ef0-b45e-d41c5b743ea8",
+          "request_id": "a6c183ce-51ce-4fe8-855d-1290c177ad30"
+        }
+      },
+      {
+        "id": "AD02",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "2140980a-51ff-4ef0-b45e-d41c5b743ea8",
+          "request_id": "98a0fe17-f094-440c-92eb-8310dd5081b5"
+        }
+      },
+      {
+        "id": "AD02",
+        "kind": "API",
+        "SQL": 229,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 15,
+        "output_chars": 443,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어?",
+          "conversation_id": "2140980a-51ff-4ef0-b45e-d41c5b743ea8",
+          "request_id": "7079a809-4b6f-4f19-9d1e-295a0044307e"
+        }
+      },
+      {
+        "id": "AD02",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "AD02",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD02",
+        "kind": "judgment",
+        "mode": "read",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [
+          {
+            "task": "object",
+            "tool": "context",
+            "source": "object"
+          }
+        ],
+        "model_input_json_chars": []
+      },
+      {
+        "id": "AD02",
+        "kind": "API",
+        "SQL": 835,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 28,
+        "output_chars": 694,
+        "request": {
+          "text": "노트북 사용 경험을 참고해 구매나 교체를 추천해줘.",
+          "conversation_id": "2140980a-51ff-4ef0-b45e-d41c5b743ea8",
+          "request_id": "73b2f1fd-7a04-4059-8371-4ff36105f54d"
+        }
+      },
+      {
+        "id": "AD02",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD02",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD02",
+        "kind": "judgment",
+        "mode": "single",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [],
+        "model_input_json_chars": [
+          1194
+        ]
+      },
+      {
+        "id": "AD03",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "0ca09fbc-bf87-4d70-af23-950d6e8b08e1",
+          "request_id": "850f1ef4-d7de-4b54-a4a0-d8bc59558fc4"
+        }
+      },
+      {
+        "id": "AD03",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "0ca09fbc-bf87-4d70-af23-950d6e8b08e1",
+          "request_id": "ab27f62c-9d9d-4538-9f36-f7ea65227877"
+        }
+      },
+      {
+        "id": "AD03",
+        "kind": "API",
+        "SQL": 1047,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 837,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "0ca09fbc-bf87-4d70-af23-950d6e8b08e1",
+          "request_id": "8c025052-e2e4-426c-858b-a9648376af26"
+        }
+      },
+      {
+        "id": "AD03",
+        "kind": "adapter",
+        "input_chars": [
+          29850
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD03",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD03",
+        "kind": "judgment",
+        "mode": "integrated",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1918
+        ]
+      },
+      {
+        "id": "AD04",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "2112865c-b13f-4080-92e3-1e32ad0cf0f7",
+          "request_id": "dadd00a7-bc05-48f3-9de0-b62e5eeb33d1"
+        }
+      },
+      {
+        "id": "AD04",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "2112865c-b13f-4080-92e3-1e32ad0cf0f7",
+          "request_id": "31438a20-c758-4c07-829e-22b3bf26332c"
+        }
+      },
+      {
+        "id": "AD04",
+        "kind": "API",
+        "SQL": 59,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 979,
+        "request": {
+          "text": "안녕......................................................",
+          "conversation_id": "2112865c-b13f-4080-92e3-1e32ad0cf0f7",
+          "request_id": "f9b6d3ca-710b-4bcb-ad23-d87a1139c8ba"
+        }
+      },
+      {
+        "id": "AD04",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "AD04",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD04",
+        "kind": "judgment",
+        "mode": "simple",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [],
+        "model_input_json_chars": []
+      },
+      {
+        "id": "AD04",
+        "kind": "API",
+        "SQL": 1047,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 837,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "2112865c-b13f-4080-92e3-1e32ad0cf0f7",
+          "request_id": "643f8d8c-9e13-45a5-adae-b462835fdfba"
+        }
+      },
+      {
+        "id": "AD04",
+        "kind": "adapter",
+        "input_chars": [
+          29850
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD04",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD04",
+        "kind": "judgment",
+        "mode": "integrated",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1918
+        ]
+      },
+      {
+        "id": "AD05",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "6614252e-864e-4c32-a531-a7f9785aa543",
+          "request_id": "e3c54d29-b064-4f3f-81fc-ce3fb62f2219"
+        }
+      },
+      {
+        "id": "AD05",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "6614252e-864e-4c32-a531-a7f9785aa543",
+          "request_id": "d6745c97-a97e-4aec-9f8a-982ba817dbd1"
+        }
+      },
+      {
+        "id": "AD05",
+        "kind": "API",
+        "SQL": 1047,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 837,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "6614252e-864e-4c32-a531-a7f9785aa543",
+          "request_id": "ffe36b6c-c1c6-483f-a441-47e8d280b631"
+        }
+      },
+      {
+        "id": "AD05",
+        "kind": "adapter",
+        "input_chars": [
+          29850
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD05",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD05",
+        "kind": "API",
+        "SQL": 394,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 26,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북을 수리했어. 지금 노트북은 정상 작동해.",
+          "conversation_id": "6614252e-864e-4c32-a531-a7f9785aa543",
+          "request_id": "7af5a99a-8beb-4430-95dc-b9dce54a2501"
+        }
+      },
+      {
+        "id": "AD05",
+        "kind": "API",
+        "SQL": 1047,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 858,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "6614252e-864e-4c32-a531-a7f9785aa543",
+          "request_id": "54308775-5129-4f67-914e-e734c2ad2b85"
+        }
+      },
+      {
+        "id": "AD05",
+        "kind": "adapter",
+        "input_chars": [
+          30460
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD05",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD06",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "2eaeadc3-5c3e-41f7-bdab-eb3cccafd2ee",
+          "request_id": "ce3a8fdb-1613-45b0-8089-a40b251d50e0"
+        }
+      },
+      {
+        "id": "AD06",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "2eaeadc3-5c3e-41f7-bdab-eb3cccafd2ee",
+          "request_id": "1fe989fd-3f5d-43d0-94f2-66ab2b270d40"
+        }
+      },
+      {
+        "id": "AD06",
+        "kind": "API",
+        "SQL": 835,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 28,
+        "output_chars": 694,
+        "request": {
+          "text": "노트북 사용 경험을 참고해 구매나 교체를 추천해줘.",
+          "conversation_id": "2eaeadc3-5c3e-41f7-bdab-eb3cccafd2ee",
+          "request_id": "d4e6e626-b116-4996-a0dc-adfcbaa3a102"
+        }
+      },
+      {
+        "id": "AD06",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD06",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD06",
+        "kind": "judgment",
+        "mode": "single",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [],
+        "model_input_json_chars": [
+          1194
+        ]
+      },
+      {
+        "id": "AD06",
+        "kind": "API",
+        "SQL": 910,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 28,
+        "output_chars": 694,
+        "request": {
+          "text": "노트북 사용 경험을 참고해 구매나 교체를 추천해줘.",
+          "conversation_id": "2eaeadc3-5c3e-41f7-bdab-eb3cccafd2ee",
+          "request_id": "a0cebeb9-2ccc-4d9a-8cd3-803a9abc6c81"
+        }
+      },
+      {
+        "id": "AD06",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD06",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD06",
+        "kind": "judgment",
+        "mode": "single",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [],
+        "model_input_json_chars": [
+          1194
+        ]
+      },
+      {
+        "id": "AD07",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "c087150b-76ad-4b88-9d7c-e24badec5a32",
+          "request_id": "f110cb7b-feca-49e6-907b-9f9719218e2e"
+        }
+      },
+      {
+        "id": "AD07",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "c087150b-76ad-4b88-9d7c-e24badec5a32",
+          "request_id": "0833980f-d73b-4e22-b6a9-c84557feb8d3"
+        }
+      },
+      {
+        "id": "AD07",
+        "kind": "API",
+        "SQL": 1047,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 837,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "c087150b-76ad-4b88-9d7c-e24badec5a32",
+          "request_id": "4cd6bf10-fef5-4707-aaef-205423008ca1"
+        }
+      },
+      {
+        "id": "AD07",
+        "kind": "adapter",
+        "input_chars": [
+          29850
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD07",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD08",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "308fafc2-f395-414d-a8bf-f3d504c1b4be",
+          "request_id": "18ee1b92-a2a8-4274-aece-9f941d4eaa52"
+        }
+      },
+      {
+        "id": "AD08",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "308fafc2-f395-414d-a8bf-f3d504c1b4be",
+          "request_id": "f0830fff-f80a-428e-87e4-a1af64c46244"
+        }
+      },
+      {
+        "id": "AD08",
+        "kind": "API",
+        "SQL": 902,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 75,
+        "output_chars": 882,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "308fafc2-f395-414d-a8bf-f3d504c1b4be",
+          "request_id": "6a2734b4-4a31-48ae-a3e0-0a372a630c4d"
+        }
+      },
+      {
+        "id": "AD08",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD08",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD08",
+        "kind": "judgment",
+        "mode": "dual",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1194
+        ]
+      },
+      {
+        "id": "AD09",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "662472e9-3b74-4d93-9b0d-03f8a93c339b",
+          "request_id": "cc9c8d66-07b9-4e9e-b0da-b1ab44d5ffe0"
+        }
+      },
+      {
+        "id": "AD09",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "662472e9-3b74-4d93-9b0d-03f8a93c339b",
+          "request_id": "c2b71581-571e-41f6-a9e9-2c22770dff11"
+        }
+      },
+      {
+        "id": "AD09",
+        "kind": "API",
+        "SQL": 1087,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 43,
+        "output_chars": 786,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 그 사물의 경험을 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "662472e9-3b74-4d93-9b0d-03f8a93c339b",
+          "request_id": "825298de-0e47-4f15-bde7-6145790fc249"
+        }
+      },
+      {
+        "id": "AD09",
+        "kind": "adapter",
+        "input_chars": [
+          28161
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD09",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD09",
+        "kind": "judgment",
+        "mode": "follow",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "object",
+            "tool": "context",
+            "source": "object"
+          }
+        ],
+        "model_input_json_chars": [
+          1226
+        ]
+      },
+      {
+        "id": "AD10",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "7e621804-d798-4db2-b462-ee9cd9cc04d8",
+          "request_id": "6dc6c6f0-ee07-4690-87cf-0f136dadf179"
+        }
+      },
+      {
+        "id": "AD10",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "7e621804-d798-4db2-b462-ee9cd9cc04d8",
+          "request_id": "0f5630c9-805a-4952-a484-ef6945006a67"
+        }
+      },
+      {
+        "id": "AD10",
+        "kind": "API",
+        "SQL": 62,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 44,
+        "output_chars": 534,
+        "request": {
+          "text": "휴대기기 사용 경험은 어땠어? 그 사물의 경험을 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "7e621804-d798-4db2-b462-ee9cd9cc04d8",
+          "request_id": "0a6a1a4a-8216-47ae-a926-20d5b56bac09"
+        }
+      },
+      {
+        "id": "AD10",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "AD10",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD10",
+        "kind": "judgment",
+        "mode": "missing",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [
+          {
+            "task": "object",
+            "tool": "context",
+            "source": "object"
+          }
+        ],
+        "model_input_json_chars": []
+      },
+      {
+        "id": "AD11",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "2b735e5c-f663-46c1-a884-0df1da99e985",
+          "request_id": "abee41e3-822f-474d-a28e-d25d57e34ba7"
+        }
+      },
+      {
+        "id": "AD11",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "2b735e5c-f663-46c1-a884-0df1da99e985",
+          "request_id": "08d54d2b-975f-4a1e-bef7-b1e46070d865"
+        }
+      },
+      {
+        "id": "AD11",
+        "kind": "API",
+        "SQL": 877,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 75,
+        "output_chars": 827,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "2b735e5c-f663-46c1-a884-0df1da99e985",
+          "request_id": "354a92ab-739f-4e96-9814-77abdeb26327"
+        }
+      },
+      {
+        "id": "AD11",
+        "kind": "adapter",
+        "input_chars": [
+          28129,
+          28289
+        ],
+        "schema_chars": [
+          7245,
+          6820
+        ],
+        "calls": 2
+      },
+      {
+        "id": "AD11",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 2,
+          "object": 2,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD11",
+        "kind": "judgment",
+        "mode": "first_failure",
+        "calls": 2,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1194,
+          1086
+        ]
+      },
+      {
+        "id": "AD12",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "d3f3b2c6-893d-40cc-9e39-775ac88ee245",
+          "request_id": "cf26773f-fb33-436c-9bcf-d29c5c2c5526"
+        }
+      },
+      {
+        "id": "AD12",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "d3f3b2c6-893d-40cc-9e39-775ac88ee245",
+          "request_id": "09784365-b664-465d-8430-59129ab5ef9e"
+        }
+      },
+      {
+        "id": "AD12",
+        "kind": "API",
+        "SQL": 1183,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 75,
+        "output_chars": 829,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "d3f3b2c6-893d-40cc-9e39-775ac88ee245",
+          "request_id": "cdd6a05b-9716-46ee-996b-ff7254fa4e94"
+        }
+      },
+      {
+        "id": "AD12",
+        "kind": "adapter",
+        "input_chars": [
+          28129,
+          29616,
+          28289
+        ],
+        "schema_chars": [
+          7245,
+          7245,
+          6820
+        ],
+        "calls": 3
+      },
+      {
+        "id": "AD12",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 2,
+          "object": 2,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD12",
+        "kind": "judgment",
+        "mode": "budget",
+        "calls": 3,
+        "additional_reservations": [
+          true
+        ],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator",
+          "critic",
+          "arbitrator",
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1194,
+          1984,
+          1086
+        ]
+      },
+      {
+        "id": "AD13",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "89f147da-7738-481c-9364-c1d48d319ab0",
+          "request_id": "7eca2795-781e-4ae3-9b66-f2d9762c38d5"
+        }
+      },
+      {
+        "id": "AD13",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "89f147da-7738-481c-9364-c1d48d319ab0",
+          "request_id": "b413c835-d08f-4cd9-9ddd-8bba3d0ff8f9"
+        }
+      },
+      {
+        "id": "AD13",
+        "kind": "API",
+        "SQL": 286,
+        "DML": 4,
+        "HTTP": 403,
+        "input_chars": 75,
+        "output_chars": 35,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "89f147da-7738-481c-9364-c1d48d319ab0",
+          "request_id": "b4782a3a-032b-47e6-968b-cb619c03c416"
+        }
+      },
+      {
+        "id": "AD13",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD13",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD13",
+        "kind": "judgment",
+        "mode": "invalidate",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1194
+        ]
+      },
+      {
+        "id": "AD15",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "2a40defd-12cb-4c98-b763-4e87e6caa128",
+          "request_id": "203404f4-42ae-4a32-b924-20bca9e647d7"
+        }
+      },
+      {
+        "id": "AD15",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "2a40defd-12cb-4c98-b763-4e87e6caa128",
+          "request_id": "27ff4d19-37de-486a-b44d-a56e8385b936"
+        }
+      },
+      {
+        "id": "AD15",
+        "kind": "API",
+        "SQL": 715,
+        "DML": 12,
+        "HTTP": 403,
+        "input_chars": 46,
+        "output_chars": 35,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘.",
+          "conversation_id": "2a40defd-12cb-4c98-b763-4e87e6caa128",
+          "request_id": "1d4b6917-fe71-4740-b9ad-17da3c04079f"
+        }
+      },
+      {
+        "id": "AD15",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD15",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD15",
+        "kind": "API",
+        "SQL": 181,
+        "DML": 1,
+        "HTTP": 200,
+        "input_chars": 46,
+        "output_chars": 781,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘.",
+          "conversation_id": "2a40defd-12cb-4c98-b763-4e87e6caa128",
+          "request_id": "1d4b6917-fe71-4740-b9ad-17da3c04079f"
+        }
+      },
+      {
+        "id": "AD15",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "AD15",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD16",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "bc1d728a-4131-465c-a10b-4be5119e62e0",
+          "request_id": "c79863f2-ebf7-403f-845f-d83715647cc2"
+        }
+      },
+      {
+        "id": "AD16",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "bc1d728a-4131-465c-a10b-4be5119e62e0",
+          "request_id": "3c4f57e1-0b55-48cd-9f36-6b95d042da4c"
+        }
+      },
+      {
+        "id": "AD16",
+        "kind": "API",
+        "SQL": 902,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 75,
+        "output_chars": 882,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "bc1d728a-4131-465c-a10b-4be5119e62e0",
+          "request_id": "e53572f2-2760-4de9-8fec-d0b31b7c998e"
+        }
+      },
+      {
+        "id": "AD16",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "AD16",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD16",
+        "kind": "judgment",
+        "mode": "dual",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1194
+        ]
+      },
+      {
+        "id": "AD16",
+        "kind": "API",
+        "SQL": 62,
+        "DML": 1,
+        "HTTP": 409,
+        "input_chars": 75,
+        "output_chars": 44,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "bc1d728a-4131-465c-a10b-4be5119e62e0",
+          "request_id": "e53572f2-2760-4de9-8fec-d0b31b7c998e"
+        }
+      },
+      {
+        "id": "AD16",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "AD16",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD16",
+        "kind": "judgment",
+        "mode": "dual",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [],
+        "model_input_json_chars": []
+      },
+      {
+        "id": "ADEX",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "6ac45cc9-ef22-4b44-98c4-b60c7c3072dd",
+          "request_id": "6087e3ec-cc73-427a-ae21-4e4c30db685e"
+        }
+      },
+      {
+        "id": "ADEX",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "6ac45cc9-ef22-4b44-98c4-b60c7c3072dd",
+          "request_id": "28a41dbf-1fc7-4440-8c8a-b056a816ea54"
+        }
+      },
+      {
+        "id": "ADEX",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 43,
+        "output_chars": 512,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 그 사물의 경험을 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "6ac45cc9-ef22-4b44-98c4-b60c7c3072dd",
+          "request_id": "b736b241-f867-42b9-bcf8-3ea114d421b2"
+        }
+      },
+      {
+        "id": "ADEX",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "ADEX",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "ADEX",
+        "kind": "judgment",
+        "mode": "failed_read",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [
+          {
+            "task": "object",
+            "tool": "context",
+            "source": "object"
+          }
+        ],
+        "model_input_json_chars": []
+      },
+      {
+        "id": "AD12B",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "7b62c5bb-61d6-4661-a5f9-c2e26fd1e2ab",
+          "request_id": "839876fb-e852-4f24-8377-3bab6f7eeeeb"
+        }
+      },
+      {
+        "id": "AD12B",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "7b62c5bb-61d6-4661-a5f9-c2e26fd1e2ab",
+          "request_id": "9627725d-2ff7-4c40-a0a5-d8593942f0bc"
+        }
+      },
+      {
+        "id": "AD12B",
+        "kind": "API",
+        "SQL": 724,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 78,
+        "output_chars": 570,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "7b62c5bb-61d6-4661-a5f9-c2e26fd1e2ab",
+          "request_id": "3ff0da05-b9b1-4738-bf9a-9a0650e2b7d9"
+        }
+      },
+      {
+        "id": "AD12B",
+        "kind": "adapter",
+        "input_chars": [
+          28129,
+          29616
+        ],
+        "schema_chars": [
+          7245,
+          7245
+        ],
+        "calls": 2
+      },
+      {
+        "id": "AD12B",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD12B",
+        "kind": "judgment",
+        "mode": "budget_bounded",
+        "calls": 2,
+        "additional_reservations": [
+          true
+        ],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1194,
+          1984
+        ]
+      },
+      {
+        "id": "AD12C",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "311fbcb5-1d40-4fae-8c4a-77805076cc73",
+          "request_id": "823f8962-a480-47f0-bd19-cc088330cf28"
+        }
+      },
+      {
+        "id": "AD12C",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "311fbcb5-1d40-4fae-8c4a-77805076cc73",
+          "request_id": "10265ca1-d588-46d5-b01c-a735fc4ad66b"
+        }
+      },
+      {
+        "id": "AD12C",
+        "kind": "API",
+        "SQL": 1045,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 69,
+        "output_chars": 561,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 노트북은 계속 사용할지 별도로 추천해줘.",
+          "conversation_id": "311fbcb5-1d40-4fae-8c4a-77805076cc73",
+          "request_id": "ea2493d7-ffbd-4e05-8dda-7eb0a2ddc3f6"
+        }
+      },
+      {
+        "id": "AD12C",
+        "kind": "adapter",
+        "input_chars": [
+          28129,
+          29616,
+          28117
+        ],
+        "schema_chars": [
+          7245,
+          7245,
+          7245
+        ],
+        "calls": 3
+      },
+      {
+        "id": "AD12C",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 2,
+          "object": 2
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "AD12C",
+        "kind": "judgment",
+        "mode": "budget_objects",
+        "calls": 3,
+        "additional_reservations": [
+          true,
+          false
+        ],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator",
+          "critic",
+          "arbitrator",
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1194,
+          1984,
+          1182
+        ]
+      },
+      {
+        "id": "ADCOMPAT",
+        "kind": "API",
+        "SQL": 20,
+        "DML": 1,
+        "HTTP": 200,
+        "input_chars": 33,
+        "output_chars": 479,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?",
+          "conversation_id": "dfe9da59-1667-474c-b244-671a3f75471b",
+          "request_id": "097854d6-9c6f-4e65-ae80-31a5250406e1"
+        }
+      },
+      {
+        "id": "ADCOMPAT",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "ADCOMPAT",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "ADR2",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "d65299ac-60b0-4d15-a20d-5983ad0ad939",
+          "request_id": "1fc5b3d6-c1dc-44a2-ad8b-a7a8d06e47f8"
+        }
+      },
+      {
+        "id": "ADR2",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "d65299ac-60b0-4d15-a20d-5983ad0ad939",
+          "request_id": "045447e3-b938-40e4-88dd-22d7d5453943"
+        }
+      },
+      {
+        "id": "ADR2",
+        "kind": "API",
+        "SQL": 715,
+        "DML": 12,
+        "HTTP": 403,
+        "input_chars": 75,
+        "output_chars": 35,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "d65299ac-60b0-4d15-a20d-5983ad0ad939",
+          "request_id": "311bac0b-77ea-477d-9d9f-0270d554b125"
+        }
+      },
+      {
+        "id": "ADR2",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "ADR2",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "ADR2",
+        "kind": "judgment",
+        "mode": "dual",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1194
+        ]
+      },
+      {
+        "id": "ADR2",
+        "kind": "API",
+        "SQL": 181,
+        "DML": 1,
+        "HTTP": 200,
+        "input_chars": 75,
+        "output_chars": 882,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "d65299ac-60b0-4d15-a20d-5983ad0ad939",
+          "request_id": "311bac0b-77ea-477d-9d9f-0270d554b125"
+        }
+      },
+      {
+        "id": "ADR2",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "ADR2",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "ADR2",
+        "kind": "judgment",
+        "mode": "dual",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [],
+        "model_input_json_chars": []
+      },
+      {
+        "id": "ADLOSS",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "ea9ebafc-0437-4c8e-975c-a8e92d98a7e1",
+          "request_id": "dc09dd0d-1fdd-4111-805d-50a11c95bbe1"
+        }
+      },
+      {
+        "id": "ADLOSS",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "ea9ebafc-0437-4c8e-975c-a8e92d98a7e1",
+          "request_id": "65a9cd57-718a-4122-9cbd-6921188ed8d9"
+        }
+      },
+      {
+        "id": "ADLOSS",
+        "kind": "API",
+        "SQL": 862,
+        "DML": 14,
+        "HTTP": 403,
+        "input_chars": 75,
+        "output_chars": 35,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "ea9ebafc-0437-4c8e-975c-a8e92d98a7e1",
+          "request_id": "ab6b2f34-ac63-4ca1-959a-4b5300fd7188"
+        }
+      },
+      {
+        "id": "ADLOSS",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "ADLOSS",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "ADLOSS",
+        "kind": "judgment",
+        "mode": "dual",
+        "calls": 1,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1194
+        ]
+      },
+      {
+        "id": "ADLOSS",
+        "kind": "API",
+        "SQL": 181,
+        "DML": 1,
+        "HTTP": 200,
+        "input_chars": 75,
+        "output_chars": 882,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "ea9ebafc-0437-4c8e-975c-a8e92d98a7e1",
+          "request_id": "ab6b2f34-ac63-4ca1-959a-4b5300fd7188"
+        }
+      },
+      {
+        "id": "ADLOSS",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "ADLOSS",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "ADLOSS",
+        "kind": "judgment",
+        "mode": "dual",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [],
+        "model_input_json_chars": []
+      },
+      {
+        "id": "ADREQ",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "33df67fc-b953-4efe-a645-90db9fe4c98c",
+          "request_id": "37325e0f-9f81-4f57-8374-537bf2510874"
+        }
+      },
+      {
+        "id": "ADREQ",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "33df67fc-b953-4efe-a645-90db9fe4c98c",
+          "request_id": "760c425a-62ff-4f1a-b475-305c809c9946"
+        }
+      },
+      {
+        "id": "ADREQ",
+        "kind": "API",
+        "SQL": 1068,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 85,
+        "output_chars": 847,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘. 지금 10분 있어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "33df67fc-b953-4efe-a645-90db9fe4c98c",
+          "request_id": "ba1970d7-08f2-4968-ab4e-dfaca6f2406f"
+        }
+      },
+      {
+        "id": "ADREQ",
+        "kind": "adapter",
+        "input_chars": [
+          29850,
+          28289
+        ],
+        "schema_chars": [
+          7255,
+          6820
+        ],
+        "calls": 2
+      },
+      {
+        "id": "ADREQ",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 2,
+          "emotion": 2,
+          "body": 2,
+          "cognitive": 2,
+          "schedule": 2,
+          "relationship": 1,
+          "object": 2,
+          "goal": 2
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "ADREQ",
+        "kind": "judgment",
+        "mode": "omit_required",
+        "calls": 2,
+        "additional_reservations": [],
+        "roles": [
+          "state",
+          "critic",
+          "arbitrator",
+          "state",
+          "critic",
+          "arbitrator"
+        ],
+        "tools": [
+          {
+            "task": "goal",
+            "tool": "context",
+            "source": "goal"
+          }
+        ],
+        "model_input_json_chars": [
+          1918,
+          1086
+        ]
+      },
+      {
+        "id": "ADCUR",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "5791b82a-e7f4-4daa-839b-1e61f0eb2ad8",
+          "request_id": "85695ea0-63a0-4fb7-bf1d-a7c01a0787c8"
+        }
+      },
+      {
+        "id": "ADCUR",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "5791b82a-e7f4-4daa-839b-1e61f0eb2ad8",
+          "request_id": "6753673d-f13e-47b7-b15e-8b21ed107101"
+        }
+      },
+      {
+        "id": "ADCUR",
+        "kind": "API",
+        "SQL": 79,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 31,
+        "output_chars": 418,
+        "request": {
+          "text": "지금은 10분밖에 없어. 개발을 시작할지 쉴지 추천해줘.",
+          "conversation_id": "5791b82a-e7f4-4daa-839b-1e61f0eb2ad8",
+          "request_id": "321a072b-6600-494a-846d-b2eaa221c5a0"
+        }
+      },
+      {
+        "id": "ADCUR",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "ADCUR",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "ADCUR",
+        "kind": "judgment",
+        "mode": "current",
+        "calls": 0,
+        "additional_reservations": [],
+        "roles": [],
+        "tools": [],
+        "model_input_json_chars": []
+      }
+    ],
+    "normal-before": [
+      {
+        "id": "PRPAIRED",
+        "kind": "API",
+        "SQL": 1041,
+        "DML": 15,
+        "HTTP": 200,
+        "input_chars": 43,
+        "output_chars": 1309,
+        "request": {
+          "text": "개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "7feed029-ea17-46ad-844e-5ea4e4eb7010",
+          "request_id": "666e0588-0ab2-4f70-b7dd-a0b6260820d1"
+        }
+      },
+      {
+        "id": "PRPAIRED",
+        "kind": "adapter",
+        "input_chars": [
+          29860
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "PRPAIRED",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      }
+    ],
+    "normal-after": [
+      {
+        "id": "PRPAIRED",
+        "kind": "API",
+        "SQL": 1041,
+        "DML": 15,
+        "HTTP": 200,
+        "input_chars": 43,
+        "output_chars": 1309,
+        "request": {
+          "text": "개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "7feed029-ea17-46ad-844e-5ea4e4eb7010",
+          "request_id": "666e0588-0ab2-4f70-b7dd-a0b6260820d1"
+        }
+      },
+      {
+        "id": "PRPAIRED",
+        "kind": "adapter",
+        "input_chars": [
+          29860
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "PRPAIRED",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "PR03",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "85e74194-fa7a-4f8d-832e-76d7603f6812",
+          "request_id": "064e982d-3c51-45aa-97c7-2db6c09f799b"
+        }
+      },
+      {
+        "id": "PR03",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "85e74194-fa7a-4f8d-832e-76d7603f6812",
+          "request_id": "28671b8d-a40e-40af-b48b-b6fa6ff7bb36"
+        }
+      },
+      {
+        "id": "PR03",
+        "kind": "API",
+        "SQL": 1427,
+        "DML": 15,
+        "HTTP": 200,
+        "input_chars": 43,
+        "output_chars": 1309,
+        "request": {
+          "text": "개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "85e74194-fa7a-4f8d-832e-76d7603f6812",
+          "request_id": "c2ffe4cb-ac61-41c3-a03c-3d81e2af1a92"
+        }
+      },
+      {
+        "id": "PR03",
+        "kind": "adapter",
+        "input_chars": [
+          30227,
+          31646
+        ],
+        "schema_chars": [
+          7267,
+          7267
+        ],
+        "calls": 2
+      },
+      {
+        "id": "PR03",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      }
+    ],
+    "synthesis-before": [
+      {
+        "id": "DSPAIRED",
+        "kind": "API",
+        "SQL": 1047,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 837,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "1e3bf093-aa37-4196-b04d-c263d94f71b0",
+          "request_id": "01945105-c5b1-4536-bb1c-9a261c6ed86e"
+        }
+      },
+      {
+        "id": "DSPAIRED",
+        "kind": "adapter",
+        "input_chars": [
+          29850
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "DSPAIRED",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      }
+    ],
+    "synthesis-impact": [
+      {
+        "id": "DS04",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "fa5e2e58-58e9-4823-9e3f-3c0d158b4feb",
+          "request_id": "c2439286-70d8-4c01-a2c8-1beb2dae4d76"
+        }
+      },
+      {
+        "id": "DS04",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "fa5e2e58-58e9-4823-9e3f-3c0d158b4feb",
+          "request_id": "b454973b-2a2a-482a-a241-046f7554f280"
+        }
+      },
+      {
+        "id": "DS04",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 33,
+        "output_chars": 502,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?",
+          "conversation_id": "fa5e2e58-58e9-4823-9e3f-3c0d158b4feb",
+          "request_id": "005e7773-36e1-4516-b1a7-ede682a3c13d"
+        }
+      },
+      {
+        "id": "DS04",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "DS04",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS07",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "51cd714a-567f-490d-8f29-045e77068b6d",
+          "request_id": "bcc293d2-cf13-4bb2-9dc0-54001ba9ebac"
+        }
+      },
+      {
+        "id": "DS07",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "51cd714a-567f-490d-8f29-045e77068b6d",
+          "request_id": "7eabe225-4810-4f8c-9901-5f6f7990d494"
+        }
+      },
+      {
+        "id": "DS07",
+        "kind": "API",
+        "SQL": 644,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 522,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "51cd714a-567f-490d-8f29-045e77068b6d",
+          "request_id": "01b96762-eb68-4e98-a593-cb6c47511fd7"
+        }
+      },
+      {
+        "id": "DS07",
+        "kind": "adapter",
+        "input_chars": [
+          29850
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "DS07",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS09",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "bfa75811-16cf-424a-b0d1-2f11fbae41f9",
+          "request_id": "ee30a9e8-7e3d-41b2-adb0-e4276cc62ca4"
+        }
+      },
+      {
+        "id": "DS09",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "bfa75811-16cf-424a-b0d1-2f11fbae41f9",
+          "request_id": "5253eace-4e67-4efe-809e-34c20b584025"
+        }
+      },
+      {
+        "id": "DS09",
+        "kind": "API",
+        "SQL": 466,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 36,
+        "output_chars": 541,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 그 사물의 사용 경험을 더 확인해줘.",
+          "conversation_id": "bfa75811-16cf-424a-b0d1-2f11fbae41f9",
+          "request_id": "526dea46-5079-4019-b6ef-c05dd7db65d7"
+        }
+      },
+      {
+        "id": "DS09",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "DS09",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS11",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "d350361c-5074-4503-9131-f68ad1ff6504",
+          "request_id": "e18b33fd-7a48-4e5f-b8ed-4195086ceb41"
+        }
+      },
+      {
+        "id": "DS11",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "d350361c-5074-4503-9131-f68ad1ff6504",
+          "request_id": "43801b48-56e7-460a-a1fd-dda7b4c8b7a1"
+        }
+      },
+      {
+        "id": "DS11",
+        "kind": "API",
+        "SQL": 1163,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 46,
+        "output_chars": 781,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘.",
+          "conversation_id": "d350361c-5074-4503-9131-f68ad1ff6504",
+          "request_id": "5cbaba19-0a04-40fd-847a-79430b76d201"
+        }
+      },
+      {
+        "id": "DS11",
+        "kind": "adapter",
+        "input_chars": [
+          28129,
+          29616
+        ],
+        "schema_chars": [
+          7245,
+          7245
+        ],
+        "calls": 2
+      },
+      {
+        "id": "DS11",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS13",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "38eeb441-2d41-43c7-bc95-cfd941a32c08",
+          "request_id": "e9cfcd10-5d68-4ae3-806c-406d7eaeb020"
+        }
+      },
+      {
+        "id": "DS13",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "38eeb441-2d41-43c7-bc95-cfd941a32c08",
+          "request_id": "34071c69-235d-40aa-8de5-31677568712c"
+        }
+      },
+      {
+        "id": "DS13",
+        "kind": "API",
+        "SQL": 274,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 33,
+        "output_chars": 530,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?",
+          "conversation_id": "38eeb441-2d41-43c7-bc95-cfd941a32c08",
+          "request_id": "ede77ff7-3b43-4fc9-9021-570dc67e9916"
+        }
+      },
+      {
+        "id": "DS13",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "DS13",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS13",
+        "kind": "API",
+        "SQL": 51,
+        "DML": 1,
+        "HTTP": 409,
+        "input_chars": 33,
+        "output_chars": 44,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?",
+          "conversation_id": "38eeb441-2d41-43c7-bc95-cfd941a32c08",
+          "request_id": "ede77ff7-3b43-4fc9-9021-570dc67e9916"
+        }
+      },
+      {
+        "id": "DS13",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "DS13",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS16",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "e3dec5e3-bd9c-4bd0-b68a-f7dbc8a15067",
+          "request_id": "9b05b735-372d-42bd-ac8a-c6e942595253"
+        }
+      },
+      {
+        "id": "DS16",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "e3dec5e3-bd9c-4bd0-b68a-f7dbc8a15067",
+          "request_id": "ead2f36a-f4f3-4d04-9f2d-4db13582f162"
+        }
+      },
+      {
+        "id": "DS16",
+        "kind": "routing",
+        "input_json_chars": 23458,
+        "schema_json_chars": 17840,
+        "format_json_chars": 18004
+      },
+      {
+        "id": "DS16",
+        "kind": "API",
+        "SQL": 274,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 33,
+        "output_chars": 530,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?",
+          "conversation_id": "e3dec5e3-bd9c-4bd0-b68a-f7dbc8a15067",
+          "request_id": "0b6b16bf-6924-4e11-be2f-d8b8542f98ac"
+        }
+      },
+      {
+        "id": "DS16",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "DS16",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS19",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "711a17e9-b1a3-4895-accd-0b4716fc6cb2",
+          "request_id": "aea0969c-3450-4e45-a704-2c846f805c93"
+        }
+      },
+      {
+        "id": "DS19",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "711a17e9-b1a3-4895-accd-0b4716fc6cb2",
+          "request_id": "fdc7c252-bbdf-4bc8-96bc-9ff04a3af248"
+        }
+      },
+      {
+        "id": "DS19",
+        "kind": "API",
+        "SQL": 295,
+        "DML": 10,
+        "HTTP": 200,
+        "input_chars": 26,
+        "output_chars": 499,
+        "request": {
+          "text": "지금 몸이 피곤해. 노트북 사용 경험은 어땠어?",
+          "conversation_id": "711a17e9-b1a3-4895-accd-0b4716fc6cb2",
+          "request_id": "61bc9f1e-1307-4cbd-bf3a-6826302a6445"
+        }
+      },
+      {
+        "id": "DS19",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "DS19",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS20",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "915ceaab-2262-4107-8aed-087ce327d28c",
+          "request_id": "75fc46df-dc35-48ed-9b89-6ed3c881c50b"
+        }
+      },
+      {
+        "id": "DS20",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "915ceaab-2262-4107-8aed-087ce327d28c",
+          "request_id": "1a194180-001d-4d43-9916-391e4188584a"
+        }
+      },
+      {
+        "id": "DS20",
+        "kind": "API",
+        "SQL": 257,
+        "DML": 7,
+        "HTTP": 200,
+        "input_chars": 26,
+        "output_chars": 505,
+        "request": {
+          "text": "지금 몸이 피곤해. 노트북 사용 경험은 어땠어?",
+          "conversation_id": "915ceaab-2262-4107-8aed-087ce327d28c",
+          "request_id": "c8c14557-2c6a-4721-a0f1-8f8a0124907e"
+        }
+      },
+      {
+        "id": "DS20",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "DS20",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS21",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "020ccb1c-3e65-4017-b9f3-92d74111d254",
+          "request_id": "3983f40e-2d5a-4e61-8dd4-2b47535a68c2"
+        }
+      },
+      {
+        "id": "DS21",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "020ccb1c-3e65-4017-b9f3-92d74111d254",
+          "request_id": "fb1f0ca9-c756-4edf-95c2-1f646def5a4d"
+        }
+      },
+      {
+        "id": "DS21",
+        "kind": "API",
+        "SQL": 274,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 33,
+        "output_chars": 530,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?",
+          "conversation_id": "020ccb1c-3e65-4017-b9f3-92d74111d254",
+          "request_id": "c427b365-4054-4899-9243-45f4c39b2fa7"
+        }
+      },
+      {
+        "id": "DS21",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "DS21",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS21",
+        "kind": "API",
+        "SQL": 8,
+        "DML": 1,
+        "HTTP": 409,
+        "input_chars": 33,
+        "output_chars": 44,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?",
+          "conversation_id": "020ccb1c-3e65-4017-b9f3-92d74111d254",
+          "request_id": "c427b365-4054-4899-9243-45f4c39b2fa7"
+        }
+      },
+      {
+        "id": "DS21",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "DS21",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS23",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "93a2fb80-599c-42dd-b8fc-20fa30e42410",
+          "request_id": "ecda6fb7-57f8-478f-b1a6-ef87937a2bae"
+        }
+      },
+      {
+        "id": "DS23",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "93a2fb80-599c-42dd-b8fc-20fa30e42410",
+          "request_id": "2e628ee5-d63b-4074-9cde-c9cc61759974"
+        }
+      },
+      {
+        "id": "DS23",
+        "kind": "API",
+        "SQL": 212,
+        "DML": 8,
+        "HTTP": 200,
+        "input_chars": 33,
+        "output_chars": 499,
+        "request": {
+          "text": "노트북 사용 경험은 어땠어? 내가 말한 개발 목표는 뭐였어?",
+          "conversation_id": "93a2fb80-599c-42dd-b8fc-20fa30e42410",
+          "request_id": "4bb65e7e-eb7c-4ab0-9140-43e8a25bd6f3"
+        }
+      },
+      {
+        "id": "DS23",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "DS23",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS25",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "d8eebee6-68e4-4974-9363-02e3f389cbf2",
+          "request_id": "6b7b099d-d1f6-4d34-948c-b2076c3b079e"
+        }
+      },
+      {
+        "id": "DS25",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "d8eebee6-68e4-4974-9363-02e3f389cbf2",
+          "request_id": "cd24782b-9b7e-4657-8e36-8248e1d3c5c8"
+        }
+      },
+      {
+        "id": "DS25",
+        "kind": "API",
+        "SQL": 715,
+        "DML": 12,
+        "HTTP": 403,
+        "input_chars": 46,
+        "output_chars": 35,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘.",
+          "conversation_id": "d8eebee6-68e4-4974-9363-02e3f389cbf2",
+          "request_id": "bf366536-01cc-4c62-a48c-f5821bd75682"
+        }
+      },
+      {
+        "id": "DS25",
+        "kind": "adapter",
+        "input_chars": [
+          28129
+        ],
+        "schema_chars": [
+          7245
+        ],
+        "calls": 1
+      },
+      {
+        "id": "DS25",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS25",
+        "kind": "API",
+        "SQL": 181,
+        "DML": 1,
+        "HTTP": 200,
+        "input_chars": 46,
+        "output_chars": 781,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 노트북 사용 경험을 참고해 구매나 교체를 추천해줘.",
+          "conversation_id": "d8eebee6-68e4-4974-9363-02e3f389cbf2",
+          "request_id": "bf366536-01cc-4c62-a48c-f5821bd75682"
+        }
+      },
+      {
+        "id": "DS25",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "DS25",
+        "kind": "bridge",
+        "provider_calls": {},
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DS26",
+        "kind": "API",
+        "SQL": 384,
+        "DML": 12,
+        "HTTP": 200,
+        "input_chars": 17,
+        "output_chars": 481,
+        "request": {
+          "text": "노트북은 발열 때문에 불편했어.",
+          "conversation_id": "cd1429e5-41a4-441e-972d-0c73a8cf2841",
+          "request_id": "c20c0078-4b83-464a-b820-d30872750662"
+        }
+      },
+      {
+        "id": "DS26",
+        "kind": "API",
+        "SQL": 61,
+        "DML": 6,
+        "HTTP": 200,
+        "input_chars": 23,
+        "output_chars": 932,
+        "request": {
+          "text": "개발 역량을 높이는 것이 내 장기 목표야.",
+          "conversation_id": "cd1429e5-41a4-441e-972d-0c73a8cf2841",
+          "request_id": "c04c82f3-219e-443e-ba41-1365c4a0bdb0"
+        }
+      },
+      {
+        "id": "DS26",
+        "kind": "API",
+        "SQL": 1039,
+        "DML": 18,
+        "HTTP": 200,
+        "input_chars": 49,
+        "output_chars": 795,
+        "request": {
+          "text": "지금 몸이 피곤해. 피곤한 몸 상태와 노트북 사용 경험을 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "cd1429e5-41a4-441e-972d-0c73a8cf2841",
+          "request_id": "73d4163d-1297-4217-8478-7d7e141b095c"
+        }
+      },
+      {
+        "id": "DS26",
+        "kind": "adapter",
+        "input_chars": [
+          28931
+        ],
+        "schema_chars": [
+          7260
+        ],
+        "calls": 1
+      },
+      {
+        "id": "DS26",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      },
+      {
+        "id": "DSPAIRED",
+        "kind": "API",
+        "SQL": 1047,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 56,
+        "output_chars": 837,
+        "request": {
+          "text": "내가 말한 개발 목표는 뭐였어? 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.",
+          "conversation_id": "1e3bf093-aa37-4196-b04d-c263d94f71b0",
+          "request_id": "01945105-c5b1-4536-bb1c-9a261c6ed86e"
+        }
+      },
+      {
+        "id": "DSPAIRED",
+        "kind": "adapter",
+        "input_chars": [
+          29850
+        ],
+        "schema_chars": [
+          7255
+        ],
+        "calls": 1
+      },
+      {
+        "id": "DSPAIRED",
+        "kind": "bridge",
+        "provider_calls": {
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "schedule": 1,
+          "relationship": 1,
+          "object": 1,
+          "goal": 1
+        },
+        "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+      }
+    ],
+    "v1-impact": [
+      {
+        "id": "TP02",
+        "kind": "API",
+        "SQL": 668,
+        "DML": 18,
+        "HTTP": 200,
+        "input_chars": 35,
+        "output_chars": 1188,
+        "request": {
+          "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+          "conversation_id": "012c83d2-e5ab-40ce-9df9-5ac5dd131f95",
+          "request_id": "ee597f73-7ff0-4a9c-bc65-33ec8706e307"
+        }
+      },
+      {
+        "id": "TP02",
+        "kind": "adapter",
+        "input_chars": [
+          28628
+        ],
+        "schema_chars": [
+          6839
+        ],
+        "calls": 1
+      },
+      {
+        "id": "TP02",
+        "kind": "bridge",
+        "task_plan": {
+          "tasks": {
+            "body": "completed",
+            "body_read": "completed",
+            "schedule": "completed",
+            "judge": "completed"
+          },
+          "order": [
+            "body",
+            "body_read",
+            "schedule",
+            "judge"
+          ],
+          "error": null,
+          "completed_action_orders": [
+            1
+          ],
+          "attempted_action_orders": [
+            1
+          ],
+          "fingerprint": "05a26519bc37252f9a8332386605c9e753f884fa792cc997b0e3a3e0c75bc2d3",
+          "tool_calls": []
+        },
+        "provider_calls": {
+          "body": 1,
+          "schedule": 1,
+          "memory": 1,
+          "emotion": 1,
+          "cognitive": 1,
+          "object": 1,
+          "goal": 1
+        }
+      },
+      {
+        "id": "TP02",
+        "kind": "API",
+        "SQL": 48,
+        "DML": 1,
+        "HTTP": 200,
+        "input_chars": 35,
+        "output_chars": 1188,
+        "request": {
+          "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+          "conversation_id": "012c83d2-e5ab-40ce-9df9-5ac5dd131f95",
+          "request_id": "ee597f73-7ff0-4a9c-bc65-33ec8706e307"
+        }
+      },
+      {
+        "id": "TP02",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "TP02",
+        "kind": "bridge",
+        "task_plan": null,
+        "provider_calls": {}
+      },
+      {
+        "id": "TP04",
+        "kind": "API",
+        "SQL": 90,
+        "DML": 7,
+        "HTTP": 200,
+        "input_chars": 35,
+        "output_chars": 981,
+        "request": {
+          "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+          "conversation_id": "5e7016b0-a1f2-4047-89e2-4b1eef18dc53",
+          "request_id": "6c0f0cb3-0bee-448f-8d83-1fdc03c58b08"
+        }
+      },
+      {
+        "id": "TP04",
+        "kind": "adapter",
+        "input_chars": [],
+        "schema_chars": [],
+        "calls": 0
+      },
+      {
+        "id": "TP04",
+        "kind": "bridge",
+        "task_plan": {
+          "tasks": {
+            "body": "failed",
+            "body_read": "pending",
+            "schedule": "pending",
+            "judge": "held"
+          },
+          "order": [
+            "body",
+            "body_read",
+            "schedule",
+            "judge"
+          ],
+          "error": null,
+          "completed_action_orders": [],
+          "attempted_action_orders": [
+            1
+          ],
+          "fingerprint": "a140c73b150779c7fcd418cada3fcd3ce3cec6daa919bde11db2651408b89128",
+          "tool_calls": []
+        },
+        "provider_calls": {}
+      },
+      {
+        "id": "TP08",
+        "kind": "API",
+        "SQL": 472,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 35,
+        "output_chars": 1188,
+        "request": {
+          "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+          "conversation_id": "a0ae5a5e-7a70-43d6-901c-5a9ceeb61036",
+          "request_id": "8d74af82-c0ac-432c-804d-c51ccd4d1c1a"
+        }
+      },
+      {
+        "id": "TP08",
+        "kind": "adapter",
+        "input_chars": [
+          27846
+        ],
+        "schema_chars": [
+          6824
+        ],
+        "calls": 1
+      },
+      {
+        "id": "TP08",
+        "kind": "bridge",
+        "task_plan": {
+          "tasks": {
+            "schedule": "completed",
+            "judge": "completed",
+            "unrelated": "failed"
+          },
+          "order": [
+            "schedule",
+            "judge",
+            "unrelated"
+          ],
+          "error": null,
+          "completed_action_orders": [],
+          "attempted_action_orders": [],
+          "fingerprint": "82cb7427b2622f7d3cc6bad64fa381eb4549ada4d2c7d53f287f5eb84a114450",
+          "tool_calls": []
+        },
+        "provider_calls": {
+          "schedule": 1,
+          "body": 1,
+          "memory": 1,
+          "emotion": 1,
+          "cognitive": 1,
+          "object": 1,
+          "goal": 1
+        }
+      },
+      {
+        "id": "TP13",
+        "kind": "API",
+        "SQL": 603,
+        "DML": 14,
+        "HTTP": 200,
+        "input_chars": 35,
+        "output_chars": 1188,
+        "request": {
+          "text": "지금 몸이 피곤해. 일정을 확인한 다음 공부할지 쉴지 추천해줘.",
+          "conversation_id": "45bd96d6-d386-43e4-9c9e-f1a46d894a66",
+          "request_id": "dd4f4ad1-46f0-4b9e-b32d-c4b90390ac9c"
+        }
+      },
+      {
+        "id": "TP13",
+        "kind": "adapter",
+        "input_chars": [
+          28651
+        ],
+        "schema_chars": [
+          6839
+        ],
+        "calls": 1
+      },
+      {
+        "id": "TP13",
+        "kind": "bridge",
+        "task_plan": {
+          "tasks": {
+            "schedule": "completed",
+            "judge": "completed"
+          },
+          "order": [
+            "schedule",
+            "judge"
+          ],
+          "error": null,
+          "completed_action_orders": [],
+          "attempted_action_orders": [],
+          "fingerprint": "bb912bb76cd0a700f072d7faf718621f428ea484c8d59447cdf52a265abdd970",
+          "tool_calls": []
+        },
+        "provider_calls": {
+          "schedule": 1,
+          "memory": 1,
+          "emotion": 1,
+          "body": 1,
+          "cognitive": 1,
+          "object": 1,
+          "goal": 1
+        }
+      }
+    ]
+  },
+  "routing_comparison": {
+    "before": [
+      {
+        "input_json_chars": 23168,
+        "schema_json_chars": 17840,
+        "source": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-answer-synthesis-20261129-1\\accepted\\EVIDENCE.json"
+      }
+    ],
+    "after": [
+      {
+        "id": "DS16",
+        "kind": "routing",
+        "input_json_chars": 23458,
+        "schema_json_chars": 17840,
+        "format_json_chars": 18004
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\profile-normal.sqlite",
+      "sha256": "281ae8170fdb2b5123511a1aefd50f079f8ed1853410b6d3da7a062a1abc3568"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\synthesis.sqlite",
+      "sha256": "23322fdeb4c1c4dae2bc057e9154af9b7d7964844996308e0386b0767eceede5"
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d3-adaptive-20261130-1\\legacy.sqlite",
+      "sha256": "1b5bcf9b95cd1fa43fc7ad8bd15b6ec35868474d6b0e3144c14a4f7a4762f3ca"
+    }
+  ],
+  "conclusions": {
+    "normal_SQL": "1041 -> 1041",
+    "synthesis_SQL": "1047 -> 1047",
+    "previous_synthesis": "1259 -> 1047 retained from accepted evidence; no new speedup claim",
+    "v1": "603 prior accepted evidence reused; no new paired v1 cost claim",
+    "global_repair": "AD12C: 4 -> 3 callbacks, [true,true] -> [true,false] extra reservations",
+    "limitations": "API SQL includes mandatory revalidation. Callback counts exclude controlled router/analyzer/reply/background calls; chars are not tokens. Different behavior is not a paired performance comparison. No latency claim."
+  }
+}
