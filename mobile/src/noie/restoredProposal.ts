@@ -1,5 +1,6 @@
 import { readProposalView } from "./proposalView";
 import type { ChatMessage, ChatSession } from "./types";
+import { PENDING_CHAT_NOTICE } from "./pendingChat";
 
 export type ProposalSource = { conversationId: string; messageId: string };
 export type ProposalDisplay = { state: "pending" | "restricted" | "unavailable" } | { state: "allowed"; reply: string; contentRole?: "proposal" | "response" };
@@ -36,6 +37,11 @@ export function restoredProposalKeys(sessions: ChatSession[]): Set<string> {
 export function projectRestoredSession(session: ChatSession | undefined, keys: Set<string>, views: RestoredViews, visit: object): ChatSession | undefined {
   if (!session) return session;
   return { ...session, messages: session.messages.map(message => {
+    if (message.role === "assistant" && (message.pendingChat || message.isLoading) &&
+        keys.has(unreferencedResponseKey(session.id, message) ?? "")) return {
+      ...message, text: PENDING_CHAT_NOTICE, reply: undefined, isLoading: false, error: PENDING_CHAT_NOTICE,
+      proposalDisplay: undefined, analysis: undefined, schedule: undefined, dailyTraceStatus: undefined,
+    };
     const legacyKey = legacyProposalKey(session.id, message);
     if (legacyKey && keys.has(legacyKey)) return { ...message, proposalDisplay: "legacy_unbound" };
     const unreferencedKey = unreferencedResponseKey(session.id, message);

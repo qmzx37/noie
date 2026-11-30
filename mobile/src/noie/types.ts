@@ -340,6 +340,7 @@ export type SaveNoieMemoryResult = {
 };
 
 export type ChatMessage = {
+  pendingChat?: import("./pendingChat").PendingChat;
   id: string;
   role: "user" | "assistant";
   text: string;
@@ -444,6 +445,7 @@ export type NoieProject = {
 };
 
 export type NoieProjectMessage = {
+  pendingChat?: import("./pendingChat").PendingChat;
   id: string;
   projectId: string;
   role: "user" | "assistant";

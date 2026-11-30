@@ -234,7 +234,7 @@ function harness({ configured = true, configOverrides = {}, initial = {}, storag
       throw new Error(`Unexpected dependency ${name}`);
     };
     vm.runInNewContext(output, {
-      module, exports: module.exports, require: localRequire, Date, Set, Promise, Number,
+      module, exports: module.exports, require: localRequire, Date, Set, Promise, Number, AbortController, setTimeout, clearTimeout,
       fetch: async (url, options) => {
         calls.push({ url, options });
         return url.endsWith("/auth/bootstrap") ? bootstrapImpl(url, options) : fetchImpl(url, options);

@@ -1,6 +1,6 @@
 import { API_BASE_URL } from "../constants/appConstants";
 import { randomUUID } from "expo-crypto";
-import { fetchChatWithAuth } from "../auth/chatAuthFetch";
+import { ChatConnectionError, fetchChatWithAuth, readChatJson } from "../auth/chatAuthFetch";
 import { scheduleCompletionError } from "./scheduleCompletionError";
 import type { ScheduleChatInput } from "./scheduleChat";
 import type {
@@ -26,10 +26,12 @@ export class ChatPermissionError extends Error {
 export async function requestChatReply(
   text: string,
   messages: NoieChatHistoryMessage[],
-  options?: { conversationId?: string; schedule?: ScheduleChatInput; placeDialogueRef?: string; objectDialogueRef?: string }
+  options?: { conversationId?: string; schedule?: ScheduleChatInput; placeDialogueRef?: string; objectDialogueRef?: string;
+    onPrepared?: (requestId: string) => Promise<void> }
 ) {
   // 한 번 만든 UUID는 이 HTTP 요청 본문에 고정되어 네트워크 재전송에도 재사용됩니다.
   const requestId = randomUUID();
+  if (options?.onPrepared) await options.onPrepared(requestId);
   // 공통 Bearer/401 처리를 사용하며 body는 한 번만 생성합니다.
   const response = await fetchChatWithAuth(
     `${API_BASE_URL}/chat`,
@@ -47,13 +49,31 @@ export async function requestChatReply(
   if (!response.ok) {
     if (response.status === 403) throw new ChatPermissionError();
     if (response.status === 503) {
-      const failure = scheduleCompletionError(response.status, await response.json().catch(() => null));
+      const value = await readChatJson(response).catch(error => {
+        if (error instanceof SyntaxError) return null;
+        throw error;
+      });
+      const failure = scheduleCompletionError(response.status, value);
       if (failure) throw failure;
     }
-    throw new Error(`API 응답 오류: ${response.status}`);
+    throw new ChatConnectionError(response.status >= 500 ? "service" : "conflict");
   }
 
-  return (await response.json()) as ChatApiResponse;
+  return (await readChatJson(response)) as ChatApiResponse;
+}
+
+export async function recoverChatReply(requestId: string): Promise<ChatApiResponse> {
+  if (!/^[0-9a-f-]{36}$/i.test(requestId)) throw new ChatConnectionError("conflict");
+  const response = await fetchChatWithAuth(`${API_BASE_URL}/chat/requests/${requestId}/recover`, "{}");
+  if (!response.ok) {
+    if (response.status === 403) throw new ChatPermissionError();
+    throw new ChatConnectionError(response.status >= 500 ? "service" : "conflict");
+  }
+  const data = await readChatJson(response) as ChatApiResponse;
+  if (data.request_id !== requestId || !data.conversation_id || !data.user_message_id || typeof data.reply !== "string") {
+    throw new ChatConnectionError("conflict");
+  }
+  return data;
 }
 
 export async function requestProjectChatReply({
@@ -65,6 +85,7 @@ export async function requestProjectChatReply({
   projectNextAction,
   projectStatus,
   latestCheckpoint,
+  onPrepared,
 }: {
   text: string;
   messages: NoieChatHistoryMessage[];
@@ -74,8 +95,10 @@ export async function requestProjectChatReply({
   projectNextAction?: string | null;
   projectStatus?: string | null;
   latestCheckpoint?: ProjectCheckpoint | null;
+  onPrepared?: (requestId: string) => Promise<void>;
 }) {
   const requestId = randomUUID();
+  if (onPrepared) await onPrepared(requestId);
   // 프로젝트 필드를 그대로 유지하고 재시도에도 같은 request_id/body를 사용합니다.
   const response = await fetchChatWithAuth(
     `${API_BASE_URL}/chat`,
@@ -94,10 +117,10 @@ export async function requestProjectChatReply({
   );
 
   if (!response.ok) {
-    throw new Error(`프로젝트 API 응답 오류: ${response.status}`);
+    throw new ChatConnectionError(response.status >= 500 ? "service" : "conflict");
   }
 
-  return (await response.json()) as ChatApiResponse;
+  return (await readChatJson(response)) as ChatApiResponse;
 }
 
 export async function extractDailyTraceCandidate(
@@ -117,7 +140,7 @@ export async function extractDailyTraceCandidate(
     return null;
   }
 
-  return (await response.json()) as ExtractDailyTraceResponse;
+  return (await readChatJson(response)) as ExtractDailyTraceResponse;
 }
 
 export async function generateTitle(text: string) {
@@ -131,5 +154,5 @@ export async function generateTitle(text: string) {
     throw new Error(`제목 API 응답 오류: ${response.status}`);
   }
 
-  return (await response.json()) as GenerateTitleResponse;
+  return (await readChatJson(response)) as GenerateTitleResponse;
 }

@@ -1,4 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { ChatConnectionError } from "./src/auth/chatAuthFetch";
+import { recoverChatReply } from "./src/noie/noieApi";
+import { isResultLookup, pendingResultTarget, PENDING_CHAT_NOTICE } from "./src/noie/pendingChat";
 import { AuthGate } from "./src/features/auth/AuthGate";
 import { GoalProgressPanel } from "./src/features/dreams/GoalProgressCard";
 import { ScheduleCompletionError } from "./src/noie/scheduleCompletionError";
@@ -445,6 +448,14 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   const [sessions, setSessions] = useState<ChatSession[]>([fallbackSession]);
   const [restoredSources, setRestoredSources] = useState<Set<string>>(new Set());
   const [restoredViews, setRestoredViews] = useState<RestoredViews>({ sessionId: "", values: {} });
+  const [connectionVisit, setConnectionVisit] = useState(0);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const revisit = () => setConnectionVisit(value => value + 1);
+    window.addEventListener("online", revisit);
+    window.addEventListener("offline", revisit);
+    return () => { window.removeEventListener("online", revisit); window.removeEventListener("offline", revisit); };
+  }, []);
   const [activeSessionId, setActiveSessionId] = useState(fallbackSession.id);
   useEffect(() => { dailySelection.current = null; dailySelectionSerial.current++; }, [activeSessionId]);
   const [dailyTraces, setDailyTraces] = useState<DailyTraceItem[]>([]);
@@ -452,6 +463,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   const [dreamTorchId, setDreamTorchId] = useState<string | null>(null);
   const [projects, setProjects] = useState<NoieProject[]>([]);
   const [projectMessages, setProjectMessages] = useState<NoieProjectMessage[]>([]);
+  const [restoredProjectMessages, setRestoredProjectMessages] = useState<Set<string>>(new Set());
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [projectInputText, setProjectInputText] = useState("");
   const [isProjectSending, setIsProjectSending] = useState(false);
@@ -493,7 +505,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   const activeSession =
     sessions.find((session) => session.id === activeSessionId) ?? sessions[0];
   // A→B→A 방문도 새 권한 확인입니다. 이전 A의 결과로 첫 화면을 열지 않습니다.
-  const restoredVisit = useMemo(() => ({}), [activeSession?.id, restoredSources]);
+  const restoredVisit = useMemo(() => ({}), [activeSession?.id, restoredSources, connectionVisit]);
   const visibleChatSession = projectRestoredSession(activeSession, restoredSources, restoredViews, restoredVisit);
   useEffect(() => {
     if (!isHydrated || !activeSession) return;
@@ -509,9 +521,11 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   const activeProjectMessages = useMemo(
     () =>
       activeProjectId
-        ? projectMessages.filter((message) => message.projectId === activeProjectId)
+        ? projectMessages.filter((message) => message.projectId === activeProjectId).map(message =>
+          restoredProjectMessages.has(message.id) && message.role === "assistant" && (message.isLoading || message.pendingChat)
+            ? { ...message, isLoading: false, content: PENDING_CHAT_NOTICE, error: PENDING_CHAT_NOTICE } : message)
         : [],
-    [activeProjectId, projectMessages]
+    [activeProjectId, projectMessages, restoredProjectMessages]
   );
 
   const emotionRecords = useMemo(() => collectEmotionRecords(sessions), [sessions]);
@@ -659,6 +673,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
         setProjects(parsedProjects);
       }
       if (Array.isArray(parsedProjectMessages)) {
+        setRestoredProjectMessages(new Set(parsedProjectMessages.map(message => message.id)));
         setProjectMessages(parsedProjectMessages);
       }
     } catch (error) {
@@ -922,6 +937,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     }
 
     const sessionId = activeSession.id;
+    const requestGeneration = getAuthSessionGeneration();
     const shouldGenerateTitle =
       activeSession.title === "새 채팅" && activeSession.messages.length === 0;
     const now = new Date().toISOString();
@@ -955,6 +971,37 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     const earlyScheduleRoute = findFutureOneTimeScheduleRoute(trimmedText);
 
     try {
+      if (!scheduleOverride && isResultLookup(trimmedText)) {
+        const target = pendingResultTarget(activeSession, accountNamespace);
+        const generation = getAuthSessionGeneration();
+        let reply = "확인할 이전 요청을 하나로 특정하지 못했어요. 자동으로 다시 전송하지 않았어요.";
+        if (target?.pendingChat) {
+          try {
+            const data = await recoverChatReply(target.pendingChat.requestId);
+            if (generation !== getAuthSessionGeneration()) return;
+            if (target.pendingChat.conversationId && data.conversation_id !== target.pendingChat.conversationId) {
+              throw new ChatConnectionError("conflict");
+            }
+            updateSession(sessionId, session => ({ ...session,
+              backendConversationId: data.conversation_id ?? session.backendConversationId,
+              messages: session.messages.map<ChatMessage>(message => message.id === target.id ? {
+                id: message.id, role: "assistant", text: data.reply, reply: data.reply, createdAt: message.createdAt,
+                proposalView: proposalViewForReply(data.reply, data),
+                dailyBackendSource: { conversationId: data.conversation_id!, messageId: data.user_message_id! },
+                placeDialogueRequestId: data.place_dialogue ? data.request_id ?? undefined : undefined,
+                objectDialogueRequestId: data.object_dialogue ? data.request_id ?? undefined : undefined,
+                schedule: data.schedule ?? undefined,
+              } : message).filter(message => message.id !== assistantMessageId) }));
+            // Keep the recovered turn as the latest assistant so existing scoped approval handlers still work.
+            return;
+          } catch (error) { reply = `${error instanceof Error ? error.message : "이전 결과를 확인하지 못했어요."} ${PENDING_CHAT_NOTICE}`; }
+        }
+        if (generation === getAuthSessionGeneration()) updateSession(sessionId, session => ({ ...session,
+          messages: session.messages.map(message => message.id === assistantMessageId ? {
+            id: message.id, role: "assistant", text: reply, reply, createdAt: message.createdAt,
+          } : message) }));
+        return;
+      }
       if (!scheduleOverride) {
         const choice = localDailyChatChoice(trimmedText);
         if (choice) {
@@ -998,7 +1045,18 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
       const schedule = placeTurn || objectTurn ? undefined : scheduleOverride ?? (latest?.scheduleDismissed ? undefined : scheduleTurn(latest?.schedule, "ROUTE"));
       const chatData = await requestChatReply(trimmedText, activeSession.messages, {
         conversationId: activeSession.backendConversationId, schedule, placeDialogueRef, objectDialogueRef,
+        onPrepared: async requestId => {
+          const pending = { requestId, accountNamespace, sessionId, userMessageId: userMessage.id,
+            originalText: trimmedText, createdAt: now, conversationId: activeSession.backendConversationId };
+          const prepared = sessions.map(session => session.id === sessionId ? { ...session,
+            messages: [...session.messages, userMessage, { ...loadingMessage, pendingChat: pending }], updatedAt: now } : session);
+          setSessions(prepared);
+          // Persist the same owner-scoped request before network dispatch; never queue an automatic send.
+          await saveJsonValue(STORAGE_KEYS.sessions, prepared);
+          if (requestGeneration !== getAuthSessionGeneration()) throw new Error("로그인이 필요합니다.");
+        },
       });
+      if (requestGeneration !== getAuthSessionGeneration()) return;
       if (chatData.schedule || !chatData.analysis) {
         updateSession(sessionId, (session) => ({
           ...session,
@@ -1023,6 +1081,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
           session.title === "새 채팅" ? { ...session, title, updatedAt: new Date().toISOString() } : session));
       }
       const traceCandidate = await extractDailyTraceCandidate(trimmedText);
+      if (requestGeneration !== getAuthSessionGeneration()) return;
       const analysis = chatData.analysis;
       const saveDecision = analysis.save_decision;
       const localMemoryPolicy = classifyMemorySavePolicy(
@@ -1192,7 +1251,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
         updatedAt: new Date().toISOString(),
       }));
     } catch (error) {
-      const failureText = error instanceof ScheduleCompletionError || error instanceof ChatPermissionError
+      const failureText = error instanceof ScheduleCompletionError || error instanceof ChatPermissionError || error instanceof ChatConnectionError
         ? error.message
         : "noie 응답 생성에 실패했습니다. 백엔드 서버를 확인해주세요.";
       updateSession(sessionId, (session) => ({
@@ -1200,10 +1259,12 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
         messages: session.messages.map((message) =>
           message.id === assistantMessageId
             ? {
+                ...message,
                 id: assistantMessageId,
                 role: "assistant",
-                text: failureText,
-                error: failureText,
+                isLoading: false,
+                text: message.pendingChat ? `${failureText} ${PENDING_CHAT_NOTICE}` : failureText,
+                error: message.pendingChat ? `${failureText} ${PENDING_CHAT_NOTICE}` : failureText,
                 createdAt: message.createdAt,
               }
             : message
@@ -1237,6 +1298,7 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     }
 
     const projectId = activeProject.id;
+    const requestGeneration = getAuthSessionGeneration();
     const now = new Date().toISOString();
     const assistantMessageId = createId("project-assistant");
     const previousMessages = projectMessages.filter(
@@ -1275,11 +1337,38 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
     setIsProjectSending(true);
 
     try {
+      if (isResultLookup(trimmedText)) {
+        const target = pendingResultTarget({ id: projectId, title: activeProject.title, createdAt: now, updatedAt: now,
+          messages: projectMessages.filter(message => message.projectId === projectId).map(message => ({ ...message, text: message.content })) }, accountNamespace);
+        let reply = "확인할 이전 요청을 하나로 특정하지 못했어요. 자동으로 다시 전송하지 않았어요.";
+        if (target?.pendingChat) {
+          try {
+            const data = await recoverChatReply(target.pendingChat.requestId);
+            if (requestGeneration !== getAuthSessionGeneration()) return;
+            setProjectMessages(current => current.map<NoieProjectMessage>(message => message.id === target.id ? {
+              id: message.id, projectId, role: "assistant", content: data.reply, createdAt: message.createdAt,
+            } : message).filter(message => message.id !== assistantMessageId));
+            return;
+          } catch (error) { reply = `${error instanceof Error ? error.message : "결과를 확인하지 못했어요."} ${PENDING_CHAT_NOTICE}`; }
+        }
+        if (requestGeneration === getAuthSessionGeneration()) setProjectMessages(current => current.map(message => message.id === assistantMessageId
+          ? { id: message.id, projectId, role: "assistant", content: reply, createdAt: message.createdAt } : message));
+        return;
+      }
       const data = await requestProjectChatReply(
         trimmedText,
         previousMessages,
-        activeProject
+        activeProject,
+        async requestId => {
+          const pending = { requestId, accountNamespace, sessionId: projectId, userMessageId: userMessage.id,
+            originalText: trimmedText, createdAt: now };
+          const prepared = [...projectMessages, userMessage, { ...loadingMessage, pendingChat: pending }];
+          setProjectMessages(prepared);
+          await saveJsonValue(STORAGE_KEYS.projectMessages, prepared);
+          if (requestGeneration !== getAuthSessionGeneration()) throw new Error("로그인이 필요합니다.");
+        }
       );
+      if (requestGeneration !== getAuthSessionGeneration()) return;
       if (!data.analysis) throw new Error("프로젝트 분석 정보를 확인할 수 없습니다.");
       const projectAnalysis = data.analysis;
       setProjectMessages((currentMessages) =>
@@ -1314,15 +1403,19 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
         });
       }
     } catch (error) {
+      const failure = error instanceof ChatConnectionError || error instanceof ChatPermissionError ? error.message
+        : "프로젝트 응답 생성에 실패했습니다. 백엔드 서버를 확인해주세요.";
       setProjectMessages((currentMessages) =>
         currentMessages.map((message) =>
           message.id === assistantMessageId
             ? {
+                ...message,
                 id: assistantMessageId,
                 projectId,
                 role: "assistant",
-                content: "프로젝트 응답 생성에 실패했습니다. 백엔드 서버를 확인해주세요.",
-                error: "프로젝트 응답 생성에 실패했습니다. 백엔드 서버를 확인해주세요.",
+                isLoading: false,
+                content: `${failure} ${PENDING_CHAT_NOTICE}`,
+                error: `${failure} ${PENDING_CHAT_NOTICE}`,
                 createdAt: message.createdAt,
               }
             : message
@@ -1336,7 +1429,8 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
   const requestProjectChatReply = async (
     text: string,
     messages: NoieProjectMessage[],
-    project: NoieProject
+    project: NoieProject,
+    onPrepared?: (requestId: string) => Promise<void>
   ) => {
     const todayKey = getLocalDateString(new Date());
     const todayMessages = messages.filter((message) =>
@@ -1352,10 +1446,11 @@ function NoieApp({ accountNamespace }: { accountNamespace: AccountNamespace }) {
       projectNextAction: project.nextAction ?? null,
       projectStatus: project.status ?? null,
       latestCheckpoint: getLatestProjectCheckpoint(project) ?? null,
+      onPrepared,
     });
   };
 
-  const requestChatReply = async (text: string, messages: ChatMessage[], options?: { conversationId?: string; schedule?: ScheduleChatInput; placeDialogueRef?: string; objectDialogueRef?: string }) => {
+  const requestChatReply = async (text: string, messages: ChatMessage[], options?: { conversationId?: string; schedule?: ScheduleChatInput; placeDialogueRef?: string; objectDialogueRef?: string; onPrepared?: (requestId: string) => Promise<void> }) => {
     return requestNoieChatReply(text, toChatHistory(messages), options);
   };
 
