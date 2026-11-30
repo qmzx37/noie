@@ -1,0 +1,183 @@
+{
+  "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n공통 시간 문맥 검증\n18:58\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 공통 시간 문맥 검증\n+\n사물 목록을 보여줘\n1번: 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요.\n1번 사물을 선택할게\n노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요.\n이 사물을 교체할지 추천해줘\n이전 응답의 표시 상태를 확인하지 못했어요.\n전송",
+  "audit": {
+    "fingerprint": "9d4942fcd8b7974875d1d99ae1708990699444576b0d40512c32069d82557495",
+    "recommendations": 1,
+    "daily": 1,
+    "progress": 0,
+    "memory": 0,
+    "detail": {
+      "report_state": {
+        "condition": "working"
+      },
+      "reports": [
+        {
+          "id": "96740336-0c41-4fd7-a339-e20705d562e7",
+          "identity_id": "c27709b6-b2b3-4fa5-b248-485ef3e7aa92",
+          "revision": 1,
+          "withdrawn": false,
+          "facts": [
+            {
+              "facet": "repair",
+              "value": "repaired",
+              "subject": "self",
+              "basis": "direct",
+              "temporal": "past",
+              "span": {
+                "start": 0,
+                "end": 10
+              },
+              "reason": null,
+              "purpose": null,
+              "quote": "노트북을 수리했어.",
+              "reason_text": null,
+              "purpose_text": null
+            },
+            {
+              "facet": "condition",
+              "value": "working",
+              "subject": "self",
+              "basis": "direct",
+              "temporal": "current",
+              "span": {
+                "start": 10,
+                "end": 26
+              },
+              "reason": null,
+              "purpose": null,
+              "quote": " 지금 노트북은 정상 작동해.",
+              "reason_text": null,
+              "purpose_text": null
+            }
+          ],
+          "message_id": "830e9501-4fa7-4a19-a051-8ce14d3db404",
+          "reported_at": "2026-11-30T09:58:43+00:00",
+          "recorded_at": "2026-11-30T09:58:43.557213+00:00",
+          "identity_name": "노트북"
+        },
+        {
+          "id": "596fff7b-d036-4298-b909-a333da9e155a",
+          "identity_id": "c27709b6-b2b3-4fa5-b248-485ef3e7aa92",
+          "revision": 1,
+          "withdrawn": false,
+          "facts": [
+            {
+              "facet": "condition",
+              "value": "broken",
+              "subject": "self",
+              "basis": "direct",
+              "temporal": "current",
+              "span": {
+                "start": 0,
+                "end": 16
+              },
+              "reason": null,
+              "purpose": null,
+              "quote": "지금 노트북이 고장 나 있어.",
+              "reason_text": null,
+              "purpose_text": null
+            }
+          ],
+          "message_id": "922e8d47-f95a-4c38-b610-858884eacd91",
+          "reported_at": "2026-11-30T08:58:43.451167+00:00",
+          "recorded_at": "2026-11-30T09:58:43.686118+00:00",
+          "identity_name": "노트북"
+        },
+        {
+          "id": "bcb510e2-f7c2-4e3f-8826-d1984bff9353",
+          "identity_id": "c27709b6-b2b3-4fa5-b248-485ef3e7aa92",
+          "revision": 1,
+          "withdrawn": false,
+          "facts": [
+            {
+              "facet": "evaluation",
+              "value": "negative",
+              "subject": "self",
+              "basis": "direct",
+              "temporal": "past",
+              "span": {
+                "start": 0,
+                "end": 17
+              },
+              "reason": {
+                "start": 0,
+                "end": 7
+              },
+              "purpose": null,
+              "quote": "노트북은 발열 때문에 불편했어.",
+              "reason_text": "노트북은 발열",
+              "purpose_text": null
+            }
+          ],
+          "message_id": "1e7ffcc9-16e2-4ae3-8ba2-f92d3251bde1",
+          "reported_at": "2026-11-30T09:58:43+00:00",
+          "recorded_at": "2026-11-30T09:58:43.817092+00:00",
+          "identity_name": "노트북"
+        }
+      ],
+      "reference": {
+        "identity_id": "c27709b6-b2b3-4fa5-b248-485ef3e7aa92",
+        "kind": "thing",
+        "primary_alias": "노트북",
+        "naming_basis": "user_label"
+      },
+      "revision": 1,
+      "information": {
+        "details": [],
+        "experiences": []
+      },
+      "links": [
+        {
+          "link_id": "3f46d0f9-5f0b-4809-abce-73c3ec0ecb52",
+          "label": "기타"
+        }
+      ],
+      "links_truncated": false
+    },
+    "actions": [
+      {
+        "id": "a124cfe3-40fb-40ee-b276-30288d3838ca",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt_count": 1
+      },
+      {
+        "id": "5967595d-f602-4534-861d-22698146673e",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt_count": 1
+      },
+      {
+        "id": "1cf136bb-34ed-4b98-9930-d66bd17b0dee",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt_count": 1
+      },
+      {
+        "id": "ebb9007c-8b47-4bf7-8648-8c9603ecbf8b",
+        "tool": "record_thing_report",
+        "status": "completed",
+        "attempt_count": 1
+      },
+      {
+        "id": "eed02f66-2f86-4c7d-b01c-0aa4d3c459b9",
+        "tool": "record_thing_report",
+        "status": "completed",
+        "attempt_count": 1
+      },
+      {
+        "id": "af909f11-ad7a-4c46-90df-91a56680a6c4",
+        "tool": "record_thing_report",
+        "status": "completed",
+        "attempt_count": 1
+      },
+      {
+        "id": "a97a9fbd-9230-4638-8ebd-21bce01b3e5c",
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "attempt_count": 1
+      }
+    ]
+  },
+  "sessions": "[{\"id\":\"place-web\",\"title\":\"공통 시간 문맥 검증\",\"messages\":[{\"id\":\"user-1796032728783-aq89xzduk25\",\"role\":\"user\",\"text\":\"사물 목록을 보여줘\",\"createdAt\":\"2026-11-30T09:58:48.783Z\"},{\"id\":\"assistant-1796032728783-eztrxw2v6tg\",\"role\":\"assistant\",\"text\":\"1번: 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요.\",\"reply\":\"1번: 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요.\",\"objectDialogueRequestId\":\"950192a7-121d-4aef-9292-7879ead447b0\",\"dailyBackendSource\":{\"conversationId\":\"92dd2406-6f5d-4d15-8011-2304069ab4ba\",\"messageId\":\"ea93d5e0-f7fd-45a5-8fbd-25c663f500c5\"},\"stateSummary\":\"사물 기억 대화\",\"createdAt\":\"2026-11-30T09:58:48.783Z\"},{\"id\":\"user-1796032729019-b8mkdwzzfy\",\"role\":\"user\",\"text\":\"1번 사물을 선택할게\",\"createdAt\":\"2026-11-30T09:58:49.019Z\"},{\"id\":\"assistant-1796032729019-g7xxt1jkb3v\",\"role\":\"assistant\",\"text\":\"노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요.\",\"reply\":\"노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요.\",\"objectDialogueRequestId\":\"cd7162f5-d250-449c-8d03-c8f258c0093e\",\"dailyBackendSource\":{\"conversationId\":\"92dd2406-6f5d-4d15-8011-2304069ab4ba\",\"messageId\":\"4e0961c4-c07b-4237-aaed-092d7772129a\"},\"stateSummary\":\"사물 기억 대화\",\"createdAt\":\"2026-11-30T09:58:49.019Z\"},{\"id\":\"user-1796032729296-zuzhqlrh3h\",\"role\":\"user\",\"text\":\"이 사물을 교체할지 추천해줘\",\"createdAt\":\"2026-11-30T09:58:49.296Z\"},{\"id\":\"assistant-1796032729296-145uy8n7r71\",\"role\":\"assistant\",\"text\":\"사용자가 지정한 노트북의 직접 보고 “노트북은 발열 때문에 불편했어.”를 참고했어요. 현재 정상 작동한다는 사용자 보고가 있어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\\n- 선택 후보: 현재 정상 작동한다는 보고를 바탕으로 불편이 계속되는지 먼저 확인하고, 실제 사용 목적과 교체 후보를 비교해 보세요.\",\"reply\":\"사용자가 지정한 노트북의 직접 보고 “노트북은 발열 때문에 불편했어.”를 참고했어요. 현재 정상 작동한다는 사용자 보고가 있어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\\n- 선택 후보: 현재 정상 작동한다는 보고를 바탕으로 불편이 계속되는지 먼저 확인하고, 실제 사용 목적과 교체 후보를 비교해 보세요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"objectDialogueRequestId\":\"aa7b9cb5-b94f-497f-ba6d-8755e114fd8a\",\"dailyBackendSource\":{\"conversationId\":\"92dd2406-6f5d-4d15-8011-2304069ab4ba\",\"messageId\":\"0d28b283-bd85-43f7-8b18-72525567f08d\"},\"stateSummary\":\"사물 기억 대화\",\"createdAt\":\"2026-11-30T09:58:49.296Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T09:58:49.828Z\",\"backendConversationId\":\"92dd2406-6f5d-4d15-8011-2304069ab4ba\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+}

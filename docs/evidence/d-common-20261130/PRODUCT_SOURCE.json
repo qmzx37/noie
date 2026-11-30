@@ -1,0 +1,26 @@
+{
+  "base": "a607d871884d734042e818bb8673e608bd2c684b",
+  "files": [
+    {
+      "path": "backend/agent/lv4/object_context.py",
+      "sha256": "1362fa00c97170738271b5d5f2af6e3a3a6e39b95a0798cdf1cc019195e94652",
+      "git_blob": "8c5e33dd25c3acec241832161ad7a2483adc7ba2"
+    },
+    {
+      "path": "backend/agent/thing_management_service.py",
+      "sha256": "a94e96a316cb1f4fab66d8cbfafeba338598ff72fff5f16e9ab0ca5ffcba6ae8",
+      "git_blob": "ba0a0a7ce2d03c679c657bd62441e37b8132d4d6"
+    },
+    {
+      "path": "backend/agent/thing_report_service.py",
+      "sha256": "4896dfbe2b2096c4ea6933ebd43f43f49825796d52cda001c148170007eb95a8",
+      "git_blob": "affaf2351d67688c7d8da9ec072649670586adf4"
+    },
+    {
+      "path": "backend/evals/d_common_tests.py",
+      "sha256": "6829aeaca35ebb5ba562434b3839e1767f0ff831909f61bdc6331924c6973a8c",
+      "git_blob": "5b911c01158cfd6d3c00295f60abe0ebc25b6325"
+    }
+  ],
+  "scope": "Verified product/test bytes; handoff commit is separate"
+}

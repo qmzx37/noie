@@ -1,0 +1,27 @@
+{
+  "product": "8227e5891e6e6b0df7317ab1c54c7b071d7db272",
+  "base": "a607d871884d734042e818bb8673e608bd2c684b",
+  "files": [
+    {
+      "path": "backend/agent/lv4/object_context.py",
+      "worktree_bytes_match": true,
+      "committed_blob_match": true
+    },
+    {
+      "path": "backend/agent/thing_management_service.py",
+      "worktree_bytes_match": true,
+      "committed_blob_match": true
+    },
+    {
+      "path": "backend/agent/thing_report_service.py",
+      "worktree_bytes_match": true,
+      "committed_blob_match": true
+    },
+    {
+      "path": "backend/evals/d_common_tests.py",
+      "worktree_bytes_match": true,
+      "committed_blob_match": true
+    }
+  ],
+  "note": "Raw checked worktree bytes plus Git normalized blobs match; CRLF normalization is not a semantic code change"
+}

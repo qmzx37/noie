@@ -1,0 +1,21 @@
+{
+  "Python_AST": {
+    "status": "PASS",
+    "files": [
+      "backend/agent/lv4/object_context.py",
+      "backend/agent/thing_management_service.py",
+      "backend/agent/thing_report_service.py",
+      "backend/evals/d_common_tests.py"
+    ]
+  },
+  "diff_check": "PASS",
+  "offline_TypeScript": {
+    "status": "PASS",
+    "mobile_runtime_matches": 77,
+    "scope": "Existing isolated build source with exact current runtime hash match; mobile unchanged"
+  },
+  "production_network": "Not used; guarded RAM tests, local reject-proxy browser",
+  "actual_model": "NOT_RUN",
+  "PostgreSQL": "NOT_RUN",
+  "iPhone": "NOT_RUN"
+}

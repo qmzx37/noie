@@ -1,0 +1,377 @@
+{
+  "version": "158.0.8127.38",
+  "headless": true,
+  "results": [
+    {
+      "id": "DCWEB01-source-clock",
+      "status": "PASS",
+      "reply": "사용자가 지정한 노트북의 직접 보고 “노트북은 발열 때문에 불편했어.”를 참고했어요. 현재 정상 작동한다는 사용자 보고가 있어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 현재 정상 작동한다는 보고를 바탕으로 불편이 계속되는지 먼저 확인하고, 실제 사용 목적과 교체 후보를 비교해 보세요.",
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "recommendation_delta": 1,
+      "daily_delta": 0,
+      "goal_progress_delta": 0,
+      "scope": "Late recording of older source must not override newer repair report; domain-owned response, not real-model judgment"
+    },
+    {
+      "id": "DCWEB02-changed-source",
+      "status": "PASS",
+      "old_reply_hidden": true,
+      "auto_chat": 0,
+      "storage_preserved": true,
+      "scope": "Exact root Message changed by test controller; existing display409, not a new revision API"
+    }
+  ],
+  "page_errors": [],
+  "actual_model": "NOT_RUN",
+  "native": "NOT_RUN",
+  "cleanup": {
+    "worker_stopped": true,
+    "servers_stopped": true
+  },
+  "limitations": "Post-render/reload Expo Web DOM, not native or first-paint/transient certification",
+  "HTTP": [
+    {
+      "stage": "INIT",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "a417bf82-4acd-4b85-95c9-954dea2fd94a"
+      }
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "사물 목록을 보여줘",
+        "messages": [],
+        "request_id": "950192a7-121d-4aef-9292-7879ead447b0"
+      },
+      "asgi_status": 200,
+      "SQL": 220,
+      "DML": 7,
+      "status": 200,
+      "response": {
+        "reply": "1번: 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요.",
+        "state_summary": "사물 기억 대화",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "92dd2406-6f5d-4d15-8011-2304069ab4ba",
+        "user_message_id": "ea93d5e0-f7fd-45a5-8fbd-25c663f500c5",
+        "request_id": "950192a7-121d-4aef-9292-7879ead447b0",
+        "analysis_status": "NOT_RUN",
+        "object_dialogue": true,
+        "object_dialogue_digest": "fd3c9e7c6eeaea6ba11172a141155de8a4ff7cf0b293c66f9b504cb1426d5c0e"
+      }
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "1번 사물을 선택할게",
+        "messages": [
+          {
+            "role": "user",
+            "content": "사물 목록을 보여줘"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+          }
+        ],
+        "request_id": "cd7162f5-d250-449c-8d03-c8f258c0093e",
+        "conversation_id": "92dd2406-6f5d-4d15-8011-2304069ab4ba",
+        "object_dialogue_ref": "950192a7-121d-4aef-9292-7879ead447b0"
+      },
+      "asgi_status": 200,
+      "SQL": 196,
+      "DML": 7,
+      "status": 200,
+      "response": {
+        "reply": "노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요.",
+        "state_summary": "사물 기억 대화",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "92dd2406-6f5d-4d15-8011-2304069ab4ba",
+        "user_message_id": "4e0961c4-c07b-4237-aaed-092d7772129a",
+        "request_id": "cd7162f5-d250-449c-8d03-c8f258c0093e",
+        "analysis_status": "NOT_RUN",
+        "object_dialogue": true,
+        "object_dialogue_digest": "908f0179236f18a02f465379f0a209880afca20a2a908699379d5fa66d881c6c"
+      }
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "method": "POST",
+      "path": "/chat",
+      "body": {
+        "text": "이 사물을 교체할지 추천해줘",
+        "messages": [
+          {
+            "role": "user",
+            "content": "사물 목록을 보여줘"
+          },
+          {
+            "role": "assistant",
+            "content": "1번: 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+          },
+          {
+            "role": "user",
+            "content": "1번 사물을 선택할게"
+          },
+          {
+            "role": "assistant",
+            "content": "노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+          }
+        ],
+        "request_id": "aa7b9cb5-b94f-497f-ba6d-8755e114fd8a",
+        "conversation_id": "92dd2406-6f5d-4d15-8011-2304069ab4ba",
+        "object_dialogue_ref": "cd7162f5-d250-449c-8d03-c8f258c0093e"
+      },
+      "asgi_status": 200,
+      "SQL": 763,
+      "DML": 15,
+      "status": 200,
+      "response": {
+        "reply": "사용자가 지정한 노트북의 직접 보고 “노트북은 발열 때문에 불편했어.”를 참고했어요. 현재 정상 작동한다는 사용자 보고가 있어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 현재 정상 작동한다는 보고를 바탕으로 불편이 계속되는지 먼저 확인하고, 실제 사용 목적과 교체 후보를 비교해 보세요.",
+        "state_summary": "사물 기억 대화",
+        "analysis": null,
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "92dd2406-6f5d-4d15-8011-2304069ab4ba",
+        "user_message_id": "0d28b283-bd85-43f7-8b18-72525567f08d",
+        "request_id": "aa7b9cb5-b94f-497f-ba6d-8755e114fd8a",
+        "analysis_status": "NOT_RUN",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        },
+        "object_dialogue": true,
+        "object_dialogue_digest": "c55d95c2c5711fe6ca9975066edc451d299f0d29e30b01667b6bf16a89c5212b"
+      }
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "a417bf82-4acd-4b85-95c9-954dea2fd94a"
+      }
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=92dd2406-6f5d-4d15-8011-2304069ab4ba&message_id=ea93d5e0-f7fd-45a5-8fbd-25c663f500c5",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 84,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "92dd2406-6f5d-4d15-8011-2304069ab4ba",
+        "message_id": "ea93d5e0-f7fd-45a5-8fbd-25c663f500c5",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "1번: 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+      }
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=92dd2406-6f5d-4d15-8011-2304069ab4ba&message_id=4e0961c4-c07b-4237-aaed-092d7772129a",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 84,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "92dd2406-6f5d-4d15-8011-2304069ab4ba",
+        "message_id": "4e0961c4-c07b-4237-aaed-092d7772129a",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+      }
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=92dd2406-6f5d-4d15-8011-2304069ab4ba&message_id=0d28b283-bd85-43f7-8b18-72525567f08d",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 183,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "92dd2406-6f5d-4d15-8011-2304069ab4ba",
+        "message_id": "0d28b283-bd85-43f7-8b18-72525567f08d",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "사용자가 지정한 노트북의 직접 보고 “노트북은 발열 때문에 불편했어.”를 참고했어요. 현재 정상 작동한다는 사용자 보고가 있어요. 제품 사양·가격·고장 원인을 확인하거나 구매를 실행한 뜻은 아니에요.\n- 선택 후보: 현재 정상 작동한다는 보고를 바탕으로 불편이 계속되는지 먼저 확인하고, 실제 사용 목적과 교체 후보를 비교해 보세요."
+      }
+    },
+    {
+      "stage": "DCWEB02-changed-source",
+      "method": "GET",
+      "path": "/account",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "a417bf82-4acd-4b85-95c9-954dea2fd94a"
+      }
+    },
+    {
+      "stage": "DCWEB02-changed-source",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=92dd2406-6f5d-4d15-8011-2304069ab4ba&message_id=ea93d5e0-f7fd-45a5-8fbd-25c663f500c5",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 84,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "92dd2406-6f5d-4d15-8011-2304069ab4ba",
+        "message_id": "ea93d5e0-f7fd-45a5-8fbd-25c663f500c5",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "1번: 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+      }
+    },
+    {
+      "stage": "DCWEB02-changed-source",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=92dd2406-6f5d-4d15-8011-2304069ab4ba&message_id=4e0961c4-c07b-4237-aaed-092d7772129a",
+      "body": null,
+      "asgi_status": 200,
+      "SQL": 84,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "92dd2406-6f5d-4d15-8011-2304069ab4ba",
+        "message_id": "4e0961c4-c07b-4237-aaed-092d7772129a",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+      }
+    },
+    {
+      "stage": "DCWEB02-changed-source",
+      "method": "GET",
+      "path": "/recommendations/display?conversation_id=92dd2406-6f5d-4d15-8011-2304069ab4ba&message_id=0d28b283-bd85-43f7-8b18-72525567f08d",
+      "body": null,
+      "asgi_status": 409,
+      "SQL": 4,
+      "DML": 0,
+      "status": 409,
+      "response": {
+        "detail": "suggest_display_unavailable"
+      }
+    }
+  ],
+  "blocked": [
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.gstatic.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "INIT",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "DCWEB01-source-clock",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "accounts.google.com:443"
+    },
+    {
+      "stage": "DCWEB02-changed-source",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    },
+    {
+      "stage": "DCWEB02-changed-source",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "DCWEB02-changed-source",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "content-autofill.googleapis.com:443"
+    },
+    {
+      "stage": "DCWEB02-changed-source",
+      "kind": "reject_proxy",
+      "method": "CONNECT",
+      "target": "www.google.com:443"
+    }
+  ]
+}

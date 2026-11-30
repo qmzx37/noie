@@ -1,0 +1,47 @@
+{
+  "product": "8227e5891e6e6b0df7317ab1c54c7b071d7db272",
+  "base": "a607d871884d734042e818bb8673e608bd2c684b",
+  "bounded_increment": "Source report chronology and single clean-read proof reuse verified; D-common overall PARTIAL",
+  "remaining_common_costs": [
+    "Normal991 / synthesis1007 / v1plan603 SQL remain high",
+    "Historic Object natural-language apply approval4571 and Place suggestion2339 remain unresolved, not rerun here",
+    "Repeated source validation across distinct required phases needs scoped cost investigation, not blanket caching",
+    "Model/provider/input counts unchanged; no latency or production-cost benefit proven"
+  ],
+  "preserved_diagnostics": [
+    "Original T12/DCTEMPORAL coarse SQLite same-clock working expectation FAIL retained",
+    "Explicit ordered source-clock original assertions PASS; explicit same-clock ambiguity PASS",
+    "Legacy34 PASS/1 FAIL; V07 original FAIL/expectation HOLD; AD12 original FAIL/AD12S semantic PASS",
+    "Place E02/PN01 string FAIL and semantic PASS; S08 contract mismatch; rejected parser evidence unchanged"
+  ],
+  "integration_NOT_RUN": [
+    "Actual model independent reasoning and Agent cooperation",
+    "Model endpoint compatibility and input/context capacity",
+    "Actual PostgreSQL Migration and independent concurrency",
+    "iPhone native restart and usage",
+    "SELF/MIRROR actual reuse"
+  ],
+  "holds": [
+    "Object historical compatibility HOLD",
+    "PostgreSQL concurrency HOLD",
+    "Safe Mode adoption HOLD",
+    "Behavior HOLD",
+    "Shared-response partial reuse HOLD",
+    "Release BLOCKED"
+  ],
+  "roadmap": [
+    "D-common current stage",
+    "Independent H12 only after separate approval",
+    "A-D final integration",
+    "iPhone",
+    "Separately approved operations"
+  ],
+  "not_performed": [
+    "H12 implementation",
+    "New Agents or storage systems",
+    "Whole Agent redevelopment",
+    "Production API or DB access / Migration",
+    "Downloads or paid model API",
+    "Remote push / merge / deployment"
+  ]
+}

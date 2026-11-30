@@ -1,0 +1,81 @@
+NOIE D-common 1차, 2026-11-30
+
+기준: a607d871884d734042e818bb8673e608bd2c684b
+상속 D-3 제품: 40015e88976d6a6afba31c4d5d35df8b2e38346d
+제품: 8227e5891e6e6b0df7317ab1c54c7b071d7db272
+브랜치: dev/noie-d-common-20261130
+worktree: C:\Users\qmzx3\noie-worktrees\d-common-20261130
+별도 문서 커밋의 SHA는 Git 이력에서 확인한다. 제품/테스트와 인계 증거를 분리한다.
+
+실제 변경
+- 사용자 보고 Message 시각 reported_at과 수락 시각 recorded_at을 분리했다.
+  늦게 저장한 예전 고장/처분 보고가 새 정상작동/소유 보고를 덮는 결함 수정.
+  원문·payload·Receipt·recorded_at은 보존. 실제 사건 시각은 추정하지 않는다.
+- Object 일반 문맥 읽기에 기존 짧은 clean read_scope를 적용하고 같은
+  owner/Identity/revision/원래 Alias/Link/생성 Action의 이력 검증을 재사용.
+  모델 전후·실행·저장·공개·재전송 경계의 신규 검증은 유지한다.
+- 제품 3파일 및 backend/evals/d_common_tests.py. 신규 모델/Agent/UI/API 없음.
+
+공통 7책임
+Preference/Value/Constraint/Context는 기존 Memory·Place·Object·State 및
+Recommendation·Critic·Arbitrator 계약을 재사용했다. 현재 의사보다 과거 선호를
+우선하지 않는다. Role 추가 없음, Habit=Pattern Engine, Decision/Outcome 신설 없음.
+Evidence는 검색/검증/공급/MODEL_REPORTED_USED/의미 기여를 구분한다.
+Confidence 0.0과 None은 기존 계약에서 구분됨: 국소 검사 PASS, 제품 변경 불필요.
+높은 confidence가 원문·대상·필수 제약·실행 승인을 대체하지 않는다.
+Time의 실제 수정은 위 Object 보고 시각 투영에 한정한다.
+
+관측 결과
+- DCTIME/DCDISPOSE: 같은 원본 의미·Assertion에서 FAIL -> PASS.
+- DCTIE: 저장 순서로 상충 상태를 확정하던 FAIL -> unknown 보존 PASS.
+- 원래 T12를 호출한 DCTEMPORAL FAIL은 보존한다. SQLite 원천 시각이 같은 초이면
+  원래 working 기대와 새로운 보고 시각 기준 unknown이 충돌한다.
+  원래 Assertion 수정 없음. 독립적인 DCTEMPORALCLOCK 및 명시적 동률 검사는 PASS.
+- 최신 ID별 집중 결과 23 PASS / 위 진단 FAIL 1. 서로 다른 실행의 누적이며
+  동일 통합 실행 또는 실제 모델 지능 PASS 수가 아니다. Confidence/읽기 범위는
+  국소 계약 검사. DCSECURITY 내부 기존 보안 4건은 별도로 중복 합산하지 않는다.
+- 모델 응답 이후 원문 변경, 외부 사용자, 제한 근거, stale revision,
+  정정·철회, 실패 복구, 봉인 재전송·응답 유실, Guard·권한 경계 회귀 PASS.
+- 첫 DCFENCES FAIL은 DB 트랜잭션을 열지 않은 테스트 probe 오류였다.
+  실제 SQL 트랜잭션을 연 후 PASS; 이를 제품 결함 수정으로 계산하지 않는다.
+- 실제 Chrome158/Expo48 2건 PASS: 새 정상작동 상태 반영 제안 표시·복원,
+  정확한 요청 원문 변경 후 기존 display409에 따른 과거 응답 비노출.
+  화면 캡처·post-render/reload DOM·sessions JSON·DB 대조 완료.
+  새로고침 자동 /chat 0회, 중복 및 무단 도메인 쓰기 0건. host/worker 정리 완료.
+  최초 paint 전체나 Native 재시작/순간 노출에 대한 인증은 아니다.
+
+비용: 동일 DB snapshot 및 요청의 실제 /chat
+                  수정 전 -> 수정 후 SQL       DML
+정상              1041 -> 991                  15 -> 15
+다중 응답 합성    1047 -> 1007                 14 -> 14
+v1 계획            603 -> 603                  14 -> 14
+정상/합성 응답 문자열 동일. v1은 실제 경과시간으로 여유 24 -> 23분;
+동일 5분 후보와 원래 Assertion 유지. TTL/시간 정책 변경 없음.
+모델 callback 각 1 -> 1, provider 횟수 동일.
+입력/스키마 문자 수 정상29860/7255, 합성29850/7255, v1계획28651/6839 동일.
+토큰·운영 비용·응답 속도 개선은 주장하지 않는다.
+즉시 중복 이력 검증 normal22 -> 12, synthesis22 -> 14; 각각 SELECT 50/40회 감소.
+1/5/10 보고의 같은 구조 읽기 표본은 SQL42/42/42 ->37/37/37.
+규모 표본은 동등한 생성 Fixture이며 정확한 동일 snapshot 비교와 구분한다.
+프로파일 전체 합계에는 Fixture fingerprint 조회가 포함됨. 표는 /chat 계수만 사용.
+
+검사 및 보존
+Python AST, git diff --check PASS. 모바일 수정 없음. 기존 빌드와 runtime77 hash
+일치 확인 및 그 격리 소스의 오프라인 TypeScript PASS. 검증 byte와 커밋 blob 일치.
+원본 D-3 worktree HEAD a607..., clean 보존. 기존 A~D·실패 증거·Fixture 보존.
+원래 legacy34/1, V07, AD12 FAIL/AD12S PASS, E02/PN01 문자열 FAIL/의미 PASS,
+S08 계약 불일치와 REJECT 후보 이력을 덮어쓰지 않았다.
+
+한계와 인계
+이번 bounded 시간/짧은 읽기 개선은 검증 완료. D공통 전체 종료는 선언하지 않는다.
+991/1007/603회와 기존 Object4571·Place2339회 비용은 여전히 미해결 공통 과제다.
+독립 모델 판단 NOT_RUN. 실제 PostgreSQL Migration/독립 동시성, iPhone,
+모델 endpoint·입력 한도 및 SELF 재사용은 기존 최종 통합 이관을 유지한다.
+H12는 별도 승인 후 독립 단계이며 이번에 시작하지 않았다.
+Object 호환성·PostgreSQL 동시성·Safe Mode 채택·Behavior·공유 응답 부분 재사용 HOLD.
+Release BLOCKED. 운영 연결·Migration·다운로드·유료 호출·push·병합·배포 없음.
+
+증거: EVIDENCE.json, COSTS.json, ACCEPTANCE_MATRIX.json, BROWSER.json,
+PRODUCT_SOURCE.json, SOURCE-verified.json, BUILD_SOURCE.json, CHECKS.json,
+RAW_FILES.json, snapshots/, screenshots/, DCWEB*.json, tools/.
+원본 임시 증거: C:\Users\qmzx3\AppData\Local\Temp\noie-d-common-20261130-1

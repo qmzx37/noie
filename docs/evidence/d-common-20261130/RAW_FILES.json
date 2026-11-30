@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-20261130-1\\before\\EVIDENCE.json",
+      "sha256": "e805bad133806a42c66793403c80bcce1bc63a55b3e0c11854dc8011a810cf76",
+      "bytes": 518591
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-20261130-1\\reference-time-scale\\EVIDENCE.json",
+      "sha256": "ee5b2f994ba53b61bfdd07815235e909a2238084068265cb94df604e034d8286",
+      "bytes": 501626
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-20261130-1\\after-first\\EVIDENCE.json",
+      "sha256": "7d433cfb100ce1c0af612ae01a4e1d5110abc3b84fc9f706579ba4e6fa20ad9b",
+      "bytes": 1057599
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-20261130-1\\time-and-fences\\EVIDENCE.json",
+      "sha256": "883ad768b176b1c19e40ecd4ed6447f3eeae56ae1efa04f4e76400177d67f57b",
+      "bytes": 371827
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-20261130-1\\fences-fixed\\EVIDENCE.json",
+      "sha256": "981e09e668035bf5fa08f02f7c92ea5885a58d5895536a9f8b56153f5f091212",
+      "bytes": 663
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-20261130-1\\direct-safety\\EVIDENCE.json",
+      "sha256": "6d36c8d1c1f570351ffe2774e26fb1a25ee81746b69985d28de5115e58098303",
+      "bytes": 274590
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-20261130-1\\write-separation\\EVIDENCE.json",
+      "sha256": "06e6f8e00d7f26d58bfe2135b0c4fe0bc165ffbf6dda4b5a2371dde49a190c8c",
+      "bytes": 144528
+    }
+  ],
+  "temporary_root": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-20261130-1",
+  "note": "Original artifacts preserved; compact necessary responses, failures, SQL, snapshots, screenshots and tools retained here"
+}

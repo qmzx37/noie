@@ -1,0 +1,135 @@
+{
+  "latest_by_id": [
+    {
+      "id": "DCNORMAL",
+      "status": "PASS",
+      "run": "after-first"
+    },
+    {
+      "id": "DCSYNTHESIS",
+      "status": "PASS",
+      "run": "after-first"
+    },
+    {
+      "id": "DCTASK",
+      "status": "PASS",
+      "run": "after-first"
+    },
+    {
+      "id": "DCTIME",
+      "status": "PASS",
+      "run": "write-separation"
+    },
+    {
+      "id": "DCDISPOSE",
+      "status": "PASS",
+      "run": "write-separation"
+    },
+    {
+      "id": "DCSCOPE",
+      "status": "PASS",
+      "run": "after-first"
+    },
+    {
+      "id": "DCTEMPORAL",
+      "status": "FAIL",
+      "run": "after-first"
+    },
+    {
+      "id": "DCOWNER",
+      "status": "PASS",
+      "run": "after-first"
+    },
+    {
+      "id": "DCCORRECTION",
+      "status": "PASS",
+      "run": "after-first"
+    },
+    {
+      "id": "DCREPORTRECOVERY",
+      "status": "PASS",
+      "run": "after-first"
+    },
+    {
+      "id": "DCPOLICY",
+      "status": "PASS",
+      "run": "after-first"
+    },
+    {
+      "id": "DCREPAIR",
+      "status": "PASS",
+      "run": "after-first"
+    },
+    {
+      "id": "DCREPLAY",
+      "status": "PASS",
+      "run": "after-first"
+    },
+    {
+      "id": "DCLOSS",
+      "status": "PASS",
+      "run": "after-first"
+    },
+    {
+      "id": "DCTEMPORALCLOCK",
+      "status": "PASS",
+      "run": "time-and-fences"
+    },
+    {
+      "id": "DCTIE",
+      "status": "PASS",
+      "run": "time-and-fences"
+    },
+    {
+      "id": "DCFENCES",
+      "status": "PASS",
+      "run": "fences-fixed"
+    },
+    {
+      "id": "DCCONFIDENCE",
+      "status": "PASS",
+      "run": "time-and-fences"
+    },
+    {
+      "id": "DCSCALE",
+      "status": "PASS",
+      "run": "time-and-fences"
+    },
+    {
+      "id": "DCPOSTMODEL",
+      "status": "PASS",
+      "run": "direct-safety"
+    },
+    {
+      "id": "DCEXECUTION",
+      "status": "PASS",
+      "run": "direct-safety"
+    },
+    {
+      "id": "DCGUARD",
+      "status": "PASS",
+      "run": "direct-safety"
+    },
+    {
+      "id": "DCINDEPENDENT",
+      "status": "PASS",
+      "run": "direct-safety"
+    },
+    {
+      "id": "DCSECURITY",
+      "status": "PASS",
+      "run": "direct-safety"
+    }
+  ],
+  "pass_count": 23,
+  "diagnostic_fail_count": 1,
+  "counting": "Distinct IDs across separate runs, not one integrated execution; security wrapper includes four subchecks; no extra intelligence PASS count",
+  "inherited_originals": [
+    "Legacy34 PASS/1 FAIL",
+    "V07 original FAIL/semantic PASS/expectation HOLD",
+    "AD12 original FAIL/AD12S semantic PASS",
+    "Place E02/PN01 original string FAIL vs semantic PASS",
+    "S08 prior contract mismatch",
+    "Object historical compatibility HOLD"
+  ]
+}
