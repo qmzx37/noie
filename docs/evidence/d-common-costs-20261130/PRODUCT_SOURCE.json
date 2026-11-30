@@ -1,0 +1,35 @@
+{
+  "base": "fbd6c8c024759314d6fcaa28faa6399d76c2561e",
+  "files": [
+    {
+      "path": "backend/agent/chat_recommendation_binding.py",
+      "sha256": "6bc25f2bb46aa5d040d58245d74a42d22af2ae6a0d07b34fe5c657911e5795ae",
+      "blob": "12294d7d1e63ead9ba331c95ccd4d107b97b8974"
+    },
+    {
+      "path": "backend/agent/object_dialogue.py",
+      "sha256": "9187d59197d452bd061eb1fea903a4bc762f13a5dc9b4a1704a5078c0f4d3caa",
+      "blob": "d8ee557044c7a8d94ee24fe35965b89d19f902ca"
+    },
+    {
+      "path": "backend/agent/place_experience_service.py",
+      "sha256": "d3f08ec0fce7bf4588727db6a5bcec6df2fb3d6e463d5991fcbf291198687a6d",
+      "blob": "b4edbb914f88d797fd7d5189754968fd52284246"
+    },
+    {
+      "path": "backend/agent/place_suggestion.py",
+      "sha256": "4446ec758166c210cd2d2a16348df04c41c556718e0b4d5b563bd394a66b990e",
+      "blob": "a249894e36bcbdcd98b7f5502ebd7ce2f4ac0bb7"
+    },
+    {
+      "path": "backend/agent/thing_effective_service.py",
+      "sha256": "aef8973121a162d0fe4bbb13d13802fbdba1d9095cddbadccb450abbefd99757",
+      "blob": "8b8b5c708fa4bee25207c03726699a20c5d6d46d"
+    },
+    {
+      "path": "backend/evals/d_common_hotpath_tests.py",
+      "sha256": "180bead41d56b4882c3f51284324cf4530c1088d6a7e59c372da97a121ba0891",
+      "blob": "87e6ba5eefb89faecb00a421dc293bd22d6c495e"
+    }
+  ]
+}

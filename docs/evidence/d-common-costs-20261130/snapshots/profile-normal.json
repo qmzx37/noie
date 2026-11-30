@@ -1,0 +1,21 @@
+{
+  "uid": "25b34930-15d4-4b6e-847b-8a3059d6b3b1",
+  "oid": "34cac2c8-c360-4b0e-8235-aeadf53c6ac2",
+  "cid": "7feed029-ea17-46ad-844e-5ea4e4eb7010",
+  "memory": {
+    "memory_id": "410a38d7-cbef-44db-8516-6eea395cd4c9",
+    "content": "노트북은 발열 때문에 불편했어.",
+    "relevance": 0.95,
+    "reason": "Same original Object report, not an independent fact",
+    "confidence": 0.95,
+    "created_at": null,
+    "updated_at": null
+  },
+  "fingerprint": "6cf8623251d9afb961e139053910d71deef126ef99515f97f0c2a3212fe01eb0",
+  "sha256": "281ae8170fdb2b5123511a1aefd50f079f8ed1853410b6d3da7a062a1abc3568",
+  "body": {
+    "text": "개발 목표와 노트북 사용 경험 및 불편 이유를 고려해 구매나 교체를 추천해줘.",
+    "conversation_id": "7feed029-ea17-46ad-844e-5ea4e4eb7010",
+    "request_id": "666e0588-0ab2-4f70-b7dd-a0b6260820d1"
+  }
+}

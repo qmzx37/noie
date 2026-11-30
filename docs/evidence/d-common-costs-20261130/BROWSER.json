@@ -1,0 +1,918 @@
+{
+  "runs": [
+    {
+      "version": "158.0.8127.38",
+      "headless": true,
+      "results": [
+        {
+          "id": "HCWEB01-object-approval",
+          "status": "PASS",
+          "reply": "승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.",
+          "approval_before": 0,
+          "application_after": 1,
+          "auto_chat": 0,
+          "storage_preserved": true,
+          "manual_ASGI_replay_same": true,
+          "old_approval_hidden": true,
+          "scope": "Actual natural chat UI and DB; replay is controller ASGI, not a second UI send"
+        }
+      ],
+      "page_errors": [],
+      "actual_model": "NOT_RUN",
+      "native": "NOT_RUN",
+      "cleanup": {
+        "worker_stopped": true,
+        "servers_stopped": true
+      },
+      "HTTP": [
+        {
+          "stage": "INIT",
+          "method": "GET",
+          "path": "/account",
+          "body": null,
+          "status": 200,
+          "response": {
+            "user_id": "8748f103-ccce-4da8-b308-09d026d02123"
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "POST",
+          "path": "/chat",
+          "body": {
+            "text": "사물 목록을 보여줘",
+            "messages": [],
+            "request_id": "c10d1cbf-8006-4480-a882-ef30d6bf2cb6"
+          },
+          "asgi_status": 200,
+          "SQL": 313,
+          "DML": 7,
+          "status": 200,
+          "response": {
+            "reply": "1번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요.",
+            "state_summary": "사물 기억 대화",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "user_message_id": "b7ea6cb2-4baf-4b73-a9c7-bef3835025e9",
+            "request_id": "c10d1cbf-8006-4480-a882-ef30d6bf2cb6",
+            "analysis_status": "NOT_RUN",
+            "object_dialogue": true,
+            "object_dialogue_digest": "3d5bccfb216b65b7d4765a0e1b69aff8e87ebaaea162b2cb276cd1729438db3d"
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "POST",
+          "path": "/chat",
+          "body": {
+            "text": "1번 사물을 선택할게",
+            "messages": [
+              {
+                "role": "user",
+                "content": "사물 목록을 보여줘"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+              }
+            ],
+            "request_id": "c0d3308f-c4a9-4466-be7d-76d0a71df810",
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "object_dialogue_ref": "c10d1cbf-8006-4480-a882-ef30d6bf2cb6"
+          },
+          "asgi_status": 200,
+          "SQL": 231,
+          "DML": 7,
+          "status": 200,
+          "response": {
+            "reply": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요.",
+            "state_summary": "사물 기억 대화",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "user_message_id": "f47da55a-84e5-4e55-9cd2-5a342adc60d1",
+            "request_id": "c0d3308f-c4a9-4466-be7d-76d0a71df810",
+            "analysis_status": "NOT_RUN",
+            "object_dialogue": true,
+            "object_dialogue_digest": "d90e0b804b53fd77e42f6b3e7aa11a449b4642ce57974217028b2e5bc08b8b80"
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "POST",
+          "path": "/chat",
+          "body": {
+            "text": "이 사물의 연결을 정정할게",
+            "messages": [
+              {
+                "role": "user",
+                "content": "사물 목록을 보여줘"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+              },
+              {
+                "role": "user",
+                "content": "1번 사물을 선택할게"
+              },
+              {
+                "role": "assistant",
+                "content": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+              }
+            ],
+            "request_id": "d60003d4-a856-4b1c-b5d4-d20dde16c271",
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "object_dialogue_ref": "c0d3308f-c4a9-4466-be7d-76d0a71df810"
+          },
+          "asgi_status": 200,
+          "SQL": 211,
+          "DML": 7,
+          "status": 200,
+          "response": {
+            "reply": "1번: 기타 / 원문: 기타 연습했어\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요.",
+            "state_summary": "사물 기억 대화",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "user_message_id": "f0a31dd8-1511-44c9-8329-9e056d98b800",
+            "request_id": "d60003d4-a856-4b1c-b5d4-d20dde16c271",
+            "analysis_status": "NOT_RUN",
+            "object_dialogue": true,
+            "object_dialogue_digest": "9025eaae81bd23d4ddd6d28db8d391082d0a3c3639187f10c69451fd7ead2bb2"
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "POST",
+          "path": "/chat",
+          "body": {
+            "text": "1번 연결을 정정할게",
+            "messages": [
+              {
+                "role": "user",
+                "content": "사물 목록을 보여줘"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+              },
+              {
+                "role": "user",
+                "content": "1번 사물을 선택할게"
+              },
+              {
+                "role": "assistant",
+                "content": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+              },
+              {
+                "role": "user",
+                "content": "이 사물의 연결을 정정할게"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 기타 / 원문: 기타 연습했어\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요."
+              }
+            ],
+            "request_id": "899c77ed-220b-400d-bd89-a3e2a2cee051",
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "object_dialogue_ref": "d60003d4-a856-4b1c-b5d4-d20dde16c271"
+          },
+          "asgi_status": 200,
+          "SQL": 384,
+          "DML": 7,
+          "status": 200,
+          "response": {
+            "reply": "1번: 업무 노트북 / 별개의 대상\n“1번 대상으로 옮겨줘”로 정확한 대상을 선택해 주세요. 아직 변경하지 않았어요.",
+            "state_summary": "사물 기억 대화",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "user_message_id": "eca838b5-1bfa-4a39-aab1-faa22800f5d2",
+            "request_id": "899c77ed-220b-400d-bd89-a3e2a2cee051",
+            "analysis_status": "NOT_RUN",
+            "object_dialogue": true,
+            "object_dialogue_digest": "46c373a98963a3278f5d593c64bf8f543694a6065beea5ca0bce9b2dd25a7489"
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "POST",
+          "path": "/chat",
+          "body": {
+            "text": "1번 대상으로 옮겨줘",
+            "messages": [
+              {
+                "role": "user",
+                "content": "사물 목록을 보여줘"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+              },
+              {
+                "role": "user",
+                "content": "1번 사물을 선택할게"
+              },
+              {
+                "role": "assistant",
+                "content": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+              },
+              {
+                "role": "user",
+                "content": "이 사물의 연결을 정정할게"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 기타 / 원문: 기타 연습했어\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요."
+              },
+              {
+                "role": "user",
+                "content": "1번 연결을 정정할게"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 업무 노트북 / 별개의 대상\n“1번 대상으로 옮겨줘”로 정확한 대상을 선택해 주세요. 아직 변경하지 않았어요."
+              }
+            ],
+            "request_id": "12f7892c-b20a-4a63-9370-3d7a7df66b64",
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "object_dialogue_ref": "899c77ed-220b-400d-bd89-a3e2a2cee051"
+          },
+          "asgi_status": 200,
+          "SQL": 507,
+          "DML": 9,
+          "status": 200,
+          "response": {
+            "reply": "개인 노트북에서 업무 노트북로 선택한 연결 한 건을 정정할 계획이에요. 이 승인은 계획 저장만 하며 아직 연결을 옮기지 않아요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요.",
+            "state_summary": "사물 기억 대화",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "user_message_id": "a9571e15-9cdc-4dcd-8db8-4320a2130368",
+            "request_id": "12f7892c-b20a-4a63-9370-3d7a7df66b64",
+            "analysis_status": "NOT_RUN",
+            "object_dialogue": true,
+            "object_dialogue_digest": "fdbac15a7de64eeeb4a1ba63d9e5341bb69f7cc7a122160d3254be15bb045da4"
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "POST",
+          "path": "/chat",
+          "body": {
+            "text": "이 사물 변경을 승인할게",
+            "messages": [
+              {
+                "role": "user",
+                "content": "사물 목록을 보여줘"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+              },
+              {
+                "role": "user",
+                "content": "1번 사물을 선택할게"
+              },
+              {
+                "role": "assistant",
+                "content": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+              },
+              {
+                "role": "user",
+                "content": "이 사물의 연결을 정정할게"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 기타 / 원문: 기타 연습했어\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요."
+              },
+              {
+                "role": "user",
+                "content": "1번 연결을 정정할게"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 업무 노트북 / 별개의 대상\n“1번 대상으로 옮겨줘”로 정확한 대상을 선택해 주세요. 아직 변경하지 않았어요."
+              },
+              {
+                "role": "user",
+                "content": "1번 대상으로 옮겨줘"
+              },
+              {
+                "role": "assistant",
+                "content": "개인 노트북에서 업무 노트북로 선택한 연결 한 건을 정정할 계획이에요. 이 승인은 계획 저장만 하며 아직 연결을 옮기지 않아요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요."
+              }
+            ],
+            "request_id": "6e6cb8d2-9797-4fa1-9ebf-d0310d6bc4ce",
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "object_dialogue_ref": "12f7892c-b20a-4a63-9370-3d7a7df66b64"
+          },
+          "asgi_status": 200,
+          "SQL": 1193,
+          "DML": 15,
+          "status": 200,
+          "response": {
+            "reply": "정정 계획을 저장했어요. 연결은 아직 바뀌지 않았어요.\n개인 노트북에서 업무 노트북로 선택한 Mention 연결 한 건만 실제로 옮겨요. 별칭·다른 경험을 합치거나 이동하지 않고 원본과 정정 이력을 보존해요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요.",
+            "state_summary": "사물 기억 대화",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "user_message_id": "6ef035d7-04d3-481b-9ed5-4d8c20e04254",
+            "request_id": "6e6cb8d2-9797-4fa1-9ebf-d0310d6bc4ce",
+            "analysis_status": "NOT_RUN",
+            "object_dialogue": true,
+            "object_dialogue_digest": "83524af4acbe4eb6cc7c552458704fee292a02178477eb78adee265f88904db0"
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "POST",
+          "path": "/chat",
+          "body": {
+            "text": "이 사물 변경을 승인할게",
+            "messages": [
+              {
+                "role": "user",
+                "content": "사물 목록을 보여줘"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n2번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요."
+              },
+              {
+                "role": "user",
+                "content": "1번 사물을 선택할게"
+              },
+              {
+                "role": "assistant",
+                "content": "개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요."
+              },
+              {
+                "role": "user",
+                "content": "이 사물의 연결을 정정할게"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 기타 / 원문: 기타 연습했어\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요."
+              },
+              {
+                "role": "user",
+                "content": "1번 연결을 정정할게"
+              },
+              {
+                "role": "assistant",
+                "content": "1번: 업무 노트북 / 별개의 대상\n“1번 대상으로 옮겨줘”로 정확한 대상을 선택해 주세요. 아직 변경하지 않았어요."
+              },
+              {
+                "role": "user",
+                "content": "1번 대상으로 옮겨줘"
+              },
+              {
+                "role": "assistant",
+                "content": "개인 노트북에서 업무 노트북로 선택한 연결 한 건을 정정할 계획이에요. 이 승인은 계획 저장만 하며 아직 연결을 옮기지 않아요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요."
+              },
+              {
+                "role": "user",
+                "content": "이 사물 변경을 승인할게"
+              },
+              {
+                "role": "assistant",
+                "content": "정정 계획을 저장했어요. 연결은 아직 바뀌지 않았어요.\n개인 노트북에서 업무 노트북로 선택한 Mention 연결 한 건만 실제로 옮겨요. 별칭·다른 경험을 합치거나 이동하지 않고 원본과 정정 이력을 보존해요.\n정정할 최초 사용자 보고: 기타 연습했어\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요."
+              }
+            ],
+            "request_id": "33f9959e-6b8f-4d36-86fd-8a301c6d7e6d",
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "object_dialogue_ref": "6e6cb8d2-9797-4fa1-9ebf-d0310d6bc4ce"
+          },
+          "asgi_status": 200,
+          "SQL": 1342,
+          "DML": 17,
+          "status": 200,
+          "response": {
+            "reply": "승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.",
+            "state_summary": "사물 기억 대화",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "user_message_id": "90e27c2c-707e-428d-808b-26de287efb65",
+            "request_id": "33f9959e-6b8f-4d36-86fd-8a301c6d7e6d",
+            "analysis_status": "NOT_RUN",
+            "object_dialogue": true,
+            "object_dialogue_digest": "dfaebf0b76d6629c8e1acde7f3d532edf9368f356eb441d7b193d09e85eb4879"
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "GET",
+          "path": "/account",
+          "body": null,
+          "status": 200,
+          "response": {
+            "user_id": "8748f103-ccce-4da8-b308-09d026d02123"
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "GET",
+          "path": "/recommendations/display?conversation_id=16626804-2adb-4ff1-b49a-522566ff04ec&message_id=b7ea6cb2-4baf-4b73-a9c7-bef3835025e9",
+          "body": null,
+          "asgi_status": 200,
+          "SQL": 160,
+          "DML": 0,
+          "status": 200,
+          "response": {
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "message_id": "b7ea6cb2-4baf-4b73-a9c7-bef3835025e9",
+            "content_role": "response",
+            "state": "restricted",
+            "reply": null
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "GET",
+          "path": "/recommendations/display?conversation_id=16626804-2adb-4ff1-b49a-522566ff04ec&message_id=f47da55a-84e5-4e55-9cd2-5a342adc60d1",
+          "body": null,
+          "asgi_status": 200,
+          "SQL": 160,
+          "DML": 0,
+          "status": 200,
+          "response": {
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "message_id": "f47da55a-84e5-4e55-9cd2-5a342adc60d1",
+            "content_role": "response",
+            "state": "restricted",
+            "reply": null
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "GET",
+          "path": "/recommendations/display?conversation_id=16626804-2adb-4ff1-b49a-522566ff04ec&message_id=f0a31dd8-1511-44c9-8329-9e056d98b800",
+          "body": null,
+          "asgi_status": 200,
+          "SQL": 160,
+          "DML": 0,
+          "status": 200,
+          "response": {
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "message_id": "f0a31dd8-1511-44c9-8329-9e056d98b800",
+            "content_role": "response",
+            "state": "restricted",
+            "reply": null
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "GET",
+          "path": "/recommendations/display?conversation_id=16626804-2adb-4ff1-b49a-522566ff04ec&message_id=eca838b5-1bfa-4a39-aab1-faa22800f5d2",
+          "body": null,
+          "asgi_status": 200,
+          "SQL": 160,
+          "DML": 0,
+          "status": 200,
+          "response": {
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "message_id": "eca838b5-1bfa-4a39-aab1-faa22800f5d2",
+            "content_role": "response",
+            "state": "restricted",
+            "reply": null
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "GET",
+          "path": "/recommendations/display?conversation_id=16626804-2adb-4ff1-b49a-522566ff04ec&message_id=a9571e15-9cdc-4dcd-8db8-4320a2130368",
+          "body": null,
+          "asgi_status": 200,
+          "SQL": 156,
+          "DML": 0,
+          "status": 200,
+          "response": {
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "message_id": "a9571e15-9cdc-4dcd-8db8-4320a2130368",
+            "content_role": "response",
+            "state": "restricted",
+            "reply": null
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "GET",
+          "path": "/recommendations/display?conversation_id=16626804-2adb-4ff1-b49a-522566ff04ec&message_id=6ef035d7-04d3-481b-9ed5-4d8c20e04254",
+          "body": null,
+          "asgi_status": 200,
+          "SQL": 156,
+          "DML": 0,
+          "status": 200,
+          "response": {
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "message_id": "6ef035d7-04d3-481b-9ed5-4d8c20e04254",
+            "content_role": "response",
+            "state": "restricted",
+            "reply": null
+          }
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "method": "GET",
+          "path": "/recommendations/display?conversation_id=16626804-2adb-4ff1-b49a-522566ff04ec&message_id=90e27c2c-707e-428d-808b-26de287efb65",
+          "body": null,
+          "asgi_status": 200,
+          "SQL": 302,
+          "DML": 0,
+          "status": 200,
+          "response": {
+            "conversation_id": "16626804-2adb-4ff1-b49a-522566ff04ec",
+            "message_id": "90e27c2c-707e-428d-808b-26de287efb65",
+            "content_role": "response",
+            "state": "allowed",
+            "reply": "승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요."
+          }
+        }
+      ],
+      "blocked": [
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.gstatic.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "HCWEB01-object-approval",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "update.googleapis.com:443"
+        }
+      ]
+    },
+    {
+      "version": "158.0.8127.38",
+      "headless": true,
+      "results": [
+        {
+          "id": "HCWEB02-place-recommendation",
+          "status": "PASS",
+          "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+          "recommendation_delta": 1,
+          "auto_chat": 0,
+          "storage_preserved": true,
+          "changed_source_hidden": true,
+          "scope": "Actual UI, typed controlled model candidate, real ASGI; exact preference source changed by test controller"
+        }
+      ],
+      "page_errors": [],
+      "actual_model": "NOT_RUN",
+      "native": "NOT_RUN",
+      "cleanup": {
+        "worker_stopped": true,
+        "servers_stopped": true
+      },
+      "HTTP": [
+        {
+          "stage": "INIT",
+          "method": "GET",
+          "path": "/account",
+          "body": null,
+          "status": 200,
+          "response": {
+            "user_id": "4a7cf922-b9bd-4c05-add4-e5cbe10c9f92"
+          }
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "method": "POST",
+          "path": "/chat",
+          "body": {
+            "text": "독서할 장소를 추천해줘.",
+            "messages": [],
+            "request_id": "669ccfc5-dbf0-4a1b-9263-83a8c99e8aa3"
+          },
+          "asgi_status": 200,
+          "SQL": 1031,
+          "DML": 15,
+          "status": 200,
+          "response": {
+            "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "독서할 장소를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "bc4d0863-1fd5-4e86-99d0-a1ef031c1662",
+            "user_message_id": "be1e727d-c062-4293-845b-357048aef98b",
+            "request_id": "669ccfc5-dbf0-4a1b-9263-83a8c99e8aa3",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "method": "POST",
+          "path": "/extract-daily-trace",
+          "body": {
+            "text": "독서할 장소를 추천해줘.",
+            "current_date": "2026-11-30"
+          },
+          "status": 200,
+          "response": {
+            "has_trace": false
+          }
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "method": "GET",
+          "path": "/account",
+          "body": null,
+          "status": 200,
+          "response": {
+            "user_id": "4a7cf922-b9bd-4c05-add4-e5cbe10c9f92"
+          }
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "method": "GET",
+          "path": "/recommendations/display?conversation_id=bc4d0863-1fd5-4e86-99d0-a1ef031c1662&message_id=be1e727d-c062-4293-845b-357048aef98b",
+          "body": null,
+          "asgi_status": 200,
+          "SQL": 172,
+          "DML": 0,
+          "status": 200,
+          "response": {
+            "conversation_id": "bc4d0863-1fd5-4e86-99d0-a1ef031c1662",
+            "message_id": "be1e727d-c062-4293-845b-357048aef98b",
+            "content_role": "proposal",
+            "state": "allowed",
+            "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요."
+          }
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "method": "GET",
+          "path": "/account",
+          "body": null,
+          "status": 200,
+          "response": {
+            "user_id": "4a7cf922-b9bd-4c05-add4-e5cbe10c9f92"
+          }
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "method": "GET",
+          "path": "/recommendations/display?conversation_id=bc4d0863-1fd5-4e86-99d0-a1ef031c1662&message_id=be1e727d-c062-4293-845b-357048aef98b",
+          "body": null,
+          "asgi_status": 200,
+          "SQL": 9,
+          "DML": 0,
+          "status": 200,
+          "response": {
+            "conversation_id": "bc4d0863-1fd5-4e86-99d0-a1ef031c1662",
+            "message_id": "be1e727d-c062-4293-845b-357048aef98b",
+            "content_role": "proposal",
+            "state": "restricted",
+            "reply": null
+          }
+        }
+      ],
+      "blocked": [
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.gstatic.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "INIT",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "accounts.google.com:443"
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "content-autofill.googleapis.com:443"
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "www.google.com:443"
+        },
+        {
+          "stage": "HCWEB02-place-recommendation",
+          "kind": "reject_proxy",
+          "method": "CONNECT",
+          "target": "update.googleapis.com:443"
+        }
+      ]
+    }
+  ],
+  "scope": "Chrome158 headless Expo48; post-render/reload DOM, not full first-paint or native restart"
+}

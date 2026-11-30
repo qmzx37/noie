@@ -1,0 +1,23 @@
+{
+  "AST": {
+    "status": "PASS",
+    "files": [
+      "backend/agent/chat_recommendation_binding.py",
+      "backend/agent/object_dialogue.py",
+      "backend/agent/place_experience_service.py",
+      "backend/agent/place_suggestion.py",
+      "backend/agent/thing_effective_service.py",
+      "backend/evals/d_common_hotpath_tests.py"
+    ]
+  },
+  "TypeScript": {
+    "status": "PASS",
+    "scope": "Existing isolated source; mobile77 runtime hashes equal current product"
+  },
+  "diff_check": "PASS",
+  "Mobile": "unchanged",
+  "Migration": "not performed",
+  "actual_model": "NOT_RUN",
+  "PostgreSQL": "NOT_RUN",
+  "iPhone": "NOT_RUN"
+}

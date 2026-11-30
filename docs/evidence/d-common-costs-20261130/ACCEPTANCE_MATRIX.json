@@ -1,0 +1,189 @@
+{
+  "groups": {
+    "object-receipt-after": [
+      {
+        "id": "HOAPPLY",
+        "status": "PASS"
+      }
+    ],
+    "object-final": [
+      {
+        "id": "HOAPPLY",
+        "status": "PASS"
+      },
+      {
+        "id": "HOFINALIZE",
+        "status": "PASS"
+      }
+    ],
+    "object-safety": [
+      {
+        "id": "X02",
+        "status": "PASS"
+      },
+      {
+        "id": "X03",
+        "status": "PASS"
+      },
+      {
+        "id": "X04",
+        "status": "PASS"
+      },
+      {
+        "id": "X05",
+        "status": "PASS"
+      },
+      {
+        "id": "X06",
+        "status": "PASS"
+      },
+      {
+        "id": "X08",
+        "status": "PASS"
+      },
+      {
+        "id": "X10",
+        "status": "PASS"
+      },
+      {
+        "id": "X12",
+        "status": "PASS"
+      },
+      {
+        "id": "X14",
+        "status": "PASS"
+      },
+      {
+        "id": "X15",
+        "status": "PASS"
+      },
+      {
+        "id": "X16",
+        "status": "PASS"
+      },
+      {
+        "id": "X17",
+        "status": "PASS"
+      }
+    ],
+    "place-final": [
+      {
+        "id": "HPPLACE",
+        "status": "PASS"
+      }
+    ],
+    "place-safety": [
+      {
+        "id": "NB02",
+        "status": "PASS"
+      },
+      {
+        "id": "NB03",
+        "status": "PASS"
+      },
+      {
+        "id": "NB04",
+        "status": "PASS"
+      },
+      {
+        "id": "NB05",
+        "status": "PASS"
+      },
+      {
+        "id": "NB06",
+        "status": "PASS"
+      },
+      {
+        "id": "NC01",
+        "status": "PASS"
+      },
+      {
+        "id": "NC02",
+        "status": "PASS"
+      },
+      {
+        "id": "NC03",
+        "status": "PASS"
+      },
+      {
+        "id": "NC04",
+        "status": "PASS"
+      },
+      {
+        "id": "NR01",
+        "status": "PASS"
+      },
+      {
+        "id": "NR02",
+        "status": "PASS"
+      },
+      {
+        "id": "NR03",
+        "status": "PASS"
+      },
+      {
+        "id": "NR04",
+        "status": "PASS"
+      },
+      {
+        "id": "NX03",
+        "status": "PASS"
+      },
+      {
+        "id": "QC02",
+        "status": "PASS"
+      },
+      {
+        "id": "SQ01",
+        "status": "PASS"
+      }
+    ],
+    "shared-after": [
+      {
+        "id": "DCNORMAL",
+        "status": "PASS"
+      },
+      {
+        "id": "DCSYNTHESIS",
+        "status": "PASS"
+      },
+      {
+        "id": "DCTASK",
+        "status": "PASS"
+      },
+      {
+        "id": "DCREPAIR",
+        "status": "PASS"
+      },
+      {
+        "id": "DCLOSS",
+        "status": "PASS"
+      },
+      {
+        "id": "DCFENCES",
+        "status": "PASS"
+      },
+      {
+        "id": "DCPOSTMODEL",
+        "status": "PASS"
+      },
+      {
+        "id": "DCTIE",
+        "status": "PASS"
+      },
+      {
+        "id": "DCTEMPORALCLOCK",
+        "status": "PASS"
+      },
+      {
+        "id": "DCCORRECTION",
+        "status": "PASS"
+      }
+    ]
+  },
+  "counting": "Separate runs, overlapping IDs and strengthened checks; do not add repeated HOAPPLY/X08 to an intelligence PASS total",
+  "T12": "Original FAIL preserved; new ordered-clock/tie semantic cases PASS",
+  "original_fixture": "Old Place schema failure preserved separately; current fixed fixture PASS",
+  "bounded_local": "Closure supportable for confirmed common contracts; no mandatory reproduced product defect remains in tested scope",
+  "overall": "D-common PARTIAL"
+}

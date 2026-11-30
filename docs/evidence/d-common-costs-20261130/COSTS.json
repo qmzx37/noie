@@ -1,0 +1,952 @@
+{
+  "Object": {
+    "before": {
+      "run": "object-receipt-before",
+      "SQL": 1908,
+      "DML": 17,
+      "replay_SQL": 654,
+      "replay_DML": 1,
+      "reply": "승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.",
+      "profile": {
+        "profile": "same-snapshot-natural-apply",
+        "SQL": 1908,
+        "leaves": {
+          "chat_persistence_service.py:_resolve_context": 2,
+          "account_write_guard.py:lock_account_for_write": 12,
+          "chat_persistence_service.py:begin_chat_request": 2,
+          "chat_request_lifecycle.py:database_now": 5,
+          "chat_completion_guard.py:_before_commit": 5,
+          "chat_schedule_binding.py:validate_schedule_commit": 6,
+          "daily_derived_binding.py:epoch": 4,
+          "main.py:chat": 1,
+          "memory_use_policy_service.py:source_view": 250,
+          "object_dialogue.py:previous": 3,
+          "place_memory_service.py:reject_superseded_response": 1,
+          "place_dialogue.py:verify_dialogue": 1,
+          "object_dialogue.py:verify": 1,
+          "thing_management_service.py:request_source_binding": 124,
+          "thing_correction_service.py:request_message": 124,
+          "thing_app_service.py:require_app_account": 8,
+          "thing_reference_service.py:read_thing_identity_reference": 16,
+          "object_identity_service.py:validate_identity_action": 28,
+          "thing_effective_service.py:has_applications": 80,
+          "object_mention_service.py:read_object_mentions": 120,
+          "object_reference_service.py:preview_activity_object_reference": 40,
+          "object_mention_service.py:validate_object_source": 40,
+          "object_identity_service.py:read_identity_mention_source": 120,
+          "object_identity_service.py:validate_identity_source": 48,
+          "object_identity_service.py:_saved_bundle": 72,
+          "thing_management_service.py:_rows": 60,
+          "thing_management_service.py:validate_thing_history": 60,
+          "thing_management_service.py:validated_thing_target": 80,
+          "thing_effective_service.py:_rows": 186,
+          "object_identity_service.py:validate_identity_origin": 56,
+          "thing_effective_service.py:replay_effective_history": 30,
+          "thing_management_service.py:information_history": 8,
+          "thing_information_service.py:current_experiences": 8,
+          "thing_information_service.py:read_thing_information": 8,
+          "thing_report_service.py:reports": 8,
+          "object_dialogue.py:thing": 16,
+          "object_dialogue.py:action": 5,
+          "thing_correction_service.py:validate_action": 16,
+          "thing_correction_service.py:apply_material": 14,
+          "object_dialogue.py:validate_approval": 70,
+          "thing_transition_service.py:_approved": 7,
+          "thing_transition_service.py:validated_plan_sources": 14,
+          "thing_transition_service.py:_receipt": 19,
+          "object_context.py:verify_response": 1,
+          "memory_use_policy_service.py:validate_source_grants": 3,
+          "memory_use_policy_service.py:source_views": 6,
+          "recommendation_service.py:_bound_chat_pairs": 2,
+          "object_dialogue.py:turn": 3,
+          "action_service.py:_transition_confirmation": 2,
+          "executor_service.py:_acquire_lease": 3,
+          "chat_request_lifecycle.py:_guard_action": 4,
+          "recommendation_service.py:require_public_chat_action": 1,
+          "thing_transition_executor.py:thing_transition_executor": 17,
+          "thing_effective_service.py:_action": 36,
+          "thing_effective_service.py:_replay_application": 36,
+          "executor_service.py:_finish_success": 2,
+          "object_dialogue.py:review": 1,
+          "chat_request_lifecycle.py:_guard_request": 5,
+          "object_dialogue.py:handle": 1,
+          "chat_persistence_service.py:complete_chat_request": 3,
+          "chat_persistence_service.py:_insert_chat_assistant": 1,
+          "chat_persistence_service.py:_transition_managed_request": 2,
+          "chat_completion_guard.py:_execute_targets": 1
+        },
+        "top_queries": [
+          {
+            "sql": "SELECT messages.id, messages.conversation_id, messages.user_id, messages.role, messages.content, messages.created_at, messages.metadata \nFROM messages \nWHERE messages.id = ?",
+            "count": 201
+          },
+          {
+            "sql": "SELECT NOT (EXISTS (SELECT messages_1.id \nFROM messages AS messages_1 JOIN conversations AS conversations_1 ON conversations_1.id = messages_1.conversation_id \nWHERE messages_1.id = ? AND messages_1.user_id = ? AND (CAST(JSON_EXTRACT(messages_1.metadata, ?) AS VARCHAR) IS NOT NULL OR CAST(JSON_EXTRACT(conversations_1.metadata, ?) AS VARCHAR) IS NOT NULL))) AND NOT (EXISTS (SELECT daily_life_event_revisions.id \nFROM daily_life_event_revisions JOIN daily_life_events ON daily_life_events.id = daily_life_event_revisions.daily_life_event_id JOIN agent_actions AS agent_actions_1 ON agent_actions_1.id = daily_life_event_revisions.agent_action_id AND agent_actions_1.user_id = daily_life_event_revisions.user_id \nWHERE daily_life_event_revisions.user_id = ? AND daily_life_events.user_id = ? AND (daily_life_events.message_id = ? OR agent_actions_1.message_id = ?))) AS anon_1",
+            "count": 125
+          },
+          {
+            "sql": "SELECT DISTINCT memories.id, memories.user_id, memories.supersedes_memory_id, memories.content, memories.kind, memories.importance, memories.confidence, memories.status, memories.metadata, memories.explicit_use_deny_mask, memories.effective_use_deny_mask, memories.use_policy_revision, memories.use_policy_rules, memories.deleted_at, memories.created_at, memories.updated_at \nFROM memories JOIN memory_evidence ON memories.id = memory_evidence.memory_id \nWHERE memory_evidence.message_id = ? AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?\n LIMIT ? OFFSET ?",
+            "count": 125
+          },
+          {
+            "sql": "SELECT messages.content \nFROM messages JOIN conversations ON conversations.id = messages.conversation_id \nWHERE messages.id = ? AND messages.user_id = ? AND messages.role = ? AND messages.conversation_id = ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL",
+            "count": 124
+          },
+          {
+            "sql": "SELECT thing_transition_applications.id \nFROM thing_transition_applications \nWHERE thing_transition_applications.source_identity_id = ? OR thing_transition_applications.target_identity_id = ?\n LIMIT ? OFFSET ?",
+            "count": 80
+          },
+          {
+            "sql": "SELECT agent_actions.id, agent_actions.user_id, agent_actions.conversation_id, agent_actions.message_id, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at, agent_actions.updated_at \nFROM agent_actions \nWHERE agent_actions.id = ? AND agent_actions.user_id = ?",
+            "count": 80
+          },
+          {
+            "sql": "SELECT object_identities.revision \nFROM object_identities \nWHERE object_identities.id = ?",
+            "count": 68
+          },
+          {
+            "sql": "SELECT object_aliases.id, object_aliases.user_id, object_aliases.identity_id, object_aliases.agent_action_id, object_aliases.label, object_aliases.naming_basis, object_aliases.is_primary, object_aliases.status, object_aliases.supersedes_alias_id, object_aliases.deleted_at, object_aliases.created_at, object_aliases.updated_at \nFROM object_aliases \nWHERE object_aliases.identity_id = ?",
+            "count": 60
+          },
+          {
+            "sql": "SELECT object_mention_identity_links.id, object_mention_identity_links.user_id, object_mention_identity_links.mention_id, object_mention_identity_links.identity_id, object_mention_identity_links.agent_action_id, object_mention_identity_links.basis, object_mention_identity_links.status, object_mention_identity_links.supersedes_link_id, object_mention_identity_links.deleted_at, object_mention_identity_links.created_at, object_mention_identity_links.updated_at \nFROM object_mention_identity_links \nWHERE object_mention_identity_links.identity_id = ?",
+            "count": 60
+          },
+          {
+            "sql": "SELECT agent_actions.id, agent_actions.user_id, agent_actions.conversation_id, agent_actions.message_id, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at, agent_actions.updated_at \nFROM agent_actions \nWHERE agent_actions.tool_name IN (?, ?, ?, ?, ?) AND CAST(JSON_EXTRACT(agent_actions.arguments, ?) AS VARCHAR) = ?",
+            "count": 60
+          },
+          {
+            "sql": "SELECT object_identities.id, object_identities.user_id, object_identities.agent_action_id, object_identities.kind, object_identities.status, object_identities.revision, object_identities.deleted_at, object_identities.created_at, object_identities.updated_at \nFROM object_identities \nWHERE object_identities.agent_action_id = ?",
+            "count": 52
+          },
+          {
+            "sql": "SELECT agent_actions.id, agent_actions.user_id, agent_actions.conversation_id, agent_actions.message_id, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at, agent_actions.updated_at \nFROM agent_actions \nWHERE agent_actions.id = ? AND agent_actions.user_id = ? AND agent_actions.status = ? AND (EXISTS (SELECT users.id \nFROM users \nWHERE users.id = agent_actions.user_id AND users.deleted_at IS NULL)) AND (agent_actions.conversation_id IS NULL OR (EXISTS (SELECT conversations.id \nFROM conversations \nWHERE conversations.id = agent_actions.conversation_id AND conversations.user_id = agent_actions.user_id AND conversations.deleted_at IS NULL))) AND (agent_actions.message_id IS NULL OR (EXISTS (SELECT messages.id \nFROM messages JOIN conversations ON messages.conversation_id = conversations.id \nWHERE messages.id = agent_actions.message_id AND conversations.user_id = agent_actions.user_id AND conversations.deleted_at IS NULL AND (messages.role = ? AND messages.user_id = agent_actions.user_id OR messages.role IN (?, ?) AND (messages.user_id IS NULL OR messages.user_id = agent_actions.user_id)) AND (agent_actions.conversation_id IS NULL OR messages.conversation_id = agent_actions.conversation_id))))",
+            "count": 49
+          },
+          {
+            "sql": "SELECT users.id \nFROM users \nWHERE users.id = ? AND users.deleted_at IS NULL",
+            "count": 48
+          },
+          {
+            "sql": "SELECT object_mention_identity_links.id, object_mention_identity_links.user_id, object_mention_identity_links.mention_id, object_mention_identity_links.identity_id, object_mention_identity_links.agent_action_id, object_mention_identity_links.basis, object_mention_identity_links.status, object_mention_identity_links.supersedes_link_id, object_mention_identity_links.deleted_at, object_mention_identity_links.created_at, object_mention_identity_links.updated_at \nFROM object_mention_identity_links \nWHERE object_mention_identity_links.mention_id = ? AND object_mention_identity_links.status = ? AND object_mention_identity_links.deleted_at IS NULL",
+            "count": 42
+          },
+          {
+            "sql": "SELECT chat_requests.request_id, chat_requests.conversation_id, chat_requests.request_hash, chat_requests.user_message_id, chat_requests.assistant_message_id, chat_requests.status, chat_requests.response, chat_requests.lease_owner, chat_requests.fence_epoch, chat_requests.lease_expires_at, chat_requests.expired_at, chat_requests.created_at, chat_requests.updated_at \nFROM chat_requests \nWHERE chat_requests.request_id = ?",
+            "count": 41
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "provider_calls": {}
+        },
+        {
+          "executed_tools": [
+            "apply_thing_link_correction"
+          ]
+        }
+      ],
+      "invariants": {
+        "source": "07b51b83-f435-47c4-9bf6-d0ff4e91c088",
+        "target": "6a573d36-e1e2-45a4-9c43-8cd2613417c6",
+        "source_revision": 2,
+        "target_revision": 2,
+        "source_links": 0,
+        "target_links": 2,
+        "aliases": 2,
+        "links": 3,
+        "action": "c102ce52-810a-5266-b2ed-0cc7b96c6820",
+        "attempts": 1,
+        "binding": "c20fdd669c95b4351dc4ae983d90e9f5237035ede541afbd4852e0ba717930ce"
+      }
+    },
+    "after": {
+      "run": "object-receipt-after",
+      "SQL": 1342,
+      "DML": 17,
+      "replay_SQL": 304,
+      "replay_DML": 1,
+      "reply": "승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.",
+      "profile": {
+        "profile": "same-snapshot-natural-apply",
+        "SQL": 1342,
+        "leaves": {
+          "chat_persistence_service.py:_resolve_context": 2,
+          "account_write_guard.py:lock_account_for_write": 12,
+          "chat_persistence_service.py:begin_chat_request": 2,
+          "chat_request_lifecycle.py:database_now": 5,
+          "chat_completion_guard.py:_before_commit": 5,
+          "chat_schedule_binding.py:validate_schedule_commit": 6,
+          "daily_derived_binding.py:epoch": 4,
+          "main.py:chat": 1,
+          "memory_use_policy_service.py:source_view": 166,
+          "object_dialogue.py:previous": 3,
+          "place_memory_service.py:reject_superseded_response": 1,
+          "place_dialogue.py:verify_dialogue": 1,
+          "object_dialogue.py:verify": 1,
+          "thing_management_service.py:request_source_binding": 82,
+          "thing_correction_service.py:request_message": 82,
+          "thing_app_service.py:require_app_account": 8,
+          "thing_reference_service.py:read_thing_identity_reference": 16,
+          "object_identity_service.py:validate_identity_action": 24,
+          "thing_effective_service.py:has_applications": 64,
+          "object_mention_service.py:read_object_mentions": 78,
+          "object_reference_service.py:preview_activity_object_reference": 26,
+          "object_mention_service.py:validate_object_source": 26,
+          "object_identity_service.py:read_identity_mention_source": 78,
+          "object_identity_service.py:validate_identity_source": 40,
+          "object_identity_service.py:_saved_bundle": 60,
+          "thing_management_service.py:_rows": 44,
+          "thing_management_service.py:validate_thing_history": 44,
+          "thing_management_service.py:validated_thing_target": 64,
+          "thing_effective_service.py:_rows": 95,
+          "object_identity_service.py:validate_identity_origin": 40,
+          "thing_effective_service.py:replay_effective_history": 16,
+          "thing_management_service.py:information_history": 8,
+          "thing_information_service.py:current_experiences": 8,
+          "thing_information_service.py:read_thing_information": 8,
+          "thing_report_service.py:reports": 8,
+          "object_dialogue.py:thing": 16,
+          "object_dialogue.py:action": 5,
+          "thing_correction_service.py:validate_action": 16,
+          "thing_correction_service.py:apply_material": 14,
+          "object_dialogue.py:validate_approval": 42,
+          "thing_transition_service.py:_approved": 7,
+          "thing_transition_service.py:validated_plan_sources": 14,
+          "thing_transition_service.py:_receipt": 12,
+          "object_context.py:verify_response": 1,
+          "memory_use_policy_service.py:validate_source_grants": 3,
+          "memory_use_policy_service.py:source_views": 6,
+          "recommendation_service.py:_bound_chat_pairs": 2,
+          "object_dialogue.py:turn": 3,
+          "action_service.py:_transition_confirmation": 2,
+          "executor_service.py:_acquire_lease": 3,
+          "chat_request_lifecycle.py:_guard_action": 4,
+          "recommendation_service.py:require_public_chat_action": 1,
+          "thing_transition_executor.py:thing_transition_executor": 17,
+          "thing_effective_service.py:_action": 15,
+          "thing_effective_service.py:_replay_application": 15,
+          "executor_service.py:_finish_success": 2,
+          "object_dialogue.py:review": 1,
+          "chat_request_lifecycle.py:_guard_request": 5,
+          "object_dialogue.py:handle": 1,
+          "chat_persistence_service.py:complete_chat_request": 3,
+          "chat_persistence_service.py:_insert_chat_assistant": 1,
+          "chat_persistence_service.py:_transition_managed_request": 2,
+          "chat_completion_guard.py:_execute_targets": 1
+        },
+        "top_queries": [
+          {
+            "sql": "SELECT messages.id, messages.conversation_id, messages.user_id, messages.role, messages.content, messages.created_at, messages.metadata \nFROM messages \nWHERE messages.id = ?",
+            "count": 131
+          },
+          {
+            "sql": "SELECT NOT (EXISTS (SELECT messages_1.id \nFROM messages AS messages_1 JOIN conversations AS conversations_1 ON conversations_1.id = messages_1.conversation_id \nWHERE messages_1.id = ? AND messages_1.user_id = ? AND (CAST(JSON_EXTRACT(messages_1.metadata, ?) AS VARCHAR) IS NOT NULL OR CAST(JSON_EXTRACT(conversations_1.metadata, ?) AS VARCHAR) IS NOT NULL))) AND NOT (EXISTS (SELECT daily_life_event_revisions.id \nFROM daily_life_event_revisions JOIN daily_life_events ON daily_life_events.id = daily_life_event_revisions.daily_life_event_id JOIN agent_actions AS agent_actions_1 ON agent_actions_1.id = daily_life_event_revisions.agent_action_id AND agent_actions_1.user_id = daily_life_event_revisions.user_id \nWHERE daily_life_event_revisions.user_id = ? AND daily_life_events.user_id = ? AND (daily_life_events.message_id = ? OR agent_actions_1.message_id = ?))) AS anon_1",
+            "count": 83
+          },
+          {
+            "sql": "SELECT DISTINCT memories.id, memories.user_id, memories.supersedes_memory_id, memories.content, memories.kind, memories.importance, memories.confidence, memories.status, memories.metadata, memories.explicit_use_deny_mask, memories.effective_use_deny_mask, memories.use_policy_revision, memories.use_policy_rules, memories.deleted_at, memories.created_at, memories.updated_at \nFROM memories JOIN memory_evidence ON memories.id = memory_evidence.memory_id \nWHERE memory_evidence.message_id = ? AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?\n LIMIT ? OFFSET ?",
+            "count": 83
+          },
+          {
+            "sql": "SELECT messages.content \nFROM messages JOIN conversations ON conversations.id = messages.conversation_id \nWHERE messages.id = ? AND messages.user_id = ? AND messages.role = ? AND messages.conversation_id = ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL",
+            "count": 82
+          },
+          {
+            "sql": "SELECT thing_transition_applications.id \nFROM thing_transition_applications \nWHERE thing_transition_applications.source_identity_id = ? OR thing_transition_applications.target_identity_id = ?\n LIMIT ? OFFSET ?",
+            "count": 64
+          },
+          {
+            "sql": "SELECT agent_actions.id, agent_actions.user_id, agent_actions.conversation_id, agent_actions.message_id, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at, agent_actions.updated_at \nFROM agent_actions \nWHERE agent_actions.id = ? AND agent_actions.user_id = ?",
+            "count": 52
+          },
+          {
+            "sql": "SELECT object_identities.revision \nFROM object_identities \nWHERE object_identities.id = ?",
+            "count": 46
+          },
+          {
+            "sql": "SELECT object_identities.id, object_identities.user_id, object_identities.agent_action_id, object_identities.kind, object_identities.status, object_identities.revision, object_identities.deleted_at, object_identities.created_at, object_identities.updated_at \nFROM object_identities \nWHERE object_identities.agent_action_id = ?",
+            "count": 44
+          },
+          {
+            "sql": "SELECT agent_actions.id, agent_actions.user_id, agent_actions.conversation_id, agent_actions.message_id, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at, agent_actions.updated_at \nFROM agent_actions \nWHERE agent_actions.id = ? AND agent_actions.user_id = ? AND agent_actions.status = ? AND (EXISTS (SELECT users.id \nFROM users \nWHERE users.id = agent_actions.user_id AND users.deleted_at IS NULL)) AND (agent_actions.conversation_id IS NULL OR (EXISTS (SELECT conversations.id \nFROM conversations \nWHERE conversations.id = agent_actions.conversation_id AND conversations.user_id = agent_actions.user_id AND conversations.deleted_at IS NULL))) AND (agent_actions.message_id IS NULL OR (EXISTS (SELECT messages.id \nFROM messages JOIN conversations ON messages.conversation_id = conversations.id \nWHERE messages.id = agent_actions.message_id AND conversations.user_id = agent_actions.user_id AND conversations.deleted_at IS NULL AND (messages.role = ? AND messages.user_id = agent_actions.user_id OR messages.role IN (?, ?) AND (messages.user_id IS NULL OR messages.user_id = agent_actions.user_id)) AND (agent_actions.conversation_id IS NULL OR messages.conversation_id = agent_actions.conversation_id))))",
+            "count": 41
+          },
+          {
+            "sql": "SELECT object_aliases.id, object_aliases.user_id, object_aliases.identity_id, object_aliases.agent_action_id, object_aliases.label, object_aliases.naming_basis, object_aliases.is_primary, object_aliases.status, object_aliases.supersedes_alias_id, object_aliases.deleted_at, object_aliases.created_at, object_aliases.updated_at \nFROM object_aliases \nWHERE object_aliases.identity_id = ?",
+            "count": 38
+          },
+          {
+            "sql": "SELECT object_mention_identity_links.id, object_mention_identity_links.user_id, object_mention_identity_links.mention_id, object_mention_identity_links.identity_id, object_mention_identity_links.agent_action_id, object_mention_identity_links.basis, object_mention_identity_links.status, object_mention_identity_links.supersedes_link_id, object_mention_identity_links.deleted_at, object_mention_identity_links.created_at, object_mention_identity_links.updated_at \nFROM object_mention_identity_links \nWHERE object_mention_identity_links.identity_id = ?",
+            "count": 38
+          },
+          {
+            "sql": "SELECT agent_actions.id, agent_actions.user_id, agent_actions.conversation_id, agent_actions.message_id, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at, agent_actions.updated_at \nFROM agent_actions \nWHERE agent_actions.tool_name IN (?, ?, ?, ?, ?) AND CAST(JSON_EXTRACT(agent_actions.arguments, ?) AS VARCHAR) = ?",
+            "count": 38
+          },
+          {
+            "sql": "SELECT users.id \nFROM users \nWHERE users.id = ? AND users.deleted_at IS NULL",
+            "count": 34
+          },
+          {
+            "sql": "SELECT object_aliases.id, object_aliases.user_id, object_aliases.identity_id, object_aliases.agent_action_id, object_aliases.label, object_aliases.naming_basis, object_aliases.is_primary, object_aliases.status, object_aliases.supersedes_alias_id, object_aliases.deleted_at, object_aliases.created_at, object_aliases.updated_at \nFROM object_aliases \nWHERE object_aliases.agent_action_id = ?",
+            "count": 30
+          },
+          {
+            "sql": "SELECT object_mention_identity_links.id, object_mention_identity_links.user_id, object_mention_identity_links.mention_id, object_mention_identity_links.identity_id, object_mention_identity_links.agent_action_id, object_mention_identity_links.basis, object_mention_identity_links.status, object_mention_identity_links.supersedes_link_id, object_mention_identity_links.deleted_at, object_mention_identity_links.created_at, object_mention_identity_links.updated_at \nFROM object_mention_identity_links \nWHERE object_mention_identity_links.agent_action_id = ?",
+            "count": 30
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "provider_calls": {}
+        },
+        {
+          "executed_tools": [
+            "apply_thing_link_correction"
+          ]
+        }
+      ],
+      "invariants": {
+        "source": "07b51b83-f435-47c4-9bf6-d0ff4e91c088",
+        "target": "6a573d36-e1e2-45a4-9c43-8cd2613417c6",
+        "source_revision": 2,
+        "target_revision": 2,
+        "source_links": 0,
+        "target_links": 2,
+        "aliases": 2,
+        "links": 3,
+        "action": "c102ce52-810a-5266-b2ed-0cc7b96c6820",
+        "attempts": 1,
+        "binding": "c20fdd669c95b4351dc4ae983d90e9f5237035ede541afbd4852e0ba717930ce"
+      }
+    }
+  },
+  "Place": {
+    "before": {
+      "run": "place-reference-metrics",
+      "SQL": 1203,
+      "DML": 15,
+      "profile": {
+        "snapshot_sha256": "6879e067b47922fef4734b5d70fb5accfa253459ece230b6f6f65848b032d22c",
+        "input_fingerprint": "32152259abade7307298e85d6c4ee199902774ee204a2345def5ff4e86ad8909",
+        "body": {
+          "text": "독서할 장소를 추천해줘.",
+          "conversation_id": "9d5484e0-f179-4102-88c3-bbaeae59e375",
+          "request_id": "a2868d71-98b1-4ae7-9f41-813c900c9a25"
+        },
+        "profile": "place-latest",
+        "SQL": 1203,
+        "DML": 15,
+        "leaves": {
+          "chat_persistence_service.py:_resolve_context": 2,
+          "account_write_guard.py:lock_account_for_write": 31,
+          "chat_persistence_service.py:begin_chat_request": 2,
+          "chat_request_lifecycle.py:database_now": 30,
+          "chat_completion_guard.py:_before_commit": 4,
+          "chat_schedule_binding.py:validate_schedule_commit": 4,
+          "daily_derived_binding.py:epoch": 31,
+          "main.py:chat": 1,
+          "memory_use_policy_service.py:source_view": 8,
+          "chat_agent_integration_service.py:_load_user_message": 4,
+          "object_context.py:selection": 2,
+          "memory_use_policy_service.py:validate_source_grants": 29,
+          "memory_use_policy_service.py:source_views": 312,
+          "chat_persistence_service.py:require_active_chat_user": 6,
+          "chat_request_lifecycle.py:_guard_request": 41,
+          "read_providers.py:read": 5,
+          "emotion_event_service.py:list_emotion_events": 2,
+          "body_state_event_service.py:list_body_state_events": 2,
+          "cognitive_state_event_service.py:list_cognitive_state_events": 2,
+          "schedule_source.py:read_sources": 1,
+          "place_event_service.py:resolve_current_situation": 56,
+          "place_event_service.py:list_place_events": 28,
+          "memory_use_policy_service.py:authorized_place_events": 14,
+          "place_read_scope.py:prime_histories": 28,
+          "place_experience_service.py:record_report": 56,
+          "place_event_service.py:get_place_event": 70,
+          "place_memory_service.py:validate_effect": 70,
+          "place_memory_service.py:request_source": 42,
+          "place_identity_read.py:_source": 126,
+          "place_memory_service.py:project": 28,
+          "place_memory_service.py:identity_view": 70,
+          "behavior_service.py:analyze_owned_behavior": 1,
+          "read_providers.py:read_evidence_links": 10,
+          "memory_ownership.py:pending_memory_correction_ids": 5,
+          "action_service.py:_validate_owner_context": 2,
+          "action_service.py:persist_action_plan": 3,
+          "chat_agent_integration_service.py:stage_final_chat_recommendation": 1,
+          "executor_service.py:_acquire_lease": 3,
+          "chat_request_lifecycle.py:_guard_action": 12,
+          "suggest_recommendation_executor.py:suggest_recommendation_executor": 8,
+          "chat_recommendation_binding.py:_source_snapshot": 10,
+          "executor_service.py:_finish_success": 2,
+          "chat_recommendation_binding.py:persist_recovery_binding": 4,
+          "recommendation_service.py:verify_chat_receipt": 12,
+          "chat_recommendation_binding.py:_validate_sealed_delivery": 3,
+          "chat_recommendation_binding.py:validate_recovery_binding": 6,
+          "chat_persistence_service.py:complete_chat_request": 5,
+          "recommendation_service.py:_bound_chat_pairs": 1,
+          "chat_recovery_service.py:_lock_sources": 3,
+          "chat_persistence_service.py:_insert_chat_assistant": 1,
+          "chat_persistence_service.py:_transition_managed_request": 3,
+          "chat_completion_guard.py:_execute_targets": 1
+        },
+        "model_boundary": [
+          {
+            "input_chars": 1222,
+            "output_chars": 450,
+            "refs": [
+              "current",
+              "place_0",
+              "place_1"
+            ]
+          }
+        ],
+        "received": [
+          {
+            "place_name": "Atlas",
+            "kind": "visit",
+            "created_at": "2026-11-30T10:17:24Z",
+            "report": {
+              "quote": "나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.",
+              "purpose": "독서",
+              "scope": "past",
+              "basis": "USER_REPORTED",
+              "kind": "experience"
+            },
+            "confirmed_place_label": "Atlas 별관"
+          },
+          {
+            "place_name": "Atlas",
+            "kind": "preference",
+            "preference": "like",
+            "created_at": "2026-11-30T10:17:24Z",
+            "report": {
+              "quote": "나는 독서할 때 Atlas를 좋아해.",
+              "purpose": "독서",
+              "scope": "current",
+              "basis": "USER_REPORTED",
+              "kind": "preference"
+            },
+            "confirmed_place_label": "Atlas 별관"
+          }
+        ],
+        "top_queries": [
+          {
+            "sql": "SELECT agent_actions.id, agent_actions.user_id, agent_actions.conversation_id, agent_actions.message_id, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at, agent_actions.updated_at FROM agent_actions WHERE agent_actions.id = ?",
+            "count": 117
+          },
+          {
+            "sql": "SELECT place_events.id, place_events.user_id, place_events.conversation_id, place_events.message_id, place_events.agent_action_id, place_events.place_name, place_events.kind, place_events.preference, place_events.occurred_at, place_events.source, place_events.metadata, place_events.created_at, place_events.updated_at FROM place_events JOIN users ON users.id = place_events.user_id WHERE place_events.id = ? AND place_events.user_id = ? AND users.deleted_at IS NULL",
+            "count": 70
+          },
+          {
+            "sql": "SELECT messages.id FROM messages WHERE messages.id IN (?, ?) AND NOT (NOT (EXISTS (SELECT messages_1.id FROM messages AS messages_1 JOIN conversations AS conversations_1 ON conversations_1.id = messages_1.conversation_id WHERE messages_1.id = messages.id AND messages_1.user_id = ? AND (CAST(JSON_EXTRACT(messages_1.metadata, ?) AS VARCHAR) IS NOT NULL OR CAST(JSON_EXTRACT(conversations_1.metadata, ?) AS VARCHAR) IS NOT NULL))) AND NOT (EXISTS (SELECT daily_life_event_revisions.id FROM daily_life_event_revisions JOIN daily_life_events ON daily_life_events.id = daily_life_event_revisions.daily_life_event_id JOIN agent_actions AS agent_actions_1 ON agent_actions_1.id = daily_life_event_revisions.agent_action_id AND agent_actions_1.user_id = daily_life_event_revisions.user_id WHERE daily_life_event_revisions.user_id = ? AND daily_life_events.user_id = ? AND (daily_life_events.message_id = messages.id OR agent_actions_1.message_id = messages.id)))) LIMIT ? OFFSET ?",
+            "count": 56
+          },
+          {
+            "sql": "SELECT memory_evidence.message_id, memories.id, memories.user_id, memories.supersedes_memory_id, memories.content, memories.kind, memories.importance, memories.confidence, memories.status, memories.metadata, memories.explicit_use_deny_mask, memories.effective_use_deny_mask, memories.use_policy_revision, memories.use_policy_rules, memories.deleted_at, memories.created_at, memories.updated_at FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id IN (?, ?) AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ? LIMIT ? OFFSET ?",
+            "count": 56
+          },
+          {
+            "sql": "SELECT messages.id FROM messages WHERE messages.id IN (?, ?, ?, ?, ?, ?) AND NOT (NOT (EXISTS (SELECT messages_1.id FROM messages AS messages_1 JOIN conversations AS conversations_1 ON conversations_1.id = messages_1.conversation_id WHERE messages_1.id = messages.id AND messages_1.user_id = ? AND (CAST(JSON_EXTRACT(messages_1.metadata, ?) AS VARCHAR) IS NOT NULL OR CAST(JSON_EXTRACT(conversations_1.metadata, ?) AS VARCHAR) IS NOT NULL))) AND NOT (EXISTS (SELECT daily_life_event_revisions.id FROM daily_life_event_revisions JOIN daily_life_events ON daily_life_events.id = daily_life_event_revisions.daily_life_event_id JOIN agent_actions AS agent_actions_1 ON agent_actions_1.id = daily_life_event_revisions.agent_action_id AND agent_actions_1.user_id = daily_life_event_revisions.user_id WHERE daily_life_event_revisions.user_id = ? AND daily_life_events.user_id = ? AND (daily_life_events.message_id = messages.id OR agent_actions_1.message_id = messages.id)))) LIMIT ? OFFSET ?",
+            "count": 52
+          },
+          {
+            "sql": "SELECT memory_evidence.message_id, memories.id, memories.user_id, memories.supersedes_memory_id, memories.content, memories.kind, memories.importance, memories.confidence, memories.status, memories.metadata, memories.explicit_use_deny_mask, memories.effective_use_deny_mask, memories.use_policy_revision, memories.use_policy_rules, memories.deleted_at, memories.created_at, memories.updated_at FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id IN (?, ?, ?, ?, ?, ?) AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ? LIMIT ? OFFSET ?",
+            "count": 52
+          },
+          {
+            "sql": "SELECT messages.id FROM messages WHERE messages.id IN (?) AND NOT (NOT (EXISTS (SELECT messages_1.id FROM messages AS messages_1 JOIN conversations AS conversations_1 ON conversations_1.id = messages_1.conversation_id WHERE messages_1.id = messages.id AND messages_1.user_id = ? AND (CAST(JSON_EXTRACT(messages_1.metadata, ?) AS VARCHAR) IS NOT NULL OR CAST(JSON_EXTRACT(conversations_1.metadata, ?) AS VARCHAR) IS NOT NULL))) AND NOT (EXISTS (SELECT daily_life_event_revisions.id FROM daily_life_event_revisions JOIN daily_life_events ON daily_life_events.id = daily_life_event_revisions.daily_life_event_id JOIN agent_actions AS agent_actions_1 ON agent_actions_1.id = daily_life_event_revisions.agent_action_id AND agent_actions_1.user_id = daily_life_event_revisions.user_id WHERE daily_life_event_revisions.user_id = ? AND daily_life_events.user_id = ? AND (daily_life_events.message_id = messages.id OR agent_actions_1.message_id = messages.id)))) LIMIT ? OFFSET ?",
+            "count": 48
+          },
+          {
+            "sql": "SELECT memory_evidence.message_id, memories.id, memories.user_id, memories.supersedes_memory_id, memories.content, memories.kind, memories.importance, memories.confidence, memories.status, memories.metadata, memories.explicit_use_deny_mask, memories.effective_use_deny_mask, memories.use_policy_revision, memories.use_policy_rules, memories.deleted_at, memories.created_at, memories.updated_at FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id IN (?) AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ? LIMIT ? OFFSET ?",
+            "count": 48
+          },
+          {
+            "sql": "SELECT messages.id, messages.conversation_id, messages.user_id, messages.role, messages.content, messages.created_at, messages.metadata FROM messages JOIN conversations ON conversations.id = messages.conversation_id WHERE messages.id = ? AND messages.user_id = ? AND messages.role = ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL",
+            "count": 43
+          },
+          {
+            "sql": "SELECT messages.id, messages.conversation_id, messages.user_id, messages.role, messages.content, messages.created_at, messages.metadata FROM messages WHERE messages.id = ?",
+            "count": 42
+          },
+          {
+            "sql": "SELECT messages.id, messages.conversation_id, messages.user_id, messages.role, messages.content, messages.created_at, messages.metadata FROM messages JOIN conversations ON conversations.id = messages.conversation_id WHERE messages.id = ? AND messages.user_id = ? AND messages.role = ? AND messages.conversation_id = ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL",
+            "count": 42
+          },
+          {
+            "sql": "SELECT agent_actions.id, agent_actions.user_id, agent_actions.conversation_id, agent_actions.message_id, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at, agent_actions.updated_at FROM agent_actions WHERE agent_actions.id = ? AND agent_actions.user_id = ? AND (EXISTS (SELECT users.id FROM users WHERE users.id = agent_actions.user_id AND users.deleted_at IS NULL)) AND (agent_actions.conversation_id IS NULL OR (EXISTS (SELECT conversations.id FROM conversations WHERE conversations.id = agent_actions.conversation_id AND conversations.user_id = agent_actions.user_id AND conversations.deleted_at IS NULL))) AND (agent_actions.message_id IS NULL OR (EXISTS (SELECT messages.id FROM messages JOIN conversations ON messages.conversation_id = conversations.id WHERE messages.id = agent_actions.message_id AND conversations.user_id = agent_actions.user_id AND conversations.deleted_at IS NULL AND (messages.role = ? AND messages.user_id = agent_actions.user_id OR messages.role IN (?, ?) AND (messages.user_id IS NULL OR messages.user_id = agent_actions.user_id)) AND (agent_actions.conversation_id IS NULL OR messages.conversation_id = agent_actions.conversation_id))))",
+            "count": 42
+          },
+          {
+            "sql": "SELECT place_events.id FROM place_events WHERE place_events.id = ? AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = place_events.agent_action_id WHERE place_events.user_id = ? AND place_events.created_at <= ? AND messages.id = place_events.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (place_events.conversation_id IS NULL OR place_events.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?))))",
+            "count": 42
+          },
+          {
+            "sql": "SELECT users.id, users.deleted_at FROM users WHERE users.id = ?",
+            "count": 31
+          },
+          {
+            "sql": "SELECT users.id, (SELECT count(daily_life_event_revisions.id) AS count_1 FROM daily_life_event_revisions WHERE daily_life_event_revisions.user_id = users.id) AS anon_1 FROM users WHERE users.id = ? AND users.deleted_at IS NULL",
+            "count": 31
+          }
+        ]
+      },
+      "replay_SQL": 95,
+      "replay_DML": 1,
+      "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+      "metrics": [
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "place": 1,
+            "object": 1
+          }
+        },
+        {
+          "executed_tools": [
+            "suggest_recommendation"
+          ]
+        },
+        {
+          "provider_calls": {}
+        },
+        {
+          "executed_tools": []
+        }
+      ],
+      "model_boundary": [
+        {
+          "input_chars": 1222,
+          "output_chars": 450,
+          "refs": [
+            "current",
+            "place_0",
+            "place_1"
+          ]
+        }
+      ]
+    },
+    "after": {
+      "run": "place-final",
+      "SQL": 1031,
+      "DML": 15,
+      "profile": {
+        "snapshot_sha256": "6879e067b47922fef4734b5d70fb5accfa253459ece230b6f6f65848b032d22c",
+        "input_fingerprint": "32152259abade7307298e85d6c4ee199902774ee204a2345def5ff4e86ad8909",
+        "body": {
+          "text": "독서할 장소를 추천해줘.",
+          "conversation_id": "9d5484e0-f179-4102-88c3-bbaeae59e375",
+          "request_id": "a2868d71-98b1-4ae7-9f41-813c900c9a25"
+        },
+        "profile": "place-latest",
+        "SQL": 1031,
+        "DML": 15,
+        "leaves": {
+          "chat_persistence_service.py:_resolve_context": 2,
+          "account_write_guard.py:lock_account_for_write": 31,
+          "chat_persistence_service.py:begin_chat_request": 2,
+          "chat_request_lifecycle.py:database_now": 30,
+          "chat_completion_guard.py:_before_commit": 4,
+          "chat_schedule_binding.py:validate_schedule_commit": 4,
+          "daily_derived_binding.py:epoch": 31,
+          "main.py:chat": 1,
+          "memory_use_policy_service.py:source_view": 8,
+          "chat_agent_integration_service.py:_load_user_message": 4,
+          "object_context.py:selection": 2,
+          "memory_use_policy_service.py:validate_source_grants": 29,
+          "memory_use_policy_service.py:source_views": 270,
+          "chat_persistence_service.py:require_active_chat_user": 6,
+          "chat_request_lifecycle.py:_guard_request": 41,
+          "read_providers.py:read": 5,
+          "emotion_event_service.py:list_emotion_events": 2,
+          "body_state_event_service.py:list_body_state_events": 2,
+          "cognitive_state_event_service.py:list_cognitive_state_events": 2,
+          "schedule_source.py:read_sources": 1,
+          "place_event_service.py:resolve_current_situation": 44,
+          "place_event_service.py:list_place_events": 22,
+          "memory_use_policy_service.py:authorized_place_events": 11,
+          "place_read_scope.py:prime_histories": 22,
+          "place_experience_service.py:record_report": 44,
+          "place_event_service.py:get_place_event": 55,
+          "place_memory_service.py:validate_effect": 55,
+          "place_memory_service.py:request_source": 33,
+          "place_identity_read.py:_source": 99,
+          "place_memory_service.py:project": 22,
+          "place_memory_service.py:identity_view": 55,
+          "behavior_service.py:analyze_owned_behavior": 1,
+          "read_providers.py:read_evidence_links": 10,
+          "memory_ownership.py:pending_memory_correction_ids": 5,
+          "action_service.py:_validate_owner_context": 2,
+          "action_service.py:persist_action_plan": 3,
+          "chat_agent_integration_service.py:stage_final_chat_recommendation": 1,
+          "executor_service.py:_acquire_lease": 3,
+          "chat_request_lifecycle.py:_guard_action": 12,
+          "suggest_recommendation_executor.py:suggest_recommendation_executor": 8,
+          "executor_service.py:_finish_success": 2,
+          "chat_recommendation_binding.py:persist_recovery_binding": 4,
+          "recommendation_service.py:verify_chat_receipt": 12,
+          "chat_recommendation_binding.py:_validate_sealed_delivery": 3,
+          "chat_recommendation_binding.py:validate_recovery_binding": 6,
+          "chat_recommendation_binding.py:_source_snapshot": 6,
+          "chat_persistence_service.py:complete_chat_request": 5,
+          "recommendation_service.py:_bound_chat_pairs": 1,
+          "chat_recovery_service.py:_lock_sources": 3,
+          "chat_persistence_service.py:_insert_chat_assistant": 1,
+          "chat_persistence_service.py:_transition_managed_request": 3,
+          "chat_completion_guard.py:_execute_targets": 1
+        },
+        "model_boundary": [
+          {
+            "input_chars": 1222,
+            "output_chars": 450,
+            "refs": [
+              "current",
+              "place_0",
+              "place_1"
+            ]
+          }
+        ],
+        "received": [
+          {
+            "place_name": "Atlas",
+            "kind": "visit",
+            "created_at": "2026-11-30T10:17:24Z",
+            "report": {
+              "quote": "나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.",
+              "purpose": "독서",
+              "scope": "past",
+              "basis": "USER_REPORTED",
+              "kind": "experience"
+            },
+            "confirmed_place_label": "Atlas 별관"
+          },
+          {
+            "place_name": "Atlas",
+            "kind": "preference",
+            "preference": "like",
+            "created_at": "2026-11-30T10:17:24Z",
+            "report": {
+              "quote": "나는 독서할 때 Atlas를 좋아해.",
+              "purpose": "독서",
+              "scope": "current",
+              "basis": "USER_REPORTED",
+              "kind": "preference"
+            },
+            "confirmed_place_label": "Atlas 별관"
+          }
+        ],
+        "top_queries": [
+          {
+            "sql": "SELECT agent_actions.id, agent_actions.user_id, agent_actions.conversation_id, agent_actions.message_id, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at, agent_actions.updated_at FROM agent_actions WHERE agent_actions.id = ?",
+            "count": 93
+          },
+          {
+            "sql": "SELECT place_events.id, place_events.user_id, place_events.conversation_id, place_events.message_id, place_events.agent_action_id, place_events.place_name, place_events.kind, place_events.preference, place_events.occurred_at, place_events.source, place_events.metadata, place_events.created_at, place_events.updated_at FROM place_events JOIN users ON users.id = place_events.user_id WHERE place_events.id = ? AND place_events.user_id = ? AND users.deleted_at IS NULL",
+            "count": 55
+          },
+          {
+            "sql": "SELECT messages.id FROM messages WHERE messages.id IN (?, ?, ?, ?, ?, ?) AND NOT (NOT (EXISTS (SELECT messages_1.id FROM messages AS messages_1 JOIN conversations AS conversations_1 ON conversations_1.id = messages_1.conversation_id WHERE messages_1.id = messages.id AND messages_1.user_id = ? AND (CAST(JSON_EXTRACT(messages_1.metadata, ?) AS VARCHAR) IS NOT NULL OR CAST(JSON_EXTRACT(conversations_1.metadata, ?) AS VARCHAR) IS NOT NULL))) AND NOT (EXISTS (SELECT daily_life_event_revisions.id FROM daily_life_event_revisions JOIN daily_life_events ON daily_life_events.id = daily_life_event_revisions.daily_life_event_id JOIN agent_actions AS agent_actions_1 ON agent_actions_1.id = daily_life_event_revisions.agent_action_id AND agent_actions_1.user_id = daily_life_event_revisions.user_id WHERE daily_life_event_revisions.user_id = ? AND daily_life_events.user_id = ? AND (daily_life_events.message_id = messages.id OR agent_actions_1.message_id = messages.id)))) LIMIT ? OFFSET ?",
+            "count": 52
+          },
+          {
+            "sql": "SELECT memory_evidence.message_id, memories.id, memories.user_id, memories.supersedes_memory_id, memories.content, memories.kind, memories.importance, memories.confidence, memories.status, memories.metadata, memories.explicit_use_deny_mask, memories.effective_use_deny_mask, memories.use_policy_revision, memories.use_policy_rules, memories.deleted_at, memories.created_at, memories.updated_at FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id IN (?, ?, ?, ?, ?, ?) AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ? LIMIT ? OFFSET ?",
+            "count": 52
+          },
+          {
+            "sql": "SELECT messages.id FROM messages WHERE messages.id IN (?, ?) AND NOT (NOT (EXISTS (SELECT messages_1.id FROM messages AS messages_1 JOIN conversations AS conversations_1 ON conversations_1.id = messages_1.conversation_id WHERE messages_1.id = messages.id AND messages_1.user_id = ? AND (CAST(JSON_EXTRACT(messages_1.metadata, ?) AS VARCHAR) IS NOT NULL OR CAST(JSON_EXTRACT(conversations_1.metadata, ?) AS VARCHAR) IS NOT NULL))) AND NOT (EXISTS (SELECT daily_life_event_revisions.id FROM daily_life_event_revisions JOIN daily_life_events ON daily_life_events.id = daily_life_event_revisions.daily_life_event_id JOIN agent_actions AS agent_actions_1 ON agent_actions_1.id = daily_life_event_revisions.agent_action_id AND agent_actions_1.user_id = daily_life_event_revisions.user_id WHERE daily_life_event_revisions.user_id = ? AND daily_life_events.user_id = ? AND (daily_life_events.message_id = messages.id OR agent_actions_1.message_id = messages.id)))) LIMIT ? OFFSET ?",
+            "count": 44
+          },
+          {
+            "sql": "SELECT memory_evidence.message_id, memories.id, memories.user_id, memories.supersedes_memory_id, memories.content, memories.kind, memories.importance, memories.confidence, memories.status, memories.metadata, memories.explicit_use_deny_mask, memories.effective_use_deny_mask, memories.use_policy_revision, memories.use_policy_rules, memories.deleted_at, memories.created_at, memories.updated_at FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id IN (?, ?) AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ? LIMIT ? OFFSET ?",
+            "count": 44
+          },
+          {
+            "sql": "SELECT messages.id FROM messages WHERE messages.id IN (?) AND NOT (NOT (EXISTS (SELECT messages_1.id FROM messages AS messages_1 JOIN conversations AS conversations_1 ON conversations_1.id = messages_1.conversation_id WHERE messages_1.id = messages.id AND messages_1.user_id = ? AND (CAST(JSON_EXTRACT(messages_1.metadata, ?) AS VARCHAR) IS NOT NULL OR CAST(JSON_EXTRACT(conversations_1.metadata, ?) AS VARCHAR) IS NOT NULL))) AND NOT (EXISTS (SELECT daily_life_event_revisions.id FROM daily_life_event_revisions JOIN daily_life_events ON daily_life_events.id = daily_life_event_revisions.daily_life_event_id JOIN agent_actions AS agent_actions_1 ON agent_actions_1.id = daily_life_event_revisions.agent_action_id AND agent_actions_1.user_id = daily_life_event_revisions.user_id WHERE daily_life_event_revisions.user_id = ? AND daily_life_events.user_id = ? AND (daily_life_events.message_id = messages.id OR agent_actions_1.message_id = messages.id)))) LIMIT ? OFFSET ?",
+            "count": 39
+          },
+          {
+            "sql": "SELECT memory_evidence.message_id, memories.id, memories.user_id, memories.supersedes_memory_id, memories.content, memories.kind, memories.importance, memories.confidence, memories.status, memories.metadata, memories.explicit_use_deny_mask, memories.effective_use_deny_mask, memories.use_policy_revision, memories.use_policy_rules, memories.deleted_at, memories.created_at, memories.updated_at FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id IN (?) AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ? LIMIT ? OFFSET ?",
+            "count": 39
+          },
+          {
+            "sql": "SELECT messages.id, messages.conversation_id, messages.user_id, messages.role, messages.content, messages.created_at, messages.metadata FROM messages WHERE messages.id = ?",
+            "count": 36
+          },
+          {
+            "sql": "SELECT messages.id, messages.conversation_id, messages.user_id, messages.role, messages.content, messages.created_at, messages.metadata FROM messages JOIN conversations ON conversations.id = messages.conversation_id WHERE messages.id = ? AND messages.user_id = ? AND messages.role = ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL",
+            "count": 34
+          },
+          {
+            "sql": "SELECT messages.id, messages.conversation_id, messages.user_id, messages.role, messages.content, messages.created_at, messages.metadata FROM messages JOIN conversations ON conversations.id = messages.conversation_id WHERE messages.id = ? AND messages.user_id = ? AND messages.role = ? AND messages.conversation_id = ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL",
+            "count": 33
+          },
+          {
+            "sql": "SELECT agent_actions.id, agent_actions.user_id, agent_actions.conversation_id, agent_actions.message_id, agent_actions.action_id, agent_actions.tool_name, agent_actions.action_type, agent_actions.intent, agent_actions.mode, agent_actions.status, agent_actions.confidence, agent_actions.requires_confirmation, agent_actions.execution_order, agent_actions.idempotency_key, agent_actions.confirmation_status, agent_actions.confirmation_id, agent_actions.confirmed_at, agent_actions.rejected_at, agent_actions.processing_started_at, agent_actions.lease_expires_at, agent_actions.attempt_count, agent_actions.result, agent_actions.arguments, agent_actions.error_message, agent_actions.metadata, agent_actions.completed_at, agent_actions.cancelled_at, agent_actions.created_at, agent_actions.updated_at FROM agent_actions WHERE agent_actions.id = ? AND agent_actions.user_id = ? AND (EXISTS (SELECT users.id FROM users WHERE users.id = agent_actions.user_id AND users.deleted_at IS NULL)) AND (agent_actions.conversation_id IS NULL OR (EXISTS (SELECT conversations.id FROM conversations WHERE conversations.id = agent_actions.conversation_id AND conversations.user_id = agent_actions.user_id AND conversations.deleted_at IS NULL))) AND (agent_actions.message_id IS NULL OR (EXISTS (SELECT messages.id FROM messages JOIN conversations ON messages.conversation_id = conversations.id WHERE messages.id = agent_actions.message_id AND conversations.user_id = agent_actions.user_id AND conversations.deleted_at IS NULL AND (messages.role = ? AND messages.user_id = agent_actions.user_id OR messages.role IN (?, ?) AND (messages.user_id IS NULL OR messages.user_id = agent_actions.user_id)) AND (agent_actions.conversation_id IS NULL OR messages.conversation_id = agent_actions.conversation_id))))",
+            "count": 33
+          },
+          {
+            "sql": "SELECT place_events.id FROM place_events WHERE place_events.id = ? AND (EXISTS (SELECT messages.id FROM messages JOIN conversations ON conversations.id = messages.conversation_id JOIN users ON users.id = conversations.user_id JOIN agent_actions ON agent_actions.id = place_events.agent_action_id WHERE place_events.user_id = ? AND place_events.created_at <= ? AND messages.id = place_events.message_id AND messages.role = ? AND messages.user_id = ? AND messages.created_at <= ? AND conversations.user_id = ? AND conversations.deleted_at IS NULL AND users.deleted_at IS NULL AND (place_events.conversation_id IS NULL OR place_events.conversation_id = conversations.id) AND agent_actions.user_id = ? AND agent_actions.message_id = messages.id AND (agent_actions.conversation_id IS NULL OR agent_actions.conversation_id = conversations.id) AND agent_actions.action_type = ? AND agent_actions.intent = ? AND agent_actions.tool_name = ? AND agent_actions.mode = ? AND agent_actions.status = ? AND agent_actions.requires_confirmation IS 0 AND agent_actions.confirmation_status = ? AND NOT (EXISTS (SELECT memory_evidence.id FROM memory_evidence JOIN memories ON memories.id = memory_evidence.memory_id WHERE memory_evidence.message_id = messages.id AND memories.user_id = ? AND (memories.effective_use_deny_mask & ?) != ?))))",
+            "count": 33
+          },
+          {
+            "sql": "SELECT users.id, users.deleted_at FROM users WHERE users.id = ?",
+            "count": 31
+          },
+          {
+            "sql": "SELECT users.id, (SELECT count(daily_life_event_revisions.id) AS count_1 FROM daily_life_event_revisions WHERE daily_life_event_revisions.user_id = users.id) AS anon_1 FROM users WHERE users.id = ? AND users.deleted_at IS NULL",
+            "count": 31
+          }
+        ]
+      },
+      "replay_SQL": 93,
+      "replay_DML": 1,
+      "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+      "metrics": [
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "place": 1,
+            "object": 1
+          }
+        },
+        {
+          "executed_tools": [
+            "suggest_recommendation"
+          ]
+        },
+        {
+          "provider_calls": {}
+        },
+        {
+          "executed_tools": []
+        }
+      ],
+      "model_boundary": [
+        {
+          "input_chars": 1222,
+          "output_chars": 450,
+          "refs": [
+            "current",
+            "place_0",
+            "place_1"
+          ]
+        }
+      ]
+    }
+  },
+  "shared": [
+    {
+      "id": "DCNORMAL",
+      "before": {
+        "run": "shared-before",
+        "SQL": 991,
+        "DML": 15,
+        "reply": "과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+        "metrics": [
+          {
+            "model_calls": 1,
+            "input_chars": [
+              29860
+            ],
+            "schema_chars": [
+              7255
+            ]
+          },
+          {
+            "provider_calls": {
+              "memory": 1,
+              "emotion": 1,
+              "body": 1,
+              "cognitive": 1,
+              "schedule": 1,
+              "relationship": 1,
+              "object": 1,
+              "goal": 1
+            }
+          }
+        ]
+      },
+      "after": {
+        "run": "shared-after",
+        "SQL": 991,
+        "DML": 15,
+        "reply": "과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+        "metrics": [
+          {
+            "model_calls": 1,
+            "input_chars": [
+              29860
+            ],
+            "schema_chars": [
+              7255
+            ]
+          },
+          {
+            "provider_calls": {
+              "memory": 1,
+              "emotion": 1,
+              "body": 1,
+              "cognitive": 1,
+              "schedule": 1,
+              "relationship": 1,
+              "object": 1,
+              "goal": 1
+            }
+          }
+        ]
+      },
+      "same_reply": true
+    },
+    {
+      "id": "DCSYNTHESIS",
+      "before": {
+        "run": "shared-before",
+        "SQL": 1007,
+        "DML": 14,
+        "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+        "metrics": [
+          {
+            "model_calls": 1,
+            "input_chars": [
+              29850
+            ],
+            "schema_chars": [
+              7255
+            ]
+          },
+          {
+            "provider_calls": {
+              "memory": 1,
+              "emotion": 1,
+              "body": 1,
+              "cognitive": 1,
+              "schedule": 1,
+              "relationship": 1,
+              "object": 1,
+              "goal": 1
+            }
+          },
+          {
+            "model_calls": 1
+          }
+        ]
+      },
+      "after": {
+        "run": "shared-after",
+        "SQL": 1007,
+        "DML": 14,
+        "reply": "질문: 내가 말한 개발 목표는 뭐였어?\n당시 선언한 목표: 개발 역량을 높이는 것이 내 장기 목표야. (현재 진행·달성 여부는 확인하지 않았어요.)\n\n질문: 개발 목표와 노트북 사용 경험을 함께 고려해 구매나 교체를 추천해줘.\n과거에 선언한 개발 목표는 참고하되 현재 진행 여부나 달성을 확정하지 않았어요.  보고하신 \"노트북은 발열 때문에 불편했어.\" 경험을 판단 이유로 삼되, 이 경험만으로 지금도 고장이거나 교체가 필수라고 보지 않았어요. 제품 가격·사양·고장 원인은 확인하지 않았어요. \n- 선택 후보: \"노트북\"의 구매·교체를 결정하기 전에 현재 용도에서도 보고한 경험이 이어지는지 확인해 보세요.",
+        "metrics": [
+          {
+            "model_calls": 1,
+            "input_chars": [
+              29850
+            ],
+            "schema_chars": [
+              7255
+            ]
+          },
+          {
+            "provider_calls": {
+              "memory": 1,
+              "emotion": 1,
+              "body": 1,
+              "cognitive": 1,
+              "schedule": 1,
+              "relationship": 1,
+              "object": 1,
+              "goal": 1
+            }
+          },
+          {
+            "model_calls": 1
+          }
+        ]
+      },
+      "same_reply": true
+    },
+    {
+      "id": "DCTASK",
+      "before": {
+        "run": "shared-before",
+        "SQL": 603,
+        "DML": 14,
+        "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+        "metrics": [
+          {
+            "model_calls": 1,
+            "input_chars": [
+              28651
+            ],
+            "schema_chars": [
+              6839
+            ]
+          },
+          {
+            "provider_calls": {
+              "schedule": 1,
+              "memory": 1,
+              "emotion": 1,
+              "body": 1,
+              "cognitive": 1,
+              "object": 1,
+              "goal": 1
+            }
+          }
+        ]
+      },
+      "after": {
+        "run": "shared-after",
+        "SQL": 603,
+        "DML": 14,
+        "reply": "확인된 24분 시간 범위 안에 드는 후보를 골랐습니다. 현재 공부 목표에 연결된 기존 후보입니다. 전달된 상태 근거의 신체 부담을 함께 고려했습니다.\n- 선택 후보: 5분 공부해볼까요?",
+        "metrics": [
+          {
+            "model_calls": 1,
+            "input_chars": [
+              28651
+            ],
+            "schema_chars": [
+              6839
+            ]
+          },
+          {
+            "provider_calls": {
+              "schedule": 1,
+              "memory": 1,
+              "emotion": 1,
+              "body": 1,
+              "cognitive": 1,
+              "object": 1,
+              "goal": 1
+            }
+          }
+        ]
+      },
+      "same_reply": true
+    }
+  ],
+  "historical": {
+    "Object4571": "Earlier source/DB fixture, not the before of this optimization",
+    "Place2339": "Original old snapshot cannot execute latest schema; NOT_RUN, new latest fixture compared internally"
+  },
+  "snapshot_protocol": "Exact SQLite RAM bytes/body/key; Object approval logical clock fixed identically for comparison only; real expiry tests unchanged",
+  "latency_claim": false,
+  "token_claim": false,
+  "production_claim": false
+}

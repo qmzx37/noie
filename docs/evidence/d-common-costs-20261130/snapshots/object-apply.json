@@ -1,0 +1,14 @@
+{
+  "owner": "6d177a09-c1b1-4068-bbb1-6b6c483ec73e",
+  "other": "f419e0cb-6a24-4866-8fe2-bdc0172bfa91",
+  "conversation": "b0854380-a183-4884-8302-0ffdc052ce5e",
+  "body": {
+    "text": "이 사물 변경을 승인할게",
+    "conversation_id": "b0854380-a183-4884-8302-0ffdc052ce5e",
+    "request_id": "faaf3947-732c-4d48-8fb6-f5590eb53f26",
+    "object_dialogue_ref": "a700360b-a310-4a6b-aa84-e6f364a4b332"
+  },
+  "clock": "2026-11-30T10:14:50.555102+00:00",
+  "fingerprint": "f1e9ccaec15efdb6829692216831d29c303abf16f7c4a8da80d8a3958f1b4f4b",
+  "sha256": "7e0f3aa8126862673c8a682b5f0e04554eb8628edbe4dba4e9a88652c51c2272"
+}

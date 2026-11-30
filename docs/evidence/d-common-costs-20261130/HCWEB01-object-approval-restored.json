@@ -1,0 +1,82 @@
+{
+  "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n공통 실행 검증\n19:26\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 공통 실행 검증\n+\n사물 목록을 보여줘\n현재 표시할 수 없는 이전 응답이에요.\n1번 사물을 선택할게\n현재 표시할 수 없는 이전 응답이에요.\n이 사물의 연결을 정정할게\n현재 표시할 수 없는 이전 응답이에요.\n1번 연결을 정정할게\n현재 표시할 수 없는 이전 응답이에요.\n1번 대상으로 옮겨줘\n현재 표시할 수 없는 이전 응답이에요.\n이 사물 변경을 승인할게\n현재 표시할 수 없는 이전 응답이에요.\n이 사물 변경을 승인할게\n승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.\n전송",
+  "audit": {
+    "fingerprint": "54ba067566a2c905ee78bae3d73634b4bba5e00051766cf549b746063dfd9d56",
+    "recommendations": 0,
+    "daily": 2,
+    "progress": 0,
+    "memory": 0,
+    "plans": 1,
+    "applications": 1,
+    "links": [
+      {
+        "id": "ba7fa4db-40bd-4677-8b9b-43af34ab1788",
+        "identity": "4596c14f-8b47-43f2-b4b9-e571ae47513a",
+        "status": "superseded"
+      },
+      {
+        "id": "2d7accef-e87e-4513-bb6a-012660393e6c",
+        "identity": "fa02acd2-ad17-4abc-8fcb-e3f8698b89c2",
+        "status": "active"
+      },
+      {
+        "id": "fd6b386d-1778-4a9e-9b72-dc4d4c94adea",
+        "identity": "fa02acd2-ad17-4abc-8fcb-e3f8698b89c2",
+        "status": "active"
+      }
+    ],
+    "place_links": 0,
+    "place_revisions": 0,
+    "actions": [
+      {
+        "id": "cab573e8-479f-44c3-b823-62aa39b44204",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "fff11163-b364-490d-9719-f9a5876aca73",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "af3b76b7-0f03-4a62-8ba1-2cfa305e352f",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "e7113aa2-68e0-4d9a-b73c-0ec99c6618cd",
+        "tool": "record_daily_trace",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "bfb5796a-1cf3-45d6-8503-1a59983e38ce",
+        "tool": "save_object_mention",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "f38f7394-8d66-4318-9c1a-cea02b3f7954",
+        "tool": "create_object_identity_from_mention",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "aa1f851d-ca6f-52cc-a14c-a3ab868a543b",
+        "tool": "prepare_thing_identity_transition",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "4e1ed314-b3ff-515b-bfdb-35ba7d340d58",
+        "tool": "apply_thing_link_correction",
+        "status": "completed",
+        "attempt": 1
+      }
+    ]
+  },
+  "sessions": "[{\"id\":\"place-web\",\"title\":\"공통 실행 검증\",\"messages\":[{\"id\":\"user-1796034362294-jj1jor5u5q\",\"role\":\"user\",\"text\":\"사물 목록을 보여줘\",\"createdAt\":\"2026-11-30T10:26:02.294Z\"},{\"id\":\"assistant-1796034362294-7a7ykayrtn5\",\"role\":\"assistant\",\"text\":\"1번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\\n2번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요.\",\"reply\":\"1번: 개인 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\\n2번: 업무 노트북 / 명시적으로 명명한 대상(실제 소유 여부는 별도 확인 필요)\\n어느 대상을 볼까요? “1번 사물을 선택할게”처럼 답해 주세요.\",\"objectDialogueRequestId\":\"c10d1cbf-8006-4480-a882-ef30d6bf2cb6\",\"dailyBackendSource\":{\"conversationId\":\"16626804-2adb-4ff1-b49a-522566ff04ec\",\"messageId\":\"b7ea6cb2-4baf-4b73-a9c7-bef3835025e9\"},\"stateSummary\":\"사물 기억 대화\",\"createdAt\":\"2026-11-30T10:26:02.294Z\"},{\"id\":\"user-1796034362592-mcz7fvagibf\",\"role\":\"user\",\"text\":\"1번 사물을 선택할게\",\"createdAt\":\"2026-11-30T10:26:02.592Z\"},{\"id\":\"assistant-1796034362592-xre2h2vv5fq\",\"role\":\"assistant\",\"text\":\"개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요.\",\"reply\":\"개인 노트북을 선택했어요. “이 사물의 연결을 정정할게” 또는 “이 사물에 대해 알려줘”로 이어갈 수 있어요.\",\"objectDialogueRequestId\":\"c0d3308f-c4a9-4466-be7d-76d0a71df810\",\"dailyBackendSource\":{\"conversationId\":\"16626804-2adb-4ff1-b49a-522566ff04ec\",\"messageId\":\"f47da55a-84e5-4e55-9cd2-5a342adc60d1\"},\"stateSummary\":\"사물 기억 대화\",\"createdAt\":\"2026-11-30T10:26:02.592Z\"},{\"id\":\"user-1796034362846-n41yva2a2nb\",\"role\":\"user\",\"text\":\"이 사물의 연결을 정정할게\",\"createdAt\":\"2026-11-30T10:26:02.846Z\"},{\"id\":\"assistant-1796034362846-6axhjyskg4r\",\"role\":\"assistant\",\"text\":\"1번: 기타 / 원문: 기타 연습했어\\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요.\",\"reply\":\"1번: 기타 / 원문: 기타 연습했어\\n어느 연결이 잘못됐나요? “1번 연결을 정정할게”로 알려 주세요.\",\"objectDialogueRequestId\":\"d60003d4-a856-4b1c-b5d4-d20dde16c271\",\"dailyBackendSource\":{\"conversationId\":\"16626804-2adb-4ff1-b49a-522566ff04ec\",\"messageId\":\"f0a31dd8-1511-44c9-8329-9e056d98b800\"},\"stateSummary\":\"사물 기억 대화\",\"createdAt\":\"2026-11-30T10:26:02.846Z\"},{\"id\":\"user-1796034363021-vymqeqdwgbr\",\"role\":\"user\",\"text\":\"1번 연결을 정정할게\",\"createdAt\":\"2026-11-30T10:26:03.021Z\"},{\"id\":\"assistant-1796034363021-omfcx78yxs\",\"role\":\"assistant\",\"text\":\"1번: 업무 노트북 / 별개의 대상\\n“1번 대상으로 옮겨줘”로 정확한 대상을 선택해 주세요. 아직 변경하지 않았어요.\",\"reply\":\"1번: 업무 노트북 / 별개의 대상\\n“1번 대상으로 옮겨줘”로 정확한 대상을 선택해 주세요. 아직 변경하지 않았어요.\",\"objectDialogueRequestId\":\"899c77ed-220b-400d-bd89-a3e2a2cee051\",\"dailyBackendSource\":{\"conversationId\":\"16626804-2adb-4ff1-b49a-522566ff04ec\",\"messageId\":\"eca838b5-1bfa-4a39-aab1-faa22800f5d2\"},\"stateSummary\":\"사물 기억 대화\",\"createdAt\":\"2026-11-30T10:26:03.021Z\"},{\"id\":\"user-1796034363359-rlchzm0dxd8\",\"role\":\"user\",\"text\":\"1번 대상으로 옮겨줘\",\"createdAt\":\"2026-11-30T10:26:03.359Z\"},{\"id\":\"assistant-1796034363359-6dqev4evdnj\",\"role\":\"assistant\",\"text\":\"개인 노트북에서 업무 노트북로 선택한 연결 한 건을 정정할 계획이에요. 이 승인은 계획 저장만 하며 아직 연결을 옮기지 않아요.\\n정정할 최초 사용자 보고: 기타 연습했어\\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요.\",\"reply\":\"개인 노트북에서 업무 노트북로 선택한 연결 한 건을 정정할 계획이에요. 이 승인은 계획 저장만 하며 아직 연결을 옮기지 않아요.\\n정정할 최초 사용자 보고: 기타 연습했어\\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요.\",\"objectDialogueRequestId\":\"12f7892c-b20a-4a63-9370-3d7a7df66b64\",\"dailyBackendSource\":{\"conversationId\":\"16626804-2adb-4ff1-b49a-522566ff04ec\",\"messageId\":\"a9571e15-9cdc-4dcd-8db8-4320a2130368\"},\"stateSummary\":\"사물 기억 대화\",\"createdAt\":\"2026-11-30T10:26:03.359Z\"},{\"id\":\"user-1796034363958-zyudmmmgrf\",\"role\":\"user\",\"text\":\"이 사물 변경을 승인할게\",\"createdAt\":\"2026-11-30T10:26:03.958Z\"},{\"id\":\"assistant-1796034363958-t32rwemufg\",\"role\":\"assistant\",\"text\":\"정정 계획을 저장했어요. 연결은 아직 바뀌지 않았어요.\\n개인 노트북에서 업무 노트북로 선택한 Mention 연결 한 건만 실제로 옮겨요. 별칭·다른 경험을 합치거나 이동하지 않고 원본과 정정 이력을 보존해요.\\n정정할 최초 사용자 보고: 기타 연습했어\\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요.\",\"reply\":\"정정 계획을 저장했어요. 연결은 아직 바뀌지 않았어요.\\n개인 노트북에서 업무 노트북로 선택한 Mention 연결 한 건만 실제로 옮겨요. 별칭·다른 경험을 합치거나 이동하지 않고 원본과 정정 이력을 보존해요.\\n정정할 최초 사용자 보고: 기타 연습했어\\n“이 사물 변경을 승인할게” 또는 “이 사물 변경은 안 할게”로 답해 주세요.\",\"objectDialogueRequestId\":\"6e6cb8d2-9797-4fa1-9ebf-d0310d6bc4ce\",\"dailyBackendSource\":{\"conversationId\":\"16626804-2adb-4ff1-b49a-522566ff04ec\",\"messageId\":\"6ef035d7-04d3-481b-9ed5-4d8c20e04254\"},\"stateSummary\":\"사물 기억 대화\",\"createdAt\":\"2026-11-30T10:26:03.958Z\"},{\"id\":\"user-1796034364858-zxde23rrf3\",\"role\":\"user\",\"text\":\"이 사물 변경을 승인할게\",\"createdAt\":\"2026-11-30T10:26:04.858Z\"},{\"id\":\"assistant-1796034364858-ehgyarh9ei\",\"role\":\"assistant\",\"text\":\"승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.\",\"reply\":\"승인한 사물 기억 변경을 적용했어요. 실제 구매·수리·처분을 실행한 뜻은 아니에요.\",\"objectDialogueRequestId\":\"33f9959e-6b8f-4d36-86fd-8a301c6d7e6d\",\"dailyBackendSource\":{\"conversationId\":\"16626804-2adb-4ff1-b49a-522566ff04ec\",\"messageId\":\"90e27c2c-707e-428d-808b-26de287efb65\"},\"stateSummary\":\"사물 기억 대화\",\"createdAt\":\"2026-11-30T10:26:04.858Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T10:26:05.787Z\",\"backendConversationId\":\"16626804-2adb-4ff1-b49a-522566ff04ec\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+}

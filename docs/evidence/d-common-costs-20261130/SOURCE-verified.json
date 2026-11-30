@@ -1,0 +1,55 @@
+{
+  "base": "fbd6c8c024759314d6fcaa28faa6399d76c2561e",
+  "product": "f835ae06a8d7595a44a29c4189d4eaddcb250e11",
+  "files": [
+    {
+      "path": "backend/agent/chat_recommendation_binding.py",
+      "worktree_bytes_match": true,
+      "committed_blob_match": true
+    },
+    {
+      "path": "backend/agent/object_dialogue.py",
+      "worktree_bytes_match": true,
+      "committed_blob_match": true
+    },
+    {
+      "path": "backend/agent/place_experience_service.py",
+      "worktree_bytes_match": true,
+      "committed_blob_match": true
+    },
+    {
+      "path": "backend/agent/place_suggestion.py",
+      "worktree_bytes_match": true,
+      "committed_blob_match": true
+    },
+    {
+      "path": "backend/agent/thing_effective_service.py",
+      "worktree_bytes_match": true,
+      "committed_blob_match": true
+    },
+    {
+      "path": "backend/evals/d_common_hotpath_tests.py",
+      "worktree_bytes_match": true,
+      "committed_blob_match": true
+    }
+  ],
+  "inherited_first_increment": [
+    {
+      "path": "backend/agent/lv4/object_context.py",
+      "unchanged": true
+    },
+    {
+      "path": "backend/agent/thing_management_service.py",
+      "unchanged": true
+    },
+    {
+      "path": "backend/agent/thing_report_service.py",
+      "unchanged": true
+    },
+    {
+      "path": "backend/evals/d_common_tests.py",
+      "unchanged": true
+    }
+  ],
+  "note": "Verified worktree bytes and normalized committed blobs; original Time implementation/tests and first increment unchanged"
+}

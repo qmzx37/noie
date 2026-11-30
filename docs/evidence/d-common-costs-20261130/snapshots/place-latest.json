@@ -1,0 +1,12 @@
+{
+  "owner": "0b90b5fd-6e90-4b0e-8946-7b4bdb3b4a6b",
+  "other": "0cd186c3-b95b-4d49-849a-5fbf9b619bca",
+  "conversation": "9d5484e0-f179-4102-88c3-bbaeae59e375",
+  "fingerprint": "32152259abade7307298e85d6c4ee199902774ee204a2345def5ff4e86ad8909",
+  "sha256": "6879e067b47922fef4734b5d70fb5accfa253459ece230b6f6f65848b032d22c",
+  "body": {
+    "text": "독서할 장소를 추천해줘.",
+    "conversation_id": "9d5484e0-f179-4102-88c3-bbaeae59e375",
+    "request_id": "a2868d71-98b1-4ae7-9f41-813c900c9a25"
+  }
+}

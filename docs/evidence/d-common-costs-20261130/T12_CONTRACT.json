@@ -1,0 +1,136 @@
+{
+  "original_input": [
+    "지금 노트북은 내 것이야. 지금 노트북이 고장 나 있어.",
+    "노트북을 수리했어. 지금 노트북은 정상 작동해.",
+    "노트북을 처분했어."
+  ],
+  "original_assertion": "First read report_state.condition == working",
+  "original_status": "FAIL preserved, not rerun to exploit clock rounding",
+  "observed": [
+    {
+      "report_state": {
+        "ownership": "owns",
+        "condition": null
+      },
+      "reports": [
+        {
+          "id": "5a2685e8-b4ba-48ad-8342-dea4f3627455",
+          "identity_id": "0d31c82b-5ba3-4e4f-89de-743ee36a2713",
+          "revision": 1,
+          "withdrawn": false,
+          "facts": [
+            {
+              "facet": "ownership",
+              "value": "owns",
+              "subject": "self",
+              "basis": "direct",
+              "temporal": "current",
+              "span": {
+                "start": 0,
+                "end": 14
+              },
+              "reason": null,
+              "purpose": null,
+              "quote": "지금 노트북은 내 것이야.",
+              "reason_text": null,
+              "purpose_text": null
+            },
+            {
+              "facet": "condition",
+              "value": "broken",
+              "subject": "self",
+              "basis": "direct",
+              "temporal": "current",
+              "span": {
+                "start": 14,
+                "end": 31
+              },
+              "reason": null,
+              "purpose": null,
+              "quote": " 지금 노트북이 고장 나 있어.",
+              "reason_text": null,
+              "purpose_text": null
+            }
+          ],
+          "message_id": "6d21fd9c-056a-4469-9b71-c4bd8ae0771b",
+          "reported_at": "2026-11-30T09:55:02+00:00",
+          "recorded_at": "2026-11-30T09:55:02.858227+00:00",
+          "identity_name": "노트북"
+        },
+        {
+          "id": "b0c67f8a-8adf-4a67-a7eb-0fa3c2f475a1",
+          "identity_id": "0d31c82b-5ba3-4e4f-89de-743ee36a2713",
+          "revision": 1,
+          "withdrawn": false,
+          "facts": [
+            {
+              "facet": "repair",
+              "value": "repaired",
+              "subject": "self",
+              "basis": "direct",
+              "temporal": "past",
+              "span": {
+                "start": 0,
+                "end": 10
+              },
+              "reason": null,
+              "purpose": null,
+              "quote": "노트북을 수리했어.",
+              "reason_text": null,
+              "purpose_text": null
+            },
+            {
+              "facet": "condition",
+              "value": "working",
+              "subject": "self",
+              "basis": "direct",
+              "temporal": "current",
+              "span": {
+                "start": 10,
+                "end": 26
+              },
+              "reason": null,
+              "purpose": null,
+              "quote": " 지금 노트북은 정상 작동해.",
+              "reason_text": null,
+              "purpose_text": null
+            }
+          ],
+          "message_id": "8b63ce6c-b3b1-4498-be37-403adc910817",
+          "reported_at": "2026-11-30T09:55:02+00:00",
+          "recorded_at": "2026-11-30T09:55:03.016951+00:00",
+          "identity_name": "노트북"
+        }
+      ],
+      "reference": {
+        "identity_id": "0d31c82b-5ba3-4e4f-89de-743ee36a2713",
+        "kind": "thing",
+        "primary_alias": "노트북",
+        "naming_basis": "user_label"
+      },
+      "revision": 1,
+      "information": {
+        "details": [],
+        "experiences": []
+      },
+      "links": [
+        {
+          "link_id": "2215bfcb-2471-4b6f-848b-d1fb53a5f831",
+          "label": "기타"
+        }
+      ],
+      "links_truncated": false
+    }
+  ],
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d-common-20261130\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d-common-20261130\\backend\\evals\\thing_report_tests.py\", line 289, in checked\n    original(c)\n    ~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\d-common-20261130\\backend\\evals\\thing_report_tests.py\", line 204, in temporal\n    values=c.read(ids['identity_id']);c.assertEqual(values['report_state']['condition'],'working')\n                                      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: None != 'working'\n",
+  "official": "docs/D2_OBJECT_STATE_MEMORY.md:35: equal-time conflicting current reports remain unknown",
+  "distinctions": {
+    "official_order": "Different verified source report clocks; DCTEMPORALCLOCK PASS",
+    "storage_only": "recorded_at differs but does not order reports",
+    "precision": "Both original source clocks 2026-11-30T09:55:02+00:00",
+    "correction": "Explicit target/revision approval uses existing report revision chain, DCCORRECTION PASS; normal change is not retroactive deletion"
+  },
+  "evaluation": "Current unknown is consistent with official Time contract. No Time product change or old Assertion rewrite required",
+  "time_product_blob_unchanged": true,
+  "original_test_blob_unchanged": true
+}

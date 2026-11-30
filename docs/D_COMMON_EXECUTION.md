@@ -136,3 +136,12 @@ integration -> iPhone -> separately approved operations. H12 was not started.
 No new A-common phase, production access, migration, paid API, model download,
 push, merge or deployment. Previous bounded A-C/Place/Object/D-3 local closures
 are not reopened or promoted to whole-product PASS.
+
+## Second Increment
+
+The separately approved hot-path follow-up is recorded in
+[D_COMMON_HOTPATH_HANDOFF.md](D_COMMON_HOTPATH_HANDOFF.md). It remeasures current
+Object/Place fixtures, fixes measured short-read repetition, resolves the T12
+contract interpretation without changing its original Assertion, and assesses
+bounded local closure. The first increment's observations and failures above are
+historical evidence and are not overwritten by later costs or acceptance.

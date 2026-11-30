@@ -1,0 +1,81 @@
+{
+  "files": [
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\object-before\\EVIDENCE.json",
+      "sha256": "1517123a7e5bb2626dc3f772b1cb401a1ff9dd4f2115a88e9253697f23a00bc2",
+      "bytes": 205878
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\object-after\\EVIDENCE.json",
+      "sha256": "a06e7a09b5ac5d89dcc2bd8b05947ab6c4564dcfc14162cc051f7a5ffdd6af1b",
+      "bytes": 65232
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\object-final\\EVIDENCE.json",
+      "sha256": "e03b5ac309d28ab09dd14e35f0c902ea48d1edc8a70dadb0ff1d9c9b333a4d23",
+      "bytes": 161334
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\object-reference-metrics\\EVIDENCE.json",
+      "sha256": "e63e5942f5a401e338a9fd7914a7616ac4406fcc359ae237ec70c007cfbdae2f",
+      "bytes": 65546
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\object-receipt-before\\EVIDENCE.json",
+      "sha256": "58b300b5c6c1c7f0e4f67472c0a2b1aa803e44dace89e845d67e4b823c277f23",
+      "bytes": 68011
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\object-receipt-after\\EVIDENCE.json",
+      "sha256": "293b3b58092ab08e8e313f7067e4462cc6cbdf9e3a18e630b5ca02ab321e086e",
+      "bytes": 67971
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\object-safety\\EVIDENCE.json",
+      "sha256": "f4a9cc7ff774561054b91cf59adebb0d40787d05a1f04b53faaff6f74d6cb004",
+      "bytes": 994003
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\place-current-before\\EVIDENCE.json",
+      "sha256": "fdd27266fd435f58bfe74449ebd3c0ad6d5ecb43e1bd1bff09e0dfea6f2c7e93",
+      "bytes": 101723
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\place-after\\EVIDENCE.json",
+      "sha256": "3aa8e0d96c35764cfb5eec2f695e89b5ae129ee5acc49d83d0b596b6e6d9312a",
+      "bytes": 66435
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\place-common-after\\EVIDENCE.json",
+      "sha256": "1d6d6b8bea262a1b272105626a14bcda5ce555a778543f8b813b809439e5e25c",
+      "bytes": 66433
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\place-final\\EVIDENCE.json",
+      "sha256": "14a495145eb0c6b4f0330cd618c68cd282c520ea8f919885bbd94e31ec9dc8c0",
+      "bytes": 67109
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\place-reference-metrics\\EVIDENCE.json",
+      "sha256": "787543259c6ecb822f2317c0ccf1ea454d14ae1cd829d65a5cc2751e3b487f2e",
+      "bytes": 67142
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\place-safety\\EVIDENCE.json",
+      "sha256": "0cd557d075dfd28c79a18eb14b3e2ced9972037e4a91c833416a7c50a6c5fb63",
+      "bytes": 677487
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\shared-before\\EVIDENCE.json",
+      "sha256": "4886b5dba650d5d51221d98cd8605a04443489dbb209c5f7540b9b8f7addf8cb",
+      "bytes": 306063
+    },
+    {
+      "path": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1\\shared-after\\EVIDENCE.json",
+      "sha256": "0ba69d0ab2743c74380a3110013b7ce62f28d5e1931ceb3e8a2f81e4fe59d770",
+      "bytes": 759936
+    }
+  ],
+  "root": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-d-common-costs-20261130-1",
+  "note": "Original full traces/failures retained; necessary replies, repeated SQL signatures, snapshots, source times and screenshots retained permanently"
+}

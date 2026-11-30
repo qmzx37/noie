@@ -1,0 +1,54 @@
+{
+  "body": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n공통 실행 검증\n19:26\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 공통 실행 검증\n+\n독서할 장소를 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\nnoie 답변\n일반 답변\n직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.\n상태 요약\n합성 상태\n감정 분석\n독서할 장소를 추천해줘.\n1차 반응\n호감 like\nMid\n불호 dislike\nLow\n2차 감정 8축\nF 공포\nLow\nA 분노\nLow\nD 우울\nLow\nJ 기쁨\nLow\nC 호기심\nLow\nG 욕구\nLow\nT 긴장\nLow\nR 안정\nLow\nsource\nrule_based\n저장 판단 보기\n개발자 정보 보기\n전송",
+  "audit": {
+    "fingerprint": "4ee48eda42b532cab3aee6fadbca0d8f6b345b7c7e5164914f167947110fc649",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "memory": 0,
+    "plans": 0,
+    "applications": 0,
+    "links": [],
+    "place_links": 3,
+    "place_revisions": 0,
+    "actions": [
+      {
+        "id": "070f52f6-bed2-5a3c-a0be-37d806026066",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "b13f0984-6719-5122-bdba-2dcac3b18fdf",
+        "tool": "record_place_event",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "2fcdbfb9-50e4-484a-b73c-7e29fb2342ba",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "b8bdcb7c-a356-4bd8-b9de-e2d2bbfead65",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "7c9132e0-34c9-4993-a286-69ad4ff00bae",
+        "tool": "manage_place_memory",
+        "status": "completed",
+        "attempt": 1
+      },
+      {
+        "id": "3300e827-af65-5548-96fc-351d282f616c",
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "attempt": 1
+      }
+    ]
+  },
+  "sessions": "[{\"id\":\"place-web\",\"title\":\"공통 실행 검증\",\"messages\":[{\"id\":\"user-1796034372457-hdmp7b49bw9\",\"role\":\"user\",\"text\":\"독서할 장소를 추천해줘.\",\"createdAt\":\"2026-11-30T10:26:12.457Z\"},{\"id\":\"assistant-1796034372457-6pg22gzaiao\",\"role\":\"assistant\",\"text\":\"직접 보고하신 선호 \\\"나는 독서할 때 Atlas를 좋아해.\\\"와 경험 \\\"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\\\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\\n- 선택 후보: \\\"Atlas 별관\\\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.\",\"reply\":\"직접 보고하신 선호 \\\"나는 독서할 때 Atlas를 좋아해.\\\"와 경험 \\\"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\\\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\\n- 선택 후보: \\\"Atlas 별관\\\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"합성 상태\",\"analysis\":{\"input\":\"독서할 장소를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"합성 상태\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"bc4d0863-1fd5-4e86-99d0-a1ef031c1662\",\"messageId\":\"be1e727d-c062-4293-845b-357048aef98b\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"독서할 장소를 추천해줘.\",\"normalizedText\":\"독서할 장소를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-11-30T10:26:12.457Z\"}],\"createdAt\":\"2026-11-27T00:00:00Z\",\"updatedAt\":\"2026-11-30T10:26:13.469Z\",\"backendConversationId\":\"bc4d0863-1fd5-4e86-99d0-a1ef031c1662\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+}

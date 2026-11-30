@@ -1,0 +1,50 @@
+{
+  "product": "f835ae06a8d7595a44a29c4189d4eaddcb250e11",
+  "bounded_local_scope": "Closure supportable for confirmed common contracts; no reproduced mandatory product defect remains in tested scope",
+  "overall": "D-common PARTIAL",
+  "T12": "Original working Assertion FAIL preserved; official source-clock ambiguity contract verified separately; no Time product/Assertion rewrite",
+  "residual_costs": {
+    "Object_apply_SQL": 1342,
+    "Object_replay_SQL": 304,
+    "Place_suggest_SQL": 1031,
+    "Place_replay_SQL": 93,
+    "normal_SQL": 991,
+    "synthesis_SQL": 1007,
+    "v1_SQL": 603,
+    "scope": "Current paired fixtures only; earlier4571/2339 retained as historical distinct samples",
+    "next": "Retain distinct execution/publication freshness checks; further batching needs a specific proven read boundary. Actual PostgreSQL plan/lock/concurrency and production behavior remain unmeasured"
+  },
+  "H12": {
+    "status": "NOT_STARTED; separate approval required",
+    "scope": "Independent online/offline transition and recovery stage; not a container for unrelated unresolved features"
+  },
+  "integration_NOT_RUN": [
+    "Actual model independent reasoning, semantic generalization and Agent cooperation",
+    "Endpoint compatibility and context/input capacity",
+    "Actual PostgreSQL Migration and independent concurrency",
+    "iPhone native restart and use",
+    "SELF/MIRROR actual reuse"
+  ],
+  "holds": [
+    "Object historical compatibility HOLD",
+    "PostgreSQL concurrency HOLD",
+    "Safe Mode adoption HOLD",
+    "Behavior HOLD",
+    "Shared-response partial reuse HOLD",
+    "Release BLOCKED"
+  ],
+  "roadmap": [
+    "D-common bounded local acceptance review",
+    "Separately approved independent H12",
+    "A-D final integration",
+    "iPhone",
+    "Separately approved operations"
+  ],
+  "prohibited_actions_not_performed": [
+    "Production API/DB access or Migration",
+    "New model download or paid API",
+    "Remote push, merge or deployment",
+    "New Agent or management UI",
+    "Whole A-D redevelopment"
+  ]
+}
