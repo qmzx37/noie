@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "C:/llm/llama.cpp/build/bin/Release/llama-server.exe",
+    "-m",
+    "C:/llm/models/llama3-8b-instruct.Q4_K_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18362",
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "-t",
+    "8",
+    "-tb",
+    "8",
+    "-ngl",
+    "0",
+    "--cache-ram",
+    "1024",
+    "--offline",
+    "--no-context-shift"
+  ],
+  "model_context": 8192,
+  "worker_timeout": 440,
+  "started_processes": [
+    37000,
+    5608
+  ],
+  "startup_seconds": 3.5240933999884874,
+  "error": "UnicodeEncodeError('cp949', '[noie] OpenAI \u0223\ufffd\ufffd \ufffd\ufffd\ufffd\ufffd: APITimeoutError: Request timed out.\\r\\r\\nEC_PRODUCT FAIL 60.872\\r\\r\\nEC_DIAGNOSTIC start; not a product timeout change\\r\\r\\n', 14, 15, 'illegal multibyte sequence')",
+  "worker_exited": true,
+  "server_exited": true,
+  "listener_errno_after_cleanup": 10035,
+  "elapsed_seconds": 70.21461030002683
+}

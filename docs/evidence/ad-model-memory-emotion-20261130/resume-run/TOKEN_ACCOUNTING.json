@@ -1,0 +1,176 @@
+{
+  "routing": {
+    "system": {
+      "chars": 22560,
+      "tokens": 9580
+    },
+    "user_message_tokens": 82,
+    "user_payload_fields": {
+      "current_user_utterance": {
+        "tokens_standalone": 11,
+        "bytes": 35
+      },
+      "relevant_memory_context": {
+        "tokens_standalone": 1,
+        "bytes": 2
+      },
+      "security_note": {
+        "tokens_standalone": 18,
+        "bytes": 86
+      },
+      "schedule_time_context": {
+        "tokens_standalone": 31,
+        "bytes": 77
+      }
+    },
+    "output_schema_document_tokens": 4173,
+    "template_prompt_tokens_no_extra_bos": 9676,
+    "plain_message_content_tokens": 9662,
+    "output_reserved": 8192,
+    "prompt_and_reserved": 17868,
+    "request_sha256": "e6e340a28940629f36885e891468b2e447c5f6c868f4bb04b01b569471344b09",
+    "caveat": "Standalone counts are not additive; schema is transmitted as grammar, not assumed model-visible prompt text"
+  },
+  "emotion": {
+    "system": {
+      "chars": 8404,
+      "tokens": 4861
+    },
+    "user_message_tokens": 30,
+    "user_payload_fields": null,
+    "output_schema_document_tokens": 227,
+    "template_prompt_tokens_no_extra_bos": 4904,
+    "plain_message_content_tokens": 4891,
+    "output_reserved": 8192,
+    "prompt_and_reserved": 13096,
+    "request_sha256": "23679c441072a37b2f1b48625f3164ade238da6a97e81d4e07919b8da71ebccd",
+    "caveat": "Standalone counts are not additive; schema is transmitted as grammar, not assumed model-visible prompt text"
+  },
+  "memory": {
+    "system": {
+      "chars": 358,
+      "tokens": 176
+    },
+    "user_message_tokens": 403,
+    "user_payload_fields": {
+      "current_user_input": {
+        "tokens_standalone": 34,
+        "bytes": 133
+      },
+      "memory_candidates": {
+        "tokens_standalone": 360,
+        "bytes": 1102
+      }
+    },
+    "output_schema_document_tokens": 177,
+    "template_prompt_tokens_no_extra_bos": 593,
+    "plain_message_content_tokens": 579,
+    "output_reserved": 8192,
+    "prompt_and_reserved": 8785,
+    "request_sha256": "99498ceeab46e76211b496e347400834940bc92910e2ed903bc35ca31daf530c",
+    "caveat": "Standalone counts are not additive; schema is transmitted as grammar, not assumed model-visible prompt text"
+  },
+  "props": {
+    "default_generation_settings": {
+      "params": {
+        "seed": 4294967295,
+        "temperature": 0.800000011920929,
+        "dynatemp_range": 0.0,
+        "dynatemp_exponent": 1.0,
+        "top_k": 40,
+        "top_p": 0.949999988079071,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "dry_multiplier": 0.0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": -1,
+        "mirostat": 0,
+        "mirostat_tau": 5.0,
+        "mirostat_eta": 0.10000000149011612,
+        "max_tokens": -1,
+        "n_predict": -1,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": true,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "Content-only",
+        "reasoning_format": "none",
+        "reasoning_in_content": false,
+        "thinking_forced_open": false,
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.n_max": 16,
+        "speculative.n_min": 0,
+        "speculative.p_min": 0.75,
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "lora": []
+      },
+      "n_ctx": 8192
+    },
+    "total_slots": 1,
+    "model_alias": "llama3-8b-instruct.Q4_K_M.gguf",
+    "model_path": "C:/llm/models/llama3-8b-instruct.Q4_K_M.gguf",
+    "modalities": {
+      "vision": false,
+      "audio": false
+    },
+    "endpoint_slots": true,
+    "endpoint_props": false,
+    "endpoint_metrics": false,
+    "webui": true,
+    "webui_settings": {},
+    "chat_template": "{% set loop_messages = messages %}{% for message in loop_messages %}{% set content = '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' %}{% if loop.index0 == 0 %}{% set content = bos_token + content %}{% endif %}{{ content }}{% endfor %}{% if add_generation_prompt %}{{ '<|start_header_id|>assistant<|end_header_id|>\n\n' }}{% endif %}",
+    "bos_token": "<|begin_of_text|>",
+    "eos_token": "<|end_of_text|>",
+    "build_info": "b7492-ddcb75dd8",
+    "is_sleeping": false
+  },
+  "routing_capacity_probes": [
+    {
+      "schema_present": false,
+      "http": 400,
+      "body": {
+        "error": {
+          "code": 400,
+          "message": "request (9677 tokens) exceeds the available context size (8192 tokens), try increasing it",
+          "type": "exceed_context_size_error",
+          "n_prompt_tokens": 9677,
+          "n_ctx": 8192
+        }
+      }
+    },
+    {
+      "schema_present": true,
+      "http": 400,
+      "body": {
+        "error": {
+          "code": 400,
+          "message": "request (9677 tokens) exceeds the available context size (8192 tokens), try increasing it",
+          "type": "exceed_context_size_error",
+          "n_prompt_tokens": 9677,
+          "n_ctx": 8192
+        }
+      }
+    }
+  ]
+}

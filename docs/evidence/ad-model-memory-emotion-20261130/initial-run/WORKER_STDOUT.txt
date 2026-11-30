@@ -1,0 +1,4 @@
+EC_PRODUCT cold-prefix, unchanged60s contract
+[noie] OpenAI 호출 실패: APITimeoutError: Request timed out.
+EC_PRODUCT FAIL 60.872
+EC_DIAGNOSTIC start; not a product timeout change

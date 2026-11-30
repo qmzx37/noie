@@ -1,0 +1,9 @@
+EC_PRODUCT FAIL 60.872
+EC_DIAGNOSTIC start; not a product timeout change
+EC_DIAGNOSTIC FAIL 180.221
+[noie] memory_path {"stage": "selection", "counts": {"offered": 5, "kept": 2, "below_threshold": 0, "duplicates": 0}}
+MR01 FAIL 38.037
+[noie] memory_path {"stage": "selection", "counts": {"offered": 5, "kept": 1, "below_threshold": 0, "duplicates": 0}}
+MR02 PASS 14.215
+Token accounting, no further semantic generations
+Worker complete; full /chat semantics not attempted beyond demonstrated capacity

@@ -1,0 +1,444 @@
+{
+  "date_KST": "2026-11-30",
+  "initial_HEAD": "bb4f50d85effafd2964cab270b68136befecb4cf",
+  "product_commit_unchanged": "03f95fff07066ad81a7599475b44bbdc023154cb",
+  "branch": "dev/noie-ad-integration-20261130",
+  "worktree": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "product_changes": [],
+  "source_match": {
+    "backend/local_model_transport.py": {
+      "sha256": "f18cc13348361eec1e67aad98866181190db85b1775131717e90d3fbadd38ab8",
+      "accepted_blob": "c8dc849513a4d2f686fab0cbc0ce526c7a871fdb",
+      "current_blob": "c8dc849513a4d2f686fab0cbc0ce526c7a871fdb",
+      "match": true,
+      "ast": "PASS"
+    },
+    "backend/resource_budget.py": {
+      "sha256": "0c09ca7d5ae63865acadb8f1e1ec47c4f0fc4dcf2c471f9fecfd534e3f8df521",
+      "accepted_blob": "9762d773a0fdf89966e4efa59f1edd643b7af473",
+      "current_blob": "9762d773a0fdf89966e4efa59f1edd643b7af473",
+      "match": true,
+      "ast": "PASS"
+    },
+    "backend/openai_analyzer.py": {
+      "sha256": "2d52ce7d7cb51c659bcd85226fe8de014728305e7715162a53aebe3141dec040",
+      "accepted_blob": "b5b258499653e00e593f204d7a3a174319796588",
+      "current_blob": "b5b258499653e00e593f204d7a3a174319796588",
+      "match": true,
+      "ast": "PASS"
+    },
+    "backend/memory_retriever.py": {
+      "sha256": "bcfbbd2fa6089ec1b9fd13dd7ffba671607b705d5c3e38034a17290e72c2ea65",
+      "accepted_blob": "72fcab88af0cfb7ffe20dd5fa381509fa47d9cfc",
+      "current_blob": "72fcab88af0cfb7ffe20dd5fa381509fa47d9cfc",
+      "match": true,
+      "ast": "PASS"
+    },
+    "backend/agent/prompts.py": {
+      "sha256": "1afca65f9dce63f83692277164a5248d1c5c9d77960a5b1e317d004e9ad5b103",
+      "accepted_blob": "8ee117da499297a9f2306a9b78491044a524b21b",
+      "current_blob": "8ee117da499297a9f2306a9b78491044a524b21b",
+      "match": true,
+      "ast": "PASS"
+    },
+    "backend/agent/orchestrator.py": {
+      "sha256": "b21b077597b05f59086db1aab2b68146f7cb805b38b856edff8a21f85d758d4d",
+      "accepted_blob": "88bff4baf9b8007ccf6746f50fa740f0ba9d7d1a",
+      "current_blob": "88bff4baf9b8007ccf6746f50fa740f0ba9d7d1a",
+      "match": true,
+      "ast": "PASS"
+    }
+  },
+  "model": {
+    "installed": [
+      {
+        "file": "C:\\llm\\models\\llama3-8b-instruct.Q4_K_M.gguf",
+        "bytes": 4920734272,
+        "context": 8192,
+        "architecture": "llama",
+        "name": "Meta-Llama-3-8B-Instruct"
+      },
+      {
+        "file": "C:\\llm\\models\\llama3-8b-instruct_8axis_merged.f16.gguf",
+        "bytes": 16068891232,
+        "context": 8192,
+        "architecture": "llama",
+        "name": "Llama3_8B_Instruct_8Axis_Merged_Hf"
+      },
+      {
+        "file": "C:\\llm\\models\\llama3-8b-instruct_8axis_merged.Q4_K_M.gguf",
+        "bytes": 4920734304,
+        "context": 8192,
+        "architecture": "llama",
+        "name": "Llama3_8B_Instruct_8Axis_Merged_Hf"
+      }
+    ],
+    "base_sha256": "8ba9baf3a7345f705a11878397500fb25174034f0fd784e83aa4a96aaa47735f",
+    "runtime": "llama.cpp7492 CPU, context8192, slots1, threads8/batch8 diagnostic only",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 7957 MiB, 560.94",
+    "two_existing_llama_binaries_gpu_devices": "none exposed",
+    "LM_Studio": "CUDA bindings present but runtime ls service failed localhost1234; no safe loaded GPU endpoint verified, no profile/model install performed",
+    "default_operating_model_label": "gpt-6-luna in source, not proof of available/approved operating service",
+    "resource_ready": {
+      "Id": 22620,
+      "WorkingSet64": 9131085824,
+      "PeakWorkingSet64": 9131085824,
+      "PrivateMemorySize64": 4853510144,
+      "CPU": 5.921875
+    },
+    "resource_after": {
+      "Id": 22620,
+      "WorkingSet64": 10091798528,
+      "PeakWorkingSet64": 10093178880,
+      "PrivateMemorySize64": 5689921536,
+      "CPU": 1850.296875
+    },
+    "peak_working_set_GiB": 9.400005340576172,
+    "new_context_or_RoPE_or_download": false
+  },
+  "tokens": {
+    "measured": {
+      "routing": {
+        "system": {
+          "chars": 22560,
+          "tokens": 9580
+        },
+        "user_message_tokens": 82,
+        "user_payload_fields": {
+          "current_user_utterance": {
+            "tokens_standalone": 11,
+            "bytes": 35
+          },
+          "relevant_memory_context": {
+            "tokens_standalone": 1,
+            "bytes": 2
+          },
+          "security_note": {
+            "tokens_standalone": 18,
+            "bytes": 86
+          },
+          "schedule_time_context": {
+            "tokens_standalone": 31,
+            "bytes": 77
+          }
+        },
+        "output_schema_document_tokens": 4173,
+        "template_prompt_tokens_no_extra_bos": 9676,
+        "plain_message_content_tokens": 9662,
+        "output_reserved": 8192,
+        "prompt_and_reserved": 17868,
+        "request_sha256": "e6e340a28940629f36885e891468b2e447c5f6c868f4bb04b01b569471344b09",
+        "caveat": "Standalone counts are not additive; schema is transmitted as grammar, not assumed model-visible prompt text"
+      },
+      "emotion": {
+        "system": {
+          "chars": 8404,
+          "tokens": 4861
+        },
+        "user_message_tokens": 30,
+        "user_payload_fields": null,
+        "output_schema_document_tokens": 227,
+        "template_prompt_tokens_no_extra_bos": 4904,
+        "plain_message_content_tokens": 4891,
+        "output_reserved": 8192,
+        "prompt_and_reserved": 13096,
+        "request_sha256": "23679c441072a37b2f1b48625f3164ade238da6a97e81d4e07919b8da71ebccd",
+        "caveat": "Standalone counts are not additive; schema is transmitted as grammar, not assumed model-visible prompt text"
+      },
+      "memory": {
+        "system": {
+          "chars": 358,
+          "tokens": 176
+        },
+        "user_message_tokens": 403,
+        "user_payload_fields": {
+          "current_user_input": {
+            "tokens_standalone": 34,
+            "bytes": 133
+          },
+          "memory_candidates": {
+            "tokens_standalone": 360,
+            "bytes": 1102
+          }
+        },
+        "output_schema_document_tokens": 177,
+        "template_prompt_tokens_no_extra_bos": 593,
+        "plain_message_content_tokens": 579,
+        "output_reserved": 8192,
+        "prompt_and_reserved": 8785,
+        "request_sha256": "99498ceeab46e76211b496e347400834940bc92910e2ed903bc35ca31daf530c",
+        "caveat": "Standalone counts are not additive; schema is transmitted as grammar, not assumed model-visible prompt text"
+      }
+    },
+    "server_including_special": {
+      "routing": 9677,
+      "emotion": 4905,
+      "MR01": 593,
+      "MR02": 594
+    },
+    "full_reserved_total": {
+      "routing": 17869,
+      "emotion": 13097,
+      "MR01": 8785,
+      "MR02": 8786
+    },
+    "schema_capacity_controls": [
+      {
+        "schema_present": false,
+        "http": 400,
+        "body": {
+          "error": {
+            "code": 400,
+            "message": "request (9677 tokens) exceeds the available context size (8192 tokens), try increasing it",
+            "type": "exceed_context_size_error",
+            "n_prompt_tokens": 9677,
+            "n_ctx": 8192
+          }
+        }
+      },
+      {
+        "schema_present": true,
+        "http": 400,
+        "body": {
+          "error": {
+            "code": 400,
+            "message": "request (9677 tokens) exceeds the available context size (8192 tokens), try increasing it",
+            "type": "exceed_context_size_error",
+            "n_prompt_tokens": 9677,
+            "n_ctx": 8192
+          }
+        }
+      }
+    ],
+    "static_exact_duplicate_lines": {
+      "SYSTEM_PROMPT": {
+        "file": "backend/openai_analyzer.py",
+        "source_sha256": "2d52ce7d7cb51c659bcd85226fe8de014728305e7715162a53aebe3141dec040",
+        "chars": 8404,
+        "exact_duplicate_lines": []
+      },
+      "ORCHESTRATOR_SYSTEM_PROMPT": {
+        "file": "backend/agent/prompts.py",
+        "source_sha256": "1afca65f9dce63f83692277164a5248d1c5c9d77960a5b1e317d004e9ad5b103",
+        "chars": 20896,
+        "exact_duplicate_lines": []
+      }
+    },
+    "optimization": "No removable exact duplication proven; no prompt/schema/evidence deleted; no token reduction claimed"
+  },
+  "memory": {
+    "MR01": "FAIL original Assertion, identical complete model request, raw/resolved24@0.8 +25@0.7",
+    "MR02": "PASS comparison only,25@0.8; no code change or claim of fixed generalization",
+    "root_cause_by_original_A_F": {
+      "A": "Relevant21/25 present",
+      "B": "Required literal writing/preference/contrary context supplied",
+      "C": "No ID substitution observed; actual DB Identity/source ownership not exercised by this component",
+      "D": "Supported model semantic failure: raw reason links guitar/time match to writing",
+      "E": "Existing product decoder replay exactly matches raw selection; not parser repair",
+      "F": "Revision/permission DB path outside direct component; no new PASS/waiver"
+    },
+    "seed_temperature": "No override; default stochastic sampling, no retry-until-PASS",
+    "preserved_original": "docs/evidence/ad-integration-20261130/COMPONENT_RESULTS.json"
+  },
+  "emotion": {
+    "product60s": "FAIL APITimeoutError,60.8718076s wall; server ready before request,4096/4905 prefill logged",
+    "diagnostic180s": "FAIL ReadTimeout,180.220847s; cold prompt, full schema/cap, prompt done4905, release n_tokens4905",
+    "meaning": "NOT_RUN; no complete JSON or emotions received",
+    "cause": "CPU prefill/first-result bottleneck observed. Precise final-prefill vs first-token/grammar split unavailable; no OOM/infinite-output/semantic-error claim.",
+    "timeout_contract_changed": false,
+    "runtime_trial_adopted": false
+  },
+  "cost": {
+    "MR01": {
+      "input": 593,
+      "output": 121,
+      "wall_seconds": 38.0374578,
+      "logged_prompt_ms": 13427.38,
+      "logged_decode_ms": 11248.81
+    },
+    "MR02": {
+      "input": 594,
+      "output": 52,
+      "wall_seconds": 14.2154279,
+      "logged_prompt_ms": 9047.82,
+      "logged_decode_ms": 4733.32,
+      "prefix_tokens_reused": 192
+    },
+    "inference_HTTP_attempts": {
+      "product_Emotion": 1,
+      "wrapper_aborted_diagnostic": 1,
+      "bounded_diagnostic": 1,
+      "Memory": 2
+    },
+    "routing_rejected_controls": 2,
+    "tokenizer_requests": "metadata/tokenization only, not semantic calls",
+    "sql": "0 in guarded direct components; DB not connected; full /chat SQL not measured this phase",
+    "performance_claim": "none; runtime/cache/output lengths differ; phase1 SQL44/18 not compared with normal991"
+  },
+  "checks": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "scope": "artifact consistency and pure decoder only; no intelligence, network, DB or fresh model calls"
+  },
+  "not_run": {
+    "full_chat_place": "NOT_RUN this phase; original before/after functional FAIL retained",
+    "A_D_intelligence_cooperation_and_NOIE_comparison": "NOT_RUN no supported full-budget model",
+    "Emotion_semantics": "NOT_RUN no complete result",
+    "Chrome": "NOT_RUN no product response/restoration change; old evidence reused",
+    "TypeScript": "NOT_RUN mobile unchanged",
+    "PostgreSQL": "NOT_RUN/HOLD; approval proposal only",
+    "iPhone": "NOT_RUN separate approval"
+  },
+  "harness_issues": {
+    "initial_parent": "Console CP949 encoding error after preserved product60s failure; both owned processes terminated; unfinished diagnostics resumed without repeating completed case",
+    "runner_TypedDict": "Latent model_dump assumption corrected in future worker.py; exact executed version preserved worker.executed.py; no completed Emotion result was relabeled"
+  },
+  "cleanup": {
+    "all_task_children_exited": true,
+    "process_ids": [
+      37000,
+      5608,
+      22620,
+      28508
+    ],
+    "listener18362_absent_by_GetNetTCPConnection": true,
+    "proposed15432_absent": true,
+    "note": "connect_ex10035 alone is not used as listener-absence proof; read-only OS inventory confirms absence",
+    "other_processes_or_volumes_removed": false
+  },
+  "PG_plan": "PG_APPROVAL_PLAN.json; engine/new targets/Migrations not authorized or run",
+  "source_and_artifact_manifest": {
+    "initial-run/FREEZE.json": {
+      "bytes": 2330,
+      "sha256": "89bb5475c452323a11a1d4d7016e5b1a3b612d9aab4aa0e79ccb9e25ca84257b"
+    },
+    "initial-run/STATIC.json": {
+      "bytes": 1324,
+      "sha256": "55c190964209ece0579044f8ebd639779bba0ac115fa6424c169b4ab292e9855"
+    },
+    "initial-run/RESULTS.json": {
+      "bytes": 22492,
+      "sha256": "d1fd882fdec1e26c666fc0c38e099dc650e7968fe5fea061f56f86235bf7fdba"
+    },
+    "initial-run/RUNTIME_PROCESS.json": {
+      "bytes": 957,
+      "sha256": "7bf276796452d765f6b19d3b3c8ac5283fae597b872de0720ad11900d014578b"
+    },
+    "initial-run/SERVER_STDOUT.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial-run/WORKER_STDOUT.txt": {
+      "bytes": 184,
+      "sha256": "f4822ce17424af708e51b5b636b2b3265a8a90ee34545ef6368c5a28e11bb111"
+    },
+    "initial-run/WORKER_STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial-run/run1_parent_original.py": {
+      "bytes": 3517,
+      "sha256": "4849130c3a76b8f64b168f1853d7d791d5afb5367e260de2036c4ee8d606411f"
+    },
+    "initial-run/run1_worker_original.py": {
+      "bytes": 8184,
+      "sha256": "1c1f6754a7073a98c4dbb7f446a50783677cb6ff58ccc73d6f0a6a8395df8575"
+    },
+    "initial-run/static_probe.py": {
+      "bytes": 1976,
+      "sha256": "49b8abf81de61a03cf2c4f75dc482240bdda228ba4ab5a1f2671039d0476056e"
+    },
+    "initial-run/READ_ONLY_INVENTORY.json": {
+      "bytes": 3833,
+      "sha256": "7af1c9fe78ff27f45e1e04a02c35f4f44a07f37785ad748d2aab72f3a1312617"
+    },
+    "initial-run/PG_APPROVAL_PLAN.json": {
+      "bytes": 2558,
+      "sha256": "18e59bacca8a0a3625593a096466cd225329c1315b3acf6cb8c0f6f0e557b024"
+    },
+    "initial-run/OFFLINE_CHECKS.json": {
+      "bytes": 146,
+      "sha256": "b9eed0ef2afabbc72a52bc537d8ed61c556edd6f3aac8dfe3e4289851f1d0868"
+    },
+    "initial-run/OFFLINE_CHECKS.txt": {
+      "bytes": 967,
+      "sha256": "5b57ee158c56994eefe59d158e3504e1f70f5dd8dbec90846b85fadfaa888f0e"
+    },
+    "initial-run/verify_results.py": {
+      "bytes": 4432,
+      "sha256": "be71c597d6a315c733ed0ec6b91568adbabf053668232d9329df9423713afedc"
+    },
+    "initial-run/read_only_inventory.py": {
+      "bytes": 2581,
+      "sha256": "c88e7bfddadf778d715a025c8b41adf09b0bba1957730c42964637afa6f04fa6"
+    },
+    "resume-run/FREEZE.json": {
+      "bytes": 2460,
+      "sha256": "9753c14ad45197dcdfb418dd8e108d781757ff6fa8435837953b3d1bd654aa5f"
+    },
+    "resume-run/RESULTS.json": {
+      "bytes": 57196,
+      "sha256": "9f3a83dc9f077a380afbd4dbde50de2e09d140fa16ed83396196ec7d38512b77"
+    },
+    "resume-run/TOKEN_ACCOUNTING.json": {
+      "bytes": 5641,
+      "sha256": "3c32c4d219117537b2dc58b3ca17f0333de001666204f7f98341b473f4390433"
+    },
+    "resume-run/RUNTIME_PROCESS.json": {
+      "bytes": 1019,
+      "sha256": "d77c2e1db5c89de5aafb1561e97aa5bb35742dd63ff78eec54decbf110b1c00d"
+    },
+    "resume-run/SERVER_STDOUT.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "resume-run/WORKER_STDOUT.txt": {
+      "bytes": 510,
+      "sha256": "617ade59100499a4dda6355a690545908573957c16e251ac1fcb8185a0a3dd1f"
+    },
+    "resume-run/WORKER_STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "resume-run/run_owned_runtime.py": {
+      "bytes": 4095,
+      "sha256": "f4d8d1724de4d67af80733b5e5f933d38d793e5c37dc80f9819eaf22b016c126"
+    },
+    "resume-run/worker.executed.py": {
+      "bytes": 8489,
+      "sha256": "845b587513eecd1080654252c1651970c745641d71006e4b8c68e9a5e1fa37da"
+    },
+    "resume-run/worker.py": {
+      "bytes": 8441,
+      "sha256": "252e070595364c4201723de3991d39781cf989ad91691d65e07c7bb05b22647a"
+    },
+    "initial-run/SERVER_STDERR.raw.json": {
+      "sha256": "376413e5751debb22d96b72dd911a110a88add1856ea752c7c78e399893086b1",
+      "original_sha256": "8d6d54142d6f9501cead4f69fba84e459ef957f50f9738892737898d73d28160",
+      "original_bytes": 10383,
+      "lossless": true
+    },
+    "resume-run/SERVER_STDERR.raw.json": {
+      "sha256": "1f340fe0b5519a995212eb08e83fd3e957b03ab52cc3636f30bd30a269792430",
+      "original_sha256": "798cd91611304d317ba6c19c61bc66af381ed1d3681314b0deb19e1520ca4858",
+      "original_bytes": 19022,
+      "lossless": true
+    }
+  },
+  "remaining_required": [
+    "Proven full-budget isolated model/runtime; current routing9677+8192 lower bound17869, richer profiles need measurement",
+    "Verified isolated GPU runtime may address latency but cannot enlarge unsupported8K model context",
+    "Repeat frozen actual Memory/full A-D judgment only with an eligible environment; preserve failed sample rather than case-specific code",
+    "Separate explicit approval for exact disposable PostgreSQL plan before engine/container/schema/Migration actions"
+  ],
+  "holds": [
+    "Object legacy compatibility",
+    "PostgreSQL concurrency",
+    "Safe Mode global adoption",
+    "Behavior",
+    "shared sealed-response partial reuse"
+  ],
+  "status": "PARTIAL, Release BLOCKED, no operating DB/Migration/external model/download/paid API/iPhone/push/merge/deploy",
+  "raw_log_archiving": "Exact bytes preserved in base64 JSON, no raw log whitespace normalization; original Temp files unchanged"
+}

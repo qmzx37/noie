@@ -1,0 +1,147 @@
+{
+  "git_head": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "bb4f50d85effafd2964cab270b68136befecb4cf",
+    "stderr": ""
+  },
+  "git_status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "product_ancestor": {
+    "command": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "03f95fff07066ad81a7599475b44bbdc023154cb",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "product_diff": {
+    "command": [
+      "git",
+      "diff",
+      "--name-only",
+      "bb4f50d85effafd2964cab270b68136befecb4cf",
+      "--",
+      "backend",
+      "mobile"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "gpu": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=name,memory.total,memory.free,driver_version",
+      "--format=csv,noheader"
+    ],
+    "exit": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 7957 MiB, 560.94",
+    "stderr": ""
+  },
+  "ram": {
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-Command",
+      "Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize,FreePhysicalMemory | ConvertTo-Json -Compress"
+    ],
+    "exit": 0,
+    "stdout": "{\"TotalVisibleMemorySize\":33271672,\"FreePhysicalMemory\":15263732}",
+    "stderr": ""
+  },
+  "docker_context": {
+    "command": [
+      "docker",
+      "context",
+      "inspect",
+      "desktop-linux",
+      "--format",
+      "{{.Endpoints.docker.Host}}"
+    ],
+    "exit": 0,
+    "stdout": "npipe:////./pipe/dockerDesktopLinuxEngine",
+    "stderr": ""
+  },
+  "docker_engine": {
+    "command": [
+      "docker",
+      "version",
+      "--format",
+      "{{json .Server.Version}}"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error during connect: Get \"http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.47/version\": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified."
+  },
+  "native_pg_tools": {
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-Command",
+      "Get-Command psql,pg_ctl -ErrorAction SilentlyContinue | Select-Object Name,Source | ConvertTo-Json -Compress"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "native_pg_program_files": {
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-Command",
+      "Get-ChildItem -LiteralPath 'C:\\Program Files\\PostgreSQL' -Directory -ErrorAction SilentlyContinue | Select-Object FullName | ConvertTo-Json -Compress"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "pg_or_task_processes": {
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-Command",
+      "Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^postgres' -or $_.ProcessId -in 37000,5608,22620,28508,22968 } | Select-Object ProcessId,Name,ExecutablePath | ConvertTo-Json -Compress"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "listeners": {
+    "command": [
+      "powershell",
+      "-NoProfile",
+      "-Command",
+      "Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -in 18362,15432 } | Select-Object LocalAddress,LocalPort,OwningProcess | ConvertTo-Json -Compress"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "runtime_devices": {
+    "command": [
+      "C:/llm/llama.cpp/llama.cpp/build/bin/Release/llama-server.exe",
+      "--list-devices"
+    ],
+    "exit": 0,
+    "stdout": "Available devices:",
+    "stderr": ""
+  },
+  "scope": "Read-only status. No DB connection, engine start, Migration, schema/container/volume operation."
+}

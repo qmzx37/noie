@@ -1,0 +1,81 @@
+NOIE A-D final integration phase2 / 2026-11-30 KST
+Verdict: PARTIAL. Memory original FAIL and Emotion timeout are NOT solved. Release BLOCKED.
+
+1. MODEL CONTEXT / RUNTIME
+Base and two merged GGUFs still declare8192; HF merged config also8192/default RoPE. Original base SHA verified unchanged.
+RTX4060 Laptop GPU8188MiB total/7957MiB free, driver560.94. RAM33271672KiB total.
+Both installed llama-server binaries expose no GPU device. Actual7492 is CPU only. LM Studio CUDA bindings exist but runtime ls failed localhost1234; no safe GPU endpoint loaded/verified.
+No model/runtime download, RoPE expansion, profile switch or external model. Default gpt-6-luna is a source configuration label, not a verified operating connection.
+
+2. FULL /CHAT FEASIBILITY
+Unsupported: current routing9677 input+8192 full output reservation requires17869, while installed models support8192.
+CPU/GPU acceleration alone cannot fix model context support. No whole /chat semantics were forced past this boundary.
+Original actual Place expectation FAIL and upstream-before-meaning status are retained. No new N01 success or meaning failure claimed.
+
+3. TOKENS / DUPLICATION
+Routing system9580, user payload82, template/special15 ->9677. Schema4173 standalone tokens, not added to context in this runtime.
+Both schema/no-schema routing HTTP controls return400 and9677 tokens: deleting schema is neither safe nor a solution.
+Emotion4861+30+14=4905; full reservation13097. MR01 actual593 input, MR02 actual594; each requests unchanged8192 cap.
+Frozen routing has empty Memory and no specialist/Evidence records: these are representative lower bounds, not rich-profile maxima.
+No exact duplicate nonempty instruction lines found. Similar examples/calibration are not proved redundant; no input/schema/evidence removed or cost reduction claimed.
+
+4. MEMORY ORIGINAL FAIL / CAUSE
+Original complete request and Assertion unchanged. MR01 returned guitar memory24@0.8 plus quiet-writing memory25@0.7: FAIL.
+New-expression MR02 with same candidates returned25@0.8: PASS for that comparison only, not fixed generalization.
+A: relevant21/25 included. B: purpose/preference/contrary facts supplied. D: explicit model reason improperly links guitar25 minutes to writing.
+E: actual decoder replay exactly preserves raw IDs/scores; no parse/application defect reproduced. C/F DB Identity/ownership/revision paths not exercised by this component, not newly PASS.
+No seed/temperature override, answer labels, tuning/retry-until-PASS, threshold/topK/candidate-window change or sentence exceptions.
+
+5. EMOTION TIMEOUT / ACTUAL RESULT
+Ready startup3.524s; product60s failure at60.872s, prefill4096/4905. Startup/no queue do not explain that timeout.
+Fresh ready server3.493s; one cold-prompt180s diagnostic with identical text/schema/full cap timed out180.221s.
+Server logged prompt done4905 then cancellation/release n_tokens4905. No complete JSON/Emotion output; semantic rubric NOT_RUN.
+Dominant observed limit is CPU prefill/first-result latency. Exact final-prefill/first-token/grammar split unmeasured; no OOM/infinite-output or natural-language misclassification asserted.
+CPU8 threads/batch8 experiment did not solve it; product timeout remains60 and no runtime default changed.
+Initial wrapper encoding error interrupted an earlier unfinished diagnostic. Its original logs/cleanup preserved; completed60s test was reused, not repeated.
+
+6. PLACE RECORD
+No supported full context environment obtained; this phase /chat Place rerun NOT_RUN. Original FAIL remains unchanged, not cleared by schema/component results.
+
+7. A-D / COMPARISON
+Full Memory/Recommendation/Critic/Arbitrator/specialist/Place/Object/Orchestrator evaluation and basic/context/NOIE comparison remain NOT_RUN.
+Phase1 actual-model comparison outputs and all older actual-model NOT_RUNs remain separate. No whole-agent redevelopment.
+
+8. POSTGRESQL APPROVAL PLAN
+Current desktop-linux points to local npipe dockerDesktopLinuxEngine, unavailable. No psql/pg_ctl in PATH/ProgramFiles install/process observed in inspected scope.
+Plan only: new container noie-ad-pg-20261130, new internal network and dedicated new volume,127.0.0.1:15432.
+DBs noie_ad_integration_clean and noie_ad_integration_upgrade33; clean initial->0035 and synthetic0033->0034->0035; verify rows/ownership/FK/revision.
+Fresh engine/image/target fingerprints and an already-cached image digest required, no automatic pull. Distinct pg_backend_pid connections, controlled pre-commit overlap, approval/Domain Commit/Receipt/Recovery tests.
+No production credentials/.env/URLs; runner allowlists loopback15432 and exact DB names. Stop on existing target collision, never reuse/delete it.
+Export synthetic evidence; stop only task container, retain new volume/DBs for review. Deletion not implied. Separate execution approval required before engine startup/container/Migration/schema action.
+This phase created NO PostgreSQL data and performed NO DB connection or environment change.
+
+9. PRODUCT CHANGE / DIRECT CHECKS
+No reproduced safely repairable product-code defect established; product remains03f95fff07066ad81a7599475b44bbdc023154cb. No manufactured product commit.
+Only temporary diagnostic wrappers corrected (console encoding, latent TypedDict-vs-Pydantic assumption); exact executed versions preserved.
+8 offline artifact/decoder/AST consistency checks PASS, explicitly not intelligence PASS. Accepted18/49 transport tests reused, not repeated.
+No mobile/product response/restoration change; TypeScript/Chrome NOT_RUN, old H12 evidence reused, no new UI or settings.
+
+10. ACTUAL COST
+MR01 input593/output121, wall38.037s; model prompt13.427s/decode11.249s. MR02 input594/output52, wall14.215s; model prompt9.048s/decode4.733s, prefix192 reused.
+Residual client/queue/cache/cancel overhead not precisely separated; do not compare percent speed with earlier different output lengths/runtime/cache.
+One product Emotion request, one wrapper-aborted diagnostic attempt, one bounded diagnostic, two Memory requests; two additional routing controls rejected before generation. Tokenization is not semantic inference.
+Model ready working set8.50GiB, peak9.40GiB, final private5.30GiB; no OOM observed. SQL0 in guarded direct components, not a new /chat SQL metric. Prior44/18 is not compared to normal991.
+
+11. STATUS
+MR01 FAIL; MR02 comparison PASS; EC_PRODUCT FAIL_TIMEOUT; EC_DIAGNOSTIC FAIL_TIMEOUT; Emotion meaning NOT_RUN.
+Full /chat/A-D/NOIE comparison/Chrome/PG/iPhone NOT_RUN or HOLD as specified. Integration PARTIAL, Release BLOCKED.
+Object compatibility, PostgreSQL concurrency, Safe Mode global adoption, Behavior and shared-response partial reuse HOLD unchanged.
+
+12. GIT / PRESERVATION
+Initial HEADbb4f50d85effafd2964cab270b68136befecb4cf clean; accepted product ancestor verified. Same integration branch/worktree.
+EVIDENCE binds unchanged product source blobs and copied diagnostic hashes. Only new docs/evidence staged for separate local handoff commit.
+Raw server logs contain original trailing spaces; lossless base64 JSON archives preserve every byte/SHA256 instead of trimming evidence for diff checks. Original Temp logs unchanged.
+Owned model/worker PIDs37000/5608 and22620/28508 exited. OS inventory confirms no diagnostic18362 or proposed15432 listener and no matching processes.
+Original A-D/H12 worktrees, FAIL/NOT_RUN, phase1 evidence, C literal3 FAIL vs semantic3 PASS and D1 upstream/13 NOT_RUN remain intact. No push/merge/deploy.
+
+13. NEXT REQUIRED / APPROVAL
+Provide a separately approved isolated model/runtime with verified full input+output capacity and usable throughput;17869 is only current routing lower bound, not every profile maximum.
+Verified GPU runtime may resolve latency but current8K models still cannot execute full routing. New model download/paid or external service is not approved.
+Then rerun frozen actual-model cases and full product cooperation; do not hide current Memory semantic failure with case-specific rules.
+Separately approve PG_APPROVAL_PLAN.json before Docker startup/new targets/Migrations. iPhone/operating transition still needs later independent approval.

@@ -1,0 +1,13 @@
+test_emotion_internal_result_is_plain_typed_dict (__main__.Checks.test_emotion_internal_result_is_plain_typed_dict) ... ok
+test_model_processes_cleaned_up (__main__.Checks.test_model_processes_cleaned_up) ... ok
+test_new_comparison_pass_not_counted_as_fix (__main__.Checks.test_new_comparison_pass_not_counted_as_fix) ... ok
+test_original_failed_semantic_assertion_still_fails (__main__.Checks.test_original_failed_semantic_assertion_still_fails) ... ok
+test_original_memory_payload_unchanged (__main__.Checks.test_original_memory_payload_unchanged) ... ok
+test_real_output_parser_preserves_model_selection (__main__.Checks.test_real_output_parser_preserves_model_selection) ... ok
+test_schema_not_cause_of_prompt_token_overrun (__main__.Checks.test_schema_not_cause_of_prompt_token_overrun) ... ok
+test_script_ast (__main__.Checks.test_script_ast) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.124s
+
+OK

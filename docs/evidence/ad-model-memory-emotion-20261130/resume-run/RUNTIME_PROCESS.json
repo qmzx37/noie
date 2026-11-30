@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "C:/llm/llama.cpp/build/bin/Release/llama-server.exe",
+    "-m",
+    "C:/llm/models/llama3-8b-instruct.Q4_K_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18362",
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "-t",
+    "8",
+    "-tb",
+    "8",
+    "-ngl",
+    "0",
+    "--cache-ram",
+    "1024",
+    "--offline",
+    "--no-context-shift"
+  ],
+  "model_context": 8192,
+  "worker_timeout": 440,
+  "started_processes": [
+    22620,
+    28508
+  ],
+  "startup_seconds": 3.4931867999839596,
+  "memory_sample_ready": "{\"Id\":22620,\"WorkingSet64\":9131085824,\"PeakWorkingSet64\":9131085824,\"PrivateMemorySize64\":4853510144,\"CPU\":5.921875}",
+  "worker_exit": 0,
+  "memory_sample_after": "{\"Id\":22620,\"WorkingSet64\":10091798528,\"PeakWorkingSet64\":10093178880,\"PrivateMemorySize64\":5689921536,\"CPU\":1850.296875}",
+  "worker_exited": true,
+  "server_exited": true,
+  "listener_errno_after_cleanup": 10035,
+  "elapsed_seconds": 240.7896800999879
+}

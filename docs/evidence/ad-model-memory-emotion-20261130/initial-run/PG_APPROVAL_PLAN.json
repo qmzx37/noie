@@ -1,0 +1,23 @@
+{
+  "status":"AWAITING_USER_EXECUTION_APPROVAL; proposal only",
+  "target":{
+    "docker_context":"desktop-linux; current npipe:////./pipe/dockerDesktopLinuxEngine is unavailable",
+    "container":"noie-ad-pg-20261130",
+    "internal_network":"noie-ad-pg-20261130-net, newly created internal-only network if approved",
+    "bind":"127.0.0.1:15432",
+    "databases":["noie_ad_integration_clean","noie_ad_integration_upgrade33"],
+    "volume":"noie-ad-pg-20261130-data, MUST NOT already exist",
+    "image":"Exact local image digest not inspectable with engine off; approve only an already cached PostgreSQL image after fresh inspection. No automatic image pull."
+  },
+  "isolation":["Fresh synthetic accounts/records and isolated non-production credentials generated only after approval",
+    "No .env/production URLs/keys loaded; test runner allowlists only loopback15432 and the exact approved database names",
+    "Recheck current image/container/volume/network/port fingerprints; stop on any existing target-name collision, never delete or reuse it",
+    "Verify current_database(), server version, endpoint, task marker and database/backend PID before tests; no production network target"],
+  "migration_scope":["New clean DB: initial revision through20261127_0035", "Separate new DB: synthetic0033 fixture ->0034 Place ->0035 Thing; compare source rows and audit history before/after"],
+  "independent_transactions":["At least2 real connections/transactions, distinct pg_backend_pid", "Control overlap before first commit; record request/action IDs and barrier timestamps",
+    "Same request sealed200 response/one recommendation-action-assistant where original contract applies; independent different requests remain isolated",
+    "Concurrent approval, Domain Commit/Receipt atomicity, saved-domain failure and Recovery through actual Gateway/Executor; no test-only fabricated authorization"],
+  "protect":["Existing schemas, failure evidence, worktrees and volumes untouched", "No operating DB or operating Migration", "SQLite results are not PostgreSQL evidence"],
+  "data_disposition":"This phase created no PostgreSQL data. After a future approved run, export only synthetic evidence/fingerprints, stop only task-owned container, retain the new volume/databases for review; deletion requires explicit approval. No rm -v/down -v or old-volume operations.",
+  "required_approval":"Authorize Docker engine startup and creation/use of these exact isolated targets/Migration ranges/tests. Image download, target changes and cleanup are not implied."
+}

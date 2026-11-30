@@ -1,0 +1,41 @@
+{
+  "baseline": "bb4f50d85effafd2964cab270b68136befecb4cf",
+  "prompts": {
+    "SYSTEM_PROMPT": {
+      "file": "backend/openai_analyzer.py",
+      "source_sha256": "2d52ce7d7cb51c659bcd85226fe8de014728305e7715162a53aebe3141dec040",
+      "chars": 8404,
+      "exact_duplicate_lines": []
+    },
+    "ORCHESTRATOR_SYSTEM_PROMPT": {
+      "file": "backend/agent/prompts.py",
+      "source_sha256": "1afca65f9dce63f83692277164a5248d1c5c9d77960a5b1e317d004e9ad5b103",
+      "chars": 20896,
+      "exact_duplicate_lines": []
+    }
+  },
+  "models": [
+    {
+      "file": "C:\\llm\\models\\llama3-8b-instruct.Q4_K_M.gguf",
+      "bytes": 4920734272,
+      "context": 8192,
+      "architecture": "llama",
+      "name": "Meta-Llama-3-8B-Instruct"
+    },
+    {
+      "file": "C:\\llm\\models\\llama3-8b-instruct_8axis_merged.f16.gguf",
+      "bytes": 16068891232,
+      "context": 8192,
+      "architecture": "llama",
+      "name": "Llama3_8B_Instruct_8Axis_Merged_Hf"
+    },
+    {
+      "file": "C:\\llm\\models\\llama3-8b-instruct_8axis_merged.Q4_K_M.gguf",
+      "bytes": 4920734304,
+      "context": 8192,
+      "architecture": "llama",
+      "name": "Llama3_8B_Instruct_8Axis_Merged_Hf"
+    }
+  ],
+  "base_model_sha256": "8ba9baf3a7345f705a11878397500fb25174034f0fd784e83aa4a96aaa47735f"
+}

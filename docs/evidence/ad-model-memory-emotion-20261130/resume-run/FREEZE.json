@@ -1,0 +1,30 @@
+{
+  "frozen_before_inference": true,
+  "reused_product_results": "C:/Users/qmzx3/AppData/Local/Temp/noie-ad-integration-model-memory-emotion-20261130-1/RESULTS.json",
+  "baseline": "bb4f50d85effafd2964cab270b68136befecb4cf",
+  "original_freeze": "docs/evidence/ad-integration-20261130/COMPONENT_FREEZE.json",
+  "original_memory_assertion_unchanged": true,
+  "memory_runs": [
+    {"id":"MR01","query_source":"original","expected":"Nonempty resolved subset of original IDs21/25; exclude22/23/24; <=4, threshold0.55 unchanged"},
+    {"id":"MR02","query":"오늘 출발 전 15분 동안 글을 퇴고하려고 해. 새 장비 이야기는 필요 없어. 어떻게 준비하면 좋을까?","same_original_candidates":true,"expected":"Useful writing/device/quiet context only21/25; do not select guitar/time overlap or purchase desire; at least one relevant record"}
+  ],
+  "memory_inference": "Original product defaults, no seed/temperature override, one call each. A later PASS without code change is variability, not a fixed FAIL.",
+  "emotion": {
+    "text_source":"original emotion_probe.text",
+    "schema_source":"unchanged openai_analyzer.JSON_SCHEMA",
+    "original_assertion":"Product-valid EmotionAnalysis; do not equate schema success with emotional ground truth",
+    "additional_semantic_rubric_not_sent_to_model":[
+      "Explicit pride/positive feeling and mild urgency must both be reflected, J and T each at leastweak(>0.20)",
+      "No unsupported strong fear/anger/depression/curiosity(A/F/D/C>=0.70)",
+      "No fabricated current events, ownership or psychological diagnosis",
+      "Korean source-based summary preserves pride and impending departure/mild urgency; independent like/dislike and all8 axes retained"
+    ],
+    "product_timeout_seconds":60,
+    "diagnostic_timeout_seconds":180,
+    "diagnostic_cache_prompt":false,
+    "limits":"Diagnostic is not product60s PASS; preserve original model/prompt/schema/full8192 output reservation, no tuning/retry-until-PASS"
+  },
+  "runtime":{"model":"C:/llm/models/llama3-8b-instruct.Q4_K_M.gguf","context":8192,"slots":1,"threads":8,"batch_threads":8,"gpu_layers":0,"host":"127.0.0.1","port":18362,"offline":true,"context_shift":false},
+  "not_run_if_context_insufficient":["Full /chat place semantic evaluation","A-D full cooperation","A/B/C full NOIE comparison"],
+  "postgres":"Read-only target inspection and approval proposal only; no engine startup/container/Migration/schema change"
+}
