@@ -1,0 +1,202 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "endpoint": "http://127.0.0.1:18361",
+  "full_product_input_unchanged": true,
+  "health": {
+    "status": "ok"
+  },
+  "props": {
+    "default_generation_settings": {
+      "params": {
+        "seed": 4294967295,
+        "temperature": 0.800000011920929,
+        "dynatemp_range": 0.0,
+        "dynatemp_exponent": 1.0,
+        "top_k": 40,
+        "top_p": 0.949999988079071,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "dry_multiplier": 0.0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": -1,
+        "mirostat": 0,
+        "mirostat_tau": 5.0,
+        "mirostat_eta": 0.10000000149011612,
+        "max_tokens": -1,
+        "n_predict": -1,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": true,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "Content-only",
+        "reasoning_format": "none",
+        "reasoning_in_content": false,
+        "thinking_forced_open": false,
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.n_max": 16,
+        "speculative.n_min": 0,
+        "speculative.p_min": 0.75,
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "lora": []
+      },
+      "n_ctx": 8192
+    },
+    "total_slots": 1,
+    "model_alias": "llama3-8b-instruct.Q4_K_M.gguf",
+    "model_path": "C:\\llm\\models\\llama3-8b-instruct.Q4_K_M.gguf",
+    "modalities": {
+      "vision": false,
+      "audio": false
+    },
+    "endpoint_slots": true,
+    "endpoint_props": false,
+    "endpoint_metrics": false,
+    "webui": true,
+    "webui_settings": {},
+    "chat_template": "{% set loop_messages = messages %}{% for message in loop_messages %}{% set content = '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' %}{% if loop.index0 == 0 %}{% set content = bos_token + content %}{% endif %}{{ content }}{% endfor %}{% if add_generation_prompt %}{{ '<|start_header_id|>assistant<|end_header_id|>\n\n' }}{% endif %}",
+    "bos_token": "<|begin_of_text|>",
+    "eos_token": "<|end_of_text|>",
+    "build_info": "b7492-ddcb75dd8",
+    "is_sleeping": false
+  },
+  "models": {
+    "models": [
+      {
+        "name": "llama3-8b-instruct.Q4_K_M.gguf",
+        "model": "llama3-8b-instruct.Q4_K_M.gguf",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "llama3-8b-instruct.Q4_K_M.gguf",
+        "object": "model",
+        "created": 1796041044,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": 2,
+          "n_vocab": 128256,
+          "n_ctx_train": 8192,
+          "n_embd": 4096,
+          "n_params": 8030261248,
+          "size": 4912898048
+        }
+      }
+    ]
+  },
+  "smoke": {
+    "http": 200,
+    "body": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n\"ok\": true\n}"
+          }
+        }
+      ],
+      "created": 1796041045,
+      "model": "llama3-8b-instruct.Q4_K_M.gguf",
+      "system_fingerprint": "b7492-ddcb75dd8",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 16,
+        "total_tokens": 24
+      },
+      "id": "chatcmpl-f0Z5doTDVCT1R9Ley2epXqpWoHqZNXCC",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 16,
+        "prompt_ms": 243.861,
+        "prompt_per_token_ms": 15.2413125,
+        "prompt_per_second": 65.61114733393204,
+        "predicted_n": 8,
+        "predicted_ms": 544.388,
+        "predicted_per_token_ms": 68.0485,
+        "predicted_per_second": 14.695401074233818
+      }
+    },
+    "seconds": 0.7926897000288591
+  },
+  "native_responses": {
+    "http": 404,
+    "body": {
+      "error": {
+        "message": "File Not Found",
+        "type": "not_found_error",
+        "code": 404
+      }
+    }
+  },
+  "translation_limits": {
+    "changes": [
+      "Responses input->messages",
+      "text.format->response_format.json_schema",
+      "max_output_tokens->max_tokens"
+    ],
+    "truncation": false,
+    "production_adapter": false
+  },
+  "template_http": 200,
+  "routing_input_tokens": 9679,
+  "routing_input_sha256": "b0f5192abd89598a4fdda75e28f4f9abf097bc526b00a077efe2c45d36bb8bdf",
+  "full_routing_chat_completion": {
+    "http": 400,
+    "body": {
+      "error": {
+        "code": 400,
+        "message": "request (9680 tokens) exceeds the available context size (8192 tokens), try increasing it",
+        "type": "exceed_context_size_error",
+        "n_prompt_tokens": 9680,
+        "n_ctx": 8192
+      }
+    },
+    "seconds": 0.03160290000960231
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "request": {
+    "model": "local-llama3",
+    "input": [
+      {
+        "role": "user",
+        "content": "Return JSON with ok=true."
+      }
+    ],
+    "max_output_tokens": 32,
+    "text": {
+      "format": {
+        "type": "json_schema",
+        "name": "smoke",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "output": "{\n\"ok\": true\n}",
+  "response_status": "completed",
+  "usage": {
+    "input_tokens": 16,
+    "output_tokens": 8,
+    "total_tokens": 24
+  },
+  "reserved_calls": 1,
+  "reserved_output_tokens": 32,
+  "seconds": 1.5263049000059254
+}

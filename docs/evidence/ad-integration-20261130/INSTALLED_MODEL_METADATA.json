@@ -1,0 +1,29 @@
+[
+  {
+    "path": "C:\\llm\\models\\llama3-8b-instruct.Q4_K_M.gguf",
+    "size": 4920734272,
+    "metadata": {
+      "general.name": "Meta-Llama-3-8B-Instruct",
+      "general.architecture": "llama",
+      "llama.context_length": 8192
+    }
+  },
+  {
+    "path": "C:\\llm\\models\\llama3-8b-instruct_8axis_merged.f16.gguf",
+    "size": 16068891232,
+    "metadata": {
+      "general.name": "Llama3_8B_Instruct_8Axis_Merged_Hf",
+      "general.architecture": "llama",
+      "llama.context_length": 8192
+    }
+  },
+  {
+    "path": "C:\\llm\\models\\llama3-8b-instruct_8axis_merged.Q4_K_M.gguf",
+    "size": 4920734304,
+    "metadata": {
+      "general.name": "Llama3_8B_Instruct_8Axis_Merged_Hf",
+      "general.architecture": "llama",
+      "llama.context_length": 8192
+    }
+  }
+]

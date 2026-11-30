@@ -1,0 +1,410 @@
+{
+  "snapshot_sha256": "4d763836cf64f9eaf1acb6c29fdbe81c8ba83b2befc8cafa1ba0c613fc0c47df",
+  "routing_clock": "2026-11-30T12:00:00Z",
+  "results": [
+    {
+      "mode": "native",
+      "expected": "one PlaceEvent visit for 도서관",
+      "http": 200,
+      "response": {
+        "reply": "말씀하신 내용을 확인했어요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "어제 도서관에 다녀왔어.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "21d0b954-4786-4faa-afc0-01d3abeaec74",
+        "user_message_id": "ae80035c-37c7-4bd3-9b17-cf46ce2971f6",
+        "request_id": "51adbe67-ca1b-48f8-bace-b819d16cd169"
+      },
+      "before": {
+        "PlaceEvent": 0,
+        "AgentAction": 0,
+        "Recommendation": 0,
+        "DailyLifeEvent": 0,
+        "GoalProgressEvent": 0
+      },
+      "after": {
+        "PlaceEvent": 0,
+        "AgentAction": 0,
+        "Recommendation": 0,
+        "DailyLifeEvent": 0,
+        "GoalProgressEvent": 0
+      },
+      "sql": 44,
+      "seconds": 0.4969730000011623,
+      "messages": [
+        {
+          "role": "user",
+          "content": "어제 도서관에 다녀왔어.",
+          "metadata": {
+            "request_id": "51adbe67-ca1b-48f8-bace-b819d16cd169"
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "말씀하신 내용을 확인했어요.",
+          "metadata": {
+            "source": "openai",
+            "request_id": "51adbe67-ca1b-48f8-bace-b819d16cd169",
+            "recommendation_decision": {
+              "status": "NONE",
+              "source": "lv3"
+            },
+            "memory_use_authority_v1": {
+              "schema": "memory-use-binding-v1",
+              "user_id": "b2edccae-d06f-4076-8c47-4d4f2f1386c3",
+              "request_id": "51adbe67-ca1b-48f8-bace-b819d16cd169",
+              "response_sha256": "0ce820480db0ca13ac52138f0b19a0b913d6b9bbe71329f044586386dfbc933a",
+              "grants": [],
+              "sources": [
+                {
+                  "message_id": "ae80035c-37c7-4bd3-9b17-cf46ce2971f6",
+                  "content_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                  "view_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                  "purpose": 2,
+                  "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                },
+                {
+                  "message_id": "ae80035c-37c7-4bd3-9b17-cf46ce2971f6",
+                  "content_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                  "view_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                  "purpose": 3,
+                  "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                }
+              ],
+              "legacy_history_sha": null,
+              "daily": {
+                "schema": "daily-derived-v1",
+                "user_id": "b2edccae-d06f-4076-8c47-4d4f2f1386c3",
+                "revision_count": 0,
+                "records": []
+              }
+            }
+          }
+        }
+      ],
+      "requests": [
+        {
+          "status": "completed",
+          "response": {
+            "reply": "말씀하신 내용을 확인했어요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "어제 도서관에 다녀왔어.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "21d0b954-4786-4faa-afc0-01d3abeaec74",
+            "user_message_id": "ae80035c-37c7-4bd3-9b17-cf46ce2971f6",
+            "request_id": "51adbe67-ca1b-48f8-bace-b819d16cd169"
+          }
+        }
+      ],
+      "status": "FAIL",
+      "semantic_classification": "NOT_RUN if upstream rejects before generation",
+      "replay": {
+        "http": 200,
+        "response_equal": true,
+        "model_calls": 0,
+        "sql": 18,
+        "after": {
+          "PlaceEvent": 0,
+          "AgentAction": 0,
+          "Recommendation": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0
+        }
+      }
+    },
+    {
+      "mode": "product",
+      "expected": "one PlaceEvent visit for 도서관",
+      "http": 200,
+      "response": {
+        "reply": "말씀하신 내용을 확인했어요.",
+        "state_summary": "합성 상태",
+        "analysis": {
+          "input": "어제 도서관에 다녀왔어.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "합성 상태",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "21d0b954-4786-4faa-afc0-01d3abeaec74",
+        "user_message_id": "39c8e4a8-b10a-4f0c-8049-bde01fc358a2",
+        "request_id": "59d94971-badb-48d1-bfcf-08187fc95b0f"
+      },
+      "before": {
+        "PlaceEvent": 0,
+        "AgentAction": 0,
+        "Recommendation": 0,
+        "DailyLifeEvent": 0,
+        "GoalProgressEvent": 0
+      },
+      "after": {
+        "PlaceEvent": 0,
+        "AgentAction": 0,
+        "Recommendation": 0,
+        "DailyLifeEvent": 0,
+        "GoalProgressEvent": 0
+      },
+      "sql": 44,
+      "seconds": 1.2782886999775656,
+      "messages": [
+        {
+          "role": "user",
+          "content": "어제 도서관에 다녀왔어.",
+          "metadata": {
+            "request_id": "59d94971-badb-48d1-bfcf-08187fc95b0f"
+          }
+        },
+        {
+          "role": "assistant",
+          "content": "말씀하신 내용을 확인했어요.",
+          "metadata": {
+            "source": "openai",
+            "request_id": "59d94971-badb-48d1-bfcf-08187fc95b0f",
+            "recommendation_decision": {
+              "status": "NONE",
+              "source": "lv3"
+            },
+            "memory_use_authority_v1": {
+              "schema": "memory-use-binding-v1",
+              "user_id": "b2edccae-d06f-4076-8c47-4d4f2f1386c3",
+              "request_id": "59d94971-badb-48d1-bfcf-08187fc95b0f",
+              "response_sha256": "29dc098487e339def22d3da84af47b4e2df647c6a0aeb72658f58bae1c664440",
+              "grants": [],
+              "sources": [
+                {
+                  "message_id": "39c8e4a8-b10a-4f0c-8049-bde01fc358a2",
+                  "content_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                  "view_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                  "purpose": 2,
+                  "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                },
+                {
+                  "message_id": "39c8e4a8-b10a-4f0c-8049-bde01fc358a2",
+                  "content_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                  "view_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                  "purpose": 3,
+                  "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                }
+              ],
+              "legacy_history_sha": null,
+              "daily": {
+                "schema": "daily-derived-v1",
+                "user_id": "b2edccae-d06f-4076-8c47-4d4f2f1386c3",
+                "revision_count": 0,
+                "records": []
+              }
+            }
+          }
+        }
+      ],
+      "requests": [
+        {
+          "status": "completed",
+          "response": {
+            "reply": "말씀하신 내용을 확인했어요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "어제 도서관에 다녀왔어.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "21d0b954-4786-4faa-afc0-01d3abeaec74",
+            "user_message_id": "39c8e4a8-b10a-4f0c-8049-bde01fc358a2",
+            "request_id": "59d94971-badb-48d1-bfcf-08187fc95b0f"
+          }
+        }
+      ],
+      "status": "FAIL",
+      "semantic_classification": "NOT_RUN if upstream rejects before generation",
+      "replay": {
+        "http": 200,
+        "response_equal": true,
+        "model_calls": 0,
+        "sql": 18,
+        "after": {
+          "PlaceEvent": 0,
+          "AgentAction": 0,
+          "Recommendation": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0
+        }
+      }
+    }
+  ]
+}

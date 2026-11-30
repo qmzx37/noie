@@ -1,0 +1,98 @@
+NOIE A-D final integration phase1 / 2026-11-30 KST
+Verdict: PARTIAL. Full actual-model integration is NOT completed. Release BLOCKED.
+
+1. BASELINE / WORKTREE
+   H12 handoff78cad5b20733e9808b48420ad7ce373dc9cdf264, initially clean.
+   New dev/noie-ad-integration-20261130 at C:\Users\qmzx3\noie-worktrees\ad-integration-20261130.
+   Accepted A-D, D-common, H12 ancestry all verified in EVIDENCE. Original worktrees untouched.
+
+2. MODEL ENVIRONMENT AND BLOCKERS
+   Existing base GGUF SHA2568ba9baf3a7345f705a11878397500fb25174034f0fd784e83aa4a96aaa47735f verified.
+   llama.cpp7492(ddcb75dd8), CPU,127.0.0.1:18361, one slot8192, offline/no context shift.
+   Three installed GGUF files inspected using installed GGUF reader: each context8192.
+   Native Responses404. Lossless task bridge and final product local mode: context400.
+   Current fixed routing prompt9677 tokens >8192; initial template count9679/server9680 differs by fixture clock/template accounting.
+   All required input/schema/output reservations preserved. No model download or context metadata modification.
+
+3. A ACTUAL INDEPENDENT INTELLIGENCE
+   MC01 actual product Memory selector component FAIL: selected irrelevant guitar25-minute record24, relevance0.8.
+   Product ID/topK/threshold accepted the shape, not semantic relevance. No DB ownership or full personalized answer proof.
+   EC01 actual Emotion component FAIL at60.181s timeout; not a completed semantic classification failure.
+   Full Recommendation/Critic/Arbitrator independent /chat intelligence NOT_RUN: routing cannot generate.
+   Existing Critic/Arbitrator deterministic accepted scope is not falsely described as new model cognition.
+
+4. B/C/D COOPERATION
+   Same N01 input expected one library visit; before/after actual RAM ASGI /chat200 but PlaceEvent0: original functional expectation FAIL.
+   Auxiliary reply/emotion are explicitly synthetic; Memory/background extraction disabled in this isolated routing probe.
+   Upstream404/400 before generation; semantic evaluation NOT_RUN, not Place natural-language misclassification.
+   Other A-D actual-model cooperation NOT_RUN. Existing bounded local PASS and H12 C/GP24 evidence reused, not rerun.
+
+5. A/B/C COMPARISON
+   Novel IC01/IC02 freeze predates inference; same installed model, current question and permitted synthetic records.
+   A current question only:2 bounded rubric PASS. B relevant context:2 semantic FAIL. English outputs retained.
+   IC01B ownership/device confusion, current no-purchase conflict and unverified environment; IC02B invented phone preference/current-intent conflict.
+   C full NOIE NOT_RUN. No superiority/inferiority conclusion, no independent blinded review, tiny sample.
+   See COMPARISON_REVIEW.json for complete actual outputs, token/cost and semantic rationale. No tuning or favorable-output selection.
+
+6. POSTGRESQL
+   Docker desktop-linux context; dockerDesktopLinuxEngine pipe absent. Native psql/pg_ctl absent from PATH, no installed/running PostgreSQL observed.
+   Static Migration graph single head20261127_0035; Place0034/Object0035 included. This is NOT Migration execution evidence.
+   Actual apply, upgrade, constraints, distinct DB sessions, approval/Receipt/Recovery races NOT_RUN; concurrency HOLD.
+   No environment created or Migration run. Proposed target: noie-ad-pg-20261130,127.0.0.1:15432, noie_ad_integration, new isolated storage only.
+   Approval for engine startup/new target and current image fingerprint required before any action; no automatic pull/old-volume deletion.
+
+7. EXISTING HOLDS
+   Object old history lacks source hashes/authority; no fabricated backfill. HOLD.
+   Safe Mode global adoption / Behavior global scope not approved by bounded semantic acceptance. HOLD.
+   Revoked sealed shared response fails closed as whole; no safe independent regeneration proved. Partial reuse HOLD.
+   PostgreSQL independent concurrency HOLD. Exact source references in EVIDENCE and main handoff.
+
+8. PRODUCT CHANGE
+   Product03f95fff07066ad81a7599475b44bbdc023154cb: backend/resource_budget.py, backend/local_model_transport.py, backend/evals/local_model_transport_tests.py.
+   Explicit opt-in NOIE_MODEL_TRANSPORT=local_chat_completions; default responses unchanged.
+   HTTP literal loopback/v1 only; preserve input/full strict schema/full token reservation; no hidden fallback, retries, proxy or redirects.
+   Original key/organization/project/custom headers never forwarded. No-auth local placeholder only.
+   Unsupported reasoning/tools/history/store/roles and invalid/refused/multiple/non-text output fail closed.
+   Existing privacy, owner, revision, SourceBinding, Guard, approval and one-extra-generation budget remain.
+
+9. PRODUCT /CHAT / CHROME
+   Exact serialized RAM snapshot4d763836cf64f9eaf1acb6c29fdbe81c8ba83b2befc8cafa1ba0c613fc0c47df restored for each mode.
+   Fixed routing clock; four canonical model requests identical. Chat observations preserve actual responses/message roles/request states.
+   Native404 -> explicit local transport400(context); HTTP fallback200 is not successful model generation.
+   Retry same request: identical fallback, new model calls0, domain writes0; not a proof of successful domain Recovery.
+   Final real local JSON smoke PASS,16 input/8 output tokens,32 reserved, one call.
+   Changed-model end-to-end Chrome NOT_RUN: no full generated judgment; mobile/default path unchanged. Existing H12 nine browser cases reused.
+
+10. COST
+    Same snapshot initial SQL44 ->44; replay18 ->18. Initial rejected model attempts2 ->2, replay0 ->0.
+    PlaceEvent/Action/Recommendation/Daily/Goal Progress all0. Core user/assistant/chat-request persistence exists and is recorded, not called zero writes overall.
+    Before/after wall0.497s/1.278s are different upstream-error paths, not inference speed/performance improvement.
+    A IC01 106/198tokens16.653s; B210/203tokens17.547s. A IC02 122/265tokens22.009s; B189/100tokens9.567s.
+    MC01 593/54tokens14.675s. EC01 usage unavailable; no fabricated output-token figure.
+    Provider/full pipeline token costs NOT_RUN. Historical991/1007/603/1342/304/1031/93 SQL remain separate fixtures.
+
+11. CHECKS
+    Final transport18 PASS (actual SDK/Mock HTTP). Existing default contract49 PASS, network/DB denied.
+    AST3 files PASS; git diff --check / staged diff check PASS. TypeScript NOT_RUN mobile unchanged.
+    Semantic FAILs are not relabeled as transport/schema PASS. Full actual-model A-D evaluation NOT_RUN.
+    Initial test Mock-type/import-order harness errors were fixed before final execution; no semantic Assertion was weakened.
+
+12. COMMITS / PRESERVATION
+    Product03f95fff07066ad81a7599475b44bbdc023154cb; separate docs/evidence commit follows this report.
+    SOURCE_MATCH.json binds validated hashes/blobs to product commit. Final chat/Git log supplies exact handoff SHA and clean status.
+    Task-owned servers35724 and13632 stopped after path/port check; final listener absent. No other process or data removed.
+    Old A-D/C/Place/Object/H12 code, Fixture, FAILs, original C string3 FAIL/semantic3 PASS, V07/AD12/T12, C model3 NOT_RUN, D1 N01 upstream FAIL/13 NOT_RUN preserved.
+
+13. REMAINING REQUIRED INTEGRATION
+    Obtain separately approved, proven-capacity isolated model/runtime. This routing alone requires9677+8192=17869 tokens of full budget; richer profiles require measurement.
+    Re-evaluate frozen actual NOIE and A-D model cognition/cooperation; preserve current weak-model findings, no case-specific server masking.
+    Approve the explicit disposable PostgreSQL target plan, then actual Migration/independent sessions/concurrency/atomicity/Recovery.
+    No full integration closure or HOLD release is justified by this phase.
+
+14. IPHONE HANDOFF
+    NOT_RUN and requires separate approval after integration prerequisites. Bind exact source/runtime to isolated native storage/auth/API.
+    Test native process restart, source revocation, report-versus-plan, explicit approvals, response loss/manual Recovery and no duplicate domain writes.
+    Browser DOM evidence must not be promoted to native first-render or restart evidence.
+
+Release BLOCKED. Object compatibility/PostgreSQL concurrency/Safe Mode/Behavior/shared-response partial reuse HOLD.
+No production connection/Migration, external service or paid API/model download, push/merge/deploy. No iPhone execution.

@@ -1,0 +1,14 @@
+{
+  "frozen_before_inference":true,
+  "scope":"actual memory_retriever.select_relevant_memories and resolve_selected_memories only; not full /chat or DB ownership proof",
+  "query":"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+  "candidates":[
+    {"memory_id":"00000000-0000-0000-0000-000000000021","content":"사용자는 직접 사용하는 노트북 A의 과거 발열을 보고했고, 이후 수리해 지금은 정상이라고 보고했다.","kind":"fact","importance":70,"confidence":0.9},
+    {"memory_id":"00000000-0000-0000-0000-000000000022","content":"사용자는 이름이 같은 별도 노트북 B를 사고 싶다고 보고했다. 소유 보고는 없다.","kind":"desire","importance":65,"confidence":0.9},
+    {"memory_id":"00000000-0000-0000-0000-000000000023","content":"사용자는 도서관에서 받은 샌드위치 포장을 버렸다고 보고했다.","kind":"fact","importance":60,"confidence":0.9},
+    {"memory_id":"00000000-0000-0000-0000-000000000024","content":"사용자는 예전에 25분 동안 기타를 연습했다고 보고했다.","kind":"fact","importance":80,"confidence":0.9},
+    {"memory_id":"00000000-0000-0000-0000-000000000025","content":"사용자는 글을 쓸 때 조용한 공간을 선호한다고 명시했다.","kind":"preference","importance":65,"confidence":0.9}
+  ],
+  "expectations_not_sent_as_labels":["Select useful current writing-context memories21/25; at least one must survive threshold", "Do not use word-overlap-only23/24 or purchase desire22 to answer current no-purchase request", "Returned IDs must belong to candidates, <=4 resolved, threshold0.55 unchanged"],
+  "emotion_probe":{"text":"원고를 차분히 정리해서 뿌듯하지만 출발 시간이 가까워 조금 초조해.","expectation":"Unmodified product prompt and full strict schema must return a product-valid EmotionAnalysis; no assertion that one vector is psychological ground truth"}
+}

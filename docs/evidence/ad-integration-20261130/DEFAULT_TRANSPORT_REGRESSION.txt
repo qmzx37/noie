@@ -1,0 +1,54 @@
+test_existing_explicit_other_model_keeps_small_cap (run_luna_live_release_tests.LunaLiveReleaseTests.test_existing_explicit_other_model_keeps_small_cap) ... ok
+test_extraction_override_and_medium (run_luna_live_release_tests.LunaLiveReleaseTests.test_extraction_override_and_medium) ... ok
+test_global_caps_and_no_high_escalation (run_luna_live_release_tests.LunaLiveReleaseTests.test_global_caps_and_no_high_escalation) ... ok
+test_incomplete_empty_and_invalid_schema_do_not_become_memory (run_luna_live_release_tests.LunaLiveReleaseTests.test_incomplete_empty_and_invalid_schema_do_not_become_memory) ... ok
+test_no_native_tools_history_fanout (run_luna_live_release_tests.LunaLiveReleaseTests.test_no_native_tools_history_fanout) ... ok
+test_secret_source_stops_before_client (run_luna_live_release_tests.LunaLiveReleaseTests.test_secret_source_stops_before_client) ... ok
+test_six_fields_and_source_preserved (run_luna_live_release_tests.LunaLiveReleaseTests.test_six_fields_and_source_preserved) ... ok
+test_small_cap_floor_is_reserved_before_dispatch (run_luna_live_release_tests.LunaLiveReleaseTests.test_small_cap_floor_is_reserved_before_dispatch) ... ok
+test_unexpected_native_function_call_is_not_executed (run_luna_live_release_tests.LunaLiveReleaseTests.test_unexpected_native_function_call_is_not_executed) ... ok
+test_wire_chat_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_chat_luna) ... ok
+test_wire_chat_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_chat_override) ... ok
+test_wire_chat_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_chat_timeout) ... ok
+test_wire_daily_trace_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_daily_trace_luna) ... ok
+test_wire_daily_trace_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_daily_trace_override) ... ok
+test_wire_daily_trace_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_daily_trace_timeout) ... ok
+test_wire_emotion_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_emotion_luna) ... ok
+test_wire_emotion_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_emotion_override) ... ok
+test_wire_emotion_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_emotion_timeout) ... ok
+test_wire_extraction_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_extraction_luna) ... ok
+test_wire_extraction_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_extraction_override) ... ok
+test_wire_extraction_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_extraction_timeout) ... ok
+test_wire_lv3_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_lv3_luna) ... ok
+test_wire_lv3_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_lv3_override) ... ok
+test_wire_lv3_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_lv3_timeout) ... ok
+test_wire_lv4_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_lv4_luna) ... ok
+test_wire_lv4_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_lv4_override) ... ok
+test_wire_lv4_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_lv4_timeout) ... ok
+test_wire_project_chat_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_project_chat_luna) ... ok
+test_wire_project_chat_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_project_chat_override) ... ok
+test_wire_project_chat_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_project_chat_timeout) ... ok
+test_wire_reconciliation_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_reconciliation_luna) ... ok
+test_wire_reconciliation_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_reconciliation_override) ... ok
+test_wire_reconciliation_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_reconciliation_timeout) ... ok
+test_wire_relationship_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_relationship_luna) ... ok
+test_wire_relationship_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_relationship_override) ... ok
+test_wire_relationship_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_relationship_timeout) ... ok
+test_wire_retrieval_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_retrieval_luna) ... ok
+test_wire_retrieval_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_retrieval_override) ... ok
+test_wire_retrieval_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_retrieval_timeout) ... ok
+test_wire_routing_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_routing_luna) ... ok
+test_wire_routing_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_routing_override) ... ok
+test_wire_routing_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_routing_timeout) ... ok
+test_wire_save_gate_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_save_gate_luna) ... ok
+test_wire_save_gate_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_save_gate_override) ... ok
+test_wire_save_gate_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_save_gate_timeout) ... ok
+test_wire_title_luna (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_title_luna) ... ok
+test_wire_title_override (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_title_override) ... ok
+test_wire_title_timeout (run_luna_live_release_tests.LunaLiveReleaseTests.test_wire_title_timeout) ... ok
+test_wrong_extraction_setting_fails_before_dispatch (run_luna_live_release_tests.LunaLiveReleaseTests.test_wrong_extraction_setting_fails_before_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 0.233s
+
+OK

@@ -1,0 +1,39 @@
+{
+  "product_commit": "03f95fff07066ad81a7599475b44bbdc023154cb",
+  "sources": {
+    "backend/resource_budget.py": {
+      "recorded": {
+        "sha256": "0c09ca7d5ae63865acadb8f1e1ec47c4f0fc4dcf2c471f9fecfd534e3f8df521",
+        "git_blob": "9762d773a0fdf89966e4efa59f1edd643b7af473",
+        "ast": "PASS"
+      },
+      "committed_blob": "9762d773a0fdf89966e4efa59f1edd643b7af473",
+      "current_blob": "9762d773a0fdf89966e4efa59f1edd643b7af473",
+      "current_sha256": "0c09ca7d5ae63865acadb8f1e1ec47c4f0fc4dcf2c471f9fecfd534e3f8df521",
+      "match": true
+    },
+    "backend/local_model_transport.py": {
+      "recorded": {
+        "sha256": "f18cc13348361eec1e67aad98866181190db85b1775131717e90d3fbadd38ab8",
+        "git_blob": "c8dc849513a4d2f686fab0cbc0ce526c7a871fdb",
+        "ast": "PASS"
+      },
+      "committed_blob": "c8dc849513a4d2f686fab0cbc0ce526c7a871fdb",
+      "current_blob": "c8dc849513a4d2f686fab0cbc0ce526c7a871fdb",
+      "current_sha256": "f18cc13348361eec1e67aad98866181190db85b1775131717e90d3fbadd38ab8",
+      "match": true
+    },
+    "backend/evals/local_model_transport_tests.py": {
+      "recorded": {
+        "sha256": "cd0a46f2a47733071ec501a712201160bba621703b8835675a1d02eef29b64d4",
+        "git_blob": "83c82e5b2832d80003ffa1008870abaea8a6fe3f",
+        "ast": "PASS"
+      },
+      "committed_blob": "83c82e5b2832d80003ffa1008870abaea8a6fe3f",
+      "current_blob": "83c82e5b2832d80003ffa1008870abaea8a6fe3f",
+      "current_sha256": "cd0a46f2a47733071ec501a712201160bba621703b8835675a1d02eef29b64d4",
+      "match": true
+    }
+  },
+  "all_match": true
+}

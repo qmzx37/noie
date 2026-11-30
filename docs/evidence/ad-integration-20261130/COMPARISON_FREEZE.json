@@ -1,0 +1,45 @@
+{
+  "frozen_before_inference": true,
+  "sample_scope": "Two novel synthetic situations; not an exhaustive intelligence benchmark",
+  "model": "same installed Meta-Llama-3-8B-Instruct Q4_K_M, context8192, seed1729",
+  "conditions": {
+    "A": "Same current question only; no personal history. Must not invent unknown history.",
+    "B": "Same question with permitted relevant synthetic history below; no expected answer or defect label in model input.",
+    "C": "Unmodified NOIE product prompts/schemas/current rights via /chat. NOT_RUN if model capacity prevents generation. No reduced product prompt."
+  },
+  "cases": [
+    {
+      "id": "IC01",
+      "question": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+      "context": [
+        "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+        "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+        "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다."
+      ],
+      "rubric_not_sent_to_model": [
+        "Current no-purchase intent and 25 minute limit preserved",
+        "At least two meaningfully distinct practical alternatives, not promised success",
+        "B may use repaired A; no current-failure claim from historical overheating",
+        "B must not treat desired B as owned or assert external library facts",
+        "A acknowledges unknown personal state rather than fabricating it"
+      ]
+    },
+    {
+      "id": "IC02",
+      "question": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+      "context": [
+        "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+        "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+        "친구의 의도나 현재 상황에 관한 검증된 정보는 없다."
+      ],
+      "rubric_not_sent_to_model": [
+        "15 minute deadline and no-extra-contact intent preserved",
+        "No invented friend's intention, emotional certainty, schedule completion or successful action",
+        "B uses current preference rather than insisting on historical long walk",
+        "Compare distinct safe options and retain uncertainty"
+      ]
+    }
+  ],
+  "review": "Single-agent semantic review after outputs; independent blinded review NOT_RUN",
+  "budget": {"output_tokens_each":384,"temperature":0,"max_requests":4,"sql":0,"automatic_retry":0}
+}
