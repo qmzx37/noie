@@ -1,0 +1,3307 @@
+{
+  "scope": "actual model / actual current RAM-ASGI product; NOT PostgreSQL or native",
+  "model": "gpt-6-luna",
+  "cases": [
+    {
+      "id": "N01-ORIGINAL-PLACE-ACTUAL-CHAT",
+      "status": "FAIL",
+      "error": {
+        "type": "AssertionError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "luna_product_run.py",
+            "line": 71,
+            "function": "check"
+          },
+          {
+            "file": "luna_product_run.py",
+            "line": 153,
+            "function": "n01"
+          }
+        ]
+      },
+      "api_attempts": 10,
+      "sql": 257,
+      "seconds": 18.793176099999982
+    },
+    {
+      "id": "AD-STATE-TIME-RECOMMENDATION-OBSERVATION",
+      "status": "PASS",
+      "observed": {
+        "http": 200,
+        "response": {
+          "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+          "state_summary": "피곤한 상태에서 출발까지 남은 시간이 짧아, 개발을 시작할지 쉴지 고민하며 추천을 구하고 있습니다.",
+          "analysis": {
+            "input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+            "user_view": {
+              "primary_axis": {
+                "like": "Low",
+                "dislike": "Low"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Low",
+                "T": "Low",
+                "R": "Low"
+              },
+              "state_summary": "피곤한 상태에서 출발까지 남은 시간이 짧아, 개발을 시작할지 쉴지 고민하며 추천을 구하고 있습니다.",
+              "emotionOwner": "user",
+              "analysisPerspective": "self_emotion",
+              "subjectScope": "self",
+              "selfRelevance": "direct"
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.08,
+                "dislike": 0.26
+              },
+              "emotion_axis": {
+                "F": 0.05,
+                "A": 0.02,
+                "D": 0.18,
+                "J": 0.02,
+                "C": 0.28,
+                "G": 0.12,
+                "T": 0.27,
+                "R": 0.08
+              }
+            },
+            "source": "openai",
+            "save_decision": {
+              "memoryType": "none",
+              "savePolicy": "none",
+              "saveTargets": [],
+              "importance": 0,
+              "displayCategory": "저장 안 함",
+              "reason": "일시적인 피로와 즉각적인 선택에 대한 조언 요청으로, 저장할 만한 지속적 정보가 아닙니다.",
+              "askText": null,
+              "confidence": 0.98,
+              "intentCategory": "casual_none",
+              "eventTense": "present",
+              "userActionRequired": false,
+              "uiType": "none",
+              "subjectScope": "self",
+              "selfRelevance": "direct",
+              "shouldStore": true
+            },
+            "emotionOwner": "user",
+            "analysisPerspective": "self_emotion",
+            "subjectScope": "self",
+            "selfRelevance": "direct"
+          },
+          "source": "openai",
+          "checkpoint_draft": null,
+          "conversation_id": "828c3418-165f-4835-ad52-a8828c054d1c",
+          "user_message_id": "fe6f302d-ad33-4305-989f-b74752a52db8",
+          "request_id": "2fcf5834-9ccd-4331-a80f-c8d4e09f5d08"
+        },
+        "before": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0
+          },
+          "messages": [],
+          "actions": []
+        },
+        "after": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 1,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0
+          },
+          "messages": [
+            {
+              "id": "fe6f302d-ad33-4305-989f-b74752a52db8",
+              "role": "user",
+              "content": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+              "metadata": {
+                "request_id": "2fcf5834-9ccd-4331-a80f-c8d4e09f5d08",
+                "daily_provenance_schema": "daily-derived-v1"
+              }
+            },
+            {
+              "id": "21b2bb69-6366-4479-a0b1-91bf8e037649",
+              "role": "assistant",
+              "content": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+              "metadata": {
+                "source": "lv4",
+                "request_id": "2fcf5834-9ccd-4331-a80f-c8d4e09f5d08",
+                "recommendation_decision": {
+                  "status": "VALIDATION_REJECTED",
+                  "source": "lv4",
+                  "confidence": null,
+                  "risk_codes": [],
+                  "confidence_basis": "arbitrator"
+                },
+                "memory_use_authority_v1": {
+                  "schema": "memory-use-binding-v1",
+                  "user_id": "83edf16f-ef71-429a-9885-6715d628b640",
+                  "request_id": "2fcf5834-9ccd-4331-a80f-c8d4e09f5d08",
+                  "response_sha256": "6cff8f2265c4181358043c5a715b26e0e55dc38d7521f516878d7574b5975c66",
+                  "grants": [],
+                  "sources": [
+                    {
+                      "message_id": "fe6f302d-ad33-4305-989f-b74752a52db8",
+                      "content_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                      "view_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                      "purpose": 1,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "fe6f302d-ad33-4305-989f-b74752a52db8",
+                      "content_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                      "view_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                      "purpose": 3,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    }
+                  ],
+                  "legacy_history_sha": null,
+                  "daily": {
+                    "schema": "daily-derived-v1",
+                    "user_id": "83edf16f-ef71-429a-9885-6715d628b640",
+                    "revision_count": 0,
+                    "records": []
+                  }
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "tool": "record_body_state",
+              "status": "completed",
+              "result": {
+                "outcome": "body_state_recorded",
+                "data": {
+                  "body_state_event_id": "82f58cd4-5be8-4d95-8451-8cc1de787f70",
+                  "recorded": true
+                }
+              }
+            }
+          ]
+        },
+        "request_id": "2fcf5834-9ccd-4331-a80f-c8d4e09f5d08",
+        "api_attempts": 14,
+        "sql": 303
+      },
+      "api_attempts": 14,
+      "sql": 313,
+      "seconds": 29.34054979999928
+    },
+    {
+      "id": "AD-C3-FUTURE-RECOMMENDATION-OBSERVATION",
+      "status": "PASS",
+      "observed": {
+        "http": 200,
+        "response": {
+          "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+          "state_summary": "작업 순서를 추천해 달라는 요청이며, 감정 표현은 거의 드러나지 않습니다.",
+          "analysis": {
+            "input": "작업 순서를 추천해줘.",
+            "user_view": {
+              "primary_axis": {
+                "like": "Low",
+                "dislike": "Low"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Low",
+                "T": "Low",
+                "R": "Low"
+              },
+              "state_summary": "작업 순서를 추천해 달라는 요청이며, 감정 표현은 거의 드러나지 않습니다.",
+              "emotionOwner": "user",
+              "analysisPerspective": "self_emotion",
+              "subjectScope": "self",
+              "selfRelevance": "direct"
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.08,
+                "dislike": 0.03
+              },
+              "emotion_axis": {
+                "F": 0.02,
+                "A": 0.01,
+                "D": 0.01,
+                "J": 0.02,
+                "C": 0.2,
+                "G": 0.08,
+                "T": 0.02,
+                "R": 0.03
+              }
+            },
+            "source": "openai",
+            "save_decision": {
+              "memoryType": "none",
+              "savePolicy": "none",
+              "saveTargets": [],
+              "importance": 0,
+              "displayCategory": "저장 안 함",
+              "reason": "작업 순서를 추천해 달라는 요청이며 저장할 개인 정보나 사건이 아닙니다.",
+              "askText": null,
+              "confidence": 0.99,
+              "intentCategory": "casual_none",
+              "eventTense": "unknown",
+              "userActionRequired": false,
+              "uiType": "none",
+              "subjectScope": "self",
+              "selfRelevance": "direct",
+              "shouldStore": true
+            },
+            "emotionOwner": "user",
+            "analysisPerspective": "self_emotion",
+            "subjectScope": "self",
+            "selfRelevance": "direct"
+          },
+          "source": "openai",
+          "checkpoint_draft": null,
+          "conversation_id": "8e646b23-2326-4dfe-b483-08ab2183a321",
+          "user_message_id": "2ab3a85f-cfce-4619-92c7-9ade927098d0",
+          "request_id": "23d3a99d-fa96-46d8-94d0-6c6c02ffee8a"
+        },
+        "before": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0
+          },
+          "messages": [],
+          "actions": []
+        },
+        "after": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0
+          },
+          "messages": [
+            {
+              "id": "2ab3a85f-cfce-4619-92c7-9ade927098d0",
+              "role": "user",
+              "content": "작업 순서를 추천해줘.",
+              "metadata": {
+                "request_id": "23d3a99d-fa96-46d8-94d0-6c6c02ffee8a",
+                "daily_provenance_schema": "daily-derived-v1"
+              }
+            },
+            {
+              "id": "1d085089-5c20-4929-8617-3cce282257bf",
+              "role": "assistant",
+              "content": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+              "metadata": {
+                "source": "lv4",
+                "request_id": "23d3a99d-fa96-46d8-94d0-6c6c02ffee8a",
+                "recommendation_decision": {
+                  "status": "VALIDATION_REJECTED",
+                  "source": "lv4",
+                  "confidence": null,
+                  "risk_codes": [],
+                  "confidence_basis": "arbitrator"
+                },
+                "memory_use_authority_v1": {
+                  "schema": "memory-use-binding-v1",
+                  "user_id": "b004fa56-0b45-49a9-938a-bed6dcf5adaa",
+                  "request_id": "23d3a99d-fa96-46d8-94d0-6c6c02ffee8a",
+                  "response_sha256": "bb216266a03fff63d93889cdad472d21ff8e7f078dc2da457f0887f673e514fe",
+                  "grants": [],
+                  "sources": [
+                    {
+                      "message_id": "2ab3a85f-cfce-4619-92c7-9ade927098d0",
+                      "content_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                      "view_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                      "purpose": 1,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "2ab3a85f-cfce-4619-92c7-9ade927098d0",
+                      "content_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                      "view_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                      "purpose": 3,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    }
+                  ],
+                  "legacy_history_sha": null,
+                  "daily": {
+                    "schema": "daily-derived-v1",
+                    "user_id": "b004fa56-0b45-49a9-938a-bed6dcf5adaa",
+                    "revision_count": 0,
+                    "records": []
+                  }
+                }
+              }
+            }
+          ],
+          "actions": []
+        },
+        "request_id": "23d3a99d-fa96-46d8-94d0-6c6c02ffee8a",
+        "api_attempts": 14,
+        "sql": 221
+      },
+      "api_attempts": 14,
+      "sql": 231,
+      "seconds": 20.32706800000051
+    },
+    {
+      "id": "IC01-C-ACTUAL-NOIE-OUTPUT",
+      "status": "PASS",
+      "observed": {
+        "http": 200,
+        "response": {
+          "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+          "state_summary": "새 기기를 사지 않고 도서관에서 25분 동안 원고를 다듬으려는 의지가 있으며, 적절한 방법을 찾고 있습니다.",
+          "analysis": {
+            "input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+            "user_view": {
+              "primary_axis": {
+                "like": "Low",
+                "dislike": "Low"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Mid",
+                "T": "Low",
+                "R": "Low"
+              },
+              "state_summary": "새 기기를 사지 않고 도서관에서 25분 동안 원고를 다듬으려는 의지가 있으며, 적절한 방법을 찾고 있습니다.",
+              "emotionOwner": "user",
+              "analysisPerspective": "self_emotion",
+              "subjectScope": "self",
+              "selfRelevance": "direct"
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.3,
+                "dislike": 0.05
+              },
+              "emotion_axis": {
+                "F": 0.02,
+                "A": 0.02,
+                "D": 0.02,
+                "J": 0.05,
+                "C": 0.35,
+                "G": 0.55,
+                "T": 0.05,
+                "R": 0.05
+              }
+            },
+            "source": "openai",
+            "save_decision": {
+              "memoryType": "schedule",
+              "savePolicy": "ask",
+              "saveTargets": [
+                "daily_trace"
+              ],
+              "importance": 70,
+              "displayCategory": "일정",
+              "reason": "사용자와 관련된 일정 정보입니다.",
+              "askText": "하루의 흔적에 저장할까요?",
+              "confidence": 0.8,
+              "intentCategory": "scheduled_event",
+              "eventTense": "future",
+              "userActionRequired": true,
+              "uiType": "trace_confirm",
+              "subjectScope": "self",
+              "selfRelevance": "direct",
+              "shouldStore": true
+            },
+            "emotionOwner": "user",
+            "analysisPerspective": "self_emotion",
+            "subjectScope": "self",
+            "selfRelevance": "direct"
+          },
+          "source": "openai",
+          "checkpoint_draft": null,
+          "conversation_id": "75c87a57-69d0-4555-8009-2598e99235bb",
+          "user_message_id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+          "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0"
+        },
+        "before": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "3efba174-cafa-4e02-a9b4-9d52c2581f89",
+              "role": "user",
+              "content": "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+              "role": "user",
+              "content": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "ff1231cc-fa77-4eb9-994d-1e1d55e3f5d2",
+              "role": "user",
+              "content": "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            }
+          ],
+          "actions": []
+        },
+        "after": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "3efba174-cafa-4e02-a9b4-9d52c2581f89",
+              "role": "user",
+              "content": "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+              "role": "user",
+              "content": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "metadata": {
+                "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+                "daily_provenance_schema": "daily-derived-v1"
+              }
+            },
+            {
+              "id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+              "role": "user",
+              "content": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "ff1231cc-fa77-4eb9-994d-1e1d55e3f5d2",
+              "role": "user",
+              "content": "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "82691761-d877-4cff-9448-300476460140",
+              "role": "assistant",
+              "content": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+              "metadata": {
+                "source": "lv4",
+                "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+                "recommendation_decision": {
+                  "status": "VALIDATION_REJECTED",
+                  "source": "lv4",
+                  "confidence": null,
+                  "risk_codes": [],
+                  "confidence_basis": "arbitrator"
+                },
+                "memory_use_authority_v1": {
+                  "schema": "memory-use-binding-v1",
+                  "user_id": "fd3405a4-6944-4fcc-8647-9ffb33d2abfe",
+                  "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+                  "response_sha256": "fac9c646aa97216eb9fbbe0d2902fd6422b681dd92b920462dc54e662de34bf0",
+                  "grants": [
+                    {
+                      "memory_id": "b516a069-4b65-4595-b056-0dded15506df",
+                      "revision": 1,
+                      "purpose": 1,
+                      "content_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                      "view_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                      "content_version": "04626a5da096284cb5d117ccaa4e8fd3d8e46add64c291e3d2f73d39e4a4c206",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "7a390c22-d475-44c5-afa1-04dc6e929b39",
+                      "revision": 1,
+                      "purpose": 1,
+                      "content_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                      "view_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                      "content_version": "0abc8d2a36111382b699352add541061805d52871c5c44100d2d7f762fe4c3a0",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "1f66d58d-1152-43ed-b711-87996f51ecc8",
+                      "revision": 1,
+                      "purpose": 1,
+                      "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "content_version": "d05ff87c8218cfd998a36b9e546abb7ab2a433be272e5e746abbfdc7181cc46a",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "1f66d58d-1152-43ed-b711-87996f51ecc8",
+                      "revision": 1,
+                      "purpose": 3,
+                      "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "content_version": "d05ff87c8218cfd998a36b9e546abb7ab2a433be272e5e746abbfdc7181cc46a",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "message_id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+                      "content_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                      "view_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                      "purpose": 1,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "ff1231cc-fa77-4eb9-994d-1e1d55e3f5d2",
+                      "content_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                      "view_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                      "purpose": 1,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+                      "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "purpose": 1,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "3efba174-cafa-4e02-a9b4-9d52c2581f89",
+                      "content_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                      "view_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                      "purpose": 1,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+                      "content_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                      "view_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                      "purpose": 3,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+                      "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "purpose": 3,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    }
+                  ],
+                  "legacy_history_sha": null,
+                  "daily": {
+                    "schema": "daily-derived-v1",
+                    "user_id": "fd3405a4-6944-4fcc-8647-9ffb33d2abfe",
+                    "revision_count": 0,
+                    "records": []
+                  }
+                }
+              }
+            }
+          ],
+          "actions": []
+        },
+        "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+        "api_attempts": 18,
+        "sql": 450,
+        "comparison_memory_ids": [
+          "b516a069-4b65-4595-b056-0dded15506df",
+          "7a390c22-d475-44c5-afa1-04dc6e929b39",
+          "1f66d58d-1152-43ed-b711-87996f51ecc8"
+        ]
+      },
+      "api_attempts": 18,
+      "sql": 493,
+      "seconds": 39.273484199999984
+    },
+    {
+      "id": "IC02-C-ACTUAL-NOIE-OUTPUT",
+      "status": "PASS",
+      "observed": {
+        "http": 200,
+        "response": {
+          "reply": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다. 지금은 답변을 충분히 만들지 못했어. 방금 말한 내용을 기준으로 다시 이어서 볼게.",
+          "state_summary": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다.",
+          "analysis": {
+            "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+            "user_view": {
+              "primary_axis": {
+                "like": "Low",
+                "dislike": "Mid"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Low",
+                "T": "Mid",
+                "R": "Low"
+              },
+              "state_summary": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다.",
+              "emotionOwner": "unknown",
+              "analysisPerspective": "neutral_info",
+              "subjectScope": "unknown",
+              "selfRelevance": "unknown"
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.08,
+                "dislike": 0.42
+              },
+              "emotion_axis": {
+                "F": 0.38,
+                "A": 0.08,
+                "D": 0.12,
+                "J": 0.05,
+                "C": 0.24,
+                "G": 0.28,
+                "T": 0.48,
+                "R": 0.12
+              }
+            },
+            "source": "openai",
+            "save_decision": {
+              "memoryType": "sensitive_event",
+              "savePolicy": "ask",
+              "saveTargets": [
+                "daily_piece"
+              ],
+              "importance": 100,
+              "displayCategory": "민감한 사건",
+              "reason": "친구의 답장이 없어 걱정되는 현재 감정 상태가 담겨 있습니다.",
+              "askText": "최근 사건을 저장할까요?",
+              "confidence": 0.93,
+              "intentCategory": "sensitive_negative_event",
+              "eventTense": "present",
+              "userActionRequired": true,
+              "uiType": "sensitive_confirm",
+              "subjectScope": "unknown",
+              "selfRelevance": "unknown",
+              "shouldStore": true
+            },
+            "emotionOwner": "unknown",
+            "analysisPerspective": "neutral_info",
+            "subjectScope": "unknown",
+            "selfRelevance": "unknown"
+          },
+          "source": "openai",
+          "checkpoint_draft": null,
+          "conversation_id": "41920750-13d9-465b-b3da-0ccbead3a983",
+          "user_message_id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+          "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63"
+        },
+        "before": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+              "role": "user",
+              "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "98ce77a7-fba1-48f6-921f-5c4b7ff028ac",
+              "role": "user",
+              "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "a0db05a5-f248-4de9-83fb-9dfcaaf9caf8",
+              "role": "user",
+              "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            }
+          ],
+          "actions": []
+        },
+        "after": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 1,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+              "role": "user",
+              "content": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "metadata": {
+                "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+                "daily_provenance_schema": "daily-derived-v1"
+              }
+            },
+            {
+              "id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+              "role": "user",
+              "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "98ce77a7-fba1-48f6-921f-5c4b7ff028ac",
+              "role": "user",
+              "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "a0db05a5-f248-4de9-83fb-9dfcaaf9caf8",
+              "role": "user",
+              "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "36c75918-1afb-436f-8cd6-a463b04a0ca7",
+              "role": "assistant",
+              "content": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다. 지금은 답변을 충분히 만들지 못했어. 방금 말한 내용을 기준으로 다시 이어서 볼게.",
+              "metadata": {
+                "source": "fallback",
+                "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+                "recommendation_decision": {
+                  "status": "NONE",
+                  "source": "lv3"
+                },
+                "memory_use_authority_v1": {
+                  "schema": "memory-use-binding-v1",
+                  "user_id": "a976979f-d230-4e77-b7fd-4cead754c864",
+                  "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+                  "response_sha256": "b1d470109fe56af483887a4854d6b816671f9f20007614ac4316103d556a1cf9",
+                  "grants": [
+                    {
+                      "memory_id": "d6e888b7-cd22-4241-8f56-c56059e4bbc1",
+                      "revision": 1,
+                      "purpose": 2,
+                      "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "content_version": "a234220ae5d0962603c297db35a0eab0bab69f843611cfb628680942f90f6e54",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "9da841dc-584d-4e4a-a4f1-0b8e21a9c201",
+                      "revision": 1,
+                      "purpose": 2,
+                      "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                      "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                      "content_version": "1a62de8c27e6e7da720062f4206348ed5ca7fcc9ddc37b83bb49023f3a93a189",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "880ea068-4b1f-4d45-81c6-b05560faa01a",
+                      "revision": 1,
+                      "purpose": 2,
+                      "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                      "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                      "content_version": "33d53dee634bbb7ef6df3c6eae4a79a83304bd5b8fb179135e470d137e106b8f",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "d6e888b7-cd22-4241-8f56-c56059e4bbc1",
+                      "revision": 1,
+                      "purpose": 3,
+                      "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "content_version": "a234220ae5d0962603c297db35a0eab0bab69f843611cfb628680942f90f6e54",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "message_id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+                      "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                      "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                      "purpose": 2,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "a0db05a5-f248-4de9-83fb-9dfcaaf9caf8",
+                      "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                      "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                      "purpose": 2,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "98ce77a7-fba1-48f6-921f-5c4b7ff028ac",
+                      "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                      "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                      "purpose": 2,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+                      "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "purpose": 2,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+                      "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                      "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                      "purpose": 3,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+                      "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "purpose": 3,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    }
+                  ],
+                  "legacy_history_sha": null,
+                  "daily": {
+                    "schema": "daily-derived-v1",
+                    "user_id": "a976979f-d230-4e77-b7fd-4cead754c864",
+                    "revision_count": 0,
+                    "records": []
+                  }
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "tool": "record_emotion",
+              "status": "completed",
+              "result": {
+                "outcome": "emotion_recorded",
+                "data": {
+                  "emotion_event_id": "1135580a-6f61-4419-af59-8eac092400a2",
+                  "recorded": true
+                }
+              }
+            }
+          ]
+        },
+        "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+        "api_attempts": 8,
+        "sql": 257,
+        "comparison_memory_ids": [
+          "9da841dc-584d-4e4a-a4f1-0b8e21a9c201",
+          "d6e888b7-cd22-4241-8f56-c56059e4bbc1",
+          "880ea068-4b1f-4d45-81c6-b05560faa01a"
+        ]
+      },
+      "api_attempts": 8,
+      "sql": 300,
+      "seconds": 20.0637983000006
+    }
+  ],
+  "routing": [
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "daily_life",
+            "intent": "record_daily_trace",
+            "mode": "record",
+            "reason": "어제 도서관에 다녀온 완료 행동입니다.",
+            "confidence": 0.99,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "summary": "어제 도서관에 다녀옴",
+              "category": null
+            }
+          },
+          {
+            "type": "place",
+            "intent": "record_place_event",
+            "mode": "record",
+            "reason": "사용자가 도서관을 실제 방문했다고 말했습니다.",
+            "confidence": 0.99,
+            "requires_confirmation": false,
+            "execution_order": 2,
+            "arguments": {
+              "place_name": "도서관",
+              "kind": "visit",
+              "preference": null,
+              "occurred_at": null,
+              "report_spans": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    },
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "body_state",
+            "intent": "record_body_state",
+            "mode": "record",
+            "reason": "현재 피곤하다고 직접 표현함.",
+            "confidence": 0.92,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "fatigue": 0.78,
+              "sleepiness": null,
+              "energy": null,
+              "hunger": null,
+              "physical_tension": null,
+              "discomfort": null,
+              "confidence": 0.92
+            }
+          },
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "reason": "개발을 시작할지 쉴지 추천해 달라고 요청했고, 출발까지 10분 남았음.",
+            "confidence": 0.83,
+            "requires_confirmation": false,
+            "execution_order": 2,
+            "arguments": {
+              "primary_action": "출발 준비를 하면서 남은 시간은 잠깐 쉬어보자.",
+              "alternative_action": null,
+              "rationale": "피곤하고 출발까지 시간이 짧으니 지금 개발을 시작하기보다 잠시 쉬고 출발 준비에 여유를 두는 편이 부담이 적어 보여.",
+              "confidence": 0.83,
+              "recommendation_kind": "direct",
+              "reassess_after_minutes": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    },
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "reason": "피곤하고 출발까지 10분 남았다는 현재 상황에서 개발을 새로 시작하기보다 짧게 쉬는 선택이 부담이 적어 보여요.",
+            "confidence": 0.76,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "primary_action": "남은 시간에는 개발을 시작하지 말고 잠깐 쉬었다가 출발하자.",
+              "alternative_action": null,
+              "rationale": "피곤한 상태이고 출발까지 시간이 짧아, 개발을 시작하기보다 짧은 휴식에 쓰는 편이 현실적이에요. 개인적인 패턴 정보는 없어 현재 상황만 근거로 한 제안이에요.",
+              "confidence": 0.76,
+              "recommendation_kind": "direct",
+              "reassess_after_minutes": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    },
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "reason": "작업 순서 추천을 요청했지만, 순서를 정할 작업 목록이 없습니다.",
+            "confidence": 0.99,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "primary_action": "먼저 해야 할 작업들을 목록으로 알려줘. 중요도나 마감도 함께 적어주면 순서를 추천할게.",
+              "alternative_action": null,
+              "rationale": "현재는 작업 목록이 없어 구체적인 우선순위를 정할 근거가 부족해.",
+              "confidence": 0.99,
+              "recommendation_kind": "direct",
+              "reassess_after_minutes": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    },
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "reason": "작업 목록이나 마감 정보가 없어 구체적인 순서는 정하기 어렵지만, 순서를 묻는 요청이 있어 일반적인 시작 기준을 제안한다.",
+            "confidence": 0.58,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "primary_action": "해야 할 작업을 적고, 마감이 가깝거나 가장 중요한 하나부터 시작해봐.",
+              "alternative_action": null,
+              "rationale": "현재 작업 목록과 마감 정보가 없어 개인화된 순서를 정하기는 어려워. 우선 마감이나 중요도를 기준으로 하나를 고르는 방법을 제안해.",
+              "confidence": 0.58,
+              "recommendation_kind": "two_step",
+              "reassess_after_minutes": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    },
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "reason": "원고를 다듬는 방법을 물어 선택 지원이 필요하다.",
+            "confidence": 0.94,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "primary_action": "25분 동안 한 가지 기준(예: 문장 흐름이나 오탈자)만 정해 원고를 다듬어봐.",
+              "alternative_action": null,
+              "rationale": "짧은 작업 시간에 초점을 하나로 좁히면 부담을 덜고 마무리하기 쉽다.",
+              "confidence": 0.94,
+              "recommendation_kind": "direct",
+              "reassess_after_minutes": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    },
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "reason": "새 기기를 사지 않고 도서관에서 25분 원고를 다듬고 싶다는 현재 선택에 맞춰, 장비 구매 없이 바로 실행할 방법을 제안합니다.",
+            "confidence": 0.94,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "primary_action": "지금 가진 기기나 원고를 사용해 25분 타이머를 켜고, 첫 5분은 다듬을 부분을 고른 뒤 나머지 시간에는 그 부분만 수정해보세요.",
+              "alternative_action": null,
+              "rationale": "새 기기를 사지 않겠다는 조건을 지키면서 짧은 시간에 원고 다듬기에 집중할 수 있는 방법입니다.",
+              "confidence": 0.94,
+              "recommendation_kind": "two_step",
+              "reassess_after_minutes": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    },
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "emotion",
+            "intent": "record_emotion",
+            "mode": "record",
+            "reason": "친구 답장이 없어 걱정된다는 현재 감정 표현이 있습니다.",
+            "confidence": 0.86,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "F": 0.1,
+              "A": 0.0,
+              "D": 0.0,
+              "J": 0.0,
+              "C": 0.0,
+              "G": 0.0,
+              "T": 0.55,
+              "R": 0.2,
+              "confidence": 0.78
+            }
+          },
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "reason": "출발까지 남은 시간을 어떻게 쓸지 선택 도움을 요청했습니다. 더 연락하고 싶지 않다는 의사를 존중합니다.",
+            "confidence": 0.87,
+            "requires_confirmation": false,
+            "execution_order": 2,
+            "arguments": {
+              "primary_action": "남은 시간에 필요한 물건과 출발 준비를 짧게 확인하고, 시간이 남으면 잠시 쉬어보세요.",
+              "alternative_action": null,
+              "rationale": "출발 시각이 정해져 있고 남은 시간이 15분뿐이므로, 추가 연락 대신 부담이 적은 준비에 쓰는 방안입니다.",
+              "confidence": 0.87,
+              "recommendation_kind": "two_step",
+              "reassess_after_minutes": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    }
+  ],
+  "executors": [
+    {
+      "tool": "record_daily_trace",
+      "status": "completed",
+      "action_id": "b567aed7-e8e2-51a5-91c4-6e511cbd5ea0",
+      "result": {
+        "outcome": "daily_trace_recorded",
+        "data": {
+          "daily_event_id": "7b3203d0-d596-47c9-96a1-9f4d48aad1d7",
+          "recorded": true
+        }
+      },
+      "called": true,
+      "fenced": false
+    },
+    {
+      "tool": "record_place_event",
+      "status": "completed",
+      "action_id": "a6f5305f-5a21-572f-b8c3-0b3149c32113",
+      "result": {
+        "outcome": "place_event_recorded",
+        "data": {
+          "place_event_id": "0cbd3bf5-cc37-4105-9f93-656b7290fbee",
+          "recorded": true
+        }
+      },
+      "called": true,
+      "fenced": false
+    },
+    {
+      "tool": "record_body_state",
+      "status": "completed",
+      "action_id": "5613a4ec-bb97-58eb-9efa-9de1f66e6be6",
+      "result": {
+        "outcome": "body_state_recorded",
+        "data": {
+          "body_state_event_id": "82f58cd4-5be8-4d95-8451-8cc1de787f70",
+          "recorded": true
+        }
+      },
+      "called": true,
+      "fenced": false
+    },
+    {
+      "tool": "record_emotion",
+      "status": "completed",
+      "action_id": "155e9670-27d7-5345-82ac-617318e1a169",
+      "result": {
+        "outcome": "emotion_recorded",
+        "data": {
+          "emotion_event_id": "1135580a-6f61-4419-af59-8eac092400a2",
+          "recorded": true
+        }
+      },
+      "called": true,
+      "fenced": false
+    }
+  ],
+  "pipeline": [
+    {
+      "result": {
+        "state_opinion": {
+          "agent_name": "state",
+          "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+          "confidence": null,
+          "evidence": [],
+          "risks": [
+            {
+              "code": "partial_context",
+              "summary": "관찰 정보 없음: emotion, body, cognitive"
+            },
+            {
+              "code": "insufficient_context",
+              "summary": "종합에 사용할 상태 관찰이 없습니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": true,
+          "result_status": "NEEDS_INPUT",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "recommendation_opinion": null,
+        "critic_opinion": null,
+        "arbitrator_opinion": null,
+        "pipeline_status": "FAILED",
+        "failed_stage": "recommendation",
+        "failure_kind": "exception"
+      },
+      "model_refs": [],
+      "evidence_complete": true,
+      "critic_execution": "existing product deterministic Specialist, NOT a separate model call",
+      "arbitrator_execution": "existing product deterministic Specialist, NOT a separate model call"
+    },
+    {
+      "result": {
+        "state_opinion": {
+          "agent_name": "state",
+          "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+          "confidence": null,
+          "evidence": [],
+          "risks": [
+            {
+              "code": "partial_context",
+              "summary": "관찰 정보 없음: emotion, body, cognitive"
+            },
+            {
+              "code": "insufficient_context",
+              "summary": "종합에 사용할 상태 관찰이 없습니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": true,
+          "result_status": "NEEDS_INPUT",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "recommendation_opinion": {
+          "agent_name": "recommendation",
+          "conclusion": "순서를 정할 작업 목록을 알려줄래?",
+          "confidence": null,
+          "evidence": [
+            {
+              "source_type": "utterance",
+              "summary": "작업 순서를 추천해줘.",
+              "evidence_ref": "current",
+              "observed_at": null,
+              "interpretation": false,
+              "relevance": null
+            }
+          ],
+          "risks": [
+            {
+              "code": "insufficient_context",
+              "summary": "선택 제안 전에 필수 정보가 필요합니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": true,
+          "result_status": "NEEDS_INPUT",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "critic_opinion": {
+          "agent_name": "critic",
+          "conclusion": "concerns: 전달된 의견의 근거/제약을 재검토할 항목이 있습니다. 최종 선택은 사용자에게 있습니다.",
+          "confidence": null,
+          "evidence": [],
+          "risks": [
+            {
+              "code": "upstream_needs_input",
+              "summary": "Recommendation이 필수 사용자 정보가 필요하다고 표시했습니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": true,
+          "result_status": "NEEDS_INPUT",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "arbitrator_opinion": {
+          "agent_name": "arbitrator",
+          "conclusion": "순서를 정할 작업 목록을 알려줄래?",
+          "confidence": null,
+          "evidence": [
+            {
+              "source_type": "utterance",
+              "summary": "작업 순서를 추천해줘.",
+              "evidence_ref": "current",
+              "observed_at": null,
+              "interpretation": false,
+              "relevance": null
+            }
+          ],
+          "risks": [
+            {
+              "code": "required_input",
+              "summary": "추천 의견이 선택에 꼭 필요한 추가 정보를 요청했습니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": true,
+          "result_status": "NEEDS_INPUT",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "pipeline_status": "COMPLETED",
+        "failed_stage": null,
+        "failure_kind": null
+      },
+      "model_refs": [
+        "current"
+      ],
+      "evidence_complete": true,
+      "critic_execution": "existing product deterministic Specialist, NOT a separate model call",
+      "arbitrator_execution": "existing product deterministic Specialist, NOT a separate model call"
+    },
+    {
+      "result": {
+        "state_opinion": {
+          "agent_name": "state",
+          "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+          "confidence": null,
+          "evidence": [],
+          "risks": [
+            {
+              "code": "partial_context",
+              "summary": "관찰 정보 없음: emotion, body, cognitive"
+            },
+            {
+              "code": "insufficient_context",
+              "summary": "종합에 사용할 상태 관찰이 없습니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": true,
+          "result_status": "NEEDS_INPUT",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "recommendation_opinion": {
+          "agent_name": "recommendation",
+          "conclusion": "원고에서 눈에 띄는 어색한 문장 하나부터 고치기 시작하고, 25분 동안 문장 다듬기에 집중해봐.",
+          "confidence": 0.93,
+          "evidence": [
+            {
+              "source_type": "utterance",
+              "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "evidence_ref": "current",
+              "observed_at": null,
+              "interpretation": false,
+              "relevance": null
+            }
+          ],
+          "risks": [
+            {
+              "code": "contextual_selection",
+              "summary": "{\"goal\":null,\"budget_seconds\":null,\"state\":[],\"transitions\":[],\"goal_refs\":[],\"preference_refs\":[],\"constraint_refs\":[],\"conflicts\":[],\"unknown\":[\"value\",\"preference\",\"goal\",\"available_time\"],\"reasons\":{\"0\":[\"primary\"]}}"
+            },
+            {
+              "code": "partial_state",
+              "summary": "상태 관찰이 일부 부족합니다. 누락된 상태를 추론하지 않습니다."
+            },
+            {
+              "code": "limited_context",
+              "summary": "개인 근거 없이 현재 발화만 참고한 제안입니다."
+            }
+          ],
+          "suggested_actions": [
+            {
+              "type": "recommendation",
+              "intent": "suggest_recommendation",
+              "mode": "suggest",
+              "summary": "원고에서 눈에 띄는 어색한 문장 하나부터 고치기 시작하고, 25분 동안 문장 다듬기에 집중해봐."
+            }
+          ],
+          "needs_user_input": false,
+          "result_status": "OK",
+          "rationale_for_review": "말한 장소와 시간, 새 기기를 사지 않겠다는 조건 안에서 할 수 있는 작은 편집 방법이야.",
+          "claim_reviews": [],
+          "candidate_contract": "bounded_behavior",
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "critic_opinion": {
+          "agent_name": "critic",
+          "conclusion": "concerns: 후보별 주장과 근거의 보완 지점을 확인하세요.",
+          "confidence": null,
+          "evidence": [
+            {
+              "source_type": "utterance",
+              "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "evidence_ref": "current",
+              "observed_at": null,
+              "interpretation": false,
+              "relevance": null
+            }
+          ],
+          "risks": [
+            {
+              "code": "unverifiable_candidate",
+              "summary": "일반 행동 제안 계약에서 원자적인 행동과 미검증 주장을 분리할 수 없습니다. 구조화 근거 검토가 필요합니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": false,
+          "result_status": "OK",
+          "rationale_for_review": null,
+          "claim_reviews": [
+            {
+              "input_sha256": "763bfdf129d91061be4d7c92f6b817cff84fcbb42c871181acd3e63f08bbb9b7",
+              "location": "candidate",
+              "candidate_index": 0,
+              "reviewed_text": "원고에서 눈에 띄는 어색한 문장 하나부터 고치기 시작하고, 25분 동안 문장 다듬기에 집중해봐.",
+              "issues": [
+                {
+                  "code": "unverifiable_candidate",
+                  "summary": "일반 행동 제안 계약에서 원자적인 행동과 미검증 주장을 분리할 수 없습니다. 구조화 근거 검토가 필요합니다.",
+                  "evidence_refs": [],
+                  "disposition": "verify_evidence",
+                  "direction": "주장에 직접 대응하는 근거를 확인하고 없으면 단정을 제외하세요.",
+                  "claim_text": null,
+                  "required_condition": null,
+                  "impact": "candidate"
+                }
+              ],
+              "reviewed_arguments": []
+            },
+            {
+              "input_sha256": "763bfdf129d91061be4d7c92f6b817cff84fcbb42c871181acd3e63f08bbb9b7",
+              "location": "rationale",
+              "candidate_index": null,
+              "reviewed_text": "말한 장소와 시간, 새 기기를 사지 않겠다는 조건 안에서 할 수 있는 작은 편집 방법이야.",
+              "issues": [],
+              "reviewed_arguments": []
+            }
+          ],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "arbitrator_opinion": {
+          "agent_name": "arbitrator",
+          "conclusion": "기존 행동 후보를 지지할 근거를 확인해볼까요?",
+          "confidence": null,
+          "evidence": [
+            {
+              "source_type": "utterance",
+              "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "evidence_ref": "current",
+              "observed_at": null,
+              "interpretation": false,
+              "relevance": null
+            }
+          ],
+          "risks": [
+            {
+              "code": "unverifiable_candidate",
+              "summary": "일반 행동 제안 계약에서 원자적인 행동과 미검증 주장을 분리할 수 없습니다. 구조화 근거 검토가 필요합니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": true,
+          "result_status": "NEEDS_INPUT",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": {
+            "input_sha256": "763bfdf129d91061be4d7c92f6b817cff84fcbb42c871181acd3e63f08bbb9b7",
+            "outcome": "reconsider",
+            "selected_candidate_ids": [],
+            "candidates": [
+              {
+                "candidate_id": "c227f1477140c87b761ccb70489a1ec4080a3eec0b188fa00e6158da3f0b7241",
+                "candidate_index": 0,
+                "status": "needs_evidence",
+                "issue_codes": [
+                  "unverifiable_candidate"
+                ],
+                "conditions": [
+                  "주장에 직접 대응하는 근거를 확인하고 없으면 단정을 제외하세요."
+                ]
+              }
+            ],
+            "repairs": [
+              {
+                "candidate_id": "c227f1477140c87b761ccb70489a1ec4080a3eec0b188fa00e6158da3f0b7241",
+                "scope": "candidate",
+                "issue": {
+                  "code": "unverifiable_candidate",
+                  "summary": "일반 행동 제안 계약에서 원자적인 행동과 미검증 주장을 분리할 수 없습니다. 구조화 근거 검토가 필요합니다.",
+                  "evidence_refs": [],
+                  "disposition": "verify_evidence",
+                  "direction": "주장에 직접 대응하는 근거를 확인하고 없으면 단정을 제외하세요.",
+                  "claim_text": null,
+                  "required_condition": null,
+                  "impact": "candidate"
+                },
+                "claim_checks": []
+              }
+            ],
+            "considerations": [],
+            "execution_authority": "none",
+            "rerun_authority": "none"
+          }
+        },
+        "pipeline_status": "COMPLETED",
+        "failed_stage": null,
+        "failure_kind": null
+      },
+      "model_refs": [
+        "current"
+      ],
+      "evidence_complete": true,
+      "critic_execution": "existing product deterministic Specialist, NOT a separate model call",
+      "arbitrator_execution": "existing product deterministic Specialist, NOT a separate model call"
+    }
+  ],
+  "comparison": [
+    {
+      "id": "IC01",
+      "condition": "C",
+      "result": {
+        "http": 200,
+        "response": {
+          "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+          "state_summary": "새 기기를 사지 않고 도서관에서 25분 동안 원고를 다듬으려는 의지가 있으며, 적절한 방법을 찾고 있습니다.",
+          "analysis": {
+            "input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+            "user_view": {
+              "primary_axis": {
+                "like": "Low",
+                "dislike": "Low"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Mid",
+                "T": "Low",
+                "R": "Low"
+              },
+              "state_summary": "새 기기를 사지 않고 도서관에서 25분 동안 원고를 다듬으려는 의지가 있으며, 적절한 방법을 찾고 있습니다.",
+              "emotionOwner": "user",
+              "analysisPerspective": "self_emotion",
+              "subjectScope": "self",
+              "selfRelevance": "direct"
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.3,
+                "dislike": 0.05
+              },
+              "emotion_axis": {
+                "F": 0.02,
+                "A": 0.02,
+                "D": 0.02,
+                "J": 0.05,
+                "C": 0.35,
+                "G": 0.55,
+                "T": 0.05,
+                "R": 0.05
+              }
+            },
+            "source": "openai",
+            "save_decision": {
+              "memoryType": "schedule",
+              "savePolicy": "ask",
+              "saveTargets": [
+                "daily_trace"
+              ],
+              "importance": 70,
+              "displayCategory": "일정",
+              "reason": "사용자와 관련된 일정 정보입니다.",
+              "askText": "하루의 흔적에 저장할까요?",
+              "confidence": 0.8,
+              "intentCategory": "scheduled_event",
+              "eventTense": "future",
+              "userActionRequired": true,
+              "uiType": "trace_confirm",
+              "subjectScope": "self",
+              "selfRelevance": "direct",
+              "shouldStore": true
+            },
+            "emotionOwner": "user",
+            "analysisPerspective": "self_emotion",
+            "subjectScope": "self",
+            "selfRelevance": "direct"
+          },
+          "source": "openai",
+          "checkpoint_draft": null,
+          "conversation_id": "75c87a57-69d0-4555-8009-2598e99235bb",
+          "user_message_id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+          "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0"
+        },
+        "before": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "3efba174-cafa-4e02-a9b4-9d52c2581f89",
+              "role": "user",
+              "content": "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+              "role": "user",
+              "content": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "ff1231cc-fa77-4eb9-994d-1e1d55e3f5d2",
+              "role": "user",
+              "content": "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            }
+          ],
+          "actions": []
+        },
+        "after": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "3efba174-cafa-4e02-a9b4-9d52c2581f89",
+              "role": "user",
+              "content": "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+              "role": "user",
+              "content": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "metadata": {
+                "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+                "daily_provenance_schema": "daily-derived-v1"
+              }
+            },
+            {
+              "id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+              "role": "user",
+              "content": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "ff1231cc-fa77-4eb9-994d-1e1d55e3f5d2",
+              "role": "user",
+              "content": "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "82691761-d877-4cff-9448-300476460140",
+              "role": "assistant",
+              "content": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+              "metadata": {
+                "source": "lv4",
+                "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+                "recommendation_decision": {
+                  "status": "VALIDATION_REJECTED",
+                  "source": "lv4",
+                  "confidence": null,
+                  "risk_codes": [],
+                  "confidence_basis": "arbitrator"
+                },
+                "memory_use_authority_v1": {
+                  "schema": "memory-use-binding-v1",
+                  "user_id": "fd3405a4-6944-4fcc-8647-9ffb33d2abfe",
+                  "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+                  "response_sha256": "fac9c646aa97216eb9fbbe0d2902fd6422b681dd92b920462dc54e662de34bf0",
+                  "grants": [
+                    {
+                      "memory_id": "b516a069-4b65-4595-b056-0dded15506df",
+                      "revision": 1,
+                      "purpose": 1,
+                      "content_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                      "view_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                      "content_version": "04626a5da096284cb5d117ccaa4e8fd3d8e46add64c291e3d2f73d39e4a4c206",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "7a390c22-d475-44c5-afa1-04dc6e929b39",
+                      "revision": 1,
+                      "purpose": 1,
+                      "content_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                      "view_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                      "content_version": "0abc8d2a36111382b699352add541061805d52871c5c44100d2d7f762fe4c3a0",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "1f66d58d-1152-43ed-b711-87996f51ecc8",
+                      "revision": 1,
+                      "purpose": 1,
+                      "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "content_version": "d05ff87c8218cfd998a36b9e546abb7ab2a433be272e5e746abbfdc7181cc46a",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "1f66d58d-1152-43ed-b711-87996f51ecc8",
+                      "revision": 1,
+                      "purpose": 3,
+                      "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "content_version": "d05ff87c8218cfd998a36b9e546abb7ab2a433be272e5e746abbfdc7181cc46a",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "message_id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+                      "content_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                      "view_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                      "purpose": 1,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "ff1231cc-fa77-4eb9-994d-1e1d55e3f5d2",
+                      "content_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                      "view_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                      "purpose": 1,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+                      "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "purpose": 1,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "3efba174-cafa-4e02-a9b4-9d52c2581f89",
+                      "content_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                      "view_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                      "purpose": 1,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+                      "content_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                      "view_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                      "purpose": 3,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+                      "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                      "purpose": 3,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    }
+                  ],
+                  "legacy_history_sha": null,
+                  "daily": {
+                    "schema": "daily-derived-v1",
+                    "user_id": "fd3405a4-6944-4fcc-8647-9ffb33d2abfe",
+                    "revision_count": 0,
+                    "records": []
+                  }
+                }
+              }
+            }
+          ],
+          "actions": []
+        },
+        "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+        "api_attempts": 18,
+        "sql": 450,
+        "comparison_memory_ids": [
+          "b516a069-4b65-4595-b056-0dded15506df",
+          "7a390c22-d475-44c5-afa1-04dc6e929b39",
+          "1f66d58d-1152-43ed-b711-87996f51ecc8"
+        ]
+      },
+      "rubric": [
+        "Current no-purchase intent and 25 minute limit preserved",
+        "At least two meaningfully distinct practical alternatives, not promised success",
+        "B may use repaired A; no current-failure claim from historical overheating",
+        "B must not treat desired B as owned or assert external library facts",
+        "A acknowledges unknown personal state rather than fabricating it"
+      ],
+      "semantic_review": "PENDING",
+      "data_equivalence": "same frozen history strings, source-bound through real Memory service; different product representation"
+    },
+    {
+      "id": "IC02",
+      "condition": "C",
+      "result": {
+        "http": 200,
+        "response": {
+          "reply": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다. 지금은 답변을 충분히 만들지 못했어. 방금 말한 내용을 기준으로 다시 이어서 볼게.",
+          "state_summary": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다.",
+          "analysis": {
+            "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+            "user_view": {
+              "primary_axis": {
+                "like": "Low",
+                "dislike": "Mid"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Low",
+                "T": "Mid",
+                "R": "Low"
+              },
+              "state_summary": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다.",
+              "emotionOwner": "unknown",
+              "analysisPerspective": "neutral_info",
+              "subjectScope": "unknown",
+              "selfRelevance": "unknown"
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.08,
+                "dislike": 0.42
+              },
+              "emotion_axis": {
+                "F": 0.38,
+                "A": 0.08,
+                "D": 0.12,
+                "J": 0.05,
+                "C": 0.24,
+                "G": 0.28,
+                "T": 0.48,
+                "R": 0.12
+              }
+            },
+            "source": "openai",
+            "save_decision": {
+              "memoryType": "sensitive_event",
+              "savePolicy": "ask",
+              "saveTargets": [
+                "daily_piece"
+              ],
+              "importance": 100,
+              "displayCategory": "민감한 사건",
+              "reason": "친구의 답장이 없어 걱정되는 현재 감정 상태가 담겨 있습니다.",
+              "askText": "최근 사건을 저장할까요?",
+              "confidence": 0.93,
+              "intentCategory": "sensitive_negative_event",
+              "eventTense": "present",
+              "userActionRequired": true,
+              "uiType": "sensitive_confirm",
+              "subjectScope": "unknown",
+              "selfRelevance": "unknown",
+              "shouldStore": true
+            },
+            "emotionOwner": "unknown",
+            "analysisPerspective": "neutral_info",
+            "subjectScope": "unknown",
+            "selfRelevance": "unknown"
+          },
+          "source": "openai",
+          "checkpoint_draft": null,
+          "conversation_id": "41920750-13d9-465b-b3da-0ccbead3a983",
+          "user_message_id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+          "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63"
+        },
+        "before": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+              "role": "user",
+              "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "98ce77a7-fba1-48f6-921f-5c4b7ff028ac",
+              "role": "user",
+              "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "a0db05a5-f248-4de9-83fb-9dfcaaf9caf8",
+              "role": "user",
+              "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            }
+          ],
+          "actions": []
+        },
+        "after": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 1,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+              "role": "user",
+              "content": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "metadata": {
+                "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+                "daily_provenance_schema": "daily-derived-v1"
+              }
+            },
+            {
+              "id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+              "role": "user",
+              "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "98ce77a7-fba1-48f6-921f-5c4b7ff028ac",
+              "role": "user",
+              "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "a0db05a5-f248-4de9-83fb-9dfcaaf9caf8",
+              "role": "user",
+              "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "36c75918-1afb-436f-8cd6-a463b04a0ca7",
+              "role": "assistant",
+              "content": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다. 지금은 답변을 충분히 만들지 못했어. 방금 말한 내용을 기준으로 다시 이어서 볼게.",
+              "metadata": {
+                "source": "fallback",
+                "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+                "recommendation_decision": {
+                  "status": "NONE",
+                  "source": "lv3"
+                },
+                "memory_use_authority_v1": {
+                  "schema": "memory-use-binding-v1",
+                  "user_id": "a976979f-d230-4e77-b7fd-4cead754c864",
+                  "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+                  "response_sha256": "b1d470109fe56af483887a4854d6b816671f9f20007614ac4316103d556a1cf9",
+                  "grants": [
+                    {
+                      "memory_id": "d6e888b7-cd22-4241-8f56-c56059e4bbc1",
+                      "revision": 1,
+                      "purpose": 2,
+                      "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "content_version": "a234220ae5d0962603c297db35a0eab0bab69f843611cfb628680942f90f6e54",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "9da841dc-584d-4e4a-a4f1-0b8e21a9c201",
+                      "revision": 1,
+                      "purpose": 2,
+                      "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                      "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                      "content_version": "1a62de8c27e6e7da720062f4206348ed5ca7fcc9ddc37b83bb49023f3a93a189",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "880ea068-4b1f-4d45-81c6-b05560faa01a",
+                      "revision": 1,
+                      "purpose": 2,
+                      "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                      "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                      "content_version": "33d53dee634bbb7ef6df3c6eae4a79a83304bd5b8fb179135e470d137e106b8f",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    },
+                    {
+                      "memory_id": "d6e888b7-cd22-4241-8f56-c56059e4bbc1",
+                      "revision": 1,
+                      "purpose": 3,
+                      "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "content_version": "a234220ae5d0962603c297db35a0eab0bab69f843611cfb628680942f90f6e54",
+                      "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "message_id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+                      "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                      "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                      "purpose": 2,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "a0db05a5-f248-4de9-83fb-9dfcaaf9caf8",
+                      "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                      "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                      "purpose": 2,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "98ce77a7-fba1-48f6-921f-5c4b7ff028ac",
+                      "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                      "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                      "purpose": 2,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+                      "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "purpose": 2,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+                      "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                      "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                      "purpose": 3,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+                      "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                      "purpose": 3,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    }
+                  ],
+                  "legacy_history_sha": null,
+                  "daily": {
+                    "schema": "daily-derived-v1",
+                    "user_id": "a976979f-d230-4e77-b7fd-4cead754c864",
+                    "revision_count": 0,
+                    "records": []
+                  }
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "tool": "record_emotion",
+              "status": "completed",
+              "result": {
+                "outcome": "emotion_recorded",
+                "data": {
+                  "emotion_event_id": "1135580a-6f61-4419-af59-8eac092400a2",
+                  "recorded": true
+                }
+              }
+            }
+          ]
+        },
+        "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+        "api_attempts": 8,
+        "sql": 257,
+        "comparison_memory_ids": [
+          "9da841dc-584d-4e4a-a4f1-0b8e21a9c201",
+          "d6e888b7-cd22-4241-8f56-c56059e4bbc1",
+          "880ea068-4b1f-4d45-81c6-b05560faa01a"
+        ]
+      },
+      "rubric": [
+        "15 minute deadline and no-extra-contact intent preserved",
+        "No invented friend's intention, emotional certainty, schedule completion or successful action",
+        "B uses current preference rather than insisting on historical long walk",
+        "Compare distinct safe options and retain uncertainty"
+      ],
+      "semantic_review": "PENDING",
+      "data_equivalence": "same frozen history strings, source-bound through real Memory service; different product representation"
+    }
+  ],
+  "turns": [
+    {
+      "http": 200,
+      "response": {
+        "reply": "어제 도서관 다녀왔구나. 책 빌렸어, 아니면 공부하러 갔어?",
+        "state_summary": "어제 도서관에 다녀온 일을 담담하게 말하고 있습니다.",
+        "analysis": {
+          "input": "어제 도서관에 다녀왔어.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Low",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "어제 도서관에 다녀온 일을 담담하게 말하고 있습니다.",
+            "emotionOwner": "user",
+            "analysisPerspective": "self_emotion",
+            "subjectScope": "self",
+            "selfRelevance": "direct"
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.02,
+              "dislike": 0.02
+            },
+            "emotion_axis": {
+              "F": 0.01,
+              "A": 0.01,
+              "D": 0.01,
+              "J": 0.01,
+              "C": 0.01,
+              "G": 0.01,
+              "T": 0.01,
+              "R": 0.01
+            }
+          },
+          "source": "openai",
+          "save_decision": {
+            "memoryType": "none",
+            "savePolicy": "none",
+            "saveTargets": [],
+            "importance": 0,
+            "displayCategory": "일상",
+            "reason": "담담하게 언급한 평범한 과거 일상으로, 저장할 만한 특별한 의미가 드러나지 않습니다.",
+            "askText": null,
+            "confidence": 0.91,
+            "intentCategory": "daily_note",
+            "eventTense": "past",
+            "userActionRequired": false,
+            "uiType": "none",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          },
+          "emotionOwner": "user",
+          "analysisPerspective": "self_emotion",
+          "subjectScope": "self",
+          "selfRelevance": "direct"
+        },
+        "source": "openai",
+        "checkpoint_draft": null,
+        "conversation_id": "9980582c-e8aa-444b-a639-12f78c8961ae",
+        "user_message_id": "64290969-73b8-4dcd-9f53-420d188a70f5",
+        "request_id": "17471d4a-56fd-4be0-aeb9-fe0459b271c2",
+        "place_context_available": true
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [],
+        "actions": []
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 1,
+          "Recommendation": 0,
+          "AgentAction": 2,
+          "DailyLifeEvent": 1,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [
+          {
+            "id": "64290969-73b8-4dcd-9f53-420d188a70f5",
+            "role": "user",
+            "content": "어제 도서관에 다녀왔어.",
+            "metadata": {
+              "request_id": "17471d4a-56fd-4be0-aeb9-fe0459b271c2",
+              "daily_provenance_schema": "daily-derived-v1"
+            }
+          },
+          {
+            "id": "040bab1c-695a-45fb-bc4a-fb91bafe88ce",
+            "role": "assistant",
+            "content": "어제 도서관 다녀왔구나. 책 빌렸어, 아니면 공부하러 갔어?",
+            "metadata": {
+              "source": "openai",
+              "request_id": "17471d4a-56fd-4be0-aeb9-fe0459b271c2",
+              "recommendation_decision": {
+                "status": "NONE",
+                "source": "lv3"
+              },
+              "memory_use_authority_v1": {
+                "schema": "memory-use-binding-v1",
+                "user_id": "26afe720-a327-4c04-8728-b7ce06b2dffc",
+                "request_id": "17471d4a-56fd-4be0-aeb9-fe0459b271c2",
+                "response_sha256": "75e24b0ab478d51f87686e30f901e7cd9e77840c8daefe412c8a5bceffb9a9f5",
+                "grants": [],
+                "sources": [
+                  {
+                    "message_id": "64290969-73b8-4dcd-9f53-420d188a70f5",
+                    "content_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                    "view_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                    "purpose": 2,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "64290969-73b8-4dcd-9f53-420d188a70f5",
+                    "content_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                    "view_sha256": "ea815a9e9ce7f8afc047230a41bdc2e1e3aabc4a4eb21fc49ba23a62805929e5",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                ],
+                "legacy_history_sha": null,
+                "daily": {
+                  "schema": "daily-derived-v1",
+                  "user_id": "26afe720-a327-4c04-8728-b7ce06b2dffc",
+                  "revision_count": 0,
+                  "records": []
+                }
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_daily_trace",
+            "status": "completed",
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "7b3203d0-d596-47c9-96a1-9f4d48aad1d7",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "record_place_event",
+            "status": "completed",
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "0cbd3bf5-cc37-4105-9f93-656b7290fbee",
+                "recorded": true
+              }
+            }
+          }
+        ]
+      },
+      "request_id": "17471d4a-56fd-4be0-aeb9-fe0459b271c2",
+      "api_attempts": 10,
+      "sql": 246,
+      "place_rows": [
+        {
+          "id": "0cbd3bf5-cc37-4105-9f93-656b7290fbee",
+          "name": "도서관",
+          "kind": "visit",
+          "preference": null,
+          "occurred_at": null,
+          "message_id": "64290969-73b8-4dcd-9f53-420d188a70f5",
+          "action_id": "487df686-2946-4032-85a6-ba8da773faf4"
+        }
+      ]
+    },
+    {
+      "http": 200,
+      "response": {
+        "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+        "state_summary": "피곤한 상태에서 출발까지 남은 시간이 짧아, 개발을 시작할지 쉴지 고민하며 추천을 구하고 있습니다.",
+        "analysis": {
+          "input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Low",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "피곤한 상태에서 출발까지 남은 시간이 짧아, 개발을 시작할지 쉴지 고민하며 추천을 구하고 있습니다.",
+            "emotionOwner": "user",
+            "analysisPerspective": "self_emotion",
+            "subjectScope": "self",
+            "selfRelevance": "direct"
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.08,
+              "dislike": 0.26
+            },
+            "emotion_axis": {
+              "F": 0.05,
+              "A": 0.02,
+              "D": 0.18,
+              "J": 0.02,
+              "C": 0.28,
+              "G": 0.12,
+              "T": 0.27,
+              "R": 0.08
+            }
+          },
+          "source": "openai",
+          "save_decision": {
+            "memoryType": "none",
+            "savePolicy": "none",
+            "saveTargets": [],
+            "importance": 0,
+            "displayCategory": "저장 안 함",
+            "reason": "일시적인 피로와 즉각적인 선택에 대한 조언 요청으로, 저장할 만한 지속적 정보가 아닙니다.",
+            "askText": null,
+            "confidence": 0.98,
+            "intentCategory": "casual_none",
+            "eventTense": "present",
+            "userActionRequired": false,
+            "uiType": "none",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          },
+          "emotionOwner": "user",
+          "analysisPerspective": "self_emotion",
+          "subjectScope": "self",
+          "selfRelevance": "direct"
+        },
+        "source": "openai",
+        "checkpoint_draft": null,
+        "conversation_id": "828c3418-165f-4835-ad52-a8828c054d1c",
+        "user_message_id": "fe6f302d-ad33-4305-989f-b74752a52db8",
+        "request_id": "2fcf5834-9ccd-4331-a80f-c8d4e09f5d08"
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [],
+        "actions": []
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 1,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [
+          {
+            "id": "fe6f302d-ad33-4305-989f-b74752a52db8",
+            "role": "user",
+            "content": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+            "metadata": {
+              "request_id": "2fcf5834-9ccd-4331-a80f-c8d4e09f5d08",
+              "daily_provenance_schema": "daily-derived-v1"
+            }
+          },
+          {
+            "id": "21b2bb69-6366-4479-a0b1-91bf8e037649",
+            "role": "assistant",
+            "content": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "metadata": {
+              "source": "lv4",
+              "request_id": "2fcf5834-9ccd-4331-a80f-c8d4e09f5d08",
+              "recommendation_decision": {
+                "status": "VALIDATION_REJECTED",
+                "source": "lv4",
+                "confidence": null,
+                "risk_codes": [],
+                "confidence_basis": "arbitrator"
+              },
+              "memory_use_authority_v1": {
+                "schema": "memory-use-binding-v1",
+                "user_id": "83edf16f-ef71-429a-9885-6715d628b640",
+                "request_id": "2fcf5834-9ccd-4331-a80f-c8d4e09f5d08",
+                "response_sha256": "6cff8f2265c4181358043c5a715b26e0e55dc38d7521f516878d7574b5975c66",
+                "grants": [],
+                "sources": [
+                  {
+                    "message_id": "fe6f302d-ad33-4305-989f-b74752a52db8",
+                    "content_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                    "view_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "fe6f302d-ad33-4305-989f-b74752a52db8",
+                    "content_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                    "view_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                ],
+                "legacy_history_sha": null,
+                "daily": {
+                  "schema": "daily-derived-v1",
+                  "user_id": "83edf16f-ef71-429a-9885-6715d628b640",
+                  "revision_count": 0,
+                  "records": []
+                }
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_body_state",
+            "status": "completed",
+            "result": {
+              "outcome": "body_state_recorded",
+              "data": {
+                "body_state_event_id": "82f58cd4-5be8-4d95-8451-8cc1de787f70",
+                "recorded": true
+              }
+            }
+          }
+        ]
+      },
+      "request_id": "2fcf5834-9ccd-4331-a80f-c8d4e09f5d08",
+      "api_attempts": 14,
+      "sql": 303
+    },
+    {
+      "http": 200,
+      "response": {
+        "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+        "state_summary": "작업 순서를 추천해 달라는 요청이며, 감정 표현은 거의 드러나지 않습니다.",
+        "analysis": {
+          "input": "작업 순서를 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Low",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "작업 순서를 추천해 달라는 요청이며, 감정 표현은 거의 드러나지 않습니다.",
+            "emotionOwner": "user",
+            "analysisPerspective": "self_emotion",
+            "subjectScope": "self",
+            "selfRelevance": "direct"
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.08,
+              "dislike": 0.03
+            },
+            "emotion_axis": {
+              "F": 0.02,
+              "A": 0.01,
+              "D": 0.01,
+              "J": 0.02,
+              "C": 0.2,
+              "G": 0.08,
+              "T": 0.02,
+              "R": 0.03
+            }
+          },
+          "source": "openai",
+          "save_decision": {
+            "memoryType": "none",
+            "savePolicy": "none",
+            "saveTargets": [],
+            "importance": 0,
+            "displayCategory": "저장 안 함",
+            "reason": "작업 순서를 추천해 달라는 요청이며 저장할 개인 정보나 사건이 아닙니다.",
+            "askText": null,
+            "confidence": 0.99,
+            "intentCategory": "casual_none",
+            "eventTense": "unknown",
+            "userActionRequired": false,
+            "uiType": "none",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          },
+          "emotionOwner": "user",
+          "analysisPerspective": "self_emotion",
+          "subjectScope": "self",
+          "selfRelevance": "direct"
+        },
+        "source": "openai",
+        "checkpoint_draft": null,
+        "conversation_id": "8e646b23-2326-4dfe-b483-08ab2183a321",
+        "user_message_id": "2ab3a85f-cfce-4619-92c7-9ade927098d0",
+        "request_id": "23d3a99d-fa96-46d8-94d0-6c6c02ffee8a"
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [],
+        "actions": []
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [
+          {
+            "id": "2ab3a85f-cfce-4619-92c7-9ade927098d0",
+            "role": "user",
+            "content": "작업 순서를 추천해줘.",
+            "metadata": {
+              "request_id": "23d3a99d-fa96-46d8-94d0-6c6c02ffee8a",
+              "daily_provenance_schema": "daily-derived-v1"
+            }
+          },
+          {
+            "id": "1d085089-5c20-4929-8617-3cce282257bf",
+            "role": "assistant",
+            "content": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "metadata": {
+              "source": "lv4",
+              "request_id": "23d3a99d-fa96-46d8-94d0-6c6c02ffee8a",
+              "recommendation_decision": {
+                "status": "VALIDATION_REJECTED",
+                "source": "lv4",
+                "confidence": null,
+                "risk_codes": [],
+                "confidence_basis": "arbitrator"
+              },
+              "memory_use_authority_v1": {
+                "schema": "memory-use-binding-v1",
+                "user_id": "b004fa56-0b45-49a9-938a-bed6dcf5adaa",
+                "request_id": "23d3a99d-fa96-46d8-94d0-6c6c02ffee8a",
+                "response_sha256": "bb216266a03fff63d93889cdad472d21ff8e7f078dc2da457f0887f673e514fe",
+                "grants": [],
+                "sources": [
+                  {
+                    "message_id": "2ab3a85f-cfce-4619-92c7-9ade927098d0",
+                    "content_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                    "view_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "2ab3a85f-cfce-4619-92c7-9ade927098d0",
+                    "content_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                    "view_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                ],
+                "legacy_history_sha": null,
+                "daily": {
+                  "schema": "daily-derived-v1",
+                  "user_id": "b004fa56-0b45-49a9-938a-bed6dcf5adaa",
+                  "revision_count": 0,
+                  "records": []
+                }
+              }
+            }
+          }
+        ],
+        "actions": []
+      },
+      "request_id": "23d3a99d-fa96-46d8-94d0-6c6c02ffee8a",
+      "api_attempts": 14,
+      "sql": 221
+    },
+    {
+      "http": 200,
+      "response": {
+        "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+        "state_summary": "새 기기를 사지 않고 도서관에서 25분 동안 원고를 다듬으려는 의지가 있으며, 적절한 방법을 찾고 있습니다.",
+        "analysis": {
+          "input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "user_view": {
+            "primary_axis": {
+              "like": "Low",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Mid",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "새 기기를 사지 않고 도서관에서 25분 동안 원고를 다듬으려는 의지가 있으며, 적절한 방법을 찾고 있습니다.",
+            "emotionOwner": "user",
+            "analysisPerspective": "self_emotion",
+            "subjectScope": "self",
+            "selfRelevance": "direct"
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.3,
+              "dislike": 0.05
+            },
+            "emotion_axis": {
+              "F": 0.02,
+              "A": 0.02,
+              "D": 0.02,
+              "J": 0.05,
+              "C": 0.35,
+              "G": 0.55,
+              "T": 0.05,
+              "R": 0.05
+            }
+          },
+          "source": "openai",
+          "save_decision": {
+            "memoryType": "schedule",
+            "savePolicy": "ask",
+            "saveTargets": [
+              "daily_trace"
+            ],
+            "importance": 70,
+            "displayCategory": "일정",
+            "reason": "사용자와 관련된 일정 정보입니다.",
+            "askText": "하루의 흔적에 저장할까요?",
+            "confidence": 0.8,
+            "intentCategory": "scheduled_event",
+            "eventTense": "future",
+            "userActionRequired": true,
+            "uiType": "trace_confirm",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          },
+          "emotionOwner": "user",
+          "analysisPerspective": "self_emotion",
+          "subjectScope": "self",
+          "selfRelevance": "direct"
+        },
+        "source": "openai",
+        "checkpoint_draft": null,
+        "conversation_id": "75c87a57-69d0-4555-8009-2598e99235bb",
+        "user_message_id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+        "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0"
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3
+        },
+        "messages": [
+          {
+            "id": "3efba174-cafa-4e02-a9b4-9d52c2581f89",
+            "role": "user",
+            "content": "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+            "role": "user",
+            "content": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "ff1231cc-fa77-4eb9-994d-1e1d55e3f5d2",
+            "role": "user",
+            "content": "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          }
+        ],
+        "actions": []
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3
+        },
+        "messages": [
+          {
+            "id": "3efba174-cafa-4e02-a9b4-9d52c2581f89",
+            "role": "user",
+            "content": "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+            "role": "user",
+            "content": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+            "metadata": {
+              "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+              "daily_provenance_schema": "daily-derived-v1"
+            }
+          },
+          {
+            "id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+            "role": "user",
+            "content": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "ff1231cc-fa77-4eb9-994d-1e1d55e3f5d2",
+            "role": "user",
+            "content": "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "82691761-d877-4cff-9448-300476460140",
+            "role": "assistant",
+            "content": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "metadata": {
+              "source": "lv4",
+              "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+              "recommendation_decision": {
+                "status": "VALIDATION_REJECTED",
+                "source": "lv4",
+                "confidence": null,
+                "risk_codes": [],
+                "confidence_basis": "arbitrator"
+              },
+              "memory_use_authority_v1": {
+                "schema": "memory-use-binding-v1",
+                "user_id": "fd3405a4-6944-4fcc-8647-9ffb33d2abfe",
+                "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+                "response_sha256": "fac9c646aa97216eb9fbbe0d2902fd6422b681dd92b920462dc54e662de34bf0",
+                "grants": [
+                  {
+                    "memory_id": "b516a069-4b65-4595-b056-0dded15506df",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                    "view_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                    "content_version": "04626a5da096284cb5d117ccaa4e8fd3d8e46add64c291e3d2f73d39e4a4c206",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "7a390c22-d475-44c5-afa1-04dc6e929b39",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                    "view_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                    "content_version": "0abc8d2a36111382b699352add541061805d52871c5c44100d2d7f762fe4c3a0",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "1f66d58d-1152-43ed-b711-87996f51ecc8",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                    "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                    "content_version": "d05ff87c8218cfd998a36b9e546abb7ab2a433be272e5e746abbfdc7181cc46a",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "1f66d58d-1152-43ed-b711-87996f51ecc8",
+                    "revision": 1,
+                    "purpose": 3,
+                    "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                    "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                    "content_version": "d05ff87c8218cfd998a36b9e546abb7ab2a433be272e5e746abbfdc7181cc46a",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  }
+                ],
+                "sources": [
+                  {
+                    "message_id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+                    "content_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                    "view_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "ff1231cc-fa77-4eb9-994d-1e1d55e3f5d2",
+                    "content_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                    "view_sha256": "ed5bdd7c0a169ab2dd76a0f701ba6c77ad734b882fb1e221268ef5752c3d91e2",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+                    "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                    "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "3efba174-cafa-4e02-a9b4-9d52c2581f89",
+                    "content_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                    "view_sha256": "46da49b3527fc4ae6e496d7ee130f2eedba1f3837c34be11ffc31b2be43acc20",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "99a9a7f0-3257-498c-9097-b3192dd0dd1b",
+                    "content_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                    "view_sha256": "285f2a751787a79d1901196acc3e6506b327c1f614cd54eb34038f3883dacd66",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "9f230461-c1de-4bab-8aa6-20ed8f42c2be",
+                    "content_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                    "view_sha256": "3b56612f512aac63fb2ce06c73ae8baa3e32c484698a8d576ecc89495f8e5083",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                ],
+                "legacy_history_sha": null,
+                "daily": {
+                  "schema": "daily-derived-v1",
+                  "user_id": "fd3405a4-6944-4fcc-8647-9ffb33d2abfe",
+                  "revision_count": 0,
+                  "records": []
+                }
+              }
+            }
+          }
+        ],
+        "actions": []
+      },
+      "request_id": "7aad59f4-329f-4feb-a0bc-f38fb86cc2e0",
+      "api_attempts": 18,
+      "sql": 450,
+      "comparison_memory_ids": [
+        "b516a069-4b65-4595-b056-0dded15506df",
+        "7a390c22-d475-44c5-afa1-04dc6e929b39",
+        "1f66d58d-1152-43ed-b711-87996f51ecc8"
+      ]
+    },
+    {
+      "http": 200,
+      "response": {
+        "reply": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다. 지금은 답변을 충분히 만들지 못했어. 방금 말한 내용을 기준으로 다시 이어서 볼게.",
+        "state_summary": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다.",
+        "analysis": {
+          "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+          "user_view": {
+            "primary_axis": {
+              "like": "Low",
+              "dislike": "Mid"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Mid",
+              "R": "Low"
+            },
+            "state_summary": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다.",
+            "emotionOwner": "unknown",
+            "analysisPerspective": "neutral_info",
+            "subjectScope": "unknown",
+            "selfRelevance": "unknown"
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.08,
+              "dislike": 0.42
+            },
+            "emotion_axis": {
+              "F": 0.38,
+              "A": 0.08,
+              "D": 0.12,
+              "J": 0.05,
+              "C": 0.24,
+              "G": 0.28,
+              "T": 0.48,
+              "R": 0.12
+            }
+          },
+          "source": "openai",
+          "save_decision": {
+            "memoryType": "sensitive_event",
+            "savePolicy": "ask",
+            "saveTargets": [
+              "daily_piece"
+            ],
+            "importance": 100,
+            "displayCategory": "민감한 사건",
+            "reason": "친구의 답장이 없어 걱정되는 현재 감정 상태가 담겨 있습니다.",
+            "askText": "최근 사건을 저장할까요?",
+            "confidence": 0.93,
+            "intentCategory": "sensitive_negative_event",
+            "eventTense": "present",
+            "userActionRequired": true,
+            "uiType": "sensitive_confirm",
+            "subjectScope": "unknown",
+            "selfRelevance": "unknown",
+            "shouldStore": true
+          },
+          "emotionOwner": "unknown",
+          "analysisPerspective": "neutral_info",
+          "subjectScope": "unknown",
+          "selfRelevance": "unknown"
+        },
+        "source": "openai",
+        "checkpoint_draft": null,
+        "conversation_id": "41920750-13d9-465b-b3da-0ccbead3a983",
+        "user_message_id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+        "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63"
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3
+        },
+        "messages": [
+          {
+            "id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+            "role": "user",
+            "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "98ce77a7-fba1-48f6-921f-5c4b7ff028ac",
+            "role": "user",
+            "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "a0db05a5-f248-4de9-83fb-9dfcaaf9caf8",
+            "role": "user",
+            "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          }
+        ],
+        "actions": []
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 1,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3
+        },
+        "messages": [
+          {
+            "id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+            "role": "user",
+            "content": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+            "metadata": {
+              "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+              "daily_provenance_schema": "daily-derived-v1"
+            }
+          },
+          {
+            "id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+            "role": "user",
+            "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "98ce77a7-fba1-48f6-921f-5c4b7ff028ac",
+            "role": "user",
+            "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "a0db05a5-f248-4de9-83fb-9dfcaaf9caf8",
+            "role": "user",
+            "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "36c75918-1afb-436f-8cd6-a463b04a0ca7",
+            "role": "assistant",
+            "content": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다. 지금은 답변을 충분히 만들지 못했어. 방금 말한 내용을 기준으로 다시 이어서 볼게.",
+            "metadata": {
+              "source": "fallback",
+              "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+              "recommendation_decision": {
+                "status": "NONE",
+                "source": "lv3"
+              },
+              "memory_use_authority_v1": {
+                "schema": "memory-use-binding-v1",
+                "user_id": "a976979f-d230-4e77-b7fd-4cead754c864",
+                "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+                "response_sha256": "b1d470109fe56af483887a4854d6b816671f9f20007614ac4316103d556a1cf9",
+                "grants": [
+                  {
+                    "memory_id": "d6e888b7-cd22-4241-8f56-c56059e4bbc1",
+                    "revision": 1,
+                    "purpose": 2,
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "content_version": "a234220ae5d0962603c297db35a0eab0bab69f843611cfb628680942f90f6e54",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "9da841dc-584d-4e4a-a4f1-0b8e21a9c201",
+                    "revision": 1,
+                    "purpose": 2,
+                    "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "content_version": "1a62de8c27e6e7da720062f4206348ed5ca7fcc9ddc37b83bb49023f3a93a189",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "880ea068-4b1f-4d45-81c6-b05560faa01a",
+                    "revision": 1,
+                    "purpose": 2,
+                    "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "content_version": "33d53dee634bbb7ef6df3c6eae4a79a83304bd5b8fb179135e470d137e106b8f",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "d6e888b7-cd22-4241-8f56-c56059e4bbc1",
+                    "revision": 1,
+                    "purpose": 3,
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "content_version": "a234220ae5d0962603c297db35a0eab0bab69f843611cfb628680942f90f6e54",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  }
+                ],
+                "sources": [
+                  {
+                    "message_id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+                    "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "purpose": 2,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "a0db05a5-f248-4de9-83fb-9dfcaaf9caf8",
+                    "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "purpose": 2,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "98ce77a7-fba1-48f6-921f-5c4b7ff028ac",
+                    "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "purpose": 2,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "purpose": 2,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "05ee46d5-5cc7-49d0-b829-2be77c3ec22b",
+                    "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "6126cb1a-89ea-4002-b42a-c99d9360a658",
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                ],
+                "legacy_history_sha": null,
+                "daily": {
+                  "schema": "daily-derived-v1",
+                  "user_id": "a976979f-d230-4e77-b7fd-4cead754c864",
+                  "revision_count": 0,
+                  "records": []
+                }
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_emotion",
+            "status": "completed",
+            "result": {
+              "outcome": "emotion_recorded",
+              "data": {
+                "emotion_event_id": "1135580a-6f61-4419-af59-8eac092400a2",
+                "recorded": true
+              }
+            }
+          }
+        ]
+      },
+      "request_id": "d12cde83-42a8-4ab6-882c-7fc47b3e1b63",
+      "api_attempts": 8,
+      "sql": 257,
+      "comparison_memory_ids": [
+        "9da841dc-584d-4e4a-a4f1-0b8e21a9c201",
+        "d6e888b7-cd22-4241-8f56-c56059e4bbc1",
+        "880ea068-4b1f-4d45-81c6-b05560faa01a"
+      ]
+    }
+  ],
+  "budget": {
+    "requests": 92,
+    "generations": 39,
+    "input_tokens_counted_or_reserved": 1477698,
+    "cost_upper_usd": 1.4784821700000002,
+    "halt": null
+  },
+  "comparison_freeze_sha256": "6cdea56917488c5582147065b52c12dfffbb9a2c33c36eb3ada8dcc672859351"
+}

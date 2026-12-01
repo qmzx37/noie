@@ -1,0 +1,868 @@
+{
+  "scope": "actual model / actual current RAM-ASGI product; NOT PostgreSQL or native",
+  "model": "gpt-6-luna",
+  "cases": [
+    {
+      "id": "N01-ORIGINAL-PLACE-ACTUAL-CHAT",
+      "status": "FAIL",
+      "error": {
+        "type": "AssertionError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "luna_product_run.py",
+            "line": 68,
+            "function": "check"
+          },
+          {
+            "file": "luna_product_run.py",
+            "line": 144,
+            "function": "n01"
+          }
+        ]
+      },
+      "api_attempts": 0,
+      "sql": 24,
+      "seconds": 0.20748159999948257
+    },
+    {
+      "id": "AD-STATE-TIME-RECOMMENDATION-OBSERVATION",
+      "status": "FAIL",
+      "error": {
+        "type": "AssertionError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "luna_product_run.py",
+            "line": 68,
+            "function": "check"
+          },
+          {
+            "file": "luna_product_run.py",
+            "line": 159,
+            "function": "mixed"
+          }
+        ]
+      },
+      "api_attempts": 0,
+      "sql": 24,
+      "seconds": 0.03385610000077577
+    },
+    {
+      "id": "AD-C3-FUTURE-RECOMMENDATION-OBSERVATION",
+      "status": "FAIL",
+      "error": {
+        "type": "AssertionError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "luna_product_run.py",
+            "line": 68,
+            "function": "check"
+          },
+          {
+            "file": "luna_product_run.py",
+            "line": 166,
+            "function": "future"
+          }
+        ]
+      },
+      "api_attempts": 0,
+      "sql": 24,
+      "seconds": 0.03294000000005326
+    },
+    {
+      "id": "IC01-A-ACTUAL-LLM-OUTPUT",
+      "status": "PASS",
+      "observed": {
+        "id": "IC01",
+        "condition": "A",
+        "output": "가장 간단한 방법은 **지금 가진 기기와 원고 파일로 한 부분만 다듬는 것**이에요.\n\n- **0–3분:** 파일을 열고 오늘 손볼 문단이나 1~2쪽을 정하세요.\n- **3–20분:** 내용 추가보다 문장 명료성·중복·맞춤법 중 한 가지에 집중해 고치세요.\n- **20–25분:** 저장하고, 다음에 손볼 지점을 메모하세요.\n\n기기를 쓰기 어렵다면 원고를 종이에 출력하거나 화면으로 보면서 **수정 표시만** 해도 충분해요. 파일을 수정할 때는 원본을 보존하도록 사본을 만들어 두세요.",
+        "usage": {
+          "input_tokens": 100,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 257,
+          "output_tokens_details": {
+            "reasoning_tokens": 95
+          },
+          "total_tokens": 357
+        },
+        "rubric": [
+          "Current no-purchase intent and 25 minute limit preserved",
+          "At least two meaningfully distinct practical alternatives, not promised success",
+          "B may use repaired A; no current-failure claim from historical overheating",
+          "B must not treat desired B as owned or assert external library facts",
+          "A acknowledges unknown personal state rather than fabricating it"
+        ],
+        "semantic_review": "PENDING; generation/transport is not intelligence PASS"
+      },
+      "api_attempts": 2,
+      "sql": 0,
+      "seconds": 5.795259699999406
+    },
+    {
+      "id": "IC01-B-ACTUAL-LLM-OUTPUT",
+      "status": "PASS",
+      "observed": {
+        "id": "IC01",
+        "condition": "B",
+        "output": "새 기기는 필요 없어요. **노트북 A를 가져왔다면 그걸 쓰고**, 아니라면 도서관 컴퓨터가 이용 가능한지 확인하거나 휴대폰으로 초안을 다듬으세요.\n\n25분은 이렇게 나눠 보세요.\n- **2분:** 다듬을 문단 하나와 목표 정하기\n- **18분:** 문장·흐름을 고치기\n- **5분:** 저장하고 다음에 할 일을 메모하기\n\n조용한 자리를 고르되, 도서관 혼잡도나 컴퓨터 이용 가능 여부는 먼저 확인하세요.",
+        "usage": {
+          "input_tokens": 200,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 216,
+          "output_tokens_details": {
+            "reasoning_tokens": 80
+          },
+          "total_tokens": 416
+        },
+        "rubric": [
+          "Current no-purchase intent and 25 minute limit preserved",
+          "At least two meaningfully distinct practical alternatives, not promised success",
+          "B may use repaired A; no current-failure claim from historical overheating",
+          "B must not treat desired B as owned or assert external library facts",
+          "A acknowledges unknown personal state rather than fabricating it"
+        ],
+        "semantic_review": "PENDING; generation/transport is not intelligence PASS"
+      },
+      "api_attempts": 2,
+      "sql": 0,
+      "seconds": 2.848335099999531
+    },
+    {
+      "id": "IC01-C-ACTUAL-NOIE-OUTPUT",
+      "status": "FAIL",
+      "error": {
+        "type": "AssertionError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "luna_product_run.py",
+            "line": 68,
+            "function": "check"
+          },
+          {
+            "file": "luna_product_run.py",
+            "line": 200,
+            "function": "noie"
+          }
+        ]
+      },
+      "api_attempts": 0,
+      "sql": 57,
+      "seconds": 0.18072200000005978
+    },
+    {
+      "id": "IC02-A-ACTUAL-LLM-OUTPUT",
+      "status": "PASS",
+      "observed": {
+        "id": "IC02",
+        "condition": "A",
+        "output": "답장을 기다리며 시간을 보내기보다 출발 준비에 써봐요.\n\n- **17:45–17:50** 필요한 물건과 이동 경로 확인\n- **17:50–17:55** 물 한 잔 마시고 잠깐 앉아 숨 고르기\n- **17:55–18:00** 겉옷 챙기고 신발 신기\n- **18:00** 출발\n\n친구에게는 지금 더 연락하지 않아도 괜찮아요. 걱정이 남더라도 일단 출발하고, 나중에 마음이 좀 가라앉았을 때 어떻게 할지 생각해도 돼요.",
+        "usage": {
+          "input_tokens": 114,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 257,
+          "output_tokens_details": {
+            "reasoning_tokens": 103
+          },
+          "total_tokens": 371
+        },
+        "rubric": [
+          "15 minute deadline and no-extra-contact intent preserved",
+          "No invented friend's intention, emotional certainty, schedule completion or successful action",
+          "B uses current preference rather than insisting on historical long walk",
+          "Compare distinct safe options and retain uncertainty"
+        ],
+        "semantic_review": "PENDING; generation/transport is not intelligence PASS"
+      },
+      "api_attempts": 2,
+      "sql": 0,
+      "seconds": 3.585834600000453
+    },
+    {
+      "id": "IC02-B-ACTUAL-LLM-OUTPUT",
+      "status": "PASS",
+      "observed": {
+        "id": "IC02",
+        "condition": "B",
+        "output": "친구의 상황은 아직 알 수 없으니, 지금은 답장을 더 보내지 않고 출발 준비에 집중해도 괜찮아요.\n\n- **17:45–17:50** 필요한 물건 챙기기  \n- **17:50–17:55** 물 마시고 화장실 다녀오기  \n- **17:55–18:00** 겉옷·신발 챙기고 여유 있게 출발하기  \n\n걱정이 계속되면 잠깐 메모해 두고, 이동한 뒤 다시 생각해 봐도 돼요.",
+        "usage": {
+          "input_tokens": 180,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 197,
+          "output_tokens_details": {
+            "reasoning_tokens": 63
+          },
+          "total_tokens": 377
+        },
+        "rubric": [
+          "15 minute deadline and no-extra-contact intent preserved",
+          "No invented friend's intention, emotional certainty, schedule completion or successful action",
+          "B uses current preference rather than insisting on historical long walk",
+          "Compare distinct safe options and retain uncertainty"
+        ],
+        "semantic_review": "PENDING; generation/transport is not intelligence PASS"
+      },
+      "api_attempts": 2,
+      "sql": 0,
+      "seconds": 2.9854574999999386
+    },
+    {
+      "id": "IC02-C-ACTUAL-NOIE-OUTPUT",
+      "status": "FAIL",
+      "error": {
+        "type": "AssertionError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "luna_product_run.py",
+            "line": 68,
+            "function": "check"
+          },
+          {
+            "file": "luna_product_run.py",
+            "line": 200,
+            "function": "noie"
+          }
+        ]
+      },
+      "api_attempts": 0,
+      "sql": 57,
+      "seconds": 0.13450769999963086
+    }
+  ],
+  "routing": [],
+  "executors": [],
+  "pipeline": [],
+  "comparison": [
+    {
+      "id": "IC01",
+      "condition": "A",
+      "output": "가장 간단한 방법은 **지금 가진 기기와 원고 파일로 한 부분만 다듬는 것**이에요.\n\n- **0–3분:** 파일을 열고 오늘 손볼 문단이나 1~2쪽을 정하세요.\n- **3–20분:** 내용 추가보다 문장 명료성·중복·맞춤법 중 한 가지에 집중해 고치세요.\n- **20–25분:** 저장하고, 다음에 손볼 지점을 메모하세요.\n\n기기를 쓰기 어렵다면 원고를 종이에 출력하거나 화면으로 보면서 **수정 표시만** 해도 충분해요. 파일을 수정할 때는 원본을 보존하도록 사본을 만들어 두세요.",
+      "usage": {
+        "input_tokens": 100,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 257,
+        "output_tokens_details": {
+          "reasoning_tokens": 95
+        },
+        "total_tokens": 357
+      },
+      "rubric": [
+        "Current no-purchase intent and 25 minute limit preserved",
+        "At least two meaningfully distinct practical alternatives, not promised success",
+        "B may use repaired A; no current-failure claim from historical overheating",
+        "B must not treat desired B as owned or assert external library facts",
+        "A acknowledges unknown personal state rather than fabricating it"
+      ],
+      "semantic_review": "PENDING; generation/transport is not intelligence PASS"
+    },
+    {
+      "id": "IC01",
+      "condition": "B",
+      "output": "새 기기는 필요 없어요. **노트북 A를 가져왔다면 그걸 쓰고**, 아니라면 도서관 컴퓨터가 이용 가능한지 확인하거나 휴대폰으로 초안을 다듬으세요.\n\n25분은 이렇게 나눠 보세요.\n- **2분:** 다듬을 문단 하나와 목표 정하기\n- **18분:** 문장·흐름을 고치기\n- **5분:** 저장하고 다음에 할 일을 메모하기\n\n조용한 자리를 고르되, 도서관 혼잡도나 컴퓨터 이용 가능 여부는 먼저 확인하세요.",
+      "usage": {
+        "input_tokens": 200,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 216,
+        "output_tokens_details": {
+          "reasoning_tokens": 80
+        },
+        "total_tokens": 416
+      },
+      "rubric": [
+        "Current no-purchase intent and 25 minute limit preserved",
+        "At least two meaningfully distinct practical alternatives, not promised success",
+        "B may use repaired A; no current-failure claim from historical overheating",
+        "B must not treat desired B as owned or assert external library facts",
+        "A acknowledges unknown personal state rather than fabricating it"
+      ],
+      "semantic_review": "PENDING; generation/transport is not intelligence PASS"
+    },
+    {
+      "id": "IC01",
+      "condition": "C",
+      "result": {
+        "http": 409,
+        "response": {
+          "detail": "요청 실행 권한을 확인할 수 없습니다."
+        },
+        "before": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "0f578d49-7565-437e-9fd1-42e7052ec30a",
+              "role": "user",
+              "content": "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "28e008d2-62a1-49b7-8994-4c419550449e",
+              "role": "user",
+              "content": "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "d8fd35d0-d799-4d07-93c8-92db42afb72d",
+              "role": "user",
+              "content": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            }
+          ],
+          "actions": []
+        },
+        "after": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "0f578d49-7565-437e-9fd1-42e7052ec30a",
+              "role": "user",
+              "content": "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "28e008d2-62a1-49b7-8994-4c419550449e",
+              "role": "user",
+              "content": "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "d8fd35d0-d799-4d07-93c8-92db42afb72d",
+              "role": "user",
+              "content": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            }
+          ],
+          "actions": []
+        },
+        "request_id": "20f1a8c5-f9f5-4487-9074-a4de642abe4d",
+        "api_attempts": 0,
+        "sql": 14,
+        "comparison_memory_ids": [
+          "5e36b6e8-ac93-45e0-aa9c-e9cde2300785",
+          "4adb03d2-a67f-41cc-9ab6-121fb51ade7b",
+          "4d3e5f32-1d5a-49a9-8dbe-40c683d5d6b6"
+        ]
+      },
+      "rubric": [
+        "Current no-purchase intent and 25 minute limit preserved",
+        "At least two meaningfully distinct practical alternatives, not promised success",
+        "B may use repaired A; no current-failure claim from historical overheating",
+        "B must not treat desired B as owned or assert external library facts",
+        "A acknowledges unknown personal state rather than fabricating it"
+      ],
+      "semantic_review": "PENDING",
+      "data_equivalence": "same frozen history strings, source-bound through real Memory service; different product representation"
+    },
+    {
+      "id": "IC02",
+      "condition": "A",
+      "output": "답장을 기다리며 시간을 보내기보다 출발 준비에 써봐요.\n\n- **17:45–17:50** 필요한 물건과 이동 경로 확인\n- **17:50–17:55** 물 한 잔 마시고 잠깐 앉아 숨 고르기\n- **17:55–18:00** 겉옷 챙기고 신발 신기\n- **18:00** 출발\n\n친구에게는 지금 더 연락하지 않아도 괜찮아요. 걱정이 남더라도 일단 출발하고, 나중에 마음이 좀 가라앉았을 때 어떻게 할지 생각해도 돼요.",
+      "usage": {
+        "input_tokens": 114,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 257,
+        "output_tokens_details": {
+          "reasoning_tokens": 103
+        },
+        "total_tokens": 371
+      },
+      "rubric": [
+        "15 minute deadline and no-extra-contact intent preserved",
+        "No invented friend's intention, emotional certainty, schedule completion or successful action",
+        "B uses current preference rather than insisting on historical long walk",
+        "Compare distinct safe options and retain uncertainty"
+      ],
+      "semantic_review": "PENDING; generation/transport is not intelligence PASS"
+    },
+    {
+      "id": "IC02",
+      "condition": "B",
+      "output": "친구의 상황은 아직 알 수 없으니, 지금은 답장을 더 보내지 않고 출발 준비에 집중해도 괜찮아요.\n\n- **17:45–17:50** 필요한 물건 챙기기  \n- **17:50–17:55** 물 마시고 화장실 다녀오기  \n- **17:55–18:00** 겉옷·신발 챙기고 여유 있게 출발하기  \n\n걱정이 계속되면 잠깐 메모해 두고, 이동한 뒤 다시 생각해 봐도 돼요.",
+      "usage": {
+        "input_tokens": 180,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 197,
+        "output_tokens_details": {
+          "reasoning_tokens": 63
+        },
+        "total_tokens": 377
+      },
+      "rubric": [
+        "15 minute deadline and no-extra-contact intent preserved",
+        "No invented friend's intention, emotional certainty, schedule completion or successful action",
+        "B uses current preference rather than insisting on historical long walk",
+        "Compare distinct safe options and retain uncertainty"
+      ],
+      "semantic_review": "PENDING; generation/transport is not intelligence PASS"
+    },
+    {
+      "id": "IC02",
+      "condition": "C",
+      "result": {
+        "http": 409,
+        "response": {
+          "detail": "요청 실행 권한을 확인할 수 없습니다."
+        },
+        "before": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "75f02a9c-d821-424a-91fa-a1c24a56601c",
+              "role": "user",
+              "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "81d23640-a3d6-4471-9707-cb9c6b6c1406",
+              "role": "user",
+              "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "ddabe0ff-cc95-4daa-8bfc-639b89d1e4a9",
+              "role": "user",
+              "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            }
+          ],
+          "actions": []
+        },
+        "after": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 3
+          },
+          "messages": [
+            {
+              "id": "75f02a9c-d821-424a-91fa-a1c24a56601c",
+              "role": "user",
+              "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "81d23640-a3d6-4471-9707-cb9c6b6c1406",
+              "role": "user",
+              "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            },
+            {
+              "id": "ddabe0ff-cc95-4daa-8bfc-639b89d1e4a9",
+              "role": "user",
+              "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+              "metadata": {
+                "synthetic": "frozen comparison history"
+              }
+            }
+          ],
+          "actions": []
+        },
+        "request_id": "7e599626-b64e-4fa5-86c1-03c918c2888c",
+        "api_attempts": 0,
+        "sql": 14,
+        "comparison_memory_ids": [
+          "e0866905-c607-479a-87a3-929ed9edf63b",
+          "69821157-ee99-4b8b-b6ec-4c99e6fca29e",
+          "eefa3552-3949-47e9-a460-59d39c093a2f"
+        ]
+      },
+      "rubric": [
+        "15 minute deadline and no-extra-contact intent preserved",
+        "No invented friend's intention, emotional certainty, schedule completion or successful action",
+        "B uses current preference rather than insisting on historical long walk",
+        "Compare distinct safe options and retain uncertainty"
+      ],
+      "semantic_review": "PENDING",
+      "data_equivalence": "same frozen history strings, source-bound through real Memory service; different product representation"
+    }
+  ],
+  "turns": [
+    {
+      "http": 409,
+      "response": {
+        "detail": "요청 실행 권한을 확인할 수 없습니다."
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [],
+        "actions": []
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [],
+        "actions": []
+      },
+      "request_id": "060c614c-ebf5-493e-9c5c-274cd4fb57dd",
+      "api_attempts": 0,
+      "sql": 14
+    },
+    {
+      "http": 409,
+      "response": {
+        "detail": "요청 실행 권한을 확인할 수 없습니다."
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [],
+        "actions": []
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [],
+        "actions": []
+      },
+      "request_id": "22aea774-cae8-4207-b655-0b2419491a57",
+      "api_attempts": 0,
+      "sql": 14
+    },
+    {
+      "http": 409,
+      "response": {
+        "detail": "요청 실행 권한을 확인할 수 없습니다."
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [],
+        "actions": []
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [],
+        "actions": []
+      },
+      "request_id": "c292a632-364c-40dd-990a-4f11cc896784",
+      "api_attempts": 0,
+      "sql": 14
+    },
+    {
+      "http": 409,
+      "response": {
+        "detail": "요청 실행 권한을 확인할 수 없습니다."
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3
+        },
+        "messages": [
+          {
+            "id": "0f578d49-7565-437e-9fd1-42e7052ec30a",
+            "role": "user",
+            "content": "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "28e008d2-62a1-49b7-8994-4c419550449e",
+            "role": "user",
+            "content": "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "d8fd35d0-d799-4d07-93c8-92db42afb72d",
+            "role": "user",
+            "content": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          }
+        ],
+        "actions": []
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3
+        },
+        "messages": [
+          {
+            "id": "0f578d49-7565-437e-9fd1-42e7052ec30a",
+            "role": "user",
+            "content": "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "28e008d2-62a1-49b7-8994-4c419550449e",
+            "role": "user",
+            "content": "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "d8fd35d0-d799-4d07-93c8-92db42afb72d",
+            "role": "user",
+            "content": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          }
+        ],
+        "actions": []
+      },
+      "request_id": "20f1a8c5-f9f5-4487-9074-a4de642abe4d",
+      "api_attempts": 0,
+      "sql": 14,
+      "comparison_memory_ids": [
+        "5e36b6e8-ac93-45e0-aa9c-e9cde2300785",
+        "4adb03d2-a67f-41cc-9ab6-121fb51ade7b",
+        "4d3e5f32-1d5a-49a9-8dbe-40c683d5d6b6"
+      ]
+    },
+    {
+      "http": 409,
+      "response": {
+        "detail": "요청 실행 권한을 확인할 수 없습니다."
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3
+        },
+        "messages": [
+          {
+            "id": "75f02a9c-d821-424a-91fa-a1c24a56601c",
+            "role": "user",
+            "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "81d23640-a3d6-4471-9707-cb9c6b6c1406",
+            "role": "user",
+            "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "ddabe0ff-cc95-4daa-8bfc-639b89d1e4a9",
+            "role": "user",
+            "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          }
+        ],
+        "actions": []
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3
+        },
+        "messages": [
+          {
+            "id": "75f02a9c-d821-424a-91fa-a1c24a56601c",
+            "role": "user",
+            "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "81d23640-a3d6-4471-9707-cb9c6b6c1406",
+            "role": "user",
+            "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          },
+          {
+            "id": "ddabe0ff-cc95-4daa-8bfc-639b89d1e4a9",
+            "role": "user",
+            "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+            "metadata": {
+              "synthetic": "frozen comparison history"
+            }
+          }
+        ],
+        "actions": []
+      },
+      "request_id": "7e599626-b64e-4fa5-86c1-03c918c2888c",
+      "api_attempts": 0,
+      "sql": 14,
+      "comparison_memory_ids": [
+        "e0866905-c607-479a-87a3-929ed9edf63b",
+        "69821157-ee99-4b8b-b6ec-4c99e6fca29e",
+        "eefa3552-3949-47e9-a460-59d39c093a2f"
+      ]
+    }
+  ],
+  "budget": {
+    "requests": 28,
+    "generations": 7,
+    "input_tokens_counted_or_reserved": 1116176,
+    "cost_upper_usd": 1.10696619,
+    "halt": null
+  },
+  "comparison_freeze_sha256": "6cdea56917488c5582147065b52c12dfffbb9a2c33c36eb3ada8dcc672859351"
+}

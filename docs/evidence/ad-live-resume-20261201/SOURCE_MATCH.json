@@ -1,0 +1,3236 @@
+{
+  "product": "76afdc5ab1d15e43cdea15cf8b08786b9d787385",
+  "starting_handoff": "38423693a68436d4344faaf47af9122a11030b19",
+  "backend_mobile_diff_from_product": [],
+  "current_backend_mobile_files": [
+    {
+      "path": "backend/.env.example",
+      "sha256": "fddc41807d7479994580ac156d1a5d2c2a1dc9be413ff0ddfc69936997eca146"
+    },
+    {
+      "path": "backend/.gitignore",
+      "sha256": "f4f6f9a66cbbb73d135eedc847b4f14beb6d06043f4b7c234c416b21177d061e"
+    },
+    {
+      "path": "backend/BODY_STATE_V1.md",
+      "sha256": "7b3fa2aedc90cb33cf8d1aadaf26b61a79c910ceb17563ee9e89a9cc2f904e21"
+    },
+    {
+      "path": "backend/COGNITIVE_STATE_V1.md",
+      "sha256": "494b0815f8a9817c94ecf1886fc59815ec69766561ca5c65aa50f7e663df6e04"
+    },
+    {
+      "path": "backend/PLACE_V1.md",
+      "sha256": "1a04cd5f5e7f5268baa847329e4794ed400a39c27c4b1bb861efaeaa1beb11f6"
+    },
+    {
+      "path": "backend/README.md",
+      "sha256": "b326a01764c47a85f2e2d0c661f994451d6d628280602909d8aa72437fd3e555"
+    },
+    {
+      "path": "backend/RECOMMENDATION_V1.md",
+      "sha256": "90d594b73a55db5b7fa42afd7c5fd1464ad6aa5aecb6e566bafbbb96f087b1ed"
+    },
+    {
+      "path": "backend/SCHEDULE_V1.md",
+      "sha256": "2caa2fe8046647074ddb2a8a03c7cc486a7477b92dbbf7b14b707098bd05eaa4"
+    },
+    {
+      "path": "backend/account_lifecycle_service.py",
+      "sha256": "2037d96b8ef8e1d7aba707956eb077856a63798782e9c29c53154997fdb3662a"
+    },
+    {
+      "path": "backend/account_router.py",
+      "sha256": "1d161a8260ce6895197eece62d58094bdfe8dd930bca5d3388a275a6f25a99a8"
+    },
+    {
+      "path": "backend/account_write_guard.py",
+      "sha256": "c645aad0953f4b7fa5e4c27308644aa2d7a04514ccb4682be9aecb08f9692a5a"
+    },
+    {
+      "path": "backend/admin_access_service.py",
+      "sha256": "45d780dee50d77967118d616ccb6ac0c57037f1c8595aa3d6427ebfc845798c1"
+    },
+    {
+      "path": "backend/admin_router.py",
+      "sha256": "0e41e5210cbcb4bf7a2bfd5bd2d6a5858020d60fca48ae1559a135f3a1852b8d"
+    },
+    {
+      "path": "backend/agent/__init__.py",
+      "sha256": "c1d5fe44bbfc6aa5a4ac2e09c6fcf878f8242e2696880ce36f6451bc032b1300"
+    },
+    {
+      "path": "backend/agent/action_ownership.py",
+      "sha256": "a549663bbc4e02a7e3af138a76af0ed508ff2b1f9b86d57d62f2c63dd2091427"
+    },
+    {
+      "path": "backend/agent/action_router.py",
+      "sha256": "c4abbdaa10f93c17f2afc1ac0ed5b36fb1ce8aa690f69a84ed9605a677cad68a"
+    },
+    {
+      "path": "backend/agent/action_schemas.py",
+      "sha256": "b9fbd36cd64f203dd8a320a3e09b611382d17db4d1dab9ae344151c5e23dee2a"
+    },
+    {
+      "path": "backend/agent/action_service.py",
+      "sha256": "fdff05125d112b680c06bdaae607730a0d714d15520568a5c46a31d519bbac85"
+    },
+    {
+      "path": "backend/agent/activity_comparison.py",
+      "sha256": "cdf951529db4f079da89e2fd836c6f30aeb06dc1b78b3ca2bb0f292a16ff8fc8"
+    },
+    {
+      "path": "backend/agent/activity_recorder.py",
+      "sha256": "e173a6b872ce0add04f1fe28f3f9ac147f1793d7ec7978a25cffef019a765900"
+    },
+    {
+      "path": "backend/agent/activity_router.py",
+      "sha256": "f6dce8983a4601c80413ddd0c1eedf6b25145a843f9004767d3c0b8f9e2aacb5"
+    },
+    {
+      "path": "backend/agent/activity_schemas.py",
+      "sha256": "e7ecbe63af9ed2507f954466045f7c382ccb9721783a01c5e28ed5df6e5498ed"
+    },
+    {
+      "path": "backend/agent/activity_service.py",
+      "sha256": "3cc9beef4369220e4085b24e30ff36ac68c7fd80e8b5de8c0f58f5dfce08db49"
+    },
+    {
+      "path": "backend/agent/behavior_proposal.py",
+      "sha256": "92853af62a626e35fa3818e66dd6c5037d8e719c1bd80ddf835e371a24568c73"
+    },
+    {
+      "path": "backend/agent/behavior_router.py",
+      "sha256": "3ce01a892fa4a2061e54dfeecafa8fb8acd5180e4b79a2e25d807094821425b5"
+    },
+    {
+      "path": "backend/agent/behavior_schemas.py",
+      "sha256": "c7ba7d91d3697b7f72a3a53adb814c4da01529d793650760a6f06ac55d434dc8"
+    },
+    {
+      "path": "backend/agent/behavior_service.py",
+      "sha256": "6910f4998dd975ce7fd738ccc3e75a31fb3c33d59b311e52c05061fa9bafa644"
+    },
+    {
+      "path": "backend/agent/behavior_specialist.py",
+      "sha256": "7e3dff87adc853015f024f0a57d41b9823ea2d22fbcc7030be84df1fca6d9be7"
+    },
+    {
+      "path": "backend/agent/body_state_event_router.py",
+      "sha256": "7e47fad4c45b72a53bb70ec5c101cd9d8c625eb900fad583a5be1e5636c7b3b5"
+    },
+    {
+      "path": "backend/agent/body_state_event_service.py",
+      "sha256": "8b075dcb75a7dac416f7ca7333e23121840ff05851041f20dc177047569834b1"
+    },
+    {
+      "path": "backend/agent/body_state_schemas.py",
+      "sha256": "cbda84d342902fa6ee9a0c1e887a5d35d160525fbac2e4c6303252c115520e2b"
+    },
+    {
+      "path": "backend/agent/chat_recommendation_binding.py",
+      "sha256": "0b9bbc28c908351bc960ee8b218332ae1d9d7d81faad4084716ef4fd7e31c19e"
+    },
+    {
+      "path": "backend/agent/chat_schedule_binding.py",
+      "sha256": "de19c28ae8e1b6edcecfc75d2fa7f57fc2027826d6c0a7d7cff1435c3376825a"
+    },
+    {
+      "path": "backend/agent/cognitive_state_event_router.py",
+      "sha256": "48dfbd25a4294e1cabc47d4b18108605ee375aebf0e5c81d0316d1953a4af0a5"
+    },
+    {
+      "path": "backend/agent/cognitive_state_event_service.py",
+      "sha256": "b49afd25655a79e0086c70ab51b0ec91a165281a0be48761d402e3c9c7618cab"
+    },
+    {
+      "path": "backend/agent/cognitive_state_schemas.py",
+      "sha256": "e38470e48d66051c1c465b9cd2a93fe7ae8d9c18c6623f500887e08ac2b9cc06"
+    },
+    {
+      "path": "backend/agent/create_object_identity_executor.py",
+      "sha256": "494e8cf3256a0579476b5ec6fa8f91aabb59b34198bcef0b7072eceb2e43eb70"
+    },
+    {
+      "path": "backend/agent/create_schedule_executor.py",
+      "sha256": "40ece6d66ba3a21f1d6c24a70e97e8309d92151fd2d3222ada6336b774f2729d"
+    },
+    {
+      "path": "backend/agent/current_utterance_judgment.py",
+      "sha256": "cde89e48935305a2a9f764a1189c5fb98ea0850566a9081804067876007cce37"
+    },
+    {
+      "path": "backend/agent/daily_derived_binding.py",
+      "sha256": "eedb022fb5dfd9bdd210f23d8b8999fbdf490dca7e3314f37be4387243589dcd"
+    },
+    {
+      "path": "backend/agent/daily_life_event_router.py",
+      "sha256": "f2f32e12af1b9e6cf27583ef03c9fa47ad0c315ffb7d61160d320093d24fcb29"
+    },
+    {
+      "path": "backend/agent/daily_life_event_schemas.py",
+      "sha256": "0583d77abefe9c3c5de4704ba6e5f6998b357fed457afcd41faaafdc3813278a"
+    },
+    {
+      "path": "backend/agent/daily_life_event_service.py",
+      "sha256": "10ecaa5c59dd22c016a453464a8e02d610e7a2b357212ec8989495a60eeb95f7"
+    },
+    {
+      "path": "backend/agent/daily_life_schemas.py",
+      "sha256": "9a06626d2e4c3df0bc0712b159e49bedd2840340cb84bed65a1b6176c9b156e1"
+    },
+    {
+      "path": "backend/agent/daily_revision_executor.py",
+      "sha256": "a66327f1436880d3cda64ac0a698abcd16320fd0b853529e74c382434fde0db4"
+    },
+    {
+      "path": "backend/agent/daily_revision_input.py",
+      "sha256": "567f965548ed38e4fe588da5a68c1209a2e55fda48f287a8d2d42cbc7cb3d03d"
+    },
+    {
+      "path": "backend/agent/daily_revision_schemas.py",
+      "sha256": "b73163c4193c121f595bcd06ccb5ed44f62c03a90ee3da57a10dcde453e3a4c8"
+    },
+    {
+      "path": "backend/agent/daily_revision_service.py",
+      "sha256": "46ef3a3b09190b1d9e13402641211805782d8497a229001621f03530d5116a48"
+    },
+    {
+      "path": "backend/agent/daily_write_admission.py",
+      "sha256": "5b527e4e048bb906045cbb54bd43ff9e6b482ac6489744a9000c77080c7f9e48"
+    },
+    {
+      "path": "backend/agent/declared_record_binding.py",
+      "sha256": "11015e1b094d8e14db1816be5c2436dd81613382511a3c4ea9aaf775abbaa26d"
+    },
+    {
+      "path": "backend/agent/dream_goal_event_router.py",
+      "sha256": "6ca82162fdfde076f8a4555604b6e76718db2bb105517910581f32cd737ac887"
+    },
+    {
+      "path": "backend/agent/dream_goal_event_schemas.py",
+      "sha256": "6aa16d5dc9d63fd2ff804e98d083c6a8257cb8198982d2e593372c351084978c"
+    },
+    {
+      "path": "backend/agent/dream_goal_event_service.py",
+      "sha256": "565b20410711e5df32927fbc4aa41f438c28d825737ba635e1c386178afea0a2"
+    },
+    {
+      "path": "backend/agent/dream_goal_schemas.py",
+      "sha256": "dd17bdd95a8cb046a224fdfc754af2330758e7c0c31cb66a18551ba457a492e2"
+    },
+    {
+      "path": "backend/agent/emotion_event_router.py",
+      "sha256": "c45d89ecddbb54bb7cd43b6a0c5cbc5352309b8feeb1daa8cad7694a1468671e"
+    },
+    {
+      "path": "backend/agent/emotion_event_schemas.py",
+      "sha256": "beda8ea67c7aa3caac8e613a5dda1d192d1933c63c86747d7d5e70d88ad8b010"
+    },
+    {
+      "path": "backend/agent/emotion_event_service.py",
+      "sha256": "8bcb275d2908b3bc90f26782f7337523175b10499791a13a1aeeeb7afebb5087"
+    },
+    {
+      "path": "backend/agent/emotion_schemas.py",
+      "sha256": "77018ca3715fc8e58b3a70aa35d981f7ca4a5dcec3c14a6a2c3c82133df8b5de"
+    },
+    {
+      "path": "backend/agent/executor_registry.py",
+      "sha256": "1364437e34472d64df163027e7743ad9a4d262f924d2aa318f05d8d15c1bbbdc"
+    },
+    {
+      "path": "backend/agent/executor_service.py",
+      "sha256": "35fb4278ca47b43cbf53989176667ce81624f03e6d6ca43a9d0c3c3baee1294c"
+    },
+    {
+      "path": "backend/agent/future_work_suggest.py",
+      "sha256": "34a870fcf3a535ac1cc986f8d9aa208a75d2dd4c21dc11fcc82fa68403f930a0"
+    },
+    {
+      "path": "backend/agent/goal_daily_evidence.py",
+      "sha256": "880acc87d89cbbebb3b2147cc830f5b4cdf9d3078125e179cfe4ecc54818f40f"
+    },
+    {
+      "path": "backend/agent/goal_daily_evidence_schemas.py",
+      "sha256": "c367c68174f3dc1c6c2367b21872fbfb789069d2d556238e9c2b667d5659e260"
+    },
+    {
+      "path": "backend/agent/goal_daily_link_executor.py",
+      "sha256": "d9ceea6d3e0b7c53ba68497def2ec81f0e405fe1374a8423ff93105956353320"
+    },
+    {
+      "path": "backend/agent/goal_daily_link_schemas.py",
+      "sha256": "fdbebb4cf7fd75e16c4f5fdea8de57d5572e2c44f2a3e9a7076d5e628ae46647"
+    },
+    {
+      "path": "backend/agent/goal_daily_link_service.py",
+      "sha256": "2a0e907f3e10d40686ce0016062bda4b113fe1e12df13045ad4f9d3f42c1dba1"
+    },
+    {
+      "path": "backend/agent/goal_progress_card_router.py",
+      "sha256": "a8b8da49eaba70633a4e42ba0dbf70f696e0a2a9bd17dea8be87af846c67fa20"
+    },
+    {
+      "path": "backend/agent/goal_progress_card_schemas.py",
+      "sha256": "fa63262e8bbaa9f45c4725bc5121de5fa88e261342c02d0982fe8aa8383ce88b"
+    },
+    {
+      "path": "backend/agent/goal_progress_card_service.py",
+      "sha256": "f2df3f7cf3560a2931c06aa497bbba2b6a22dc937b0804e918bcbc0420ca198c"
+    },
+    {
+      "path": "backend/agent/goal_progress_executor.py",
+      "sha256": "f887066ae293e6d078926bee3fc99c15b8f23c48c24505f0e4d1ac28045e73d3"
+    },
+    {
+      "path": "backend/agent/goal_progress_schemas.py",
+      "sha256": "ba391d3c4f2178aba2c88735c9de2e63695d82f61594e5d3f85cbffff1d7497e"
+    },
+    {
+      "path": "backend/agent/goal_progress_service.py",
+      "sha256": "36cab45803d10fd37a9043a8181e146a6509d6b7b1f11ba86a75a886ac0cd790"
+    },
+    {
+      "path": "backend/agent/joint_judgment.py",
+      "sha256": "55f157e8efb2276736288a118e7eaecfe13e5127ff1e25936ba6f0b56ac865bf"
+    },
+    {
+      "path": "backend/agent/lv4/__init__.py",
+      "sha256": "9b1f9b649ab5687d6fd0f1a87194052064a8456f3cac5525383169cd360a6e39"
+    },
+    {
+      "path": "backend/agent/lv4/arbitration.py",
+      "sha256": "78d33963e7aeddb859275166269f4ea78fedd1aaefa45d1c6458f61e5457cefb"
+    },
+    {
+      "path": "backend/agent/lv4/arbitrator_context.py",
+      "sha256": "2dd726dc26ebe0dc827bc0099d3ab15f0a81fcaf5e068eba77b374a84f564638"
+    },
+    {
+      "path": "backend/agent/lv4/arbitrator_specialist.py",
+      "sha256": "f9d1e2ed5fb313dee37e6495c1467611788b5c9a252f1e41715aca2140c07f12"
+    },
+    {
+      "path": "backend/agent/lv4/behavior_adapter.py",
+      "sha256": "94774cc7bddd699ff18e566b3672289bd94f31a961da07c43a443bb122a0340d"
+    },
+    {
+      "path": "backend/agent/lv4/collaboration_context.py",
+      "sha256": "6e249a1e4b5d47bd6c12154f3240a15788036edda6937bf5dc49f34ba0ea4831"
+    },
+    {
+      "path": "backend/agent/lv4/collaboration_pipeline.py",
+      "sha256": "dcc6cc7c3a04d4142934a4d4e227b01765e5bb7222e8072c6fc663497ef3ea81"
+    },
+    {
+      "path": "backend/agent/lv4/context_bridge.py",
+      "sha256": "b54441021a1e598c9adc2c23d2088395f3b1fda54aa12c36f1ba11b38954d5dc"
+    },
+    {
+      "path": "backend/agent/lv4/critic_arguments.py",
+      "sha256": "165dec3f34c3b051951f89ed1e2300e8d82713d9fe6b4f3b220a2b7d1c6c576e"
+    },
+    {
+      "path": "backend/agent/lv4/critic_claims.py",
+      "sha256": "cc9861e11f04706f8d518b5dca4ccf56e4cebf4aab04862424ded7bc5bc0626e"
+    },
+    {
+      "path": "backend/agent/lv4/critic_context.py",
+      "sha256": "0c654d58318d1d14d49f310a296c8568b419ad088c0a1293f2b7deb08564f89a"
+    },
+    {
+      "path": "backend/agent/lv4/critic_specialist.py",
+      "sha256": "36a0563a0088f2d3ddb97713171351c0925eb8e88ed6e6ed919fe96e54ed69e9"
+    },
+    {
+      "path": "backend/agent/lv4/failure_diagnostics.py",
+      "sha256": "5b9cc4a0d6691465c26715896054eaad2fe080c80399ebc2be93e090f9dff3f7"
+    },
+    {
+      "path": "backend/agent/lv4/goal_context.py",
+      "sha256": "2436833ee0aa09c75a78f5fce2498a7a7d45c78ce371806ff9d63ca5f8446b51"
+    },
+    {
+      "path": "backend/agent/lv4/object_context.py",
+      "sha256": "1362fa00c97170738271b5d5f2af6e3a3a6e39b95a0798cdf1cc019195e94652"
+    },
+    {
+      "path": "backend/agent/lv4/object_question.py",
+      "sha256": "766a003af29d3906492eb68dbaa18170bee5f390928ed4b2b77d703b25e4f860"
+    },
+    {
+      "path": "backend/agent/lv4/place_context.py",
+      "sha256": "7205d7b9e7df5bb18ee2e1506ba27fc302b7fc6033b1bf55b57de3ca421726ff"
+    },
+    {
+      "path": "backend/agent/lv4/place_question.py",
+      "sha256": "b60b5bec704898db51df5746d4995d9c64430fa680f9ff714c74e6aec155f7f0"
+    },
+    {
+      "path": "backend/agent/lv4/profile_reconsideration.py",
+      "sha256": "ea2107013a0defe9a291eede69f58868d21c9a6ecba932c0582adc814a5968f6"
+    },
+    {
+      "path": "backend/agent/lv4/read_providers.py",
+      "sha256": "fa83234b17cb97ff03da0bd07495ad14ffc3889da1c95daf457334ceba007b12"
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_adapter.py",
+      "sha256": "025172f82a2cbd2776090264535531c4bf4a1e7f51f9f5f20d42b686ccd8f464"
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_context.py",
+      "sha256": "84fa6bde7789a68c31e53b15f2fa6c7cf46c9f309c2e54777cc9a64911357360"
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_specialist.py",
+      "sha256": "f626eb45a45ba610f6fb490aa74643983e004b343c687710bcc7e0b6d7f05e45"
+    },
+    {
+      "path": "backend/agent/lv4/reconsideration.py",
+      "sha256": "01329d53c6a508fef0f7fcbdeca2406dd817fec5d42ef3872a7cc97d6d9ce07f"
+    },
+    {
+      "path": "backend/agent/lv4/registry.py",
+      "sha256": "69c29062f51c111738e4f97f843710b220439bf41fd12953f8056b5a71f6d122"
+    },
+    {
+      "path": "backend/agent/lv4/relationship_advice.py",
+      "sha256": "5b51ff705a3017b9d4133908d523c924ac0a9b8bd5bc09feabd6383877c63030"
+    },
+    {
+      "path": "backend/agent/lv4/relationship_source.py",
+      "sha256": "185818e6d06d42e28ce29da2af5cc00069a128dddae1a3888665dafa5ce28b6b"
+    },
+    {
+      "path": "backend/agent/lv4/schedule_ordering.py",
+      "sha256": "4ded7767c278b37ea24dc0d0ff859ff09c632aab95a5211c7e06d776ae66c258"
+    },
+    {
+      "path": "backend/agent/lv4/schedule_source.py",
+      "sha256": "1e26255b6b38da508659d721f5f4ea59f7dc4d480595ee6d37a588179055c7d1"
+    },
+    {
+      "path": "backend/agent/lv4/schemas.py",
+      "sha256": "c8b2d9929ade04823f183d15b6b0ed4d94a752f1a5ac611b502a82deea6b32e4"
+    },
+    {
+      "path": "backend/agent/lv4/specialist.py",
+      "sha256": "05d3bf20a19c42ce9d75671ab8e1d85c9250abf37382c5ddd29c2e427bb397a6"
+    },
+    {
+      "path": "backend/agent/lv4/state_context.py",
+      "sha256": "a388c5d7912bb9b7af2abbddbc6eb87ae14881ac80c033616ec34b2bd719e6da"
+    },
+    {
+      "path": "backend/agent/lv4/state_specialist.py",
+      "sha256": "bd04ce5d422fed3f6ed5b44483276e79d8ce57a3ef688f99efca7363e922efcc"
+    },
+    {
+      "path": "backend/agent/object_action_admission.py",
+      "sha256": "758b3eea5a2ac4dbf8a82fb795d3bde446e757dc666c4c0436ec04f8f7899db5"
+    },
+    {
+      "path": "backend/agent/object_dialogue.py",
+      "sha256": "9187d59197d452bd061eb1fea903a4bc762f13a5dc9b4a1704a5078c0f4d3caa"
+    },
+    {
+      "path": "backend/agent/object_identity_schemas.py",
+      "sha256": "44d919f2af60c871d93ef8bfe14dff94425f608cd72e0a016df227a409fb3e0e"
+    },
+    {
+      "path": "backend/agent/object_identity_service.py",
+      "sha256": "e17c83ef47fc952b93a2c1fab4e3503772abccee3cdfdf4412122da99b81678d"
+    },
+    {
+      "path": "backend/agent/object_mention_schemas.py",
+      "sha256": "5f10b0344889603cd8305c796e587c72efdbca0ff7077ea09340a5d09ad70353"
+    },
+    {
+      "path": "backend/agent/object_mention_service.py",
+      "sha256": "81f11f3423075221bf3717479e45d387f0b8fa19a127532f8fb212a1b4117c82"
+    },
+    {
+      "path": "backend/agent/object_question_binding.py",
+      "sha256": "6fae2d60ea00801a5cc50df6276215b5ccbe49280b558b5fde18f81aff0875b7"
+    },
+    {
+      "path": "backend/agent/object_reference_schemas.py",
+      "sha256": "86a44cc250c4837a2ff2fc8f6175babed6604976980108e39f209f5915633c5c"
+    },
+    {
+      "path": "backend/agent/object_reference_service.py",
+      "sha256": "27fb73a759cff6603e3fcdce0140336f3e65119b08433a1aef7e984ba83f4751"
+    },
+    {
+      "path": "backend/agent/orchestrator.py",
+      "sha256": "b21b077597b05f59086db1aab2b68146f7cb805b38b856edff8a21f85d758d4d"
+    },
+    {
+      "path": "backend/agent/place_dialogue.py",
+      "sha256": "2a3dd5871f987af1556d743d47f63c84864df41c1aebbfcc72b525c5efa8593f"
+    },
+    {
+      "path": "backend/agent/place_event_router.py",
+      "sha256": "b31e9aa09d281fc0c41149e60c6eb4fe471ab021d03affcdaa856c65780232fa"
+    },
+    {
+      "path": "backend/agent/place_event_service.py",
+      "sha256": "e88fe37bbccd0c66297c5334d0af3211576839dcfe9cbc2717bb92888e97a7cb"
+    },
+    {
+      "path": "backend/agent/place_experience_service.py",
+      "sha256": "d3f08ec0fce7bf4588727db6a5bcec6df2fb3d6e463d5991fcbf291198687a6d"
+    },
+    {
+      "path": "backend/agent/place_identity_read.py",
+      "sha256": "000043fa3eb787f4e9519efa13f71e616aae07a5d3f4e75f8ab0e5721748e771"
+    },
+    {
+      "path": "backend/agent/place_memory_executor.py",
+      "sha256": "d138af6f65f5ace86512860f6683b962bcf95d17d3bb2b684e95be913769c049"
+    },
+    {
+      "path": "backend/agent/place_memory_schemas.py",
+      "sha256": "72a2b57bdce418a6358c61b7e86993ae6b6e7e1c1a8cef5737bbaa518c77ad17"
+    },
+    {
+      "path": "backend/agent/place_memory_service.py",
+      "sha256": "4d19b31fc06e467ae9ad8772d9a6ee228dafb52a513d03dde4990e39dc0b7486"
+    },
+    {
+      "path": "backend/agent/place_question_binding.py",
+      "sha256": "180a765256312e119dd084e70abc5b983a04e089cf0b41a8481905ec90e65745"
+    },
+    {
+      "path": "backend/agent/place_read_scope.py",
+      "sha256": "1732883c7b3c02515f3bb48d3035337525fe4bd58347cf9f4f266b3d5af5fbba"
+    },
+    {
+      "path": "backend/agent/place_report.py",
+      "sha256": "f57be3bbc1df9d5e0804228d7e96601aa6a6ca739eb6ccbbab6a4c32b5a761fd"
+    },
+    {
+      "path": "backend/agent/place_review.py",
+      "sha256": "8f80bd304d6f4080ce5e2e3bde80b72ad26c1e8da763f72aeb2e3a8de7e9889d"
+    },
+    {
+      "path": "backend/agent/place_schemas.py",
+      "sha256": "27da593ecac43b04d922342619a5ae3643892b198b6304da3a2018f40b6938db"
+    },
+    {
+      "path": "backend/agent/place_suggestion.py",
+      "sha256": "4446ec758166c210cd2d2a16348df04c41c556718e0b4d5b563bd394a66b990e"
+    },
+    {
+      "path": "backend/agent/prompts.py",
+      "sha256": "1afca65f9dce63f83692277164a5248d1c5c9d77960a5b1e317d004e9ad5b103"
+    },
+    {
+      "path": "backend/agent/recommendation_context.py",
+      "sha256": "c76ba76be7b7a9d8558cc786892c786b71b5b576dc9a066cb1fc4870040af8f2"
+    },
+    {
+      "path": "backend/agent/recommendation_intent.py",
+      "sha256": "80aece288475b26b77bcd9532e5a8538cd8f8418cef82b238a605f4438ff202d"
+    },
+    {
+      "path": "backend/agent/recommendation_router.py",
+      "sha256": "2a72e23cdc43ea44fee0b2f0f46ddce97736f6c16e8c613c19595fc24b443e68"
+    },
+    {
+      "path": "backend/agent/recommendation_schemas.py",
+      "sha256": "21aea2f01d0dc66ad7a6e213e5c4ce3a9587445c34f9d3e72e0d87ce02308d55"
+    },
+    {
+      "path": "backend/agent/recommendation_service.py",
+      "sha256": "5032a0ef105e857fb2e9d98c1cec51956a9a3cc0adb450ba95a9f1a1042d2317"
+    },
+    {
+      "path": "backend/agent/record_body_state_executor.py",
+      "sha256": "867a5485c6069bb07df3b201d293d28add900b7378485e63bebb182a313a2aae"
+    },
+    {
+      "path": "backend/agent/record_cognitive_state_executor.py",
+      "sha256": "cca86e22db44149200ae1f25bf9bc8fb4b2f1bafd49cba1770acd066a1ea8084"
+    },
+    {
+      "path": "backend/agent/record_daily_trace_executor.py",
+      "sha256": "7dbd74ed4c47f25aafa83dc781b14c1d6294cf3987448258d095768373fb5b98"
+    },
+    {
+      "path": "backend/agent/record_dream_goal_executor.py",
+      "sha256": "faebe96749ead6f1496268179c62dec5547d9eb34ac506a6e5e1c04bcca686f4"
+    },
+    {
+      "path": "backend/agent/record_emotion_executor.py",
+      "sha256": "67160069b971de88a45e8b92c56497fe4c8c9060771cca62815faa42d598d981"
+    },
+    {
+      "path": "backend/agent/record_place_event_executor.py",
+      "sha256": "6f318185e9c5165211e9617b1fd00020e315518f95fe260365ac13c5ef5feda1"
+    },
+    {
+      "path": "backend/agent/record_relationship_event_executor.py",
+      "sha256": "5495ace8c3853ffdb5211c952cc6c36e0aba911ea1a62d7c53b8bc5e34e120c1"
+    },
+    {
+      "path": "backend/agent/relationship_action_binding.py",
+      "sha256": "e526bb884c0acc0f03aa249ea533e66583cd3808cd19d59ab5e29bb76aef2d76"
+    },
+    {
+      "path": "backend/agent/relationship_event_router.py",
+      "sha256": "e1eedd94bde2a46325c148529313617a5055008e4e99f89704b0a75127a3fadb"
+    },
+    {
+      "path": "backend/agent/relationship_event_service.py",
+      "sha256": "80613c65faf90266289ad5516ef1e1b0a4999b4cee1c6ef4384eaf256dca4881"
+    },
+    {
+      "path": "backend/agent/relationship_meaning.py",
+      "sha256": "150cbc096115802e7fef769fcac92ff4ae410e367f1c50ebe0daf62668d7735d"
+    },
+    {
+      "path": "backend/agent/relationship_schemas.py",
+      "sha256": "5ddf2d42234065e1a95671d0ed57af38f8d679546af7e62d6f407db686365afd"
+    },
+    {
+      "path": "backend/agent/relationship_temporal.py",
+      "sha256": "ee8742561585ce7efbaf29ced0d968bca0d4d8dedfbec9445734aaeb442f7b45"
+    },
+    {
+      "path": "backend/agent/router.py",
+      "sha256": "f29e4a1bcc6ae6884b66a0e0e493d3bdae48151d2979a5890850dc543e4b5b6b"
+    },
+    {
+      "path": "backend/agent/save_object_mention_executor.py",
+      "sha256": "d48a99c8fd91f695e71ba7158d401eb5852aee5a7da9d4eff2521732f4c9a510"
+    },
+    {
+      "path": "backend/agent/schedule_chat_guard.py",
+      "sha256": "402a372c6f7e433f960d5eabf6135b8766a8df6ff7e0e0d03e988b3515b9a754"
+    },
+    {
+      "path": "backend/agent/schedule_chat_schemas.py",
+      "sha256": "f876760fc782c2bda4e7c4c0441f4830a0b3253843afb0168ad1d329d1128332"
+    },
+    {
+      "path": "backend/agent/schedule_chat_service.py",
+      "sha256": "bfeab10ad4fdfc24802bdebbbf7021430514f220090807a94a7892c4bf82ed70"
+    },
+    {
+      "path": "backend/agent/schedule_contract.py",
+      "sha256": "d6a286e0c0d9085179d0ec2180fda2bb742f5adee1a14d4355c16cfde3e532b2"
+    },
+    {
+      "path": "backend/agent/schedule_evidence_reader.py",
+      "sha256": "bafa206c0af9f8cafd61ef4198a4b3f48301e713880011772341643b86e368c6"
+    },
+    {
+      "path": "backend/agent/schedule_evidence_router.py",
+      "sha256": "ff50606db34fbbc0ab75d4c2994ce76a48c3d5fa9353e4dfdae33e1853acafcc"
+    },
+    {
+      "path": "backend/agent/schedule_evidence_schemas.py",
+      "sha256": "8dba25104b1a6cc7a9a32ea2585972202b5ebec9e9a151c5f4f97a1406de741c"
+    },
+    {
+      "path": "backend/agent/schedule_evidence_snapshot.py",
+      "sha256": "23a0e45f706600710ab7a37b18c8ff67611d4fd45af03cdee981a7f19dea13b0"
+    },
+    {
+      "path": "backend/agent/schedule_evidence_source.py",
+      "sha256": "f1e8e3a2041b52f32414e34cc4d1c81f03848267f1617b64c940dad8fa043bd1"
+    },
+    {
+      "path": "backend/agent/schedule_executor.py",
+      "sha256": "a5030ae5e692370933d507d558b79650c450342c64bd26fb8ec10e97c9a2f636"
+    },
+    {
+      "path": "backend/agent/schedule_interpretation.py",
+      "sha256": "937497c952d4109ef9fd1087f6015125fb54afdd1bc14072019041a6623013a2"
+    },
+    {
+      "path": "backend/agent/schedule_personalization.py",
+      "sha256": "d71c1d0a2139c4e633fd9135ba099ba636b1dba82229f7758281af9165ab66d3"
+    },
+    {
+      "path": "backend/agent/schedule_preview_router.py",
+      "sha256": "bcf62b4acd6e60a6c55c4fa1c058aa460550b82e3cd1847387d2dc6a2eeefc38"
+    },
+    {
+      "path": "backend/agent/schedule_preview_schemas.py",
+      "sha256": "326779de3e221c8ed86d82cf00104972c6ef74162a8e05ee21c4f94993ad7ade"
+    },
+    {
+      "path": "backend/agent/schedule_preview_service.py",
+      "sha256": "fca4b2a39773d8d6bfc6aefe17b66deb128788e0bc69577e8ec29c9db4792795"
+    },
+    {
+      "path": "backend/agent/schedule_recurrence.py",
+      "sha256": "bb6354089ec0ad208d6f5c004d276236f876c56fd9aa1b14168160346d9dcb2a"
+    },
+    {
+      "path": "backend/agent/schedule_recurrence_schemas.py",
+      "sha256": "6000face66d8b5c4595f1322c7b872efba6d5d4965f9964e81c179c997f443aa"
+    },
+    {
+      "path": "backend/agent/schedule_router.py",
+      "sha256": "c3cf053a5a86a98dc25bf80da43f26a111136f29b4fa310d63a1987ed6f7e462"
+    },
+    {
+      "path": "backend/agent/schedule_schemas.py",
+      "sha256": "896a661b6c3e566fa73811d635332aaa1e5544a6f889b9ec0473af8bb96b6e47"
+    },
+    {
+      "path": "backend/agent/schedule_semantic_schemas.py",
+      "sha256": "6b3d163e6edb5bcaa447b6e05d8de1641afc5d7db859a37c2816636d0899804c"
+    },
+    {
+      "path": "backend/agent/schedule_semantics.py",
+      "sha256": "f0c2412288b0e1526a7d9ebcc5909100556768cad39bf4ef5e579a8fa801c344"
+    },
+    {
+      "path": "backend/agent/schedule_series_executor.py",
+      "sha256": "f34154585ff4283abe98846f4314aaedf0abfc83dd091e6ee7bea80c33cd6205"
+    },
+    {
+      "path": "backend/agent/schedule_series_router.py",
+      "sha256": "02f98c25923626ff2706b2aae2e4a2d8daa6b8104b5bac30bca53388be8d546a"
+    },
+    {
+      "path": "backend/agent/schedule_service.py",
+      "sha256": "b63726da89656cc171064250d612f79ced24e99bb8c6fc9660a59bc1d5694756"
+    },
+    {
+      "path": "backend/agent/schedule_temporal.py",
+      "sha256": "7686e8da75aabadd656d02f699677b01e486674d330bf4b185d1dd802635d8bc"
+    },
+    {
+      "path": "backend/agent/schemas.py",
+      "sha256": "3ca61f991c71725ef2ea7148599910b6d131c961d870a32b5b18512591a241d5"
+    },
+    {
+      "path": "backend/agent/semantic_grounding.py",
+      "sha256": "36f60718d16c88f155c8f8aec6e6c7a1ae03f5ecb9499c85f035a5b387eb58ea"
+    },
+    {
+      "path": "backend/agent/state_record_binding.py",
+      "sha256": "daad45edae865531d12c7c9b05fcfa1826be52899c92b6e443f8427b511e0b2c"
+    },
+    {
+      "path": "backend/agent/suggest_recommendation_executor.py",
+      "sha256": "38968f51d1693da54df140f5c8bc308531956869daaed95d10ee00dc64cb62ce"
+    },
+    {
+      "path": "backend/agent/task_plan.py",
+      "sha256": "1dbd523537625caf5127ec54de56c8bc21002527d1ce462c00acf686f9951212"
+    },
+    {
+      "path": "backend/agent/task_response.py",
+      "sha256": "0a7314d882378e3e0a76ee88dcdf90a77de5f274890e87897f7c3a763f130d72"
+    },
+    {
+      "path": "backend/agent/task_response_binding.py",
+      "sha256": "7a450b28f7c8c8cc81da69f0a84a646955ee4ec25e8ebcf363d800f31230e7f7"
+    },
+    {
+      "path": "backend/agent/thing_app_router.py",
+      "sha256": "f9ae84d4116d115071a9da8085ba14632f9b63c3d72facb4224c594af0064be3"
+    },
+    {
+      "path": "backend/agent/thing_app_schemas.py",
+      "sha256": "f2f0fe7c885cf6ef6bcad6c39d0b1f7eeb716d1cfb6d559aa0991f612c227358"
+    },
+    {
+      "path": "backend/agent/thing_app_service.py",
+      "sha256": "40c8174a676b9dea10de14a699c3787a16a12d26057da42f96753f213b84c8eb"
+    },
+    {
+      "path": "backend/agent/thing_apply_schemas.py",
+      "sha256": "f359796777386b8ad3e0763ca86d114b4fc5c8a7191e71c9e7d7c3b36fd20caa"
+    },
+    {
+      "path": "backend/agent/thing_candidate_adapter.py",
+      "sha256": "558b838b740d35df62dfc58b6093f83cec19bf32c79d099642b3311a071cd540"
+    },
+    {
+      "path": "backend/agent/thing_correction_service.py",
+      "sha256": "08292261adca778e65a882743cb985a5ed5bd6071e5e9233708d8b82829885fc"
+    },
+    {
+      "path": "backend/agent/thing_effective_service.py",
+      "sha256": "aef8973121a162d0fe4bbb13d13802fbdba1d9095cddbadccb450abbefd99757"
+    },
+    {
+      "path": "backend/agent/thing_information_schemas.py",
+      "sha256": "6f2f0be5e5298e59abf53db46cbed9a5e8d7f74eb577aec7c5196dbca472b281"
+    },
+    {
+      "path": "backend/agent/thing_information_service.py",
+      "sha256": "fd3c0d12f3ae789a2746a897f3f1eb5846632f08dc8e3c833b2d3b7499c6f562"
+    },
+    {
+      "path": "backend/agent/thing_management_executor.py",
+      "sha256": "7c6c1d47159ebc67e7fa68c44d55bba24515630fcc784bac72a2b90c6df45f99"
+    },
+    {
+      "path": "backend/agent/thing_management_schemas.py",
+      "sha256": "1d12b86f445f5be58760485f40f454ccfb585457c0ff64411a52d4fb30eaf78c"
+    },
+    {
+      "path": "backend/agent/thing_management_service.py",
+      "sha256": "a94e96a316cb1f4fab66d8cbfafeba338598ff72fff5f16e9ab0ca5ffcba6ae8"
+    },
+    {
+      "path": "backend/agent/thing_reference_schemas.py",
+      "sha256": "8a05795d3f3f6c265fd98b3205ad16c068c072d8647b60771ad746e3b784f880"
+    },
+    {
+      "path": "backend/agent/thing_reference_service.py",
+      "sha256": "8596cbfc5c84de356507747f8c589841f913c14b38089ae579bea32f8245c9a6"
+    },
+    {
+      "path": "backend/agent/thing_report_dialogue.py",
+      "sha256": "c63f3c752dab3a4220721bd8f57325b10d56abf232ceb40f7ca3f5087b30aa24"
+    },
+    {
+      "path": "backend/agent/thing_report_executor.py",
+      "sha256": "251e219712ff110e6d8cf88e9c70e83bb5917675cb67923dcd20016765cd776b"
+    },
+    {
+      "path": "backend/agent/thing_report_parser.py",
+      "sha256": "9567adf82ea7b17ec8e8d151e6967dfadfe2532cceeb19f92df7e3beb930c2b2"
+    },
+    {
+      "path": "backend/agent/thing_report_schemas.py",
+      "sha256": "b09b7cde3808c8983984e91971cc94f61e9e024d15691cb6c1407deeea8e4f4a"
+    },
+    {
+      "path": "backend/agent/thing_report_service.py",
+      "sha256": "4896dfbe2b2096c4ea6933ebd43f43f49825796d52cda001c148170007eb95a8"
+    },
+    {
+      "path": "backend/agent/thing_suggestion.py",
+      "sha256": "238bb21733784c40434c4b195cb7a6248824a1d3ce958d5625ab6a927a95cc40"
+    },
+    {
+      "path": "backend/agent/thing_transition_executor.py",
+      "sha256": "a6740d1c5e1f2e272dc0403d7ce0d94d7264559cc1f9aef24124daf132772db5"
+    },
+    {
+      "path": "backend/agent/thing_transition_schemas.py",
+      "sha256": "bf42daaf7baf902a3c06cfeff121562d7bba3c154b378909676012b3019f4ff9"
+    },
+    {
+      "path": "backend/agent/thing_transition_service.py",
+      "sha256": "ec888194fbe8fb45d63719ba523fc6617fc40a095b37b7717502024d7de1935a"
+    },
+    {
+      "path": "backend/agent/tool_gateway.py",
+      "sha256": "3f5bea0415998e7ce51eea63d70b2fc94cb761e870a9acdd1a5eb9ddda0d2297"
+    },
+    {
+      "path": "backend/agent/tool_policy.py",
+      "sha256": "2f524f099047046838b5fbb6cb5e71ce530b075c0e3a3fe941938cce3c6507e5"
+    },
+    {
+      "path": "backend/agent/tool_registry.py",
+      "sha256": "b28ebed6f411a37944078810bcb0b6aac78d837ce4ce1b7fdee60acec84df0fb"
+    },
+    {
+      "path": "backend/agent/tool_schemas.py",
+      "sha256": "2e50a11da2e8616631dd8b8470f77b5765458962363466227ea9cd3e091489ac"
+    },
+    {
+      "path": "backend/alembic.ini",
+      "sha256": "a281d9f02fe2767173819596cff4da83b01ff6997891caa17ed785a557aaba59"
+    },
+    {
+      "path": "backend/auth_account_link_service.py",
+      "sha256": "c212ad611cf658885a77a746f5df17069dae11bf855b3172ecee71e5571e9b84"
+    },
+    {
+      "path": "backend/auth_bootstrap_router.py",
+      "sha256": "a2802b46967660d50e398011d952df35554cf3e535253d4157b8dcf13477e38f"
+    },
+    {
+      "path": "backend/auth_bootstrap_service.py",
+      "sha256": "ec0f5b897a57165061b70aaa4b3d232a54505681522b38c6bb23aef45ca22ab8"
+    },
+    {
+      "path": "backend/auth_context.py",
+      "sha256": "2fc59e811b0e1075830babc7dd2905d02ec0fac45ea578130e7d1f6fcfe980fa"
+    },
+    {
+      "path": "backend/auth_identity_service.py",
+      "sha256": "cf61febc727dd89158229a9dc4ee9bcb6ce24e1f140dbddd736093686dee2cb1"
+    },
+    {
+      "path": "backend/auth_ownership.py",
+      "sha256": "e72a4c8d87339a255c6fc3fdf841180d6ca56af989e9222fbc36c4974a7c8141"
+    },
+    {
+      "path": "backend/chat_agent_integration_service.py",
+      "sha256": "35bd4c385f12d6ab1dac0dbd8c9178f0f1682880330928340c88f22d3c7bc784"
+    },
+    {
+      "path": "backend/chat_background_observability.py",
+      "sha256": "f48bcd75bf65d474ff8a3ec1c03e6d594dd99b98dbebf58b4befa4585a904bf5"
+    },
+    {
+      "path": "backend/chat_completion_guard.py",
+      "sha256": "a1211bc17709110dde8777c6a802d312ddaf25a8179dfd4fef96f38125c744f3"
+    },
+    {
+      "path": "backend/chat_expiration_service.py",
+      "sha256": "c6294fd1f026be5821522d533d762b2ccb7b7d98c245c61127bbf21f01bad83d"
+    },
+    {
+      "path": "backend/chat_persistence_service.py",
+      "sha256": "2be7d5de80dd80f352c64d168f774ec801bb18f5b7c955747e7da484df4e9dc2"
+    },
+    {
+      "path": "backend/chat_recovery_router.py",
+      "sha256": "31fc26cd7db2c642def6f2bfbacec842bc1c605b8e0ee9c6d478bf1ce67d8ad0"
+    },
+    {
+      "path": "backend/chat_recovery_service.py",
+      "sha256": "c85af11eca398941011c0c0de4de853e8076aff8089361963abe72f926178406"
+    },
+    {
+      "path": "backend/chat_request_lifecycle.py",
+      "sha256": "6e4fe2f855493271955b600ab876d889122bb264d05e002a9753aeb272198e1c"
+    },
+    {
+      "path": "backend/chat_storage_router.py",
+      "sha256": "1333607e08c8552a242d76f1211371b96fda8b4586264e6ab385a55edc7c75ee"
+    },
+    {
+      "path": "backend/chat_storage_schemas.py",
+      "sha256": "d563e5269c84911f7ed5e63a6045cab4a551416c9df4f587fc139ce29595d88e"
+    },
+    {
+      "path": "backend/chat_storage_service.py",
+      "sha256": "3ff740d6f354e3c84e5adb7995c2e3a7ddf196d105d046034c45ddb4df4cf8c0"
+    },
+    {
+      "path": "backend/daily_trace_analyzer.py",
+      "sha256": "66be173869b6dd3e2cb03451c52c04bc9f779ea3e6ba4b4e88c7aa1276911d63"
+    },
+    {
+      "path": "backend/database.py",
+      "sha256": "34385604c31d2f88f5e84bc006b60409e5899a9024e0e8b4e3768595b68eb819"
+    },
+    {
+      "path": "backend/emotion_analyzer.py",
+      "sha256": "14819022bbdb4c23a5ad303cce94b6646c8f5728c2755af0ef1a23ee0dbbd38a"
+    },
+    {
+      "path": "backend/eval_results/eval_results_2026-07-07_1318.csv",
+      "sha256": "47e3e15c2e7c17621d26b69c6c714859b614dbc926e79893cca48968953fad9f"
+    },
+    {
+      "path": "backend/eval_results/eval_results_2026-07-07_1318.json",
+      "sha256": "ce232f7ae2fd1fb3a34f8d3f26edda3206487eb3c53ccffb579489c6306da071"
+    },
+    {
+      "path": "backend/eval_results/eval_results_2026-07-07_1329.csv",
+      "sha256": "57004bdb1b2c7f9ece96aa352df06f6caf3607bc2fee7b635d9cfba608b08190"
+    },
+    {
+      "path": "backend/eval_results/eval_results_2026-07-07_1329.json",
+      "sha256": "6344d2c4613496a69341f67dbfd9a1ad965554164b7b6c10299fe64a4a4e200e"
+    },
+    {
+      "path": "backend/eval_results/eval_results_2026-07-07_1339.csv",
+      "sha256": "9f54ebd91738417d5c76f3c4d69abb4e1d464fb7ac331252b189d531f393667c"
+    },
+    {
+      "path": "backend/eval_results/eval_results_2026-07-07_1339.json",
+      "sha256": "29cdf875b6f8bcaed00c4587135cabd59baaa2c959878696ff3ccb728b0780d7"
+    },
+    {
+      "path": "backend/eval_results/eval_results_2026-07-07_1342.csv",
+      "sha256": "4a53ef995d44ef68f4f88bd301971db694be53da6bae893087a2ef7f2fc69f74"
+    },
+    {
+      "path": "backend/eval_results/eval_results_2026-07-07_1342.json",
+      "sha256": "fba4f9893ffcb6e5c4fd8e6a091e92a426ede3be7cb94aa99abbd2d881164a3f"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_acceptance_product_tests.py",
+      "sha256": "4d38eb44a77bc4a92353d4d64dd2efc1e73c29beb551dc27427a88764937f240"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_acceptance_tests.py",
+      "sha256": "cd1189fd8b33a16c213dec66a74902485e1ea8307f1b8bd8e5c1c7155a62abc0"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_product_tests.py",
+      "sha256": "a0fc5d118d2e14b1e280631b380ad3198cffdddd44f424d2d0b0ab3d752c2146"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_tests.py",
+      "sha256": "6dd0fbedd3cb9a7c9dacdd51b1b9e883db33b04e5f513867cc4440c9a3156b32"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_value_product_tests.py",
+      "sha256": "d8811b5e28277fd7db640f36765cd40b6c2a53028e834155d3e67b0697bcb79b"
+    },
+    {
+      "path": "backend/evals/a2_arbitrator_value_tests.py",
+      "sha256": "bd433d85b5d73a1d17076530e4d15f935edbe2fa3da4b17df7e2807a108f47f5"
+    },
+    {
+      "path": "backend/evals/a2_critic_logic_product_tests.py",
+      "sha256": "8020c79f3c07a0105f4f95a1b4022c9f4bac81c71154eb184cc97e0640538f35"
+    },
+    {
+      "path": "backend/evals/a2_critic_logic_tests.py",
+      "sha256": "4407a26d3cef0a1ade54f5b9862c7b3bfb592921309be2d00f690a35fdde1ef6"
+    },
+    {
+      "path": "backend/evals/a2_critic_perspective_tests.py",
+      "sha256": "842045dd8c6777d4041126f16e5b6a23401b9d458ab77910168d26a61911a120"
+    },
+    {
+      "path": "backend/evals/a2_critic_tests.py",
+      "sha256": "5e8202c45e41a4e1651d2133f510ee182a4427ecaa24f2e683500ab33d8ae744"
+    },
+    {
+      "path": "backend/evals/a2_memory_selection_tests.py",
+      "sha256": "db27264dc71e17173ce7606f43e81ba3b6a72f201c6730ac1dcc32d49f50a6ea"
+    },
+    {
+      "path": "backend/evals/a2_memory_tests.py",
+      "sha256": "d5a74c2b936e9fd1ce2a8b6034c600ebc066879f45ac142f9621aa0e1e7d1955"
+    },
+    {
+      "path": "backend/evals/a2_recommendation_depth_tests.py",
+      "sha256": "d78be5700a5adcd8c368e3ac05f2c1794984eed190e37eb4810d648ea1b2d28e"
+    },
+    {
+      "path": "backend/evals/a2_recommendation_reasoning_tests.py",
+      "sha256": "e6c16716f4478ca98765adfc2b1333d78a987636d7bb236f8bd6e46b0b5e3ad0"
+    },
+    {
+      "path": "backend/evals/a2_recommendation_tests.py",
+      "sha256": "931a9d5ed141ba71c0bcfed0abbeb3b877f530a8296cb2d1996ccced059c0e8d"
+    },
+    {
+      "path": "backend/evals/b_reuse/emotion_regression.py",
+      "sha256": "73901520d1fc6cbc9cca477e2a2eed3cfd371431701ee6c74346f24fc6b8c2a8"
+    },
+    {
+      "path": "backend/evals/b_reuse/public_action_regression.py",
+      "sha256": "4cc0d0d93dbdcec21b6c101b717139829e47bbb63fbd73d17729807f81b8941e"
+    },
+    {
+      "path": "backend/evals/b_reuse/relationship_regression.py",
+      "sha256": "a8fc66d930e2ea52126287080a2845518988ba4af9d6df0aefa3551a41135811"
+    },
+    {
+      "path": "backend/evals/b_reuse/run.py",
+      "sha256": "7542d9832029af8d001a679039aa3f4965aedd7a637094b12a753dc6bbe8a642"
+    },
+    {
+      "path": "backend/evals/b_reuse/sqlite_fixture.py",
+      "sha256": "3b3273e2089bcc3e9a4b424aa4a466ee3e7c9fc362b72580e0710d1a9be63f28"
+    },
+    {
+      "path": "backend/evals/b_reuse/state_regression.py",
+      "sha256": "200a41e98bcdc8e472f5e10d786eee3612e17d2da205005b896eb7e7a105332a"
+    },
+    {
+      "path": "backend/evals/behavior_acceptance_gap_tests.py",
+      "sha256": "8ebd2bade5dd1e8080a98cc998301f6168e659af6795bd0e35413b296f9fa24a"
+    },
+    {
+      "path": "backend/evals/behavior_corrected_report_tests.py",
+      "sha256": "13368f2a561ac9eacb322371f4204bac89c99634e8e85ae69b0b5ed5f3156213"
+    },
+    {
+      "path": "backend/evals/behavior_mixed_report_tests.py",
+      "sha256": "20ceac27615598248da4faf859f1564493d664e3508927f8017b7a701b44d40f"
+    },
+    {
+      "path": "backend/evals/behavior_partial_report_tests.py",
+      "sha256": "f9913e865b623cb5abd93ebe61956360c2daeada6e121634b0a68b836496c072"
+    },
+    {
+      "path": "backend/evals/behavior_premise_boundary_tests.py",
+      "sha256": "fd3c85dc94f13ad635dcbd59bd06f944ebb3686e8cba8f67fb4bc5170641ed49"
+    },
+    {
+      "path": "backend/evals/behavior_receipt_consistency_tests.py",
+      "sha256": "fe3b6e9a1ce724842c5a4989a14e16201a1db5bf7c7f77115a6b21e1b7c5ba31"
+    },
+    {
+      "path": "backend/evals/behavior_receipt_cost_tests.py",
+      "sha256": "ee53b9feb816485baa7a1b825111dddf121d4fc9ca00afffe2fc933428a25c0f"
+    },
+    {
+      "path": "backend/evals/behavior_reply_safety_tests.py",
+      "sha256": "e2a36d03f06eac9f56e087b815458f44ffe16359ace43cc727f844d64cf58ce3"
+    },
+    {
+      "path": "backend/evals/behavior_report_recovery_tests.py",
+      "sha256": "5e1ee97d51b0ad0ee01275f73720ee82ce4eefe88fcf2bfd22205dacd53f6749"
+    },
+    {
+      "path": "backend/evals/behavior_restore_review_tests.py",
+      "sha256": "ee3cf2fa6a4b5386fd3ff7f401e7c9eedb6d44502bfefa842ef7df7728447b38"
+    },
+    {
+      "path": "backend/evals/behavior_safe_mode_tests.py",
+      "sha256": "aadf834ec90460048411968c4e69f8ad6dd6ad244908ea9307d9cd9818be1b2f"
+    },
+    {
+      "path": "backend/evals/behavior_stage_report_tests.py",
+      "sha256": "3ea69abe7591b9e777f09455347d11b77d7c2ca46b917f85847ff5a886a0305a"
+    },
+    {
+      "path": "backend/evals/behavior_suggest_authority_tests.py",
+      "sha256": "4c7daa4e885abe42bf4e5b46193205b5b75381c19a5959dbdf28f849579d00d6"
+    },
+    {
+      "path": "backend/evals/behavior_suggest_preservation_tests.py",
+      "sha256": "0996283dd7fc8a48b3ad359e049677f7ea122b897fb924da10a68956e5ff529c"
+    },
+    {
+      "path": "backend/evals/behavior_temporal_report_tests.py",
+      "sha256": "10864dfff60d4024ecdad4dd5e24aacea1914310cc44720d6a9feb261a1995a5"
+    },
+    {
+      "path": "backend/evals/c_daily_life/derived_tests.py",
+      "sha256": "4479ce6cad595dfd5d11862b73c4c2d8dbb0d37eb5f2f62089d8eaf72c0dbffe"
+    },
+    {
+      "path": "backend/evals/c_daily_life/read_safety_tests.py",
+      "sha256": "161f46d1db1a2136f48285359c84f32c5a152dd873198b308688bc73b65a07aa"
+    },
+    {
+      "path": "backend/evals/c_daily_life/revision_tests.py",
+      "sha256": "3d7cf56f86ac162823812ea0a36e8c04bf677b07f97e5c94685195bd4db89d5e"
+    },
+    {
+      "path": "backend/evals/c_daily_life/revision_ui_bridge.py",
+      "sha256": "b40447371d4217c8dd1806958f603ebe337f62dd348bce7e0c6295bf8723fbc2"
+    },
+    {
+      "path": "backend/evals/c_daily_life/sensitive_consent_tests.py",
+      "sha256": "86747427d9f4223d0da4e8ed086c72736d6f237d6c1d94a5a890e45ba528f5a2"
+    },
+    {
+      "path": "backend/evals/c_daily_life/write_safety_tests.py",
+      "sha256": "881885e170b20ba280ca79d4fad65f9ebf56a0b869695c5c3d087bad8a419696"
+    },
+    {
+      "path": "backend/evals/c_goal_daily/c_regression.py",
+      "sha256": "ff19c55a34680807c433b0955a8cab7583e714cfac114b355a400990c605f743"
+    },
+    {
+      "path": "backend/evals/c_goal_daily/run.py",
+      "sha256": "ad3f40517cd3d4f4ae6cd4fdcb902faf706ef2cc4bd31ba28bcc515fb2a40e21"
+    },
+    {
+      "path": "backend/evals/c_goal_daily_links/link_tests.py",
+      "sha256": "99faf313f068e8b668df9c9b83bb5f74d522cabbd99acb063b26148d5ab869aa"
+    },
+    {
+      "path": "backend/evals/c_goal_daily_links/run.py",
+      "sha256": "87bea42610d9467f87a9a51f82d4239f52e084d3c169500c550f53bcd19f4fe1"
+    },
+    {
+      "path": "backend/evals/c_goal_daily_links/schema_static.py",
+      "sha256": "6efbc0986d77f1c46acf26230a56ece10f621f27c4f41647cc46b2cb11b87a9f"
+    },
+    {
+      "path": "backend/evals/c_goal_progress/behavior_quote_tests.py",
+      "sha256": "c456991f068c8d9c6113fe81ecc0967a4be3a9c58f21ae22828962f95898a42b"
+    },
+    {
+      "path": "backend/evals/c_goal_progress/card_api_tests.py",
+      "sha256": "b32bd0af1ceb72322be50fe00204544625a58256ad1850d98b0240edc40ca75f"
+    },
+    {
+      "path": "backend/evals/c_goal_progress/card_tests.py",
+      "sha256": "9b44daea1db63287404e55115b867d690acbaff9a3c691fe9e1b5ecb9f2640fd"
+    },
+    {
+      "path": "backend/evals/c_goal_progress/progress_tests.py",
+      "sha256": "fcc0638e0ae49227166a80ee332117791bba7bf8730d58411998d926fc503b71"
+    },
+    {
+      "path": "backend/evals/c_goal_progress/run.py",
+      "sha256": "e6cfd164c3fdbbcd73a8222b814477bd7e690a1650785dac2179d94c464f0cfe"
+    },
+    {
+      "path": "backend/evals/c_goal_progress/schema_static.py",
+      "sha256": "7aa579e98c64f9e9f7b237885843c8fe18c4142e80411e597a8a9f2405cfcb3c"
+    },
+    {
+      "path": "backend/evals/c_goal_progress/source_use_tests.py",
+      "sha256": "8ba46fe63b5ffd1c031ac86c6eadc72f8732337c01a590c17fa23b46354339eb"
+    },
+    {
+      "path": "backend/evals/chat_seal_clock_tests.py",
+      "sha256": "a734d4bd7691010892b449ff453d2863e6f5ac65279bf207e955f7331f122ed6"
+    },
+    {
+      "path": "backend/evals/chat_test_fixture.py",
+      "sha256": "46f9066ebbf8b22435f97a3360be54935f95be4e7e8e32579346b9442e54472e"
+    },
+    {
+      "path": "backend/evals/d2_cross_identity_tests.py",
+      "sha256": "80f9df1c8589da2c7c08164bcf2a4bcf57edd715b29eaf7808eb722cfef53462"
+    },
+    {
+      "path": "backend/evals/d2_object_acceptance_tests.py",
+      "sha256": "dc96dba9247614ded085213a368ab9690324ea5edc0a54deda8f1c00f941075f"
+    },
+    {
+      "path": "backend/evals/d3_adaptive_tests.py",
+      "sha256": "d3c5db8b6a0fe2b95607015f25c9070c0716c751815724737706c946ac8a218b"
+    },
+    {
+      "path": "backend/evals/d3_collaboration_tests.py",
+      "sha256": "f49572ee9bde5ea236df6d910b44f3c7491c36e886d6d731679e9141fccdd030"
+    },
+    {
+      "path": "backend/evals/d3_compound_reconsideration_tests.py",
+      "sha256": "7f3bd27bf439fa2c7cc9fb986281b48b210a2bb0a1fa02ecb03e050e508e62ed"
+    },
+    {
+      "path": "backend/evals/d3_current_utterance_tests.py",
+      "sha256": "12075929f92c110db432d2f2628d8c551fe367c1f8f1596d930ad8ca2d1a83f2"
+    },
+    {
+      "path": "backend/evals/d3_joint_tests.py",
+      "sha256": "be2974d5478656b3b4ec831bf2a375a977499749a674b559a2f9c44cd2873a2b"
+    },
+    {
+      "path": "backend/evals/d3_judgment_tests.py",
+      "sha256": "3c2b3a2621df489c0a5e5535e02fdc0f711481de34caab839edc3ac452ab212c"
+    },
+    {
+      "path": "backend/evals/d3_long_term_tests.py",
+      "sha256": "447832a78ccd4214d2df1226d030408cf0b7f3ad138a3199041ddc6c0b869988"
+    },
+    {
+      "path": "backend/evals/d3_place_profile_tests.py",
+      "sha256": "f23e9e51315613c41039d92c134d0b00b102eded296715802f61aff470e20b8d"
+    },
+    {
+      "path": "backend/evals/d3_profile_reconsideration_tests.py",
+      "sha256": "2acec2ef20ab3e13cda8d4c6ffb9e4bdadca8dd16256688ac2865467b427f1f6"
+    },
+    {
+      "path": "backend/evals/d3_reconsideration_tests.py",
+      "sha256": "2fc7a8e29f3921af2b2106a16cfc1d09999a64879612c171308cc1685e45b694"
+    },
+    {
+      "path": "backend/evals/d3_synthesis_tests.py",
+      "sha256": "cc8314c1d1f4e2c790359dcd61a4f6638d02bc6bd4f7a6567b08f5c10499a4df"
+    },
+    {
+      "path": "backend/evals/d3_task_plan_tests.py",
+      "sha256": "31963c87a744ee35556719fc2ebffd45ae5ca4440ab8dc12a0bfe039a58bf851"
+    },
+    {
+      "path": "backend/evals/d_common_hotpath_tests.py",
+      "sha256": "07fe4dcaf58187cc9c4aae4d59a7209f5466c105ec95468eaf61e3ca496ec1c8"
+    },
+    {
+      "path": "backend/evals/d_common_tests.py",
+      "sha256": "a332bcc972bc799f59c80fb78cf346ba508490ef12922a99fe78e71a601e0696"
+    },
+    {
+      "path": "backend/evals/emotion_analysis_eval.py",
+      "sha256": "26b9bf7bba001d0444e4ca56d3e13bcc389fdc563de6937b7459dd81e95cdcd7"
+    },
+    {
+      "path": "backend/evals/gp24_host/Invoke-GP24.ps1",
+      "sha256": "510933d51ac11f1afdff0ecd14785c960a0f6fdef36ca2fefb2beab577b99a29"
+    },
+    {
+      "path": "backend/evals/gp24_host/browser_cases.py",
+      "sha256": "c8cedbc34f9baf7fc2521fc61b07e50204ca2d5c0b3b75d14b8538d470683f06"
+    },
+    {
+      "path": "backend/evals/gp24_host/contracts.py",
+      "sha256": "d3869e7bc462dd3d596a2be70a64abcd3b7348ac2ba974be7048285f968726d7"
+    },
+    {
+      "path": "backend/evals/gp24_host/control_checks.py",
+      "sha256": "1e83894e5c9b212918388c1daa9e945cb99dc43c8535bb493b5d0fb37e3c01d5"
+    },
+    {
+      "path": "backend/evals/gp24_host/free_checks.py",
+      "sha256": "20d5af9c79b08603c2cbf80f5aefb63e4ed6acd46ba9375a05a637cc31bc1113"
+    },
+    {
+      "path": "backend/evals/gp24_host/host_session.py",
+      "sha256": "f0528f95a1f0e7a4f4ea8587a4293b7fd94eedc24b0b45c1d5faf2c7a935640e"
+    },
+    {
+      "path": "backend/evals/gp24_host/origin_check.cjs",
+      "sha256": "58e66f233276faf68206ffd503d386c99b69b162235b8d3dfdffea46de2cb5d7"
+    },
+    {
+      "path": "backend/evals/gp24_host/repair_checks.py",
+      "sha256": "4bf65e181ddc58c869b7b58ac618024c3b7ca1a664f9dab90a0cbafe8b2f1e16"
+    },
+    {
+      "path": "backend/evals/gp24_host/selection_checks.py",
+      "sha256": "d9ccd8c67060637eeb2f227df8685dbc32e274fa4f6efac880ff3145fa27ff52"
+    },
+    {
+      "path": "backend/evals/gp24_host/server_fixture.py",
+      "sha256": "6f91e33ade3a42dda26205141528e0be5303a6d70c187ed7c3828d076aa4c532"
+    },
+    {
+      "path": "backend/evals/gp24_host/test_origin.cjs",
+      "sha256": "a57cddc2f42129181f29c8d312a55d7bf4a82b5820e2f532abac66c5d219adbb"
+    },
+    {
+      "path": "backend/evals/h12_transition_tests.py",
+      "sha256": "efae8aeadacb09ee8e464bcbe1f759c3468bfe61f5d2a732af54edaff602a000"
+    },
+    {
+      "path": "backend/evals/local_model_transport_tests.py",
+      "sha256": "cd0a46f2a47733071ec501a712201160bba621703b8835675a1d02eef29b64d4"
+    },
+    {
+      "path": "backend/evals/markerless_restore_tests.py",
+      "sha256": "faaf56efe98670a9e1826b11e7bfeefaa14b6b4f468345cc5f86968e4d06d1bd"
+    },
+    {
+      "path": "backend/evals/memory_eval_cases.json",
+      "sha256": "17d038657bb7544884f0e95a2d832ac0a30c938014f6d9d61e1084618213e21d"
+    },
+    {
+      "path": "backend/evals/object_context_tests.py",
+      "sha256": "69696cdf668842373c4b49a089ca79a25685d7459149eaa3f5526357a109105a"
+    },
+    {
+      "path": "backend/evals/object_question_tests.py",
+      "sha256": "c1bcfe27be667e4e56aae9cf90b59bdf3687078774aaa6225b308bd166d9ce54"
+    },
+    {
+      "path": "backend/evals/orchestrator_eval_cases.json",
+      "sha256": "d7beef2aecaca80c1679ece1224128db726ba4a76bcc6f0aa2e510e7978cc0da"
+    },
+    {
+      "path": "backend/evals/place_context_acceptance_tests.py",
+      "sha256": "a48c449a874d7d3027bacb68e021f8944820427512a9a89b06d82df2c15729cf"
+    },
+    {
+      "path": "backend/evals/place_dialogue_efficiency_tests.py",
+      "sha256": "3c92cc3db67bfda8308c7726f4c8cd0e7f12165c519a77742659c130f4b5c03b"
+    },
+    {
+      "path": "backend/evals/place_dialogue_tests.py",
+      "sha256": "93a1fbee5e48b4ff5ecf3b49ab424aed9bd626cf8471a8d1be20c508f2a64e07"
+    },
+    {
+      "path": "backend/evals/place_experience_tests.py",
+      "sha256": "8c66eefd44c7ab6382ac73da73c4781c32837f1eb9790b98a99fd57a02b9cf6b"
+    },
+    {
+      "path": "backend/evals/place_expression_cost_tests.py",
+      "sha256": "0255821ac2d800c50646f53c9ce6be9c2041369eea6b3ace189acce4c1d00829"
+    },
+    {
+      "path": "backend/evals/place_generalization_tests.py",
+      "sha256": "663d3b3f19e7ea7f035ed7a6699a4143702642d6a1554d6e49d98de92390a20a"
+    },
+    {
+      "path": "backend/evals/place_identity_preview_tests.py",
+      "sha256": "33069372a0a90ec9b3ccaefbdfe7ef71377e1faca85604107ce826c42583a906"
+    },
+    {
+      "path": "backend/evals/place_memory_tests.py",
+      "sha256": "99276a5afc473ccc76538217244ab062def3b6ccdb3499b8c2d1b7bf770b7b6a"
+    },
+    {
+      "path": "backend/evals/place_review_tests.py",
+      "sha256": "6774849cc33bada3ce92fd29287902b7edb3f251b8df4fb19042318a01c74ac0"
+    },
+    {
+      "path": "backend/evals/place_suggestion_tests.py",
+      "sha256": "196de822c7c44a8a1aa0cbacec2a508a83c84cc85bccf5d08958bbe26f86ba10"
+    },
+    {
+      "path": "backend/evals/project_checkpoint_eval.py",
+      "sha256": "b09138578b8afc151206360a392e7d765438ad02a8f614a8b37bfb90b5ba9d5d"
+    },
+    {
+      "path": "backend/evals/proposal_view_tests.py",
+      "sha256": "70b151279d76a24f3fc41c12b059306dbf4bc44bc1d94cec44a31fdf50fc8294"
+    },
+    {
+      "path": "backend/evals/run_account_link_tests.py",
+      "sha256": "7fea017cd89022d1346cd87ce4bfd2155a188775345234401dffad5e3597313b"
+    },
+    {
+      "path": "backend/evals/run_activity_recorder_tests.py",
+      "sha256": "6e892c8d909d1d287c7b248818085f4112478d75151710c0c4a3b068be395a18"
+    },
+    {
+      "path": "backend/evals/run_agent_action_persistence_tests.py",
+      "sha256": "05228387a0f78b5700d93d38fcc1818b9ed7a0664f312aa3e0e26793cad1bd30"
+    },
+    {
+      "path": "backend/evals/run_arbitrator_specialist_tests.py",
+      "sha256": "a20802568cd19387c22ade1d514db869988f51aabeafceed2ee1894b502c0ee3"
+    },
+    {
+      "path": "backend/evals/run_auth_access_tests.py",
+      "sha256": "fd7b83f37816a2b7c3fcf512cefd151667e286212ba81b55e29bacea9c646eb8"
+    },
+    {
+      "path": "backend/evals/run_auth_agent_surface_tests.py",
+      "sha256": "58b7bbf55894af43e631d2d4108018584be198a8d48b6e5419a055c58deefa0c"
+    },
+    {
+      "path": "backend/evals/run_auth_bootstrap_tests.py",
+      "sha256": "555d30de28d9e59d6b9485a7e1e5c0aed8a8da0e54590e3b14b2ea298e692c35"
+    },
+    {
+      "path": "backend/evals/run_auth_principal_tests.py",
+      "sha256": "82e7228477c5671d0f60635ec290b49893d39320850e75b9e0ed930f3ea7347b"
+    },
+    {
+      "path": "backend/evals/run_auth_surface_tests.py",
+      "sha256": "28ed94973e3625b9eee68ed64810f41065b46ae5b2383787b590bf78d9dfeada"
+    },
+    {
+      "path": "backend/evals/run_background_endpoint_probe_tests.py",
+      "sha256": "a47defb90979cc089ac54d0e8d5adc59f65208815e89c4fabbe16a581f9f68ba"
+    },
+    {
+      "path": "backend/evals/run_behavior_lv4_adapter_tests.py",
+      "sha256": "42870d18692cdb5c0d05493bc54191c0833512512caf2c8ce25a886458cbde17"
+    },
+    {
+      "path": "backend/evals/run_behavior_tests.py",
+      "sha256": "8e9fc98e87e3a05a551da16868308f18bcdc29b95d842c79a408e090a7c8c30a"
+    },
+    {
+      "path": "backend/evals/run_body_state_tests.py",
+      "sha256": "e0ad4745a7f636b6171ab261d5bf0084f2e5d689d442a90f67d92489fc0453ec"
+    },
+    {
+      "path": "backend/evals/run_bundle_schedule_context_tests.py",
+      "sha256": "1cece56e32bbbaed48834b024dc3b726df3dba0714eb7b1bdddfa6e046fbcad1"
+    },
+    {
+      "path": "backend/evals/run_chat_agent_integration_tests.py",
+      "sha256": "71ec82415a147afea3843d8dfe1cc57129615a454c876fe903b0b67e86c52d9d"
+    },
+    {
+      "path": "backend/evals/run_chat_background_observability_tests.py",
+      "sha256": "d97a085f35ae7439a9de3562e4a4ad18ccd6c75ae7bffe83dcb1ae7798d55d9d"
+    },
+    {
+      "path": "backend/evals/run_chat_background_probe_tests.py",
+      "sha256": "b3b6bf967da87b08ba4652990cb579f90f90be6ff3e39436814882832ff37f70"
+    },
+    {
+      "path": "backend/evals/run_chat_ownership_tests.py",
+      "sha256": "7aa36536a5c83f8ef1bce58a8f2ac3301894fa01f3ad8755df4770a925867919"
+    },
+    {
+      "path": "backend/evals/run_cognitive_state_tests.py",
+      "sha256": "6768624b5ebf66cc1279587895b0fbb411cefff7a2ba86214756d4e10ca2103a"
+    },
+    {
+      "path": "backend/evals/run_collaboration_pipeline_tests.py",
+      "sha256": "982f6634d57d4c9f215925e5ed8c9e64c0ea1d1058e25819af06742d89f6d60f"
+    },
+    {
+      "path": "backend/evals/run_context_bridge_tests.py",
+      "sha256": "5df2b647f1f0937e6e873a1a206b50da71ce1986299f7e2ccfd9e1d7232abcde"
+    },
+    {
+      "path": "backend/evals/run_critic_specialist_tests.py",
+      "sha256": "c46c5e1a87d1a1a299ee3f7992958bc80b40f4dece4848b9c6f49f30bcf7c7e3"
+    },
+    {
+      "path": "backend/evals/run_daily_life_e2e.py",
+      "sha256": "c4672e7db23954122fa86df5480354e8e6fcfd28960a1bd215567869811eb262"
+    },
+    {
+      "path": "backend/evals/run_daily_life_hardening_tests.py",
+      "sha256": "412a08175bca7e97fcbfd215f7dba088a49449b1a820ebcf9187eee99380aaf4"
+    },
+    {
+      "path": "backend/evals/run_daily_life_multi_action_tests.py",
+      "sha256": "f139a17e642488500ace7cd8828ee4fd40c2c493f78a95b948212bd11f1665dd"
+    },
+    {
+      "path": "backend/evals/run_daily_life_tests.py",
+      "sha256": "96d8ec264c76ed2c991ecbab17994c57fc5fbf1b1a21726b09f97943fd501013"
+    },
+    {
+      "path": "backend/evals/run_dream_goal_e2e.py",
+      "sha256": "748ba3972fe9034b3dbaee909e2415d185e6cdc461cc1ecad60f27788c43f60a"
+    },
+    {
+      "path": "backend/evals/run_dream_goal_multi_action.py",
+      "sha256": "a1125cb3fa1eb5182308dcf0b326f7a905049566e941e1dcde7139448b1a9327"
+    },
+    {
+      "path": "backend/evals/run_dream_goal_tests.py",
+      "sha256": "3a29b4d9c37088f3a1f52cbb50a2833dae49dcc705343e4c8b47df0bf4eee583"
+    },
+    {
+      "path": "backend/evals/run_emotion_domain_hardening_tests.py",
+      "sha256": "77823b854bd14c63c1a45be19eb5bcdf2c1c239e6e25f4dac527e09646ee0871"
+    },
+    {
+      "path": "backend/evals/run_emotion_policy_eval.py",
+      "sha256": "997dc270c0cdf2643a73ca9d849a237c3080b7e51ccd21c21f286efb5965a79f"
+    },
+    {
+      "path": "backend/evals/run_executor_common_layer_tests.py",
+      "sha256": "b3ba880ee8c45ef57b95612f6824d6c549f38f3da847298a30f352b48a0c7a56"
+    },
+    {
+      "path": "backend/evals/run_luna_live_release_tests.py",
+      "sha256": "357c1ca0936cbd4da8205a0bae3138efa9e7a464b7ed3752bf881836ea59f2b5"
+    },
+    {
+      "path": "backend/evals/run_lv4_chat_entrypoint_closure_tests.py",
+      "sha256": "30d635119baeb350b64caca18e295eed1278aba0969cb597714de7786fded2cb"
+    },
+    {
+      "path": "backend/evals/run_lv4_phase1_tests.py",
+      "sha256": "40b925b006206e6e6194b8742dfc5b0332f403a902e707f499d240cdd4d1ca43"
+    },
+    {
+      "path": "backend/evals/run_lv4_production_integration_tests.py",
+      "sha256": "96253be1e748a9e5d182d8b87301fc40fb55fe6de11eb368601fdb139e8c9bf2"
+    },
+    {
+      "path": "backend/evals/run_lv4_production_local_canary_tests.py",
+      "sha256": "093e7a083385c236b33a8e260dcabcf81446b2fe8c1c41a39ff4048239c9a406"
+    },
+    {
+      "path": "backend/evals/run_lv4_reliability_triage.py",
+      "sha256": "4349866c110af3efcd3bdc1c30582f062ad451ee89bc60db413e2df49d592317"
+    },
+    {
+      "path": "backend/evals/run_lv4_shadow_mode_tests.py",
+      "sha256": "948eee5556c3f1f59472f80ca7d2535e19d1334712fa316211ccfd198e66a36e"
+    },
+    {
+      "path": "backend/evals/run_memory_eval.py",
+      "sha256": "d67020d988ecda430092f649212d29695c0ae8c5c207847c1a026b192ad35daf"
+    },
+    {
+      "path": "backend/evals/run_object_reference_tests.py",
+      "sha256": "16995c4760d186851ab10bdfe83c22894db59e9f6d9b5ea421c3bba8691fcfef"
+    },
+    {
+      "path": "backend/evals/run_orchestrator_eval.py",
+      "sha256": "741562df80254740807a86a23eb7d0351fc0e02a5109b1f18d4df2275860f6a0"
+    },
+    {
+      "path": "backend/evals/run_place_tests.py",
+      "sha256": "f8b1e832a7dde15fe5ef0ebb1a2fc72ae9f93a8f1bfe389cf41bf6cf204cd7bf"
+    },
+    {
+      "path": "backend/evals/run_processing_retry_tests.py",
+      "sha256": "530a8b861faa4dfa19aad6a11c8564134f9e3949a437fa30f1619047349c8da0"
+    },
+    {
+      "path": "backend/evals/run_recommendation_specialist_tests.py",
+      "sha256": "112e9bfc245280177c7d265ef9dba2486836fed21c3121c17d627db33f530fa1"
+    },
+    {
+      "path": "backend/evals/run_recommendation_tests.py",
+      "sha256": "50aad9da6204001986756a588691164d762c59c489784a9d76e026c12c243cf2"
+    },
+    {
+      "path": "backend/evals/run_record_emotion_e2e.py",
+      "sha256": "5fa98c13d172525592f40bd3aa1d1e58f0f25e0c64545b6d43dc9cc54f636fa9"
+    },
+    {
+      "path": "backend/evals/run_record_emotion_tests.py",
+      "sha256": "f83784c9d2de63b48d1853ee3246a6dff21a88dee3080a13efd9f5d50af9470e"
+    },
+    {
+      "path": "backend/evals/run_relationship_tests.py",
+      "sha256": "07fa73444b92fc85eaec4c9373b5e87723832ebee7f6cce900f82a3b158680fe"
+    },
+    {
+      "path": "backend/evals/run_runtime_repository_closure_tests.py",
+      "sha256": "1c60d562b0c86556a174dc79fbffd2abd50d33827fa3941981661ba0e2f5427c"
+    },
+    {
+      "path": "backend/evals/run_schedule_chat_tests.py",
+      "sha256": "5906e40f2d634a1bfd401fb59a4461ae1d98d0305a3b49abf2f8260baec26079"
+    },
+    {
+      "path": "backend/evals/run_schedule_completion_guard_tests.py",
+      "sha256": "23a68b831f511c851d89297c37e192202f56c3d76277b61e5b52c99c19d36491"
+    },
+    {
+      "path": "backend/evals/run_schedule_completion_tests.py",
+      "sha256": "f467109b545cb404ede6e550f25654ad71ac06c82a2ada8603e63d7703232a03"
+    },
+    {
+      "path": "backend/evals/run_schedule_crud_tests.py",
+      "sha256": "920b2f83d06e00567bc831b3dd9a91849e29c69d6fdd7f80556f34598e2ec3da"
+    },
+    {
+      "path": "backend/evals/run_schedule_evidence_tests.py",
+      "sha256": "d11517ff0abee56bb5602148b4129187dfd5b38da32419dae9b3b459d1e53ec4"
+    },
+    {
+      "path": "backend/evals/run_schedule_final_sprint_tests.py",
+      "sha256": "2253022b96bd8686caf161de05996c0fc3d902bdefcb2f27bf79c7408e22a304"
+    },
+    {
+      "path": "backend/evals/run_schedule_h1_tests.py",
+      "sha256": "327195d1922cb644640433a59acc8700bf8c7199d2fe0ae44c213ecd93ab8796"
+    },
+    {
+      "path": "backend/evals/run_schedule_personalization_regressions.py",
+      "sha256": "caae5947a6e77ea5fbbcbf732ca8410c58693c839223443fdbc59b50bb40b715"
+    },
+    {
+      "path": "backend/evals/run_schedule_personalization_tests.py",
+      "sha256": "3487a3ee86d96351b3dadc6ee350cd941ae68223b1ad45eca3810459e4441b98"
+    },
+    {
+      "path": "backend/evals/run_schedule_preview_tests.py",
+      "sha256": "5c0933ac20873a617cd191077874f21ca870ad147ace75f6c738b682195c3cd5"
+    },
+    {
+      "path": "backend/evals/run_schedule_recurrence_tests.py",
+      "sha256": "d1e4074b4563f3527e131707b3d8a7880c206fb39cffcbb2bf301d69e33d8b93"
+    },
+    {
+      "path": "backend/evals/run_schedule_semantic_tests.py",
+      "sha256": "81b73df3949451a33dedcbd7678d824d35aea4fc68171d82263a2bcf35e15c7b"
+    },
+    {
+      "path": "backend/evals/run_schedule_tests.py",
+      "sha256": "794686dc88d0acb5d9ca334cd87d3608557bb7a8391f7bac43d21c7bf7c08358"
+    },
+    {
+      "path": "backend/evals/run_security_account_deletion_tests.py",
+      "sha256": "fae3da5fa4892e773fcf4c7f5966b3ebca900154e69de328e95c9c22174d7592"
+    },
+    {
+      "path": "backend/evals/run_security_activity_recorder_tests.py",
+      "sha256": "5609614bd117ba544108c5e84eda9efc429b39a40127f3742cb63ac1941d207b"
+    },
+    {
+      "path": "backend/evals/run_security_admin_access_tests.py",
+      "sha256": "e867bea69ddf2965ebebe04daad65c2552dc3a6c3919671f179fd15b14fea994"
+    },
+    {
+      "path": "backend/evals/run_security_adversarial_tests.py",
+      "sha256": "ec418ca074e6529073a1339b06a690812d619aa785c49dccf66ac0858015a854"
+    },
+    {
+      "path": "backend/evals/run_security_adversarial_verification.py",
+      "sha256": "d1b21079526f3b1924db9263703975b3e0c4d3c41bc182dcfec7c17c92e7f415"
+    },
+    {
+      "path": "backend/evals/run_security_api_surface_tests.py",
+      "sha256": "afe4818be35a6f7396b6f5e617c992b375bf0bf0e9accfc091af136f35fe576c"
+    },
+    {
+      "path": "backend/evals/run_security_auth_fail_closed_tests.py",
+      "sha256": "a3feff158bd53ea354cd32fe56816389fc46e094528bb40479df7754990ad092"
+    },
+    {
+      "path": "backend/evals/run_security_behavior_lv4_adapter_tests.py",
+      "sha256": "e4aa40025800c943de40e33e83f67316b68f70f6af4f44dc10421ee5746c3aa6"
+    },
+    {
+      "path": "backend/evals/run_security_behavior_tests.py",
+      "sha256": "644616414b3cc0fee718c05066da12a37f71356ea326a1078fa414366ba8d69e"
+    },
+    {
+      "path": "backend/evals/run_security_lifecycle_write_tests.py",
+      "sha256": "77ef46019e229bea2ddf3ef9f002e289cdd2c6c3f023fba7ce044c04da68fc29"
+    },
+    {
+      "path": "backend/evals/run_security_memory_privacy_tests.py",
+      "sha256": "943a9808d346c03b82ea830722906b3bbf246428b8d6c6347df17e8840b8842a"
+    },
+    {
+      "path": "backend/evals/run_security_object_action_scope_tests.py",
+      "sha256": "3318a10e8c0c47ec18a5f5c3973b890aa51fde73d71f2b6716991356c4e316e1"
+    },
+    {
+      "path": "backend/evals/run_security_object_identity_tests.py",
+      "sha256": "faae13e9a35c3acafa151212f42eae5ad2839422c811ba9e5f57ae1f27daa081"
+    },
+    {
+      "path": "backend/evals/run_security_object_mention_tests.py",
+      "sha256": "eb6e03c3082009fa32932a29d8b90b46cdb57f9ffed99b8c6e25997a9da59747"
+    },
+    {
+      "path": "backend/evals/run_security_project_log_privacy_tests.py",
+      "sha256": "887089a8641bb38b3edae53f08bd3cfd75cca739e30a4106f762cd30936665b7"
+    },
+    {
+      "path": "backend/evals/run_security_rate_limit_tests.py",
+      "sha256": "5e39882b6aef5112f79aee34c5e6b4b9cf646342b3f94a48d089767dc4d29c04"
+    },
+    {
+      "path": "backend/evals/run_security_shadow_privacy_tests.py",
+      "sha256": "6321449542aa877a94737b1411d06d97616050bd0d526e7e487a95eab3fb2e91"
+    },
+    {
+      "path": "backend/evals/run_security_spaced_password_tests.py",
+      "sha256": "0442b12ec10f5e00b5cb3b4cffe40fb8c5c22368b49122caf92ee89a30fb292c"
+    },
+    {
+      "path": "backend/evals/run_security_supply_chain_tests.py",
+      "sha256": "320b46ab075cf6aeafe2287c000e4f64b027e3c2c7f36ebbd0f0155dbe5d63cf"
+    },
+    {
+      "path": "backend/evals/run_security_thing_information_tests.py",
+      "sha256": "93a95a3c8d37924284314aa5e538e6df37a992e3ad9e6cba74f4ccf0ad23cb82"
+    },
+    {
+      "path": "backend/evals/run_security_thing_management_tests.py",
+      "sha256": "b42074c48f3bc92c0d39ed16b0265f5ddca88e10b508616c44e0608d3d4e5d4f"
+    },
+    {
+      "path": "backend/evals/run_security_thing_reference_tests.py",
+      "sha256": "68c483e655c6b6bef17c60e25b900ce2040beb2a03374a0a53226fcd6f8fd2c9"
+    },
+    {
+      "path": "backend/evals/run_security_validation_privacy_tests.py",
+      "sha256": "6443f312682ae3209c7a4bb3880ea2adbeabd0fe347a92758ac7edc0c9b76335"
+    },
+    {
+      "path": "backend/evals/run_shadow_dispatch_tail_tests.py",
+      "sha256": "c8802beb65bd1181b633387fbb68a238e194a19a2c16478933bbfc8f19a8601a"
+    },
+    {
+      "path": "backend/evals/run_state_specialist_tests.py",
+      "sha256": "9ced237e62a5d5d5dfd647447c23a57d2e178d69eaf2cd9cad91dd045333d89a"
+    },
+    {
+      "path": "backend/evals/run_supabase_auth_tests.py",
+      "sha256": "e8775e76a558be03a91d6f38a91a7ce227ed446e43ebab7f285bbab31e1a6c77"
+    },
+    {
+      "path": "backend/evals/run_tool_gateway_tests.py",
+      "sha256": "8c7be9be009f810aa06f82b37841576a17ee17c2969787a6d72be7d04c1bbae1"
+    },
+    {
+      "path": "backend/evals/thing_report_tests.py",
+      "sha256": "93b6d608cf68039a3d46320b8f7e86ad6097689f90968d34721caed8ee87897d"
+    },
+    {
+      "path": "backend/local_model_transport.py",
+      "sha256": "f18cc13348361eec1e67aad98866181190db85b1775131717e90d3fbadd38ab8"
+    },
+    {
+      "path": "backend/lv4_production_service.py",
+      "sha256": "b6f056f1c39e7e257ec6dd53b50399ca127ae49041d4a1db55272176acc1f817"
+    },
+    {
+      "path": "backend/lv4_shadow_service.py",
+      "sha256": "6ecadc45dc636165d77400358864eaa2f7818c5443666481b3ed3469a94d61c9"
+    },
+    {
+      "path": "backend/main.py",
+      "sha256": "2abaf7cd9c01de7e640ec37ddbefcffec428ae6cfe929b518a13f36481ac9fe3"
+    },
+    {
+      "path": "backend/memory_constraint.py",
+      "sha256": "67ba3825f1b0a3f1db85ed2eb03316eba6717f458d8932b1c88e93e7d89916ef"
+    },
+    {
+      "path": "backend/memory_dependency_current.py",
+      "sha256": "28b7ec78434e218290451be24eb27726ea71d43ccb17845cf2fa1b8bfccd343e"
+    },
+    {
+      "path": "backend/memory_extraction_service.py",
+      "sha256": "ed6cddaf7b5e4ce86f833f6a292bf1b199884617fbafd5d0cf062cff392f67ba"
+    },
+    {
+      "path": "backend/memory_extractor.py",
+      "sha256": "33bf241c86cdc5c2be69c33232271d48c30aa432ffc5617c55ea5b8a4fc43172"
+    },
+    {
+      "path": "backend/memory_grounding.py",
+      "sha256": "6c8c28c4322adfd61d84ad4a1d361d10f80ed81aaf15fcc6f0002068a669c756"
+    },
+    {
+      "path": "backend/memory_ownership.py",
+      "sha256": "e068ff701cf2c133d1fe207275f2bd28564a34b8d1ad3cf028ff283ac4ac2476"
+    },
+    {
+      "path": "backend/memory_privacy.py",
+      "sha256": "fbbcba4482a3af814acb1e757e5529c0aa9b689aa1cb2f278d11f103e9727590"
+    },
+    {
+      "path": "backend/memory_reconciler.py",
+      "sha256": "295761b8857c516289c8ccf67feca5702b6823a76eedce41e676b34228ae0f7a"
+    },
+    {
+      "path": "backend/memory_reconciliation_service.py",
+      "sha256": "b39136d96561242c6a2e815c283e94c0fcc71bbf3c884a1a390902b2955168cf"
+    },
+    {
+      "path": "backend/memory_retriever.py",
+      "sha256": "bcfbbd2fa6089ec1b9fd13dd7ffba671607b705d5c3e38034a17290e72c2ea65"
+    },
+    {
+      "path": "backend/memory_router.py",
+      "sha256": "0461a07be8cdab594ab4525ff85c3d0d177da02faacf292973ccde4b9cbdbe2c"
+    },
+    {
+      "path": "backend/memory_schemas.py",
+      "sha256": "ac857956ddaad3c56aa154b5c8b0c027bbce52fc9f1dab6b4aa509a7163fbae5"
+    },
+    {
+      "path": "backend/memory_service.py",
+      "sha256": "62749e6df7868bb8f57fa16cf4024ced6b1685a7cae8a2e6c8be8334a9aba764"
+    },
+    {
+      "path": "backend/memory_source_context.py",
+      "sha256": "559b28ec410e827b7cdf9573dc1d131b36191b4d82ac47b4c415eed31ca5b5e0"
+    },
+    {
+      "path": "backend/memory_temporal.py",
+      "sha256": "d4e1a96d8fd459655a642cebff1b0706321c7b7ddecced545425ebfdc4d269f2"
+    },
+    {
+      "path": "backend/memory_use_policy_service.py",
+      "sha256": "e3cf2e0df75be2a78447eec3f61778833405d6700b13c5e779e12ee945f13c7d"
+    },
+    {
+      "path": "backend/message_ownership.py",
+      "sha256": "f0d8c7cd574c32e9a55d9fc1de9032799de09930d90787c375256efde4b0168a"
+    },
+    {
+      "path": "backend/migrations/env.py",
+      "sha256": "42446d681cb162ad13928723ca9c02a9a3ceb49fb61d5fc1e4496fb4fd9a1c70"
+    },
+    {
+      "path": "backend/migrations/script.py.mako",
+      "sha256": "9de33d713cf5dc0ae8e92e6addb563e70a00ca15f825ea08d7871a80c702303f"
+    },
+    {
+      "path": "backend/migrations/versions/20260930_0001_create_chat_tables.py",
+      "sha256": "439bacd62a36222431ad177c905082e2d49db51511ed0d1eee4c8e89fda42361"
+    },
+    {
+      "path": "backend/migrations/versions/20260930_0002_add_user_name.py",
+      "sha256": "f91ae2518aabf2888dc59d860c93236d40d0ec905de593ad2ac07150d8e726ec"
+    },
+    {
+      "path": "backend/migrations/versions/20260930_0003_add_chat_requests.py",
+      "sha256": "3a431bd02709e7606bf9dd84a0bd49a23a7603c5023c442cf2eb7fec39d5b969"
+    },
+    {
+      "path": "backend/migrations/versions/20260930_0004_add_memories.py",
+      "sha256": "595e360a6b058918731d65d75d0fe2ffac70231a45eee7d344516ecc02c6c849"
+    },
+    {
+      "path": "backend/migrations/versions/20260930_0005_add_memory_extractions.py",
+      "sha256": "8f0fa62ae39858d5bd546933fe07434db0919fdee3808a72b9383ad004e525e8"
+    },
+    {
+      "path": "backend/migrations/versions/20260930_0006_add_memory_reconciliation.py",
+      "sha256": "5f4d6339f2c9266563818083dbb490cf9a2bcb64f3554c2de9c0bc5cfc93d63b"
+    },
+    {
+      "path": "backend/migrations/versions/20261001_0007_add_memory_extraction_lease.py",
+      "sha256": "5be5026d1f88131b1c2ef79ecf4c5669abd43cfeeb7a096ee626b423599f90ba"
+    },
+    {
+      "path": "backend/migrations/versions/20261001_0008_add_agent_actions.py",
+      "sha256": "cd9fd9bada5a6d5effe0e42cf5092bc67ed9cd29d9dd208a495edcb27beff02f"
+    },
+    {
+      "path": "backend/migrations/versions/20261002_0009_add_emotion_events.py",
+      "sha256": "2985c3ca3af46831d1cb87bafd20195e4e984e4bc0a170989689e207631bb37a"
+    },
+    {
+      "path": "backend/migrations/versions/20261002_0010_add_daily_life_events.py",
+      "sha256": "0f9e39a4e6ae11d2b1760394f15fd5b18dbc17593a1e8658d84bd562eb947c0c"
+    },
+    {
+      "path": "backend/migrations/versions/20261002_0011_add_dream_goals.py",
+      "sha256": "5ce90e2be3a537afd3838888d84cf783b6230e674be3184078eea86de9f231bc"
+    },
+    {
+      "path": "backend/migrations/versions/20261003_0012_add_schedules.py",
+      "sha256": "37f8c24c645151a4b4ce995c3d10c9996e8b6ab8e04f379c44c831be71011d92"
+    },
+    {
+      "path": "backend/migrations/versions/20261003_0013_add_place_events.py",
+      "sha256": "7199470c93c33f8c353e2d6f473a76cf2c7142b0e1abce194345b84bd820c6dc"
+    },
+    {
+      "path": "backend/migrations/versions/20261003_0014_add_body_state_events.py",
+      "sha256": "6a155f52ff61fc11ed7d613c68f865f89159d866cf16909e01cf7d58d5848b29"
+    },
+    {
+      "path": "backend/migrations/versions/20261003_0015_add_cognitive_state_events.py",
+      "sha256": "098f9f031016c612710ca7fcbcf1e4fdd6f055b313bbe3259b31055e004b5f39"
+    },
+    {
+      "path": "backend/migrations/versions/20261003_0016_add_recommendations.py",
+      "sha256": "2eb1db7f6a0a5816fb6f5ab3394a838f046cfd950c40c9e56b866baa38909acb"
+    },
+    {
+      "path": "backend/migrations/versions/20261003_0017_add_relationship_events.py",
+      "sha256": "19c922faf7e4ee0b13b253f0b024b0c04ff8a3be9fc9c261b108f69819c40fc9"
+    },
+    {
+      "path": "backend/migrations/versions/20261005_0018_add_auth_identities.py",
+      "sha256": "264acb298a3a5ccbc75d4d86ee90752078ed4a093055c5d4639da7ce78a67d1f"
+    },
+    {
+      "path": "backend/migrations/versions/20261006_0019_add_admin_access.py",
+      "sha256": "01d81cb0c31ecd1f79cf851514f741eb68b3af991e43ac26f017947af1ba27c1"
+    },
+    {
+      "path": "backend/migrations/versions/20261006_0020_add_account_deletion_audit.py",
+      "sha256": "f5139484c6f522b387c34230a5d40fe6aed74fe783f0250f451f7f5b56ed9f20"
+    },
+    {
+      "path": "backend/migrations/versions/20261008_0021_add_activities.py",
+      "sha256": "a4184a6c634e3788d6cb09d7fa35fbcecb45a45a0bc766dc0036f875af608249"
+    },
+    {
+      "path": "backend/migrations/versions/20261009_0022_add_object_mentions.py",
+      "sha256": "5e0dddb8af892d61c4cb067a95d3b70c23be2aeb6c077b885126f87ed3d79988"
+    },
+    {
+      "path": "backend/migrations/versions/20261010_0023_add_object_identities.py",
+      "sha256": "f7962989f3c37b1b7e94e4ea415969c0086291a29e29af1a21bdf383331163f1"
+    },
+    {
+      "path": "backend/migrations/versions/20261010_0024_add_thing_transition_plans.py",
+      "sha256": "698fee98d79f6baec9d8c3542c361bb2febe3258b59716ea0f9002e8c9f46c31"
+    },
+    {
+      "path": "backend/migrations/versions/20261011_0025_add_thing_application_history.py",
+      "sha256": "fbba5c0aae51b0a7df149b32ff582746b09fbc55eb60a5ce50dd4daa9c3b585f"
+    },
+    {
+      "path": "backend/migrations/versions/20261024_0026_add_chat_request_lease.py",
+      "sha256": "6b8ffb2cb5902aee9c547f983fb368ebc6c489da69d1384ea68ee1cf4ad6fc8e"
+    },
+    {
+      "path": "backend/migrations/versions/20261025_0027_add_chat_request_expiration.py",
+      "sha256": "39d268df0b15d4d1317bbb876a9d52417ad164dfe2ab009542366d4fc6de4b37"
+    },
+    {
+      "path": "backend/migrations/versions/20261026_0028_add_memory_use_restrictions.py",
+      "sha256": "f1845a8b0256754cb2d518eac7aad741c8182d726bc7f2702de4aaef28c90ec3"
+    },
+    {
+      "path": "backend/migrations/versions/20261102_0029_schedule_crud.py",
+      "sha256": "15843ac4efbe78448e4552d387244eeb6d758ddb9f49f051aef64fd75ab591d8"
+    },
+    {
+      "path": "backend/migrations/versions/20261102_0030_schedule_recurrence.py",
+      "sha256": "9d64f8d1180229b35573ff0e1d3518e715688ffe8f1dc6710e45bdc59c300f3b"
+    },
+    {
+      "path": "backend/migrations/versions/20261119_0031_goal_daily_links.py",
+      "sha256": "b50cefba58e16982c2456aafe98915bacdee7d1b6f27d060b35e66a871f2a997"
+    },
+    {
+      "path": "backend/migrations/versions/20261119_0032_goal_progress.py",
+      "sha256": "39771cc6690a1e1a5131f3bcd7531967e7807f20cb885cb4e52e1eb288860067"
+    },
+    {
+      "path": "backend/migrations/versions/20261121_0033_daily_life_revisions.py",
+      "sha256": "12ee39e71d9acd71bc12e66e3b614305abde64ae0a8e0ef2c6dbc8c9b12f3f1d"
+    },
+    {
+      "path": "backend/migrations/versions/20261127_0034_place_memory.py",
+      "sha256": "e212ef910c0daf9b821e00b4f92df66107e0e8d89579dba780ad2af77079bdc2"
+    },
+    {
+      "path": "backend/migrations/versions/20261127_0035_thing_reports.py",
+      "sha256": "c98074b9d8e940aec790efb24744cac0a875c8ce551b2a4cc6ceaa992564238e"
+    },
+    {
+      "path": "backend/models/__init__.py",
+      "sha256": "9b067a4a47b859d2cdddb7f182ddc22c1726132435f2e63cc4497c0338a6a5f1"
+    },
+    {
+      "path": "backend/models/activity.py",
+      "sha256": "71795b34c882000bc9a76dbf0ec963d43e02d9fe913a2828067d0a7982febc7d"
+    },
+    {
+      "path": "backend/models/admin_audit_log.py",
+      "sha256": "877c8b24962092055bfe6428885737c18350733240f6b8b396f848ce18c3ea85"
+    },
+    {
+      "path": "backend/models/admin_break_glass_session.py",
+      "sha256": "29be807d2152982f68db0b418b9e3af188317dfdac098c2ce10fb9da8f3099c8"
+    },
+    {
+      "path": "backend/models/admin_grant.py",
+      "sha256": "18d0622a705886c973c6bc5c19a1cd2977f5befb4fd2649e604a40ca4df3e44c"
+    },
+    {
+      "path": "backend/models/agent_action.py",
+      "sha256": "7c4d91803b37a28f42295ef97ebb49b4015ec0a0d93ea700fdb5d7607412f0e1"
+    },
+    {
+      "path": "backend/models/auth_identity.py",
+      "sha256": "b0bab32b241bdb04c1656b17306556f668288e898c2e11eb67e1be51288aa4ec"
+    },
+    {
+      "path": "backend/models/body_state_event.py",
+      "sha256": "1ab689db039ea1f61f88fae3b76ef2cface92137a18fd4e2ca7137200fbd821a"
+    },
+    {
+      "path": "backend/models/chat_request.py",
+      "sha256": "eef2f8bbb5dcc98de65a17a937ab4725f550fb91fe24119b7e0151c3827d82d4"
+    },
+    {
+      "path": "backend/models/cognitive_state_event.py",
+      "sha256": "80f42de27afefd5b2c02832e9ff6cc39216b6e45c81e0e7422bbdc2dcd66f6c3"
+    },
+    {
+      "path": "backend/models/common.py",
+      "sha256": "121854ba68fcb4f7480f08c594d7aa0c4310a5c3886f0ef40ac8d572cb6d68da"
+    },
+    {
+      "path": "backend/models/conversation.py",
+      "sha256": "857036607516f4e5a00bd840a9f9ddd16eb9943740f6f32bd03ca91895966e18"
+    },
+    {
+      "path": "backend/models/daily_life_event.py",
+      "sha256": "1c84c765b93844b62eb41d15f00ef517a8db565dd0bc4c59a7e97704334f75f8"
+    },
+    {
+      "path": "backend/models/daily_life_event_revision.py",
+      "sha256": "6fbad17d53154138804cb7764b8914739254c700a181e8404a46af97d3c44bbf"
+    },
+    {
+      "path": "backend/models/dream_goal.py",
+      "sha256": "3324b9b252bb6d342c6cf1326f36f5b9a4f0ad58fe68a4a28706752127914425"
+    },
+    {
+      "path": "backend/models/emotion_event.py",
+      "sha256": "545ce9ce3897087d62b3d521d37821a6b9c6784787ffb78e0341cc2a59a4def8"
+    },
+    {
+      "path": "backend/models/exact_quantity.py",
+      "sha256": "4e8da290aa929fab2e7b506a91f5540558d3e48bb42b92f6b9a0fc8475ad5a6a"
+    },
+    {
+      "path": "backend/models/goal_daily_link.py",
+      "sha256": "c77df19707a727a3a2da79fc2d629c2de596f356a0e8eb4f44d80d33ce43730d"
+    },
+    {
+      "path": "backend/models/goal_progress_event.py",
+      "sha256": "55b6fa1007e0767e766477880ac5ad86597be7cde270a7df7449c2511ba7ddbc"
+    },
+    {
+      "path": "backend/models/goal_progress_spec.py",
+      "sha256": "48eb856d878988a2832bce7a8af7c9918decebc26b06f5c86917da6e27f054db"
+    },
+    {
+      "path": "backend/models/memory.py",
+      "sha256": "11a760a207bac2bb8b42fb48e7f889cad5107f094096ddafb400f0b028773e33"
+    },
+    {
+      "path": "backend/models/memory_extraction.py",
+      "sha256": "353538be8436d722302db1d35df8f96a972afd128a0e238b3ad12946b6b25ad7"
+    },
+    {
+      "path": "backend/models/memory_use_policy.py",
+      "sha256": "2c255c496f89155210a5eb3f7d4569379f1e2da2e55782b2689b5621de378771"
+    },
+    {
+      "path": "backend/models/message.py",
+      "sha256": "5dee39feab1a0184914645d47e3dcc420b5b4a8cd4be39154232f98f27ba234c"
+    },
+    {
+      "path": "backend/models/object_alias.py",
+      "sha256": "ca558d963a47fbf5962b43d55abc5533818f23e35d210cf0ffd81ca45cefbf91"
+    },
+    {
+      "path": "backend/models/object_identity.py",
+      "sha256": "f4b7bd7a233d00d217b593236df82429a5f497dce84848dbcbc3bb87062a5974"
+    },
+    {
+      "path": "backend/models/object_mention.py",
+      "sha256": "a7c034120eef7584f8b5e7965c39e4c69524e2699c1de02ad83a355e58f83532"
+    },
+    {
+      "path": "backend/models/object_mention_identity_link.py",
+      "sha256": "727b6e5d9037a6fbca18d9d3adadb671a964c278e9a8f6fcb2026b25fb94da1d"
+    },
+    {
+      "path": "backend/models/place_event.py",
+      "sha256": "631c78ae9cfc62590d036fa2efcad0332a4856fe2f0a3fb6ace038c4ef83c8cf"
+    },
+    {
+      "path": "backend/models/place_memory.py",
+      "sha256": "198a332fd1142fa2023468cbebb9aebbad9c22509339313caaaeba31b0868b96"
+    },
+    {
+      "path": "backend/models/recommendation.py",
+      "sha256": "1f1ab0f9cbf8bba5d1e0842c68509dd2eb5404a4e8b807740b3e5975a81283d7"
+    },
+    {
+      "path": "backend/models/relationship_event.py",
+      "sha256": "20ee08fcee26caa88285ef329159961e7721bab7128104af917f71e5b96d6a67"
+    },
+    {
+      "path": "backend/models/schedule.py",
+      "sha256": "ba2bfa69259212d167fc2638192787c40d80d1ea7a66f86508dfc0dbe4b6271f"
+    },
+    {
+      "path": "backend/models/schedule_series.py",
+      "sha256": "c4064125851b595d751d3cdcc0ca861cecde47f8654761441dba1667b682d076"
+    },
+    {
+      "path": "backend/models/thing_identity_transition.py",
+      "sha256": "28c981cbf80779ff64239f6e858eaf296566340cc7a40e4085ef3eae75f9cb32"
+    },
+    {
+      "path": "backend/models/thing_report.py",
+      "sha256": "d291646e64b45f32c81e18d99516d3ed9fd1c83a6ee60cbf34a0344149561c75"
+    },
+    {
+      "path": "backend/models/thing_transition_application.py",
+      "sha256": "e54d772083d29a60c3d5b3e4b9a4c5eb3626cf3cc4aef1be89395334099a9f4e"
+    },
+    {
+      "path": "backend/models/user.py",
+      "sha256": "e60c125be7f8154bc733471a8c9b1380329f66f8c2255e2038f634bbc9b23397"
+    },
+    {
+      "path": "backend/openai_analyzer.py",
+      "sha256": "2d52ce7d7cb51c659bcd85226fe8de014728305e7715162a53aebe3141dec040"
+    },
+    {
+      "path": "backend/private_model_access.py",
+      "sha256": "d9bb238dbd7191ae5bd88f045aa08f5b703a486babe4172e6477be376e8b7761"
+    },
+    {
+      "path": "backend/requirements.constraints.txt",
+      "sha256": "20812f981153b119eb92ea516f5cd6913aa36ff0e9381c9db65d9df7f5bb63be"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "sha256": "e503433a4db7bdec43901ae6dd0c8b5e2ca51a3257f60d139c5ee4c9b4c1d6a7"
+    },
+    {
+      "path": "backend/resource_budget.py",
+      "sha256": "0c09ca7d5ae63865acadb8f1e1ec47c4f0fc4dcf2c471f9fecfd534e3f8df521"
+    },
+    {
+      "path": "backend/run_eval.py",
+      "sha256": "cc27f813a309aa54fd09789c93f1f834acd64e45db986b0da547203e2d6fe13d"
+    },
+    {
+      "path": "backend/schemas.py",
+      "sha256": "e2cbd32d608b05316bfc7bd9c8c8b4cafdbcd680bda87209d21cad705645041a"
+    },
+    {
+      "path": "backend/scripts/__init__.py",
+      "sha256": "34d61ea3a01f3fae68cdd2f8800a473f34a1b1e3d78ab03b226fe975a1e8cd00"
+    },
+    {
+      "path": "backend/scripts/dependency_inventory.py",
+      "sha256": "8c4848be5868a5b7d9ba83ef50957e6675b265dce07a6118487b0a8c7cf4a251"
+    },
+    {
+      "path": "backend/scripts/grant_admin_role.py",
+      "sha256": "723c662acb2a9f15381e210d3e147ee51dca360c7d085da449abae0afe4df6b4"
+    },
+    {
+      "path": "backend/scripts/link_supabase_identity.py",
+      "sha256": "dc97828e085147b9ab5eea42da524af99213503e0235918d622de3bf26839d36"
+    },
+    {
+      "path": "backend/scripts/purge_deleted_accounts.py",
+      "sha256": "a8c713687c407ddcaecb28080e8f35eb566cdf5a25d5d55a43e69a82fc4b2466"
+    },
+    {
+      "path": "backend/security_config.py",
+      "sha256": "eb96e14d8d73905a3463cd74668175cf9a751440dec614f188123a70380b54f9"
+    },
+    {
+      "path": "backend/security_rate_limit.py",
+      "sha256": "f2c169799c6c8621a455e9a65f5e15e2bb2c6bf935575e78c6b458bb3ca42607"
+    },
+    {
+      "path": "backend/supabase_auth_verifier.py",
+      "sha256": "5cb68099b0839ed9300525d671749f9b89cd41b6e400111dd1bb7ed41a34eb80"
+    },
+    {
+      "path": "backend/test_cases.json",
+      "sha256": "ee78a5006a9f4bba59138d91aae803872bb30aa080a19eff48cba533955da5c4"
+    },
+    {
+      "path": "mobile/App.tsx",
+      "sha256": "b9cb08c507d94d5fade4e792aeb23b8eb021164e90fe1e7b030408da1083618e"
+    },
+    {
+      "path": "mobile/README.md",
+      "sha256": "e675bb69d4bc483ee22af609fbab4d1dc9fc3cdc9326bce27b2827d21333b3d9"
+    },
+    {
+      "path": "mobile/app.json",
+      "sha256": "dcf76467b503a1fd0af67444caf18604dcbb4d99f2a3019f4c9262c5ddaf09ae"
+    },
+    {
+      "path": "mobile/package-lock.json",
+      "sha256": "6372219da101668963eb16335005579144f2ac7e51fbe57955634b38c23d57b7"
+    },
+    {
+      "path": "mobile/package.json",
+      "sha256": "55b5f3f139ec16974c314a6d09c05e30c80353dc5774e27d37215fb68d65f8f1"
+    },
+    {
+      "path": "mobile/src/auth/accountDeletion.ts",
+      "sha256": "936a611a4dcbaebfe5225c2bcae84fd80f9cdb7dbcbe2e7811ea0172dbc69b29"
+    },
+    {
+      "path": "mobile/src/auth/accountIdentity.ts",
+      "sha256": "191cea356c3b5ff51b311cc0c80d5cc7b54a845076d2f1b3af247c010ae9ef4a"
+    },
+    {
+      "path": "mobile/src/auth/authSession.ts",
+      "sha256": "cd45f74031a74278c633bf7fbd3956e12c6c2d5baa34b701ffaa3cbdcd7a9422"
+    },
+    {
+      "path": "mobile/src/auth/authSessionStorage.native.ts",
+      "sha256": "97ca061d672c2f5fa6254f4b956fa0453441230c57e311a69f6b23a5ed54d592"
+    },
+    {
+      "path": "mobile/src/auth/authSessionStorage.ts",
+      "sha256": "3def19ed0d93888ff5981a1adbff5b72d886d231bbfb39f90a532cd8319d3bd8"
+    },
+    {
+      "path": "mobile/src/auth/authSessionStorage.web.ts",
+      "sha256": "ad81105ee78a4ece36bb931ca82f9b411be974351788b2f9999bbfa8036e2066"
+    },
+    {
+      "path": "mobile/src/auth/chatAuthFetch.ts",
+      "sha256": "549b6dbcfe22dba384c0865e6d316bdd820c5374ebb3a45299a3fdb033a864ec"
+    },
+    {
+      "path": "mobile/src/auth/googleAuth.ts",
+      "sha256": "dbf1e7c8d5ae032dcba15a22d906347c076340d6b7ace38d6e88cdd674d29863"
+    },
+    {
+      "path": "mobile/src/auth/kakaoAuth.ts",
+      "sha256": "22d7f087991d734237c1015371757aa89736949491d1bf4828c0c1562f22b132"
+    },
+    {
+      "path": "mobile/src/auth/naverAuth.ts",
+      "sha256": "f15e97b527cd1092a32405c969021ff507486658a21fe6e9e439c2a58e444364"
+    },
+    {
+      "path": "mobile/src/auth/socialAuth.ts",
+      "sha256": "e06fd0852596765259681c1d950c2f32ff6b44f46efadabecd8eaec3c44be68f"
+    },
+    {
+      "path": "mobile/src/auth/supabaseAuth.ts",
+      "sha256": "ea38cf607627e8bb8b0768ef57f8711f4d26f28060ae1d642f69d039deca8efe"
+    },
+    {
+      "path": "mobile/src/constants/appConstants.ts",
+      "sha256": "1a4e441bd7b5ccbbbfd5ce53d9a42ca604ed280849548e9dbfa9078a5c02cdc5"
+    },
+    {
+      "path": "mobile/src/constants/authConfig.ts",
+      "sha256": "aad4a3f62007c229abc30a6cec02b7ef0648e8c6e040c7bd8c7b796e449d5fb4"
+    },
+    {
+      "path": "mobile/src/constants/storageKeys.ts",
+      "sha256": "7ba5ae74550281184c9fecb0e8f25cedcfa20b2115b67379e40e35882629d62f"
+    },
+    {
+      "path": "mobile/src/features/auth/AccountDeletionControl.tsx",
+      "sha256": "9bd152e438b6393b2bbab58e1c137dd02b491eb43ecf4e202ef0db5c41c8bce7"
+    },
+    {
+      "path": "mobile/src/features/auth/AuthGate.tsx",
+      "sha256": "286cc52bedffa3b2adf6828d0419665ce5d357aa6bf5ab49f33bce816a495124"
+    },
+    {
+      "path": "mobile/src/features/auth/GoogleMark.tsx",
+      "sha256": "379d8b1edabb5b64d683237f167133ebc31296ecf3499c2f4ddbfee4d113b932"
+    },
+    {
+      "path": "mobile/src/features/auth/KakaoMark.tsx",
+      "sha256": "f2071ef8ce9a961d324f987b5576daa4f151e2be3e102766e30bb2754f2e0602"
+    },
+    {
+      "path": "mobile/src/features/auth/LoginFeature.tsx",
+      "sha256": "ec544429ed3674919ad5729785ee84bf78aeddc7e7199025d2d1367757fb87c6"
+    },
+    {
+      "path": "mobile/src/features/auth/NaverMark.tsx",
+      "sha256": "54716ac2bfcb96ae4e101b51a7e0d451f58d2c713dfea6a16aaec7473ea5b860"
+    },
+    {
+      "path": "mobile/src/features/chat/ChatFeature.tsx",
+      "sha256": "ce7571dc79d4ffc7ea3b10545c2a046c71770475eee4cee4aa2758f7415ca0b9"
+    },
+    {
+      "path": "mobile/src/features/dreams/DreamFeature.tsx",
+      "sha256": "6418fbaf9bf22b4d28158cdd1e83839d64f62ef9a80d771fe88158f4b918988a"
+    },
+    {
+      "path": "mobile/src/features/dreams/DreamProgressSections.tsx",
+      "sha256": "ea796ddecc534da9d5860b70fabc6cf6c5a2df33175d559fd69a7708c8413cc7"
+    },
+    {
+      "path": "mobile/src/features/dreams/GoalProgressCard.tsx",
+      "sha256": "02ed455eb1844c13318447c102e2cef9aa7d6a6556ca814a8acb23e92f6dee49"
+    },
+    {
+      "path": "mobile/src/features/dreams/TodayMeSection.tsx",
+      "sha256": "e546ccad7744bf10fb0decac58984128ed392b6f277e5b1c058901d0211e2920"
+    },
+    {
+      "path": "mobile/src/features/dreams/dreamActions.ts",
+      "sha256": "2f9d86777da59f094ddceb2d825342746b0c4ade3dd75d739c726d324aa9e857"
+    },
+    {
+      "path": "mobile/src/features/dreams/dreamDisplayLogic.ts",
+      "sha256": "b5f08ea6e535c6866d28d879f1a1d1abffb15638043bded5592bb5802ec8f66b"
+    },
+    {
+      "path": "mobile/src/features/dreams/dreamProgress.ts",
+      "sha256": "c762fa41ee1566ea339982f433ec3023d3f33a7a1c930d060cbbac87b38a44b2"
+    },
+    {
+      "path": "mobile/src/features/dreams/dreamRoutingLogic.ts",
+      "sha256": "391128e3f099ccdb6f904ba9ff522bcb5b5324ffa11a93dfdc9baafd1d8f6bd7"
+    },
+    {
+      "path": "mobile/src/features/dreams/dreamViewModelLogic.ts",
+      "sha256": "2faa073f37d1b670a8c14d83c79948efa903ef071fb7e77274d75636d0fbd939"
+    },
+    {
+      "path": "mobile/src/features/dreams/todayMeLogic.ts",
+      "sha256": "d5bd8ba5948c73db83f1db3a7c90d72ac0ba31d9220bf7c75371b2e400849063"
+    },
+    {
+      "path": "mobile/src/features/emotions/EmotionFlowFeature.tsx",
+      "sha256": "1cfeb29adfc3d2f064e07ffb4b98023f8a35046802e12a3e05203daf6c8580a3"
+    },
+    {
+      "path": "mobile/src/features/emotions/emotionFlowLogic.ts",
+      "sha256": "e48131d417de812b3a48518e6e6c0fb0edcb741b209c6f3d94c5af1f854a6079"
+    },
+    {
+      "path": "mobile/src/features/projects/ProjectFeature.tsx",
+      "sha256": "b7384b60109758b630eed54a1d79f71a5b46d6d7eab8a2bec42eca032ea61a21"
+    },
+    {
+      "path": "mobile/src/features/projects/projectActions.ts",
+      "sha256": "8edf7f29fa05cfc8c06ec6e1085b812ef92d9ccf01340459cb89cd867dbb4ee0"
+    },
+    {
+      "path": "mobile/src/features/projects/projectRoutingLogic.ts",
+      "sha256": "3941cf070367ca69861ac4e797240ec75f71dca8abdda00b05456db8ee16517f"
+    },
+    {
+      "path": "mobile/src/features/routines/routineActions.ts",
+      "sha256": "d6b0ba61bea955c0b4021219e213119dc52b1316c36a258fa6379071219675cf"
+    },
+    {
+      "path": "mobile/src/features/routines/routineRoutingLogic.ts",
+      "sha256": "5f60c20e29a48f7fd81b2a25914d708185a3ea8c9332a3068cb3db285cf379aa"
+    },
+    {
+      "path": "mobile/src/features/traces/DailyRevisionRecords.tsx",
+      "sha256": "a0f710ad61811dd5d49e37eb3699f273b778c7178a04099e2b78d9b4c1409c2e"
+    },
+    {
+      "path": "mobile/src/features/traces/DailyTraceSection.tsx",
+      "sha256": "b92f95c91fd7084740fa8fb3a8a49fb829826f26572b19f2b50574f448a1bea7"
+    },
+    {
+      "path": "mobile/src/features/traces/dailyPieceLogic.ts",
+      "sha256": "da2740ec9636383fa0164053abc3dd50d02e888805a7cd3bf37da05a196b2aea"
+    },
+    {
+      "path": "mobile/src/features/traces/dailyTraceActions.ts",
+      "sha256": "92203212c11fb69b4f9682dd806afb8eabae6ff50765e6be51e9fe1bb5fb81a4"
+    },
+    {
+      "path": "mobile/src/features/traces/dailyTraceRoutingLogic.ts",
+      "sha256": "4a2b9de1d9d570a00667cbc353b3ea2435277a9123b2dc963f5bd9a7113beb76"
+    },
+    {
+      "path": "mobile/src/features/traces/lifeScheduleRoutingLogic.ts",
+      "sha256": "a805e65da953c03042ff4f9526296fd29229d60041a73a2460d6f077740174b0"
+    },
+    {
+      "path": "mobile/src/features/traces/traceFeature.ts",
+      "sha256": "c51e590960e4f5eae333b21a5395dfb3fa2c7d239cfedd569c638b7c4b055b40"
+    },
+    {
+      "path": "mobile/src/noie/accountStorage.ts",
+      "sha256": "1b7e17af38d0d52c6d21045276458534887cc29dcc213c82b0dda2708a395bde"
+    },
+    {
+      "path": "mobile/src/noie/achievementAdmission.ts",
+      "sha256": "c5a9a5b4f9a891426c33e8b38771f7a2979855a1a0dd7b31db7a7e11348fecd0"
+    },
+    {
+      "path": "mobile/src/noie/constants.ts",
+      "sha256": "b85de6fd5a8d8e917d5f3436924cfa3decfda151fa4e0072b7d9b4224cf0666a"
+    },
+    {
+      "path": "mobile/src/noie/dailyConsentApi.ts",
+      "sha256": "f40ebb24915d760ddf43c323526b56089e019c9facd1859a6066f71440592976"
+    },
+    {
+      "path": "mobile/src/noie/dailyPieceCandidateLogic.ts",
+      "sha256": "26ae4634124f9075e862fbc0af55042e45e9c579f3db74795957afe28924a563"
+    },
+    {
+      "path": "mobile/src/noie/dailyRevisionApi.ts",
+      "sha256": "7b6fb020a7f95d1aa62971531b6489422ff5aa38b0d3240109d15c6a25c65297"
+    },
+    {
+      "path": "mobile/src/noie/dailyTraceCandidateLogic.ts",
+      "sha256": "8660cfbaaae6f996174ffdff65e473813b209aba0fea8f56bd6ec5f1387e6b22"
+    },
+    {
+      "path": "mobile/src/noie/dailyTraceItemLogic.ts",
+      "sha256": "68016caf14dac0eafdc14d58c52f269781bb68d4976fec9b1a09a675161bfe47"
+    },
+    {
+      "path": "mobile/src/noie/dataMaintenanceLogic.ts",
+      "sha256": "302e7629a5925f2544a697c17565ea1c7b68a9214e46835774d43e758006f2ac"
+    },
+    {
+      "path": "mobile/src/noie/dateUtils.ts",
+      "sha256": "176b0119e34b83a7399ab0eb2182dc3cf58f05d700b00e422797785ed5bb53b7"
+    },
+    {
+      "path": "mobile/src/noie/goalProgressApi.ts",
+      "sha256": "c053d17b17da1fb86f238eb64514d804a650dbc0dbaecfda807d3b2d09b1b8a1"
+    },
+    {
+      "path": "mobile/src/noie/localDailyApi.ts",
+      "sha256": "a42ba950299bc2422604bef0bfa5759d1f237fef3983e9416b0ef0dd34190909"
+    },
+    {
+      "path": "mobile/src/noie/localDailyChatCommand.ts",
+      "sha256": "3bf2bbda3a217f9c505bcf0520e95471b0d04b34caa51185c2ba16c4f19daf39"
+    },
+    {
+      "path": "mobile/src/noie/memoryLogic.ts",
+      "sha256": "f6bf21e063f31fd8171f6af2b7ce572f201b4767149addfdcc29c75595ecb6ae"
+    },
+    {
+      "path": "mobile/src/noie/noieApi.ts",
+      "sha256": "387ccb73275370314bd84caf0cc92edd730e4e2d9a70e92a190a456e1550a33c"
+    },
+    {
+      "path": "mobile/src/noie/normalize.ts",
+      "sha256": "663922f967b9edfa91516f66bfb4fca1c956d4d6def2fa1fb75559107dbfc410"
+    },
+    {
+      "path": "mobile/src/noie/pendingChat.ts",
+      "sha256": "6738b67e61526f4c2e6cbe75950e34e6e18a6e33704d8a671f30f80c7c610889"
+    },
+    {
+      "path": "mobile/src/noie/placeReviewApi.ts",
+      "sha256": "e92825caf2854805a593058d4ad4e7c88c2c45264ef7eaea44ea8617f68f5480"
+    },
+    {
+      "path": "mobile/src/noie/progress.ts",
+      "sha256": "ecb5455bf3db584c89de21abcb9fd4fd1ff4e7b50daf875504c1aeb65508e607"
+    },
+    {
+      "path": "mobile/src/noie/proposalDisplayApi.ts",
+      "sha256": "179bb91b3f71f6fb5c4ba6135c5efdef1058b7258ede5eafcd9ccbea27db0f74"
+    },
+    {
+      "path": "mobile/src/noie/proposalView.ts",
+      "sha256": "632d7760bd6b54b93d7dea2c0dfecc7f2b5b5b71161f9f23134cd4d250d0900f"
+    },
+    {
+      "path": "mobile/src/noie/restoredProposal.ts",
+      "sha256": "9655476275a73cf8e3d42ec0b9d40551e0b562fb115212dee9c878fac53c1711"
+    },
+    {
+      "path": "mobile/src/noie/saveDisplayLogic.ts",
+      "sha256": "723310da51b45df6b64100d272267e87e23df6a2fedfc783d976247cb70ab607"
+    },
+    {
+      "path": "mobile/src/noie/saveRoutingLogic.ts",
+      "sha256": "4f621a7546e588b93ab69ae5d4ff86b0ed4151bdb0330b11f5955db985c035a9"
+    },
+    {
+      "path": "mobile/src/noie/scheduleChat.ts",
+      "sha256": "5b8b7ab4aae92906acc529fda0ce41e75eb53da4a201d9acfec62a1c4b2453d0"
+    },
+    {
+      "path": "mobile/src/noie/scheduleCompletionError.ts",
+      "sha256": "103d3c2110825927c599fede7dc054885f63f4ca2a32ccd45d6117da5d657832"
+    },
+    {
+      "path": "mobile/src/noie/selectors.ts",
+      "sha256": "01c4fa41c3c2bfe61075ee8a3add39abf0bffcce1488efb88da68126cd1eed67"
+    },
+    {
+      "path": "mobile/src/noie/storage.ts",
+      "sha256": "728c5627d66bf753b45fb7483c36bbff2d4c5bbd1465ef1edaaed53522511a06"
+    },
+    {
+      "path": "mobile/src/noie/titleLogic.ts",
+      "sha256": "45dc1ffb6df0c3c4ce55588f24673c6d1d845d497e0cc0202098d7952962f3a9"
+    },
+    {
+      "path": "mobile/src/noie/types.ts",
+      "sha256": "e940d6b685ba8a6497fa00166d8ada6f4815860cc2588222a3cfdcd04e65c8f8"
+    },
+    {
+      "path": "mobile/src/styles/appStyles.ts",
+      "sha256": "201c3ad2a15bd21715c140c5d3609399d01112b7ca27fe89e4d158aa317448d2"
+    },
+    {
+      "path": "mobile/tests/accountStorage.test.cjs",
+      "sha256": "76108540eab070c1f08f096765daee3abb643cfbec3590e4314a5365d20d0413"
+    },
+    {
+      "path": "mobile/tests/achievementAdmission.test.cjs",
+      "sha256": "6273d2978919a1df635ddc5a18adc2770535175dbaef6a52978ebc05c2f0356a"
+    },
+    {
+      "path": "mobile/tests/auth.test.cjs",
+      "sha256": "39ddd55b29c259b3b7de57fb80beaca614d12632425bd4ee108fb123110648be"
+    },
+    {
+      "path": "mobile/tests/dailyCancellationChecks.cjs",
+      "sha256": "cd381facdcb02e1d215d232114593cf6114db94d4a44d3b86aa6fc137e618400"
+    },
+    {
+      "path": "mobile/tests/dailyConsentChecks.cjs",
+      "sha256": "d69b4ac2ae620ba665aaa0d0ce6cd5f2ea89451ae704d2c6bf32b58531d38b62"
+    },
+    {
+      "path": "mobile/tests/dailyDateRestore.test.cjs",
+      "sha256": "ecf0644621351f02113c90a6dbd45d8d4cb461b4c69b575d5de4f7b011b867f2"
+    },
+    {
+      "path": "mobile/tests/dailyRevision.test.cjs",
+      "sha256": "631597e0ad93843edde113c963614675450b126dcc86ec73ceba77fe10576d06"
+    },
+    {
+      "path": "mobile/tests/goalProgress.test.cjs",
+      "sha256": "c204b91355058beed0c5fff4b8019488ed4929f1c2509b8745405da5a883064d"
+    },
+    {
+      "path": "mobile/tests/objectDialogueChecks.cjs",
+      "sha256": "467bd65cb548c45e7ae978bc103173a6617ca055d38ce05791416d9237e7da33"
+    },
+    {
+      "path": "mobile/tests/offline_gp24_build.cjs",
+      "sha256": "0d1f032612fc947da403262e8a8ad29a63c1fc4c582b3b327f82eb50464da5d3"
+    },
+    {
+      "path": "mobile/tests/placeDialogueChecks.cjs",
+      "sha256": "9d0bc871df56d6a9f185634ede8379bf7e8bfcd2981ddad5bf978186c44817ab"
+    },
+    {
+      "path": "mobile/tests/placeReviewChecks.cjs",
+      "sha256": "4f01e6c7bb161e3c19a078e93504eda5d0efccdc9e1014646ef786bf0af85c3f"
+    },
+    {
+      "path": "mobile/tests/proposalView.test.cjs",
+      "sha256": "cbe30a292a06c6de52fbd4711eecdd076181dba066d65877b9b8f3d9e9a84998"
+    },
+    {
+      "path": "mobile/tests/restoredProposal.test.cjs",
+      "sha256": "ef0d6f56d55c0dbb0d0a7de30bd56c849e232e29aafd1012187d777b5b026440"
+    },
+    {
+      "path": "mobile/tests/restoredUnreferencedResponse.test.cjs",
+      "sha256": "bbd8ca9605b68be90e7706a968cd622c0ac75cff32513bae57ef35a399c0cc12"
+    },
+    {
+      "path": "mobile/tests/taskResponseChecks.cjs",
+      "sha256": "2c58f2c02295a6d5fbc5889361b0fd99610906608490b3b607a270086f93b0ff"
+    },
+    {
+      "path": "mobile/tests/transition.test.cjs",
+      "sha256": "f8b29420f56bca661c0ca6409461762f25cd24013f504b156f284979153775da"
+    },
+    {
+      "path": "mobile/tsconfig.json",
+      "sha256": "11eab6367e71484e2f1651fe7dd47bdbec002ad4e0f4842e9b08c527e08aeac0"
+    }
+  ],
+  "tree_objects": [
+    "100644 blob 75157c3a0d375ffbc98615acfe86a93d58386589\tbackend/.env.example",
+    "100644 blob cff554307a5ed1be8d696184e709d0e13a7d0224\tbackend/.gitignore",
+    "100644 blob 93195de01867521cdc7c8c8936bd5e59bad11982\tbackend/BODY_STATE_V1.md",
+    "100644 blob 87b25a2bba92e7612195d8ecbab3c94001d133e4\tbackend/COGNITIVE_STATE_V1.md",
+    "100644 blob 127c7ba47c1a01a3f7370f5099ef2c3b4ba0f4f8\tbackend/PLACE_V1.md",
+    "100644 blob c6f7b20cb98c342f63f2e5ba2f4088d5698c4f08\tbackend/README.md",
+    "100644 blob 453a3ac5d52fd3a11280505e2a810643ce8167fc\tbackend/RECOMMENDATION_V1.md",
+    "100644 blob b1e6c50ab377fa1640307c0d2b22dc385b4902a9\tbackend/SCHEDULE_V1.md",
+    "100644 blob fc65e0d6c982f4606a9f5bfe7d861f74c0167ae8\tbackend/account_lifecycle_service.py",
+    "100644 blob 303be65d421f475fc950a09a75c1d5e134cb0ce1\tbackend/account_router.py",
+    "100644 blob c22dc705fd03f30d0984daffe8edaa92211be6d8\tbackend/account_write_guard.py",
+    "100644 blob 143c48616b049274f38af14401b63bb44b84a586\tbackend/admin_access_service.py",
+    "100644 blob 8a3e1ee462219162d33e9d8a9cae746b7a2d9ff1\tbackend/admin_router.py",
+    "100644 blob 501dba37b81533c2dd4ddcd4ad3afe58a0d5ae36\tbackend/agent/__init__.py",
+    "100644 blob a61f96dd9add8fcc1c10b483cee9a3f0a603339b\tbackend/agent/action_ownership.py",
+    "100644 blob 0a34bcb21d95946052986175afa6d36eca70d7dc\tbackend/agent/action_router.py",
+    "100644 blob 00767dc3dc35068498b6bf5a4a78d8b163f667d1\tbackend/agent/action_schemas.py",
+    "100644 blob 0f258f104db547146b1750f88e44d6d26ecdd88c\tbackend/agent/action_service.py",
+    "100644 blob bf1a06f00e0ceb59632ef0c61ecaff086709f454\tbackend/agent/activity_comparison.py",
+    "100644 blob bcd31b34a1c3d53c24a7226ed72796b870c5d8f7\tbackend/agent/activity_recorder.py",
+    "100644 blob ee01d5795ba026ab98d70b69c3778f7b6e700cdf\tbackend/agent/activity_router.py",
+    "100644 blob 50068157a61339d3f89a5d712fd52f9fe68c3d99\tbackend/agent/activity_schemas.py",
+    "100644 blob 0c7a71f2c839d7eebbd32e24d7887bc19d0a26b0\tbackend/agent/activity_service.py",
+    "100644 blob 4db3dd2c8cabe2b0415d025f19732426b8c21681\tbackend/agent/behavior_proposal.py",
+    "100644 blob 34296e12ff1c7050955e23bcda790148862fbd0b\tbackend/agent/behavior_router.py",
+    "100644 blob e043efbc0eb9e6babb778e443289424eef1b1090\tbackend/agent/behavior_schemas.py",
+    "100644 blob c8647d1c411d15f38f5d042a17b1d2cba42a457a\tbackend/agent/behavior_service.py",
+    "100644 blob 6afe7b30ae1ed2dd99ad56dbe4e00c4f8767d0bd\tbackend/agent/behavior_specialist.py",
+    "100644 blob 3690a422f9a3cbb3ebd0645b19b6ace13bfcafe7\tbackend/agent/body_state_event_router.py",
+    "100644 blob a407bbd9ca920cca9b8141bc1b987796b8d93537\tbackend/agent/body_state_event_service.py",
+    "100644 blob 854591af1460a21cb41cc61b60104636623d508c\tbackend/agent/body_state_schemas.py",
+    "100644 blob 5bc3ff405a9e26e563d8475bf6ee11f116fd1b4a\tbackend/agent/chat_recommendation_binding.py",
+    "100644 blob ccde3320e5f02138896492400c0add8224bcbf28\tbackend/agent/chat_schedule_binding.py",
+    "100644 blob c1daff78f6427316b2b86854eb8b65304739b72c\tbackend/agent/cognitive_state_event_router.py",
+    "100644 blob d4a1a3ea51557b964cc0bf57ab788f3dbb131068\tbackend/agent/cognitive_state_event_service.py",
+    "100644 blob 60eb7244e7fc196a53c033e6aada9abc19ef70b7\tbackend/agent/cognitive_state_schemas.py",
+    "100644 blob 4e2fba5e697e23639fef7f49b533f6973aaa3fa1\tbackend/agent/create_object_identity_executor.py",
+    "100644 blob 890ef251a8be041a633179f8343b024ae150e554\tbackend/agent/create_schedule_executor.py",
+    "100644 blob cb6f7372ef8a18232c9c92d49fa78f6943c7efa3\tbackend/agent/current_utterance_judgment.py",
+    "100644 blob d2e4ab82fcad5e2f773fb12d9fd81421eb1d73c1\tbackend/agent/daily_derived_binding.py",
+    "100644 blob a2186a262da89f8cfa5585b2ac5352902d48c398\tbackend/agent/daily_life_event_router.py",
+    "100644 blob 3bd0ee43829ad065da4024876fc3b188cfa4c4f3\tbackend/agent/daily_life_event_schemas.py",
+    "100644 blob 2a95cca61aabcd621446e03b485902dcd3a9a3b5\tbackend/agent/daily_life_event_service.py",
+    "100644 blob a570750faf0fed5529f51cce1d531b5b54f10965\tbackend/agent/daily_life_schemas.py",
+    "100644 blob b725bc2f49dc8fe78309a97146def985537f0021\tbackend/agent/daily_revision_executor.py",
+    "100644 blob 279212e407781c74162d4a495252c149ef31ef99\tbackend/agent/daily_revision_input.py",
+    "100644 blob 44acd0bd585df729cfc4bec9dadad285ccc01d49\tbackend/agent/daily_revision_schemas.py",
+    "100644 blob e29d83820933f1537f6787433e75ee32d172dff0\tbackend/agent/daily_revision_service.py",
+    "100644 blob 450c6eda6e305dafcee54d945b6b0efd2efbd01f\tbackend/agent/daily_write_admission.py",
+    "100644 blob 6b421be6b9f62d90c73eddb6b6d2b2965a39f893\tbackend/agent/declared_record_binding.py",
+    "100644 blob 4a7e7e84e0f111a13b82fd3f07970483979b99ce\tbackend/agent/dream_goal_event_router.py",
+    "100644 blob bbdf21aa2f1a92a9a2b2ad7c061226e2b2cad81e\tbackend/agent/dream_goal_event_schemas.py",
+    "100644 blob d103a85700d974bf4dbbb73d503a064389fe77e3\tbackend/agent/dream_goal_event_service.py",
+    "100644 blob c89a660fc0d83518f3a1b86b92969ebc631ca92d\tbackend/agent/dream_goal_schemas.py",
+    "100644 blob a8e35a78f3f33d1d1e848504d98fbef50a8fe686\tbackend/agent/emotion_event_router.py",
+    "100644 blob 2c1060907130de053512d84ce69f3d88c7c820f0\tbackend/agent/emotion_event_schemas.py",
+    "100644 blob 4024507e411c4b291eb343fa86148a298e04d175\tbackend/agent/emotion_event_service.py",
+    "100644 blob 643c603ae388e111e3d69b725d44c447c35b3b80\tbackend/agent/emotion_schemas.py",
+    "100644 blob a06e2049d2ba7b3d3a91291b826b6d12bf2471a4\tbackend/agent/executor_registry.py",
+    "100644 blob bca572487996b495eeeca4b38be4051f8790476b\tbackend/agent/executor_service.py",
+    "100644 blob 95fe829f7d4ced8030e42271547b9783d7762033\tbackend/agent/future_work_suggest.py",
+    "100644 blob aacf3307521898cbb398aef94906b74e482d313d\tbackend/agent/goal_daily_evidence.py",
+    "100644 blob f44cf39eb9b9d90b6508a9d3158d776ea6503e02\tbackend/agent/goal_daily_evidence_schemas.py",
+    "100644 blob b9f346c437fe9d2feb15063169e8654842fb8021\tbackend/agent/goal_daily_link_executor.py",
+    "100644 blob 820b8f0f422aae3945e44044339a5bd11aab1a71\tbackend/agent/goal_daily_link_schemas.py",
+    "100644 blob 66b783714bd54ebbb453334e681891de3d841042\tbackend/agent/goal_daily_link_service.py",
+    "100644 blob 1f50890bce566bd293bc5b07e2d9bd211b155ecf\tbackend/agent/goal_progress_card_router.py",
+    "100644 blob dc88b77cdc177b4e82b2c98b3740b73917ccc917\tbackend/agent/goal_progress_card_schemas.py",
+    "100644 blob fa76f55f0a66960c6f62f965c41abdde134d270d\tbackend/agent/goal_progress_card_service.py",
+    "100644 blob bf0438ad5fed1d27e699c9239d09c1e0563facb2\tbackend/agent/goal_progress_executor.py",
+    "100644 blob ee970052bf6b281979b53e1a2357d5bb6d0f5fca\tbackend/agent/goal_progress_schemas.py",
+    "100644 blob f949ae152c5392b9c3b7e768ff36e7a43fa96139\tbackend/agent/goal_progress_service.py",
+    "100644 blob 3c9968418ab913d19e5fce14d4ca4c2bf1151262\tbackend/agent/joint_judgment.py",
+    "100644 blob 450ddfef88855d4e1a2de12ac5aa4224487918e8\tbackend/agent/lv4/__init__.py",
+    "100644 blob 896f3fe35ef21d75d9dabfd837b8f55a3e2dedb6\tbackend/agent/lv4/arbitration.py",
+    "100644 blob 04f70580b71f1019d1e9d0c1d812417017ac4ef1\tbackend/agent/lv4/arbitrator_context.py",
+    "100644 blob 8569f617415e070cd393b2adec989de828a34735\tbackend/agent/lv4/arbitrator_specialist.py",
+    "100644 blob 99bc5185cad92577e22d4cef451a1c4b4072cdfd\tbackend/agent/lv4/behavior_adapter.py",
+    "100644 blob b52088c7ebb6b04151a1fd08c5c2ade149669e38\tbackend/agent/lv4/collaboration_context.py",
+    "100644 blob 65d3c6f53d7a37a9f5d78c921dcb068f1de68e52\tbackend/agent/lv4/collaboration_pipeline.py",
+    "100644 blob 057ec2449d482ac5129b6b4b79af32b548a5591d\tbackend/agent/lv4/context_bridge.py",
+    "100644 blob 7d231a2658f638fe32d88e0ecb1473d6d0a52da8\tbackend/agent/lv4/critic_arguments.py",
+    "100644 blob c78a534a422ed5b5bf35e614d49d7e4c4081786b\tbackend/agent/lv4/critic_claims.py",
+    "100644 blob 6b798d6205f057f796b3d6fc272ec8231ae87448\tbackend/agent/lv4/critic_context.py",
+    "100644 blob 75be84b82dd9af93ffe24c4ced74cbb44c648007\tbackend/agent/lv4/critic_specialist.py",
+    "100644 blob f2aafbafd60e3d5806833beec295dc0ac2aad72d\tbackend/agent/lv4/failure_diagnostics.py",
+    "100644 blob 1fcfb79736c4e3baa16c8d3e0f21e7d9517056e0\tbackend/agent/lv4/goal_context.py",
+    "100644 blob 8c5e33dd25c3acec241832161ad7a2483adc7ba2\tbackend/agent/lv4/object_context.py",
+    "100644 blob 201e3bd26d26380110fb31b9e70fcbc2c8b06a0b\tbackend/agent/lv4/object_question.py",
+    "100644 blob 2a2e939b84a1535f6f8e4463a2446d96181f982f\tbackend/agent/lv4/place_context.py",
+    "100644 blob a246f63a1a56357bad15b83bde98d518204cbf54\tbackend/agent/lv4/place_question.py",
+    "100644 blob b7a03203847b4f8fea98770b2b82f8bfbbe55ec2\tbackend/agent/lv4/profile_reconsideration.py",
+    "100644 blob 7286500073cdd5d68aa80d180c696a1631b5b35c\tbackend/agent/lv4/read_providers.py",
+    "100644 blob 84008915286d0199673032610df8d6700175facb\tbackend/agent/lv4/recommendation_adapter.py",
+    "100644 blob 0c91554124640145d478331a798a888a94013d86\tbackend/agent/lv4/recommendation_context.py",
+    "100644 blob 9b9303d1d45696d89aabca4514a5d2f7debcd25b\tbackend/agent/lv4/recommendation_specialist.py",
+    "100644 blob 31faa8ab9021a7c0423c9516107821a3aa92627f\tbackend/agent/lv4/reconsideration.py",
+    "100644 blob 94b6b7fa8112fca1cd52ef582d431623138b801b\tbackend/agent/lv4/registry.py",
+    "100644 blob 3a9256986558f57669b714df9b312d32669ceb60\tbackend/agent/lv4/relationship_advice.py",
+    "100644 blob 52c3120b9b21393dcf72d691639d2897f91642de\tbackend/agent/lv4/relationship_source.py",
+    "100644 blob 6c5c043fd402ed3453d1abc5921f9aee9fe6c796\tbackend/agent/lv4/schedule_ordering.py",
+    "100644 blob 72db7bf1a9109d1337a994e391f24fa55f3c0504\tbackend/agent/lv4/schedule_source.py",
+    "100644 blob d5030f9f04b5343f929d116274b2fcac274929a5\tbackend/agent/lv4/schemas.py",
+    "100644 blob 11d1e33d420ab4267ecaa26de69672c631904407\tbackend/agent/lv4/specialist.py",
+    "100644 blob b8952c6a1c8f040278fc522c252fc4ca215eb0bc\tbackend/agent/lv4/state_context.py",
+    "100644 blob 6274ef5b7fa34ec63c40996e60e72b6eed620e74\tbackend/agent/lv4/state_specialist.py",
+    "100644 blob 3206051a56027a20bc0b4d78e196b81c06697071\tbackend/agent/object_action_admission.py",
+    "100644 blob d8ee557044c7a8d94ee24fe35965b89d19f902ca\tbackend/agent/object_dialogue.py",
+    "100644 blob 434c41e12f5765d444b0b87f7273f6f978114d47\tbackend/agent/object_identity_schemas.py",
+    "100644 blob aec9325fd3d5192ed8f647b4fff0e696978e065f\tbackend/agent/object_identity_service.py",
+    "100644 blob 9c80151af56863c18646c0d6cb931811162faee2\tbackend/agent/object_mention_schemas.py",
+    "100644 blob ceec82bde65af368e0479b8912f9ce3829a95a06\tbackend/agent/object_mention_service.py",
+    "100644 blob 87b7f68619f7d254fc30b84700e1958ece3141c1\tbackend/agent/object_question_binding.py",
+    "100644 blob cab274b7ab4976645f65754255bdc8aea8554d3d\tbackend/agent/object_reference_schemas.py",
+    "100644 blob 35346cd34fba2ea7160f8168dc76032bfad81a24\tbackend/agent/object_reference_service.py",
+    "100644 blob 88bff4baf9b8007ccf6746f50fa740f0ba9d7d1a\tbackend/agent/orchestrator.py",
+    "100644 blob a4f600c0d63e63858476bc984db4eba5036d2ff1\tbackend/agent/place_dialogue.py",
+    "100644 blob 2933cb47915dd2ae68348c043f2f455d09bcd5ca\tbackend/agent/place_event_router.py",
+    "100644 blob 9d66ca1489785b271ae772aa1735418e17146528\tbackend/agent/place_event_service.py",
+    "100644 blob b4edbb914f88d797fd7d5189754968fd52284246\tbackend/agent/place_experience_service.py",
+    "100644 blob 497d72b1c5b52ba35488d1e8493984c5c6d99ec9\tbackend/agent/place_identity_read.py",
+    "100644 blob c4c6a07f0c8b4c082d86264d2ecb73fdeb75f297\tbackend/agent/place_memory_executor.py",
+    "100644 blob 664bf08034b2dc3c760a836a1142ec5944f1aaea\tbackend/agent/place_memory_schemas.py",
+    "100644 blob 411c5e083f9df7def73b9f34bc24ec49c77c1fd2\tbackend/agent/place_memory_service.py",
+    "100644 blob 388110256321dba1aa5a6505ae16f0a10c11890f\tbackend/agent/place_question_binding.py",
+    "100644 blob 28f588f22f91aabaad85aa5390177a6735e2cbae\tbackend/agent/place_read_scope.py",
+    "100644 blob 9f806879261459052ba697b6abd523c6dadcb152\tbackend/agent/place_report.py",
+    "100644 blob ac077ea395ad2278ae6664690ae30a33fba179d5\tbackend/agent/place_review.py",
+    "100644 blob 5494d534fe55495fa994147cdbc23ea162b1d726\tbackend/agent/place_schemas.py",
+    "100644 blob a249894e36bcbdcd98b7f5502ebd7ce2f4ac0bb7\tbackend/agent/place_suggestion.py",
+    "100644 blob 8ee117da499297a9f2306a9b78491044a524b21b\tbackend/agent/prompts.py",
+    "100644 blob 8011e47c6bc8b552aa90c12eb5e1675f92c8f9b0\tbackend/agent/recommendation_context.py",
+    "100644 blob 44e6edfd75dd94233e979f3a3d1ca10faa22afa6\tbackend/agent/recommendation_intent.py",
+    "100644 blob b7569188d77ff66d411669a54a8eed4f19300c6c\tbackend/agent/recommendation_router.py",
+    "100644 blob 09a29c5e2664f6533b89b9845a9b21e8fc7a3bdd\tbackend/agent/recommendation_schemas.py",
+    "100644 blob 5197e298855a578f89e83f254fc7bb8973b042f5\tbackend/agent/recommendation_service.py",
+    "100644 blob 3465e6887459838bbf16f6b0bbc65d2851ca2640\tbackend/agent/record_body_state_executor.py",
+    "100644 blob 9b55703b562b6d38b83d605a6f1d8c06fae57023\tbackend/agent/record_cognitive_state_executor.py",
+    "100644 blob 749fab35f4d1d5175e4ae1656780507ae4dffce8\tbackend/agent/record_daily_trace_executor.py",
+    "100644 blob 9bc2df7c0efc89ca375e65339e32df45185ec72a\tbackend/agent/record_dream_goal_executor.py",
+    "100644 blob 996170f6825d092888547ca60d151b980818fe38\tbackend/agent/record_emotion_executor.py",
+    "100644 blob 4852b627b48ead5281c125f4730de118482db8b5\tbackend/agent/record_place_event_executor.py",
+    "100644 blob 5bde95318e0f2674debd8f2c02a2d50d83b82a19\tbackend/agent/record_relationship_event_executor.py",
+    "100644 blob e07382ed0135e92105774aa1b56d4c1937d6da1e\tbackend/agent/relationship_action_binding.py",
+    "100644 blob 0c05c4b2fd34059e234e47ac6fd17bd6a8bc9ca1\tbackend/agent/relationship_event_router.py",
+    "100644 blob 5a028642d13b4ae684d3d3edc487e41f67a83eea\tbackend/agent/relationship_event_service.py",
+    "100644 blob 2c81860b8e2d78567dffa2a9dbd7edbb717de0c2\tbackend/agent/relationship_meaning.py",
+    "100644 blob f3e03a3374ab62cbfb26e2060c4d04cd7a9c61d1\tbackend/agent/relationship_schemas.py",
+    "100644 blob 734ea6bc0dc01c4f8594e3d9c3cd592d3a3a60f0\tbackend/agent/relationship_temporal.py",
+    "100644 blob 764a5def7cae36c7e0e949e6ffc6d244f1f728ad\tbackend/agent/router.py",
+    "100644 blob 4a6390a65777573e669b6f6f386838a90fce180a\tbackend/agent/save_object_mention_executor.py",
+    "100644 blob 305fc90bcea0d000708f6f8ff7b1e3deaa7cf061\tbackend/agent/schedule_chat_guard.py",
+    "100644 blob cd8a8ad83f197e27017550d1c0f4764e1bf42941\tbackend/agent/schedule_chat_schemas.py",
+    "100644 blob de5b8f8036dd13c689e25b2fefaf5203614b9e50\tbackend/agent/schedule_chat_service.py",
+    "100644 blob a13671bfac50513413fb4e8752c9f7e65bcfee90\tbackend/agent/schedule_contract.py",
+    "100644 blob 797f82d64a1ab91f61fec680383613d05e1a6459\tbackend/agent/schedule_evidence_reader.py",
+    "100644 blob 0b298590f93648174d8e779410114471f5516577\tbackend/agent/schedule_evidence_router.py",
+    "100644 blob ddeac7829a7b3e5e4434caea3c02dcb4a2460077\tbackend/agent/schedule_evidence_schemas.py",
+    "100644 blob f0e5854ff67d48b5ab490a0bdd44bb4d1c46151e\tbackend/agent/schedule_evidence_snapshot.py",
+    "100644 blob a1bfaf02525574bc4e50d5ac655c7d2227805c12\tbackend/agent/schedule_evidence_source.py",
+    "100644 blob 6ee3b5b95e73b71a44c834f838bc9feb2f8ee744\tbackend/agent/schedule_executor.py",
+    "100644 blob e1e0585bc68f2ae3ef35462fcd770d2f50cbfb0a\tbackend/agent/schedule_interpretation.py",
+    "100644 blob e7a42136bb535ebbbdcca0356e16270f68d455b6\tbackend/agent/schedule_personalization.py",
+    "100644 blob 1e62b56b970b2ca11eb48a2a356da6d8afec624b\tbackend/agent/schedule_preview_router.py",
+    "100644 blob 43a4087ac64182b5377d8bcf2a1a97295e29fc43\tbackend/agent/schedule_preview_schemas.py",
+    "100644 blob f854e2a1f655368d43be4107584d101f6b97d14a\tbackend/agent/schedule_preview_service.py",
+    "100644 blob 56765e187b59bd4abf5228d4b648a14c009d7861\tbackend/agent/schedule_recurrence.py",
+    "100644 blob 2a1e1924f16b79d55403421ce8a00343d14b6869\tbackend/agent/schedule_recurrence_schemas.py",
+    "100644 blob 77578a72f8c6c41744c7c4bb614d9370e37925aa\tbackend/agent/schedule_router.py",
+    "100644 blob 527abb1538e44e530573dc4cd8d61e624a8b25e3\tbackend/agent/schedule_schemas.py",
+    "100644 blob 0a436815b8378790e4e320aba5ad3bef332e050f\tbackend/agent/schedule_semantic_schemas.py",
+    "100644 blob 384ff8f7e12e54dca15487affbb772c8adb67438\tbackend/agent/schedule_semantics.py",
+    "100644 blob 59303a056ff1df46c439dfac71558f5e0af747c0\tbackend/agent/schedule_series_executor.py",
+    "100644 blob 15c58f32c19bc1a65ec8d9302864e2eb4f721cc9\tbackend/agent/schedule_series_router.py",
+    "100644 blob dcdcf4c2b0f6999c74c12fe666eee9b3ef07b2bb\tbackend/agent/schedule_service.py",
+    "100644 blob a285c2b47953afe8f32052226d7c1bb1552bbbd7\tbackend/agent/schedule_temporal.py",
+    "100644 blob 1a4f38a60a8d6e420ee118d668a7d5b8cf9ec685\tbackend/agent/schemas.py",
+    "100644 blob daac354ac0ef024dba51523816b0d2a4d1a11771\tbackend/agent/semantic_grounding.py",
+    "100644 blob ca30ac7ff7c5cdc23bd8f49aa4ee5be7081bf7b5\tbackend/agent/state_record_binding.py",
+    "100644 blob a95de1409c134c9d38560d9deee76cf54b454493\tbackend/agent/suggest_recommendation_executor.py",
+    "100644 blob a640645f683fa16e1d3944bbfda361e215900399\tbackend/agent/task_plan.py",
+    "100644 blob c8308db7cae31c7a4114c3a0637c71678f8c3bcd\tbackend/agent/task_response.py",
+    "100644 blob 8e7e6346353460d063084a83e5d16d59d5f55b3c\tbackend/agent/task_response_binding.py",
+    "100644 blob 19d3c1fb0e4d56510dc7abb4756b10a9ebf35b3f\tbackend/agent/thing_app_router.py",
+    "100644 blob 27e853d69eda6d2407a8bfd48fce4cac094afe2f\tbackend/agent/thing_app_schemas.py",
+    "100644 blob b7d04c70ae78b4c0e84ab684553bcd6ea4dd0cd6\tbackend/agent/thing_app_service.py",
+    "100644 blob 530028618f03636c86aabc97b9e4a1dfdee7ee94\tbackend/agent/thing_apply_schemas.py",
+    "100644 blob 6dedf8713ea5bf2e9ed4b3b8ebdc048196e6952d\tbackend/agent/thing_candidate_adapter.py",
+    "100644 blob 8a418e80ef9c8bba692a3aa4cf85f69223734d5a\tbackend/agent/thing_correction_service.py",
+    "100644 blob 8b8b5c708fa4bee25207c03726699a20c5d6d46d\tbackend/agent/thing_effective_service.py",
+    "100644 blob 2e0a8ea766444be7c38953e0cdc81e356674e0aa\tbackend/agent/thing_information_schemas.py",
+    "100644 blob 512fe6b9a71c8e59a61a2fba805413299bf45dcd\tbackend/agent/thing_information_service.py",
+    "100644 blob 50d0052b69f8b65a625644307946504d77ea3e2a\tbackend/agent/thing_management_executor.py",
+    "100644 blob eedb60a12058a6596870f9caec6001c25d2dbdc4\tbackend/agent/thing_management_schemas.py",
+    "100644 blob ba0a0a7ce2d03c679c657bd62441e37b8132d4d6\tbackend/agent/thing_management_service.py",
+    "100644 blob 60b4d21fe27bdf10ffdd6e9398764ad2f9d407af\tbackend/agent/thing_reference_schemas.py",
+    "100644 blob 1f2b9654da23fbcff1475804ae73c8e2dd5293e7\tbackend/agent/thing_reference_service.py",
+    "100644 blob 5cfb82e8d9a6653dbca54cf6f61b7af18a73a2e8\tbackend/agent/thing_report_dialogue.py",
+    "100644 blob b1cdbc950fa42bf1a561a95e92ec344f69fd8859\tbackend/agent/thing_report_executor.py",
+    "100644 blob 91eb2bd0271fa14b39e9418ee68eb0170bcc8b9b\tbackend/agent/thing_report_parser.py",
+    "100644 blob c44e1504d1d722f21dd723adee76c1b706c083f4\tbackend/agent/thing_report_schemas.py",
+    "100644 blob affaf2351d67688c7d8da9ec072649670586adf4\tbackend/agent/thing_report_service.py",
+    "100644 blob dce602334b7c4e26a7583c3ba2a246b4460b5581\tbackend/agent/thing_suggestion.py",
+    "100644 blob e9b92d41b84308863ecc44267ea4e10ce592dff4\tbackend/agent/thing_transition_executor.py",
+    "100644 blob d9c48731fd6ce59260b438bdfffdf967d8cbcd2c\tbackend/agent/thing_transition_schemas.py",
+    "100644 blob fd8c668069f1040a304a101e498e439120e25709\tbackend/agent/thing_transition_service.py",
+    "100644 blob 402198ab191c97bacdbb05d10b42fff0f3f50e0d\tbackend/agent/tool_gateway.py",
+    "100644 blob af394f07d96d0dc52fe81ffc5b3c16080d2c418b\tbackend/agent/tool_policy.py",
+    "100644 blob 318d1029feb1562b1c1dd5f782b84464c713d2a8\tbackend/agent/tool_registry.py",
+    "100644 blob b21fcfb65fb842706ff8a46ebbf49adf3e99c760\tbackend/agent/tool_schemas.py",
+    "100644 blob 1f3d3e9b8dd742e6d96b090559326b215c4dbd72\tbackend/alembic.ini",
+    "100644 blob d014e9ef78d88a637637e9b3f7d513d7f004ec65\tbackend/auth_account_link_service.py",
+    "100644 blob 066beb90d1e042bab93717f00671d92b19785d5c\tbackend/auth_bootstrap_router.py",
+    "100644 blob 7b612ccb3a739bc8f8327bf74e907675727314af\tbackend/auth_bootstrap_service.py",
+    "100644 blob 422bfc2de3ec7f769bdc3fbf8a7fb9149107280d\tbackend/auth_context.py",
+    "100644 blob e07b49827fa9d3015b2c8e910b395514a2604663\tbackend/auth_identity_service.py",
+    "100644 blob 7659d03ee2d091643254de34facee211d75d9f7e\tbackend/auth_ownership.py",
+    "100644 blob 25e7eb93aa88375fa10357a9650f156b4b488946\tbackend/chat_agent_integration_service.py",
+    "100644 blob 27b6978ced9ceae06f5d6f3517a12bf6a45e6a8a\tbackend/chat_background_observability.py",
+    "100644 blob f054b8619ed466d4ce64858aa8e37e80cfbca2b2\tbackend/chat_completion_guard.py",
+    "100644 blob 7bcf5792872f21c337f6a948d7a9a4e0e2d59184\tbackend/chat_expiration_service.py",
+    "100644 blob 0a0e4722aace9ffe983c805dd955166377a7bfef\tbackend/chat_persistence_service.py",
+    "100644 blob 7cfc9c400062615d7f40ad87e6df3fa5b58d06b3\tbackend/chat_recovery_router.py",
+    "100644 blob b1b111b1947272225ccbbf493a8834a7fbe64817\tbackend/chat_recovery_service.py",
+    "100644 blob 42639abe6415abf94e9ab870c0fb2ac03534783a\tbackend/chat_request_lifecycle.py",
+    "100644 blob 3bf799bcff89cf792c449824660137356967e0dd\tbackend/chat_storage_router.py",
+    "100644 blob 5e9256ec61c714f4dcd488a906f6c98c5ce6a352\tbackend/chat_storage_schemas.py",
+    "100644 blob 2c9a5b761d57d5744f2ce1b402a804877091263e\tbackend/chat_storage_service.py",
+    "100644 blob e4f6424537770e778290fb8529aa626773a5139b\tbackend/daily_trace_analyzer.py",
+    "100644 blob ca5cb01cbe97456e3f93fe2d10487817f31b1dff\tbackend/database.py",
+    "100644 blob 8f501fc6bc346bdf0eaab3ad2d4ad158d1d8cb58\tbackend/emotion_analyzer.py",
+    "100644 blob 2f0dd6ce1ea87abb7c17aac9360e030426f66412\tbackend/eval_results/eval_results_2026-07-07_1318.csv",
+    "100644 blob e4b79159bdc0ccb1ce70732bb8ed8a233da299f3\tbackend/eval_results/eval_results_2026-07-07_1318.json",
+    "100644 blob ff875d3260c1f8ee40f832e66a08fbb369c1e0a1\tbackend/eval_results/eval_results_2026-07-07_1329.csv",
+    "100644 blob ec16b54944027070defa6cce0cb8535f4f04e61e\tbackend/eval_results/eval_results_2026-07-07_1329.json",
+    "100644 blob 169fadcc0c3fd377db46de859b16ae21a3b1e14a\tbackend/eval_results/eval_results_2026-07-07_1339.csv",
+    "100644 blob 292c8aeb978e64d21d4f368a444d1160bbeeff31\tbackend/eval_results/eval_results_2026-07-07_1339.json",
+    "100644 blob 9fd55d47301c116c6265b8ce737b764809fc1482\tbackend/eval_results/eval_results_2026-07-07_1342.csv",
+    "100644 blob f5e5c1aabf669bfdc9f76e527711cb8a6dd5560b\tbackend/eval_results/eval_results_2026-07-07_1342.json",
+    "100644 blob 5b3200cc205c38d6176b4803fd3be23b0ec120d2\tbackend/evals/a2_arbitrator_acceptance_product_tests.py",
+    "100644 blob 942eee05af623fc0fce29ceee07c4b8c591d920b\tbackend/evals/a2_arbitrator_acceptance_tests.py",
+    "100644 blob 4aa1a5bd946077aee8d57b76c3e06a2d83087fbf\tbackend/evals/a2_arbitrator_product_tests.py",
+    "100644 blob dbedc077ccb748138db8e9f39bcf62a683a84ea2\tbackend/evals/a2_arbitrator_tests.py",
+    "100644 blob 5f77d77d4b1f29dfad2af21be6b5155e5f5916ca\tbackend/evals/a2_arbitrator_value_product_tests.py",
+    "100644 blob 0d8744268501944e030b45a27beedc83d13494a4\tbackend/evals/a2_arbitrator_value_tests.py",
+    "100644 blob 13cc441c9fad16d47c11b2a5c570c8a3e1cadf3f\tbackend/evals/a2_critic_logic_product_tests.py",
+    "100644 blob e98cf4be8aa0f934ab67be8100fe1776eae4e627\tbackend/evals/a2_critic_logic_tests.py",
+    "100644 blob 04aae8e5c16569963f1d554f7bf163538c4a9c45\tbackend/evals/a2_critic_perspective_tests.py",
+    "100644 blob 19a3491286602a043bb3b95227fce85f26258733\tbackend/evals/a2_critic_tests.py",
+    "100644 blob cdb23a824b48b6ecb4190a60c2239f444ca73af4\tbackend/evals/a2_memory_selection_tests.py",
+    "100644 blob 57f64ef60152a7cd21c14381493e1ec4da89a867\tbackend/evals/a2_memory_tests.py",
+    "100644 blob 72c8c07c727b9608d1c64b89f7f4aac7bd5cb688\tbackend/evals/a2_recommendation_depth_tests.py",
+    "100644 blob 3899aece88677e71509cc325244f8364a8dc579f\tbackend/evals/a2_recommendation_reasoning_tests.py",
+    "100644 blob 5d9d3379ddeab5bd39ad040969527f8ea8f4882c\tbackend/evals/a2_recommendation_tests.py",
+    "100644 blob c08c3b88b8c1e8c921f0a898753e812bcbb04339\tbackend/evals/b_reuse/emotion_regression.py",
+    "100644 blob 3d56b7f4d9a56cdfd7b31ed81ad0ab76a1750dd3\tbackend/evals/b_reuse/public_action_regression.py",
+    "100644 blob 4cd2d2252a448124982f8d331a6e137382d7cf39\tbackend/evals/b_reuse/relationship_regression.py",
+    "100644 blob ae092ee49c5fed7b030e03244e8e1426c78ca497\tbackend/evals/b_reuse/run.py",
+    "100644 blob 2536d8ac16bdac9177685e3252cdd8bd296d636b\tbackend/evals/b_reuse/sqlite_fixture.py",
+    "100644 blob bf5c3f9a7df9bda5ec88439ad4e0858d44e758a7\tbackend/evals/b_reuse/state_regression.py",
+    "100644 blob 2ef48e04f2b97baed703fe358ecdd894b64cca1a\tbackend/evals/behavior_acceptance_gap_tests.py",
+    "100644 blob 9e22de6f9db4858c6d47fa395c1356f3c465cf61\tbackend/evals/behavior_corrected_report_tests.py",
+    "100644 blob 3822ada254f46664dacf980500f44d9cc897f64a\tbackend/evals/behavior_mixed_report_tests.py",
+    "100644 blob e8f69649c74ff456c86ee07d0b41d702f6919b0e\tbackend/evals/behavior_partial_report_tests.py",
+    "100644 blob 8aba0929dfbfc9b89d37f85ce8057045f4dc08e8\tbackend/evals/behavior_premise_boundary_tests.py",
+    "100644 blob f1bc3aa959ba46b6fd7a3358c531a6ea93dfd4f2\tbackend/evals/behavior_receipt_consistency_tests.py",
+    "100644 blob 50013ca1f816833025c424333f6a81c271cd557e\tbackend/evals/behavior_receipt_cost_tests.py",
+    "100644 blob e5f35f40e13652571673b69852a981ec6ccf2b39\tbackend/evals/behavior_reply_safety_tests.py",
+    "100644 blob 21de25b32986576a9fa1b101002f5f25aa4defbf\tbackend/evals/behavior_report_recovery_tests.py",
+    "100644 blob a8f60f60c070f7ac8d5230ec76eb33954a23c108\tbackend/evals/behavior_restore_review_tests.py",
+    "100644 blob 9ffb5b59dfbf836dd62023fdcdd5ee2e8a906c51\tbackend/evals/behavior_safe_mode_tests.py",
+    "100644 blob 5bc3581c3afe73ed458881f2a121d7497f048d3a\tbackend/evals/behavior_stage_report_tests.py",
+    "100644 blob 63aab532ae917d259900c18dfa118769a42c5a75\tbackend/evals/behavior_suggest_authority_tests.py",
+    "100644 blob 73c3d57ac14add985c62ad685c76d234a9667cda\tbackend/evals/behavior_suggest_preservation_tests.py",
+    "100644 blob 8e7457deb2e6b3527d460428014086e6f356f70a\tbackend/evals/behavior_temporal_report_tests.py",
+    "100644 blob c8a859d5455a0eecd4a7a86b0233a193a7714930\tbackend/evals/c_daily_life/derived_tests.py",
+    "100644 blob bac8e739c38a86d50aafc0ae7b1fbb80b9c772c5\tbackend/evals/c_daily_life/read_safety_tests.py",
+    "100644 blob 58b76021c001fe9d1e2c67ae001c27e8da692056\tbackend/evals/c_daily_life/revision_tests.py",
+    "100644 blob 13a6da9312da4a63103f4ae9fc923357fc9e6fd0\tbackend/evals/c_daily_life/revision_ui_bridge.py",
+    "100644 blob 617b1c3021d33322c4bd90fa383b54e6ae676253\tbackend/evals/c_daily_life/sensitive_consent_tests.py",
+    "100644 blob 78fe5ac6adb4376374244967c9a45a1faf7b3887\tbackend/evals/c_daily_life/write_safety_tests.py",
+    "100644 blob a4531fef5a4bae5732a1960a29fdbc36d1db47d7\tbackend/evals/c_goal_daily/c_regression.py",
+    "100644 blob 92967c320a58d1fdf46f4588beed4857235ac8b0\tbackend/evals/c_goal_daily/run.py",
+    "100644 blob 728a0e50172a5f94285985e9c9cf4e9bca1e5fbd\tbackend/evals/c_goal_daily_links/link_tests.py",
+    "100644 blob d6e56add6e1740d17c55ab7f4650f7530572871d\tbackend/evals/c_goal_daily_links/run.py",
+    "100644 blob 572b94b3f6c897563405b53455364ac568f07cf9\tbackend/evals/c_goal_daily_links/schema_static.py",
+    "100644 blob 37931a991284f4a2c9e09039ab8e89c9e8e8cd04\tbackend/evals/c_goal_progress/behavior_quote_tests.py",
+    "100644 blob 3ca3609f583746c55fcae32db0457dff9e1f17ab\tbackend/evals/c_goal_progress/card_api_tests.py",
+    "100644 blob 05e6b13626fa99e8aea174dad7ddd7f0f51f61b4\tbackend/evals/c_goal_progress/card_tests.py",
+    "100644 blob a02ca317904095e44eddcf18647bf222b70d157c\tbackend/evals/c_goal_progress/progress_tests.py",
+    "100644 blob 31f30572abd2fd66ef7ea399b86f91a41c2ff639\tbackend/evals/c_goal_progress/run.py",
+    "100644 blob 762f55974306b800e907efaf90c7744261b1dfd0\tbackend/evals/c_goal_progress/schema_static.py",
+    "100644 blob ca54a8c1fc833bb88f2915b41a451a3d254d33eb\tbackend/evals/c_goal_progress/source_use_tests.py",
+    "100644 blob 768a7639e2eafc88dc0d7492b057a637d4d3d0d1\tbackend/evals/chat_seal_clock_tests.py",
+    "100644 blob ff060ba88f633da8f93226089278b74c4025f895\tbackend/evals/chat_test_fixture.py",
+    "100644 blob 3cee35edd2ce73dba67c63ab9e8161885b7a4f35\tbackend/evals/d2_cross_identity_tests.py",
+    "100644 blob 503eb44cd57a08e3f60990abf5fa031762579ef1\tbackend/evals/d2_object_acceptance_tests.py",
+    "100644 blob f2fcca2cadc6870d32813c20e2f6bec8d1ade9d1\tbackend/evals/d3_adaptive_tests.py",
+    "100644 blob f3959e830be6dcd900029963cb745fce2f1bcbaf\tbackend/evals/d3_collaboration_tests.py",
+    "100644 blob 7e7352138628940ff3f72dc8dfab3a3a84bfccab\tbackend/evals/d3_compound_reconsideration_tests.py",
+    "100644 blob 5e29a58ee21fea1f418e3360b0cf2d76d73a96aa\tbackend/evals/d3_current_utterance_tests.py",
+    "100644 blob ae50a7a9d5fb022f5f5ec38ee7f69b5d595b7d62\tbackend/evals/d3_joint_tests.py",
+    "100644 blob d746f878dfed4e043447686308cd1ede3d44c149\tbackend/evals/d3_judgment_tests.py",
+    "100644 blob aaf6d378b3985a280c51260eba8b82fd1972e008\tbackend/evals/d3_long_term_tests.py",
+    "100644 blob d4508d85717a3f139c4a2b935cc3a3582a3eec72\tbackend/evals/d3_place_profile_tests.py",
+    "100644 blob e3fe0622007384abaa1c808957caf97ffe8c79a4\tbackend/evals/d3_profile_reconsideration_tests.py",
+    "100644 blob b615577e0dbd9d04542065a316e76586c1321b5c\tbackend/evals/d3_reconsideration_tests.py",
+    "100644 blob b1755119c095cb4c060418940f7424fcad1a0548\tbackend/evals/d3_synthesis_tests.py",
+    "100644 blob 8b73019c33f0263c20822335c1860d0158d42048\tbackend/evals/d3_task_plan_tests.py",
+    "100644 blob 87e6ba5eefb89faecb00a421dc293bd22d6c495e\tbackend/evals/d_common_hotpath_tests.py",
+    "100644 blob 5b911c01158cfd6d3c00295f60abe0ebc25b6325\tbackend/evals/d_common_tests.py",
+    "100644 blob c5a05f23ea71a23315bb3270cf39d353ad902c02\tbackend/evals/emotion_analysis_eval.py",
+    "100644 blob 28cdf510acfcb0351125061d3b7c50979a2f691f\tbackend/evals/gp24_host/Invoke-GP24.ps1",
+    "100644 blob 9dcc901152177f424353a290d0166bb4abd791c4\tbackend/evals/gp24_host/browser_cases.py",
+    "100644 blob abd3a518bb0961f2189366d34f5192c993f917ea\tbackend/evals/gp24_host/contracts.py",
+    "100644 blob 03d6dc407b1ccfbc54f75fc0ffae6b14f75075a1\tbackend/evals/gp24_host/control_checks.py",
+    "100644 blob 17c56b708368bba4e91436e194bc1b84d9cac67e\tbackend/evals/gp24_host/free_checks.py",
+    "100644 blob 62a318d63005921b75aabc2be87991583dd30a43\tbackend/evals/gp24_host/host_session.py",
+    "100644 blob 3d20db1c6bd0853d5e0242af593a4846309efe2b\tbackend/evals/gp24_host/origin_check.cjs",
+    "100644 blob 6a3af10b9c04dde995b63c7b620f2b270463548f\tbackend/evals/gp24_host/repair_checks.py",
+    "100644 blob ef3a45180e06b33339a8204533161c93e338a0f7\tbackend/evals/gp24_host/selection_checks.py",
+    "100644 blob ba7a827ffb69d791544e7fb2436fa7dc345a5db7\tbackend/evals/gp24_host/server_fixture.py",
+    "100644 blob 0cac16d4a64035b1aa599942d110494de858f414\tbackend/evals/gp24_host/test_origin.cjs",
+    "100644 blob a345468279f7d2e129209770f5fecdfc451b7cde\tbackend/evals/h12_transition_tests.py",
+    "100644 blob 83c82e5b2832d80003ffa1008870abaea8a6fe3f\tbackend/evals/local_model_transport_tests.py",
+    "100644 blob e32df62982a48cf01dd283fdfc5f6b94edd12261\tbackend/evals/markerless_restore_tests.py",
+    "100644 blob 31938d509e235c0a420d2a2320bdc7bea7515e75\tbackend/evals/memory_eval_cases.json",
+    "100644 blob 61625c1084f0fdf5dca25b4e45e213a7a3ad1fb0\tbackend/evals/object_context_tests.py",
+    "100644 blob da31c9f162eb4ad5d78b4cb0a802e2a23f77dc95\tbackend/evals/object_question_tests.py",
+    "100644 blob b85b7e871e1cae2dae8eb81dbcc9d9521afbc98b\tbackend/evals/orchestrator_eval_cases.json",
+    "100644 blob 932de223248b908a889f6f69500858f09059cbac\tbackend/evals/place_context_acceptance_tests.py",
+    "100644 blob bd223b28bbbc9d37bb2e3a4769a9f3c2e024669c\tbackend/evals/place_dialogue_efficiency_tests.py",
+    "100644 blob 58142c6e46b000bffc06995a62d181ee3f6a53db\tbackend/evals/place_dialogue_tests.py",
+    "100644 blob cb0e49f8613682eb1b0827124a80aba3ff659c6a\tbackend/evals/place_experience_tests.py",
+    "100644 blob 8ef09a598425ae77d3a7bdb92a442831e837f59b\tbackend/evals/place_expression_cost_tests.py",
+    "100644 blob e57eb672a62559ea853eecd62ed9f8cbcffc8da4\tbackend/evals/place_generalization_tests.py",
+    "100644 blob 0b9cd7f3cd13394fd7f5dde69d71a01059a7a750\tbackend/evals/place_identity_preview_tests.py",
+    "100644 blob 08c10e12c380855be5bd0686069cc39861497110\tbackend/evals/place_memory_tests.py",
+    "100644 blob e93dc898fa59561d92d8db2427065bc59aa89faa\tbackend/evals/place_review_tests.py",
+    "100644 blob 24c05fd9e4aeb929b4d384c02b992b15a2cec75e\tbackend/evals/place_suggestion_tests.py",
+    "100644 blob fc0a844a1777d48f67411dbe2547ea580658f23e\tbackend/evals/project_checkpoint_eval.py",
+    "100644 blob c8e73649725e117dca5514dc0b5cd8649779835e\tbackend/evals/proposal_view_tests.py",
+    "100644 blob c70fad6cd471e0e9d73b6c1bc37cf8333b5e448c\tbackend/evals/run_account_link_tests.py",
+    "100644 blob c50e2d13ffb0b5a06c748854a9eaecf6cb5dfc04\tbackend/evals/run_activity_recorder_tests.py",
+    "100644 blob 60d61bdb2af8e7c3bfe8be5cfc857c6e6831bb78\tbackend/evals/run_agent_action_persistence_tests.py",
+    "100644 blob 0c9c6ecbb7c0501798db314d8a1035b820173224\tbackend/evals/run_arbitrator_specialist_tests.py",
+    "100644 blob a1f1d264982631bebab24cd0abc79cffba48c80b\tbackend/evals/run_auth_access_tests.py",
+    "100644 blob 6adafb314db1611088105c27a0d589124d936551\tbackend/evals/run_auth_agent_surface_tests.py",
+    "100644 blob f5336ae5823afe37328bf2c953571795ee502220\tbackend/evals/run_auth_bootstrap_tests.py",
+    "100644 blob a44759b5505f1ac21a66dc715fd692e171d255c5\tbackend/evals/run_auth_principal_tests.py",
+    "100644 blob 25681b9514cf9dd36ca98cdd6da43bd64b4bb33e\tbackend/evals/run_auth_surface_tests.py",
+    "100644 blob e67dd8184201f0d337a6ddaa9d6765accc9daa74\tbackend/evals/run_background_endpoint_probe_tests.py",
+    "100644 blob 64ee8ab02faafba98e3ca9abe44711c9f83eed4e\tbackend/evals/run_behavior_lv4_adapter_tests.py",
+    "100644 blob 0f879502992260c3cae0fae350398c2d77b07198\tbackend/evals/run_behavior_tests.py",
+    "100644 blob 82641da65855c28fc7ff8b152479421dc153b393\tbackend/evals/run_body_state_tests.py",
+    "100644 blob f75de6968ec91e56b8e54f25c2bb46c6125f4f62\tbackend/evals/run_bundle_schedule_context_tests.py",
+    "100644 blob fb68aaa6c91eab3505447d04bf99a5d33356e557\tbackend/evals/run_chat_agent_integration_tests.py",
+    "100644 blob 4f1a5784519b5de8be9b551ef6b871a93a18812d\tbackend/evals/run_chat_background_observability_tests.py",
+    "100644 blob 872f53020cfb2fd53e28b1bedbcf567005211dbb\tbackend/evals/run_chat_background_probe_tests.py",
+    "100644 blob 1816642bebb57a058b627896210b99cf00841e42\tbackend/evals/run_chat_ownership_tests.py",
+    "100644 blob 9c6f6565c5eb99632d01f22764a6f668aa96e5af\tbackend/evals/run_cognitive_state_tests.py",
+    "100644 blob 8a7e5dd41879b15d42c2d77c27d784a8ed52eb07\tbackend/evals/run_collaboration_pipeline_tests.py",
+    "100644 blob 0318fdcd5fa51978596279f996c7f724c16ed422\tbackend/evals/run_context_bridge_tests.py",
+    "100644 blob 1e1b4de094cb97169096af0e2269f607efb5f74c\tbackend/evals/run_critic_specialist_tests.py",
+    "100644 blob b442edbe2bc56f53ffb529ceb70b97e67306175e\tbackend/evals/run_daily_life_e2e.py",
+    "100644 blob 51c4e83ea4ec61db694fc4ad248a7b144d2525c2\tbackend/evals/run_daily_life_hardening_tests.py",
+    "100644 blob 766f873fb0bdd7af75eb480d4efabd16c48f1e8a\tbackend/evals/run_daily_life_multi_action_tests.py",
+    "100644 blob 4bd0af4f6bb2bbd9fabec0d39c644a750615131b\tbackend/evals/run_daily_life_tests.py",
+    "100644 blob 2a56f0aecb7a39c425559aee44a5d1a83d15f00d\tbackend/evals/run_dream_goal_e2e.py",
+    "100644 blob ed11e0b0404dfb1ed8aa76817f9add404bd429f3\tbackend/evals/run_dream_goal_multi_action.py",
+    "100644 blob 0798ec4b44b13877e723b5955fa99145c05db837\tbackend/evals/run_dream_goal_tests.py",
+    "100644 blob 450a33565d3876e69c1397621d801efd19f6ed7b\tbackend/evals/run_emotion_domain_hardening_tests.py",
+    "100644 blob 318957644440803568b353cbcb39d15f89ad331f\tbackend/evals/run_emotion_policy_eval.py",
+    "100644 blob efa0b36e567a25bbd75313dc1695b479d13b711b\tbackend/evals/run_executor_common_layer_tests.py",
+    "100644 blob 21a4fbf96a7c1c30a6004540141db41380c9ba01\tbackend/evals/run_luna_live_release_tests.py",
+    "100644 blob be7951a2bbfdee6f7154eab730e092b179006638\tbackend/evals/run_lv4_chat_entrypoint_closure_tests.py",
+    "100644 blob a335535925d1d03ab511669019bb3e6d89ba1949\tbackend/evals/run_lv4_phase1_tests.py",
+    "100644 blob ac98be6c70afc2218eeda72d07edbc2d4e554eb8\tbackend/evals/run_lv4_production_integration_tests.py",
+    "100644 blob 90cc0d906b381e6e28685dedc88b9a21f27b107f\tbackend/evals/run_lv4_production_local_canary_tests.py",
+    "100644 blob d5b3359f6f3fa4dc70e9f0b2377fbbffb8d8ad76\tbackend/evals/run_lv4_reliability_triage.py",
+    "100644 blob 8b69bb7b20f03ff43753985bced031d1bfdb9cd1\tbackend/evals/run_lv4_shadow_mode_tests.py",
+    "100644 blob d6e35e3e0af831b685e180630ddc55b9e056e400\tbackend/evals/run_memory_eval.py",
+    "100644 blob 55480f3641b18a9a518feffd504f5c1a3109f8a1\tbackend/evals/run_object_reference_tests.py",
+    "100644 blob a9a5a503bbb7473666094b964e9869cdff6563d8\tbackend/evals/run_orchestrator_eval.py",
+    "100644 blob 60877464eed00ebf7e43b33894fa816912ebb150\tbackend/evals/run_place_tests.py",
+    "100644 blob 7477ed994e6ec5efc2f2ea84b01e67244e10cce8\tbackend/evals/run_processing_retry_tests.py",
+    "100644 blob bfb86b3b2826a66d193620ba024c41cb5944aa15\tbackend/evals/run_recommendation_specialist_tests.py",
+    "100644 blob 58ae5c403faaebbe6e24cc8ac29e3ab75cce6f7b\tbackend/evals/run_recommendation_tests.py",
+    "100644 blob 3d5dca383a15e0ee96ad945180424685aadd3936\tbackend/evals/run_record_emotion_e2e.py",
+    "100644 blob ef95b9e4dce190d3218eb091474e374f5d4bd6df\tbackend/evals/run_record_emotion_tests.py",
+    "100644 blob 7ec8c5650404f32dc0c484b07629a2a1db128244\tbackend/evals/run_relationship_tests.py",
+    "100644 blob 4f35811d81afd54daf600ddee522bab231c590cf\tbackend/evals/run_runtime_repository_closure_tests.py",
+    "100644 blob ee73170706899516c71372bbbf4543c0aaa67ad1\tbackend/evals/run_schedule_chat_tests.py",
+    "100644 blob 554a14bf4421a04c36dc7771b19665ecc495b720\tbackend/evals/run_schedule_completion_guard_tests.py",
+    "100644 blob c48a21d2f216bd792d129c822d1675e85289cfd0\tbackend/evals/run_schedule_completion_tests.py",
+    "100644 blob e6a2c2dfdb3b2635e18900dfeacd94e373f1120a\tbackend/evals/run_schedule_crud_tests.py",
+    "100644 blob 70e005c6a8838776dd5c4aadb800d9c585a8afbc\tbackend/evals/run_schedule_evidence_tests.py",
+    "100644 blob ff5a38a4b7f16c50d024a71d428e1c1df78dc1cd\tbackend/evals/run_schedule_final_sprint_tests.py",
+    "100644 blob 9561b1e1533ae6262f120bda6b30596bbe918991\tbackend/evals/run_schedule_h1_tests.py",
+    "100644 blob b9277d25d278decc5b27a28a98ab161cd24b9da0\tbackend/evals/run_schedule_personalization_regressions.py",
+    "100644 blob 132ced249510487b8b762797ac3e1e1584e034b3\tbackend/evals/run_schedule_personalization_tests.py",
+    "100644 blob d1c0e640153cdb8b5cbf0599fb3f47a9eec92cca\tbackend/evals/run_schedule_preview_tests.py",
+    "100644 blob 2f698622e2148a105c2e77692d075664aa3789ab\tbackend/evals/run_schedule_recurrence_tests.py",
+    "100644 blob 5445c179dd6d2b0b7a1463c4a104a12bfa50cccd\tbackend/evals/run_schedule_semantic_tests.py",
+    "100644 blob d7ed88a38dc34f18850aca1a095c304c6d463708\tbackend/evals/run_schedule_tests.py",
+    "100644 blob 4ba24a3e361377a7f1a1311b09075fe245cd0a91\tbackend/evals/run_security_account_deletion_tests.py",
+    "100644 blob 73947fd2974fb1ffb0d231ee6842e035e5329013\tbackend/evals/run_security_activity_recorder_tests.py",
+    "100644 blob f4e3a89991c1eb0cfa0ccc2fb716cb6fb5f1b463\tbackend/evals/run_security_admin_access_tests.py",
+    "100644 blob 2610b9b81234e76c3de177bda130a7f97ee4863f\tbackend/evals/run_security_adversarial_tests.py",
+    "100644 blob 81f282812a8810dedbc6c345d0c502786152312f\tbackend/evals/run_security_adversarial_verification.py",
+    "100644 blob e3c295e0bed4a33edda7131c50721ada37b5291d\tbackend/evals/run_security_api_surface_tests.py",
+    "100644 blob 5e23f7d0b2fb64c4a3f9f9989f42a2d625aa49c9\tbackend/evals/run_security_auth_fail_closed_tests.py",
+    "100644 blob 5d5bdc10a511791687cd37edb1ebb2ba7ce472ea\tbackend/evals/run_security_behavior_lv4_adapter_tests.py",
+    "100644 blob 34beff577e1a496ab4a62b49b22f99c4e2d1c76e\tbackend/evals/run_security_behavior_tests.py",
+    "100644 blob ab4f529f5fe45151bc2a029c94c9592938322424\tbackend/evals/run_security_lifecycle_write_tests.py",
+    "100644 blob 5a38cf6ed493b67d875175d07fc1ff83882e6282\tbackend/evals/run_security_memory_privacy_tests.py",
+    "100644 blob 722ce7efefb71ae1618c763733ca2562684e5b43\tbackend/evals/run_security_object_action_scope_tests.py",
+    "100644 blob 09f274df2d8d5e06e2cc0fbd779ad3b0a073d96b\tbackend/evals/run_security_object_identity_tests.py",
+    "100644 blob 65c2025d9523e64b3804fdf1b75874759fcf152f\tbackend/evals/run_security_object_mention_tests.py",
+    "100644 blob c927137fc857bc50ed5ed2b006d9ec8fb4cb1eb4\tbackend/evals/run_security_project_log_privacy_tests.py",
+    "100644 blob 72876513c35fe3f5a1b3507e7e35c5da5b4f8219\tbackend/evals/run_security_rate_limit_tests.py",
+    "100644 blob 16cd04dcb4b348609934b8f0aa4230c25c18ba96\tbackend/evals/run_security_shadow_privacy_tests.py",
+    "100644 blob 522a0fc94f29e7470658cf545d6f737e989d8a0e\tbackend/evals/run_security_spaced_password_tests.py",
+    "100644 blob 1a1811f2350a7879949122025a5ead9682da9a65\tbackend/evals/run_security_supply_chain_tests.py",
+    "100644 blob 1c210377cd70c464610b25c8e07f09c6b9ec19f8\tbackend/evals/run_security_thing_information_tests.py",
+    "100644 blob 0c57a5d93d68550313d7446eeaf8d71444d7076f\tbackend/evals/run_security_thing_management_tests.py",
+    "100644 blob ebb3e49114fe17b477e6dae6207cb0ca21657aa9\tbackend/evals/run_security_thing_reference_tests.py",
+    "100644 blob ae960a9204fb5a859c6256e52df413aead5ed4d6\tbackend/evals/run_security_validation_privacy_tests.py",
+    "100644 blob 648fd9dbe3f78bb840df9e3678ded95af3ef5f0a\tbackend/evals/run_shadow_dispatch_tail_tests.py",
+    "100644 blob 1c0adc0e462f2138ac8ef92b13a4a87962c5e187\tbackend/evals/run_state_specialist_tests.py",
+    "100644 blob 9cd7346118252f0cd51b8c0ebc2d4042dad09b27\tbackend/evals/run_supabase_auth_tests.py",
+    "100644 blob ceed28f12ccebb866636158e63c240fef636b953\tbackend/evals/run_tool_gateway_tests.py",
+    "100644 blob 43c53662afb2cb52c058dfc1febf668e1f8072fe\tbackend/evals/thing_report_tests.py",
+    "100644 blob c8dc849513a4d2f686fab0cbc0ce526c7a871fdb\tbackend/local_model_transport.py",
+    "100644 blob b4897301ecfc1a610153b9f093f85af031de5110\tbackend/lv4_production_service.py",
+    "100644 blob b6e5d7f93cb3efd9d01240bf24508e8ee09961c5\tbackend/lv4_shadow_service.py",
+    "100644 blob 17cb21940bfb0dae3a6c9e5ee6179624f728751d\tbackend/main.py",
+    "100644 blob 50d39768aadcf4f348659f3bb73057c3f117b7a8\tbackend/memory_constraint.py",
+    "100644 blob 33d119c5ec98577474c206419b77b12bcbc92512\tbackend/memory_dependency_current.py",
+    "100644 blob bde88370bcc8f8e39688d2dabf902aa64531903c\tbackend/memory_extraction_service.py",
+    "100644 blob db73dec5e45f7d42b7b07e06e3291b2d53769d2e\tbackend/memory_extractor.py",
+    "100644 blob a9564e7d7f0b9f26e6432754c760b70de82dfd7a\tbackend/memory_grounding.py",
+    "100644 blob 0fd8f333819dff3cd82d2682a0e745c585d05c75\tbackend/memory_ownership.py",
+    "100644 blob c2d1c92efc23f276c3d7dda6c6edb64a6d6b6552\tbackend/memory_privacy.py",
+    "100644 blob 8957096ade0b05d9d94fa114a04b1d2d854d1625\tbackend/memory_reconciler.py",
+    "100644 blob 5a39f62c361a50fc8ddccff7ba100c7abd876e1e\tbackend/memory_reconciliation_service.py",
+    "100644 blob 72fcab88af0cfb7ffe20dd5fa381509fa47d9cfc\tbackend/memory_retriever.py",
+    "100644 blob f502bbf3554753a7f6773f277b077abd63ab8e16\tbackend/memory_router.py",
+    "100644 blob 4d484748514495197511808e844a297ab756fb9d\tbackend/memory_schemas.py",
+    "100644 blob ea38666f402327d3d0060eca1b3317ad5dd39048\tbackend/memory_service.py",
+    "100644 blob f4903dc7a977541908c6ca310889e30fc11469f6\tbackend/memory_source_context.py",
+    "100644 blob c3b877faa8d7c508121a770f2815394f03e6ddf9\tbackend/memory_temporal.py",
+    "100644 blob 9c70b9a2386ff36447a10e9ec56c0553316effe0\tbackend/memory_use_policy_service.py",
+    "100644 blob e9df3b1dacf4266c01a657d28503e280eb2a8461\tbackend/message_ownership.py",
+    "100644 blob db01bf60e1188fb6262f6718793744f088b3e368\tbackend/migrations/env.py",
+    "100644 blob 1ba49a84b3ed6342675a72e5754a1482c55f472a\tbackend/migrations/script.py.mako",
+    "100644 blob bee7f3c3ef7e53464c20c2a6a6a6ff52ae78beb5\tbackend/migrations/versions/20260930_0001_create_chat_tables.py",
+    "100644 blob 9ef860d90b0ff480db356a5e22364b496f7cb906\tbackend/migrations/versions/20260930_0002_add_user_name.py",
+    "100644 blob be1d4f8eff97047d3bcc854a01cc22f2a68d0040\tbackend/migrations/versions/20260930_0003_add_chat_requests.py",
+    "100644 blob a35205e5ea76eb662f7dda210f5eb10fa0bf672c\tbackend/migrations/versions/20260930_0004_add_memories.py",
+    "100644 blob abad416c306c84141907f47414835f6d41f9e66d\tbackend/migrations/versions/20260930_0005_add_memory_extractions.py",
+    "100644 blob 14dee59b543efd0c2cf1f6778a17945059fc32d8\tbackend/migrations/versions/20260930_0006_add_memory_reconciliation.py",
+    "100644 blob e84440f4af1e8db0b1fa7249d532c224892cbe0c\tbackend/migrations/versions/20261001_0007_add_memory_extraction_lease.py",
+    "100644 blob 878365f71ecc1b49900533292e691444cb99e72c\tbackend/migrations/versions/20261001_0008_add_agent_actions.py",
+    "100644 blob e192d24e1a9336d2426e035e6287ad27e61831c5\tbackend/migrations/versions/20261002_0009_add_emotion_events.py",
+    "100644 blob d3e3799a763c6a649f633414c24a4353c207869e\tbackend/migrations/versions/20261002_0010_add_daily_life_events.py",
+    "100644 blob 2bdb0c2c3ab2b35a2f734bc5a8da2a7c2fc02e20\tbackend/migrations/versions/20261002_0011_add_dream_goals.py",
+    "100644 blob 70fa78f0dec793fae2859a5fc992e2d50a5143ab\tbackend/migrations/versions/20261003_0012_add_schedules.py",
+    "100644 blob 62ba5ae97a5fe0d1663dc3e9bf6d824ff08873ea\tbackend/migrations/versions/20261003_0013_add_place_events.py",
+    "100644 blob c2302fc03c27e191b058c3c18a0918b55d1792d0\tbackend/migrations/versions/20261003_0014_add_body_state_events.py",
+    "100644 blob 803b0d082d4208d9a3d3ba3203783e6ebcf91c2f\tbackend/migrations/versions/20261003_0015_add_cognitive_state_events.py",
+    "100644 blob fb96539c3588684752f4efaf7276799ddc869b11\tbackend/migrations/versions/20261003_0016_add_recommendations.py",
+    "100644 blob 32358b7463c8f89334fa130eb47ed3502022adc3\tbackend/migrations/versions/20261003_0017_add_relationship_events.py",
+    "100644 blob a4d9bc3e52482eb751a0d800090cbcd4c50fda0e\tbackend/migrations/versions/20261005_0018_add_auth_identities.py",
+    "100644 blob 72df0bcdec789ea52caa4ff90e9d2de240fe9dd3\tbackend/migrations/versions/20261006_0019_add_admin_access.py",
+    "100644 blob 7510ee7f9a940a3cd3931a1a2962270a032f9503\tbackend/migrations/versions/20261006_0020_add_account_deletion_audit.py",
+    "100644 blob 8507477978d2a1827853984a663093e04a057454\tbackend/migrations/versions/20261008_0021_add_activities.py",
+    "100644 blob 1ddd3f0055c5d2396b238785ac9b07cb7def96a4\tbackend/migrations/versions/20261009_0022_add_object_mentions.py",
+    "100644 blob cc471b55bc1887ff74b8ec961dbaa22387b9c0d5\tbackend/migrations/versions/20261010_0023_add_object_identities.py",
+    "100644 blob 94c1ce50753fa02338ba88b9e837c8883e25a4d6\tbackend/migrations/versions/20261010_0024_add_thing_transition_plans.py",
+    "100644 blob 29c62b6dd090cc2bdca2beb27ec82bbc153c001e\tbackend/migrations/versions/20261011_0025_add_thing_application_history.py",
+    "100644 blob 7e2dee91d645bd6a2226cf453f9ff40e812b2e9c\tbackend/migrations/versions/20261024_0026_add_chat_request_lease.py",
+    "100644 blob e6dfa27b54922763d9fe205724e3bb5b3505563a\tbackend/migrations/versions/20261025_0027_add_chat_request_expiration.py",
+    "100644 blob 1ac6c5b467c496fff2e0df5b5c7a279501d42476\tbackend/migrations/versions/20261026_0028_add_memory_use_restrictions.py",
+    "100644 blob e7ed3337c19ecc672e4c008cb04ccdc3dfd5d4a7\tbackend/migrations/versions/20261102_0029_schedule_crud.py",
+    "100644 blob 9b58693532e4b27ccabc7bf3b6ef32f898f565a8\tbackend/migrations/versions/20261102_0030_schedule_recurrence.py",
+    "100644 blob b6a38f9ce7c6faee8d2baa93fb39397d2603b25d\tbackend/migrations/versions/20261119_0031_goal_daily_links.py",
+    "100644 blob 26b0581a79a8824403ecfe65d2914ae5bc2285d5\tbackend/migrations/versions/20261119_0032_goal_progress.py",
+    "100644 blob 2ee83913e1e52a38f0a99c70aa8443ceffae0dad\tbackend/migrations/versions/20261121_0033_daily_life_revisions.py",
+    "100644 blob 2170150a979273d6ec9acef683577f0f49ecfa27\tbackend/migrations/versions/20261127_0034_place_memory.py",
+    "100644 blob 7a8f5be5d3f7aaa81b3a67c3c13bc40159582101\tbackend/migrations/versions/20261127_0035_thing_reports.py",
+    "100644 blob 5aba55c837c6f3d0aba91155888c092c9b14917d\tbackend/models/__init__.py",
+    "100644 blob 70e7fc215e50effbb74cc61f214607b8318b1951\tbackend/models/activity.py",
+    "100644 blob 60bb53bb505cb5af080367f37e8ebac0627414b4\tbackend/models/admin_audit_log.py",
+    "100644 blob 2b520c4252e5e33bf290925e201ac7e626b3ee8f\tbackend/models/admin_break_glass_session.py",
+    "100644 blob da39ab3e3955807c10d1b13aa65f6d78d483a3f3\tbackend/models/admin_grant.py",
+    "100644 blob 4089288c37314c4f1ff841bfa15152e7b6ef08d2\tbackend/models/agent_action.py",
+    "100644 blob d8cbdd6496aff4ff5bf8344b1c66af3c94da5148\tbackend/models/auth_identity.py",
+    "100644 blob 8a46474b219a423e86848bc3c3904636f5e9c62f\tbackend/models/body_state_event.py",
+    "100644 blob 1aaa1b6561a0114121cd16223f26a51148f5d7ca\tbackend/models/chat_request.py",
+    "100644 blob bc55bc97a4e200bf697e1f2b6ff4bbdfbd206592\tbackend/models/cognitive_state_event.py",
+    "100644 blob c846a090d37d3cf2dc630693cdd4fea61b4a9af5\tbackend/models/common.py",
+    "100644 blob aea2c20653972c93635ad9349d1eb6489107517c\tbackend/models/conversation.py",
+    "100644 blob 02c0c6b379444ea6c3b0f7305441a3ccb04d3948\tbackend/models/daily_life_event.py",
+    "100644 blob 05809b4578116d815bb58061594353533fccd817\tbackend/models/daily_life_event_revision.py",
+    "100644 blob d9f3c13a8bb0d45dd821c7be01cc74b32e2ae02e\tbackend/models/dream_goal.py",
+    "100644 blob bb09d0034dff586098bef56d9c48a9e4474f48b9\tbackend/models/emotion_event.py",
+    "100644 blob 2f879a6b93eafaac223b4c6c1bb907c1ccc19a3c\tbackend/models/exact_quantity.py",
+    "100644 blob 9c71bcd2b9284b707cb7afc55b3c115378008958\tbackend/models/goal_daily_link.py",
+    "100644 blob 69a92cd5edb9408c68ef61479cf0f6272bf47210\tbackend/models/goal_progress_event.py",
+    "100644 blob bd3d103ec5e11cba129ebcaf335e9d0a4e9e6fdf\tbackend/models/goal_progress_spec.py",
+    "100644 blob ba4ed3199622006eba757d4899984c1d71e5c5ec\tbackend/models/memory.py",
+    "100644 blob 961a89232cabeb137a92c2ca90d2194ed71ced04\tbackend/models/memory_extraction.py",
+    "100644 blob 3de386c40d439dae1fd11a15f7664ab46832a046\tbackend/models/memory_use_policy.py",
+    "100644 blob fc35b8bd8b0241477ed3edd85b57fc1b5ae73ff0\tbackend/models/message.py",
+    "100644 blob b7acf85f7bff2878e91042e2dbd7b7f7c17ffb9b\tbackend/models/object_alias.py",
+    "100644 blob 1362efda777820b96d32acc6a4bc0550417c053e\tbackend/models/object_identity.py",
+    "100644 blob 77f082625faffb60e43e88ec6e15e90f758274fc\tbackend/models/object_mention.py",
+    "100644 blob 8358c09cf6e70d733366a2b170f33f75d8733aed\tbackend/models/object_mention_identity_link.py",
+    "100644 blob d4b3c3bf7e6e5bde9147a5ce8da2280ec35845ce\tbackend/models/place_event.py",
+    "100644 blob b94a8dbd08ceba5d5cc0203b98b85e50b600520f\tbackend/models/place_memory.py",
+    "100644 blob 2b5967c7d80d7594148e957862c6aa1d1d83e9b9\tbackend/models/recommendation.py",
+    "100644 blob 427b26a809a787e3ebac6c75f921a1ac2a11d800\tbackend/models/relationship_event.py",
+    "100644 blob 99b5ab929aa2822a53a540d81851b82bbf287cc1\tbackend/models/schedule.py",
+    "100644 blob ccdd20aac0b0396064989501bb3fa826aef151c9\tbackend/models/schedule_series.py",
+    "100644 blob 9a20ba43da378a990bc3defedceb8e5d46d4de0b\tbackend/models/thing_identity_transition.py",
+    "100644 blob 78cac0caf244eaf16a31dec0592ac2d84dc922fa\tbackend/models/thing_report.py",
+    "100644 blob aba1fc524b24d069ab1efb1c6a46abca68e65be4\tbackend/models/thing_transition_application.py",
+    "100644 blob 334d8739b078c4cff617938a06889b1d0b9dbe2d\tbackend/models/user.py",
+    "100644 blob b5b258499653e00e593f204d7a3a174319796588\tbackend/openai_analyzer.py",
+    "100644 blob a50b2a4b6f0e73d560bf3ce3df729aae808184b5\tbackend/private_model_access.py",
+    "100644 blob 74ce5e642b22d3d2ced3d3c40909e34f4345757b\tbackend/requirements.constraints.txt",
+    "100644 blob 4468d8cbed06894b9a066cfb7e871f6bb78f9a26\tbackend/requirements.txt",
+    "100644 blob 9762d773a0fdf89966e4efa59f1edd643b7af473\tbackend/resource_budget.py",
+    "100644 blob c192f638ba6261ee0a566c5152096576bdf1a4a9\tbackend/run_eval.py",
+    "100644 blob be15c1217433a148fc87ac954ee2f71eef117a03\tbackend/schemas.py",
+    "100644 blob feebf26eb4473e26988b19395b6a2e7c16f4c2eb\tbackend/scripts/__init__.py",
+    "100644 blob f5912497081da55006109f2f1159b2703743e41f\tbackend/scripts/dependency_inventory.py",
+    "100644 blob 9c438ed90a17bc660397c2d93d283afd52e598c3\tbackend/scripts/grant_admin_role.py",
+    "100644 blob 6b5d1aa9289cb1900beddf6fe63ca9ed8ebabada\tbackend/scripts/link_supabase_identity.py",
+    "100644 blob 92cc10181a77f85e2723d0bdb896c1b05c9e7a3c\tbackend/scripts/purge_deleted_accounts.py",
+    "100644 blob e0701b46050a1d3e824f27bd7be0e21d4b3b037e\tbackend/security_config.py",
+    "100644 blob 3bc2c5f34624bf738f19e4efdd2c01879669ff81\tbackend/security_rate_limit.py",
+    "100644 blob 3cb7c033dd372a9a3f85cf26efd444e8b53975b0\tbackend/supabase_auth_verifier.py",
+    "100644 blob f639e8153340737afcc4f957c4b2da956bd7b9f2\tbackend/test_cases.json",
+    "100644 blob 100756895cc2897cf094f079234748ceafeae244\tmobile/App.tsx",
+    "100644 blob 4db7d3ffc9f344880120eb525a774ba62e20b8c2\tmobile/README.md",
+    "100644 blob 04a04d66b7fa49f7807759404542e028d550aed3\tmobile/app.json",
+    "100644 blob 053979c0d3ab3f1b000a423f9bcb41284ccea492\tmobile/package-lock.json",
+    "100644 blob e965c1278138f2cea66e9b6264cce544468e8b92\tmobile/package.json",
+    "100644 blob 748f31c4b89208b140276cce859e096ecd0f23d9\tmobile/src/auth/accountDeletion.ts",
+    "100644 blob 22334cc37686b9b73156a53fb75e74b70c598ae5\tmobile/src/auth/accountIdentity.ts",
+    "100644 blob 1db39871a76531878ca829f1f5c3fe8208f46434\tmobile/src/auth/authSession.ts",
+    "100644 blob ef522dd455c7302a771877ac8b9eea4220ee2201\tmobile/src/auth/authSessionStorage.native.ts",
+    "100644 blob 3176aa540f85d9c4c786bab2d0da36264f005806\tmobile/src/auth/authSessionStorage.ts",
+    "100644 blob 77fbe871894bb35a37e93d1d19059f8cd504626e\tmobile/src/auth/authSessionStorage.web.ts",
+    "100644 blob 2de76f7927a5aaa1ce35a501ef935e167649df05\tmobile/src/auth/chatAuthFetch.ts",
+    "100644 blob 030a2a3f37a1d2e5e61499c375598b8ec27139a1\tmobile/src/auth/googleAuth.ts",
+    "100644 blob a51f8765fc6f467f6f9e5c5933c998b745551b19\tmobile/src/auth/kakaoAuth.ts",
+    "100644 blob 5ccd1487d09ed91041005c1721f28bf6a2b1b7d6\tmobile/src/auth/naverAuth.ts",
+    "100644 blob 74750af50a5d0c95e730250cf3baf3874bc986c1\tmobile/src/auth/socialAuth.ts",
+    "100644 blob 88540184425b071d03ee2cd626ddb3160da8c041\tmobile/src/auth/supabaseAuth.ts",
+    "100644 blob 49a2403c573133926e25eaf9a3318fde5a95e33f\tmobile/src/constants/appConstants.ts",
+    "100644 blob 523a89d263dcae6d583732821048186ea0ab2a7a\tmobile/src/constants/authConfig.ts",
+    "100644 blob 950bb0a8a4ba69b93b4d2157cfa9b5615ea2cd31\tmobile/src/constants/storageKeys.ts",
+    "100644 blob 5b2bd64aea91fadba5edef3e9f3005d9e87ad649\tmobile/src/features/auth/AccountDeletionControl.tsx",
+    "100644 blob c073aa013398250af86155c9114b5523060309e7\tmobile/src/features/auth/AuthGate.tsx",
+    "100644 blob d45fb02e70d348c05cbfa7d18f0c33c08de000e9\tmobile/src/features/auth/GoogleMark.tsx",
+    "100644 blob 2712e15834699475f1d5c420732430460b0242d9\tmobile/src/features/auth/KakaoMark.tsx",
+    "100644 blob 5a6dae995bbf3ecd1cf2c4c6b6dbabd8d17304fb\tmobile/src/features/auth/LoginFeature.tsx",
+    "100644 blob da738fc2bed28383036b6b833441ffe2a728dcf8\tmobile/src/features/auth/NaverMark.tsx",
+    "100644 blob 72b4acf769d61af3e7d323b0194032b87be50f77\tmobile/src/features/chat/ChatFeature.tsx",
+    "100644 blob 585ef157c3f870e1949d36d9c6424eaa957f1ef1\tmobile/src/features/dreams/DreamFeature.tsx",
+    "100644 blob 9ad0daa6747d0dfd9d6dfeba4bfb7ac23d6c2fec\tmobile/src/features/dreams/DreamProgressSections.tsx",
+    "100644 blob 7eea685876c98dd269b28c793439a4a4f0face35\tmobile/src/features/dreams/GoalProgressCard.tsx",
+    "100644 blob c86c8f91c9ffddc6e3b2ec84554ed6d26e8d46ed\tmobile/src/features/dreams/TodayMeSection.tsx",
+    "100644 blob 4784fd6c2a8eaaeb68349888902d5e6de67089b8\tmobile/src/features/dreams/dreamActions.ts",
+    "100644 blob d82c86691750d008f81f62ca2fd23a0420af101e\tmobile/src/features/dreams/dreamDisplayLogic.ts",
+    "100644 blob 9f3681d0d5190d7a79c227bba874d711f5782c26\tmobile/src/features/dreams/dreamProgress.ts",
+    "100644 blob af5c2fed83879c93426665b775bb9935655f9ec6\tmobile/src/features/dreams/dreamRoutingLogic.ts",
+    "100644 blob 162445c4244c3031ed157a89dfd62e845573b31d\tmobile/src/features/dreams/dreamViewModelLogic.ts",
+    "100644 blob 9ee1d5c71e5070a9e39f99d3c833e587738f21c6\tmobile/src/features/dreams/todayMeLogic.ts",
+    "100644 blob c1ee93ee92f96d911e665a70dfc55af7312c75ae\tmobile/src/features/emotions/EmotionFlowFeature.tsx",
+    "100644 blob 214f8f41865f739ef0ad2b08b3140b00bd62a068\tmobile/src/features/emotions/emotionFlowLogic.ts",
+    "100644 blob bc9fee42ef60eb7f585c4585f9e32a9c95961767\tmobile/src/features/projects/ProjectFeature.tsx",
+    "100644 blob ccdaaf2ae8499e376230cba1a5c346f41b1788ce\tmobile/src/features/projects/projectActions.ts",
+    "100644 blob b63e71333a02b37a60fd1a70c8730925c01103be\tmobile/src/features/projects/projectRoutingLogic.ts",
+    "100644 blob 6c2601997d419824ad46dde80873c01cceaced9a\tmobile/src/features/routines/routineActions.ts",
+    "100644 blob cd0ca083c5ce6296366e3c16e6d94676cf32d313\tmobile/src/features/routines/routineRoutingLogic.ts",
+    "100644 blob 03332b39029f7c84093eee7a3c50aa029aabb5c4\tmobile/src/features/traces/DailyRevisionRecords.tsx",
+    "100644 blob 323ce4bee8dfa0841fd3028008f81757106a065b\tmobile/src/features/traces/DailyTraceSection.tsx",
+    "100644 blob f63d82246a202de21852f6837bb056ab9351f92b\tmobile/src/features/traces/dailyPieceLogic.ts",
+    "100644 blob fda842fb9582748ac35e522e93319b82de35dcdb\tmobile/src/features/traces/dailyTraceActions.ts",
+    "100644 blob ff1797f5106f93895080319f55e053a0ceb2a2df\tmobile/src/features/traces/dailyTraceRoutingLogic.ts",
+    "100644 blob 534446b4d95aae2e621835166f179c443df6e91d\tmobile/src/features/traces/lifeScheduleRoutingLogic.ts",
+    "100644 blob 2115beeee7b8950588f1dd7f3bb88b2cbff6b8d3\tmobile/src/features/traces/traceFeature.ts",
+    "100644 blob d0242f63be2f0cea056e373a3d35ec08e7a0a636\tmobile/src/noie/accountStorage.ts",
+    "100644 blob 8998c83c528d7d3e7901ae1420437bae37de2b6a\tmobile/src/noie/achievementAdmission.ts",
+    "100644 blob aa4ed5991f458e77fc7a8c64b53553735bcb2890\tmobile/src/noie/constants.ts",
+    "100644 blob 37ce922b09aa45258c9bb66c478bfee410109ebb\tmobile/src/noie/dailyConsentApi.ts",
+    "100644 blob f5f9f87675872b2636ea22b21ac7ff64397e473f\tmobile/src/noie/dailyPieceCandidateLogic.ts",
+    "100644 blob 8decb345f71d48bbb2ca657188be7ee11c83f43d\tmobile/src/noie/dailyRevisionApi.ts",
+    "100644 blob 41f70a44145aec3937d35988752918841f5535a8\tmobile/src/noie/dailyTraceCandidateLogic.ts",
+    "100644 blob db606c95b3cd023450c5f7849cd38feaf7b1f98d\tmobile/src/noie/dailyTraceItemLogic.ts",
+    "100644 blob fe1f4a17e9b75932d77fa1eb06031ba6d9bb7dfb\tmobile/src/noie/dataMaintenanceLogic.ts",
+    "100644 blob 2092910d7df5740c5673851b16463e06498a3714\tmobile/src/noie/dateUtils.ts",
+    "100644 blob 5e35c73ba385b901d3855bf2efe3280d09f83dc8\tmobile/src/noie/goalProgressApi.ts",
+    "100644 blob b83ccf887e7c46c16adaf5e8d0605f76fe1ab527\tmobile/src/noie/localDailyApi.ts",
+    "100644 blob 6f19a9617faccb055de27303cc8474260557af58\tmobile/src/noie/localDailyChatCommand.ts",
+    "100644 blob 48f94d1682480a38dc1ff1e41fb3a7b6c7a86909\tmobile/src/noie/memoryLogic.ts",
+    "100644 blob e4a85e7b94202629673d6a66f02d1658d555b7ac\tmobile/src/noie/noieApi.ts",
+    "100644 blob 93ffad046d9555f35a925b0036ac688b60b3cca6\tmobile/src/noie/normalize.ts",
+    "100644 blob 9929115263fa38874465e1f918b1b7cafed9c8e4\tmobile/src/noie/pendingChat.ts",
+    "100644 blob 7ab2c025bd9cf84115bcafa278be603ac98bd6ed\tmobile/src/noie/placeReviewApi.ts",
+    "100644 blob db32dbe6d20ebb6a4806e607c829644ba88f6dd8\tmobile/src/noie/progress.ts",
+    "100644 blob dcc74c9dd8487190418f9a7612cbf830898d6ec0\tmobile/src/noie/proposalDisplayApi.ts",
+    "100644 blob b8fb2469d04dcb6d38b1702fec44a0dfa899152c\tmobile/src/noie/proposalView.ts",
+    "100644 blob 0a20e203f74f7c9b3fc544dd011c8a16b0a09178\tmobile/src/noie/restoredProposal.ts",
+    "100644 blob cce7f1b5d1490780198ac52120e80748da3e5dc1\tmobile/src/noie/saveDisplayLogic.ts",
+    "100644 blob 7b12d81ce954aae7f85120b73a6e2b0207f904b7\tmobile/src/noie/saveRoutingLogic.ts",
+    "100644 blob 4d4187445260bf318374d712c84843cda0541a94\tmobile/src/noie/scheduleChat.ts",
+    "100644 blob ffaacf4b945429f6c39703798d40c9d9ad886566\tmobile/src/noie/scheduleCompletionError.ts",
+    "100644 blob 2e6d6b6578c5813c46975061d248b4e7c34c62e1\tmobile/src/noie/selectors.ts",
+    "100644 blob f6d250ec08695195137978808f10f26b99922548\tmobile/src/noie/storage.ts",
+    "100644 blob 7707b978a34408671bbd9bec7d37e3566bea68be\tmobile/src/noie/titleLogic.ts",
+    "100644 blob b9e03a04f064786d695d35bc917ad91b4b08ae05\tmobile/src/noie/types.ts",
+    "100644 blob 206c90d6dd843228732091b2f9103e4df3c2c1dc\tmobile/src/styles/appStyles.ts",
+    "100644 blob 564b4d1be570562fcce9f1c513015009944b0894\tmobile/tests/accountStorage.test.cjs",
+    "100644 blob dd82fa5636aa90e1652d8ff2eba0cfad9d791857\tmobile/tests/achievementAdmission.test.cjs",
+    "100644 blob 884229c08cf40ab7e5f7ba0c7a4a33c48c4a25f3\tmobile/tests/auth.test.cjs",
+    "100644 blob 52620cc3585fff47faae54cbbb22aa63dd934868\tmobile/tests/dailyCancellationChecks.cjs",
+    "100644 blob 47d5f3b1f3cd9e617a7d440981c12405086c2897\tmobile/tests/dailyConsentChecks.cjs",
+    "100644 blob dc462ec68277d0d7a31a96c7b44ebf217facd2a1\tmobile/tests/dailyDateRestore.test.cjs",
+    "100644 blob 3b8bb847014963ffe5e451f69e84e3867c5b3f08\tmobile/tests/dailyRevision.test.cjs",
+    "100644 blob 3643aa030cbeb172fe9d608e2d91707b2c6038d8\tmobile/tests/goalProgress.test.cjs",
+    "100644 blob bd7d57aef7865c922c854d2d5c38a1aa0dbaf3f4\tmobile/tests/objectDialogueChecks.cjs",
+    "100644 blob db3928785c48c8952855e7ff8bdc301a2792e967\tmobile/tests/offline_gp24_build.cjs",
+    "100644 blob 0a524b33b625918c16475541bac4ffa00ade1d68\tmobile/tests/placeDialogueChecks.cjs",
+    "100644 blob 1ccb24fa1f5e8e5215520e34c033dd54e9caf2da\tmobile/tests/placeReviewChecks.cjs",
+    "100644 blob edb595ea92e1fa5d82abffc4a2603aaad1dd38ab\tmobile/tests/proposalView.test.cjs",
+    "100644 blob 7d8f0da49c7b096afdb5eaa699ffeb4f524c645d\tmobile/tests/restoredProposal.test.cjs",
+    "100644 blob 737e0d2349d5a1d083d0c7d022e4f54b549ab28c\tmobile/tests/restoredUnreferencedResponse.test.cjs",
+    "100644 blob 1286f441dc3fb652fc0ac0e4a154d38d97b9a7f4\tmobile/tests/taskResponseChecks.cjs",
+    "100644 blob 8354628cd753abe77a99dbc1bae7f049b008d6ed\tmobile/tests/transition.test.cjs",
+    "100644 blob 9a52a8e74f7fb7381c41bfd00e1a7d88ee86230a\tmobile/tsconfig.json"
+  ],
+  "old_evidence_and_frozen_inputs_unchanged": true,
+  "test_source_match": "All model/PG runs used unchanged baseline product; initial/final Git check unchanged"
+}

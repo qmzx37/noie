@@ -209,3 +209,29 @@ complete-evidence recovery PASS. Global HOLDs and Release BLOCKED remain.
 The task-owned container is stopped; its new synthetic DBs/volume/internal network
 are retained. Credentials and browser profiles are not committed. No operating
 Migration, push, merge, deployment, Llama rerun or iPhone execution occurred.
+
+## Actual Luna Resume (2026-12-01)
+
+Dedicated Windows User credentials now pass actual access; the malformed Process
+key is not used. See [resume report](evidence/ad-live-resume-20261201/REPORT.txt)
+and [evidence index](evidence/ad-live-resume-20261201/EVIDENCE.json).
+Original frozen Memory MC01 and Emotion EC01 PASS with actual Luna. Original
+Place visit fields PASS; the combined raw case retains its additional Daily0
+assertion FAIL (Daily1 under the existing automatic completed-event Record policy).
+Actual `/chat` recommendation meaning fails safely deferred; HTTP200 is not a
+useful-judgment PASS. Critic/Arbitrator here are deterministic product Specialists.
+IC01 NOIE comparison deferred; IC02 incomplete on budget, so no superiority claim.
+Original Llama failures, synthetic-only results and all historical FAILs remain.
+
+API cumulative92, generation39, counted/reserved input1,477,698; conservative
+US$1.47848217 upper reservation, not billed usage. Original401 reservation remains.
+Next preflight needs524288 while522302 remain: durable halt before transmission.
+Further calls require unknown-usage reconciliation or separate budget approval.
+
+New actual PostgreSQL PG-R05 independent concurrent complete-evidence Recovery
+PASS: PID39/52, transaction lock overlap,200/200 identical, Recommendation/Action/
+assistant each1, Daily/GoalProgress0. This does not fix original PG-R03 incomplete
+behavior-evidence409 FAIL or clear global HOLD. Task container stopped, data kept.
+No backend/mobile change or new product commit. Previous Migration/Chrome tests
+not repeated; Luna Chrome and remaining independent A-D judgments NOT_RUN.
+Integration PARTIAL and all existing HOLD/Release BLOCKED remain.

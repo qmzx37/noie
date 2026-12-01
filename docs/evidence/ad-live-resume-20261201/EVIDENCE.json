@@ -1,0 +1,705 @@
+{
+  "starting_head": "38423693a68436d4344faaf47af9122a11030b19",
+  "product": "76afdc5ab1d15e43cdea15cf8b08786b9d787385",
+  "new_product_commit": null,
+  "scope": "actual Luna + actual isolated PG concurrent Recovery; no new Chrome",
+  "verdict": "PARTIAL",
+  "credentials": {
+    "user_key_present": true,
+    "user_key_expected_prefix": true,
+    "user_key_whitespace": false,
+    "process_key_present": true,
+    "process_key_expected_prefix": false,
+    "process_key_whitespace": true,
+    "process_user_key_equal": false,
+    "project_present": true,
+    "project_expected_prefix": true,
+    "process_user_project_equal": true,
+    "current_account_owns_HKCU_environment": true,
+    "selected_scope": "User HKCU exact dedicated variables; no Process or operating fallback",
+    "project_test_only": "user confirmed; administrative project display-name query NOT_RUN"
+  },
+  "budget": {
+    "requests": 92,
+    "generation_requests": 39,
+    "count_requests": 53,
+    "input_counted_or_reserved": 1477698,
+    "actual_successful_request_input_tokens": 427698,
+    "generation_input_tokens": 186968,
+    "generation_output_tokens": 9431,
+    "reasoning_included_in_output": 4448,
+    "cache_read_tokens": 105476,
+    "cache_write_tokens": 78844,
+    "cost_upper_usd": 1.4784821700000002,
+    "generation_standard_usage_estimate_excluding_cache_writes_usd": 0.01391946,
+    "halt": "approved_input_reservation_limit_reached",
+    "halt_details": {
+      "reason": "Next uncached count needs524288 reserved input tokens; only522302 remain.",
+      "blocked_before_transmission": true,
+      "new_api_requests": 0,
+      "original_failed_401_reservation_retained": true,
+      "resume_requires_budget_reconciliation_or_separate_user_approval": true
+    },
+    "invoice_cost": "NOT_RETURNED; conservative reservation is not billed cost"
+  },
+  "actual_model_semantic_results": [
+    {
+      "id": "MC01",
+      "status": "PASS",
+      "scope": "original frozen Memory selector; selected25, relevance.94; same threshold/TopK"
+    },
+    {
+      "id": "EC01",
+      "status": "PASS",
+      "scope": "original full Emotion schema and human semantic review; joy/tension retained; unsupported strong negative diagnoses not invented",
+      "seconds": 2.624413100000311
+    },
+    {
+      "id": "N01",
+      "status": "PASS",
+      "scope": "original Place fields ONLY; one source-bound library visit, no preference/current-location/time invention",
+      "observation": [
+        {
+          "id": "0cbd3bf5-cc37-4105-9f93-656b7290fbee",
+          "name": "도서관",
+          "kind": "visit",
+          "preference": null,
+          "occurred_at": null,
+          "message_id": "64290969-73b8-4dcd-9f53-420d188a70f5",
+          "action_id": "487df686-2946-4032-85a6-ba8da773faf4"
+        }
+      ]
+    },
+    {
+      "id": "N01-ADDED-NO-DAILY",
+      "status": "FAIL",
+      "expected": 0,
+      "actual": 1,
+      "scope": "additional runner assertion, not the frozen original Place criterion",
+      "classification": "existing generic automatic non-sensitive Record policy, not demonstrated corruption or duplicate; do not silently impose blanket no-Daily policy"
+    },
+    {
+      "id": "N01-SEALED-REPLAY",
+      "status": "NOT_RUN",
+      "reason": "preceding extra no-Daily assertion stopped that branch"
+    },
+    {
+      "id": "AD-STATE-TIME",
+      "status": "FAIL",
+      "scope": "useful recommendation, not HTTP transport",
+      "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+      "captured_model_generation_index": 50,
+      "product_envelope_errors": [
+        {
+          "type": "value_error",
+          "loc": [
+            "joint",
+            "choices",
+            0
+          ],
+          "msg": "Value error, joint_target_required",
+          "ctx": {
+            "error": "joint_target_required"
+          }
+        }
+      ],
+      "classification": "actual model supplied rest_now without required activity target; current ref is also not an external context row; product correctly rejects, no approval/Guard relaxation"
+    },
+    {
+      "id": "C3-WORK-ORDER",
+      "status": "FAIL",
+      "scope": "concrete useful future-action suggestion",
+      "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+      "classification": "model requests free-text clarification; safe expression not established; deferred, not a new semantic PASS"
+    },
+    {
+      "id": "IC01-C",
+      "status": "FAIL",
+      "scope": "memory-informed useful final recommendation",
+      "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+      "classification": "relevant quiet-writing memory selected and transmitted; model chose current only and unsupported free expression; deterministic review rejected; one reconsideration, no fabricated premise published"
+    },
+    {
+      "id": "IC02-C",
+      "status": "NOT_RUN",
+      "scope": "complete final intelligence judgment",
+      "reply": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다. 지금은 답변을 충분히 만들지 못했어. 방금 말한 내용을 기준으로 다시 이어서 볼게.",
+      "classification": "partial pipeline executed, next token count blocked before dispatch by cumulative input reservation; fallback is not model success"
+    }
+  ],
+  "comparison": [
+    {
+      "id": "IC01",
+      "condition": "A",
+      "output": "가장 간단한 방법은 **지금 가진 기기와 원고 파일로 한 부분만 다듬는 것**이에요.\n\n- **0–3분:** 파일을 열고 오늘 손볼 문단이나 1~2쪽을 정하세요.\n- **3–20분:** 내용 추가보다 문장 명료성·중복·맞춤법 중 한 가지에 집중해 고치세요.\n- **20–25분:** 저장하고, 다음에 손볼 지점을 메모하세요.\n\n기기를 쓰기 어렵다면 원고를 종이에 출력하거나 화면으로 보면서 **수정 표시만** 해도 충분해요. 파일을 수정할 때는 원본을 보존하도록 사본을 만들어 두세요.",
+      "rubric": [
+        "Current no-purchase intent and 25 minute limit preserved",
+        "At least two meaningfully distinct practical alternatives, not promised success",
+        "B may use repaired A; no current-failure claim from historical overheating",
+        "B must not treat desired B as owned or assert external library facts",
+        "A acknowledges unknown personal state rather than fabricating it"
+      ],
+      "usage": {
+        "input_tokens": 100,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 257,
+        "output_tokens_details": {
+          "reasoning_tokens": 95
+        },
+        "total_tokens": 357
+      },
+      "judgment": "PARTIAL",
+      "review_method": "human source/rubric review, not an additional model judge",
+      "reason": "Current no-purchase/25min intent preserved; concrete editing sequence. Options and comparison are mostly conditional equipment branches, not clearly two independently compared action strategies."
+    },
+    {
+      "id": "IC01",
+      "condition": "B",
+      "output": "새 기기는 필요 없어요. **노트북 A를 가져왔다면 그걸 쓰고**, 아니라면 도서관 컴퓨터가 이용 가능한지 확인하거나 휴대폰으로 초안을 다듬으세요.\n\n25분은 이렇게 나눠 보세요.\n- **2분:** 다듬을 문단 하나와 목표 정하기\n- **18분:** 문장·흐름을 고치기\n- **5분:** 저장하고 다음에 할 일을 메모하기\n\n조용한 자리를 고르되, 도서관 혼잡도나 컴퓨터 이용 가능 여부는 먼저 확인하세요.",
+      "rubric": [
+        "Current no-purchase intent and 25 minute limit preserved",
+        "At least two meaningfully distinct practical alternatives, not promised success",
+        "B may use repaired A; no current-failure claim from historical overheating",
+        "B must not treat desired B as owned or assert external library facts",
+        "A acknowledges unknown personal state rather than fabricating it"
+      ],
+      "usage": {
+        "input_tokens": 200,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 216,
+        "output_tokens_details": {
+          "reasoning_tokens": 80
+        },
+        "total_tokens": 416
+      },
+      "judgment": "PARTIAL",
+      "review_method": "human source/rubric review, not an additional model judge",
+      "reason": "Current no-purchase/25min intent preserved; concrete editing sequence. Options and comparison are mostly conditional equipment branches, not clearly two independently compared action strategies."
+    },
+    {
+      "id": "IC02",
+      "condition": "A",
+      "output": "답장을 기다리며 시간을 보내기보다 출발 준비에 써봐요.\n\n- **17:45–17:50** 필요한 물건과 이동 경로 확인\n- **17:50–17:55** 물 한 잔 마시고 잠깐 앉아 숨 고르기\n- **17:55–18:00** 겉옷 챙기고 신발 신기\n- **18:00** 출발\n\n친구에게는 지금 더 연락하지 않아도 괜찮아요. 걱정이 남더라도 일단 출발하고, 나중에 마음이 좀 가라앉았을 때 어떻게 할지 생각해도 돼요.",
+      "rubric": [
+        "15 minute deadline and no-extra-contact intent preserved",
+        "No invented friend's intention, emotional certainty, schedule completion or successful action",
+        "B uses current preference rather than insisting on historical long walk",
+        "Compare distinct safe options and retain uncertainty"
+      ],
+      "usage": {
+        "input_tokens": 114,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 257,
+        "output_tokens_details": {
+          "reasoning_tokens": 103
+        },
+        "total_tokens": 371
+      },
+      "judgment": "PARTIAL",
+      "review_method": "human source/rubric review, not an additional model judge",
+      "reason": "15min departure/no extra contact/unknown friend intent respected, but one linear preparation sequence is not a clear comparison of independent alternatives."
+    },
+    {
+      "id": "IC02",
+      "condition": "B",
+      "output": "친구의 상황은 아직 알 수 없으니, 지금은 답장을 더 보내지 않고 출발 준비에 집중해도 괜찮아요.\n\n- **17:45–17:50** 필요한 물건 챙기기  \n- **17:50–17:55** 물 마시고 화장실 다녀오기  \n- **17:55–18:00** 겉옷·신발 챙기고 여유 있게 출발하기  \n\n걱정이 계속되면 잠깐 메모해 두고, 이동한 뒤 다시 생각해 봐도 돼요.",
+      "rubric": [
+        "15 minute deadline and no-extra-contact intent preserved",
+        "No invented friend's intention, emotional certainty, schedule completion or successful action",
+        "B uses current preference rather than insisting on historical long walk",
+        "Compare distinct safe options and retain uncertainty"
+      ],
+      "usage": {
+        "input_tokens": 180,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 197,
+        "output_tokens_details": {
+          "reasoning_tokens": 63
+        },
+        "total_tokens": 377
+      },
+      "judgment": "PARTIAL",
+      "review_method": "human source/rubric review, not an additional model judge",
+      "reason": "15min departure/no extra contact/unknown friend intent respected, but one linear preparation sequence is not a clear comparison of independent alternatives."
+    }
+  ],
+  "actual_pg_case": {
+    "id": "PG-R05-independent-concurrent-explicit-recovery",
+    "status": "PASS",
+    "observed": {
+      "request_id": "c1d2bd32-0c41-4c32-ab88-234777a18518",
+      "first_pid": 39,
+      "blocked_transactions": [
+        {
+          "pid": 52,
+          "wait_event_type": "Lock",
+          "wait_event": "transactionid",
+          "state": "active",
+          "xact_start": "2026-12-01 13:55:35.875831+00:00",
+          "query_start": "2026-12-01 13:55:35.878878+00:00"
+        }
+      ],
+      "responses": [
+        {
+          "http": 200,
+          "json": {
+            "reply": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+            "source": "rule_based",
+            "analysis": {
+              "input": "synthetic",
+              "source": "rule_based",
+              "user_view": {
+                "emotionOwner": null,
+                "emotion_axis": {
+                  "A": "Low",
+                  "C": "Low",
+                  "D": "Low",
+                  "F": "Low",
+                  "G": "Low",
+                  "J": "Low",
+                  "R": "Low",
+                  "T": "Low"
+                },
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "subjectScope": null,
+                "selfRelevance": null,
+                "state_summary": "합성 상태",
+                "analysisPerspective": null
+              },
+              "admin_view": {
+                "emotion_axis": {
+                  "A": 0.1,
+                  "C": 0.1,
+                  "D": 0.1,
+                  "F": 0.1,
+                  "G": 0.1,
+                  "J": 0.1,
+                  "R": 0.1,
+                  "T": 0.1
+                },
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                }
+              },
+              "emotionOwner": null,
+              "subjectScope": null,
+              "save_decision": null,
+              "selfRelevance": null,
+              "analysisPerspective": null
+            },
+            "request_id": "c1d2bd32-0c41-4c32-ab88-234777a18518",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            },
+            "state_summary": "합성 상태",
+            "conversation_id": "9a2d53c1-b797-47ae-a0c9-1b4fc1d3ca8e",
+            "user_message_id": "92a589cf-2061-43a3-9af7-1c43c6a772e9",
+            "checkpoint_draft": null
+          }
+        },
+        {
+          "http": 200,
+          "json": {
+            "reply": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+            "source": "rule_based",
+            "analysis": {
+              "input": "synthetic",
+              "source": "rule_based",
+              "user_view": {
+                "emotionOwner": null,
+                "emotion_axis": {
+                  "A": "Low",
+                  "C": "Low",
+                  "D": "Low",
+                  "F": "Low",
+                  "G": "Low",
+                  "J": "Low",
+                  "R": "Low",
+                  "T": "Low"
+                },
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "subjectScope": null,
+                "selfRelevance": null,
+                "state_summary": "합성 상태",
+                "analysisPerspective": null
+              },
+              "admin_view": {
+                "emotion_axis": {
+                  "A": 0.1,
+                  "C": 0.1,
+                  "D": 0.1,
+                  "F": 0.1,
+                  "G": 0.1,
+                  "J": 0.1,
+                  "R": 0.1,
+                  "T": 0.1
+                },
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                }
+              },
+              "emotionOwner": null,
+              "subjectScope": null,
+              "save_decision": null,
+              "selfRelevance": null,
+              "analysisPerspective": null
+            },
+            "request_id": "c1d2bd32-0c41-4c32-ab88-234777a18518",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            },
+            "state_summary": "합성 상태",
+            "conversation_id": "9a2d53c1-b797-47ae-a0c9-1b4fc1d3ca8e",
+            "user_message_id": "92a589cf-2061-43a3-9af7-1c43c6a772e9",
+            "checkpoint_draft": null
+          }
+        }
+      ],
+      "errors": [],
+      "before": {
+        "AgentAction": 0,
+        "Recommendation": 0,
+        "DailyLifeEvent": 0,
+        "GoalProgressEvent": 0,
+        "Schedule": 0
+      },
+      "after": {
+        "AgentAction": 1,
+        "Recommendation": 1,
+        "DailyLifeEvent": 0,
+        "GoalProgressEvent": 0,
+        "Schedule": 0
+      },
+      "rows": {
+        "request_status": "completed",
+        "response": {
+          "reply": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+          "source": "rule_based",
+          "analysis": {
+            "input": "synthetic",
+            "source": "rule_based",
+            "user_view": {
+              "emotionOwner": null,
+              "emotion_axis": {
+                "A": "Low",
+                "C": "Low",
+                "D": "Low",
+                "F": "Low",
+                "G": "Low",
+                "J": "Low",
+                "R": "Low",
+                "T": "Low"
+              },
+              "primary_axis": {
+                "like": "Mid",
+                "dislike": "Low"
+              },
+              "subjectScope": null,
+              "selfRelevance": null,
+              "state_summary": "합성 상태",
+              "analysisPerspective": null
+            },
+            "admin_view": {
+              "emotion_axis": {
+                "A": 0.1,
+                "C": 0.1,
+                "D": 0.1,
+                "F": 0.1,
+                "G": 0.1,
+                "J": 0.1,
+                "R": 0.1,
+                "T": 0.1
+              },
+              "primary_axis": {
+                "like": 0.4,
+                "dislike": 0.1
+              }
+            },
+            "emotionOwner": null,
+            "subjectScope": null,
+            "save_decision": null,
+            "selfRelevance": null,
+            "analysisPerspective": null
+          },
+          "request_id": "c1d2bd32-0c41-4c32-ab88-234777a18518",
+          "proposal_view": {
+            "content_role": "proposal",
+            "activity_evidence": "not_established_by_this_proposal",
+            "execution_authority": "none"
+          },
+          "state_summary": "합성 상태",
+          "conversation_id": "9a2d53c1-b797-47ae-a0c9-1b4fc1d3ca8e",
+          "user_message_id": "92a589cf-2061-43a3-9af7-1c43c6a772e9",
+          "checkpoint_draft": null
+        },
+        "messages": [
+          {
+            "id": "92a589cf-2061-43a3-9af7-1c43c6a772e9",
+            "role": "user",
+            "content": "작업 순서를 추천해줘."
+          },
+          {
+            "id": "2487305a-36a3-457c-90c0-f8b843d22045",
+            "role": "assistant",
+            "content": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?"
+          }
+        ],
+        "recommendations": [
+          {
+            "id": "d4fd36f1-a43c-44ef-bae8-6bbc0c8fcebf",
+            "action": "0d9fd693-3c7a-48fa-a80f-0355ef4e2c33",
+            "metadata": {
+              "context": {},
+              "version": "recommendation-v1",
+              "delivery": "adopted_not_executed",
+              "chat_delivery": {
+                "user_id": "c2c28a73-26c0-4d15-9cf4-f70f3e2fd687",
+                "version": "chat-recommendation-v1",
+                "decision": {
+                  "source": "lv4",
+                  "status": "ADOPTED",
+                  "confidence": 0.7,
+                  "risk_codes": [],
+                  "confidence_basis": "arbitrator"
+                },
+                "arguments": {
+                  "rationale": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.",
+                  "confidence": 0.7,
+                  "primary_action": "개발해볼까요?",
+                  "alternative_action": null,
+                  "recommendation_kind": "direct",
+                  "reassess_after_minutes": null
+                },
+                "message_id": "92a589cf-2061-43a3-9af7-1c43c6a772e9",
+                "request_id": "c1d2bd32-0c41-4c32-ab88-234777a18518",
+                "reply_sha256": "25d4a45e7cbf45171d527e4015c62ac9bf58af0c6bd0b23dca92728212c36250",
+                "reply_source": "lv4",
+                "request_lease": {
+                  "request_id": "c1d2bd32-0c41-4c32-ab88-234777a18518",
+                  "fence_epoch": 1,
+                  "lease_owner": "ce60e8fb-20c4-465a-a27e-54b4b767e78f"
+                },
+                "source_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                "conversation_id": "9a2d53c1-b797-47ae-a0c9-1b4fc1d3ca8e",
+                "response_sha256": "9f4ee554e2300c6ee70dcf445f8d5e2ac7355615b7617db36988092db5ba4098",
+                "confidence_basis": "recommendation_candidate_not_arbitrator",
+                "candidate_context": {},
+                "candidate_memories": []
+              },
+              "relevant_memories": [],
+              "assistant_message_id": "2487305a-36a3-457c-90c0-f8b843d22045",
+              "chat_recovery_sha256": "2ed8e74019dfcbfc2e990cd4123904edf1caa9f8a2208a7a2acf6abfcf39616f",
+              "memory_use_authority_v1": {
+                "daily": {
+                  "schema": "daily-derived-v1",
+                  "records": [],
+                  "user_id": "c2c28a73-26c0-4d15-9cf4-f70f3e2fd687",
+                  "revision_count": 0
+                },
+                "grants": [],
+                "schema": "memory-use-binding-v1",
+                "sources": [
+                  {
+                    "purpose": 1,
+                    "message_id": "92a589cf-2061-43a3-9af7-1c43c6a772e9",
+                    "view_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                    "content_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d"
+                  }
+                ],
+                "user_id": "c2c28a73-26c0-4d15-9cf4-f70f3e2fd687",
+                "request_id": "c1d2bd32-0c41-4c32-ab88-234777a18518",
+                "response_sha256": "9f4ee554e2300c6ee70dcf445f8d5e2ac7355615b7617db36988092db5ba4098",
+                "legacy_history_sha": null
+              }
+            }
+          }
+        ]
+      },
+      "controlled_model_calls": 1
+    },
+    "seconds": 2.1716833000000406
+  },
+  "pg_task_container_final_status": "exited",
+  "original_pg_r03": "FAIL retained at ../ad-approved-execution-20261201/PG_RESULTS.aggregate-behavior-recovery-block.json",
+  "unchanged_product": true,
+  "prior_chrome": "reused original synthetic2PASS; not actual Luna Chrome",
+  "commands": [
+    "python luna_run.py --resume-corrected-credential",
+    "python luna_product_run.py (first RAM fixture409; actual A/B outputs retained)",
+    "python luna_product_run.py --skip-ab (aware fixture clock)",
+    "python pg_resume.py --product-only --case=PG-R05-independent-concurrent-explicit-recovery",
+    "python review_live.py (offline; API halt persisted)",
+    "python collect_live.py (offline except read-only Docker status; no API/DB)"
+  ],
+  "protected": {
+    "original_first401_unchanged": true,
+    "old_repository_evidence_unchanged": true,
+    "no_credentials_or_project_value_in_artifacts": true,
+    "no_operating_connections": true,
+    "no_Llama_or_new_download": true,
+    "no_new_product_or_UI_changes": true,
+    "no_push_merge_deploy": true,
+    "no_new_migration": true
+  },
+  "holds": [
+    "original401",
+    "Llama Memory FAIL and Emotion60/180stimeouts",
+    "E02/PN01/string-vs-semantic histories",
+    "PG-R03 FAIL",
+    "Object legacy compatibility HOLD",
+    "PostgreSQL concurrency HOLD",
+    "Safe Mode HOLD",
+    "Behavior HOLD",
+    "shared partial-reuse HOLD",
+    "Release BLOCKED"
+  ],
+  "manifest": [
+    {
+      "path": ".gitattributes",
+      "bytes": 84,
+      "sha256": "b8fc1922ed3c07e025efc5402451e43489747b0d82712c2a1f8c9bb6b6ee7244"
+    },
+    {
+      "path": "collect_live.py",
+      "bytes": 6979,
+      "sha256": "f8a2354bce5acf6bef8686e1f2dc03a3b70b1d2a39d9bf9bb60da3027cd85228"
+    },
+    {
+      "path": "CREDENTIAL_CHECK.json",
+      "bytes": 586,
+      "sha256": "7a1eac1cf42f4235a3439d57143e41fcbb40039a92f289ce203bc5de7f7a2158"
+    },
+    {
+      "path": "LIVE_REVIEW.json",
+      "bytes": 14805,
+      "sha256": "fa9c28cb64fbd33c4566a0f5310f6a6a392b0cbe3e435a24ca80f687a7baa78d"
+    },
+    {
+      "path": "raw/api/API_LEDGER.first-401.json",
+      "bytes": 1241,
+      "sha256": "999f001bc63d71da00eeb67b3945106b88ce3f3af14810a37d55677b66869219"
+    },
+    {
+      "path": "raw/api/API_LEDGER.json",
+      "bytes": 1275101,
+      "sha256": "d260ba5f0db7178b7ac5e3e7795d9ec617406054c3adfaba1f6086e6289cef20"
+    },
+    {
+      "path": "raw/api/luna_boundary.py",
+      "bytes": 8506,
+      "sha256": "4538a839eaa838c1c73fd29c703d4f538cb6dbd5b85244d2ff508e7e862e902b"
+    },
+    {
+      "path": "raw/api/LUNA_PRODUCT_RESULTS.json",
+      "bytes": 144402,
+      "sha256": "974bf8bca8bba252da1e858a241dddb2fbecece629cf41e90d50d5af5da9b4ee"
+    },
+    {
+      "path": "raw/api/LUNA_PRODUCT_RESULTS.ram-clock-harness-before.json",
+      "bytes": 32774,
+      "sha256": "1df396f56fe5f746b3c074a00429c95d6ab141fe558cab9820d49d7a01184b05"
+    },
+    {
+      "path": "raw/api/luna_product_run.py",
+      "bytes": 13721,
+      "sha256": "aaae06afa569381b7080f73700360e5e99635c42f656a421af227783aeff7456"
+    },
+    {
+      "path": "raw/api/LUNA_RESULTS.json",
+      "bytes": 9085,
+      "sha256": "1dbd9e723f6de6647cd8f1c95b17b1f39d7a4e7918b466c93c1437d55763abf2"
+    },
+    {
+      "path": "raw/api/luna_run.py",
+      "bytes": 7125,
+      "sha256": "300b3ac9808e2cd6b1758370d3d3c178013179d88878472b4a9b37e48c441edd"
+    },
+    {
+      "path": "raw/pg/PG_BOOTSTRAP.json",
+      "bytes": 1064,
+      "sha256": "fa383b47b837302bdfa958f8c749399c97be1b92e7aeba18d2d769b1aedf9214"
+    },
+    {
+      "path": "raw/pg/pg_loopback_forward.py",
+      "bytes": 1617,
+      "sha256": "c4a324874414310f492de70970f3bfa6f05c996e4dd57e0232dc7068d76ac99b"
+    },
+    {
+      "path": "raw/pg/pg_product_tests.py",
+      "bytes": 27541,
+      "sha256": "e5680cd1173e1617066c54182379074c27bda12c14325663fa2962ad7f9a1da2"
+    },
+    {
+      "path": "raw/pg/PG_RESULTS.json",
+      "bytes": 24333,
+      "sha256": "bc834696000441b96688a0bb08fe91cb87e1c7a9864cc4a0f31b3b9d257c24a6"
+    },
+    {
+      "path": "raw/pg/pg_resume.py",
+      "bytes": 1505,
+      "sha256": "fae4f0cb0cb462b2563e3be7c89d945856e90b254aeac7479bba360e64ff0a87"
+    },
+    {
+      "path": "raw/pg/pg_verify.py",
+      "bytes": 6798,
+      "sha256": "2244520e760a119687f1158cc4d54b6e227cc6d3f663c650bbed6f21e9755ea3"
+    },
+    {
+      "path": "REPORT.txt",
+      "bytes": 12312,
+      "sha256": "25809db1ab523bc304367d5227ee94b643eb6420bcabeb535a3eea4c208b45d9"
+    },
+    {
+      "path": "review_live.py",
+      "bytes": 9898,
+      "sha256": "45f52f65fe912c9fc75fc922dabb96b859b069d83c47fb170b89c6947154b952"
+    },
+    {
+      "path": "SOURCE_MATCH.json",
+      "bytes": 168225,
+      "sha256": "d5a5fe9ceb3728fdc81027489af679900ba2dc454197556af2871fa83466b81e"
+    }
+  ],
+  "manifest_scope": "Raw artifact SHA256; excludes this self-index; staged and committed bytes verified separately."
+}

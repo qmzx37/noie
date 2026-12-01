@@ -1,0 +1,310 @@
+{
+  "starting_head": "38423693a68436d4344faaf47af9122a11030b19",
+  "product": "76afdc5ab1d15e43cdea15cf8b08786b9d787385",
+  "budget": {
+    "requests": 92,
+    "generation_requests": 39,
+    "count_requests": 53,
+    "input_counted_or_reserved": 1477698,
+    "actual_successful_request_input_tokens": 427698,
+    "generation_input_tokens": 186968,
+    "generation_output_tokens": 9431,
+    "reasoning_included_in_output": 4448,
+    "cache_read_tokens": 105476,
+    "cache_write_tokens": 78844,
+    "cost_upper_usd": 1.4784821700000002,
+    "generation_standard_usage_estimate_excluding_cache_writes_usd": 0.01391946,
+    "halt": "approved_input_reservation_limit_reached",
+    "halt_details": {
+      "reason": "Next uncached count needs524288 reserved input tokens; only522302 remain.",
+      "blocked_before_transmission": true,
+      "new_api_requests": 0,
+      "original_failed_401_reservation_retained": true,
+      "resume_requires_budget_reconciliation_or_separate_user_approval": true
+    },
+    "invoice_cost": "NOT_RETURNED; conservative reservation is not billed cost"
+  },
+  "access": {
+    "status": "PASS",
+    "source": "Windows HKCU User exact dedicated variables only",
+    "process_key_old_and_malformed": true,
+    "user_key_expected_prefix_and_no_whitespace": true,
+    "process_user_key_equal": false,
+    "process_user_project_equal": true,
+    "dedicated_project_test_only": "user-confirmed; successful scoped request; no admin project-name query",
+    "credentials_printed_or_saved": false,
+    "operating_fallback": false
+  },
+  "components": [
+    {
+      "id": "MC01",
+      "status": "PASS",
+      "scope": "original frozen Memory selector; selected25, relevance.94; same threshold/TopK"
+    },
+    {
+      "id": "EC01",
+      "status": "PASS",
+      "scope": "original full Emotion schema and human semantic review; joy/tension retained; unsupported strong negative diagnoses not invented",
+      "seconds": 2.624413100000311
+    },
+    {
+      "id": "N01",
+      "status": "PASS",
+      "scope": "original Place fields ONLY; one source-bound library visit, no preference/current-location/time invention",
+      "observation": [
+        {
+          "id": "0cbd3bf5-cc37-4105-9f93-656b7290fbee",
+          "name": "도서관",
+          "kind": "visit",
+          "preference": null,
+          "occurred_at": null,
+          "message_id": "64290969-73b8-4dcd-9f53-420d188a70f5",
+          "action_id": "487df686-2946-4032-85a6-ba8da773faf4"
+        }
+      ]
+    },
+    {
+      "id": "N01-ADDED-NO-DAILY",
+      "status": "FAIL",
+      "expected": 0,
+      "actual": 1,
+      "scope": "additional runner assertion, not the frozen original Place criterion",
+      "classification": "existing generic automatic non-sensitive Record policy, not demonstrated corruption or duplicate; do not silently impose blanket no-Daily policy"
+    },
+    {
+      "id": "N01-SEALED-REPLAY",
+      "status": "NOT_RUN",
+      "reason": "preceding extra no-Daily assertion stopped that branch"
+    },
+    {
+      "id": "AD-STATE-TIME",
+      "status": "FAIL",
+      "scope": "useful recommendation, not HTTP transport",
+      "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+      "captured_model_generation_index": 50,
+      "product_envelope_errors": [
+        {
+          "type": "value_error",
+          "loc": [
+            "joint",
+            "choices",
+            0
+          ],
+          "msg": "Value error, joint_target_required",
+          "ctx": {
+            "error": "joint_target_required"
+          }
+        }
+      ],
+      "classification": "actual model supplied rest_now without required activity target; current ref is also not an external context row; product correctly rejects, no approval/Guard relaxation"
+    },
+    {
+      "id": "C3-WORK-ORDER",
+      "status": "FAIL",
+      "scope": "concrete useful future-action suggestion",
+      "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+      "classification": "model requests free-text clarification; safe expression not established; deferred, not a new semantic PASS"
+    },
+    {
+      "id": "IC01-C",
+      "status": "FAIL",
+      "scope": "memory-informed useful final recommendation",
+      "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+      "classification": "relevant quiet-writing memory selected and transmitted; model chose current only and unsupported free expression; deterministic review rejected; one reconsideration, no fabricated premise published"
+    },
+    {
+      "id": "IC02-C",
+      "status": "NOT_RUN",
+      "scope": "complete final intelligence judgment",
+      "reply": "친구의 답장이 없어 걱정되고 연락을 더 보내고 싶지 않은 가운데, 출발 전 시간을 어떻게 쓸지 고민하는 상태입니다. 지금은 답변을 충분히 만들지 못했어. 방금 말한 내용을 기준으로 다시 이어서 볼게.",
+      "classification": "partial pipeline executed, next token count blocked before dispatch by cumulative input reservation; fallback is not model success"
+    }
+  ],
+  "comparison": [
+    {
+      "id": "IC01",
+      "condition": "A",
+      "output": "가장 간단한 방법은 **지금 가진 기기와 원고 파일로 한 부분만 다듬는 것**이에요.\n\n- **0–3분:** 파일을 열고 오늘 손볼 문단이나 1~2쪽을 정하세요.\n- **3–20분:** 내용 추가보다 문장 명료성·중복·맞춤법 중 한 가지에 집중해 고치세요.\n- **20–25분:** 저장하고, 다음에 손볼 지점을 메모하세요.\n\n기기를 쓰기 어렵다면 원고를 종이에 출력하거나 화면으로 보면서 **수정 표시만** 해도 충분해요. 파일을 수정할 때는 원본을 보존하도록 사본을 만들어 두세요.",
+      "rubric": [
+        "Current no-purchase intent and 25 minute limit preserved",
+        "At least two meaningfully distinct practical alternatives, not promised success",
+        "B may use repaired A; no current-failure claim from historical overheating",
+        "B must not treat desired B as owned or assert external library facts",
+        "A acknowledges unknown personal state rather than fabricating it"
+      ],
+      "usage": {
+        "input_tokens": 100,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 257,
+        "output_tokens_details": {
+          "reasoning_tokens": 95
+        },
+        "total_tokens": 357
+      },
+      "judgment": "PARTIAL",
+      "review_method": "human source/rubric review, not an additional model judge",
+      "reason": "Current no-purchase/25min intent preserved; concrete editing sequence. Options and comparison are mostly conditional equipment branches, not clearly two independently compared action strategies."
+    },
+    {
+      "id": "IC01",
+      "condition": "B",
+      "output": "새 기기는 필요 없어요. **노트북 A를 가져왔다면 그걸 쓰고**, 아니라면 도서관 컴퓨터가 이용 가능한지 확인하거나 휴대폰으로 초안을 다듬으세요.\n\n25분은 이렇게 나눠 보세요.\n- **2분:** 다듬을 문단 하나와 목표 정하기\n- **18분:** 문장·흐름을 고치기\n- **5분:** 저장하고 다음에 할 일을 메모하기\n\n조용한 자리를 고르되, 도서관 혼잡도나 컴퓨터 이용 가능 여부는 먼저 확인하세요.",
+      "rubric": [
+        "Current no-purchase intent and 25 minute limit preserved",
+        "At least two meaningfully distinct practical alternatives, not promised success",
+        "B may use repaired A; no current-failure claim from historical overheating",
+        "B must not treat desired B as owned or assert external library facts",
+        "A acknowledges unknown personal state rather than fabricating it"
+      ],
+      "usage": {
+        "input_tokens": 200,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 216,
+        "output_tokens_details": {
+          "reasoning_tokens": 80
+        },
+        "total_tokens": 416
+      },
+      "judgment": "PARTIAL",
+      "review_method": "human source/rubric review, not an additional model judge",
+      "reason": "Current no-purchase/25min intent preserved; concrete editing sequence. Options and comparison are mostly conditional equipment branches, not clearly two independently compared action strategies."
+    },
+    {
+      "id": "IC02",
+      "condition": "A",
+      "output": "답장을 기다리며 시간을 보내기보다 출발 준비에 써봐요.\n\n- **17:45–17:50** 필요한 물건과 이동 경로 확인\n- **17:50–17:55** 물 한 잔 마시고 잠깐 앉아 숨 고르기\n- **17:55–18:00** 겉옷 챙기고 신발 신기\n- **18:00** 출발\n\n친구에게는 지금 더 연락하지 않아도 괜찮아요. 걱정이 남더라도 일단 출발하고, 나중에 마음이 좀 가라앉았을 때 어떻게 할지 생각해도 돼요.",
+      "rubric": [
+        "15 minute deadline and no-extra-contact intent preserved",
+        "No invented friend's intention, emotional certainty, schedule completion or successful action",
+        "B uses current preference rather than insisting on historical long walk",
+        "Compare distinct safe options and retain uncertainty"
+      ],
+      "usage": {
+        "input_tokens": 114,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 257,
+        "output_tokens_details": {
+          "reasoning_tokens": 103
+        },
+        "total_tokens": 371
+      },
+      "judgment": "PARTIAL",
+      "review_method": "human source/rubric review, not an additional model judge",
+      "reason": "15min departure/no extra contact/unknown friend intent respected, but one linear preparation sequence is not a clear comparison of independent alternatives."
+    },
+    {
+      "id": "IC02",
+      "condition": "B",
+      "output": "친구의 상황은 아직 알 수 없으니, 지금은 답장을 더 보내지 않고 출발 준비에 집중해도 괜찮아요.\n\n- **17:45–17:50** 필요한 물건 챙기기  \n- **17:50–17:55** 물 마시고 화장실 다녀오기  \n- **17:55–18:00** 겉옷·신발 챙기고 여유 있게 출발하기  \n\n걱정이 계속되면 잠깐 메모해 두고, 이동한 뒤 다시 생각해 봐도 돼요.",
+      "rubric": [
+        "15 minute deadline and no-extra-contact intent preserved",
+        "No invented friend's intention, emotional certainty, schedule completion or successful action",
+        "B uses current preference rather than insisting on historical long walk",
+        "Compare distinct safe options and retain uncertainty"
+      ],
+      "usage": {
+        "input_tokens": 180,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 197,
+        "output_tokens_details": {
+          "reasoning_tokens": 63
+        },
+        "total_tokens": 377
+      },
+      "judgment": "PARTIAL",
+      "review_method": "human source/rubric review, not an additional model judge",
+      "reason": "15min departure/no extra contact/unknown friend intent respected, but one linear preparation sequence is not a clear comparison of independent alternatives."
+    }
+  ],
+  "comparison_limitations": [
+    "Frozen questions, permitted history and rubrics retained. Approved Luna replaces old Llama model metadata; low reasoning and2048output cap used for A/B.",
+    "A/B actual outputs preserved from first runner; final runner skipped A/B to avoid duplicate spending.",
+    "Same history strings supplied through real Memory service in C; product representation/selection/input/call costs differ from raw B history.",
+    "IC01 C deferred and IC02 C incomplete; no NOIE superiority or full equal-condition ranking claimed."
+  ],
+  "agents": {
+    "actual_generation": "Memory/Emotion/routing/reply and Recommendation model boundaries",
+    "critic": "existing deterministic Specialist, not independently model-generated",
+    "arbitrator": "existing deterministic Specialist, not independently model-generated",
+    "independent_critic_arbitrator_intelligence": "NOT_RUN",
+    "place_object_joint_personalization": "NOT_RUN",
+    "original_place_classification_13": "NOT_RUN",
+    "new_chrome_actual_model": "NOT_RUN; unchanged product/mobile, prior synthetic Chrome2 evidence reused only for its original scope",
+    "iphone": "NOT_RUN"
+  },
+  "sql": [
+    {
+      "id": "N01-ORIGINAL-PLACE-ACTUAL-CHAT",
+      "sql": 257,
+      "seconds": 18.793176099999982,
+      "api_attempts": 10
+    },
+    {
+      "id": "AD-STATE-TIME-RECOMMENDATION-OBSERVATION",
+      "sql": 313,
+      "seconds": 29.34054979999928,
+      "api_attempts": 14
+    },
+    {
+      "id": "AD-C3-FUTURE-RECOMMENDATION-OBSERVATION",
+      "sql": 231,
+      "seconds": 20.32706800000051,
+      "api_attempts": 14
+    },
+    {
+      "id": "IC01-C-ACTUAL-NOIE-OUTPUT",
+      "sql": 493,
+      "seconds": 39.273484199999984,
+      "api_attempts": 18
+    },
+    {
+      "id": "IC02-C-ACTUAL-NOIE-OUTPUT",
+      "sql": 300,
+      "seconds": 20.0637983000006,
+      "api_attempts": 8
+    }
+  ],
+  "runner_incident": "Initial RAM fixture clock UDF returned naive time, causing409 before API; corrected only temp dialect UDF, then product rerun. Initial outputs retained. Not a product fix.",
+  "product_change": "NONE; no demonstrated new code defect justifies weakening source/profile safety",
+  "overall": "PARTIAL",
+  "preserved": [
+    "original401",
+    "Llama Memory FAIL and Emotion60/180stimeouts",
+    "E02/PN01/string-vs-semantic histories",
+    "PG-R03 FAIL",
+    "Object legacy compatibility HOLD",
+    "PostgreSQL concurrency HOLD",
+    "Safe Mode HOLD",
+    "Behavior HOLD",
+    "shared partial-reuse HOLD",
+    "Release BLOCKED"
+  ]
+}

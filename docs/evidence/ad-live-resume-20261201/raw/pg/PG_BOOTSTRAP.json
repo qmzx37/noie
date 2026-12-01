@@ -1,0 +1,27 @@
+{
+  "marker": "6977c5164fe724a4aa286d44",
+  "databases": [
+    "noie_ad_integration_clean",
+    "noie_ad_integration_upgrade33"
+  ],
+  "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+  "steps": [],
+  "image_digests": [
+    "postgres@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+  ],
+  "context_host": "npipe:////./pipe/dockerDesktopLinuxEngine",
+  "preflight": "PASS",
+  "network_id": "9a54c794ed22613207f0394dbaf9d490205921efbf914d5d6cb0d5116e63a014",
+  "container_id": "ae5109e7dd448c4444053fe993ec739f79dd80c3e821b5fda5317ea11d5466bc",
+  "server": {
+    "database": "noie_ad_integration_clean",
+    "container_address": "127.0.0.1/32",
+    "container_port": 5432,
+    "version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "pid": 76
+  },
+  "credential_file": "task-local ACL-restricted runtime file; excluded from evidence/Git",
+  "verification_exit": 1,
+  "task_container_stopped": true,
+  "resources_deleted": false
+}

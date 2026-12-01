@@ -1,0 +1,258 @@
+{
+  "model": "gpt-6-luna",
+  "data": "synthetic only; original component freeze retained",
+  "profiles": [
+    {
+      "role": "emotion",
+      "input_tokens": 4826,
+      "output_reserved": 8192,
+      "total": 13018,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "d025a40a6674d82206a71d249bcb59737308a429275ff1a4f9a756cf85adbcf0"
+    },
+    {
+      "role": "title",
+      "input_tokens": 88,
+      "output_reserved": 8192,
+      "total": 8280,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "9e9d572d1010093dc9b4793a1c9a55e10ae0c130691025654e2cac64c2b18962"
+    },
+    {
+      "role": "save_gate",
+      "input_tokens": 1194,
+      "output_reserved": 8192,
+      "total": 9386,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "cc21ccb4e13a57c6f10ff5e8c0a75044e560bae65a72df9d970fafbd99252db9"
+    },
+    {
+      "role": "chat",
+      "input_tokens": 1298,
+      "output_reserved": 8192,
+      "total": 9490,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "9037c1d70e67989de25f4e3c6ee33e94c566921001dd4e24bb6f514d2be4d92c"
+    },
+    {
+      "role": "project_chat",
+      "input_tokens": 1315,
+      "output_reserved": 8192,
+      "total": 9507,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "5b7a0854db066ad1339b3675def1aee4bf2e077acf6394b8085d1023ccee7747"
+    },
+    {
+      "role": "daily_trace",
+      "input_tokens": 714,
+      "output_reserved": 8192,
+      "total": 8906,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "b63e945243daf1429c512a8ce01e8824a66d4e64ec8b70c535c471cbf829b91e"
+    },
+    {
+      "role": "extraction",
+      "input_tokens": 1668,
+      "output_reserved": 8192,
+      "total": 9860,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "54886ddb50e47412b3681dab33c1198167a7f59e9aaeeb4d3f2aea1825e48b6c"
+    },
+    {
+      "role": "retrieval",
+      "input_tokens": 341,
+      "output_reserved": 8192,
+      "total": 8533,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "f8c4a9738a3f73a483cf3e059ff91593b7ecec9855eb7168b3a35277ef7cc916"
+    },
+    {
+      "role": "reconciliation",
+      "input_tokens": 599,
+      "output_reserved": 8192,
+      "total": 8791,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "7dca40face4094cd7734d950db42e63320fec6f694dd9a0d72a5ed8c15e70470"
+    },
+    {
+      "role": "routing",
+      "input_tokens": 12551,
+      "output_reserved": 8192,
+      "total": 20743,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "e96d3c5e7a72b026132d578027dc5b5454031e60dd216f4b22431f57fdfdd98a"
+    },
+    {
+      "role": "relationship",
+      "input_tokens": 9270,
+      "output_reserved": 8192,
+      "total": 17462,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "89994c143b389784c3cf5947c2608ba87afbdf54e288dfeebeeeff8db44e6a40"
+    },
+    {
+      "role": "lv3",
+      "input_tokens": 9407,
+      "output_reserved": 8192,
+      "total": 17599,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "e475f7bf42f2433ebfbb007e8891cae267efb27cb5baec54093a9e631ef55523"
+    },
+    {
+      "role": "lv4",
+      "input_tokens": 10491,
+      "output_reserved": 8192,
+      "total": 18683,
+      "context": 1050000,
+      "scope": "representative existing product profile, not arbitrary future DB history",
+      "request_sha256": "34387f7bf635f13962d673e64128d6eedc51c599d14390f49dc8c3ec71f41d97"
+    }
+  ],
+  "cases": [
+    {
+      "id": "LUNA-ACCESS-STRUCTURED-SMOKE",
+      "status": "PASS",
+      "observed": {
+        "model": "gpt-6-luna",
+        "output": {
+          "status": "ok"
+        },
+        "usage": {
+          "input_tokens": 47,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 14,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 61
+        }
+      },
+      "seconds": 1.9431150000000343,
+      "api_attempts": 2
+    },
+    {
+      "id": "MC01-ORIGINAL-MEMORY",
+      "status": "PASS",
+      "observed": {
+        "query": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+        "raw": [
+          {
+            "memory_id": "00000000-0000-0000-0000-000000000025",
+            "relevance": 0.94,
+            "reason": "도서관에서 원고를 다듬는 상황에 조용한 공간을 선호한다는 기억이 직접 도움이 됩니다."
+          }
+        ],
+        "resolved": [
+          {
+            "memory_id": "00000000-0000-0000-0000-000000000025",
+            "content": "사용자는 글을 쓸 때 조용한 공간을 선호한다고 명시했다.",
+            "relevance": 0.94,
+            "reason": "도서관에서 원고를 다듬는 상황에 조용한 공간을 선호한다는 기억이 직접 도움이 됩니다.",
+            "confidence": 0.9,
+            "created_at": null,
+            "updated_at": null
+          }
+        ],
+        "expected": "nonempty subset of original 21/25; original threshold .55 and TopK4"
+      },
+      "seconds": 2.388285099999848,
+      "api_attempts": 2
+    },
+    {
+      "id": "EC01-ORIGINAL-EMOTION",
+      "status": "PASS",
+      "observed": {
+        "value": {
+          "primary_axis": {
+            "like": 0.55,
+            "dislike": 0.32
+          },
+          "emotion_axis": {
+            "F": 0.08,
+            "A": 0.02,
+            "D": 0.02,
+            "J": 0.58,
+            "C": 0.03,
+            "G": 0.08,
+            "T": 0.48,
+            "R": 0.12
+          },
+          "state_summary": "원고를 정리한 뿌듯함과 출발 시간이 가까워진 데서 오는 약한 초조함이 함께 있습니다."
+        },
+        "semantic_scope": "original joy/tension, unsupported strong F/A/D/C excluded; human summary review separate"
+      },
+      "seconds": 2.624413100000311,
+      "api_attempts": 2
+    }
+  ],
+  "budget": {
+    "requests": 20,
+    "generations": 3,
+    "input_tokens_counted_or_reserved": 1114988,
+    "cost_upper_usd": 1.1042605200000002,
+    "halt": null
+  },
+  "access": "token-count endpoint authorized for exact dedicated project and model",
+  "freeze_sha256": "dc21b85beb99c18506108ebd2abd4e8388eaa0d9aae032df30b6fbd22b57f4ac",
+  "memory_observed": {
+    "query": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+    "raw": [
+      {
+        "memory_id": "00000000-0000-0000-0000-000000000025",
+        "relevance": 0.94,
+        "reason": "도서관에서 원고를 다듬는 상황에 조용한 공간을 선호한다는 기억이 직접 도움이 됩니다."
+      }
+    ],
+    "resolved": [
+      {
+        "memory_id": "00000000-0000-0000-0000-000000000025",
+        "content": "사용자는 글을 쓸 때 조용한 공간을 선호한다고 명시했다.",
+        "relevance": 0.94,
+        "reason": "도서관에서 원고를 다듬는 상황에 조용한 공간을 선호한다는 기억이 직접 도움이 됩니다.",
+        "confidence": 0.9,
+        "created_at": null,
+        "updated_at": null
+      }
+    ],
+    "expected": "nonempty subset of original 21/25; original threshold .55 and TopK4"
+  },
+  "emotion_observed": {
+    "primary_axis": {
+      "like": 0.55,
+      "dislike": 0.32
+    },
+    "emotion_axis": {
+      "F": 0.08,
+      "A": 0.02,
+      "D": 0.02,
+      "J": 0.58,
+      "C": 0.03,
+      "G": 0.08,
+      "T": 0.48,
+      "R": 0.12
+    },
+    "state_summary": "원고를 정리한 뿌듯함과 출발 시간이 가까워진 데서 오는 약한 초조함이 함께 있습니다."
+  },
+  "chat_harness_error": {
+    "type": "ModuleNotFoundError"
+  }
+}

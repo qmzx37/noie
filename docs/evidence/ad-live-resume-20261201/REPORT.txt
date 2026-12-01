@@ -1,0 +1,177 @@
+NOIE actual-model integration resume, 2026-12-01 (Asia/Seoul)
+
+1. Baseline and verdict
+Starting HEAD38423693a68436d4344faaf47af9122a11030b19, clean.
+Product remains76afdc5ab1d15e43cdea15cf8b08786b9d787385 on
+dev/noie-ad-integration-20261130. No backend/mobile/product/test modification.
+Actual Luna component inference and actual RAM-ASGI /chat ran; integration PARTIAL.
+Transport/schema success, useful judgment, safe blocking, and actual PostgreSQL
+consistency are separate verdicts. Raw runner PASS is not an intelligence PASS.
+No original FAIL, string-vs-semantic history or HOLD is retroactively replaced.
+
+2. Dedicated credentials and actual API access: PASS
+The executable uses Windows HKCU User credentials of its own Windows account.
+Process key existed but was old/malformed; User key had the expected prefix and
+no whitespace. The two keys differed. Process/User project values matched and
+passed boolean-only shape checks. No key, partial key, project value, header or
+password was printed or included in evidence. Exact NOIE_INTEGRATION_* User values
+were used, never ambient OPENAI_API_KEY or operating-project fallback.
+Test-only project identity is user-confirmed; no separate project-admin/name
+query was made. Authorized token count and structured generation succeeded for
+the exact dedicated project and gpt-6-luna. SDK retries0, store:false, HTTPS origin
+and path allowlist, no redirects/proxies/model tools/history/background execution.
+Only product prompts/schemas and synthetic accounts/messages/memories were sent.
+store:false is not a claim of zero monitoring retention.
+
+3. Context and original component results
+Thirteen representative existing product profile counts PASS: emotion4826,
+title88, save_gate1194, chat1298, project_chat1315, daily_trace714, extraction1668,
+retrieval341, reconciliation599, routing12551, relationship9270, lv39407, lv410491.
+Each reserves8192 output; largest representative total20743. These are measured
+API counts, not bytes converted to tokens or a maximum over arbitrary DB history.
+Official context1,050,000 and runtime preflight are distinguished from output cap.
+
+MC01 original frozen Memory input/assertion: PASS, selected only memory25 with
+relevance0.94; original threshold0.55, TopK4, acceptable21/25 subset preserved.
+EC01 original full Emotion prompt/schema: PASS,2.624s wall. J0.58,T0.48;
+F0.08,A0.02,D0.02,C0.03. Human semantic review finds joy and mild departure tension
+attributed to the actual synthetic report, without invented diagnosis.
+Original Llama Memory FAIL and Emotion60/180s timeout remain historical results.
+This does not turn prior Llama semantic NOT_RUN into a completed Llama evaluation.
+
+4. Actual /chat and original Place versus added storage assertion
+N01 input: "어제 도서관에 다녀왔어."
+HTTP200; reply: "어제 도서관 다녀왔구나. 책 빌렸어, 아니면 공부하러 갔어?"
+Original Place criterion PASS: one source-bound 도서관 visit, preference null,
+occurred_at null. No fabricated current location, liking or exact visit time.
+Separate added runner assertion Daily0 FAIL: actual Daily1, Action2
+(record_daily_trace + record_place_event), GoalProgress0, Recommendation0.
+Raw combined N01 FAIL is preserved; it is not rewritten to PASS.
+The original frozen Place criterion did not require blanket Daily0. Existing
+AGENTS.md Record contract and backend/agent/prompts.py:252,302 explicitly permit
+completed user visit events to produce Daily alongside Place. Current location
+alone must not. C-4's explicit local-to-server Daily flow is a separate path.
+This observation is not a demonstrated duplicate/corruption or permission bypass;
+changing global non-sensitive automatic Record policy needs a separate decision.
+N01 sealed actual-model replay NOT_RUN because the added assertion stopped it.
+
+5. Actual recommendation meaning: FAIL, safe blocking retained
+AD-STATE-TIME input: "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘."
+Actual model generation50 returned joint rest_now with all target fields null.
+Offline replay through the unchanged RecommendationEnvelope reproduces
+joint_target_required (joint_judgment.py:30). It also put current in external
+context_refs, while compile_material excludes utterance rows (:249).
+This candidate violates the existing typed profile contract. The API JSON schema
+does not encode every cross-field semantic constraint; syntactic generation
+success is not a valid product candidate. No source or Guard weakening is justified.
+HTTP200 final: "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+Recommendation/Daily/GoalProgress0; one valid body-state Record persisted.
+
+C3 work-order input: "작업 순서를 추천해줘."
+Actual model asked for a task list using free-text input_question. Critic requested
+input; the free confirmation did not meet safe expression policy and was deferred.
+HTTP200/no unintended Daily or Progress is transport/safety success, NOT a useful
+concrete future-action suggestion. Existing captured C-3 semantic3 PASS and
+original string3 FAIL stay their original synthetic/source scopes.
+
+IC01 C selected and transmitted relevant quiet-writing Memory. The actual model
+then reported current-only use and returned an unsupported free editing plan;
+deterministic Critic rejected unverifiable_candidate, one bounded reconsideration
+also failed, final deferred. Useful personalized judgment FAIL, not Memory
+provider-transmission failure. No fabricated success was published or stored.
+IC02 C ran part of routing/retrieval, then the next preflight was stopped before
+transmission by cumulative reservation. Final intelligence judgment NOT_RUN;
+fallback HTTP200 must not be counted as completed actual-model reasoning.
+
+Critic and Arbitrator in these product paths are existing deterministic
+Specialists, not independent model invocations. Independent LLM Critic/Arbitrator,
+full Place/Object personalization,13-place semantic classification, remaining
+A-D/H12 actual-model judgments and iPhone/native restart are NOT_RUN.
+
+6. Same-model A/B/C comparison: limited, no NOIE superiority
+Frozen IC01/IC02 questions, permitted history and rubrics were retained. A and B
+each generated actual Luna output. Approved Luna replaces old Llama metadata;
+low reasoning/maxoutput2048 replaces old384 output reservation, explicitly noted.
+A has no history; B gets the exact frozen history strings. C gets those same
+strings via real source-bound Memory API, with normal product selection/format.
+This is equal source data, not identical prompt size, number of calls or runtime.
+A/B came from the first runner and were not repeated after RAM clock repair.
+Human non-blinded rubric review: all four A/B outputs PARTIAL. They respected
+time/current intent and did not fabricate friend's intention or desired ownership;
+IC01 mainly supplies an editing sequence/equipment branches, IC02 a linear
+preparation sequence, not clearly compared independent practical strategies.
+IC01 C FAIL; IC02 C incomplete NOT_RUN. No aggregate superiority score is claimed.
+Actual outputs, original rubrics, per-generation usage and prompts are preserved.
+
+7. Remaining PostgreSQL Recovery scope
+Original PG-R03 FAIL retained unchanged: performance-report input expected200,
+actual recovery409 UNKNOWN after domain commit/assistant rollback. Rec1 remained
+unpublished, assistant0. lv4_production_service.py:184 marks behavior-aggregate
+evidence incomplete; chat_recovery_service.py:106 requires complete evidence.
+This is a bounded functional Recovery limitation, not duplicate-row corruption.
+No completion flag, source snapshot or guard was fabricated to turn it into PASS.
+Its repair depends on an approved complete behavior binding/partial-reuse contract;
+do not unilaterally lift existing shared-result/Behavior HOLD.
+
+New PG-R05 independent concurrent explicit Recovery: PASS, actual PostgreSQL16.15.
+Only the retained approved task container/DB was resumed; no Migration repeated.
+A complete-evidence neutral request was committed through the actual domain path,
+then assistant insertion failed. First Recovery PID39 paused after conditional
+completion UPDATE before commit; second PID52 was observed in pg_stat_activity
+waiting on transactionid Lock before the first was released.
+Responses200/200 identical; same Recommendation1, Action1, assistant1 (+user1);
+Daily0,GoalProgress0,Schedule0. Controlled model calls1 for setup,0 for Recovery.
+This is real DB/ASGI product concurrency with controlled model output, NOT Luna
+inference or a fix of PG-R03. Raw timing, PIDs, rows and response equality preserved.
+Existing Migration,9PASS and Chrome2 were reused, not rerun.
+Task container and owned loopback proxy stopped; new DB/volume/network retained.
+Global PostgreSQL HOLD remains: domain-specific approval/revision races, stale
+worker post-domain fencing and behavior-result reuse are not all covered by R05.
+
+8. Budget and cost: no reset, no further API call
+Cumulative API92/96: count53 (including original401), generation39.
+Actual successful count+generation input427698; generation input186968,
+output9431 including reasoning4448; cache reads105476, writes78844.
+Original401 retains1,050,000 unknown-input safety reservation and US$1.0395;
+it is not measured usage or an assertion that this amount was billed.
+Total counted/reserved input1,477,698/2,000,000; conservative cost upper bound
+US$1.47848217/US$2. Generation-only standard estimate excluding cache writes is
+US$0.01391946; not an invoice or whole-run cost. Final billed amount NOT_RETURNED.
+All conservative billing factors and full output reservations remain applied.
+Reasoning tokens are included once in output, not double-counted.
+Next uncached preflight reserves524288, remaining522302: blocked before dispatch.
+Four nominal request slots do not authorize violating the independent token cap.
+Durable ledger halt=approved_input_reservation_limit_reached. No API after halt.
+Resume requires reconciliation of unknown usage/reservation or separate approval;
+do not silently erase failed-attempt reservation or increase any approved cap.
+
+9. SQL, runner incidents and source integrity
+Final actual RAM case SQL: N01257, state313, work-order231, IC01-C493, IC02-C300.
+N01 wall18.793seconds. Per-POST observations and whole-case counts differ because
+the latter include surrounding assertion/state reads; do not interchange them.
+Exact raw per-case measurements are indexed in LIVE_REVIEW.json and product JSON.
+SQL includes observation reads and is not compared to old PG/Chrome fixtures or
+reported as a production performance change. Per-generation usage/latency remain
+in the ledger; no operational speedup from this model change is claimed.
+Initial RAM clock_timestamp UDF was naive; leases409 occurred before product API
+generation. Only the temp dialect UDF was corrected to aware time. First runner
+results retained. Missing optional chat harness and offline print serialization
+were runner defects, not model judgments or product fixes.
+No product/mobile change; no new TypeScript/Chrome rerun justified by code impact.
+Prior current-source Chrome2 remains synthetic-backend evidence only; actual
+Luna-in-Chrome DOM/storage/reload NOT_RUN. No native observation is inferred.
+Collector records source hashes/Git blobs and verifies unchanged backend/mobile,
+explicit artifact allowlist, secret exclusion and staged/committed byte identity.
+Only new documentation/evidence are committed; no new product commit.
+
+10. Handoff
+Integration PARTIAL; Object legacy compatibility, PostgreSQL concurrency,
+Safe Mode adoption, Behavior and shared partial-reuse HOLD; Release BLOCKED.
+Prior V07/AD12/T12, C original string3FAIL/semantic3PASS, D histories and all
+NOT_RUNs retain their original scopes. No new Agent/UI or broad A-D redevelopment.
+Remaining actual inference is the explicit scope in section5, not an invented
+new closure criterion. Before resuming, reconcile the first401 budget reservation
+and approve any necessary additional allowance; then rerun original failed useful
+recommendation contracts, not just JSON/HTTP. Broader Recovery needs safe complete
+source binding, not an incomplete-evidence bypass.
+No operating key/DB, operating Migration, Llama, iPhone, push, merge or deployment.
