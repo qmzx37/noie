@@ -1,0 +1,8 @@
+test_unleased_policy_does_not_compare_database_seal_to_host_clock (__main__.run.<locals>.Cases.test_unleased_policy_does_not_compare_database_seal_to_host_clock) ... ok
+test_disabled_recovery_does_not_capture_a_different_host_clock (__main__.run.<locals>.Cases.test_disabled_recovery_does_not_capture_a_different_host_clock) ... ok
+test_explicit_validation_time_still_rejects_future_seal (__main__.run.<locals>.Cases.test_explicit_validation_time_still_rejects_future_seal) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.018s
+
+OK

@@ -1,0 +1,1621 @@
+{
+  "database_kind": "actual PostgreSQL; not RAM/SQLite",
+  "cases": [
+    {
+      "id": "PG-C01-real-chat-sealed-replay",
+      "status": "PASS",
+      "observed": {
+        "http": 200,
+        "json": {
+          "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+          "state_summary": "합성 상태",
+          "analysis": {
+            "input": "synthetic",
+            "user_view": {
+              "primary_axis": {
+                "like": "Mid",
+                "dislike": "Low"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Low",
+                "T": "Low",
+                "R": "Low"
+              },
+              "state_summary": "합성 상태",
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.4,
+                "dislike": 0.1
+              },
+              "emotion_axis": {
+                "F": 0.1,
+                "A": 0.1,
+                "D": 0.1,
+                "J": 0.1,
+                "C": 0.1,
+                "G": 0.1,
+                "T": 0.1,
+                "R": 0.1
+              }
+            },
+            "source": "rule_based",
+            "save_decision": null,
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "source": "rule_based",
+          "checkpoint_draft": null,
+          "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+          "user_message_id": "13a1874f-063c-4678-b18d-31aff9dbfe39",
+          "request_id": "77a35c5f-b7a4-4dc8-b38b-30cdc3b3c7e4",
+          "proposal_view": {
+            "content_role": "proposal",
+            "activity_evidence": "not_established_by_this_proposal",
+            "execution_authority": "none"
+          }
+        },
+        "rows": {
+          "request_status": "completed",
+          "response": {
+            "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+            "source": "rule_based",
+            "analysis": {
+              "input": "synthetic",
+              "source": "rule_based",
+              "user_view": {
+                "emotionOwner": null,
+                "emotion_axis": {
+                  "A": "Low",
+                  "C": "Low",
+                  "D": "Low",
+                  "F": "Low",
+                  "G": "Low",
+                  "J": "Low",
+                  "R": "Low",
+                  "T": "Low"
+                },
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "subjectScope": null,
+                "selfRelevance": null,
+                "state_summary": "합성 상태",
+                "analysisPerspective": null
+              },
+              "admin_view": {
+                "emotion_axis": {
+                  "A": 0.1,
+                  "C": 0.1,
+                  "D": 0.1,
+                  "F": 0.1,
+                  "G": 0.1,
+                  "J": 0.1,
+                  "R": 0.1,
+                  "T": 0.1
+                },
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                }
+              },
+              "emotionOwner": null,
+              "subjectScope": null,
+              "save_decision": null,
+              "selfRelevance": null,
+              "analysisPerspective": null
+            },
+            "request_id": "77a35c5f-b7a4-4dc8-b38b-30cdc3b3c7e4",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            },
+            "state_summary": "합성 상태",
+            "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+            "user_message_id": "13a1874f-063c-4678-b18d-31aff9dbfe39",
+            "checkpoint_draft": null
+          },
+          "messages": [
+            {
+              "id": "13a1874f-063c-4678-b18d-31aff9dbfe39",
+              "role": "user",
+              "content": "오늘 운동했어. 운동할까 개발할까?"
+            },
+            {
+              "id": "3c3c03e4-2edd-48fc-b56d-2f5b6a169bc5",
+              "role": "assistant",
+              "content": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?"
+            }
+          ],
+          "recommendations": [
+            {
+              "id": "3400f446-3959-4838-8980-91a475874202",
+              "action": "e62aac0d-ac58-4b26-b016-af247f639af1",
+              "metadata": {
+                "context": {},
+                "version": "recommendation-v1",
+                "delivery": "adopted_not_executed",
+                "chat_delivery": {
+                  "user_id": "2866ae38-f710-4372-810e-34d74a0e7699",
+                  "version": "chat-recommendation-v1",
+                  "decision": {
+                    "source": "lv4",
+                    "status": "ADOPTED",
+                    "confidence": null,
+                    "risk_codes": [
+                      "partial_state"
+                    ],
+                    "confidence_basis": "arbitrator"
+                  },
+                  "arguments": {
+                    "rationale": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                    "confidence": 0.7,
+                    "primary_action": "개발해볼까요?",
+                    "alternative_action": null,
+                    "recommendation_kind": "direct",
+                    "reassess_after_minutes": null
+                  },
+                  "message_id": "13a1874f-063c-4678-b18d-31aff9dbfe39",
+                  "request_id": "77a35c5f-b7a4-4dc8-b38b-30cdc3b3c7e4",
+                  "reply_sha256": "d08638aa234e6e889c5c004f4097df7fb820b1b632cbf337573ca469db11bd26",
+                  "reply_source": "lv4",
+                  "source_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+                  "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+                  "response_sha256": "a237f465e3376be36324087843c7ebae8298b558cb08df2c1262db1466ec38ef",
+                  "confidence_basis": "recommendation_candidate_not_arbitrator",
+                  "candidate_context": {},
+                  "candidate_memories": []
+                },
+                "relevant_memories": [],
+                "assistant_message_id": "3c3c03e4-2edd-48fc-b56d-2f5b6a169bc5",
+                "chat_recovery_sha256": "84debc4dcb8ec3254463af350324b11f93e160ece79bbee75be2f0ffef6938a4",
+                "memory_use_authority_v1": {
+                  "daily": {
+                    "schema": "daily-derived-v1",
+                    "records": [],
+                    "user_id": "2866ae38-f710-4372-810e-34d74a0e7699",
+                    "revision_count": 0
+                  },
+                  "grants": [],
+                  "schema": "memory-use-binding-v1",
+                  "sources": [
+                    {
+                      "purpose": 1,
+                      "message_id": "13a1874f-063c-4678-b18d-31aff9dbfe39",
+                      "view_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                      "content_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94"
+                    }
+                  ],
+                  "user_id": "2866ae38-f710-4372-810e-34d74a0e7699",
+                  "request_id": "77a35c5f-b7a4-4dc8-b38b-30cdc3b3c7e4",
+                  "response_sha256": "a237f465e3376be36324087843c7ebae8298b558cb08df2c1262db1466ec38ef",
+                  "legacy_history_sha": null
+                }
+              }
+            }
+          ]
+        },
+        "sql": 271,
+        "controlled_model_calls": 1,
+        "before": {
+          "AgentAction": 0,
+          "Recommendation": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Schedule": 0
+        },
+        "after": {
+          "AgentAction": 1,
+          "Recommendation": 1,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Schedule": 0
+        }
+      },
+      "seconds": 1.4485782000119798
+    },
+    {
+      "id": "PG-C02-same-request-independent-overlap",
+      "status": "PASS",
+      "observed": {
+        "requests": [
+          "81763006-3c27-4a17-9aeb-c7fb6d137b17",
+          "81763006-3c27-4a17-9aeb-c7fb6d137b17"
+        ],
+        "first_pid": 39,
+        "blocked_transactions": [
+          {
+            "pid": 52,
+            "wait_event_type": "Lock",
+            "wait_event": "transactionid",
+            "state": "active",
+            "xact_start": "2026-12-01 12:16:22.350288+00:00",
+            "query_start": "2026-12-01 12:16:22.364640+00:00"
+          }
+        ],
+        "first_insert_at": 1796127382.2220457,
+        "barrier_release_at": 1796127384.1113365,
+        "responses": [
+          {
+            "http": 200,
+            "json": {
+              "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "synthetic",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+              "user_message_id": "ad0ad1f5-64c6-41d3-8cea-69eb707085b1",
+              "request_id": "81763006-3c27-4a17-9aeb-c7fb6d137b17",
+              "proposal_view": {
+                "content_role": "proposal",
+                "activity_evidence": "not_established_by_this_proposal",
+                "execution_authority": "none"
+              }
+            }
+          },
+          {
+            "http": 200,
+            "json": {
+              "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "synthetic",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+              "user_message_id": "ad0ad1f5-64c6-41d3-8cea-69eb707085b1",
+              "request_id": "81763006-3c27-4a17-9aeb-c7fb6d137b17",
+              "proposal_view": {
+                "content_role": "proposal",
+                "activity_evidence": "not_established_by_this_proposal",
+                "execution_authority": "none"
+              }
+            }
+          }
+        ],
+        "errors": [],
+        "after": {
+          "AgentAction": 2,
+          "Recommendation": 2,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Schedule": 0
+        },
+        "before": {
+          "AgentAction": 1,
+          "Recommendation": 1,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Schedule": 0
+        },
+        "controlled_model_calls": 1,
+        "sql": 297
+      },
+      "seconds": 1.9646496000350453
+    },
+    {
+      "id": "PG-C03-different-requests-independent-overlap",
+      "status": "PASS",
+      "observed": {
+        "requests": [
+          "971071b0-5de7-40c2-89b9-2a6770bf29b1",
+          "609b121b-ce07-4023-bb07-b11dea785d9b"
+        ],
+        "first_pid": 53,
+        "blocked_transactions": [
+          {
+            "pid": 52,
+            "state": "both inserts executed before either barrier release",
+            "second_insert_at": 1796127384.215455
+          }
+        ],
+        "first_insert_at": 1796127384.1903577,
+        "barrier_release_at": 1796127385.8069673,
+        "responses": [
+          {
+            "http": 200,
+            "json": {
+              "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "synthetic",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+              "user_message_id": "6b14dfa3-6080-42f2-a72c-dfda498b6310",
+              "request_id": "971071b0-5de7-40c2-89b9-2a6770bf29b1",
+              "proposal_view": {
+                "content_role": "proposal",
+                "activity_evidence": "not_established_by_this_proposal",
+                "execution_authority": "none"
+              }
+            }
+          },
+          {
+            "http": 200,
+            "json": {
+              "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+              "state_summary": "합성 상태",
+              "analysis": {
+                "input": "synthetic",
+                "user_view": {
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "emotion_axis": {
+                    "F": "Low",
+                    "A": "Low",
+                    "D": "Low",
+                    "J": "Low",
+                    "C": "Low",
+                    "G": "Low",
+                    "T": "Low",
+                    "R": "Low"
+                  },
+                  "state_summary": "합성 상태",
+                  "emotionOwner": null,
+                  "analysisPerspective": null,
+                  "subjectScope": null,
+                  "selfRelevance": null
+                },
+                "admin_view": {
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  },
+                  "emotion_axis": {
+                    "F": 0.1,
+                    "A": 0.1,
+                    "D": 0.1,
+                    "J": 0.1,
+                    "C": 0.1,
+                    "G": 0.1,
+                    "T": 0.1,
+                    "R": 0.1
+                  }
+                },
+                "source": "rule_based",
+                "save_decision": null,
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "source": "rule_based",
+              "checkpoint_draft": null,
+              "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+              "user_message_id": "86e78418-4858-4f6c-af4a-c5f534a1aa37",
+              "request_id": "609b121b-ce07-4023-bb07-b11dea785d9b",
+              "proposal_view": {
+                "content_role": "proposal",
+                "activity_evidence": "not_established_by_this_proposal",
+                "execution_authority": "none"
+              }
+            }
+          }
+        ],
+        "errors": [],
+        "after": {
+          "AgentAction": 4,
+          "Recommendation": 4,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Schedule": 0
+        },
+        "before": {
+          "AgentAction": 2,
+          "Recommendation": 2,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Schedule": 0
+        },
+        "controlled_model_calls": 2,
+        "sql": 521
+      },
+      "seconds": 1.6818513000034727
+    },
+    {
+      "id": "PG-R01-domain-failure-rolls-back-recommendation-no-assistant",
+      "status": "PASS",
+      "observed": {
+        "http": 503,
+        "json": {
+          "detail": "추천 결과를 안전하게 저장하지 못했습니다."
+        },
+        "before": {
+          "AgentAction": 4,
+          "Recommendation": 4,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Schedule": 0
+        },
+        "after": {
+          "AgentAction": 5,
+          "Recommendation": 4,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Schedule": 0
+        },
+        "rows": {
+          "request_status": "failed",
+          "response": null,
+          "messages": [
+            {
+              "id": "82d29092-f961-41c6-99d2-5c17f2b2e4f3",
+              "role": "user",
+              "content": "오늘 운동했어. 운동할까 개발할까?"
+            }
+          ],
+          "recommendations": []
+        }
+      },
+      "seconds": 0.9708326999680139
+    },
+    {
+      "id": "PG-R02-postcommit-response-loss-replay-and-explicit-recovery",
+      "status": "PASS",
+      "observed": {
+        "request_id": "badaaf62-246c-4932-8975-7db52dab6d85",
+        "replay_http": 200,
+        "response_equal": true,
+        "extra_model_calls": 0,
+        "before": {
+          "AgentAction": 6,
+          "Recommendation": 5,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Schedule": 0
+        },
+        "after": {
+          "AgentAction": 6,
+          "Recommendation": 5,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Schedule": 0
+        },
+        "recover_http": 200,
+        "recover_json": {
+          "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+          "source": "rule_based",
+          "analysis": {
+            "input": "synthetic",
+            "source": "rule_based",
+            "user_view": {
+              "emotionOwner": null,
+              "emotion_axis": {
+                "A": "Low",
+                "C": "Low",
+                "D": "Low",
+                "F": "Low",
+                "G": "Low",
+                "J": "Low",
+                "R": "Low",
+                "T": "Low"
+              },
+              "primary_axis": {
+                "like": "Mid",
+                "dislike": "Low"
+              },
+              "subjectScope": null,
+              "selfRelevance": null,
+              "state_summary": "합성 상태",
+              "analysisPerspective": null
+            },
+            "admin_view": {
+              "emotion_axis": {
+                "A": 0.1,
+                "C": 0.1,
+                "D": 0.1,
+                "F": 0.1,
+                "G": 0.1,
+                "J": 0.1,
+                "R": 0.1,
+                "T": 0.1
+              },
+              "primary_axis": {
+                "like": 0.4,
+                "dislike": 0.1
+              }
+            },
+            "emotionOwner": null,
+            "subjectScope": null,
+            "save_decision": null,
+            "selfRelevance": null,
+            "analysisPerspective": null
+          },
+          "request_id": "badaaf62-246c-4932-8975-7db52dab6d85",
+          "proposal_view": {
+            "content_role": "proposal",
+            "activity_evidence": "not_established_by_this_proposal",
+            "execution_authority": "none"
+          },
+          "state_summary": "합성 상태",
+          "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+          "user_message_id": "d8bd40a3-23d6-4be0-bee5-73323562cbbe",
+          "checkpoint_draft": null
+        }
+      },
+      "seconds": 1.647463700035587
+    },
+    {
+      "id": "PG-C04-same-approval-real-prepare-confirm-execute",
+      "status": "PASS",
+      "observed": {
+        "action_id": "7ae1eeb6-99aa-5ff0-aca5-a8aa12c8869a",
+        "confirm_responses": [
+          {
+            "http": 409,
+            "json": {
+              "detail": "현재 상태에서는 승인 또는 거절할 수 없습니다."
+            }
+          },
+          {
+            "http": 200,
+            "json": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "b1d25a4f-7323-400a-9e27-b6fee6b166b2",
+              "user_id": "2866ae38-f710-4372-810e-34d74a0e7699",
+              "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+              "message_id": "6d6b0889-44ee-4a76-a9d0-46ec7ae36978",
+              "action_id": "7ae1eeb6-99aa-5ff0-aca5-a8aa12c8869a",
+              "tool_name": "create_schedule",
+              "action_type": "schedule",
+              "intent": "create_schedule",
+              "mode": "execute",
+              "status": "ready",
+              "confidence": 1.0,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "784910f2e6923e7878df2df95e8151b8dca7dc095ff78e0479bb1016cc366454",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "4e14410e-6ab0-44da-ad03-f8be43e2446f",
+              "confirmed_at": "2026-12-01T12:16:28.624720Z",
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "title": "독서",
+                "end_at": "2026-12-03T12:46:28.454700Z",
+                "location": null,
+                "start_at": "2026-12-03T12:16:28.454700Z"
+              },
+              "error_message": null,
+              "created_at": "2026-12-01T12:16:28.431056Z",
+              "updated_at": "2026-12-01T12:16:28.541561Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          }
+        ],
+        "execute_responses": [
+          {
+            "http": 409,
+            "json": {
+              "detail": "action이 처리 중입니다."
+            }
+          },
+          {
+            "http": 200,
+            "json": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "b1d25a4f-7323-400a-9e27-b6fee6b166b2",
+                "user_id": "2866ae38-f710-4372-810e-34d74a0e7699",
+                "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+                "message_id": "6d6b0889-44ee-4a76-a9d0-46ec7ae36978",
+                "action_id": "7ae1eeb6-99aa-5ff0-aca5-a8aa12c8869a",
+                "tool_name": "create_schedule",
+                "action_type": "schedule",
+                "intent": "create_schedule",
+                "mode": "execute",
+                "status": "completed",
+                "confidence": 1.0,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "784910f2e6923e7878df2df95e8151b8dca7dc095ff78e0479bb1016cc366454",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "4e14410e-6ab0-44da-ad03-f8be43e2446f",
+                "confirmed_at": "2026-12-01T12:16:28.624720Z",
+                "rejected_at": null,
+                "processing_started_at": "2026-12-01T12:16:28.708219Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "data": {
+                    "status": "active",
+                    "created": true,
+                    "revision": 1,
+                    "schedule_id": "2ceda2e1-debd-4c07-936d-15fd555e4daa"
+                  },
+                  "outcome": "schedule_created"
+                },
+                "arguments": {
+                  "title": "독서",
+                  "end_at": "2026-12-03T12:46:28.454700Z",
+                  "location": null,
+                  "start_at": "2026-12-03T12:16:28.454700Z"
+                },
+                "error_message": null,
+                "created_at": "2026-12-01T12:16:28.431056Z",
+                "updated_at": "2026-12-01T12:16:28.750936Z",
+                "completed_at": "2026-12-01T12:16:28.813737Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          }
+        ],
+        "schedule_count": 1,
+        "attempt_count": 1
+      },
+      "seconds": 0.39205399999627843
+    }
+  ],
+  "model": "SYNTHETIC/NOT_RUN actual model",
+  "sql": {
+    "total": 1684,
+    "operations": {
+      "SELECT": 1438,
+      "select": 2,
+      "UPDATE": 53,
+      "INSERT": 37,
+      "SET": 154
+    }
+  },
+  "connection": "loopback15432 TCP via docker-exec nc; internal network has no native published listener",
+  "baseline_response": {
+    "http": 200,
+    "json": {
+      "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+      "state_summary": "합성 상태",
+      "analysis": {
+        "input": "synthetic",
+        "user_view": {
+          "primary_axis": {
+            "like": "Mid",
+            "dislike": "Low"
+          },
+          "emotion_axis": {
+            "F": "Low",
+            "A": "Low",
+            "D": "Low",
+            "J": "Low",
+            "C": "Low",
+            "G": "Low",
+            "T": "Low",
+            "R": "Low"
+          },
+          "state_summary": "합성 상태",
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "admin_view": {
+          "primary_axis": {
+            "like": 0.4,
+            "dislike": 0.1
+          },
+          "emotion_axis": {
+            "F": 0.1,
+            "A": 0.1,
+            "D": 0.1,
+            "J": 0.1,
+            "C": 0.1,
+            "G": 0.1,
+            "T": 0.1,
+            "R": 0.1
+          }
+        },
+        "source": "rule_based",
+        "save_decision": null,
+        "emotionOwner": null,
+        "analysisPerspective": null,
+        "subjectScope": null,
+        "selfRelevance": null
+      },
+      "source": "rule_based",
+      "checkpoint_draft": null,
+      "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+      "user_message_id": "13a1874f-063c-4678-b18d-31aff9dbfe39",
+      "request_id": "77a35c5f-b7a4-4dc8-b38b-30cdc3b3c7e4",
+      "proposal_view": {
+        "content_role": "proposal",
+        "activity_evidence": "not_established_by_this_proposal",
+        "execution_authority": "none"
+      }
+    },
+    "rows": {
+      "request_status": "completed",
+      "response": {
+        "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+        "source": "rule_based",
+        "analysis": {
+          "input": "synthetic",
+          "source": "rule_based",
+          "user_view": {
+            "emotionOwner": null,
+            "emotion_axis": {
+              "A": "Low",
+              "C": "Low",
+              "D": "Low",
+              "F": "Low",
+              "G": "Low",
+              "J": "Low",
+              "R": "Low",
+              "T": "Low"
+            },
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "subjectScope": null,
+            "selfRelevance": null,
+            "state_summary": "합성 상태",
+            "analysisPerspective": null
+          },
+          "admin_view": {
+            "emotion_axis": {
+              "A": 0.1,
+              "C": 0.1,
+              "D": 0.1,
+              "F": 0.1,
+              "G": 0.1,
+              "J": 0.1,
+              "R": 0.1,
+              "T": 0.1
+            },
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            }
+          },
+          "emotionOwner": null,
+          "subjectScope": null,
+          "save_decision": null,
+          "selfRelevance": null,
+          "analysisPerspective": null
+        },
+        "request_id": "77a35c5f-b7a4-4dc8-b38b-30cdc3b3c7e4",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        },
+        "state_summary": "합성 상태",
+        "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+        "user_message_id": "13a1874f-063c-4678-b18d-31aff9dbfe39",
+        "checkpoint_draft": null
+      },
+      "messages": [
+        {
+          "id": "13a1874f-063c-4678-b18d-31aff9dbfe39",
+          "role": "user",
+          "content": "오늘 운동했어. 운동할까 개발할까?"
+        },
+        {
+          "id": "3c3c03e4-2edd-48fc-b56d-2f5b6a169bc5",
+          "role": "assistant",
+          "content": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?"
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "3400f446-3959-4838-8980-91a475874202",
+          "action": "e62aac0d-ac58-4b26-b016-af247f639af1",
+          "metadata": {
+            "context": {},
+            "version": "recommendation-v1",
+            "delivery": "adopted_not_executed",
+            "chat_delivery": {
+              "user_id": "2866ae38-f710-4372-810e-34d74a0e7699",
+              "version": "chat-recommendation-v1",
+              "decision": {
+                "source": "lv4",
+                "status": "ADOPTED",
+                "confidence": null,
+                "risk_codes": [
+                  "partial_state"
+                ],
+                "confidence_basis": "arbitrator"
+              },
+              "arguments": {
+                "rationale": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                "confidence": 0.7,
+                "primary_action": "개발해볼까요?",
+                "alternative_action": null,
+                "recommendation_kind": "direct",
+                "reassess_after_minutes": null
+              },
+              "message_id": "13a1874f-063c-4678-b18d-31aff9dbfe39",
+              "request_id": "77a35c5f-b7a4-4dc8-b38b-30cdc3b3c7e4",
+              "reply_sha256": "d08638aa234e6e889c5c004f4097df7fb820b1b632cbf337573ca469db11bd26",
+              "reply_source": "lv4",
+              "source_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+              "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+              "response_sha256": "a237f465e3376be36324087843c7ebae8298b558cb08df2c1262db1466ec38ef",
+              "confidence_basis": "recommendation_candidate_not_arbitrator",
+              "candidate_context": {},
+              "candidate_memories": []
+            },
+            "relevant_memories": [],
+            "assistant_message_id": "3c3c03e4-2edd-48fc-b56d-2f5b6a169bc5",
+            "chat_recovery_sha256": "84debc4dcb8ec3254463af350324b11f93e160ece79bbee75be2f0ffef6938a4",
+            "memory_use_authority_v1": {
+              "daily": {
+                "schema": "daily-derived-v1",
+                "records": [],
+                "user_id": "2866ae38-f710-4372-810e-34d74a0e7699",
+                "revision_count": 0
+              },
+              "grants": [],
+              "schema": "memory-use-binding-v1",
+              "sources": [
+                {
+                  "purpose": 1,
+                  "message_id": "13a1874f-063c-4678-b18d-31aff9dbfe39",
+                  "view_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+                  "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "content_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94"
+                }
+              ],
+              "user_id": "2866ae38-f710-4372-810e-34d74a0e7699",
+              "request_id": "77a35c5f-b7a4-4dc8-b38b-30cdc3b3c7e4",
+              "response_sha256": "a237f465e3376be36324087843c7ebae8298b558cb08df2c1262db1466ec38ef",
+              "legacy_history_sha": null
+            }
+          }
+        }
+      ]
+    },
+    "sql": 271,
+    "controlled_model_calls": 1,
+    "before": {
+      "AgentAction": 0,
+      "Recommendation": 0,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "after": {
+      "AgentAction": 1,
+      "Recommendation": 1,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    }
+  },
+  "same_request": {
+    "requests": [
+      "81763006-3c27-4a17-9aeb-c7fb6d137b17",
+      "81763006-3c27-4a17-9aeb-c7fb6d137b17"
+    ],
+    "first_pid": 39,
+    "blocked_transactions": [
+      {
+        "pid": 52,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "state": "active",
+        "xact_start": "2026-12-01 12:16:22.350288+00:00",
+        "query_start": "2026-12-01 12:16:22.364640+00:00"
+      }
+    ],
+    "first_insert_at": 1796127382.2220457,
+    "barrier_release_at": 1796127384.1113365,
+    "responses": [
+      {
+        "http": 200,
+        "json": {
+          "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+          "state_summary": "합성 상태",
+          "analysis": {
+            "input": "synthetic",
+            "user_view": {
+              "primary_axis": {
+                "like": "Mid",
+                "dislike": "Low"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Low",
+                "T": "Low",
+                "R": "Low"
+              },
+              "state_summary": "합성 상태",
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.4,
+                "dislike": 0.1
+              },
+              "emotion_axis": {
+                "F": 0.1,
+                "A": 0.1,
+                "D": 0.1,
+                "J": 0.1,
+                "C": 0.1,
+                "G": 0.1,
+                "T": 0.1,
+                "R": 0.1
+              }
+            },
+            "source": "rule_based",
+            "save_decision": null,
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "source": "rule_based",
+          "checkpoint_draft": null,
+          "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+          "user_message_id": "ad0ad1f5-64c6-41d3-8cea-69eb707085b1",
+          "request_id": "81763006-3c27-4a17-9aeb-c7fb6d137b17",
+          "proposal_view": {
+            "content_role": "proposal",
+            "activity_evidence": "not_established_by_this_proposal",
+            "execution_authority": "none"
+          }
+        }
+      },
+      {
+        "http": 200,
+        "json": {
+          "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+          "state_summary": "합성 상태",
+          "analysis": {
+            "input": "synthetic",
+            "user_view": {
+              "primary_axis": {
+                "like": "Mid",
+                "dislike": "Low"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Low",
+                "T": "Low",
+                "R": "Low"
+              },
+              "state_summary": "합성 상태",
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.4,
+                "dislike": 0.1
+              },
+              "emotion_axis": {
+                "F": 0.1,
+                "A": 0.1,
+                "D": 0.1,
+                "J": 0.1,
+                "C": 0.1,
+                "G": 0.1,
+                "T": 0.1,
+                "R": 0.1
+              }
+            },
+            "source": "rule_based",
+            "save_decision": null,
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "source": "rule_based",
+          "checkpoint_draft": null,
+          "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+          "user_message_id": "ad0ad1f5-64c6-41d3-8cea-69eb707085b1",
+          "request_id": "81763006-3c27-4a17-9aeb-c7fb6d137b17",
+          "proposal_view": {
+            "content_role": "proposal",
+            "activity_evidence": "not_established_by_this_proposal",
+            "execution_authority": "none"
+          }
+        }
+      }
+    ],
+    "errors": [],
+    "after": {
+      "AgentAction": 2,
+      "Recommendation": 2,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "before": {
+      "AgentAction": 1,
+      "Recommendation": 1,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "controlled_model_calls": 1,
+    "sql": 297
+  },
+  "different_requests": {
+    "requests": [
+      "971071b0-5de7-40c2-89b9-2a6770bf29b1",
+      "609b121b-ce07-4023-bb07-b11dea785d9b"
+    ],
+    "first_pid": 53,
+    "blocked_transactions": [
+      {
+        "pid": 52,
+        "state": "both inserts executed before either barrier release",
+        "second_insert_at": 1796127384.215455
+      }
+    ],
+    "first_insert_at": 1796127384.1903577,
+    "barrier_release_at": 1796127385.8069673,
+    "responses": [
+      {
+        "http": 200,
+        "json": {
+          "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+          "state_summary": "합성 상태",
+          "analysis": {
+            "input": "synthetic",
+            "user_view": {
+              "primary_axis": {
+                "like": "Mid",
+                "dislike": "Low"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Low",
+                "T": "Low",
+                "R": "Low"
+              },
+              "state_summary": "합성 상태",
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.4,
+                "dislike": 0.1
+              },
+              "emotion_axis": {
+                "F": 0.1,
+                "A": 0.1,
+                "D": 0.1,
+                "J": 0.1,
+                "C": 0.1,
+                "G": 0.1,
+                "T": 0.1,
+                "R": 0.1
+              }
+            },
+            "source": "rule_based",
+            "save_decision": null,
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "source": "rule_based",
+          "checkpoint_draft": null,
+          "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+          "user_message_id": "6b14dfa3-6080-42f2-a72c-dfda498b6310",
+          "request_id": "971071b0-5de7-40c2-89b9-2a6770bf29b1",
+          "proposal_view": {
+            "content_role": "proposal",
+            "activity_evidence": "not_established_by_this_proposal",
+            "execution_authority": "none"
+          }
+        }
+      },
+      {
+        "http": 200,
+        "json": {
+          "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+          "state_summary": "합성 상태",
+          "analysis": {
+            "input": "synthetic",
+            "user_view": {
+              "primary_axis": {
+                "like": "Mid",
+                "dislike": "Low"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Low",
+                "T": "Low",
+                "R": "Low"
+              },
+              "state_summary": "합성 상태",
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.4,
+                "dislike": 0.1
+              },
+              "emotion_axis": {
+                "F": 0.1,
+                "A": 0.1,
+                "D": 0.1,
+                "J": 0.1,
+                "C": 0.1,
+                "G": 0.1,
+                "T": 0.1,
+                "R": 0.1
+              }
+            },
+            "source": "rule_based",
+            "save_decision": null,
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "source": "rule_based",
+          "checkpoint_draft": null,
+          "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+          "user_message_id": "86e78418-4858-4f6c-af4a-c5f534a1aa37",
+          "request_id": "609b121b-ce07-4023-bb07-b11dea785d9b",
+          "proposal_view": {
+            "content_role": "proposal",
+            "activity_evidence": "not_established_by_this_proposal",
+            "execution_authority": "none"
+          }
+        }
+      }
+    ],
+    "errors": [],
+    "after": {
+      "AgentAction": 4,
+      "Recommendation": 4,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "before": {
+      "AgentAction": 2,
+      "Recommendation": 2,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "controlled_model_calls": 2,
+    "sql": 521
+  },
+  "stage_errors": [
+    [
+      {
+        "type": "ValueError",
+        "message": "recommendation_not_staged",
+        "frames": [
+          {
+            "file": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-approved-execution-20261201-1\\pg_product_tests.py",
+            "line": 79,
+            "function": "observe_stage"
+          },
+          {
+            "file": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\chat_agent_integration_service.py",
+            "line": 284,
+            "function": "stage_final_chat_recommendation"
+          }
+        ]
+      }
+    ]
+  ],
+  "domain_rollback": {
+    "http": 503,
+    "json": {
+      "detail": "추천 결과를 안전하게 저장하지 못했습니다."
+    },
+    "before": {
+      "AgentAction": 4,
+      "Recommendation": 4,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "after": {
+      "AgentAction": 5,
+      "Recommendation": 4,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "rows": {
+      "request_status": "failed",
+      "response": null,
+      "messages": [
+        {
+          "id": "82d29092-f961-41c6-99d2-5c17f2b2e4f3",
+          "role": "user",
+          "content": "오늘 운동했어. 운동할까 개발할까?"
+        }
+      ],
+      "recommendations": []
+    }
+  },
+  "response_loss": {
+    "request_id": "badaaf62-246c-4932-8975-7db52dab6d85",
+    "replay_http": 200,
+    "response_equal": true,
+    "extra_model_calls": 0,
+    "before": {
+      "AgentAction": 6,
+      "Recommendation": 5,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "after": {
+      "AgentAction": 6,
+      "Recommendation": 5,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "recover_http": 200,
+    "recover_json": {
+      "reply": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+      "source": "rule_based",
+      "analysis": {
+        "input": "synthetic",
+        "source": "rule_based",
+        "user_view": {
+          "emotionOwner": null,
+          "emotion_axis": {
+            "A": "Low",
+            "C": "Low",
+            "D": "Low",
+            "F": "Low",
+            "G": "Low",
+            "J": "Low",
+            "R": "Low",
+            "T": "Low"
+          },
+          "primary_axis": {
+            "like": "Mid",
+            "dislike": "Low"
+          },
+          "subjectScope": null,
+          "selfRelevance": null,
+          "state_summary": "합성 상태",
+          "analysisPerspective": null
+        },
+        "admin_view": {
+          "emotion_axis": {
+            "A": 0.1,
+            "C": 0.1,
+            "D": 0.1,
+            "F": 0.1,
+            "G": 0.1,
+            "J": 0.1,
+            "R": 0.1,
+            "T": 0.1
+          },
+          "primary_axis": {
+            "like": 0.4,
+            "dislike": 0.1
+          }
+        },
+        "emotionOwner": null,
+        "subjectScope": null,
+        "save_decision": null,
+        "selfRelevance": null,
+        "analysisPerspective": null
+      },
+      "request_id": "badaaf62-246c-4932-8975-7db52dab6d85",
+      "proposal_view": {
+        "content_role": "proposal",
+        "activity_evidence": "not_established_by_this_proposal",
+        "execution_authority": "none"
+      },
+      "state_summary": "합성 상태",
+      "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+      "user_message_id": "d8bd40a3-23d6-4be0-bee5-73323562cbbe",
+      "checkpoint_draft": null
+    }
+  },
+  "approval_race": {
+    "action_id": "7ae1eeb6-99aa-5ff0-aca5-a8aa12c8869a",
+    "confirm_responses": [
+      {
+        "http": 409,
+        "json": {
+          "detail": "현재 상태에서는 승인 또는 거절할 수 없습니다."
+        }
+      },
+      {
+        "http": 200,
+        "json": {
+          "daily_confirmation": null,
+          "daily_revision_review": null,
+          "id": "b1d25a4f-7323-400a-9e27-b6fee6b166b2",
+          "user_id": "2866ae38-f710-4372-810e-34d74a0e7699",
+          "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+          "message_id": "6d6b0889-44ee-4a76-a9d0-46ec7ae36978",
+          "action_id": "7ae1eeb6-99aa-5ff0-aca5-a8aa12c8869a",
+          "tool_name": "create_schedule",
+          "action_type": "schedule",
+          "intent": "create_schedule",
+          "mode": "execute",
+          "status": "ready",
+          "confidence": 1.0,
+          "requires_confirmation": true,
+          "execution_order": 1,
+          "idempotency_key": "784910f2e6923e7878df2df95e8151b8dca7dc095ff78e0479bb1016cc366454",
+          "confirmation_status": "confirmed",
+          "confirmation_id": "4e14410e-6ab0-44da-ad03-f8be43e2446f",
+          "confirmed_at": "2026-12-01T12:16:28.624720Z",
+          "rejected_at": null,
+          "processing_started_at": null,
+          "lease_expires_at": null,
+          "attempt_count": 0,
+          "result": null,
+          "arguments": {
+            "title": "독서",
+            "end_at": "2026-12-03T12:46:28.454700Z",
+            "location": null,
+            "start_at": "2026-12-03T12:16:28.454700Z"
+          },
+          "error_message": null,
+          "created_at": "2026-12-01T12:16:28.431056Z",
+          "updated_at": "2026-12-01T12:16:28.541561Z",
+          "completed_at": null,
+          "cancelled_at": null
+        }
+      }
+    ],
+    "execute_responses": [
+      {
+        "http": 409,
+        "json": {
+          "detail": "action이 처리 중입니다."
+        }
+      },
+      {
+        "http": 200,
+        "json": {
+          "action": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "b1d25a4f-7323-400a-9e27-b6fee6b166b2",
+            "user_id": "2866ae38-f710-4372-810e-34d74a0e7699",
+            "conversation_id": "304bd7c6-4cd2-49b8-a720-819fe199146e",
+            "message_id": "6d6b0889-44ee-4a76-a9d0-46ec7ae36978",
+            "action_id": "7ae1eeb6-99aa-5ff0-aca5-a8aa12c8869a",
+            "tool_name": "create_schedule",
+            "action_type": "schedule",
+            "intent": "create_schedule",
+            "mode": "execute",
+            "status": "completed",
+            "confidence": 1.0,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "784910f2e6923e7878df2df95e8151b8dca7dc095ff78e0479bb1016cc366454",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "4e14410e-6ab0-44da-ad03-f8be43e2446f",
+            "confirmed_at": "2026-12-01T12:16:28.624720Z",
+            "rejected_at": null,
+            "processing_started_at": "2026-12-01T12:16:28.708219Z",
+            "lease_expires_at": null,
+            "attempt_count": 1,
+            "result": {
+              "data": {
+                "status": "active",
+                "created": true,
+                "revision": 1,
+                "schedule_id": "2ceda2e1-debd-4c07-936d-15fd555e4daa"
+              },
+              "outcome": "schedule_created"
+            },
+            "arguments": {
+              "title": "독서",
+              "end_at": "2026-12-03T12:46:28.454700Z",
+              "location": null,
+              "start_at": "2026-12-03T12:16:28.454700Z"
+            },
+            "error_message": null,
+            "created_at": "2026-12-01T12:16:28.431056Z",
+            "updated_at": "2026-12-01T12:16:28.750936Z",
+            "completed_at": "2026-12-01T12:16:28.813737Z",
+            "cancelled_at": null
+          },
+          "executor_called": true,
+          "fenced": false,
+          "can_retry": false
+        }
+      }
+    ],
+    "schedule_count": 1,
+    "attempt_count": 1
+  },
+  "connections": [
+    39,
+    52,
+    53
+  ],
+  "controlled_model_calls": 6
+}

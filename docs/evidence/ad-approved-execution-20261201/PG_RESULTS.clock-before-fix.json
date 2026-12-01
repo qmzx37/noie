@@ -1,0 +1,187 @@
+{
+  "database_kind": "actual PostgreSQL; not RAM/SQLite",
+  "cases": [
+    {
+      "id": "PG-C05-database-source-clock-consistency",
+      "status": "FAIL",
+      "error": {
+        "type": "AssertionError",
+        "message": "{\"detail\":\"추천 결과를 안전하게 저장하지 못했습니다.\"}",
+        "frames": [
+          {
+            "file": "pg_verify.py",
+            "line": 52,
+            "function": "case"
+          },
+          {
+            "file": "pg_product_tests.py",
+            "line": 140,
+            "function": "clock_boundary"
+          }
+        ]
+      },
+      "seconds": 1.0270938000176102
+    }
+  ],
+  "model": "SYNTHETIC/NOT_RUN actual model",
+  "sql": {
+    "total": 212,
+    "operations": {
+      "SET": 21,
+      "UPDATE": 5,
+      "INSERT": 6,
+      "SELECT": 180
+    }
+  },
+  "connection": "loopback15432 TCP via docker-exec nc; internal network has no native published listener",
+  "source_invalid_diagnostics": [
+    {
+      "reported_at": "2026-12-01T12:17:48.855988+00:00",
+      "captured_at": "2026-12-01T12:17:49.755696+00:00",
+      "host_now": "2026-12-01T12:17:49.754912+00:00",
+      "db_now": "2026-12-01T12:17:49.773347+00:00",
+      "source_created_at": "2026-12-01T12:17:48.855988+00:00",
+      "source_hash_equal": true,
+      "user_equal": true,
+      "role": "user",
+      "policy_present": false
+    }
+  ],
+  "stage_errors": [
+    [
+      {
+        "type": "ValueError",
+        "message": "source_invalid",
+        "frames": [
+          {
+            "file": "C:\\Python314\\Lib\\unittest\\mock.py",
+            "line": 1175,
+            "function": "__call__"
+          },
+          {
+            "file": "C:\\Python314\\Lib\\unittest\\mock.py",
+            "line": 1179,
+            "function": "_mock_call"
+          },
+          {
+            "file": "C:\\Python314\\Lib\\unittest\\mock.py",
+            "line": 1240,
+            "function": "_execute_mock_call"
+          },
+          {
+            "file": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-approved-execution-20261201-1\\pg_product_tests.py",
+            "line": 93,
+            "function": "observe_validation"
+          },
+          {
+            "file": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\agent\\chat_recommendation_binding.py",
+            "line": 285,
+            "function": "_validate_sealed_delivery"
+          }
+        ]
+      }
+    ]
+  ],
+  "clock_boundary": {
+    "host_clock_offset_seconds": -2,
+    "http": 503,
+    "response": {
+      "detail": "추천 결과를 안전하게 저장하지 못했습니다."
+    },
+    "before": {
+      "AgentAction": 0,
+      "Recommendation": 0,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "after": {
+      "AgentAction": 1,
+      "Recommendation": 1,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "rows": {
+      "request_status": "failed",
+      "response": null,
+      "messages": [
+        {
+          "id": "86b9fe48-a421-4c31-a51d-596894501370",
+          "role": "user",
+          "content": "오늘 운동했어. 운동할까 개발할까?"
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "6d0efb0c-719d-4961-a3e3-14d8545bcb21",
+          "action": "bd5c3dc2-f1a3-4328-96f1-bc000d23edf8",
+          "metadata": {
+            "context": {},
+            "version": "recommendation-v1",
+            "delivery": "pending_chat",
+            "chat_delivery": {
+              "user_id": "76d74f2b-be7f-4167-b810-fa9402096f2e",
+              "version": "chat-recommendation-v1",
+              "decision": {
+                "source": "lv4",
+                "status": "ADOPTED",
+                "confidence": null,
+                "risk_codes": [
+                  "partial_state"
+                ],
+                "confidence_basis": "arbitrator"
+              },
+              "arguments": {
+                "rationale": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                "confidence": 0.7,
+                "primary_action": "개발해볼까요?",
+                "alternative_action": null,
+                "recommendation_kind": "direct",
+                "reassess_after_minutes": null
+              },
+              "message_id": "86b9fe48-a421-4c31-a51d-596894501370",
+              "request_id": "b566b30d-9758-4290-b789-d24c5bd1214a",
+              "reply_sha256": "d08638aa234e6e889c5c004f4097df7fb820b1b632cbf337573ca469db11bd26",
+              "reply_source": "lv4",
+              "source_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+              "conversation_id": "35f754e6-b9d7-450d-9fc6-98402a84ed51",
+              "response_sha256": "b001e152a3f1f3678a820630d147c480733449b4c8829203c9c32fe78b6fd1eb",
+              "confidence_basis": "recommendation_candidate_not_arbitrator",
+              "candidate_context": {},
+              "candidate_memories": []
+            },
+            "relevant_memories": [],
+            "memory_use_authority_v1": {
+              "daily": {
+                "schema": "daily-derived-v1",
+                "records": [],
+                "user_id": "76d74f2b-be7f-4167-b810-fa9402096f2e",
+                "revision_count": 0
+              },
+              "grants": [],
+              "schema": "memory-use-binding-v1",
+              "sources": [
+                {
+                  "purpose": 1,
+                  "message_id": "86b9fe48-a421-4c31-a51d-596894501370",
+                  "view_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+                  "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "content_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94"
+                }
+              ],
+              "user_id": "76d74f2b-be7f-4167-b810-fa9402096f2e",
+              "request_id": "b566b30d-9758-4290-b789-d24c5bd1214a",
+              "response_sha256": "b001e152a3f1f3678a820630d147c480733449b4c8829203c9c32fe78b6fd1eb",
+              "legacy_history_sha": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  "connections": [
+    39
+  ],
+  "controlled_model_calls": 1
+}

@@ -1,0 +1,164 @@
+NOIE A-D approved isolated execution, 2026-12-01 (Asia/Seoul)
+
+1. Baseline and scope
+Worktree: C:\Users\qmzx3\noie-worktrees\ad-integration-20261130
+Branch: dev/noie-ad-integration-20261130
+Starting HEAD: ed6c38546967a226eaf1a0b2c9a3f1ba69438943, clean.
+Accepted product ancestor: 03f95fff07066ad81a7599475b44bbdc023154cb.
+Product fix: 76afdc5ab1d15e43cdea15cf8b08786b9d787385.
+Only isolated approved PostgreSQL and a dedicated-project API attempt ran.
+No Llama execution/download, operating credentials/DB, push, merge or deployment.
+
+2. Dedicated API access and limits
+Both exact NOIE_INTEGRATION_* Windows User variables were present. Values were
+not printed or stored. No ambient/operating credential fallback was used.
+The first actual gpt-6-luna /v1/responses/input_tokens request returned HTTP401
+AuthenticationError. SDK retries0. Generation requests0. No model output exists.
+Boolean-only local validation subsequently found that the key lacked the expected
+sk- prefix and contained whitespace; project ID had the expected proj_ prefix.
+Access verification FAIL; model permission itself NOT_RUN (authentication failed
+first). The user was asked to replace only the dedicated key value. No blind retry.
+After the user's replacement confirmation, new PowerShell/Python processes still
+observed the key prefix/whitespace mismatch. A new local format gate rejected it
+BEFORE transmission: additional API requests0; the original ledger is unchanged.
+The discrepancy between the user's saved value and the executor's User-scope read
+is unresolved. The user was asked for setting method/account only, never the key.
+
+API attempts1/96, generation0. Actual token usage and billed usage were not returned.
+The executor conservatively retains 1,050,000 input tokens and US$1.0395 of budget
+for this unknown-usage attempt; these are safety reservations, NOT measured usage
+or a claim that US$1.0395 was billed. Remaining work cannot reset this ledger.
+Caps remain2,000,000 input tokens, output8192/call, US$2 total, request24 generation
+calls, additional reconsideration1. Ledger includes pending reservations and failed
+attempts. store:false is forced for generation; no generation was transmitted.
+
+Official price reference, checked2026-12-01:
+https://developers.openai.com/api/docs/models/gpt-6-luna
+Standard USD/M: input0.10, cached0.01, cache-write0.125, output0.50.
+Official context1,050,000; max output128,000 is NOT the approved NOIE output cap.
+Long-input2x input/cache and1.5x output, regional1.1x and Fast2x are conservatively
+covered by reservations, although only global default Standard is requested.
+No claim that 32K fits all profiles; no bytes-to-token measurement was made.
+Thirteen product prompt profiles were captured OFFLINE only. Their actual Luna
+token preflight did not finish. Such captures are not thirteen API/model calls.
+
+3. Actual model intelligence
+Original Memory MC01, Emotion EC01 schema/meaning/latency, original Place N01,
+full actual-model /chat, independent A-D reasoning, and equal-model basic LLM /
+memory LLM / NOIE comparison: all NOT_RUN after authentication failure.
+Original Llama Memory FAIL, Emotion60/180s timeouts, Place functional FAIL and
+historical C/D model NOT_RUN remain unchanged. No synthetic output is model PASS.
+
+4. Actual PostgreSQL environment
+PostgreSQL16.15, cached official postgres:16-alpine image pinned to
+sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea.
+Context desktop-linux, local Docker named pipe. No image pull.
+Container noie-ad-pg-20261130, new internal network noie-ad-pg-20261130-net,
+new dedicated volume noie-ad-pg-20261130-data. Fresh synthetic credentials only.
+Databases: noie_ad_integration_clean, noie_ad_integration_upgrade33.
+Approved loopback127.0.0.1:15432 is the only host test endpoint.
+Docker's internal-only network did not activate its requested native published
+listener. The runner used an ephemeral loopback TCP -> docker-exec busybox nc ->
+container loopback5432 bridge instead. Real PostgreSQL connections/transactions,
+not SQLite, were used; native Docker port publishing is NOT a PASS claim.
+Normal Docker startup also resumed an existing restart-policy container; the
+runner did not inspect its credentials, stop it, or change any pre-existing resource.
+The engine was observed stopped later and normally restarted under the same
+approval. Cause of that external engine stop was not established.
+
+5. Migration and constraints
+Clean initial ->20261127_0035: PASS on actual PostgreSQL.
+Separate initial ->20261121_0033, then0034, then0035: PASS.
+Five existing synthetic rows (User, Conversation, original Message, Action audit,
+Identity revision3) retained identical whole-row fingerprints after each upgrade.
+Physical owner/Identity/action/parent/check/unique relations were inspected.
+Invalid Thing owner/reference rejected23503; invalid Identity kind rejected23514.
+This is a bounded synthetic upgrade/constraint result, not every historical data
+shape or a populated-history rollback test. Rollback NOT_RUN; no data was deleted.
+
+6. PostgreSQL product flow and independent concurrency
+PG-C01 sealed actual /chat and exact replay: PASS.
+PG-C02 same request: backend PID39 vs52; server transactionid Lock observed while
+the first INSERT was uncommitted. Both requests200 with identical sealed response.
+Exactly1 new Recommendation,1 Action,1 assistant (and1 user); Daily/Progress0.
+PG-C03 different requests: PID39 vs52; both INSERTs executed before either barrier
+was released. Two independent correct results, no unintended Daily/Progress.
+PG-C04 actual Schedule preview/prepare/approval/execution race: PASS. Confirm200/409,
+execute200/409, Schedule1, attempt1. Duplicate approval is not a new authorization.
+PG-R01 pre-domain-commit failure: PASS rollback; Recommendation0 and assistant0.
+PG-R02 committed response discarded + replay + explicit completed recovery: PASS,
+same response and rows, no extra controlled-model call.
+
+7. Failure recovery limitation, preserved rather than bypassed
+PG-R03 original synthetic performance-report fixture expected recovery200 but
+observed409 UNKNOWN after assistant insertion failed. Recommendation1 remained
+unpublished; assistant0; source/history preserved. Original FAIL remains.
+The seal explicitly had evidence_complete=false: state aggregation included
+reported behavior. Existing recovery requires complete evidence. No guard was
+weakened or completion flag fabricated to force this fixture to pass.
+PG-R04 is a SEPARATE neutral recommendation input with complete evidence. Actual
+domain commit -> assistant rollback -> explicit recovery: PASS, same recommendation
+ID, assistant1, sealed200 replay, controlled model call1 total. This does NOT turn
+R03 into PASS or establish generic behavior-result recovery/partial reuse.
+Across the focused post-fix PG cases:9 unique PASS,1 preserved FAIL; do not add
+duplicate reruns/setup steps to inflate a global unique acceptance count.
+
+8. Reproduced product defect and minimal fix
+Initial actual PostgreSQL requests intermittently failed503 source_invalid after
+recommendation domain commit. An unleased recovery seal was captured on the DB
+clock but validated on the application clock; submillisecond observed skew and a
+controlled host offset-2s reproduced rejection with source hash/owner unchanged.
+PG-C05 same input/assertion/clock offset: FAIL before -> PASS after.
+Seal capture and implicit validation now consistently use database_now(db),
+including unleased/disabled-recovery paths. Explicit validation-time arguments,
+future-time rejection, ownership/hash/revision/use-policy checks remain intact.
+No mobile, schema, Migration, Agent inference or routing change was made.
+
+9. Focused regression and actual Chrome
+Clock RAM/ASGI focused3 PASS. H12 direct-impact HB03/HB04/HB05:3 PASS
+(completed reuse, stale-source rejection, other-owner rejection).
+Initial temporary unit runner accidentally included inherited unrelated cases;
+it was stopped, its logs preserved, and corrected to select exactly three tests.
+Those aborted harness results are not a completed regression or intelligence PASS.
+Current mobile source differed from the old cached Web build in four files, so a
+fresh isolated source copy was built using existing modules, no downloads.
+TypeScript0, Web build PASS; current mobile source manifest matched all100 files.
+Actual Chrome WC01 normal display/reload and WC02 committed response loss/manual
+recovery/reload:2 PASS. Screenshots, DOM, sessions JSON, source lookup and DB audit
+were compared. No automatic /chat on reload; no duplicate recommendation or
+Daily/GoalProgress write; stored session JSON unchanged. Backend models synthetic.
+Browser worker shutdown recorded. iPhone/native restart NOT_RUN.
+
+10. Cost and SQL scope
+Post-fix PG normal /chat fixture recorded275 SQL statements including surrounding
+test reads; same-request overlap294; different-request overlap529. That PG run
+total2276 includes all observations, approvals and reads. SQL operation casing in
+raw evidence is preserved. These are not production latency or performance claims.
+Earlier successful normal sample271 and post-fix275 do not share a byte-identical
+whole DB snapshot; do not infer a speedup/regression percentage. Required current
+clock reads were not removed for performance. API generation calls0 throughout.
+Chrome and RAM use separate fixtures; their SQL is not directly compared to PG.
+
+11. Commits and evidence integrity
+Validated product/tests:76afdc5ab1d15e43cdea15cf8b08786b9d787385.
+The evidence collector records working SHA256 and Git blob IDs and verifies that
+the committed source matches the tested source. Product and handoff commits are
+separate. Permanent evidence contains only explicit synthetic artifacts/scripts;
+the ACL-restricted generated PG credential file, browser profiles, node_modules,
+build caches, operating files and any API key/project value are excluded.
+Final handoff commit and clean status are reported in chat/Git; no self-hash claim.
+
+12. Final status and next action
+Overall A-D integration PARTIAL. Representative PostgreSQL Migration/concurrency
+and the tested recovery contracts PASS, with R03 still bounded/unsupported.
+Global PostgreSQL concurrency HOLD is not cleared for all A-D domain approvals,
+fencing/correction/partial-result cases by this representative fixture alone.
+Object legacy compatibility, Safe Mode, Behavior and shared partial-reuse HOLD
+remain. Release BLOCKED. V07/AD12/T12 and all original evidence preserved.
+No pre-existing worktree/resource was reverted or deleted. Own PG container and
+loopback bridge stopped; new DBs/volume/network retained. Docker engine and
+pre-existing containers left unchanged by cleanup. No iPhone or production work.
+Next required action: reconcile the Windows User setting location/account without
+exposing the key, then resume within the SAME durable96/2M/US$2 ledger, verify access,
+finish profile counts, and execute the previously approved real-model sequence.
+No new model/environment approval proposal or unrelated development was created.

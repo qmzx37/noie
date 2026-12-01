@@ -1,0 +1,188 @@
+{
+  "database_kind": "actual PostgreSQL; not RAM/SQLite",
+  "cases": [
+    {
+      "id": "PG-M01-clean-initial-to-0035",
+      "status": "PASS",
+      "observed": {
+        "database": "noie_ad_integration_clean",
+        "revision": "20261127_0035"
+      },
+      "seconds": 0.33611160004511476
+    },
+    {
+      "id": "PG-M02-initial-to-0033",
+      "status": "PASS",
+      "observed": {
+        "database": "noie_ad_integration_upgrade33",
+        "revision": "20261121_0033"
+      },
+      "seconds": 0.2492159999674186
+    },
+    {
+      "id": "PG-M03-synthetic-0033-source-owner-identity-audit",
+      "status": "PASS",
+      "observed": {
+        "existing_synthetic_fixture_preserved": true
+      },
+      "seconds": 0.1546881000394933
+    },
+    {
+      "id": "PG-M04-upgrade-20261127_0034",
+      "status": "PASS",
+      "observed": {
+        "database": "noie_ad_integration_upgrade33",
+        "revision": "20261127_0034"
+      },
+      "seconds": 0.28095260000554845
+    },
+    {
+      "id": "PG-preserve-20261127_0034",
+      "status": "PASS",
+      "observed": {
+        "existing_rows_identical": true,
+        "existing_row_count": 5
+      }
+    },
+    {
+      "id": "PG-M04-upgrade-20261127_0035",
+      "status": "PASS",
+      "observed": {
+        "database": "noie_ad_integration_upgrade33",
+        "revision": "20261127_0035"
+      },
+      "seconds": 0.27356329996837303
+    },
+    {
+      "id": "PG-preserve-20261127_0035",
+      "status": "PASS",
+      "observed": {
+        "existing_rows_identical": true,
+        "existing_row_count": 5
+      }
+    },
+    {
+      "id": "PG-C01-real-chat-sealed-replay",
+      "status": "FAIL",
+      "error": {
+        "type": "AssertionError",
+        "message": "{\"detail\":\"추천 결과를 안전하게 저장하지 못했습니다.\"}",
+        "frames": [
+          {
+            "file": "pg_verify.py",
+            "line": 50,
+            "function": "case"
+          },
+          {
+            "file": "pg_product_tests.py",
+            "line": 90,
+            "function": "baseline"
+          }
+        ]
+      },
+      "seconds": 0.8169037000043318
+    }
+  ],
+  "model": "SYNTHETIC/NOT_RUN actual model",
+  "sql": {},
+  "connection": "loopback15432 TCP via docker-exec nc; internal network has no native published listener",
+  "baseline_response": {
+    "http": 503,
+    "json": {
+      "detail": "추천 결과를 안전하게 저장하지 못했습니다."
+    },
+    "rows": {
+      "request_status": "failed",
+      "response": null,
+      "messages": [
+        {
+          "id": "bcada5e4-febd-4804-884f-1352f136442c",
+          "role": "user",
+          "content": "오늘 운동했어. 운동할까 개발할까?"
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "cce1131f-d19c-4942-884d-49f4373bba11",
+          "action": "a5ab7fd4-a2dc-4dd3-b3b2-86c8f036b981",
+          "metadata": {
+            "context": {},
+            "version": "recommendation-v1",
+            "delivery": "pending_chat",
+            "chat_delivery": {
+              "user_id": "347ad1f9-6556-419b-bc76-de6fae3af5f2",
+              "version": "chat-recommendation-v1",
+              "decision": {
+                "source": "lv4",
+                "status": "ADOPTED",
+                "confidence": null,
+                "risk_codes": [
+                  "partial_state"
+                ],
+                "confidence_basis": "arbitrator"
+              },
+              "arguments": {
+                "rationale": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                "confidence": 0.7,
+                "primary_action": "개발해볼까요?",
+                "alternative_action": null,
+                "recommendation_kind": "direct",
+                "reassess_after_minutes": null
+              },
+              "message_id": "bcada5e4-febd-4804-884f-1352f136442c",
+              "request_id": "8bc07f61-c6d5-45dc-94ba-c99f49a58601",
+              "reply_sha256": "d08638aa234e6e889c5c004f4097df7fb820b1b632cbf337573ca469db11bd26",
+              "reply_source": "lv4",
+              "source_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+              "conversation_id": "53b1f0f2-bd48-4202-b1f4-4f470a61e495",
+              "response_sha256": "0fc25cc2aed4ccee64156ec740856abe171a9c115c79d78dc709a9a1297a8aeb",
+              "confidence_basis": "recommendation_candidate_not_arbitrator",
+              "candidate_context": {},
+              "candidate_memories": []
+            },
+            "relevant_memories": [],
+            "memory_use_authority_v1": {
+              "daily": {
+                "schema": "daily-derived-v1",
+                "records": [],
+                "user_id": "347ad1f9-6556-419b-bc76-de6fae3af5f2",
+                "revision_count": 0
+              },
+              "grants": [],
+              "schema": "memory-use-binding-v1",
+              "sources": [
+                {
+                  "purpose": 1,
+                  "message_id": "bcada5e4-febd-4804-884f-1352f136442c",
+                  "view_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+                  "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "content_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94"
+                }
+              ],
+              "user_id": "347ad1f9-6556-419b-bc76-de6fae3af5f2",
+              "request_id": "8bc07f61-c6d5-45dc-94ba-c99f49a58601",
+              "response_sha256": "0fc25cc2aed4ccee64156ec740856abe171a9c115c79d78dc709a9a1297a8aeb",
+              "legacy_history_sha": null
+            }
+          }
+        }
+      ]
+    },
+    "sql": 209,
+    "controlled_model_calls": 1,
+    "before": {
+      "AgentAction": 0,
+      "Recommendation": 0,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    },
+    "after": {
+      "AgentAction": 1,
+      "Recommendation": 1,
+      "DailyLifeEvent": 0,
+      "GoalProgressEvent": 0,
+      "Schedule": 0
+    }
+  }
+}

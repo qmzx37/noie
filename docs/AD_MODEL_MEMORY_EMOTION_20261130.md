@@ -182,3 +182,30 @@ No new product commit. Documentation/evidence is committed separately. Existing
 A-D/H12 local closures, original FAILs, Object compatibility, PostgreSQL concurrency,
 Safe Mode, Behavior and shared-response partial reuse HOLD remain. No iPhone,
 production connection/Migration, download, external data transfer, push/merge/deploy.
+
+## Approved Execution Follow-up (2026-12-01)
+
+The user subsequently approved isolated GPT-6 Luna and the existing PostgreSQL
+plan. This supersedes the approval-pending status above, not the historical FAILs.
+See [execution report](evidence/ad-approved-execution-20261201/REPORT.txt) and
+[evidence index](evidence/ad-approved-execution-20261201/EVIDENCE.json).
+
+Actual dedicated-project API preflight was rejected401 before model generation;
+the key variable existed but failed boolean-only format checks. No operating-key
+fallback or automatic retry occurred. Memory, Emotion and full actual-model
+intelligence/comparison remain NOT_RUN. API attempt1; generation0. Unknown usage
+is conservatively reserved in the durable ledger, not reported as billed cost.
+After user-confirmed replacement, a fresh User-scope read still failed key-format
+validation; the pre-dispatch gate prevented a second request. Setting-location /
+account discrepancy remains unresolved; no secret was requested in chat.
+
+Actual PostgreSQL initial/0033 upgrades through0035 and representative independent
+connection/approval/Receipt tests ran. A DB/application clock mismatch in unleased
+delivery seals was reproduced through `/chat` and fixed in
+`76afdc5ab1d15e43cdea15cf8b08786b9d787385`; focused clock3, H12 impact3 and actual
+Chrome2 passed. A behavior-aggregate recovery409 remains distinct from a separate
+complete-evidence recovery PASS. Global HOLDs and Release BLOCKED remain.
+
+The task-owned container is stopped; its new synthetic DBs/volume/internal network
+are retained. Credentials and browser profiles are not committed. No operating
+Migration, push, merge, deployment, Llama rerun or iPhone execution occurred.

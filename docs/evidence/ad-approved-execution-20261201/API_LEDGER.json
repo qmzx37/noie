@@ -1,0 +1,37 @@
+{
+  "model": "gpt-6-luna",
+  "attempts": [
+    {
+      "index": 1,
+      "kind": "token_count",
+      "request_sha256": "0980a6f77470f7179ffe0de836e540dc19dbaaac70d6ac78f64ab51d54554775",
+      "charged_input_tokens": 1050000,
+      "reserved_output_tokens": 0,
+      "cost_upper_usd": 1.0395,
+      "state": "failed",
+      "started_at": 1796128177.7789824,
+      "seconds": 0.9799821376800537,
+      "http": 401,
+      "error": "AuthenticationError"
+    }
+  ],
+  "caps": {
+    "requests": 96,
+    "input_tokens": 2000000,
+    "usd": 2.0,
+    "output_per_call": 8192
+  },
+  "price_reference": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+  "standard_per_million": {
+    "input": 0.1,
+    "cache_read": 0.01,
+    "cache_write": 0.125,
+    "output": 0.5
+  },
+  "reserve_policy": "Conservative input plus all cache writes, full reasoning/output reservation, long-context2x/1.5x, regional1.1x and Fast2x even though default global Standard is requested. Count requests charged conservatively too.",
+  "dedicated_credentials": "Windows User exact NOIE_INTEGRATION_* only; no fallback",
+  "sdk_retries": 0,
+  "store": false,
+  "count_cache": {},
+  "halt": "model_or_project_access_unavailable"
+}

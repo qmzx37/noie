@@ -1,0 +1,4 @@
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve interrupted terminal progress lines byte-for-byte, including spaces.
+clock-unit-after-2/stderr.txt -diff
+*.log -diff

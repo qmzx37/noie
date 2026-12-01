@@ -1,0 +1,3002 @@
+{
+  "results": [
+    {
+      "id": "HB03_completed_lookup",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "http": 200,
+          "request": {
+            "text": "나는 독서할 때 Atlas를 좋아해.",
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "request_id": "d1dbe8c5-07de-488e-b6ac-4a7cb4e2ff42"
+          },
+          "response": {
+            "reply": "보고를 확인했어요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "나는 독서할 때 Atlas를 좋아해.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "user_message_id": "80956be8-5509-4800-8223-4db811fda85b",
+            "request_id": "d1dbe8c5-07de-488e-b6ac-4a7cb4e2ff42",
+            "place_context_available": true
+          },
+          "SQL": 110,
+          "DML": 10,
+          "readonly": false,
+          "elapsed_ms": 616.7281999951228
+        },
+        {
+          "path": "/chat",
+          "input": "나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.",
+          "args": {
+            "place_name": "Atlas",
+            "kind": "visit",
+            "preference": null,
+            "occurred_at": null,
+            "report_spans": {
+              "statement": {
+                "start": 0,
+                "end": 36
+              },
+              "target": {
+                "start": 9,
+                "end": 14
+              },
+              "purpose": {
+                "start": 3,
+                "end": 5
+              }
+            }
+          },
+          "http": 200,
+          "response": {
+            "reply": "장소 보고를 확인했어요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "user_message_id": "4192756c-39b6-498f-b780-26e483f961ff",
+            "request_id": "22e63cef-8675-4935-986f-7579a8dcd752",
+            "place_context_available": true
+          }
+        },
+        {
+          "path": "/agent/tool-plan",
+          "http": 200,
+          "request": {
+            "actions": [
+              {
+                "type": "place",
+                "intent": "manage_place_memory",
+                "mode": "execute",
+                "reason": "Explicit user-selected Place operation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "arguments": {
+                  "place_event_id": "d0a8d033-a9e5-4fd9-80c8-751df4d8807c",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "alias": "Atlas 본점"
+                }
+              }
+            ]
+          },
+          "response": {
+            "plans": [
+              {
+                "action_id": "8c461885-0bd8-4abc-9e9e-63580f0394c9",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "32f723da-350e-458d-beca-0ea7c090f7ad",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "e560a394f4ed0ac52dc8e5954c774b45c8d3de414ded74ca9114438ba585a95c",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "d0a8d033-a9e5-4fd9-80c8-751df4d8807c",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 본점",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 11.507199960760772
+        },
+        {
+          "path": "/agent/actions/plan",
+          "http": 201,
+          "request": {
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "message_id": "772ec2b3-f337-48d2-abc8-dc01b26261fa",
+            "plans": [
+              {
+                "action_id": "8c461885-0bd8-4abc-9e9e-63580f0394c9",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "32f723da-350e-458d-beca-0ea7c090f7ad",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "e560a394f4ed0ac52dc8e5954c774b45c8d3de414ded74ca9114438ba585a95c",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "d0a8d033-a9e5-4fd9-80c8-751df4d8807c",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 본점",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ]
+          },
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "970f9465-8140-4aba-889f-f6b8d5d2f725",
+              "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+              "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+              "message_id": "772ec2b3-f337-48d2-abc8-dc01b26261fa",
+              "action_id": "8c461885-0bd8-4abc-9e9e-63580f0394c9",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "e560a394f4ed0ac52dc8e5954c774b45c8d3de414ded74ca9114438ba585a95c",
+              "confirmation_status": "pending",
+              "confirmation_id": "c6ffe902-d180-4b84-8c64-30ca9a77bf2f",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:10Z",
+              "updated_at": "2026-12-01T12:19:10Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 23,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 104.31189998053014
+        },
+        {
+          "path": "/agent/actions/8c461885-0bd8-4abc-9e9e-63580f0394c9/confirm",
+          "http": 200,
+          "request": {
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+            "confirmation_id": "c6ffe902-d180-4b84-8c64-30ca9a77bf2f"
+          },
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "970f9465-8140-4aba-889f-f6b8d5d2f725",
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "message_id": "772ec2b3-f337-48d2-abc8-dc01b26261fa",
+            "action_id": "8c461885-0bd8-4abc-9e9e-63580f0394c9",
+            "tool_name": "manage_place_memory",
+            "action_type": "place",
+            "intent": "manage_place_memory",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "e560a394f4ed0ac52dc8e5954c774b45c8d3de414ded74ca9114438ba585a95c",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "c6ffe902-d180-4b84-8c64-30ca9a77bf2f",
+            "confirmed_at": "2026-12-01T12:19:10.861298Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": null,
+            "error_message": null,
+            "created_at": "2026-12-01T12:19:10Z",
+            "updated_at": "2026-12-01T12:19:10Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 55,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 168.47029997734353
+        },
+        {
+          "path": "/agent/actions/8c461885-0bd8-4abc-9e9e-63580f0394c9/execute",
+          "http": 200,
+          "request": {
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3"
+          },
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "970f9465-8140-4aba-889f-f6b8d5d2f725",
+              "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+              "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+              "message_id": "772ec2b3-f337-48d2-abc8-dc01b26261fa",
+              "action_id": "8c461885-0bd8-4abc-9e9e-63580f0394c9",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "e560a394f4ed0ac52dc8e5954c774b45c8d3de414ded74ca9114438ba585a95c",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "c6ffe902-d180-4b84-8c64-30ca9a77bf2f",
+              "confirmed_at": "2026-12-01T12:19:10.861298Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-01T12:19:10.977715Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "place_memory_applied",
+                "data": {
+                  "record_id": "c1a8e111-3317-4cba-b4bb-93ccca7fd430",
+                  "record_type": "link",
+                  "revision": 1
+                }
+              },
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:10Z",
+              "updated_at": "2026-12-01T12:19:11Z",
+              "completed_at": "2026-12-01T12:19:11.160060Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 94,
+          "DML": 5,
+          "readonly": false,
+          "elapsed_ms": 302.6409999583848
+        },
+        {
+          "path": "/agent/tool-plan",
+          "http": 200,
+          "request": {
+            "actions": [
+              {
+                "type": "place",
+                "intent": "manage_place_memory",
+                "mode": "execute",
+                "reason": "Explicit user-selected Place operation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "arguments": {
+                  "place_event_id": "06ebba4c-b8b1-44a9-9989-3e149f68f4c8",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "alias": "Atlas 별관"
+                }
+              }
+            ]
+          },
+          "response": {
+            "plans": [
+              {
+                "action_id": "838056a4-9589-43e2-a353-d3a919a09aed",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "d078e40a-912d-4b6d-9e16-b2f402312597",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "da28ff524f60dd7feac5b34626eeb786e2a9f29a3fdb88b05464fb162c19544c",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "06ebba4c-b8b1-44a9-9989-3e149f68f4c8",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 별관",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 14.332299993839115
+        },
+        {
+          "path": "/agent/actions/plan",
+          "http": 201,
+          "request": {
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "message_id": "b24bfd48-0f77-4c86-848c-ad771d920cb4",
+            "plans": [
+              {
+                "action_id": "838056a4-9589-43e2-a353-d3a919a09aed",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "d078e40a-912d-4b6d-9e16-b2f402312597",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "da28ff524f60dd7feac5b34626eeb786e2a9f29a3fdb88b05464fb162c19544c",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "06ebba4c-b8b1-44a9-9989-3e149f68f4c8",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 별관",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ]
+          },
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "5d1a47f1-49d8-4467-81c1-7446887b2647",
+              "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+              "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+              "message_id": "b24bfd48-0f77-4c86-848c-ad771d920cb4",
+              "action_id": "838056a4-9589-43e2-a353-d3a919a09aed",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "da28ff524f60dd7feac5b34626eeb786e2a9f29a3fdb88b05464fb162c19544c",
+              "confirmation_status": "pending",
+              "confirmation_id": "29fff474-30d9-4382-8aa5-45f2c205dc8e",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:11Z",
+              "updated_at": "2026-12-01T12:19:11Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 23,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 91.07620001304895
+        },
+        {
+          "path": "/agent/actions/838056a4-9589-43e2-a353-d3a919a09aed/confirm",
+          "http": 200,
+          "request": {
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+            "confirmation_id": "29fff474-30d9-4382-8aa5-45f2c205dc8e"
+          },
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "5d1a47f1-49d8-4467-81c1-7446887b2647",
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "message_id": "b24bfd48-0f77-4c86-848c-ad771d920cb4",
+            "action_id": "838056a4-9589-43e2-a353-d3a919a09aed",
+            "tool_name": "manage_place_memory",
+            "action_type": "place",
+            "intent": "manage_place_memory",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "da28ff524f60dd7feac5b34626eeb786e2a9f29a3fdb88b05464fb162c19544c",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "29fff474-30d9-4382-8aa5-45f2c205dc8e",
+            "confirmed_at": "2026-12-01T12:19:11.456318Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": null,
+            "error_message": null,
+            "created_at": "2026-12-01T12:19:11Z",
+            "updated_at": "2026-12-01T12:19:11Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 55,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 187.98220000462607
+        },
+        {
+          "path": "/agent/actions/838056a4-9589-43e2-a353-d3a919a09aed/execute",
+          "http": 200,
+          "request": {
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3"
+          },
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "5d1a47f1-49d8-4467-81c1-7446887b2647",
+              "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+              "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+              "message_id": "b24bfd48-0f77-4c86-848c-ad771d920cb4",
+              "action_id": "838056a4-9589-43e2-a353-d3a919a09aed",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "da28ff524f60dd7feac5b34626eeb786e2a9f29a3fdb88b05464fb162c19544c",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "29fff474-30d9-4382-8aa5-45f2c205dc8e",
+              "confirmed_at": "2026-12-01T12:19:11.456318Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-01T12:19:11.588384Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "place_memory_applied",
+                "data": {
+                  "record_id": "30727991-fe37-40bc-9945-8f837adf13ff",
+                  "record_type": "link",
+                  "revision": 1
+                }
+              },
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:11Z",
+              "updated_at": "2026-12-01T12:19:11Z",
+              "completed_at": "2026-12-01T12:19:11.761062Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 94,
+          "DML": 5,
+          "readonly": false,
+          "elapsed_ms": 304.7351999557577
+        },
+        {
+          "path": "/agent/tool-plan",
+          "http": 200,
+          "request": {
+            "actions": [
+              {
+                "type": "place",
+                "intent": "manage_place_memory",
+                "mode": "execute",
+                "reason": "Explicit user-selected Place operation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "arguments": {
+                  "place_event_id": "d0a8d033-a9e5-4fd9-80c8-751df4d8807c",
+                  "operation": "link",
+                  "expected_link_revision": 1,
+                  "expected_report_revision": 0,
+                  "identity_id": "e056888c-08d0-4ba5-a090-e74d4dcc7736",
+                  "expected_identity_revision": 1
+                }
+              }
+            ]
+          },
+          "response": {
+            "plans": [
+              {
+                "action_id": "8e0c5357-fbb6-47b9-ad00-d5869667a370",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "e1574305-8a2a-446c-89fd-acdb8182a4f1",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "7411c596b86d106fd79d84eefbe047f2770ba1e1cc005e79c0682f94447c8889",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "d0a8d033-a9e5-4fd9-80c8-751df4d8807c",
+                  "operation": "link",
+                  "expected_link_revision": 1,
+                  "expected_report_revision": 0,
+                  "identity_id": "e056888c-08d0-4ba5-a090-e74d4dcc7736",
+                  "expected_identity_revision": 1,
+                  "alias": null,
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 14.438899990636855
+        },
+        {
+          "path": "/agent/actions/plan",
+          "http": 201,
+          "request": {
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "message_id": "4edfeb46-6c27-4895-b23d-dc34cb54b1f4",
+            "plans": [
+              {
+                "action_id": "8e0c5357-fbb6-47b9-ad00-d5869667a370",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "e1574305-8a2a-446c-89fd-acdb8182a4f1",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "7411c596b86d106fd79d84eefbe047f2770ba1e1cc005e79c0682f94447c8889",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "d0a8d033-a9e5-4fd9-80c8-751df4d8807c",
+                  "operation": "link",
+                  "expected_link_revision": 1,
+                  "expected_report_revision": 0,
+                  "identity_id": "e056888c-08d0-4ba5-a090-e74d4dcc7736",
+                  "expected_identity_revision": 1,
+                  "alias": null,
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ]
+          },
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "f3751b69-77ea-49d4-8938-6e9f806e96a2",
+              "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+              "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+              "message_id": "4edfeb46-6c27-4895-b23d-dc34cb54b1f4",
+              "action_id": "8e0c5357-fbb6-47b9-ad00-d5869667a370",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "7411c596b86d106fd79d84eefbe047f2770ba1e1cc005e79c0682f94447c8889",
+              "confirmation_status": "pending",
+              "confirmation_id": "5e5e9dfe-4636-48c8-8fe4-104452dc626c",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:12Z",
+              "updated_at": "2026-12-01T12:19:12Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 68,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 262.0331000071019
+        },
+        {
+          "path": "/agent/actions/8e0c5357-fbb6-47b9-ad00-d5869667a370/confirm",
+          "http": 200,
+          "request": {
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+            "confirmation_id": "5e5e9dfe-4636-48c8-8fe4-104452dc626c"
+          },
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "f3751b69-77ea-49d4-8938-6e9f806e96a2",
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "message_id": "4edfeb46-6c27-4895-b23d-dc34cb54b1f4",
+            "action_id": "8e0c5357-fbb6-47b9-ad00-d5869667a370",
+            "tool_name": "manage_place_memory",
+            "action_type": "place",
+            "intent": "manage_place_memory",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "7411c596b86d106fd79d84eefbe047f2770ba1e1cc005e79c0682f94447c8889",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "5e5e9dfe-4636-48c8-8fe4-104452dc626c",
+            "confirmed_at": "2026-12-01T12:19:12.474278Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": null,
+            "error_message": null,
+            "created_at": "2026-12-01T12:19:12Z",
+            "updated_at": "2026-12-01T12:19:12Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 135,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 432.28670000098646
+        },
+        {
+          "path": "/agent/actions/8e0c5357-fbb6-47b9-ad00-d5869667a370/execute",
+          "http": 200,
+          "request": {
+            "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3"
+          },
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "f3751b69-77ea-49d4-8938-6e9f806e96a2",
+              "user_id": "622756d1-d370-4185-b41c-e4393d45d9f3",
+              "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+              "message_id": "4edfeb46-6c27-4895-b23d-dc34cb54b1f4",
+              "action_id": "8e0c5357-fbb6-47b9-ad00-d5869667a370",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "7411c596b86d106fd79d84eefbe047f2770ba1e1cc005e79c0682f94447c8889",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "5e5e9dfe-4636-48c8-8fe4-104452dc626c",
+              "confirmed_at": "2026-12-01T12:19:12.474278Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-01T12:19:12.783062Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "place_memory_applied",
+                "data": {
+                  "record_id": "d8a21d9b-5f60-423e-9f22-9c7bdbf900a5",
+                  "record_type": "link",
+                  "revision": 2
+                }
+              },
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:12Z",
+              "updated_at": "2026-12-01T12:19:13Z",
+              "completed_at": "2026-12-01T12:19:13.129475Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 185,
+          "DML": 4,
+          "readonly": false,
+          "elapsed_ms": 656.0383000178263
+        },
+        {
+          "path": "/chat",
+          "input": "독서할 장소를 추천해줘.",
+          "args": null,
+          "http": 200,
+          "response": {
+            "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "독서할 장소를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "user_message_id": "2963af9d-624f-4831-94d0-656d9ae31f1e",
+            "request_id": "91fba666-466b-45f9-8cf2-29c9541044c2",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        },
+        {
+          "path": "/chat/requests/91fba666-466b-45f9-8cf2-29c9541044c2/recover",
+          "http": 200,
+          "request": {},
+          "response": {
+            "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "독서할 장소를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "user_message_id": "2963af9d-624f-4831-94d0-656d9ae31f1e",
+            "request_id": "91fba666-466b-45f9-8cf2-29c9541044c2",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "SQL": 98,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 435.49519998487085
+        },
+        {
+          "path": "/chat/requests/91fba666-466b-45f9-8cf2-29c9541044c2/recover",
+          "http": 200,
+          "request": {},
+          "response": {
+            "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "독서할 장소를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "f69067ad-930e-4eec-85d4-176fbd33afb1",
+            "user_message_id": "2963af9d-624f-4831-94d0-656d9ae31f1e",
+            "request_id": "91fba666-466b-45f9-8cf2-29c9541044c2",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "SQL": 98,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 414.40839995630085
+        },
+        {
+          "recovery_model_calls": 0,
+          "duplicate_recommendations": 0,
+          "unchanged_snapshot": true
+        }
+      ]
+    },
+    {
+      "id": "HB04_stale_lookup",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "http": 200,
+          "request": {
+            "text": "나는 독서할 때 Atlas를 좋아해.",
+            "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+            "request_id": "5384bd9e-71e9-423d-ac0d-39cec16c62c9"
+          },
+          "response": {
+            "reply": "보고를 확인했어요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "나는 독서할 때 Atlas를 좋아해.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+            "user_message_id": "d9506afb-bae4-4653-98ef-7746350575a1",
+            "request_id": "5384bd9e-71e9-423d-ac0d-39cec16c62c9",
+            "place_context_available": true
+          },
+          "SQL": 110,
+          "DML": 10,
+          "readonly": false,
+          "elapsed_ms": 862.4854999943636
+        },
+        {
+          "path": "/chat",
+          "input": "나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.",
+          "args": {
+            "place_name": "Atlas",
+            "kind": "visit",
+            "preference": null,
+            "occurred_at": null,
+            "report_spans": {
+              "statement": {
+                "start": 0,
+                "end": 36
+              },
+              "target": {
+                "start": 9,
+                "end": 14
+              },
+              "purpose": {
+                "start": 3,
+                "end": 5
+              }
+            }
+          },
+          "http": 200,
+          "response": {
+            "reply": "장소 보고를 확인했어요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+            "user_message_id": "6c22af4c-07a9-46b0-8ad6-a86b0d904dcc",
+            "request_id": "c3b1c231-4592-4d71-8bf0-e537c2c631e9",
+            "place_context_available": true
+          }
+        },
+        {
+          "path": "/agent/tool-plan",
+          "http": 200,
+          "request": {
+            "actions": [
+              {
+                "type": "place",
+                "intent": "manage_place_memory",
+                "mode": "execute",
+                "reason": "Explicit user-selected Place operation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "arguments": {
+                  "place_event_id": "0222a4c2-a62d-45c3-8f9f-af83d89f2605",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "alias": "Atlas 본점"
+                }
+              }
+            ]
+          },
+          "response": {
+            "plans": [
+              {
+                "action_id": "70a04375-2429-4a06-9c11-8f8396d262b9",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "6714bfaf-425e-4492-8617-ee943f09ca9b",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "2f6ec1987a4bc5879b532bfaa7d4f08167f8b20863511885cf48ed9fccca61cb",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "0222a4c2-a62d-45c3-8f9f-af83d89f2605",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 본점",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 8.914300007745624
+        },
+        {
+          "path": "/agent/actions/plan",
+          "http": 201,
+          "request": {
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+            "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+            "message_id": "d016e14f-2a93-4529-97ff-cab0fc095a3e",
+            "plans": [
+              {
+                "action_id": "70a04375-2429-4a06-9c11-8f8396d262b9",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "6714bfaf-425e-4492-8617-ee943f09ca9b",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "2f6ec1987a4bc5879b532bfaa7d4f08167f8b20863511885cf48ed9fccca61cb",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "0222a4c2-a62d-45c3-8f9f-af83d89f2605",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 본점",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ]
+          },
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "d2651b4f-ab69-4841-8c28-f077733894d8",
+              "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+              "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+              "message_id": "d016e14f-2a93-4529-97ff-cab0fc095a3e",
+              "action_id": "70a04375-2429-4a06-9c11-8f8396d262b9",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "2f6ec1987a4bc5879b532bfaa7d4f08167f8b20863511885cf48ed9fccca61cb",
+              "confirmation_status": "pending",
+              "confirmation_id": "b4e1115b-c614-4f8b-ab6b-175fefb01613",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:20Z",
+              "updated_at": "2026-12-01T12:19:20Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 23,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 108.49060001783073
+        },
+        {
+          "path": "/agent/actions/70a04375-2429-4a06-9c11-8f8396d262b9/confirm",
+          "http": 200,
+          "request": {
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+            "confirmation_id": "b4e1115b-c614-4f8b-ab6b-175fefb01613"
+          },
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "d2651b4f-ab69-4841-8c28-f077733894d8",
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+            "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+            "message_id": "d016e14f-2a93-4529-97ff-cab0fc095a3e",
+            "action_id": "70a04375-2429-4a06-9c11-8f8396d262b9",
+            "tool_name": "manage_place_memory",
+            "action_type": "place",
+            "intent": "manage_place_memory",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "2f6ec1987a4bc5879b532bfaa7d4f08167f8b20863511885cf48ed9fccca61cb",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "b4e1115b-c614-4f8b-ab6b-175fefb01613",
+            "confirmed_at": "2026-12-01T12:19:20.410330Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": null,
+            "error_message": null,
+            "created_at": "2026-12-01T12:19:20Z",
+            "updated_at": "2026-12-01T12:19:20Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 55,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 191.22280000010505
+        },
+        {
+          "path": "/agent/actions/70a04375-2429-4a06-9c11-8f8396d262b9/execute",
+          "http": 200,
+          "request": {
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192"
+          },
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "d2651b4f-ab69-4841-8c28-f077733894d8",
+              "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+              "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+              "message_id": "d016e14f-2a93-4529-97ff-cab0fc095a3e",
+              "action_id": "70a04375-2429-4a06-9c11-8f8396d262b9",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "2f6ec1987a4bc5879b532bfaa7d4f08167f8b20863511885cf48ed9fccca61cb",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "b4e1115b-c614-4f8b-ab6b-175fefb01613",
+              "confirmed_at": "2026-12-01T12:19:20.410330Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-01T12:19:20.556586Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "place_memory_applied",
+                "data": {
+                  "record_id": "f98b3e1a-4783-423c-8599-4bb9cb6c9f81",
+                  "record_type": "link",
+                  "revision": 1
+                }
+              },
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:20Z",
+              "updated_at": "2026-12-01T12:19:20Z",
+              "completed_at": "2026-12-01T12:19:20.752176Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 94,
+          "DML": 5,
+          "readonly": false,
+          "elapsed_ms": 339.33809999143705
+        },
+        {
+          "path": "/agent/tool-plan",
+          "http": 200,
+          "request": {
+            "actions": [
+              {
+                "type": "place",
+                "intent": "manage_place_memory",
+                "mode": "execute",
+                "reason": "Explicit user-selected Place operation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "arguments": {
+                  "place_event_id": "858fc150-f071-4bc4-8d66-ad843fefa519",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "alias": "Atlas 별관"
+                }
+              }
+            ]
+          },
+          "response": {
+            "plans": [
+              {
+                "action_id": "7bc3a910-9eb8-44c7-87b8-55fd4078b885",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "8c55fe96-373c-4bff-ad11-8e891b98b9d7",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "4b0c61ed71778c25a39f1d6b65454743fccbdd19f9b6033dd108b16e40b4f8ae",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "858fc150-f071-4bc4-8d66-ad843fefa519",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 별관",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 13.577800011262298
+        },
+        {
+          "path": "/agent/actions/plan",
+          "http": 201,
+          "request": {
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+            "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+            "message_id": "1b5fca42-32ba-4651-82a6-c82a78de1e68",
+            "plans": [
+              {
+                "action_id": "7bc3a910-9eb8-44c7-87b8-55fd4078b885",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "8c55fe96-373c-4bff-ad11-8e891b98b9d7",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "4b0c61ed71778c25a39f1d6b65454743fccbdd19f9b6033dd108b16e40b4f8ae",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "858fc150-f071-4bc4-8d66-ad843fefa519",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 별관",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ]
+          },
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "e0e52046-4a13-4cab-baa3-4882f06d69eb",
+              "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+              "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+              "message_id": "1b5fca42-32ba-4651-82a6-c82a78de1e68",
+              "action_id": "7bc3a910-9eb8-44c7-87b8-55fd4078b885",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "4b0c61ed71778c25a39f1d6b65454743fccbdd19f9b6033dd108b16e40b4f8ae",
+              "confirmation_status": "pending",
+              "confirmation_id": "65708e32-074e-425f-ad5c-a614c19abc9b",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:20Z",
+              "updated_at": "2026-12-01T12:19:20Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 23,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 89.28140002535656
+        },
+        {
+          "path": "/agent/actions/7bc3a910-9eb8-44c7-87b8-55fd4078b885/confirm",
+          "http": 200,
+          "request": {
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+            "confirmation_id": "65708e32-074e-425f-ad5c-a614c19abc9b"
+          },
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "e0e52046-4a13-4cab-baa3-4882f06d69eb",
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+            "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+            "message_id": "1b5fca42-32ba-4651-82a6-c82a78de1e68",
+            "action_id": "7bc3a910-9eb8-44c7-87b8-55fd4078b885",
+            "tool_name": "manage_place_memory",
+            "action_type": "place",
+            "intent": "manage_place_memory",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "4b0c61ed71778c25a39f1d6b65454743fccbdd19f9b6033dd108b16e40b4f8ae",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "65708e32-074e-425f-ad5c-a614c19abc9b",
+            "confirmed_at": "2026-12-01T12:19:21.115730Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": null,
+            "error_message": null,
+            "created_at": "2026-12-01T12:19:20Z",
+            "updated_at": "2026-12-01T12:19:21Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 55,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 255.65710000228137
+        },
+        {
+          "path": "/agent/actions/7bc3a910-9eb8-44c7-87b8-55fd4078b885/execute",
+          "http": 200,
+          "request": {
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192"
+          },
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "e0e52046-4a13-4cab-baa3-4882f06d69eb",
+              "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+              "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+              "message_id": "1b5fca42-32ba-4651-82a6-c82a78de1e68",
+              "action_id": "7bc3a910-9eb8-44c7-87b8-55fd4078b885",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "4b0c61ed71778c25a39f1d6b65454743fccbdd19f9b6033dd108b16e40b4f8ae",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "65708e32-074e-425f-ad5c-a614c19abc9b",
+              "confirmed_at": "2026-12-01T12:19:21.115730Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-01T12:19:21.240265Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "place_memory_applied",
+                "data": {
+                  "record_id": "f10f2cc9-9d4c-4916-9193-6e689741555e",
+                  "record_type": "link",
+                  "revision": 1
+                }
+              },
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:20Z",
+              "updated_at": "2026-12-01T12:19:21Z",
+              "completed_at": "2026-12-01T12:19:21.406801Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 94,
+          "DML": 5,
+          "readonly": false,
+          "elapsed_ms": 292.71609999705106
+        },
+        {
+          "path": "/agent/tool-plan",
+          "http": 200,
+          "request": {
+            "actions": [
+              {
+                "type": "place",
+                "intent": "manage_place_memory",
+                "mode": "execute",
+                "reason": "Explicit user-selected Place operation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "arguments": {
+                  "place_event_id": "0222a4c2-a62d-45c3-8f9f-af83d89f2605",
+                  "operation": "link",
+                  "expected_link_revision": 1,
+                  "expected_report_revision": 0,
+                  "identity_id": "6fa103ab-053c-4d42-972a-262455a022f9",
+                  "expected_identity_revision": 1
+                }
+              }
+            ]
+          },
+          "response": {
+            "plans": [
+              {
+                "action_id": "9e38bc85-dbf9-4839-b875-d6efa9b4d68b",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "8d872856-8e96-42d7-b124-14f2d215bcd9",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "8a3de28219e080e9b2bfc0bed07762106fc1c3615e3a259ae8e3701295bb99d2",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "0222a4c2-a62d-45c3-8f9f-af83d89f2605",
+                  "operation": "link",
+                  "expected_link_revision": 1,
+                  "expected_report_revision": 0,
+                  "identity_id": "6fa103ab-053c-4d42-972a-262455a022f9",
+                  "expected_identity_revision": 1,
+                  "alias": null,
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 16.55539998319
+        },
+        {
+          "path": "/agent/actions/plan",
+          "http": 201,
+          "request": {
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+            "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+            "message_id": "46b50e31-58f7-4309-8eab-1f8903682aba",
+            "plans": [
+              {
+                "action_id": "9e38bc85-dbf9-4839-b875-d6efa9b4d68b",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "8d872856-8e96-42d7-b124-14f2d215bcd9",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "8a3de28219e080e9b2bfc0bed07762106fc1c3615e3a259ae8e3701295bb99d2",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "0222a4c2-a62d-45c3-8f9f-af83d89f2605",
+                  "operation": "link",
+                  "expected_link_revision": 1,
+                  "expected_report_revision": 0,
+                  "identity_id": "6fa103ab-053c-4d42-972a-262455a022f9",
+                  "expected_identity_revision": 1,
+                  "alias": null,
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ]
+          },
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "aba81cc6-e075-4cee-84e0-3557d6d06221",
+              "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+              "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+              "message_id": "46b50e31-58f7-4309-8eab-1f8903682aba",
+              "action_id": "9e38bc85-dbf9-4839-b875-d6efa9b4d68b",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "8a3de28219e080e9b2bfc0bed07762106fc1c3615e3a259ae8e3701295bb99d2",
+              "confirmation_status": "pending",
+              "confirmation_id": "d8e3a6df-e3d9-4594-b141-fbcf4266474b",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:21Z",
+              "updated_at": "2026-12-01T12:19:21Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 68,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 255.80550002632663
+        },
+        {
+          "path": "/agent/actions/9e38bc85-dbf9-4839-b875-d6efa9b4d68b/confirm",
+          "http": 200,
+          "request": {
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+            "confirmation_id": "d8e3a6df-e3d9-4594-b141-fbcf4266474b"
+          },
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "aba81cc6-e075-4cee-84e0-3557d6d06221",
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+            "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+            "message_id": "46b50e31-58f7-4309-8eab-1f8903682aba",
+            "action_id": "9e38bc85-dbf9-4839-b875-d6efa9b4d68b",
+            "tool_name": "manage_place_memory",
+            "action_type": "place",
+            "intent": "manage_place_memory",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "8a3de28219e080e9b2bfc0bed07762106fc1c3615e3a259ae8e3701295bb99d2",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "d8e3a6df-e3d9-4594-b141-fbcf4266474b",
+            "confirmed_at": "2026-12-01T12:19:22.160674Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": null,
+            "error_message": null,
+            "created_at": "2026-12-01T12:19:21Z",
+            "updated_at": "2026-12-01T12:19:22Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 135,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 474.8297000187449
+        },
+        {
+          "path": "/agent/actions/9e38bc85-dbf9-4839-b875-d6efa9b4d68b/execute",
+          "http": 200,
+          "request": {
+            "user_id": "d784c381-1703-4750-973c-c4f501e8a192"
+          },
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "aba81cc6-e075-4cee-84e0-3557d6d06221",
+              "user_id": "d784c381-1703-4750-973c-c4f501e8a192",
+              "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+              "message_id": "46b50e31-58f7-4309-8eab-1f8903682aba",
+              "action_id": "9e38bc85-dbf9-4839-b875-d6efa9b4d68b",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "8a3de28219e080e9b2bfc0bed07762106fc1c3615e3a259ae8e3701295bb99d2",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "d8e3a6df-e3d9-4594-b141-fbcf4266474b",
+              "confirmed_at": "2026-12-01T12:19:22.160674Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-01T12:19:22.465682Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "place_memory_applied",
+                "data": {
+                  "record_id": "17dc73e6-9943-491f-bb00-afce62de6774",
+                  "record_type": "link",
+                  "revision": 2
+                }
+              },
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:21Z",
+              "updated_at": "2026-12-01T12:19:22Z",
+              "completed_at": "2026-12-01T12:19:22.795924Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 185,
+          "DML": 4,
+          "readonly": false,
+          "elapsed_ms": 634.8101000185125
+        },
+        {
+          "path": "/chat",
+          "input": "독서할 장소를 추천해줘.",
+          "args": null,
+          "http": 200,
+          "response": {
+            "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "독서할 장소를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "4378ad80-c06b-4f8a-9838-ec5bc3a8a30b",
+            "user_message_id": "b2f167e2-eb2c-4d26-9bef-22b44bde3cab",
+            "request_id": "82b1bfc9-9c76-4563-9fd6-988608a808ce",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        },
+        {
+          "path": "/chat/requests/82b1bfc9-9c76-4563-9fd6-988608a808ce/recover",
+          "http": 409,
+          "request": {},
+          "response": {
+            "detail": "UNKNOWN"
+          },
+          "SQL": 9,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 45.27090000919998
+        }
+      ]
+    },
+    {
+      "id": "HB05_owner",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "http": 200,
+          "request": {
+            "text": "나는 독서할 때 Atlas를 좋아해.",
+            "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+            "request_id": "f397d95e-7692-4cba-8a68-c1a37acdb08c"
+          },
+          "response": {
+            "reply": "보고를 확인했어요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "나는 독서할 때 Atlas를 좋아해.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+            "user_message_id": "2965905f-8f91-4cae-8e15-5fd53eb5d5d9",
+            "request_id": "f397d95e-7692-4cba-8a68-c1a37acdb08c",
+            "place_context_available": true
+          },
+          "SQL": 110,
+          "DML": 10,
+          "readonly": false,
+          "elapsed_ms": 499.53169998480007
+        },
+        {
+          "path": "/chat",
+          "input": "나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.",
+          "args": {
+            "place_name": "Atlas",
+            "kind": "visit",
+            "preference": null,
+            "occurred_at": null,
+            "report_spans": {
+              "statement": {
+                "start": 0,
+                "end": 36
+              },
+              "target": {
+                "start": 9,
+                "end": 14
+              },
+              "purpose": {
+                "start": 3,
+                "end": 5
+              }
+            }
+          },
+          "http": 200,
+          "response": {
+            "reply": "장소 보고를 확인했어요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+            "user_message_id": "aa6e77e9-80e9-42fa-b2f9-44882a82da65",
+            "request_id": "c8026085-ef5e-4ca1-9d1c-70e188b8b3e6",
+            "place_context_available": true
+          }
+        },
+        {
+          "path": "/agent/tool-plan",
+          "http": 200,
+          "request": {
+            "actions": [
+              {
+                "type": "place",
+                "intent": "manage_place_memory",
+                "mode": "execute",
+                "reason": "Explicit user-selected Place operation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "arguments": {
+                  "place_event_id": "377c8a8b-9c27-4db7-bf3d-5b346e401a2e",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "alias": "Atlas 본점"
+                }
+              }
+            ]
+          },
+          "response": {
+            "plans": [
+              {
+                "action_id": "2167deac-11b1-4d6f-97f4-f465436f3b24",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "e8e02fce-db90-47b6-bd21-cc792cfe9db5",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "57e72151dde094ec7d894dbe5ee5a396e6686c7e8fff24f4b54740ea19310537",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "377c8a8b-9c27-4db7-bf3d-5b346e401a2e",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 본점",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 9.720899979583919
+        },
+        {
+          "path": "/agent/actions/plan",
+          "http": 201,
+          "request": {
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+            "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+            "message_id": "3a6883d8-995c-40b4-8d48-6f5319a94f1f",
+            "plans": [
+              {
+                "action_id": "2167deac-11b1-4d6f-97f4-f465436f3b24",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "e8e02fce-db90-47b6-bd21-cc792cfe9db5",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "57e72151dde094ec7d894dbe5ee5a396e6686c7e8fff24f4b54740ea19310537",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "377c8a8b-9c27-4db7-bf3d-5b346e401a2e",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 본점",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ]
+          },
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "d8bd7e2c-bc6f-445b-8bd1-dac4083d080b",
+              "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+              "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+              "message_id": "3a6883d8-995c-40b4-8d48-6f5319a94f1f",
+              "action_id": "2167deac-11b1-4d6f-97f4-f465436f3b24",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "57e72151dde094ec7d894dbe5ee5a396e6686c7e8fff24f4b54740ea19310537",
+              "confirmation_status": "pending",
+              "confirmation_id": "b2051c75-ae00-47a6-b584-ea893e6e422d",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:28Z",
+              "updated_at": "2026-12-01T12:19:28Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 23,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 109.13739999523386
+        },
+        {
+          "path": "/agent/actions/2167deac-11b1-4d6f-97f4-f465436f3b24/confirm",
+          "http": 200,
+          "request": {
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+            "confirmation_id": "b2051c75-ae00-47a6-b584-ea893e6e422d"
+          },
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "d8bd7e2c-bc6f-445b-8bd1-dac4083d080b",
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+            "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+            "message_id": "3a6883d8-995c-40b4-8d48-6f5319a94f1f",
+            "action_id": "2167deac-11b1-4d6f-97f4-f465436f3b24",
+            "tool_name": "manage_place_memory",
+            "action_type": "place",
+            "intent": "manage_place_memory",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "57e72151dde094ec7d894dbe5ee5a396e6686c7e8fff24f4b54740ea19310537",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "b2051c75-ae00-47a6-b584-ea893e6e422d",
+            "confirmed_at": "2026-12-01T12:19:28.611963Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": null,
+            "error_message": null,
+            "created_at": "2026-12-01T12:19:28Z",
+            "updated_at": "2026-12-01T12:19:28Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 55,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 202.72729999851435
+        },
+        {
+          "path": "/agent/actions/2167deac-11b1-4d6f-97f4-f465436f3b24/execute",
+          "http": 200,
+          "request": {
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62"
+          },
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "d8bd7e2c-bc6f-445b-8bd1-dac4083d080b",
+              "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+              "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+              "message_id": "3a6883d8-995c-40b4-8d48-6f5319a94f1f",
+              "action_id": "2167deac-11b1-4d6f-97f4-f465436f3b24",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "57e72151dde094ec7d894dbe5ee5a396e6686c7e8fff24f4b54740ea19310537",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "b2051c75-ae00-47a6-b584-ea893e6e422d",
+              "confirmed_at": "2026-12-01T12:19:28.611963Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-01T12:19:28.745007Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "place_memory_applied",
+                "data": {
+                  "record_id": "c679be15-3d97-45cd-9524-19bb00f30638",
+                  "record_type": "link",
+                  "revision": 1
+                }
+              },
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:28Z",
+              "updated_at": "2026-12-01T12:19:28Z",
+              "completed_at": "2026-12-01T12:19:28.935743Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 94,
+          "DML": 5,
+          "readonly": false,
+          "elapsed_ms": 324.0437999484129
+        },
+        {
+          "path": "/agent/tool-plan",
+          "http": 200,
+          "request": {
+            "actions": [
+              {
+                "type": "place",
+                "intent": "manage_place_memory",
+                "mode": "execute",
+                "reason": "Explicit user-selected Place operation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "arguments": {
+                  "place_event_id": "88e84ac0-d497-4bf0-a4f8-5eb925bec471",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "alias": "Atlas 별관"
+                }
+              }
+            ]
+          },
+          "response": {
+            "plans": [
+              {
+                "action_id": "ab08719e-51d7-42d5-958b-a4e7001860fa",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "67fd5728-8862-4cd8-80a7-d24441a9f0dc",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "cc90c1107b4425af1052fd969933fcd199222c1eec99d97746fde7ff78d4986c",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "88e84ac0-d497-4bf0-a4f8-5eb925bec471",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 별관",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 10.413100011646748
+        },
+        {
+          "path": "/agent/actions/plan",
+          "http": 201,
+          "request": {
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+            "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+            "message_id": "e5e65c2a-5971-4fcc-8931-8844c6f1f0e3",
+            "plans": [
+              {
+                "action_id": "ab08719e-51d7-42d5-958b-a4e7001860fa",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "67fd5728-8862-4cd8-80a7-d24441a9f0dc",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "cc90c1107b4425af1052fd969933fcd199222c1eec99d97746fde7ff78d4986c",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "88e84ac0-d497-4bf0-a4f8-5eb925bec471",
+                  "operation": "create_identity",
+                  "expected_link_revision": 0,
+                  "expected_report_revision": 0,
+                  "identity_id": null,
+                  "expected_identity_revision": null,
+                  "alias": "Atlas 별관",
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ]
+          },
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "877042bc-a712-4880-8a2f-53bacfe48798",
+              "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+              "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+              "message_id": "e5e65c2a-5971-4fcc-8931-8844c6f1f0e3",
+              "action_id": "ab08719e-51d7-42d5-958b-a4e7001860fa",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "cc90c1107b4425af1052fd969933fcd199222c1eec99d97746fde7ff78d4986c",
+              "confirmation_status": "pending",
+              "confirmation_id": "d2c6e2df-46d6-493e-9831-3135b3a9e59d",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:29Z",
+              "updated_at": "2026-12-01T12:19:29Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 23,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 88.35370000451803
+        },
+        {
+          "path": "/agent/actions/ab08719e-51d7-42d5-958b-a4e7001860fa/confirm",
+          "http": 200,
+          "request": {
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+            "confirmation_id": "d2c6e2df-46d6-493e-9831-3135b3a9e59d"
+          },
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "877042bc-a712-4880-8a2f-53bacfe48798",
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+            "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+            "message_id": "e5e65c2a-5971-4fcc-8931-8844c6f1f0e3",
+            "action_id": "ab08719e-51d7-42d5-958b-a4e7001860fa",
+            "tool_name": "manage_place_memory",
+            "action_type": "place",
+            "intent": "manage_place_memory",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "cc90c1107b4425af1052fd969933fcd199222c1eec99d97746fde7ff78d4986c",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "d2c6e2df-46d6-493e-9831-3135b3a9e59d",
+            "confirmed_at": "2026-12-01T12:19:29.233319Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": null,
+            "error_message": null,
+            "created_at": "2026-12-01T12:19:29Z",
+            "updated_at": "2026-12-01T12:19:29Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 55,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 193.72629997087643
+        },
+        {
+          "path": "/agent/actions/ab08719e-51d7-42d5-958b-a4e7001860fa/execute",
+          "http": 200,
+          "request": {
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62"
+          },
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "877042bc-a712-4880-8a2f-53bacfe48798",
+              "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+              "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+              "message_id": "e5e65c2a-5971-4fcc-8931-8844c6f1f0e3",
+              "action_id": "ab08719e-51d7-42d5-958b-a4e7001860fa",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "cc90c1107b4425af1052fd969933fcd199222c1eec99d97746fde7ff78d4986c",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "d2c6e2df-46d6-493e-9831-3135b3a9e59d",
+              "confirmed_at": "2026-12-01T12:19:29.233319Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-01T12:19:29.370936Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "place_memory_applied",
+                "data": {
+                  "record_id": "e3ef9546-1a38-4b68-9a36-3211b1e1589c",
+                  "record_type": "link",
+                  "revision": 1
+                }
+              },
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:29Z",
+              "updated_at": "2026-12-01T12:19:29Z",
+              "completed_at": "2026-12-01T12:19:29.540848Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 94,
+          "DML": 5,
+          "readonly": false,
+          "elapsed_ms": 307.1801000041887
+        },
+        {
+          "path": "/agent/tool-plan",
+          "http": 200,
+          "request": {
+            "actions": [
+              {
+                "type": "place",
+                "intent": "manage_place_memory",
+                "mode": "execute",
+                "reason": "Explicit user-selected Place operation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "arguments": {
+                  "place_event_id": "377c8a8b-9c27-4db7-bf3d-5b346e401a2e",
+                  "operation": "link",
+                  "expected_link_revision": 1,
+                  "expected_report_revision": 0,
+                  "identity_id": "ebba7ede-0b0c-4fb6-9e4c-48887a7786ca",
+                  "expected_identity_revision": 1
+                }
+              }
+            ]
+          },
+          "response": {
+            "plans": [
+              {
+                "action_id": "faa51f67-d964-439d-855f-2435c41cd796",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "13d74afb-5db5-47c0-9a4f-67ece554fab5",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "234719f4bcadbedf9a0d9eab4af89387ebf033fb42df64d5d928dc8ab48b1400",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "377c8a8b-9c27-4db7-bf3d-5b346e401a2e",
+                  "operation": "link",
+                  "expected_link_revision": 1,
+                  "expected_report_revision": 0,
+                  "identity_id": "ebba7ede-0b0c-4fb6-9e4c-48887a7786ca",
+                  "expected_identity_revision": 1,
+                  "alias": null,
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "readonly": false,
+          "elapsed_ms": 9.113699954468757
+        },
+        {
+          "path": "/agent/actions/plan",
+          "http": 201,
+          "request": {
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+            "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+            "message_id": "40db4f2b-1f51-407b-8327-bc59a5ee5bca",
+            "plans": [
+              {
+                "action_id": "faa51f67-d964-439d-855f-2435c41cd796",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "tool_name": "manage_place_memory",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "13d74afb-5db5-47c0-9a4f-67ece554fab5",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "234719f4bcadbedf9a0d9eab4af89387ebf033fb42df64d5d928dc8ab48b1400",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "place_event_id": "377c8a8b-9c27-4db7-bf3d-5b346e401a2e",
+                  "operation": "link",
+                  "expected_link_revision": 1,
+                  "expected_report_revision": 0,
+                  "identity_id": "ebba7ede-0b0c-4fb6-9e4c-48887a7786ca",
+                  "expected_identity_revision": 1,
+                  "alias": null,
+                  "alias_id": null,
+                  "replacement": null
+                }
+              }
+            ]
+          },
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "4d18fdcb-529f-44e1-855c-3d5d0189af13",
+              "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+              "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+              "message_id": "40db4f2b-1f51-407b-8327-bc59a5ee5bca",
+              "action_id": "faa51f67-d964-439d-855f-2435c41cd796",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "234719f4bcadbedf9a0d9eab4af89387ebf033fb42df64d5d928dc8ab48b1400",
+              "confirmation_status": "pending",
+              "confirmation_id": "4459385b-9e25-4cf8-8c90-c408c3b39e14",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:30Z",
+              "updated_at": "2026-12-01T12:19:30Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 68,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 645.6711000064388
+        },
+        {
+          "path": "/agent/actions/faa51f67-d964-439d-855f-2435c41cd796/confirm",
+          "http": 200,
+          "request": {
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+            "confirmation_id": "4459385b-9e25-4cf8-8c90-c408c3b39e14"
+          },
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "4d18fdcb-529f-44e1-855c-3d5d0189af13",
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+            "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+            "message_id": "40db4f2b-1f51-407b-8327-bc59a5ee5bca",
+            "action_id": "faa51f67-d964-439d-855f-2435c41cd796",
+            "tool_name": "manage_place_memory",
+            "action_type": "place",
+            "intent": "manage_place_memory",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "234719f4bcadbedf9a0d9eab4af89387ebf033fb42df64d5d928dc8ab48b1400",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "4459385b-9e25-4cf8-8c90-c408c3b39e14",
+            "confirmed_at": "2026-12-01T12:19:30.683508Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": null,
+            "error_message": null,
+            "created_at": "2026-12-01T12:19:30Z",
+            "updated_at": "2026-12-01T12:19:30Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 135,
+          "DML": 1,
+          "readonly": false,
+          "elapsed_ms": 481.1366000212729
+        },
+        {
+          "path": "/agent/actions/faa51f67-d964-439d-855f-2435c41cd796/execute",
+          "http": 200,
+          "request": {
+            "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62"
+          },
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "4d18fdcb-529f-44e1-855c-3d5d0189af13",
+              "user_id": "afac6004-6a59-4624-b0f5-cf88ff8a4d62",
+              "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+              "message_id": "40db4f2b-1f51-407b-8327-bc59a5ee5bca",
+              "action_id": "faa51f67-d964-439d-855f-2435c41cd796",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "234719f4bcadbedf9a0d9eab4af89387ebf033fb42df64d5d928dc8ab48b1400",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "4459385b-9e25-4cf8-8c90-c408c3b39e14",
+              "confirmed_at": "2026-12-01T12:19:30.683508Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-01T12:19:30.923182Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "place_memory_applied",
+                "data": {
+                  "record_id": "c3df10b9-657b-4531-b793-671118f9e9f1",
+                  "record_type": "link",
+                  "revision": 2
+                }
+              },
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-01T12:19:30Z",
+              "updated_at": "2026-12-01T12:19:31Z",
+              "completed_at": "2026-12-01T12:19:31.339058Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 185,
+          "DML": 4,
+          "readonly": false,
+          "elapsed_ms": 657.5288000167347
+        },
+        {
+          "path": "/chat",
+          "input": "독서할 장소를 추천해줘.",
+          "args": null,
+          "http": 200,
+          "response": {
+            "reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "독서할 장소를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "d4daed43-0aee-458d-aa83-1ea748015301",
+            "user_message_id": "76bc0c88-39dc-4b71-b4c4-e75d303dcba5",
+            "request_id": "8565779a-e473-4db8-a8d5-f6d7975e9281",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 3,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN"
+}

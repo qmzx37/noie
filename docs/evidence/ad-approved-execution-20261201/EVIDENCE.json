@@ -1,0 +1,464 @@
+{
+  "starting_head": "ed6c38546967a226eaf1a0b2c9a3f1ba69438943",
+  "product": "76afdc5ab1d15e43cdea15cf8b08786b9d787385",
+  "scope": "approved isolated API access attempt / actual PostgreSQL / focused current-source Chrome",
+  "real_model": {
+    "access": "FAIL_AUTHENTICATION_HTTP401",
+    "generation": "NOT_RUN",
+    "memory": "NOT_RUN",
+    "emotion": "NOT_RUN",
+    "place_chat": "NOT_RUN",
+    "ad_independent_judgment": "NOT_RUN",
+    "abc_comparison": "NOT_RUN",
+    "requests": 1,
+    "generations": 0,
+    "actual_usage": "NOT_RETURNED",
+    "conservative_input_reservation": 1050000,
+    "conservative_usd_reservation": 1.0395,
+    "reservation_is_not_actual_billing": true,
+    "after_user_replacement": {
+      "fresh_user_key_present": true,
+      "expected_prefix": false,
+      "contains_whitespace": true,
+      "local_python_guard": "dedicated_key_format_invalid",
+      "additional_api_attempts": 0,
+      "next_step": "resolve Windows setting account/location discrepancy; never send key in chat"
+    }
+  },
+  "postgres": {
+    "migration_clean": "PASS",
+    "migration_upgrade33": "PASS",
+    "preserved_existing_rows": 5,
+    "rollback": "NOT_RUN",
+    "focused_cases": [
+      {
+        "id": "PG-C01-real-chat-sealed-replay",
+        "status": "PASS",
+        "seconds": 1.30432739999992
+      },
+      {
+        "id": "PG-C05-database-source-clock-consistency",
+        "status": "PASS",
+        "seconds": 0.7713182999999617
+      },
+      {
+        "id": "PG-C02-same-request-independent-overlap",
+        "status": "PASS",
+        "seconds": 0.9220650999999407
+      },
+      {
+        "id": "PG-C03-different-requests-independent-overlap",
+        "status": "PASS",
+        "seconds": 0.81106699999998
+      },
+      {
+        "id": "PG-R01-domain-failure-rolls-back-recommendation-no-assistant",
+        "status": "PASS",
+        "seconds": 0.516696799999977
+      },
+      {
+        "id": "PG-R02-postcommit-response-loss-replay-and-explicit-recovery",
+        "status": "PASS",
+        "seconds": 1.1957591999999977
+      },
+      {
+        "id": "PG-R03-domain-commit-assistant-rollback-explicit-recovery",
+        "status": "FAIL",
+        "error": {
+          "type": "AssertionError",
+          "message": "{\"detail\":\"UNKNOWN\"}",
+          "frames": [
+            {
+              "file": "pg_verify.py",
+              "line": 52,
+              "function": "case"
+            },
+            {
+              "file": "pg_product_tests.py",
+              "line": 231,
+              "function": "assistant_rollback_recover"
+            }
+          ]
+        },
+        "seconds": 0.8247720000000527
+      },
+      {
+        "id": "PG-C04-same-approval-real-prepare-confirm-execute",
+        "status": "PASS",
+        "seconds": 0.25804020000009587
+      },
+      {
+        "id": "PG-M05-actual-relation-constraints",
+        "status": "PASS",
+        "seconds": 0.02820520000000215
+      },
+      {
+        "id": "PG-R04-complete-evidence-domain-commit-recovery",
+        "status": "PASS",
+        "seconds": 0.8431814000000486
+      }
+    ],
+    "unique_pass": 9,
+    "preserved_fail": 1,
+    "global_concurrency_hold": "MAINTAINED; representative scope only",
+    "same_request": {
+      "first_pid": 39,
+      "second_pid": 52,
+      "server_lock": "transactionid",
+      "http": [
+        200,
+        200
+      ],
+      "recommendation": 1,
+      "action": 1,
+      "assistant": 1,
+      "daily": 0,
+      "goal_progress": 0
+    },
+    "different_requests": "two server INSERTs before either barrier released",
+    "approval": "actual Schedule preview: confirm200/409, execute200/409, one row",
+    "domain_assistant_recovery": "complete evidence PASS; behavior-aggregate original FAIL preserved"
+  },
+  "focused_ram": {
+    "clock": 3,
+    "h12_direct_impact": 3,
+    "model": "SYNTHETIC"
+  },
+  "chrome": {
+    "cases": 2,
+    "status": "PASS",
+    "model": "SYNTHETIC",
+    "type_script_exit": 0,
+    "source_files_matched": 100,
+    "native": "NOT_RUN"
+  },
+  "defect": {
+    "reason": "DB-captured seal compared with host clock on unleased paths",
+    "before": "FAIL",
+    "after": "PASS",
+    "product_files": [
+      {
+        "path": "backend/agent/chat_recommendation_binding.py",
+        "working_sha256": "0b9bbc28c908351bc960ee8b218332ae1d9d7d81faad4084716ef4fd7e31c19e",
+        "git_blob": "5bc3ff405a9e26e563d8475bf6ee11f116fd1b4a",
+        "tested_equals_committed": true
+      },
+      {
+        "path": "backend/chat_recovery_service.py",
+        "working_sha256": "c85af11eca398941011c0c0de4de853e8076aff8089361963abe72f926178406",
+        "git_blob": "b1b111b1947272225ccbbf493a8834a7fbe64817",
+        "tested_equals_committed": true
+      },
+      {
+        "path": "backend/evals/chat_seal_clock_tests.py",
+        "working_sha256": "a734d4bd7691010892b449ff453d2863e6f5ac65279bf207e955f7331f122ed6",
+        "git_blob": "768a7639e2eafc88dc0d7492b057a637d4d3d0d1",
+        "tested_equals_committed": true
+      }
+    ]
+  },
+  "retained": {
+    "container": "noie-ad-pg-20261130",
+    "container_state": "exited",
+    "volume": "noie-ad-pg-20261130-data",
+    "network": "noie-ad-pg-20261130-net",
+    "internal": true,
+    "deleted_resources": 0,
+    "credentials": "task-local ACL-restricted; excluded"
+  },
+  "overall": "PARTIAL",
+  "holds": [
+    "Object legacy compatibility",
+    "PostgreSQL global independent concurrency",
+    "Safe Mode adoption",
+    "Behavior",
+    "shared-response partial reuse"
+  ],
+  "release": "BLOCKED",
+  "original_failures": "unchanged; includes V07/AD12/T12, original Llama Memory/Emotion/Place and R03",
+  "no_production": true,
+  "no_push_merge_deploy": true,
+  "runner_incidents": [
+    "initial fingerprint alias t collided with Emotion t column; repaired test runner only",
+    "unrelated inherited unit cases accidentally selected, stopped, exact three tests selected; aborted logs preserved",
+    "temporary Web AST assembled below an old exit; no browser ran, then runner ordering repaired",
+    "cached old Web build mismatch detected before browser; current source was copied and built instead"
+  ],
+  "artifacts": [
+    {
+      "path": ".gitattributes",
+      "sha256": "b57737c33246441610fe9b25275a9b25c1d0e823065f5f79fc02cefd27555407",
+      "bytes": 200
+    },
+    {
+      "path": "API_LEDGER.json",
+      "sha256": "999f001bc63d71da00eeb67b3945106b88ce3f3af14810a37d55677b66869219",
+      "bytes": 1241
+    },
+    {
+      "path": "chrome/SUMMARY.json",
+      "sha256": "6745b872ab494e60f328ff7276d39ac8fd2bcad7212157c2f284b9ef35f8194e",
+      "bytes": 799
+    },
+    {
+      "path": "chrome/WC01-normal-reload/backend.log",
+      "sha256": "7a6d5a9e7dd01994b7b66ecb622f1fafd8acf5af5c877417f52558d8608fa983",
+      "bytes": 537
+    },
+    {
+      "path": "chrome/WC01-normal-reload/received-or-explicitly-recovered.json",
+      "sha256": "1fa8951433f603fec9aa7cf67419fd6c8052ad572ffa5a2d44578c74d570b531",
+      "bytes": 11204
+    },
+    {
+      "path": "chrome/WC01-normal-reload/received-or-explicitly-recovered.png",
+      "sha256": "534fbcf68fb19585e36e4c7197136812350cae50f5c52e11dd5e99c23bd03d15",
+      "bytes": 51794
+    },
+    {
+      "path": "chrome/WC01-normal-reload/restored-source-verified.json",
+      "sha256": "32d7d79d60963ae4f5c55f7cb365e5e8f1fe3186090af6e32684cf4b8274aa5c",
+      "bytes": 10696
+    },
+    {
+      "path": "chrome/WC01-normal-reload/restored-source-verified.png",
+      "sha256": "534fbcf68fb19585e36e4c7197136812350cae50f5c52e11dd5e99c23bd03d15",
+      "bytes": 51794
+    },
+    {
+      "path": "chrome/WC01-normal-reload/SETUP.json",
+      "sha256": "3263ca5d1298d43916c467650ad406856db67c7e67ae022d0d8e7855f5589d53",
+      "bytes": 456
+    },
+    {
+      "path": "chrome/WC02-response-loss/backend.log",
+      "sha256": "99b75c2a8c1fabc54bed981ca73575de7df23e52feebefe403c0f91413277747",
+      "bytes": 536
+    },
+    {
+      "path": "chrome/WC02-response-loss/received-or-explicitly-recovered.json",
+      "sha256": "602026cc4c925ce4921041cb5a8d53eb0edd1b702eddf3beab62af049d561956",
+      "bytes": 12719
+    },
+    {
+      "path": "chrome/WC02-response-loss/received-or-explicitly-recovered.png",
+      "sha256": "96f25138f273690211843180de7d18bcecf831e0db10ca605bc7b7d7254fee21",
+      "bytes": 38001
+    },
+    {
+      "path": "chrome/WC02-response-loss/restored-source-verified.json",
+      "sha256": "7c672363cc8542512cd190b93a6be2def1006f6f97d8083f8cc8b5de3a24d2b6",
+      "bytes": 7512
+    },
+    {
+      "path": "chrome/WC02-response-loss/restored-source-verified.png",
+      "sha256": "96f25138f273690211843180de7d18bcecf831e0db10ca605bc7b7d7254fee21",
+      "bytes": 38001
+    },
+    {
+      "path": "chrome/WC02-response-loss/SETUP.json",
+      "sha256": "2e8e8c749f3f659a062d8a80739ca6e7d42584811f490c02a6f0932c8a268e96",
+      "bytes": 456
+    },
+    {
+      "path": "clock-focused-after/CLOCK_RESULTS.json",
+      "sha256": "4f013e52b3f061082938b6b57de781a3988d48b311317ff246a938b37ec348b1",
+      "bytes": 114
+    },
+    {
+      "path": "clock-focused-after/process.json",
+      "sha256": "7eb16d959e08c7f74d64efeadc7b71d1ca28665207da613d50567555161b4429",
+      "bytes": 65
+    },
+    {
+      "path": "clock-focused-after/stderr.txt",
+      "sha256": "b0c79e872e6a2b16b38b1787032371f363f7e92aa64a7d69b5e5c54cba0a9019",
+      "bytes": 587
+    },
+    {
+      "path": "clock-focused-after/stdout.txt",
+      "sha256": "a23f944942db8eca2d8a1311d31e89f0c079146e6f0ee8ab720511ab6774c3bc",
+      "bytes": 282
+    },
+    {
+      "path": "clock-unit-after/process.json",
+      "sha256": "d81798b42e6e5f3540d2017fe40398b649e5eba1ec9c1fb0c95295fb84b7a584",
+      "bytes": 65
+    },
+    {
+      "path": "clock-unit-after/stderr.txt",
+      "sha256": "4aef6cea0092e5051d3f9636e9dde0fc4bb06db663127221d87829acd34faf96",
+      "bytes": 462
+    },
+    {
+      "path": "clock-unit-after-2/stderr.txt",
+      "sha256": "a623785f08f6ddf68aa16bdb961b6727a62d87da8bfa6e2c8f2a3b9d2e0cd3bd",
+      "bytes": 57976
+    },
+    {
+      "path": "h12-impact-after/process.json",
+      "sha256": "7eb16d959e08c7f74d64efeadc7b71d1ca28665207da613d50567555161b4429",
+      "bytes": 65
+    },
+    {
+      "path": "h12-impact-after/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "h12-impact-after/stdout.txt",
+      "sha256": "fa352a5d9ecc8d1fc1ab01cd8080bb33825c47e287896567891dd03b90663e21",
+      "bytes": 4828
+    },
+    {
+      "path": "LUNA_RESULTS.json",
+      "sha256": "ef7e00998256676fed4b26b764ea15addcd4bf7e2a3c741622c617ba7c5f795e",
+      "bytes": 468
+    },
+    {
+      "path": "PG_BOOTSTRAP.json",
+      "sha256": "fa383b47b837302bdfa958f8c749399c97be1b92e7aeba18d2d769b1aedf9214",
+      "bytes": 1064
+    },
+    {
+      "path": "PG_RESULTS.after-clock-fix-first.json",
+      "sha256": "6a69865147b74997fb70ffe0ee4b46c14c48cbe93a9b7edfef3a91a60a24a68b",
+      "bytes": 94028
+    },
+    {
+      "path": "PG_RESULTS.aggregate-behavior-recovery-block.json",
+      "sha256": "ed0cb95008532ef22635daab691594bc75f90b4be876c3933d047ebc2d892ade",
+      "bytes": 9841
+    },
+    {
+      "path": "PG_RESULTS.clock-before-fix.json",
+      "sha256": "0d06db8e9fb49a01a6868a68c0f86339e374f1d3691c80fe615f95507b31c783",
+      "bytes": 6468
+    },
+    {
+      "path": "PG_RESULTS.complete-evidence-recovery.json",
+      "sha256": "14c3fba653d2b869ec615331fb79ba08e51414a8bd8b1705515e9593f1126402",
+      "bytes": 25797
+    },
+    {
+      "path": "PG_RESULTS.controlled-six-pass-before-clock-check.json",
+      "sha256": "aa2f82ac12b46f7eaa0b2366d28b82d2328ff4a22052ac5fabf5aec0dc84a1cd",
+      "bytes": 56517
+    },
+    {
+      "path": "PG_RESULTS.initial-harness.json",
+      "sha256": "8675a3dbe9646f3bbe8340c1ef2d50acd3ded92395b6f13f23ada9226359632b",
+      "bytes": 1244
+    },
+    {
+      "path": "PG_RESULTS.migration-and-chat-failure.json",
+      "sha256": "59b3786b28c7d096cfc36eb89c673b7e0b3346b0aa0db1193203928ce3e580e9",
+      "bytes": 6296
+    },
+    {
+      "path": "PG_RESULTS.product-before-diagnostics.json",
+      "sha256": "d7660776f63cf528a3d95f1955a11f4bf692f7b3ab1905009a4749411be066e8",
+      "bytes": 30610
+    },
+    {
+      "path": "REPORT.txt",
+      "sha256": "2041b22c0f5879c95e8a42dac790feffe83f1b41479a2ce43c7974840d71cdc1",
+      "bytes": 11072
+    },
+    {
+      "path": "runners/luna_boundary.py",
+      "sha256": "4538a839eaa838c1c73fd29c703d4f538cb6dbd5b85244d2ff508e7e862e902b",
+      "bytes": 8506
+    },
+    {
+      "path": "runners/luna_run.py",
+      "sha256": "300b3ac9808e2cd6b1758370d3d3c178013179d88878472b4a9b37e48c441edd",
+      "bytes": 7125
+    },
+    {
+      "path": "runners/pg_bootstrap.py",
+      "sha256": "7bf90fab4e7ca14c0ab96e35ab0ed4f6f8884a8818bef53b15e934016e411f66",
+      "bytes": 4489
+    },
+    {
+      "path": "runners/pg_loopback_forward.py",
+      "sha256": "c4a324874414310f492de70970f3bfa6f05c996e4dd57e0232dc7068d76ac99b",
+      "bytes": 1617
+    },
+    {
+      "path": "runners/pg_product_tests.py",
+      "sha256": "c24b5d6adb80f2624159fad41abe26493f26a9e451a311011d6263d9f81eebd8",
+      "bytes": 23699
+    },
+    {
+      "path": "runners/pg_resume.py",
+      "sha256": "fae4f0cb0cb462b2563e3be7c89d945856e90b254aeac7479bba360e64ff0a87",
+      "bytes": 1505
+    },
+    {
+      "path": "runners/pg_verify.py",
+      "sha256": "1e16c59e5189900861a60ebed7a9af1ed8b52b58795c2f6bac41390b231fee01",
+      "bytes": 6723
+    },
+    {
+      "path": "runners/prepare_current.cjs",
+      "sha256": "a9a3ea0db8b8d7d89e7dc031f7762e02298043511f76404eb37eb871b60566d6",
+      "bytes": 546
+    },
+    {
+      "path": "runners/upstream/noie-h12-bundles-20261130-1-backend_worker.py",
+      "sha256": "80d343ccdc0ee68dd90edb7d388ac7b79e063f1857a8d73cea3f2b4db76f8f45",
+      "bytes": 7889
+    },
+    {
+      "path": "runners/upstream/noie-h12-bundles-20261130-1-prepare.cjs",
+      "sha256": "c22938a2c6d5dea42292de3f47bbf93848576d720fc4e696070d91eefbcef2da",
+      "bytes": 2290
+    },
+    {
+      "path": "runners/upstream/noie-h12-transition-20261130-1-web_check.py",
+      "sha256": "e34652a6179e95a4d2916d92d4072a92acd3e8a63de35943d179926dd9480235",
+      "bytes": 14117
+    },
+    {
+      "path": "runners/upstream/web-tools-observe.js",
+      "sha256": "2e6a8a1ea4c768c703ded79df441d1678405a467a8180f41f3beb8495a40a49f",
+      "bytes": 3437
+    },
+    {
+      "path": "runners/web_backend.py",
+      "sha256": "ecafc6a0a0ae2870e464bcbdf431b008950d071fb2aa5b1006a573229d517d5e",
+      "bytes": 1101
+    },
+    {
+      "path": "runners/web_clock.py",
+      "sha256": "07c9c1e94f46b836046f216e9b3a5cac1322c105558106ca1ba31b6c9ec1d2a5",
+      "bytes": 4892
+    },
+    {
+      "path": "SOURCE_MATCH.json",
+      "sha256": "bb072f3e3ca3df9f0df7f753a490094df499a6c2ffd517757ce3ccfb03a7d645",
+      "bytes": 881
+    },
+    {
+      "path": "web-current/BUILD.log",
+      "sha256": "5803245fd6e56ff0a247a39132686ed7bb14ae364215f8a83881fea7b479a46d",
+      "bytes": 31
+    },
+    {
+      "path": "web-current/MOBILE_SOURCE_MANIFEST.json",
+      "sha256": "431ca1f99b06960e4bdd1abdd1e83384e534ffe407c7f0610fb0d022a9ee0e0e",
+      "bytes": 15213
+    },
+    {
+      "path": "web-current/TYPESCRIPT.json",
+      "sha256": "598605456dc9651f85e4cd82c15f23bea4aafc89571f4844f0b7b586f2092f39",
+      "bytes": 47
+    },
+    {
+      "path": "WEB_MOBILE_SOURCE_MATCH.json",
+      "sha256": "742b3f85908eecb204f71a61540fef311d800b59ab983709e9f42d22892f0fa3",
+      "bytes": 242
+    }
+  ]
+}

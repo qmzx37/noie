@@ -1,0 +1,250 @@
+{
+  "database_kind": "actual PostgreSQL; not RAM/SQLite",
+  "cases": [
+    {
+      "id": "PG-R03-domain-commit-assistant-rollback-explicit-recovery",
+      "status": "FAIL",
+      "error": {
+        "type": "AssertionError",
+        "message": "{\"detail\":\"UNKNOWN\"}",
+        "frames": [
+          {
+            "file": "pg_verify.py",
+            "line": 52,
+            "function": "case"
+          },
+          {
+            "file": "pg_product_tests.py",
+            "line": 245,
+            "function": "assistant_rollback_recover"
+          }
+        ]
+      },
+      "seconds": 0.7883671999999251
+    }
+  ],
+  "model": "SYNTHETIC/NOT_RUN actual model",
+  "sql": {
+    "total": 300,
+    "operations": {
+      "SET": 31,
+      "INSERT": 6,
+      "SELECT": 256,
+      "UPDATE": 7
+    }
+  },
+  "connection": "loopback15432 TCP via docker-exec nc; internal network has no native published listener",
+  "assistant_rollback_recovery": {
+    "request_id": "4bc21076-1d0a-4038-aa1c-b3d8d8ac92f5",
+    "first_http": 403,
+    "first_response": {
+      "detail": "채팅 저장 권한을 확인할 수 없습니다."
+    },
+    "failed_rows": {
+      "request_status": "failed",
+      "response": null,
+      "messages": [
+        {
+          "id": "91ce5a61-455e-4f21-a182-d28f1602d57c",
+          "role": "user",
+          "content": "오늘 운동했어. 운동할까 개발할까?"
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "a4dbbd35-211a-4d5d-81ac-3835f6f2dc35",
+          "action": "7be66428-5f78-4bfb-ae41-5fb3e224672e",
+          "metadata": {
+            "context": {},
+            "version": "recommendation-v1",
+            "delivery": "pending_chat",
+            "chat_delivery": {
+              "user_id": "907e5885-97cd-4297-8203-760d9ba3d35b",
+              "version": "chat-recommendation-v1",
+              "decision": {
+                "source": "lv4",
+                "status": "ADOPTED",
+                "confidence": null,
+                "risk_codes": [
+                  "partial_state"
+                ],
+                "confidence_basis": "arbitrator"
+              },
+              "arguments": {
+                "rationale": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                "confidence": 0.7,
+                "primary_action": "개발해볼까요?",
+                "alternative_action": null,
+                "recommendation_kind": "direct",
+                "reassess_after_minutes": null
+              },
+              "message_id": "91ce5a61-455e-4f21-a182-d28f1602d57c",
+              "request_id": "4bc21076-1d0a-4038-aa1c-b3d8d8ac92f5",
+              "reply_sha256": "d08638aa234e6e889c5c004f4097df7fb820b1b632cbf337573ca469db11bd26",
+              "reply_source": "lv4",
+              "request_lease": {
+                "request_id": "4bc21076-1d0a-4038-aa1c-b3d8d8ac92f5",
+                "fence_epoch": 1,
+                "lease_owner": "e49ffeeb-04ae-4cd4-b8ae-a21bf4a4de09"
+              },
+              "source_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+              "conversation_id": "5ad478ab-1a32-4ab0-8d65-6b9a65c869f6",
+              "response_sha256": "0da388333d4b2ad78f7852c60803674b1c2025910dba401f9ecbf27be89838c3",
+              "confidence_basis": "recommendation_candidate_not_arbitrator",
+              "candidate_context": {},
+              "candidate_memories": []
+            },
+            "relevant_memories": [],
+            "chat_recovery_sha256": "e71f295fd98680314e4223779cd8f9ea7eaf186ad89a93a1c83f24b58dc5e053",
+            "memory_use_authority_v1": {
+              "daily": {
+                "schema": "daily-derived-v1",
+                "records": [],
+                "user_id": "907e5885-97cd-4297-8203-760d9ba3d35b",
+                "revision_count": 0
+              },
+              "grants": [],
+              "schema": "memory-use-binding-v1",
+              "sources": [
+                {
+                  "purpose": 1,
+                  "message_id": "91ce5a61-455e-4f21-a182-d28f1602d57c",
+                  "view_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+                  "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "content_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94"
+                }
+              ],
+              "user_id": "907e5885-97cd-4297-8203-760d9ba3d35b",
+              "request_id": "4bc21076-1d0a-4038-aa1c-b3d8d8ac92f5",
+              "response_sha256": "0da388333d4b2ad78f7852c60803674b1c2025910dba401f9ecbf27be89838c3",
+              "legacy_history_sha": null
+            }
+          }
+        }
+      ]
+    },
+    "recovery_http": 409,
+    "recovery_json": {
+      "detail": "UNKNOWN"
+    },
+    "after": {
+      "request_status": "failed",
+      "response": null,
+      "messages": [
+        {
+          "id": "91ce5a61-455e-4f21-a182-d28f1602d57c",
+          "role": "user",
+          "content": "오늘 운동했어. 운동할까 개발할까?"
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "a4dbbd35-211a-4d5d-81ac-3835f6f2dc35",
+          "action": "7be66428-5f78-4bfb-ae41-5fb3e224672e",
+          "metadata": {
+            "context": {},
+            "version": "recommendation-v1",
+            "delivery": "pending_chat",
+            "chat_delivery": {
+              "user_id": "907e5885-97cd-4297-8203-760d9ba3d35b",
+              "version": "chat-recommendation-v1",
+              "decision": {
+                "source": "lv4",
+                "status": "ADOPTED",
+                "confidence": null,
+                "risk_codes": [
+                  "partial_state"
+                ],
+                "confidence_basis": "arbitrator"
+              },
+              "arguments": {
+                "rationale": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                "confidence": 0.7,
+                "primary_action": "개발해볼까요?",
+                "alternative_action": null,
+                "recommendation_kind": "direct",
+                "reassess_after_minutes": null
+              },
+              "message_id": "91ce5a61-455e-4f21-a182-d28f1602d57c",
+              "request_id": "4bc21076-1d0a-4038-aa1c-b3d8d8ac92f5",
+              "reply_sha256": "d08638aa234e6e889c5c004f4097df7fb820b1b632cbf337573ca469db11bd26",
+              "reply_source": "lv4",
+              "request_lease": {
+                "request_id": "4bc21076-1d0a-4038-aa1c-b3d8d8ac92f5",
+                "fence_epoch": 1,
+                "lease_owner": "e49ffeeb-04ae-4cd4-b8ae-a21bf4a4de09"
+              },
+              "source_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+              "conversation_id": "5ad478ab-1a32-4ab0-8d65-6b9a65c869f6",
+              "response_sha256": "0da388333d4b2ad78f7852c60803674b1c2025910dba401f9ecbf27be89838c3",
+              "confidence_basis": "recommendation_candidate_not_arbitrator",
+              "candidate_context": {},
+              "candidate_memories": []
+            },
+            "relevant_memories": [],
+            "chat_recovery_sha256": "e71f295fd98680314e4223779cd8f9ea7eaf186ad89a93a1c83f24b58dc5e053",
+            "memory_use_authority_v1": {
+              "daily": {
+                "schema": "daily-derived-v1",
+                "records": [],
+                "user_id": "907e5885-97cd-4297-8203-760d9ba3d35b",
+                "revision_count": 0
+              },
+              "grants": [],
+              "schema": "memory-use-binding-v1",
+              "sources": [
+                {
+                  "purpose": 1,
+                  "message_id": "91ce5a61-455e-4f21-a182-d28f1602d57c",
+                  "view_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94",
+                  "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "content_sha256": "1160722565fdf4002a6463b81484b2aaf1bec846994f13ab3789b6588e1afb94"
+                }
+              ],
+              "user_id": "907e5885-97cd-4297-8203-760d9ba3d35b",
+              "request_id": "4bc21076-1d0a-4038-aa1c-b3d8d8ac92f5",
+              "response_sha256": "0da388333d4b2ad78f7852c60803674b1c2025910dba401f9ecbf27be89838c3",
+              "legacy_history_sha": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  "recovery_material_diagnostic": {
+    "evidence_complete": false,
+    "grounding_complete": true,
+    "policy": {
+      "version": "explicit-chat-recovery-v1",
+      "eligible_until": "2026-12-01T12:39:48.592889+00:00",
+      "max_age_seconds": 300
+    },
+    "managed_epoch": 1,
+    "has_authority": true,
+    "failure": {
+      "type": "RecoveryRejected",
+      "reason": "UNKNOWN",
+      "frames": [
+        {
+          "file": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-approved-execution-20261201-1\\pg_product_tests.py",
+          "line": 112,
+          "function": "observe_material"
+        },
+        {
+          "file": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\chat_recovery_service.py",
+          "line": 130,
+          "function": "_verify_material"
+        },
+        {
+          "file": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\chat_recovery_service.py",
+          "line": 110,
+          "function": "bound_policy_deadline"
+        }
+      ]
+    }
+  },
+  "connections": [
+    39
+  ],
+  "controlled_model_calls": 1
+}

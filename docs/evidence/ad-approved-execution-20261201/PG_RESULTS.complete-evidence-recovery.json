@@ -1,0 +1,630 @@
+{
+  "database_kind": "actual PostgreSQL; not RAM/SQLite",
+  "cases": [
+    {
+      "id": "PG-R04-complete-evidence-domain-commit-recovery",
+      "status": "PASS",
+      "observed": {
+        "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+        "first_http": 403,
+        "first_response": {
+          "detail": "채팅 저장 권한을 확인할 수 없습니다."
+        },
+        "failed_rows": {
+          "request_status": "failed",
+          "response": null,
+          "messages": [
+            {
+              "id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+              "role": "user",
+              "content": "작업 순서를 추천해줘."
+            }
+          ],
+          "recommendations": [
+            {
+              "id": "d8398163-f465-45c0-8914-702011bfc5a6",
+              "action": "7732e1f3-96ef-4d72-9204-3331f3bc0dce",
+              "metadata": {
+                "context": {},
+                "version": "recommendation-v1",
+                "delivery": "pending_chat",
+                "chat_delivery": {
+                  "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+                  "version": "chat-recommendation-v1",
+                  "decision": {
+                    "source": "lv4",
+                    "status": "ADOPTED",
+                    "confidence": 0.7,
+                    "risk_codes": [],
+                    "confidence_basis": "arbitrator"
+                  },
+                  "arguments": {
+                    "rationale": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.",
+                    "confidence": 0.7,
+                    "primary_action": "개발해볼까요?",
+                    "alternative_action": null,
+                    "recommendation_kind": "direct",
+                    "reassess_after_minutes": null
+                  },
+                  "message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+                  "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+                  "reply_sha256": "25d4a45e7cbf45171d527e4015c62ac9bf58af0c6bd0b23dca92728212c36250",
+                  "reply_source": "lv4",
+                  "request_lease": {
+                    "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+                    "fence_epoch": 1,
+                    "lease_owner": "96ddda64-4f8a-4dd3-8ed4-30572b617767"
+                  },
+                  "source_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                  "conversation_id": "a689cfe8-449e-468d-97f3-0282a550e500",
+                  "response_sha256": "fdd0fc1b7012d063b720857d92e76a8037ae0a089a3653766ed42a284ee312f1",
+                  "confidence_basis": "recommendation_candidate_not_arbitrator",
+                  "candidate_context": {},
+                  "candidate_memories": []
+                },
+                "relevant_memories": [],
+                "chat_recovery_sha256": "df7893db9dd4b8edb5ae351bdea6549e3fbd20e80cbb8ec6397f9171e7d4632f",
+                "memory_use_authority_v1": {
+                  "daily": {
+                    "schema": "daily-derived-v1",
+                    "records": [],
+                    "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+                    "revision_count": 0
+                  },
+                  "grants": [],
+                  "schema": "memory-use-binding-v1",
+                  "sources": [
+                    {
+                      "purpose": 1,
+                      "message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+                      "view_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                      "content_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d"
+                    }
+                  ],
+                  "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+                  "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+                  "response_sha256": "fdd0fc1b7012d063b720857d92e76a8037ae0a089a3653766ed42a284ee312f1",
+                  "legacy_history_sha": null
+                }
+              }
+            }
+          ]
+        },
+        "recovery_http": 200,
+        "recovery_json": {
+          "reply": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+          "source": "rule_based",
+          "analysis": {
+            "input": "synthetic",
+            "source": "rule_based",
+            "user_view": {
+              "emotionOwner": null,
+              "emotion_axis": {
+                "A": "Low",
+                "C": "Low",
+                "D": "Low",
+                "F": "Low",
+                "G": "Low",
+                "J": "Low",
+                "R": "Low",
+                "T": "Low"
+              },
+              "primary_axis": {
+                "like": "Mid",
+                "dislike": "Low"
+              },
+              "subjectScope": null,
+              "selfRelevance": null,
+              "state_summary": "합성 상태",
+              "analysisPerspective": null
+            },
+            "admin_view": {
+              "emotion_axis": {
+                "A": 0.1,
+                "C": 0.1,
+                "D": 0.1,
+                "F": 0.1,
+                "G": 0.1,
+                "J": 0.1,
+                "R": 0.1,
+                "T": 0.1
+              },
+              "primary_axis": {
+                "like": 0.4,
+                "dislike": 0.1
+              }
+            },
+            "emotionOwner": null,
+            "subjectScope": null,
+            "save_decision": null,
+            "selfRelevance": null,
+            "analysisPerspective": null
+          },
+          "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+          "proposal_view": {
+            "content_role": "proposal",
+            "activity_evidence": "not_established_by_this_proposal",
+            "execution_authority": "none"
+          },
+          "state_summary": "합성 상태",
+          "conversation_id": "a689cfe8-449e-468d-97f3-0282a550e500",
+          "user_message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+          "checkpoint_draft": null
+        },
+        "after": {
+          "request_status": "completed",
+          "response": {
+            "reply": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+            "source": "rule_based",
+            "analysis": {
+              "input": "synthetic",
+              "source": "rule_based",
+              "user_view": {
+                "emotionOwner": null,
+                "emotion_axis": {
+                  "A": "Low",
+                  "C": "Low",
+                  "D": "Low",
+                  "F": "Low",
+                  "G": "Low",
+                  "J": "Low",
+                  "R": "Low",
+                  "T": "Low"
+                },
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "subjectScope": null,
+                "selfRelevance": null,
+                "state_summary": "합성 상태",
+                "analysisPerspective": null
+              },
+              "admin_view": {
+                "emotion_axis": {
+                  "A": 0.1,
+                  "C": 0.1,
+                  "D": 0.1,
+                  "F": 0.1,
+                  "G": 0.1,
+                  "J": 0.1,
+                  "R": 0.1,
+                  "T": 0.1
+                },
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                }
+              },
+              "emotionOwner": null,
+              "subjectScope": null,
+              "save_decision": null,
+              "selfRelevance": null,
+              "analysisPerspective": null
+            },
+            "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            },
+            "state_summary": "합성 상태",
+            "conversation_id": "a689cfe8-449e-468d-97f3-0282a550e500",
+            "user_message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+            "checkpoint_draft": null
+          },
+          "messages": [
+            {
+              "id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+              "role": "user",
+              "content": "작업 순서를 추천해줘."
+            },
+            {
+              "id": "518b3227-f8d7-454e-800a-762f4a0805f2",
+              "role": "assistant",
+              "content": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?"
+            }
+          ],
+          "recommendations": [
+            {
+              "id": "d8398163-f465-45c0-8914-702011bfc5a6",
+              "action": "7732e1f3-96ef-4d72-9204-3331f3bc0dce",
+              "metadata": {
+                "context": {},
+                "version": "recommendation-v1",
+                "delivery": "adopted_not_executed",
+                "chat_delivery": {
+                  "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+                  "version": "chat-recommendation-v1",
+                  "decision": {
+                    "source": "lv4",
+                    "status": "ADOPTED",
+                    "confidence": 0.7,
+                    "risk_codes": [],
+                    "confidence_basis": "arbitrator"
+                  },
+                  "arguments": {
+                    "rationale": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.",
+                    "confidence": 0.7,
+                    "primary_action": "개발해볼까요?",
+                    "alternative_action": null,
+                    "recommendation_kind": "direct",
+                    "reassess_after_minutes": null
+                  },
+                  "message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+                  "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+                  "reply_sha256": "25d4a45e7cbf45171d527e4015c62ac9bf58af0c6bd0b23dca92728212c36250",
+                  "reply_source": "lv4",
+                  "request_lease": {
+                    "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+                    "fence_epoch": 1,
+                    "lease_owner": "96ddda64-4f8a-4dd3-8ed4-30572b617767"
+                  },
+                  "source_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                  "conversation_id": "a689cfe8-449e-468d-97f3-0282a550e500",
+                  "response_sha256": "fdd0fc1b7012d063b720857d92e76a8037ae0a089a3653766ed42a284ee312f1",
+                  "confidence_basis": "recommendation_candidate_not_arbitrator",
+                  "candidate_context": {},
+                  "candidate_memories": []
+                },
+                "relevant_memories": [],
+                "assistant_message_id": "518b3227-f8d7-454e-800a-762f4a0805f2",
+                "chat_recovery_sha256": "df7893db9dd4b8edb5ae351bdea6549e3fbd20e80cbb8ec6397f9171e7d4632f",
+                "memory_use_authority_v1": {
+                  "daily": {
+                    "schema": "daily-derived-v1",
+                    "records": [],
+                    "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+                    "revision_count": 0
+                  },
+                  "grants": [],
+                  "schema": "memory-use-binding-v1",
+                  "sources": [
+                    {
+                      "purpose": 1,
+                      "message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+                      "view_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                      "content_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d"
+                    }
+                  ],
+                  "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+                  "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+                  "response_sha256": "fdd0fc1b7012d063b720857d92e76a8037ae0a089a3653766ed42a284ee312f1",
+                  "legacy_history_sha": null
+                }
+              }
+            }
+          ]
+        },
+        "replay_http": 200,
+        "model_calls": 1
+      },
+      "seconds": 0.8431814000000486
+    }
+  ],
+  "model": "SYNTHETIC/NOT_RUN actual model",
+  "sql": {
+    "total": 353,
+    "operations": {
+      "SELECT": 300,
+      "INSERT": 8,
+      "UPDATE": 11,
+      "SET": 34
+    }
+  },
+  "connection": "loopback15432 TCP via docker-exec nc; internal network has no native published listener",
+  "assistant_rollback_recovery": {
+    "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+    "first_http": 403,
+    "first_response": {
+      "detail": "채팅 저장 권한을 확인할 수 없습니다."
+    },
+    "failed_rows": {
+      "request_status": "failed",
+      "response": null,
+      "messages": [
+        {
+          "id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+          "role": "user",
+          "content": "작업 순서를 추천해줘."
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "d8398163-f465-45c0-8914-702011bfc5a6",
+          "action": "7732e1f3-96ef-4d72-9204-3331f3bc0dce",
+          "metadata": {
+            "context": {},
+            "version": "recommendation-v1",
+            "delivery": "pending_chat",
+            "chat_delivery": {
+              "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+              "version": "chat-recommendation-v1",
+              "decision": {
+                "source": "lv4",
+                "status": "ADOPTED",
+                "confidence": 0.7,
+                "risk_codes": [],
+                "confidence_basis": "arbitrator"
+              },
+              "arguments": {
+                "rationale": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.",
+                "confidence": 0.7,
+                "primary_action": "개발해볼까요?",
+                "alternative_action": null,
+                "recommendation_kind": "direct",
+                "reassess_after_minutes": null
+              },
+              "message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+              "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+              "reply_sha256": "25d4a45e7cbf45171d527e4015c62ac9bf58af0c6bd0b23dca92728212c36250",
+              "reply_source": "lv4",
+              "request_lease": {
+                "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+                "fence_epoch": 1,
+                "lease_owner": "96ddda64-4f8a-4dd3-8ed4-30572b617767"
+              },
+              "source_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+              "conversation_id": "a689cfe8-449e-468d-97f3-0282a550e500",
+              "response_sha256": "fdd0fc1b7012d063b720857d92e76a8037ae0a089a3653766ed42a284ee312f1",
+              "confidence_basis": "recommendation_candidate_not_arbitrator",
+              "candidate_context": {},
+              "candidate_memories": []
+            },
+            "relevant_memories": [],
+            "chat_recovery_sha256": "df7893db9dd4b8edb5ae351bdea6549e3fbd20e80cbb8ec6397f9171e7d4632f",
+            "memory_use_authority_v1": {
+              "daily": {
+                "schema": "daily-derived-v1",
+                "records": [],
+                "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+                "revision_count": 0
+              },
+              "grants": [],
+              "schema": "memory-use-binding-v1",
+              "sources": [
+                {
+                  "purpose": 1,
+                  "message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+                  "view_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                  "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "content_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d"
+                }
+              ],
+              "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+              "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+              "response_sha256": "fdd0fc1b7012d063b720857d92e76a8037ae0a089a3653766ed42a284ee312f1",
+              "legacy_history_sha": null
+            }
+          }
+        }
+      ]
+    },
+    "recovery_http": 200,
+    "recovery_json": {
+      "reply": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+      "source": "rule_based",
+      "analysis": {
+        "input": "synthetic",
+        "source": "rule_based",
+        "user_view": {
+          "emotionOwner": null,
+          "emotion_axis": {
+            "A": "Low",
+            "C": "Low",
+            "D": "Low",
+            "F": "Low",
+            "G": "Low",
+            "J": "Low",
+            "R": "Low",
+            "T": "Low"
+          },
+          "primary_axis": {
+            "like": "Mid",
+            "dislike": "Low"
+          },
+          "subjectScope": null,
+          "selfRelevance": null,
+          "state_summary": "합성 상태",
+          "analysisPerspective": null
+        },
+        "admin_view": {
+          "emotion_axis": {
+            "A": 0.1,
+            "C": 0.1,
+            "D": 0.1,
+            "F": 0.1,
+            "G": 0.1,
+            "J": 0.1,
+            "R": 0.1,
+            "T": 0.1
+          },
+          "primary_axis": {
+            "like": 0.4,
+            "dislike": 0.1
+          }
+        },
+        "emotionOwner": null,
+        "subjectScope": null,
+        "save_decision": null,
+        "selfRelevance": null,
+        "analysisPerspective": null
+      },
+      "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+      "proposal_view": {
+        "content_role": "proposal",
+        "activity_evidence": "not_established_by_this_proposal",
+        "execution_authority": "none"
+      },
+      "state_summary": "합성 상태",
+      "conversation_id": "a689cfe8-449e-468d-97f3-0282a550e500",
+      "user_message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+      "checkpoint_draft": null
+    },
+    "after": {
+      "request_status": "completed",
+      "response": {
+        "reply": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?",
+        "source": "rule_based",
+        "analysis": {
+          "input": "synthetic",
+          "source": "rule_based",
+          "user_view": {
+            "emotionOwner": null,
+            "emotion_axis": {
+              "A": "Low",
+              "C": "Low",
+              "D": "Low",
+              "F": "Low",
+              "G": "Low",
+              "J": "Low",
+              "R": "Low",
+              "T": "Low"
+            },
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "subjectScope": null,
+            "selfRelevance": null,
+            "state_summary": "합성 상태",
+            "analysisPerspective": null
+          },
+          "admin_view": {
+            "emotion_axis": {
+              "A": 0.1,
+              "C": 0.1,
+              "D": 0.1,
+              "F": 0.1,
+              "G": 0.1,
+              "J": 0.1,
+              "R": 0.1,
+              "T": 0.1
+            },
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            }
+          },
+          "emotionOwner": null,
+          "subjectScope": null,
+          "save_decision": null,
+          "selfRelevance": null,
+          "analysisPerspective": null
+        },
+        "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        },
+        "state_summary": "합성 상태",
+        "conversation_id": "a689cfe8-449e-468d-97f3-0282a550e500",
+        "user_message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+        "checkpoint_draft": null
+      },
+      "messages": [
+        {
+          "id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+          "role": "user",
+          "content": "작업 순서를 추천해줘."
+        },
+        {
+          "id": "518b3227-f8d7-454e-800a-762f4a0805f2",
+          "role": "assistant",
+          "content": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.\n- 선택 후보: 개발해볼까요?"
+        }
+      ],
+      "recommendations": [
+        {
+          "id": "d8398163-f465-45c0-8914-702011bfc5a6",
+          "action": "7732e1f3-96ef-4d72-9204-3331f3bc0dce",
+          "metadata": {
+            "context": {},
+            "version": "recommendation-v1",
+            "delivery": "adopted_not_executed",
+            "chat_delivery": {
+              "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+              "version": "chat-recommendation-v1",
+              "decision": {
+                "source": "lv4",
+                "status": "ADOPTED",
+                "confidence": 0.7,
+                "risk_codes": [],
+                "confidence_basis": "arbitrator"
+              },
+              "arguments": {
+                "rationale": "검토 결과에 맞는 기존 후보를 선택지로 유지했습니다. 최종 선택은 사용자에게 있습니다.",
+                "confidence": 0.7,
+                "primary_action": "개발해볼까요?",
+                "alternative_action": null,
+                "recommendation_kind": "direct",
+                "reassess_after_minutes": null
+              },
+              "message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+              "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+              "reply_sha256": "25d4a45e7cbf45171d527e4015c62ac9bf58af0c6bd0b23dca92728212c36250",
+              "reply_source": "lv4",
+              "request_lease": {
+                "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+                "fence_epoch": 1,
+                "lease_owner": "96ddda64-4f8a-4dd3-8ed4-30572b617767"
+              },
+              "source_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+              "conversation_id": "a689cfe8-449e-468d-97f3-0282a550e500",
+              "response_sha256": "fdd0fc1b7012d063b720857d92e76a8037ae0a089a3653766ed42a284ee312f1",
+              "confidence_basis": "recommendation_candidate_not_arbitrator",
+              "candidate_context": {},
+              "candidate_memories": []
+            },
+            "relevant_memories": [],
+            "assistant_message_id": "518b3227-f8d7-454e-800a-762f4a0805f2",
+            "chat_recovery_sha256": "df7893db9dd4b8edb5ae351bdea6549e3fbd20e80cbb8ec6397f9171e7d4632f",
+            "memory_use_authority_v1": {
+              "daily": {
+                "schema": "daily-derived-v1",
+                "records": [],
+                "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+                "revision_count": 0
+              },
+              "grants": [],
+              "schema": "memory-use-binding-v1",
+              "sources": [
+                {
+                  "purpose": 1,
+                  "message_id": "7f3fe33e-0d16-48b0-886a-792c4649c889",
+                  "view_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d",
+                  "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "content_sha256": "fc3e44cc73087b880ffcd401106eadf149695579bc792beb51d16a91a0aff35d"
+                }
+              ],
+              "user_id": "a717ab5c-2883-42a8-bbd7-ccb518eb25f2",
+              "request_id": "ef1c9235-8070-432d-8c8a-697c20dd5260",
+              "response_sha256": "fdd0fc1b7012d063b720857d92e76a8037ae0a089a3653766ed42a284ee312f1",
+              "legacy_history_sha": null
+            }
+          }
+        }
+      ]
+    },
+    "replay_http": 200,
+    "model_calls": 1
+  },
+  "recovery_material_diagnostic": {
+    "evidence_complete": true,
+    "grounding_complete": true,
+    "policy": {
+      "version": "explicit-chat-recovery-v1",
+      "eligible_until": "2026-12-01T12:41:55.429911+00:00",
+      "max_age_seconds": 300
+    },
+    "managed_epoch": 1,
+    "has_authority": true
+  },
+  "connections": [
+    39
+  ],
+  "controlled_model_calls": 1
+}

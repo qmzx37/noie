@@ -1,0 +1,23 @@
+{
+  "product": "76afdc5ab1d15e43cdea15cf8b08786b9d787385",
+  "files": [
+    {
+      "path": "backend/agent/chat_recommendation_binding.py",
+      "working_sha256": "0b9bbc28c908351bc960ee8b218332ae1d9d7d81faad4084716ef4fd7e31c19e",
+      "git_blob": "5bc3ff405a9e26e563d8475bf6ee11f116fd1b4a",
+      "tested_equals_committed": true
+    },
+    {
+      "path": "backend/chat_recovery_service.py",
+      "working_sha256": "c85af11eca398941011c0c0de4de853e8076aff8089361963abe72f926178406",
+      "git_blob": "b1b111b1947272225ccbbf493a8834a7fbe64817",
+      "tested_equals_committed": true
+    },
+    {
+      "path": "backend/evals/chat_seal_clock_tests.py",
+      "working_sha256": "a734d4bd7691010892b449ff453d2863e6f5ac65279bf207e955f7331f122ed6",
+      "git_blob": "768a7639e2eafc88dc0d7492b057a637d4d3d0d1",
+      "tested_equals_committed": true
+    }
+  ]
+}

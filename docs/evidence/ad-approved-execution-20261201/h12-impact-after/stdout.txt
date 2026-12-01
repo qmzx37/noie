@@ -1,0 +1,48 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "3c725eaf11981a7f6dd42bb1"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "3c725eaf11981a7f6dd42bb1", "elapsed_ms": 0.23}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "3c725eaf11981a7f6dd42bb1"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "3c725eaf11981a7f6dd42bb1", "elapsed_ms": 376.02}
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "e9700a16fc7ec9eb7654eb30"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "e9700a16fc7ec9eb7654eb30", "elapsed_ms": 0.19}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "e9700a16fc7ec9eb7654eb30"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "e9700a16fc7ec9eb7654eb30", "elapsed_ms": 326.16}
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "2a0e5b4d03cfcdeb220d1482"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "2a0e5b4d03cfcdeb220d1482", "elapsed_ms": 0.17}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "2a0e5b4d03cfcdeb220d1482"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "2a0e5b4d03cfcdeb220d1482", "elapsed_ms": 53.23}
+HB03_completed_lookup PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "ebfcfeb134f0bf753d6a617c"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "ebfcfeb134f0bf753d6a617c", "elapsed_ms": 0.15}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "ebfcfeb134f0bf753d6a617c"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "ebfcfeb134f0bf753d6a617c", "elapsed_ms": 289.38}
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "2b5d668ec6f82324f8f790aa"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "2b5d668ec6f82324f8f790aa", "elapsed_ms": 0.15}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "2b5d668ec6f82324f8f790aa"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "2b5d668ec6f82324f8f790aa", "elapsed_ms": 291.8}
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "cb0751b179975f11d41d85c4"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "cb0751b179975f11d41d85c4", "elapsed_ms": 0.17}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "cb0751b179975f11d41d85c4"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "cb0751b179975f11d41d85c4", "elapsed_ms": 51.19}
+HB04_stale_lookup PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "cc437cdb820030d37cfb6c53"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "cc437cdb820030d37cfb6c53", "elapsed_ms": 0.13}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "cc437cdb820030d37cfb6c53"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "cc437cdb820030d37cfb6c53", "elapsed_ms": 292.22}
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "ef493a25663c4ace4af9e209"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "ef493a25663c4ace4af9e209", "elapsed_ms": 0.16}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "ef493a25663c4ace4af9e209"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "ef493a25663c4ace4af9e209", "elapsed_ms": 252.85}
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "d624539760cdfc469d53cc99"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "d624539760cdfc469d53cc99", "elapsed_ms": 0.2}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "d624539760cdfc469d53cc99"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "d624539760cdfc469d53cc99", "elapsed_ms": 54.94}
+HB05_owner PASS

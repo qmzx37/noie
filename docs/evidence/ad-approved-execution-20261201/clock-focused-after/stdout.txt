@@ -1,0 +1,3 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}

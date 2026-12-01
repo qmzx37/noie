@@ -1,0 +1,579 @@
+test_01_create_pending_approval_and_replay (__main__.run.<locals>.Cases.test_01_create_pending_approval_and_replay) ... ok
+test_02_api_detail_list_update_cancel (__main__.run.<locals>.Cases.test_02_api_detail_list_update_cancel) ... ERROR
+test_03_range_timezone_and_invalid_period (__main__.run.<locals>.Cases.test_03_range_timezone_and_invalid_period) ... ERROR
+test_04_missing_foreign_owner_and_deleted_conversation (__main__.run.<locals>.Cases.test_04_missing_foreign_owner_and_deleted_conversation) ... Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+ERROR
+test_05_foreign_target_and_source_message_blocked (__main__.run.<locals>.Cases.test_05_foreign_target_and_source_message_blocked) ... Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+ok
+test_06_schema_time_target_and_unknown_fields (__main__.run.<locals>.Cases.test_06_schema_time_target_and_unknown_fields) ... ok
+test_07_payload_idempotency_and_legacy_optional_location (__main__.run.<locals>.Cases.test_07_payload_idempotency_and_legacy_optional_location) ... ok
+test_08_conflicts_boundaries_unknown_end_and_cancelled (__main__.run.<locals>.Cases.test_08_conflicts_boundaries_unknown_end_and_cancelled) ... ok
+test_09_repeated_cancel_and_creation_replay_do_not_restore (__main__.run.<locals>.Cases.test_09_repeated_cancel_and_creation_replay_do_not_restore) ... ok
+test_10_failed_commit_rolls_back_schedule_and_history (__main__.run.<locals>.Cases.test_10_failed_commit_rolls_back_schedule_and_history) ... ok
+test_11_lost_finalize_reuses_mutation_then_fences_old_attempt (__main__.run.<locals>.Cases.test_11_lost_finalize_reuses_mutation_then_fences_old_attempt) ... ok
+test_12_stale_revision_and_expired_attempt (__main__.run.<locals>.Cases.test_12_stale_revision_and_expired_attempt) ... ok
+test_13_unapproved_and_low_confidence (__main__.run.<locals>.Cases.test_13_unapproved_and_low_confidence) ... ok
+test_14_current_timezone_and_adjacent_schema_contracts (__main__.run.<locals>.Cases.test_14_current_timezone_and_adjacent_schema_contracts) ... ERROR
+test_15_mutation_source_not_misattributed_to_creation (__main__.run.<locals>.Cases.test_15_mutation_source_not_misattributed_to_creation) ... ok
+test_16_sqlite_independent_connections_update_cancel_race (__main__.run.<locals>.Cases.test_16_sqlite_independent_connections_update_cancel_race) ... ERROR
+test_17_background_schedule_plans_closed_and_fabricated_target_rejected (__main__.run.<locals>.Cases.test_17_background_schedule_plans_closed_and_fabricated_target_rejected) ... ok
+test_18_migration_from_legacy_rows_and_single_head (__main__.run.<locals>.Cases.test_18_migration_from_legacy_rows_and_single_head) ... FAIL
+test_19_neighbour_schemas_and_recorded_history_not_rewritten (__main__.run.<locals>.Cases.test_19_neighbour_schemas_and_recorded_history_not_rewritten) ... ok
+test_20_creation_rollback_and_legacy_validation (__main__.run.<locals>.Cases.test_20_creation_rollback_and_legacy_validation) ... ok
+test_21_failed_action_retry_preserves_cancelled_result (__main__.run.<locals>.Cases.test_21_failed_action_retry_preserves_cancelled_result) ... ok
+test_22_time_location_change_and_inactive_owner (__main__.run.<locals>.Cases.test_22_time_location_change_and_inactive_owner) ... ok
+test_23_orchestrator_schedule_output_matches_server_fields (__main__.run.<locals>.Cases.test_23_orchestrator_schedule_output_matches_server_fields) ... ok
+test_A1_success_and_preview_title (__main__.run.<locals>.Cases.test_A1_success_and_preview_title) ... ERROR
+test_A2_committed_failure_notice_status_and_idempotency (__main__.run.<locals>.Cases.test_A2_committed_failure_notice_status_and_idempotency) ... ERROR
+test_A3_unknown_read_failure_is_not_success (__main__.run.<locals>.Cases.test_A3_unknown_read_failure_is_not_success) ... ERROR
+test_A4_domain_save_failure_is_not_success (__main__.run.<locals>.Cases.test_A4_domain_save_failure_is_not_success) ... ERROR
+test_A5_status_is_read_only_and_origin_revocation_fails_closed (__main__.run.<locals>.Cases.test_A5_status_is_read_only_and_origin_revocation_fails_closed) ... ERROR
+test_A6_this_occurrence_retry (__main__.run.<locals>.Cases.test_A6_this_occurrence_retry) ... ERROR
+test_A7_following_retry (__main__.run.<locals>.Cases.test_A7_following_retry) ... ERROR
+test_A8_entire_series_retry (__main__.run.<locals>.Cases.test_A8_entire_series_retry) ... ERROR
+test_B01_reuse_owner (__main__.run.<locals>.Cases.test_B01_reuse_owner) ... ok
+test_B01_single_and_ownership (__main__.run.<locals>.Cases.test_B01_single_and_ownership) ... ok
+test_B02_reuse_conversation (__main__.run.<locals>.Cases.test_B02_reuse_conversation) ... ok
+test_B02_updated_and_cancelled_single (__main__.run.<locals>.Cases.test_B02_updated_and_cancelled_single) ... ok
+test_B03_reuse_message (__main__.run.<locals>.Cases.test_B03_reuse_message) ... ok
+test_B03_series_exception_identity (__main__.run.<locals>.Cases.test_B03_series_exception_identity) ... ok
+test_B04_following_and_entire_lineage (__main__.run.<locals>.Cases.test_B04_following_and_entire_lineage) ... ok
+test_B04_reuse_payload (__main__.run.<locals>.Cases.test_B04_reuse_payload) ... ok
+test_B05_reuse_null_zero (__main__.run.<locals>.Cases.test_B05_reuse_null_zero) ... ok
+test_B05_tampered_owner_action_revision_and_payload (__main__.run.<locals>.Cases.test_B05_tampered_owner_action_revision_and_payload) ... ok
+test_B06_reuse_confidence (__main__.run.<locals>.Cases.test_B06_reuse_confidence) ... ok
+test_B06_window_timezone_contract (__main__.run.<locals>.Cases.test_B06_window_timezone_contract) ... ok
+test_B07_reuse_tool_context (__main__.run.<locals>.Cases.test_B07_reuse_tool_context) ... ok
+test_B08_reuse_normal (__main__.run.<locals>.Cases.test_B08_reuse_normal) ... ok
+test_B09_reuse_stale (__main__.run.<locals>.Cases.test_B09_reuse_stale) ... ok
+test_B10_reuse_foreign_context (__main__.run.<locals>.Cases.test_B10_reuse_foreign_context) ... ok
+test_B11_complete_owner (__main__.run.<locals>.Cases.test_B11_complete_owner) ... ok
+test_B12_complete_payload (__main__.run.<locals>.Cases.test_B12_complete_payload) ... ok
+test_B13_complete_message (__main__.run.<locals>.Cases.test_B13_complete_message) ... ok
+test_B14_complete_result_id (__main__.run.<locals>.Cases.test_B14_complete_result_id) ... ok
+test_B15_complete_result_flag (__main__.run.<locals>.Cases.test_B15_complete_result_flag) ... ok
+test_B16_complete_source_role (__main__.run.<locals>.Cases.test_B16_complete_source_role) ... ok
+test_B17_complete_deleted_conv (__main__.run.<locals>.Cases.test_B17_complete_deleted_conv) ... ok
+test_B18_complete_missing_row (__main__.run.<locals>.Cases.test_B18_complete_missing_row) ... ok
+test_B19_complete_normal (__main__.run.<locals>.Cases.test_B19_complete_normal) ... ok
+test_B1_command_titles (__main__.run.<locals>.Cases.test_B1_command_titles) ... 
+  test_B1_command_titles (__main__.run.<locals>.Cases.test_B1_command_titles) (text='내일 오후 3시에 병원 예약해 줘') ... ERROR
+  test_B1_command_titles (__main__.run.<locals>.Cases.test_B1_command_titles) (text='매주 월요일 오전 9시에 수업 등록해 줘') ... ERROR
+  test_B1_command_titles (__main__.run.<locals>.Cases.test_B1_command_titles) (text='금요일 오후 6시에 운동 일정 만들어 줘') ... ERROR
+test_B1_command_titles (__main__.run.<locals>.Cases.test_B1_command_titles) ... ERROR
+test_B20_complete_foreign (__main__.run.<locals>.Cases.test_B20_complete_foreign) ... ok
+test_B21_complete_wrong_tool (__main__.run.<locals>.Cases.test_B21_complete_wrong_tool) ... ok
+test_B22_persist_payload (__main__.run.<locals>.Cases.test_B22_persist_payload) ... ok
+test_B23_persist_message (__main__.run.<locals>.Cases.test_B23_persist_message) ... ok
+test_B24_persist_conversation (__main__.run.<locals>.Cases.test_B24_persist_conversation) ... ok
+test_B25_persist_order (__main__.run.<locals>.Cases.test_B25_persist_order) ... ok
+test_B26_persist_normal (__main__.run.<locals>.Cases.test_B26_persist_normal) ... ok
+test_B27_nullable_source (__main__.run.<locals>.Cases.test_B27_nullable_source) ... ok
+test_B28_new_request_same_payload (__main__.run.<locals>.Cases.test_B28_new_request_same_payload) ... ok
+test_B29_rollback_retry (__main__.run.<locals>.Cases.test_B29_rollback_retry) ... ok
+test_B2_explicit_title_preserves_meaningful_time_and_command_words (__main__.run.<locals>.Cases.test_B2_explicit_title_preserves_meaningful_time_and_command_words) ... ERROR
+test_B30_finalize_loss_recovery (__main__.run.<locals>.Cases.test_B30_finalize_loss_recovery) ... ok
+test_B31_forged_failed_retry (__main__.run.<locals>.Cases.test_B31_forged_failed_retry) ... ok
+test_B32_source_ticket_changed (__main__.run.<locals>.Cases.test_B32_source_ticket_changed) ... ok
+test_B3_ambiguous_title_requires_confirmation (__main__.run.<locals>.Cases.test_B3_ambiguous_title_requires_confirmation) ... ERROR
+test_B4_series_stored_title_matches_preview (__main__.run.<locals>.Cases.test_B4_series_stored_title_matches_preview) ... ERROR
+test_B5_existing_rows_and_named_places_unchanged (__main__.run.<locals>.Cases.test_B5_existing_rows_and_named_places_unchanged) ... ERROR
+test_B6_preview_tampering_rejected (__main__.run.<locals>.Cases.test_B6_preview_tampering_rejected) ... ERROR
+test_BR01_self_report_is_suggestion_not_execution (__main__.run.<locals>.Cases.test_BR01_self_report_is_suggestion_not_execution) ... ok
+test_BR02_quoted_input_never_becomes_performed (__main__.run.<locals>.Cases.test_BR02_quoted_input_never_becomes_performed) ... ok
+test_BR03_unexecuted_action_must_not_claim_completion (__main__.run.<locals>.Cases.test_BR03_unexecuted_action_must_not_claim_completion) ... ok
+test_BR04_pending_never_published_as_completed (__main__.run.<locals>.Cases.test_BR04_pending_never_published_as_completed) ... ok
+test_BR05_failed_never_published_as_completed (__main__.run.<locals>.Cases.test_BR05_failed_never_published_as_completed) ... ok
+test_BR06_unknown_never_published_as_completed (__main__.run.<locals>.Cases.test_BR06_unknown_never_published_as_completed) ... ok
+test_BR07_domain_success_finalize_failure_is_not_global_success (__main__.run.<locals>.Cases.test_BR07_domain_success_finalize_failure_is_not_global_success) ... ok
+test_BR08_partial_pipeline_is_deferred_not_whole_success (__main__.run.<locals>.Cases.test_BR08_partial_pipeline_is_deferred_not_whole_success) ... ok
+test_BR09_duplicate_response_is_exact_and_does_not_execute_again (__main__.run.<locals>.Cases.test_BR09_duplicate_response_is_exact_and_does_not_execute_again) ... ok
+test_BR10_restricted_source_after_generation_is_not_published (__main__.run.<locals>.Cases.test_BR10_restricted_source_after_generation_is_not_published) ... ok
+test_BR11_restricted_completed_cache_is_not_reexposed (__main__.run.<locals>.Cases.test_BR11_restricted_completed_cache_is_not_reexposed) ... ok
+test_BR12_other_user_cannot_reuse_response (__main__.run.<locals>.Cases.test_BR12_other_user_cannot_reuse_response) ... ok
+test_BR13_changed_receipt_before_publication_is_rejected (__main__.run.<locals>.Cases.test_BR13_changed_receipt_before_publication_is_rejected) ... ok
+test_BR14_changed_source_before_publication_is_rejected (__main__.run.<locals>.Cases.test_BR14_changed_source_before_publication_is_rejected) ... ok
+test_BR15_projection_guard_preserves_noncompletion_options (__main__.run.<locals>.Cases.test_BR15_projection_guard_preserves_noncompletion_options) ... ok
+test_BR16_explicit_completion_forms_are_deferred (__main__.run.<locals>.Cases.test_BR16_explicit_completion_forms_are_deferred) ... ok
+test_BR17_clarification_cannot_claim_execution (__main__.run.<locals>.Cases.test_BR17_clarification_cannot_claim_execution) ... ok
+test_BR18_technical_fallback_cannot_carry_completion_claim (__main__.run.<locals>.Cases.test_BR18_technical_fallback_cannot_carry_completion_claim) ... ok
+test_BR19_read_and_final_delivery_sql_metrics (__main__.run.<locals>.Cases.test_BR19_read_and_final_delivery_sql_metrics) ... ok
+test_C01_normal_atomic_completion_and_duplicate (__main__.run.<locals>.Cases.test_C01_normal_atomic_completion_and_duplicate) ... ok
+test_C01_reuse_owner (__main__.run.<locals>.Cases.test_C01_reuse_owner) ... ok
+test_C02_assistant_failure_then_failed_only_recovery (__main__.run.<locals>.Cases.test_C02_assistant_failure_then_failed_only_recovery) ... ok
+test_C02_reuse_conversation (__main__.run.<locals>.Cases.test_C02_reuse_conversation) ... ok
+test_C03_receipt_write_failure_rolls_back_Assistant (__main__.run.<locals>.Cases.test_C03_receipt_write_failure_rolls_back_Assistant) ... ok
+test_C03_reuse_message (__main__.run.<locals>.Cases.test_C03_reuse_message) ... ok
+test_C04_reuse_payload (__main__.run.<locals>.Cases.test_C04_reuse_payload) ... ok
+test_C04_source_update_between_capture_and_completion (__main__.run.<locals>.Cases.test_C04_source_update_between_capture_and_completion) ... ok
+test_C05_reuse_null_zero (__main__.run.<locals>.Cases.test_C05_reuse_null_zero) ... ok
+test_C05_same_transaction_tamper_before_CAS_recheck_rolls_back (__main__.run.<locals>.Cases.test_C05_same_transaction_tamper_before_CAS_recheck_rolls_back) ... ok
+test_C06_bare_completion_missing_receipt_is_rejected (__main__.run.<locals>.Cases.test_C06_bare_completion_missing_receipt_is_rejected) ... ok
+test_C06_reuse_confidence (__main__.run.<locals>.Cases.test_C06_reuse_confidence) ... ok
+test_C07_actual_chat_H1_receipt_completion (__main__.run.<locals>.Cases.test_C07_actual_chat_H1_receipt_completion) ... ERROR
+test_C07_reuse_tool_context (__main__.run.<locals>.Cases.test_C07_reuse_tool_context) ... ok
+test_C08_cancel_after_seal_is_rejected (__main__.run.<locals>.Cases.test_C08_cancel_after_seal_is_rejected) ... ok
+test_C08_reuse_normal (__main__.run.<locals>.Cases.test_C08_reuse_normal) ... ok
+test_C09_reuse_stale (__main__.run.<locals>.Cases.test_C09_reuse_stale) ... ok
+test_C09_series_exception_and_empty_window_phantom (__main__.run.<locals>.Cases.test_C09_series_exception_and_empty_window_phantom) ... ok
+test_C10_real_permission_revocation_blocks_recovery (__main__.run.<locals>.Cases.test_C10_real_permission_revocation_blocks_recovery) ... ok
+test_C10_reuse_foreign_context (__main__.run.<locals>.Cases.test_C10_reuse_foreign_context) ... ok
+test_C11_complete_owner (__main__.run.<locals>.Cases.test_C11_complete_owner) ... ok
+test_C11_receipt_hash_and_owner_tamper_rejected (__main__.run.<locals>.Cases.test_C11_receipt_hash_and_owner_tamper_rejected) ... ERROR
+test_C12_CAS_failure_rolls_back_but_does_not_take_over_processing (__main__.run.<locals>.Cases.test_C12_CAS_failure_rolls_back_but_does_not_take_over_processing) ... ok
+test_C12_complete_payload (__main__.run.<locals>.Cases.test_C12_complete_payload) ... ok
+test_C13_SQL_receipt_failure_actual_flush_rollback (__main__.run.<locals>.Cases.test_C13_SQL_receipt_failure_actual_flush_rollback) ... ok
+test_C13_complete_message (__main__.run.<locals>.Cases.test_C13_complete_message) ... ok
+test_C14_complete_result_id (__main__.run.<locals>.Cases.test_C14_complete_result_id) ... ok
+test_C14_public_extra_fields_and_mixed_delivery_are_rejected (__main__.run.<locals>.Cases.test_C14_public_extra_fields_and_mixed_delivery_are_rejected) ... ok
+test_C15_cached_H1_receipt_tamper_is_rejected (__main__.run.<locals>.Cases.test_C15_cached_H1_receipt_tamper_is_rejected) ... ERROR
+test_C15_complete_result_flag (__main__.run.<locals>.Cases.test_C15_complete_result_flag) ... ok
+test_C16_complete_source_role (__main__.run.<locals>.Cases.test_C16_complete_source_role) ... ok
+test_C16_empty_query_after_seal_then_insert_is_stale (__main__.run.<locals>.Cases.test_C16_empty_query_after_seal_then_insert_is_stale) ... ok
+test_C17_complete_deleted_conv (__main__.run.<locals>.Cases.test_C17_complete_deleted_conv) ... ok
+test_C17_multiple_schedule_facts_same_window_supported (__main__.run.<locals>.Cases.test_C17_multiple_schedule_facts_same_window_supported) ... ok
+test_C18_complete_missing_row (__main__.run.<locals>.Cases.test_C18_complete_missing_row) ... ok
+test_C18_unbound_public_intent_not_allowed (__main__.run.<locals>.Cases.test_C18_unbound_public_intent_not_allowed) ... ok
+test_C19_complete_normal (__main__.run.<locals>.Cases.test_C19_complete_normal) ... ok
+test_C20_complete_foreign (__main__.run.<locals>.Cases.test_C20_complete_foreign) ... ok
+test_C21_complete_wrong_tool (__main__.run.<locals>.Cases.test_C21_complete_wrong_tool) ... ok
+test_C22_persist_payload (__main__.run.<locals>.Cases.test_C22_persist_payload) ... ok
+test_C23_persist_message (__main__.run.<locals>.Cases.test_C23_persist_message) ... ok
+test_C24_persist_conversation (__main__.run.<locals>.Cases.test_C24_persist_conversation) ... ok
+test_C25_persist_order (__main__.run.<locals>.Cases.test_C25_persist_order) ... ok
+test_C26_persist_normal (__main__.run.<locals>.Cases.test_C26_persist_normal) ... ok
+test_C27_nullable_source (__main__.run.<locals>.Cases.test_C27_nullable_source) ... ok
+test_C28_new_request_same_payload (__main__.run.<locals>.Cases.test_C28_new_request_same_payload) ... ok
+test_C29_rollback_retry (__main__.run.<locals>.Cases.test_C29_rollback_retry) ... ok
+test_C30_finalize_loss_recovery (__main__.run.<locals>.Cases.test_C30_finalize_loss_recovery) ... ok
+test_C31_forged_failed_retry (__main__.run.<locals>.Cases.test_C31_forged_failed_retry) ... ok
+test_C32_source_ticket_changed (__main__.run.<locals>.Cases.test_C32_source_ticket_changed) ... ok
+test_D01_reuse_owner (__main__.run.<locals>.Cases.test_D01_reuse_owner) ... ok
+test_D02_reuse_conversation (__main__.run.<locals>.Cases.test_D02_reuse_conversation) ... ok
+test_D03_reuse_message (__main__.run.<locals>.Cases.test_D03_reuse_message) ... ok
+test_D04_reuse_payload (__main__.run.<locals>.Cases.test_D04_reuse_payload) ... ok
+test_D05_reuse_context (__main__.run.<locals>.Cases.test_D05_reuse_context) ... ok
+test_D06_reuse_normal (__main__.run.<locals>.Cases.test_D06_reuse_normal) ... ok
+test_D07_cache_owner (__main__.run.<locals>.Cases.test_D07_cache_owner) ... ok
+test_D08_cache_result_id (__main__.run.<locals>.Cases.test_D08_cache_result_id) ... ok
+test_D09_cache_result_flag (__main__.run.<locals>.Cases.test_D09_cache_result_flag) ... ok
+test_D10_cache_normal (__main__.run.<locals>.Cases.test_D10_cache_normal) ... ok
+test_D11_plan_payload (__main__.run.<locals>.Cases.test_D11_plan_payload) ... ok
+test_D12_plan_message (__main__.run.<locals>.Cases.test_D12_plan_message) ... ok
+test_D13_plan_normal (__main__.run.<locals>.Cases.test_D13_plan_normal) ... ok
+test_D14_nullable (__main__.run.<locals>.Cases.test_D14_nullable) ... ok
+test_D15_rollback_retry (__main__.run.<locals>.Cases.test_D15_rollback_retry) ... ok
+test_D16_finalize_loss (__main__.run.<locals>.Cases.test_D16_finalize_loss) ... ok
+test_D17_failed_corrupt (__main__.run.<locals>.Cases.test_D17_failed_corrupt) ... ok
+test_E01_reuse_owner (__main__.run.<locals>.Cases.test_E01_reuse_owner) ... ok
+test_E02_reuse_conversation (__main__.run.<locals>.Cases.test_E02_reuse_conversation) ... ok
+test_E03_reuse_message (__main__.run.<locals>.Cases.test_E03_reuse_message) ... ok
+test_E04_reuse_payload (__main__.run.<locals>.Cases.test_E04_reuse_payload) ... ok
+test_E05_reuse_confidence (__main__.run.<locals>.Cases.test_E05_reuse_confidence) ... ok
+test_E06_reuse_tool_context (__main__.run.<locals>.Cases.test_E06_reuse_tool_context) ... ok
+test_E07_reuse_normal (__main__.run.<locals>.Cases.test_E07_reuse_normal) ... ok
+test_E08_reuse_stale (__main__.run.<locals>.Cases.test_E08_reuse_stale) ... ok
+test_E09_reuse_foreign_context (__main__.run.<locals>.Cases.test_E09_reuse_foreign_context) ... ok
+test_E10_complete_owner (__main__.run.<locals>.Cases.test_E10_complete_owner) ... ok
+test_E11_complete_payload (__main__.run.<locals>.Cases.test_E11_complete_payload) ... ok
+test_E12_complete_message (__main__.run.<locals>.Cases.test_E12_complete_message) ... ok
+test_E13_complete_result_id (__main__.run.<locals>.Cases.test_E13_complete_result_id) ... ok
+test_E14_complete_result_flag (__main__.run.<locals>.Cases.test_E14_complete_result_flag) ... ok
+test_E15_complete_source_role (__main__.run.<locals>.Cases.test_E15_complete_source_role) ... ok
+test_E16_complete_deleted_conv (__main__.run.<locals>.Cases.test_E16_complete_deleted_conv) ... ok
+test_E17_complete_missing_row (__main__.run.<locals>.Cases.test_E17_complete_missing_row) ... ok
+test_E18_complete_normal (__main__.run.<locals>.Cases.test_E18_complete_normal) ... ok
+test_E19_complete_foreign (__main__.run.<locals>.Cases.test_E19_complete_foreign) ... ok
+test_E20_complete_wrong_tool (__main__.run.<locals>.Cases.test_E20_complete_wrong_tool) ... ok
+test_E21_persist_payload (__main__.run.<locals>.Cases.test_E21_persist_payload) ... ok
+test_E22_persist_message (__main__.run.<locals>.Cases.test_E22_persist_message) ... ok
+test_E23_persist_conversation (__main__.run.<locals>.Cases.test_E23_persist_conversation) ... ok
+test_E24_persist_order (__main__.run.<locals>.Cases.test_E24_persist_order) ... ok
+test_E25_persist_normal (__main__.run.<locals>.Cases.test_E25_persist_normal) ... ok
+test_E26_nullable_source (__main__.run.<locals>.Cases.test_E26_nullable_source) ... ok
+test_E27_new_request_same_payload (__main__.run.<locals>.Cases.test_E27_new_request_same_payload) ... ok
+test_E28_rollback_retry (__main__.run.<locals>.Cases.test_E28_rollback_retry) ... ok
+test_E29_finalize_loss_recovery (__main__.run.<locals>.Cases.test_E29_finalize_loss_recovery) ... ok
+test_E30_forged_failed_retry (__main__.run.<locals>.Cases.test_E30_forged_failed_retry) ... ok
+test_E31_source_ticket_changed (__main__.run.<locals>.Cases.test_E31_source_ticket_changed) ... ok
+test_E32_reuse_dominant (__main__.run.<locals>.Cases.test_E32_reuse_dominant) ... ok
+test_E33_complete_dominant (__main__.run.<locals>.Cases.test_E33_complete_dominant) ... ok
+test_G01_existing_create_Preview_and_completion (__main__.run.<locals>.Cases.test_G01_existing_create_Preview_and_completion) ... ERROR
+test_G01_reuse_owner (__main__.run.<locals>.Cases.test_G01_reuse_owner) ... ok
+test_G02_existing_series_scope_and_read (__main__.run.<locals>.Cases.test_G02_existing_series_scope_and_read) ... ERROR
+test_G02_reuse_conversation (__main__.run.<locals>.Cases.test_G02_reuse_conversation) ... ok
+test_G03_old_v1_H1_and_semantic_flags_unchanged (__main__.run.<locals>.Cases.test_G03_old_v1_H1_and_semantic_flags_unchanged) ... ok
+test_G03_reuse_message (__main__.run.<locals>.Cases.test_G03_reuse_message) ... ok
+test_G04_reuse_payload (__main__.run.<locals>.Cases.test_G04_reuse_payload) ... ok
+test_G05_reuse_context (__main__.run.<locals>.Cases.test_G05_reuse_context) ... ok
+test_G06_reuse_normal (__main__.run.<locals>.Cases.test_G06_reuse_normal) ... ok
+test_G07_cache_owner (__main__.run.<locals>.Cases.test_G07_cache_owner) ... ok
+test_G08_cache_result_id (__main__.run.<locals>.Cases.test_G08_cache_result_id) ... ok
+test_G09_cache_result_flag (__main__.run.<locals>.Cases.test_G09_cache_result_flag) ... ok
+test_G10_cache_normal (__main__.run.<locals>.Cases.test_G10_cache_normal) ... ok
+test_G11_plan_payload (__main__.run.<locals>.Cases.test_G11_plan_payload) ... ok
+test_G12_plan_message (__main__.run.<locals>.Cases.test_G12_plan_message) ... ok
+test_G13_plan_normal (__main__.run.<locals>.Cases.test_G13_plan_normal) ... ok
+test_G14_nullable (__main__.run.<locals>.Cases.test_G14_nullable) ... ok
+test_G15_rollback_retry (__main__.run.<locals>.Cases.test_G15_rollback_retry) ... ok
+test_G16_finalize_loss (__main__.run.<locals>.Cases.test_G16_finalize_loss) ... ok
+test_G17_failed_corrupt (__main__.run.<locals>.Cases.test_G17_failed_corrupt) ... ok
+test_H01_schedule_seal_registered_version (__main__.run.<locals>.Cases.test_H01_schedule_seal_registered_version) ... ok
+test_H02_old_reader_rejects_schedule_version (__main__.run.<locals>.Cases.test_H02_old_reader_rejects_schedule_version) ... ok
+test_H03_owner_revision_and_mixed_sources_rejected (__main__.run.<locals>.Cases.test_H03_owner_revision_and_mixed_sources_rejected) ... ok
+test_H04_unsupported_future_and_answer_tamper (__main__.run.<locals>.Cases.test_H04_unsupported_future_and_answer_tamper) ... ok
+test_H05_frozen_legacy_reader_rejects_new_and_downgraded_seal (__main__.run.<locals>.Cases.test_H05_frozen_legacy_reader_rejects_new_and_downgraded_seal) ... ERROR
+test_H06_native_gate_default_off_without_DB_execution (__main__.run.<locals>.Cases.test_H06_native_gate_default_off_without_DB_execution) ... ok
+test_H07_private_pending_material_not_in_history_DTO (__main__.run.<locals>.Cases.test_H07_private_pending_material_not_in_history_DTO) ... ok
+test_H08_current_reader_rejects_version_downgrade (__main__.run.<locals>.Cases.test_H08_current_reader_rejects_version_downgrade) ... ok
+test_I01_owned_read_only_example (__main__.run.<locals>.Cases.test_I01_owned_read_only_example) ... ok
+test_I01_state_relationship_schedule_read_integration (__main__.run.<locals>.Cases.test_I01_state_relationship_schedule_read_integration) ... ok
+test_I02_relationship_commit_failure_preserves_state_schedule (__main__.run.<locals>.Cases.test_I02_relationship_commit_failure_preserves_state_schedule) ... ok
+test_I02_six_statuses_not_promoted (__main__.run.<locals>.Cases.test_I02_six_statuses_not_promoted) ... 
+  test_I02_six_statuses_not_promoted (__main__.run.<locals>.Cases.test_I02_six_statuses_not_promoted) (status='intended') ... FAIL
+  test_I02_six_statuses_not_promoted (__main__.run.<locals>.Cases.test_I02_six_statuses_not_promoted) (status='desired') ... FAIL
+  test_I02_six_statuses_not_promoted (__main__.run.<locals>.Cases.test_I02_six_statuses_not_promoted) (status='not_performed') ... FAIL
+test_I03_anonymous_before_queries (__main__.run.<locals>.Cases.test_I03_anonymous_before_queries) ... ok
+test_I03_source_mutation_rejects_read_ticket_without_writes (__main__.run.<locals>.Cases.test_I03_source_mutation_rejects_read_ticket_without_writes) ... ok
+test_I04_foreign_missing_and_invalid (__main__.run.<locals>.Cases.test_I04_foreign_missing_and_invalid) ... ok
+test_I04_foreign_principal_rejected (__main__.run.<locals>.Cases.test_I04_foreign_principal_rejected) ... ok
+test_I05_cognitive_body_relationship_schedule_read_only (__main__.run.<locals>.Cases.test_I05_cognitive_body_relationship_schedule_read_only) ... ok
+test_I05_inactive_user_and_conversation (__main__.run.<locals>.Cases.test_I05_inactive_user_and_conversation) ... ok
+test_I06_corrupt_source_and_payload (__main__.run.<locals>.Cases.test_I06_corrupt_source_and_payload) ... ok
+test_I07_nullable_or_unfinished_unverifiable (__main__.run.<locals>.Cases.test_I07_nullable_or_unfinished_unverifiable) ... ok
+test_I08_same_owner_cross_conversation (__main__.run.<locals>.Cases.test_I08_same_owner_cross_conversation) ... ok
+test_I09_unsupported_is_not_empty_progress (__main__.run.<locals>.Cases.test_I09_unsupported_is_not_empty_progress) ... ok
+test_I10_privacy_abstains (__main__.run.<locals>.Cases.test_I10_privacy_abstains) ... FAIL
+test_I11_existing_policy_revocation (__main__.run.<locals>.Cases.test_I11_existing_policy_revocation) ... ok
+test_I12_database_error_is_safe_503 (__main__.run.<locals>.Cases.test_I12_database_error_is_safe_503) ... ok
+test_I13_capability_and_registry_guards (__main__.run.<locals>.Cases.test_I13_capability_and_registry_guards) ... FAIL
+test_I14_original_get_owner_contracts (__main__.run.<locals>.Cases.test_I14_original_get_owner_contracts) ... ok
+test_I15_cumulative_seven_domains_read_only (__main__.run.<locals>.Cases.test_I15_cumulative_seven_domains_read_only) ... ok
+test_I16_c_failures_preserve_seven_domain_controls (__main__.run.<locals>.Cases.test_I16_c_failures_preserve_seven_domain_controls) ... ok
+test_L01_changed_tool_cannot_skip_registration_binding (__main__.run.<locals>.Cases.test_L01_changed_tool_cannot_skip_registration_binding) ... ok
+test_L02_ready_reregistration_is_read_only (__main__.run.<locals>.Cases.test_L02_ready_reregistration_is_read_only) ... ok
+test_L03_ready_changed_payload_is_rejected (__main__.run.<locals>.Cases.test_L03_ready_changed_payload_is_rejected) ... ok
+test_L04_failed_reregistration_does_not_automatically_retry (__main__.run.<locals>.Cases.test_L04_failed_reregistration_does_not_automatically_retry) ... ok
+test_L05_failed_retry_cannot_reuse_corrupt_events (__main__.run.<locals>.Cases.test_L05_failed_retry_cannot_reuse_corrupt_events) ... ok
+test_L06_active_processing_is_not_recovered (__main__.run.<locals>.Cases.test_L06_active_processing_is_not_recovered) ... ok
+test_M01_five_domains_cumulative_read_only (__main__.run.<locals>.Cases.test_M01_five_domains_cumulative_read_only) ... ok
+test_M02_relationship_failure_retry_preserves_five_domains (__main__.run.<locals>.Cases.test_M02_relationship_failure_retry_preserves_five_domains) ... ok
+test_M03_body_failure_retry_preserves_five_domains (__main__.run.<locals>.Cases.test_M03_body_failure_retry_preserves_five_domains) ... ok
+test_M04_cognitive_failure_retry_preserves_five_domains (__main__.run.<locals>.Cases.test_M04_cognitive_failure_retry_preserves_five_domains) ... ok
+test_M05_emotion_failure_retry_preserves_five_domains (__main__.run.<locals>.Cases.test_M05_emotion_failure_retry_preserves_five_domains) ... ok
+test_M06_foreign_principal_five_domains_rejected (__main__.run.<locals>.Cases.test_M06_foreign_principal_five_domains_rejected) ... ok
+test_M07_changed_emotion_invalidates_five_domain_read (__main__.run.<locals>.Cases.test_M07_changed_emotion_invalidates_five_domain_read) ... ok
+test_N01_all_zero_and_low_interpretation_confidence_preserved (__main__.run.<locals>.Cases.test_N01_all_zero_and_low_interpretation_confidence_preserved) ... ok
+test_N02_tie_uses_original_dominant_order (__main__.run.<locals>.Cases.test_N02_tie_uses_original_dominant_order) ... ok
+test_N03_original_emotion_plan_contract (__main__.run.<locals>.Cases.test_N03_original_emotion_plan_contract) ... ok
+test_P01_State_canonical_read_and_DB_unchanged (__main__.run.<locals>.Cases.test_P01_State_canonical_read_and_DB_unchanged) ... ok
+test_P01_cache_owner (__main__.run.<locals>.Cases.test_P01_cache_owner) ... ok
+test_P01_goal_classification_binding (__main__.run.<locals>.Cases.test_P01_goal_classification_binding) ... ok
+test_P02_Relationship_history_not_current_fact_or_schedule_link (__main__.run.<locals>.Cases.test_P02_Relationship_history_not_current_fact_or_schedule_link) ... ok
+test_P02_cache_conversation (__main__.run.<locals>.Cases.test_P02_cache_conversation) ... ok
+test_P02_daily_classification_binding (__main__.run.<locals>.Cases.test_P02_daily_classification_binding) ... ok
+test_P03_cache_message (__main__.run.<locals>.Cases.test_P03_cache_message) ... ok
+test_P03_goal_completed_corrupt_reregister (__main__.run.<locals>.Cases.test_P03_goal_completed_corrupt_reregister) ... ok
+test_P03_three_domains_inspected_but_not_supplied (__main__.run.<locals>.Cases.test_P03_three_domains_inspected_but_not_supplied) ... ok
+test_P04_cache_payload (__main__.run.<locals>.Cases.test_P04_cache_payload) ... ok
+test_P04_daily_completed_corrupt_reregister (__main__.run.<locals>.Cases.test_P04_daily_completed_corrupt_reregister) ... ok
+test_P04_wrong_Owner_before_query (__main__.run.<locals>.Cases.test_P04_wrong_Owner_before_query) ... ok
+test_P05_cache_partial (__main__.run.<locals>.Cases.test_P05_cache_partial) ... ok
+test_P05_existing_public_error_responses (__main__.run.<locals>.Cases.test_P05_existing_public_error_responses) ... ok
+test_P05_forged_hash_and_Revision (__main__.run.<locals>.Cases.test_P05_forged_hash_and_Revision) ... ok
+test_P06_cache_index_gap (__main__.run.<locals>.Cases.test_P06_cache_index_gap) ... ok
+test_P06_old_State_ref_rejected (__main__.run.<locals>.Cases.test_P06_old_State_ref_rejected) ... ok
+test_P07_cache_result_order (__main__.run.<locals>.Cases.test_P07_cache_result_order) ... ok
+test_P07_changed_Relationship_rejected_on_recheck (__main__.run.<locals>.Cases.test_P07_changed_Relationship_rejected_on_recheck) ... ok
+test_P08_cache_result_duplicates (__main__.run.<locals>.Cases.test_P08_cache_result_duplicates) ... ok
+test_P08_cancelled_Schedule_invalidates_old_request (__main__.run.<locals>.Cases.test_P08_cancelled_Schedule_invalidates_old_request) ... ok
+test_P09_cache_result_foreign_id (__main__.run.<locals>.Cases.test_P09_cache_result_foreign_id) ... ok
+test_P09_read_failure_is_not_empty (__main__.run.<locals>.Cases.test_P09_read_failure_is_not_empty) ... ok
+test_P10_Result_is_not_Model_capability (__main__.run.<locals>.Cases.test_P10_Result_is_not_Model_capability) ... ok
+test_P10_cache_result_flag (__main__.run.<locals>.Cases.test_P10_cache_result_flag) ... ok
+test_P11_cache_result_outcome (__main__.run.<locals>.Cases.test_P11_cache_result_outcome) ... ok
+test_P11_query_only_enforced (__main__.run.<locals>.Cases.test_P11_query_only_enforced) ... ok
+test_P12_ASGI_unsupported_profile_has_no_provider_reads (__main__.run.<locals>.Cases.test_P12_ASGI_unsupported_profile_has_no_provider_reads) ... ERROR
+test_P12_cache_source_role (__main__.run.<locals>.Cases.test_P12_cache_source_role) ... ok
+test_P13_cache_source_text (__main__.run.<locals>.Cases.test_P13_cache_source_text) ... ok
+test_P13_expired_inspection_ticket (__main__.run.<locals>.Cases.test_P13_expired_inspection_ticket) ... ok
+test_P14_cache_deleted_conversation (__main__.run.<locals>.Cases.test_P14_cache_deleted_conversation) ... ok
+test_P14_forged_Schedule_revision (__main__.run.<locals>.Cases.test_P14_forged_Schedule_revision) ... ok
+test_P15_cache_wrong_tool (__main__.run.<locals>.Cases.test_P15_cache_wrong_tool) ... ok
+test_P15_other_person_cannot_replace_question_target (__main__.run.<locals>.Cases.test_P15_other_person_cannot_replace_question_target) ... ok
+test_P16_cache_missing_result (__main__.run.<locals>.Cases.test_P16_cache_missing_result) ... ok
+test_P16_model_used_claim_is_not_accepted (__main__.run.<locals>.Cases.test_P16_model_used_claim_is_not_accepted) ... ok
+test_P17_occurrence_cancellation_invalidates_inspection (__main__.run.<locals>.Cases.test_P17_occurrence_cancellation_invalidates_inspection) ... ok
+test_P17_plan_payload (__main__.run.<locals>.Cases.test_P17_plan_payload) ... ok
+test_P18_State_permission_revocation (__main__.run.<locals>.Cases.test_P18_State_permission_revocation) ... ok
+test_P18_plan_message (__main__.run.<locals>.Cases.test_P18_plan_message) ... ok
+test_P19_missing_source_not_a_personalization_guess (__main__.run.<locals>.Cases.test_P19_missing_source_not_a_personalization_guess) ... ok
+test_P19_plan_conversation (__main__.run.<locals>.Cases.test_P19_plan_conversation) ... ok
+test_P20_forged_model_capability_still_rejected (__main__.run.<locals>.Cases.test_P20_forged_model_capability_still_rejected) ... ok
+test_P20_plan_order (__main__.run.<locals>.Cases.test_P20_plan_order) ... ok
+test_P21_inspection_cannot_pollute_model_usage_scope (__main__.run.<locals>.Cases.test_P21_inspection_cannot_pollute_model_usage_scope) ... ok
+test_P21_plan_completed_corrupt (__main__.run.<locals>.Cases.test_P21_plan_completed_corrupt) ... ok
+test_P22_changed_question_invalidates_previous_inspection (__main__.run.<locals>.Cases.test_P22_changed_question_invalidates_previous_inspection) ... ok
+test_P22_plan_records_reordered (__main__.run.<locals>.Cases.test_P22_plan_records_reordered) ... ok
+test_P23_all_three_State_readers_remain_independent (__main__.run.<locals>.Cases.test_P23_all_three_State_readers_remain_independent) ... ok
+test_P23_plan_normal (__main__.run.<locals>.Cases.test_P23_plan_normal) ... ok
+test_P24_normal_cache (__main__.run.<locals>.Cases.test_P24_normal_cache) ... ok
+test_P24_other_Conversation_relationship_not_combined (__main__.run.<locals>.Cases.test_P24_other_Conversation_relationship_not_combined) ... ok
+test_P25_duplicate_schedule_refs_not_counted_twice (__main__.run.<locals>.Cases.test_P25_duplicate_schedule_refs_not_counted_twice) ... ok
+test_P25_foreign_execution (__main__.run.<locals>.Cases.test_P25_foreign_execution) ... ok
+test_P26_inspection_size_budget_before_read (__main__.run.<locals>.Cases.test_P26_inspection_size_budget_before_read) ... ok
+test_P26_tool_context (__main__.run.<locals>.Cases.test_P26_tool_context) ... ok
+test_P27_finalize_loss (__main__.run.<locals>.Cases.test_P27_finalize_loss) ... ok
+test_P28_new_request (__main__.run.<locals>.Cases.test_P28_new_request) ... ok
+test_R01_foreign_owner_cache_rejected (__main__.run.<locals>.Cases.test_R01_foreign_owner_cache_rejected) ... ok
+test_R01_list_and_source_chain (__main__.run.<locals>.Cases.test_R01_list_and_source_chain) ... ok
+test_R02_class_occurrence_exists (__main__.run.<locals>.Cases.test_R02_class_occurrence_exists) ... ok
+test_R02_wrong_conversation_cache_rejected (__main__.run.<locals>.Cases.test_R02_wrong_conversation_cache_rejected) ... ok
+test_R03_availability_is_bounded_and_unknown_duration (__main__.run.<locals>.Cases.test_R03_availability_is_bounded_and_unknown_duration) ... ok
+test_R03_wrong_message_cache_rejected (__main__.run.<locals>.Cases.test_R03_wrong_message_cache_rejected) ... ok
+test_R04_cancelled_lookup_requires_window (__main__.run.<locals>.Cases.test_R04_cancelled_lookup_requires_window) ... ok
+test_R04_changed_statement_cache_rejected (__main__.run.<locals>.Cases.test_R04_changed_statement_cache_rejected) ... ok
+test_R05_changed_person_cache_rejected (__main__.run.<locals>.Cases.test_R05_changed_person_cache_rejected) ... ok
+test_R05_read_failure_not_empty_and_stale_is_not_supplied (__main__.run.<locals>.Cases.test_R05_read_failure_not_empty_and_stale_is_not_supplied) ... ok
+test_R06_H1_domain_rejected_without_bypass (__main__.run.<locals>.Cases.test_R06_H1_domain_rejected_without_bypass) ... FAIL
+test_R06_changed_confidence_cache_rejected (__main__.run.<locals>.Cases.test_R06_changed_confidence_cache_rejected) ... ok
+test_R07_chat_and_cached_revision_revalidation (__main__.run.<locals>.Cases.test_R07_chat_and_cached_revision_revalidation) ... ERROR
+test_R07_partial_batch_cache_rejected (__main__.run.<locals>.Cases.test_R07_partial_batch_cache_rejected) ... ok
+test_R08_changed_kind_cache_rejected (__main__.run.<locals>.Cases.test_R08_changed_kind_cache_rejected) ... ok
+test_R08_evidence_API_owner_and_extra_fields (__main__.run.<locals>.Cases.test_R08_evidence_API_owner_and_extra_fields) ... ERROR
+test_R09_no_approval_no_mutation (__main__.run.<locals>.Cases.test_R09_no_approval_no_mutation) ... ok
+test_R09_valid_batch_replay_read_only (__main__.run.<locals>.Cases.test_R09_valid_batch_replay_read_only) ... ok
+test_R10_stale_attempt_cannot_reuse (__main__.run.<locals>.Cases.test_R10_stale_attempt_cannot_reuse) ... ok
+test_R11_foreign_context_cannot_reuse (__main__.run.<locals>.Cases.test_R11_foreign_context_cannot_reuse) ... ok
+test_R12_explicit_failed_action_retry_then_duplicate (__main__.run.<locals>.Cases.test_R12_explicit_failed_action_retry_then_duplicate) ... ok
+test_Route01_changed_plan_is_409 (__main__.run.<locals>.Cases.test_Route01_changed_plan_is_409) ... ok
+test_Route02_corrupt_completed_is_409 (__main__.run.<locals>.Cases.test_Route02_corrupt_completed_is_409) ... ok
+test_Route03_mismatched_principal_is_403 (__main__.run.<locals>.Cases.test_Route03_mismatched_principal_is_403) ... Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+ok
+test_Route04_foreign_action_is_404 (__main__.run.<locals>.Cases.test_Route04_foreign_action_is_404) ... ok
+test_Route05_normal_completed_response_schema (__main__.run.<locals>.Cases.test_Route05_normal_completed_response_schema) ... ok
+test_Route06_history_owner_filter_preserved (__main__.run.<locals>.Cases.test_Route06_history_owner_filter_preserved) ... ok
+test_S01_snapshot_fresh_readonly (__main__.run.<locals>.Cases.test_S01_snapshot_fresh_readonly) ... ok
+test_S01_tomorrow_exact_local_date_and_preview (__main__.run.<locals>.Cases.test_S01_tomorrow_exact_local_date_and_preview) ... ERROR
+test_S02_missing_meridiem_state_carries_resolved_date (__main__.run.<locals>.Cases.test_S02_missing_meridiem_state_carries_resolved_date) ... ERROR
+test_S02_update_cancel_and_membership_invalidate (__main__.run.<locals>.Cases.test_S02_update_cancel_and_membership_invalidate) ... Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+ok
+test_S03_recurring_start_missing_time (__main__.run.<locals>.Cases.test_S03_recurring_start_missing_time) ... ERROR
+test_S03_series_single_exception_stale_and_mix (__main__.run.<locals>.Cases.test_S03_series_single_exception_stale_and_mix) ... Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+ok
+test_S04_forged_owner_revision_id_window (__main__.run.<locals>.Cases.test_S04_forged_owner_revision_id_window) ... ok
+test_S04_multiple_occurrences_and_same_name_targets (__main__.run.<locals>.Cases.test_S04_multiple_occurrences_and_same_name_targets) ... ERROR
+test_S05_only_original_monday_occurrence_cancelled (__main__.run.<locals>.Cases.test_S05_only_original_monday_occurrence_cancelled) ... Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+ERROR
+test_S05_query_error_never_empty (__main__.run.<locals>.Cases.test_S05_query_error_never_empty) ... Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+ok
+test_S06_expiry_source_and_account (__main__.run.<locals>.Cases.test_S06_expiry_source_and_account) ... ok
+test_S06_following_cutoff_and_clock_are_not_guessed (__main__.run.<locals>.Cases.test_S06_following_cutoff_and_clock_are_not_guessed) ... ERROR
+test_S07_entire_series_scope_preview_not_infinite_count (__main__.run.<locals>.Cases.test_S07_entire_series_scope_preview_not_infinite_count) ... Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+ERROR
+test_S07_timezone_midnight_and_empty_scope (__main__.run.<locals>.Cases.test_S07_timezone_midnight_and_empty_scope) ... ok
+test_S08_interpret_and_preview_do_not_write_any_table (__main__.run.<locals>.Cases.test_S08_interpret_and_preview_do_not_write_any_table) ... ERROR
+test_S08_restriction_blocks_snapshot (__main__.run.<locals>.Cases.test_S08_restriction_blocks_snapshot) ... Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+ok
+test_S09_prepare_approval_digest_and_exact_execution (__main__.run.<locals>.Cases.test_S09_prepare_approval_digest_and_exact_execution) ... ERROR
+test_S09_real_policy_revocation (__main__.run.<locals>.Cases.test_S09_real_policy_revocation) ... Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+ok
+test_S10_DST_and_forged_rehashed_subset (__main__.run.<locals>.Cases.test_S10_DST_and_forged_rehashed_subset) ... ok
+test_S10_target_revision_stale_before_confirm_and_after_approval (__main__.run.<locals>.Cases.test_S10_target_revision_stale_before_confirm_and_after_approval) ... ERROR
+test_S11_deleted_owner_and_rehashed_owner_forgery (__main__.run.<locals>.Cases.test_S11_deleted_owner_and_rehashed_owner_forgery) ... ok
+test_S11_foreign_target_has_no_disclosure_or_write (__main__.run.<locals>.Cases.test_S11_foreign_target_has_no_disclosure_or_write) ... ERROR
+test_S12_duplicate_execution_and_token_reuse (__main__.run.<locals>.Cases.test_S12_duplicate_execution_and_token_reuse) ... ERROR
+test_S12_following_scope_preserves_past_but_requires_new_snapshot (__main__.run.<locals>.Cases.test_S12_following_scope_preserves_past_but_requires_new_snapshot) ... ok
+test_S13_bounded_series_conflicts_and_postapproval_change (__main__.run.<locals>.Cases.test_S13_bounded_series_conflicts_and_postapproval_change) ... ERROR
+test_S14_calendar_range_repeat_timezone_and_dst (__main__.run.<locals>.Cases.test_S14_calendar_range_repeat_timezone_and_dst) ... ERROR
+test_S15_bound_payload_source_rollback_and_finalize_retry (__main__.run.<locals>.Cases.test_S15_bound_payload_source_rollback_and_finalize_retry) ... ERROR
+test_T01_create_is_preview_only_and_no_fabricated_state (__main__.run.<locals>.Cases.test_T01_create_is_preview_only_and_no_fabricated_state) ... ERROR
+test_T02_mention_and_unrelated_read_no_automatic_plan (__main__.run.<locals>.Cases.test_T02_mention_and_unrelated_read_no_automatic_plan) ... ERROR
+test_T03_read_current_single_and_occurrence_not_ai_evidence (__main__.run.<locals>.Cases.test_T03_read_current_single_and_occurrence_not_ai_evidence) ... ERROR
+test_T04_ambiguous_clock_continuation_keeps_origin (__main__.run.<locals>.Cases.test_T04_ambiguous_clock_continuation_keeps_origin) ... ERROR
+test_T05_this_occurrence_approved_exactly (__main__.run.<locals>.Cases.test_T05_this_occurrence_approved_exactly) ... ERROR
+test_T06_following_monday_scope_and_recurrence_create (__main__.run.<locals>.Cases.test_T06_following_monday_scope_and_recurrence_create) ... ERROR
+test_T07_entire_series_scope (__main__.run.<locals>.Cases.test_T07_entire_series_scope) ... ERROR
+test_T08_submit_binds_and_generic_yes_never_executes (__main__.run.<locals>.Cases.test_T08_submit_binds_and_generic_yes_never_executes) ... ERROR
+test_T09_preview_hash_scope_and_revision_tamper_rejected (__main__.run.<locals>.Cases.test_T09_preview_hash_scope_and_revision_tamper_rejected) ... ERROR
+test_T10_origin_cross_account_and_payload_cache_reuse_rejected (__main__.run.<locals>.Cases.test_T10_origin_cross_account_and_payload_cache_reuse_rejected) ... ERROR
+test_T11_duplicate_approval_and_chat_cache_no_duplicate_rows (__main__.run.<locals>.Cases.test_T11_duplicate_approval_and_chat_cache_no_duplicate_rows) ... ERROR
+test_T12_new_conflict_after_approval_stops_domain_write (__main__.run.<locals>.Cases.test_T12_new_conflict_after_approval_stops_domain_write) ... ERROR
+test_T13_old_evidence_filter_permission_and_no_fake_h1 (__main__.run.<locals>.Cases.test_T13_old_evidence_filter_permission_and_no_fake_h1) ... FAIL
+test_T14_personal_profiles_disabled_without_private_selects (__main__.run.<locals>.Cases.test_T14_personal_profiles_disabled_without_private_selects) ... ERROR
+test_T15_stale_chat_fence_rolls_back_domain (__main__.run.<locals>.Cases.test_T15_stale_chat_fence_rolls_back_domain) ... ERROR
+test_T16_domain_and_assistant_failures_are_distinct_and_retry_once (__main__.run.<locals>.Cases.test_T16_domain_and_assistant_failures_are_distinct_and_retry_once) ... ERROR
+test_T17_background_model_schedule_bypass_is_closed (__main__.run.<locals>.Cases.test_T17_background_model_schedule_bypass_is_closed) ... ok
+test_T18_legacy_chat_serialization_and_non_schedule_route (__main__.run.<locals>.Cases.test_T18_legacy_chat_serialization_and_non_schedule_route) ... ERROR
+test_V01_existing_relationship_validation_unchanged (__main__.run.<locals>.Cases.test_V01_existing_relationship_validation_unchanged) ... ok
+test_V02_original_body_validation (__main__.run.<locals>.Cases.test_V02_original_body_validation) ... ok
+test_V03_original_cognitive_validation (__main__.run.<locals>.Cases.test_V03_original_cognitive_validation) ... ok
+test_disabled_recovery_does_not_capture_a_different_host_clock (__main__.run.<locals>.Cases.test_disabled_recovery_does_not_capture_a_different_host_clock) ... ok
+test_explicit_validation_time_still_rejects_future_seal (__main__.run.<locals>.Cases.test_explicit_validation_time_still_rejects_future_seal) ... ok
+test_r01_daily_weekly_monthly (__main__.run.<locals>.Cases.test_r01_daily_weekly_monthly) ... ERROR
+test_r02_until_count_weekdays_and_interval (__main__.run.<locals>.Cases.test_r02_until_count_weekdays_and_interval) ... ERROR
+test_r03_infinite_bounded_no_materialized_rows (__main__.run.<locals>.Cases.test_r03_infinite_bounded_no_materialized_rows) ... ERROR
+test_r04_this_move_stable_id_and_next_untouched (__main__.run.<locals>.Cases.test_r04_this_move_stable_id_and_next_untouched) ... ERROR
+test_r05_cancel_this_and_no_resurrection (__main__.run.<locals>.Cases.test_r05_cancel_this_and_no_resurrection) ... ERROR
+test_r06_following_rule_change_preserves_exceptions_and_history (__main__.run.<locals>.Cases.test_r06_following_rule_change_preserves_exceptions_and_history) ... ERROR
+test_r07_following_cancel_and_entire_update_keep_tombstone (__main__.run.<locals>.Cases.test_r07_following_cancel_and_entire_update_keep_tombstone) ... ERROR
+test_r08_entire_update_cancel_and_shrink_protection (__main__.run.<locals>.Cases.test_r08_entire_update_cancel_and_shrink_protection) ... ERROR
+test_r09_month_end_timezone_and_dst_policies (__main__.run.<locals>.Cases.test_r09_month_end_timezone_and_dst_policies) ... ok
+test_r10_single_series_and_series_series_conflicts_rollback (__main__.run.<locals>.Cases.test_r10_single_series_and_series_series_conflicts_rollback) ... ok
+test_r11_ownership_approval_scope_and_revisions (__main__.run.<locals>.Cases.test_r11_ownership_approval_scope_and_revisions) ... Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x0000025812AB2980>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+ERROR
+test_r12_rollback_lost_finalize_retry_duplicate_and_stale (__main__.run.<locals>.Cases.test_r12_rollback_lost_finalize_retry_duplicate_and_stale) ... ok
+test_r13_bounded_api_and_no_ai_evidence_misattribution (__main__.run.<locals>.Cases.test_r13_bounded_api_and_no_ai_evidence_misattribution) ... ERROR
+test_r14_schema_gateway_and_closed_background_schedule_path (__main__.run.<locals>.Cases.test_r14_schema_gateway_and_closed_background_schedule_path) ... ok
+test_r15_actual_alembic_0030_roundtrip_and_no_second_application (__main__.run.<locals>.Cases.test_r15_actual_alembic_0030_roundtrip_and_no_second_application) ... 

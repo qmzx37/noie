@@ -1,0 +1,42 @@
+{
+  "database_kind": "actual PostgreSQL; not RAM/SQLite",
+  "cases": [
+    {
+      "id": "PG-M01-clean-initial-to-0035",
+      "status": "PASS",
+      "observed": {
+        "database": "noie_ad_integration_clean",
+        "revision": "20261127_0035"
+      },
+      "seconds": 1.3648670999682508
+    },
+    {
+      "id": "PG-M02-initial-to-0033",
+      "status": "PASS",
+      "observed": {
+        "database": "noie_ad_integration_upgrade33",
+        "revision": "20261121_0033"
+      },
+      "seconds": 1.1290456000133418
+    },
+    {
+      "id": "PG-M03-synthetic-0033-source-owner-identity-audit",
+      "status": "PASS",
+      "observed": {
+        "user_id": "efa6fadb-3a24-4f3b-a50d-a4eb4b87abcd",
+        "message_id": "888757cf-7b4a-4e5b-9b28-8b65c082162c",
+        "identity_id": "3242bc4b-c9c9-49c3-9cab-a48935e13fd7",
+        "identity_revision": 3
+      },
+      "seconds": 0.15085899998666719
+    }
+  ],
+  "model": "SYNTHETIC/NOT_RUN actual model",
+  "sql": {},
+  "upgrade_fixture": {
+    "user_id": "efa6fadb-3a24-4f3b-a50d-a4eb4b87abcd",
+    "message_id": "888757cf-7b4a-4e5b-9b28-8b65c082162c",
+    "identity_id": "3242bc4b-c9c9-49c3-9cab-a48935e13fd7",
+    "identity_revision": 3
+  }
+}

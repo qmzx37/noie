@@ -1,0 +1,26 @@
+[
+  {
+    "id": "WC01-normal-reload",
+    "mode": "current",
+    "chrome": "158.0.8127.38",
+    "scope": "actual Expo Web Chrome / current backend RAM ASGI / synthetic model; host clock offset -2 seconds",
+    "status": "PASS",
+    "auto_chat_on_reload": 0,
+    "duplicate_recommendations": 0,
+    "stored_sessions_unchanged": true,
+    "page_errors": [],
+    "worker_stopped": true
+  },
+  {
+    "id": "WC02-response-loss",
+    "mode": "current",
+    "chrome": "158.0.8127.38",
+    "scope": "actual Expo Web Chrome / current backend RAM ASGI / synthetic model; host clock offset -2 seconds",
+    "status": "PASS",
+    "auto_chat_on_reload": 0,
+    "duplicate_recommendations": 0,
+    "stored_sessions_unchanged": true,
+    "page_errors": [],
+    "worker_stopped": true
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6-luna",
+  "data": "synthetic only; original component freeze retained",
+  "profiles": [],
+  "cases": [],
+  "access": "HOLD",
+  "preflight_error": {
+    "type": "VerificationStopped",
+    "reason": "token_count_failed:AuthenticationError"
+  },
+  "budget": {
+    "requests": 1,
+    "generations": 0,
+    "input_tokens_counted_or_reserved": 1050000,
+    "cost_upper_usd": 1.0395,
+    "halt": "model_or_project_access_unavailable"
+  }
+}
