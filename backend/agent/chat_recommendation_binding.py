@@ -244,7 +244,7 @@ def _validate_sealed_delivery(db, context, row, action, *, response=None, now=No
     envelope = _read_binding(action)
     if now is None:
         from chat_request_lifecycle import database_now
-        now = database_now(db) if envelope.recovery_policy is not None else datetime.now(timezone.utc)
+        now = database_now(db)
     binding = row.metadata_.get("chat_delivery", {})
     if (row.metadata_.get("chat_recovery_sha256") != digest(action.metadata_[KEY])
             or len(encoded(action.metadata_)) > MAX_ACTION_METADATA_BYTES
@@ -311,7 +311,7 @@ def validate_recovery_binding(db, context, row, action, *, response=None, now=No
     envelope = _validate_sealed_delivery(db, context, row, action, response=response, now=now)
     if now is None:
         from chat_request_lifecycle import database_now
-        now = database_now(db) if envelope.recovery_policy is not None else datetime.now(timezone.utc)
+        now = database_now(db)
     from memory_use_policy_service import SIDECAR_KEY, validate_sidecar, verify_usage
     authority = action.metadata_.get(SIDECAR_KEY)
     if authority is not None:

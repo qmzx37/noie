@@ -40,10 +40,11 @@ def recovery_policy():
 
 
 def capture_recovery_policy(db, context):
-    if not recovery_enabled():
-        return datetime.now(timezone.utc), None
-    seconds = recovery_policy()
+    # Message timestamps and seal validation use the database clock as well.
     now = database_now(db)
+    if not recovery_enabled():
+        return now, None
+    seconds = recovery_policy()
     if getattr(context, "chat_lease", None) is None:
         return now, None
     return now, dict(version=POLICY_VERSION, max_age_seconds=seconds,
