@@ -9,6 +9,7 @@ function transport(fetch, overrides = {}, online = true) {
   let generation = 0;
   const session = { accessToken: 'synthetic' };
   const mocks = {
+    '../constants/runtimeEnvironment': require('./legacyRuntime.cjs')(fetch),
     './authSession': { getAuthSessionGeneration: () => generation, getAuthSessionRevision: () => 1,
       loadAuthSession: async () => session, clearAuthSession: async () => {} },
     './supabaseAuth': { getValidAuthSession: async () => session, refreshAuthSession: async () => session,

@@ -28,6 +28,10 @@ for (const [file, values] of [
   const seen = new Set();
   const transformed = ts.transform(source, [ctx => node => {
     const visit = n => {
+      if (ts.isImportDeclaration(n) && n.moduleSpecifier.text === './runtimeEnvironment') {
+        return ts.factory.updateImportDeclaration(n, n.modifiers, n.importClause,
+          ts.factory.createStringLiteral(path.join(root, 'src/constants/runtimeEnvironment').replaceAll('\\', '/')), n.assertClause);
+      }
       if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && Object.hasOwn(values, n.name.text)) {
         if (seen.has(n.name.text)) throw Error('DUPLICATE_BUILD_CONSTANT'); seen.add(n.name.text);
         return ts.factory.updateVariableDeclaration(n, n.name, n.exclamationToken, n.type, ts.factory.createStringLiteral(values[n.name.text]));

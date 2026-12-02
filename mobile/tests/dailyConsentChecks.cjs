@@ -9,6 +9,7 @@ function load(name){
   const context={module,exports:module.exports,URL,setTimeout,clearTimeout,AbortController,process:{env:{}},
     fetch:async(url,options)=>{calls.push({url,options});return reply(url,options);},
     require:id=>{
+      if(id.endsWith('/runtimeEnvironment'))return require('./legacyRuntime.cjs')(context.fetch);
       if(id==='expo-crypto')return {randomUUID:crypto.randomUUID,CryptoDigestAlgorithm:{SHA256:'sha256'},digestStringAsync:async(_,s)=>crypto.createHash('sha256').update(s).digest('hex')};
       if(id.includes('authSession'))return {getAuthSessionGeneration:()=>generation};
       if(id.includes('supabaseAuth'))return {getValidAuthSession:session};

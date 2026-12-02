@@ -1,6 +1,7 @@
 import { randomUUID, digestStringAsync, CryptoDigestAlgorithm } from "expo-crypto";
 import { getAuthSessionGeneration } from "../auth/authSession";
 import { getValidAuthSession } from "../auth/supabaseAuth";
+import { environmentFetch as fetch, environmentEndpoint } from "../constants/runtimeEnvironment";
 import { progressOrigin } from "./goalProgressApi";
 import type { ChatSession, DailyTraceItem } from "./types";
 
@@ -45,7 +46,7 @@ export function localDailyFingerprint(item: DailyTraceItem, sessions: ChatSessio
 }
 
 // This client never runs from hydration/render and never retries a write automatically.
-export function createLocalDailyClient(generation: number, configuredOrigin = process.env.EXPO_PUBLIC_DAILY_API_ORIGIN) {
+export function createLocalDailyClient(generation: number, configuredOrigin = environmentEndpoint("daily", process.env.EXPO_PUBLIC_DAILY_API_ORIGIN)) {
   const active = () => {
     if (getAuthSessionGeneration() !== generation) throw new Error("계정이 변경됐습니다.");
   };

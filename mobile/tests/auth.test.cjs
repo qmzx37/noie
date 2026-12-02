@@ -198,6 +198,8 @@ function harness({ configured = true, configOverrides = {}, initial = {}, storag
       compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, esModuleInterop: true },
     }).outputText;
     const localRequire = (name) => {
+      if (name === "expo-constants") return require("./legacyManifest.cjs");
+      if (name.endsWith("integrationConfig")) return require("../integrationConfig.js");
       if (name === "@react-native-async-storage/async-storage") return storage;
       if (name === "expo-secure-store") {
         assert.notEqual(platform, "web", "Web must not import SecureStore");

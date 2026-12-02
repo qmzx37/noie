@@ -145,6 +145,9 @@ def reserve_reconsideration():
 
 def create_model_response(client, *, require_complete=True, reasoning_effort=None, **kwargs):
     """SDK 직전 입력/출력 예약을 검사합니다. privacy 검사는 기존 호출자에 그대로 남습니다."""
+    from integration_environment import model_calls_blocked
+    if model_calls_blocked():
+        raise ResourceBudgetExceeded()
     # 숨은 provider history/tool fan-out과 streaming은 현재 NOIE 호출 계약에 없습니다.
     if any(kwargs.get(key) for key in ("tools", "previous_response_id", "conversation", "background", "stream")):
         raise ResourceBudgetExceeded()

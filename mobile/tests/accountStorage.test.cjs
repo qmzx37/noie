@@ -53,6 +53,8 @@ function harness({ initial = {}, identity = accountA, initialSession = session("
         target: ts.ScriptTarget.ES2020, esModuleInterop: true },
     }).outputText;
     const requireMock = (name) => {
+      if (name === "expo-constants") return require("./legacyManifest.cjs");
+      if (name.endsWith("integrationConfig")) return require("../integrationConfig.js");
       if (name === "@react-native-async-storage/async-storage") return storage;
       if (name === "expo-crypto") return {
         CryptoDigestAlgorithm: { SHA256: "SHA-256" },

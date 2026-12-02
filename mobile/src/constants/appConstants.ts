@@ -1,4 +1,5 @@
-export const API_BASE_URL = "https://noie-backend.onrender.com";
+import { environmentEndpoint } from "./runtimeEnvironment";
+export const API_BASE_URL = environmentEndpoint("api", "https://noie-backend.onrender.com")!;
 
 export const TRACE_REMINDER_OPTIONS = [
   { value: "none", label: "\uc5c6\uc74c" },

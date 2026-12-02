@@ -1,6 +1,7 @@
 import { randomUUID, digestStringAsync, CryptoDigestAlgorithm } from "expo-crypto";
 import { getAuthSessionGeneration } from "../auth/authSession";
 import { getValidAuthSession } from "../auth/supabaseAuth";
+import { environmentFetch as fetch, environmentEndpoint } from "../constants/runtimeEnvironment";
 import { progressOrigin } from "./goalProgressApi";
 
 export type DailyConsentAction = {
@@ -15,7 +16,7 @@ export type DailyConsentAction = {
 export const newDailyConsentRequestId = randomUUID;
 
 // Existing authenticated Action endpoints; no production URL fallback or automatic replay.
-export function createDailyConsentClient(generation: number, configuredOrigin = process.env.EXPO_PUBLIC_DAILY_API_ORIGIN) {
+export function createDailyConsentClient(generation: number, configuredOrigin = environmentEndpoint("daily", process.env.EXPO_PUBLIC_DAILY_API_ORIGIN)) {
   async function send<T>(path: string, body?: unknown): Promise<T> {
     const origin = progressOrigin(configuredOrigin);
     const active = () => getAuthSessionGeneration() === generation;

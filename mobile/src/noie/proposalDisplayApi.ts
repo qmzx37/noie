@@ -1,6 +1,7 @@
 import { getAuthSessionGeneration } from "../auth/authSession";
 import { getValidAuthSession } from "../auth/supabaseAuth";
 import { API_BASE_URL } from "../constants/appConstants";
+import { environmentFetch as fetch } from "../constants/runtimeEnvironment";
 import type { ProposalSource, ProposalDisplay } from "./restoredProposal";
 
 export function createProposalDisplayReader(generation: number, origin = API_BASE_URL) {

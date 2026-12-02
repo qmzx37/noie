@@ -49,6 +49,8 @@ function environment(){
   const js=ts.transpileModule(source,{fileName:file,reportDiagnostics:true,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,esModuleInterop:true}});assert.equal(js.diagnostics.length,0);
   const module={exports:{}};modules.set(file,module);
   function req(id){if(id==='react')return react;if(id==='react-native')return {View:'View',Text:'Text',ScrollView:'ScrollView',TextInput:'TextInput',TouchableOpacity:'TouchableOpacity',ActivityIndicator:'ActivityIndicator',StyleSheet:{create:x=>x},Platform:{OS:'web'}};
+   if(id==='expo-constants')return require('./legacyManifest.cjs');
+   if(id.endsWith('integrationConfig'))return require('../integrationConfig.js');
    if(id==='@react-native-async-storage/async-storage')return {getItem:async key=>disk.get(key)??null,setItem:async(key,value)=>{storageWrites.push(key);disk.set(key,value);},removeItem:async key=>{storageWrites.push(key);disk.delete(key);}};
    if(id.endsWith('ProjectFeature'))return {ProjectSidebarList:()=>null};if(id.endsWith('appConstants'))return {API_BASE_URL:'http://synthetic.invalid'};
    if(id==='expo-crypto')return {randomUUID:()=>comp.request_id};

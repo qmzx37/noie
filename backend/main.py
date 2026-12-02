@@ -111,6 +111,18 @@ app.include_router(agent_router)
 app.include_router(auth_bootstrap_router)
 
 
+@app.get("/integration-test/ready", include_in_schema=False)
+def integration_test_ready():
+    from integration_environment import readiness
+    try:
+        result = readiness()
+    except (ValueError, TypeError):
+        raise HTTPException(status_code=503, detail="Integration environment unavailable") from None
+    if result is None:
+        raise HTTPException(status_code=404, detail="Not found")
+    return JSONResponse(result, headers={"Cache-Control": "no-store"})
+
+
 @app.post("/internal/background-probe", include_in_schema=False)
 def background_endpoint_probe(
     request_id: UUID,

@@ -28,6 +28,8 @@ def normalize_database_url(database_url: str) -> str:
 
 
 DATABASE_URL = normalize_database_url(os.getenv("DATABASE_URL", ""))
+from integration_environment import validate_integration
+validate_integration(DATABASE_URL)
 
 
 # Alembic이 향후 constraint를 안정적으로 변경/삭제할 수 있도록 이름을 고정합니다.

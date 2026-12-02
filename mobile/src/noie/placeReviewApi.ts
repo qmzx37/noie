@@ -1,5 +1,6 @@
 import { getAuthSessionGeneration } from "../auth/authSession";
 import { getValidAuthSession } from "../auth/supabaseAuth";
+import { environmentFetch as fetch, environmentEndpoint } from "../constants/runtimeEnvironment";
 import { progressOrigin } from "./goalProgressApi";
 
 export type PlaceSource = { conversationId: string; messageId: string };
@@ -49,7 +50,7 @@ export class PlaceReviewError extends Error {
     "처리 결과를 확인하지 못했어요. 자동으로 다시 실행하지 않아요."); }
 }
 
-export function createPlaceReviewClient(generation: number, configuredOrigin = process.env.EXPO_PUBLIC_DAILY_API_ORIGIN) {
+export function createPlaceReviewClient(generation: number, configuredOrigin = environmentEndpoint("daily", process.env.EXPO_PUBLIC_DAILY_API_ORIGIN)) {
   const active = () => generation === getAuthSessionGeneration();
   async function send<T>(path: string, body?: unknown): Promise<T> {
     const origin = progressOrigin(configuredOrigin);

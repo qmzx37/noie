@@ -71,6 +71,8 @@ function environment() {
     assert.equal(js.diagnostics.length, 0);
     const module = { exports: {} }; modules.set(file, module);
     function req(id) {
+      if (id === 'expo-constants') return require('./legacyManifest.cjs');
+      if (id.endsWith('integrationConfig')) return require('../integrationConfig.js');
       if (id === 'react') return react;
       if (id === 'react-native') return { View: 'View', Text: 'Text', ScrollView: 'ScrollView', TextInput: 'TextInput', TouchableOpacity: 'TouchableOpacity', ActivityIndicator: 'ActivityIndicator', StyleSheet: { create: x => x }, Platform: { OS: 'web' } };
       if (id === '@react-native-async-storage/async-storage') return { getItem: async key => disk.get(key) ?? null, setItem: async (key, value) => { writes.push({ key, value }); disk.set(key, value); }, removeItem: async () => { throw Error('REMOVE_FORBIDDEN'); } };

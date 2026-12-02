@@ -1,6 +1,7 @@
 import { API_BASE_URL } from "../constants/appConstants";
 import { clearAuthSession, getAuthSessionGeneration, getAuthSessionRevision } from "./authSession";
 import { getValidAuthSession } from "./supabaseAuth";
+import { environmentFetch as fetch } from "../constants/runtimeEnvironment";
 import { purgeAccountStorage, type AccountNamespace } from "../noie/accountStorage";
 
 export const DELETE_CONFIRMATION = "DELETE_MY_NOIE_ACCOUNT";

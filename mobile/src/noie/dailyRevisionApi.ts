@@ -1,6 +1,7 @@
 import { randomUUID, digestStringAsync, CryptoDigestAlgorithm } from "expo-crypto";
 import { getAuthSessionGeneration } from "../auth/authSession";
 import { getValidAuthSession } from "../auth/supabaseAuth";
+import { environmentFetch as fetch, environmentEndpoint } from "../constants/runtimeEnvironment";
 import { progressOrigin } from "./goalProgressApi";
 import type { DailyTraceItem } from "./types";
 
@@ -32,7 +33,7 @@ export function visibleLocalDailyTraces(items: DailyTraceItem[]) {
   return items.filter(item => item.memoryType !== "sensitive_event" && !(item.type === "record" && uuid(item.sourceMessageId)));
 }
 
-export function createDailyRevisionClient(generation: number, configuredOrigin = process.env.EXPO_PUBLIC_DAILY_API_ORIGIN) {
+export function createDailyRevisionClient(generation: number, configuredOrigin = environmentEndpoint("daily", process.env.EXPO_PUBLIC_DAILY_API_ORIGIN)) {
   const controllers = new Set<AbortController>();
   let disposed = false, accountPromise: Promise<string> | undefined, listPromise: Promise<DailyRecord[]> | undefined;
   const active = () => !disposed && generation === getAuthSessionGeneration();

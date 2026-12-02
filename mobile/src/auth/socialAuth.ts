@@ -2,6 +2,7 @@ import * as Crypto from "expo-crypto";
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
+import { environmentFetch as fetch, requireLegacySocialLogin } from "../constants/runtimeEnvironment";
 import { getAuthSessionRevision } from "./authSession";
 import { completeSignIn, sessionFromResponse, supabaseAuthConfig } from "./supabaseAuth";
 
@@ -19,6 +20,7 @@ export function socialRedirectUri(): string {
 }
 
 export async function signInWithSocialProvider(provider: SocialProvider): Promise<"ready" | "cancelled"> {
+  requireLegacySocialLogin();
   // TypeScript 밖의 호출도 알 수 없는 provider를 authorize URL에 넣지 못하게 합니다.
   if (provider !== "google" && provider !== "kakao" && provider !== "custom:naver") {
     throw new Error("지원하지 않는 로그인 방식입니다.");

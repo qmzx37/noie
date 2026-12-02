@@ -37,6 +37,8 @@ function environment({origin='http://127.0.0.1:19443',transport,owner=uid,DateCl
     const output=ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,esModuleInterop:true},reportDiagnostics:true});assert.equal(output.diagnostics.length,0);
     const auth={getAuthSessionGeneration:()=>generation,subscribeAuthSession:fn=>{listeners.add(fn);return ()=>listeners.delete(fn);}};
     const req=id=>{
+      if(id==='expo-constants')return require('./legacyManifest.cjs');
+      if(id.endsWith('integrationConfig'))return require('../integrationConfig.js');
       if(id==='react')return react;
       if(id==='react-native')return {View:'View',Text:'Text',TextInput:'TextInput',Switch:'Switch',TouchableOpacity:'TouchableOpacity',StyleSheet:{create:x=>x},AppState:{currentState:initialAppState,addEventListener:(_,fn)=>{states.add(fn);return {remove:()=>states.delete(fn)};}}};
       if(id==='expo-crypto')return {randomUUID:crypto.randomUUID,CryptoDigestAlgorithm:{SHA256:'sha256'},digestStringAsync:async(_,s)=>crypto.createHash('sha256').update(s).digest('hex')};

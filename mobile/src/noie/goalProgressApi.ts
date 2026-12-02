@@ -1,5 +1,6 @@
 import { getAuthSessionGeneration } from "../auth/authSession";
 import { getValidAuthSession } from "../auth/supabaseAuth";
+import { environmentFetch as fetch, environmentEndpoint } from "../constants/runtimeEnvironment";
 
 export type Definition = { target_quantity: string; unit: string; period_start: string; period_end: string; timezone: string };
 export type ProgressEffect = { kind: string; [key: string]: unknown };
@@ -50,7 +51,7 @@ export function progressOrigin(value: string | undefined): string {
 }
 
 // 기존 인증 세션을 재사용하지만 쓰기 요청은 401/시간 초과에도 자동 재전송하지 않습니다.
-export function createProgressCardClient(generation: number, configuredOrigin = process.env.EXPO_PUBLIC_GP24_API_ORIGIN) {
+export function createProgressCardClient(generation: number, configuredOrigin = environmentEndpoint("gp24", process.env.EXPO_PUBLIC_GP24_API_ORIGIN)) {
   async function send<T>(path: string, body?: unknown): Promise<T> {
     const origin = progressOrigin(configuredOrigin); // 운영 API_BASE_URL fallback 없음.
     const active = () => getAuthSessionGeneration() === generation;

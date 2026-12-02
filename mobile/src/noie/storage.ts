@@ -1,12 +1,14 @@
 ﻿import AsyncStorage from "@react-native-async-storage/async-storage";
 
+import { environmentKey } from "../constants/runtimeEnvironment";
+
 export async function loadStringValue(key: string) {
-  return AsyncStorage.getItem(key);
+  return AsyncStorage.getItem(environmentKey(key));
 }
 
 export async function loadJsonValue<T>(key: string, fallback: T): Promise<T> {
   try {
-    const rawValue = await AsyncStorage.getItem(key);
+    const rawValue = await AsyncStorage.getItem(environmentKey(key));
     if (!rawValue) {
       return fallback;
     }
@@ -19,13 +21,13 @@ export async function loadJsonValue<T>(key: string, fallback: T): Promise<T> {
 }
 
 export async function saveStringValue(key: string, value: string) {
-  await AsyncStorage.setItem(key, value);
+  await AsyncStorage.setItem(environmentKey(key), value);
 }
 
 export async function saveJsonValue<T>(key: string, value: T) {
-  await AsyncStorage.setItem(key, JSON.stringify(value));
+  await AsyncStorage.setItem(environmentKey(key), JSON.stringify(value));
 }
 
 export async function removeStorageValue(key: string) {
-  await AsyncStorage.removeItem(key);
+  await AsyncStorage.removeItem(environmentKey(key));
 }

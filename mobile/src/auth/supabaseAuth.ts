@@ -1,6 +1,7 @@
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../constants/authConfig";
 import { AuthSession, clearAuthSession, getAuthSessionRevision, loadAuthSession, saveAuthSession } from "./authSession";
 import { API_BASE_URL } from "../constants/appConstants";
+import { environmentFetch as fetch } from "../constants/runtimeEnvironment";
 
 export const LOGIN_REQUIRED_MESSAGE = "로그인이 만료되었습니다. 다시 로그인해 주세요.";
 let refreshInFlight: { revision: number; promise: Promise<AuthSession> } | null = null;

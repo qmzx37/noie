@@ -10,6 +10,7 @@ const code=ts.transpileModule(fs.readFileSync(path.join(__dirname,'../src/noie/p
   {compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS}}).outputText;
 vm.runInNewContext(code,{module:moduleUnderTest,exports:moduleUnderTest.exports,AbortController,setTimeout,clearTimeout,process:{env:{}},
   fetch:async(url,options)=>{calls.push({url,options});return reply(url,options);},require:id=>{
+    if(id.endsWith('/runtimeEnvironment'))return require('./legacyRuntime.cjs')(async(url,options)=>{calls.push({url,options});return reply(url,options);});
     if(id.includes('authSession'))return {getAuthSessionGeneration:()=>generation};
     if(id.includes('supabaseAuth'))return {getValidAuthSession:async()=>{authCalls++;return {accessToken:'synthetic-only'};}};
     if(id==='./goalProgressApi')return {progressOrigin:value=>{if(value!=='http://127.0.0.1:54321')throw Error('origin denied');return value;}};

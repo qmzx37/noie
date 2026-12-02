@@ -16,6 +16,8 @@ class TokenVerificationError(Exception):
 def verify_supabase_token(access_token: str) -> VerifiedAuthIdentity:
     """서명 검증 이후 issuer/audience/role/anonymous/subject를 추가 확인합니다."""
     try:
+        from integration_environment import validate_integration
+        validate_integration(os.getenv("DATABASE_URL", ""))
         url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
         key = os.getenv("SUPABASE_PUBLISHABLE_KEY", "").strip()
         parsed = urlsplit(url)
@@ -53,6 +55,8 @@ def verify_supabase_token(access_token: str) -> VerifiedAuthIdentity:
         subject = claims.get("sub")
         if not isinstance(subject, str) or str(UUID(subject)) != subject.lower() or UUID(subject).int == 0:
             raise TokenVerificationError
+        from integration_environment import require_synthetic_subject
+        require_synthetic_subject(str(UUID(subject)))
         return VerifiedAuthIdentity(provider="supabase", subject=str(UUID(subject)))
     except Exception:
         # SDK 예외에는 token/claims가 포함될 수 있으므로 출력하거나 재전달하지 않습니다.

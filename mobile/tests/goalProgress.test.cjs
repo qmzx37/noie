@@ -55,6 +55,9 @@ function environment({ origin = 'http://127.0.0.1:19999', handler, realReact, pl
       jsx: ts.JsxEmit.React, module: ts.ModuleKind.CommonJS, esModuleInterop: true, target: ts.ScriptTarget.ES2020 }, reportDiagnostics: true });
     assert.equal(output.diagnostics.length, 0);
     const req = id => {
+      if (id === 'expo-constants') return require('./legacyManifest.cjs');
+      if (id.endsWith('integrationConfig')) return require('../integrationConfig.js');
+      if (id.endsWith('/runtimeEnvironment')) return load('src/constants/runtimeEnvironment.ts');
       if (id === 'react') return react;
       if (id === 'react-native') return { View: realReact ? 'div' : 'View', Text: realReact ? 'span' : 'Text',
         TouchableOpacity: realReact ? 'button' : 'TouchableOpacity', TextInput: realReact ? 'input' : 'TextInput', StyleSheet: { create: x => x }, Platform: { OS: platform } };

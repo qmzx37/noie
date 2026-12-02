@@ -4,6 +4,7 @@ import { supabaseAuthConfig } from "./supabaseAuth";
 import type { AccountNamespace } from "../noie/accountStorage";
 import { registerLegacyAccountNamespace } from "../noie/accountStorage";
 import { API_BASE_URL } from "../constants/appConstants";
+import { environmentFetch as fetch } from "../constants/runtimeEnvironment";
 
 export const ACCOUNT_IDENTITY_ERROR = "계정 정보를 확인할 수 없습니다. 다시 로그인해 주세요.";
 
