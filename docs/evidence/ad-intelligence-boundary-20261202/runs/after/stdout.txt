@@ -1,0 +1,18 @@
+NB01 PASS
+NB02 PASS
+NB03 FAIL
+NB04 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "a4e170a5c9a23b712765cd11"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "a4e170a5c9a23b712765cd11", "elapsed_ms": 0.07}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "a4e170a5c9a23b712765cd11"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "a4e170a5c9a23b712765cd11", "elapsed_ms": 12.58}
+NB05 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "e8f64d59b07b2a193dab5e22"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "e8f64d59b07b2a193dab5e22", "elapsed_ms": 0.41}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "e8f64d59b07b2a193dab5e22"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "e8f64d59b07b2a193dab5e22", "elapsed_ms": 57.67}
+NB06 PASS
+NB07 PASS
+NB08 PASS

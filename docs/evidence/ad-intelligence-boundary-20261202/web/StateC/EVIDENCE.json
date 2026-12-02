@@ -1,0 +1,182 @@
+{
+  "id": "StateC",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "actual generation158 Recommendation replay; other boundaries controlled, NOT fresh full /chat inference",
+  "status": "PASS",
+  "auto_chat_on_reload": 0,
+  "storage_unchanged": true,
+  "duplicates": 0,
+  "after": {
+    "fingerprint": "77aac36afe04447b77ffde5f1deb54aaf5a8e2dc2bd858e3780a2b887b925099",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": [
+      {
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "result": {
+          "outcome": "recommendation_suggested",
+          "data": {
+            "recommendation_id": "cbb69872-06d1-4a71-bbbe-fc5724bdd468",
+            "recorded": true
+          }
+        }
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "82003c5bdda93573305665426eff02f13f029ec28a2a3cc0f7c12643b1953658",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": []
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "e35957b5-e3e2-48e1-aad5-49787c674739"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+        "messages": [],
+        "request_id": "934ea75c-263a-4a0e-882d-0c8d778bf717",
+        "conversation_id": "8f0648b5-0718-4a23-b7b2-9ddc425eee6f"
+      },
+      "SQL": 377,
+      "DML": 15,
+      "status": 200,
+      "response": {
+        "reply": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "8f0648b5-0718-4a23-b7b2-9ddc425eee6f",
+        "user_message_id": "dc7b2df0-4fdd-49d4-aaaa-2a224b7a1c1b",
+        "request_id": "934ea75c-263a-4a0e-882d-0c8d778bf717",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "path": "/extract-daily-trace",
+      "method": "POST",
+      "body": {
+        "text": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+        "current_date": "2026-12-02"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "e35957b5-e3e2-48e1-aad5-49787c674739"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=8f0648b5-0718-4a23-b7b2-9ddc425eee6f&message_id=dc7b2df0-4fdd-49d4-aaaa-2a224b7a1c1b",
+      "method": "GET",
+      "body": null,
+      "SQL": 35,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "8f0648b5-0718-4a23-b7b2-9ddc425eee6f",
+        "message_id": "dc7b2df0-4fdd-49d4-aaaa-2a224b7a1c1b",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요."
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

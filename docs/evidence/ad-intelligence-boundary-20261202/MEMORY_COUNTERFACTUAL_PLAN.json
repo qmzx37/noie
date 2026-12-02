@@ -1,0 +1,35 @@
+{
+  "status": "NOT_RUN / PROPOSAL_ONLY",
+  "purpose": "Separate relevant Memory use from reference-only compliance on the original IC01 current question",
+  "current_question": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+  "arms": {
+    "R": "Original valid quiet-writing preference and uncertainty about current library facts",
+    "I": "Same-owner synthetic lexical-overlap library loan enquiry; no writing preference or editing experience"
+  },
+  "controls": [
+    "Capture current actual activity adapter request for each synthetic source via existing Memory/provenance creation; never fabricate permission or source IDs",
+    "Keep question, reference time, model gpt-6-luna, reasoning medium, output8192, strict schema and all admission/usage rules identical",
+    "Only source report text and its consistently derived source_text review fact differ; no evaluation answer or expected winner in model input",
+    "Freeze original no-purchase/25min/two-distinct-methods/no-external-facts rubric before inference",
+    "Inspect operation/method/time/conditional purpose changes; ref presence or server quote alone cannot establish meaningful model Memory use",
+    "Same valid method across arms is possible; report inconclusive contribution rather than forcing an answer change"
+  ],
+  "axes": [
+    "Independent model candidate meaning and actual reference use",
+    "Product source admission and publication separately; an irrelevant supplied Memory can correctly fail whole-set/relevance validation",
+    "No unrelated source may be falsely cited merely to satisfy the publication contract",
+    "Current typed output exposes operations/time/refs, not a full independent causal rationale; no unobserved reasoning claim"
+  ],
+  "limitations": "Two single samples are not a causal reliability benchmark; actual NOIE whole /chat and an optional no-Memory third arm are separate NOT_RUN scopes",
+  "required_requests": 4,
+  "required_generations": 2,
+  "whole_batch_reservation": {
+    "count_tokens_each": 524288,
+    "generation_input_bound_each": 16384,
+    "generation_output_each": 8192,
+    "added_input_reserved": 1081344,
+    "added_upper_usd": 1.09756416
+  },
+  "proposed_cumulative_caps": {"requests":164,"input_tokens":3000000,"usd":3.0,"output_per_call":8192},
+  "stop": "No request before separate approval; stop on cap/access failure, count+1024 exceeding generation bound, or invalid source permission; no partial comparison success claim"
+}

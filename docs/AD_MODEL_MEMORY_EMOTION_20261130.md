@@ -293,3 +293,28 @@ source-verified restore and unchanged saved sessions observed, workers stopped.
 No PG run: R05 PASS and R03 incomplete-source409 FAIL/functional gap stay separate.
 Place visit-fields PASS/added Daily0 FAIL and unverified exact Daily FK/replay stay
 unchanged. Integration PARTIAL; all existing HOLDs and Release BLOCKED remain.
+
+## Focused Intelligence Boundary (2026-12-02)
+
+[Report](evidence/ad-intelligence-boundary-20261202/REPORT.txt) separates actual
+model candidate comparisons from captured-output product validation. Product
+`4a3fc48ab0c1f8e8f8e65ed5bae1dfb217fb738e` isolates only activity-only Recommendation
+from unrelated domain routing/Record instructions. Original Recommendation policy,
+purpose suffix, source payload, strict schema and authorization/Guard remain.
+State input11608->3835 tokens measured, not a claimed reliability/latency fix.
+
+Actual State A/basic, B/unchanged NOIE input and C/scoped input all produce valid
+choices in single samples. B succeeding after its earlier failure establishes
+variability, not that the new prefix caused recovery. IC02 basic control fits15min,
+but original ordinary NOIE20+min FAIL remains; IC01 actual Memory FAIL not rerun.
+Full new actual-model /chat NOT_RUN. Captured B/C product replay, new8 tests,
+direct impact8, one actual Chrome replay/reload, AST522/TypeScript/diff checks PASS.
+Old question PASS remains limited; concrete ordered-task output not validated.
+
+Cumulative160API/78gen/1858115 counted-reserved input/US$1.87446930 conservative
+upper. Original153 rows and unknown401 reservation exact; actual invoice UNKNOWN.
+Durable halt: request cap exhausted. No further count/probe/generation authorized.
+[Memory counterfactual proposal](evidence/ad-intelligence-boundary-20261202/MEMORY_COUNTERFACTUAL_PLAN.json)
+requests separate approval for four more boundary requests and3M input cap,
+retainingUS$3/8192. It is NOT_RUN, not a new allowance or a full A-D budget.
+No PG/native run or operating connection; existing HOLDs, PARTIAL and BLOCKED stay.

@@ -1,0 +1,21 @@
+{
+  "product_commit": "4a3fc48ab0c1f8e8f8e65ed5bae1dfb217fb738e",
+  "all_match": true,
+  "ancestors_verified": true,
+  "files": [
+    {
+      "path": "backend/agent/lv4/recommendation_adapter.py",
+      "raw_sha256": "625a8e5965268c77bee00567b647b586ca70c0a4ef5792edc3252f4154c8a22d",
+      "committed_blob": "360d7aec9ef6dd1f87b9480d455b858f81ed90d6",
+      "normalized_worktree_blob": "360d7aec9ef6dd1f87b9480d455b858f81ed90d6",
+      "match": true
+    },
+    {
+      "path": "backend/evals/intelligence_boundary_tests.py",
+      "raw_sha256": "f64a65881430bb5f96ce79ff3f4f25a68f1827294aa4c4eb8a23f2c4d657754a",
+      "committed_blob": "98546c4a69066e645fb9a417f06a13b5da0b78f5",
+      "normalized_worktree_blob": "98546c4a69066e645fb9a417f06a13b5da0b78f5",
+      "match": true
+    }
+  ]
+}

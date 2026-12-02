@@ -1,0 +1,32 @@
+{
+  "baseline": "66557346bfee591747348feafa522d9daf2df1cd",
+  "product": "4a3fc48ab0c1f8e8f8e65ed5bae1dfb217fb738e",
+  "integration": "PARTIAL",
+  "release": "BLOCKED",
+  "actual_model_boundary": {
+    "state_A_155": "PASS basic control only",
+    "state_B_156": "PASS unchanged NOIE Recommendation input candidate; original empty-candidate FAIL preserved",
+    "state_C_158": "PASS scoped-prefix candidate; same payload/schema/purpose suffix",
+    "IC02_A_160": "PASS basic input temporal reasoning; original NOIE reply FAIL unresolved",
+    "IC01": "NOT_RUN this task; original actual FAIL unresolved",
+    "full_chat": "NOT_RUN this task; direct boundary calls are not complete actual-model /chat",
+    "causal_improvement_or_reliability_claim": false
+  },
+  "product_tests": {
+    "before": "NB01 FAIL; other selected five PASS",
+    "after": "NB01-NB08 8 PASS; includes source-bound actual-candidate replay",
+    "direct_impact": "8 PASS; no broad old suite rerun",
+    "B_C_replay": "real /chat RAM-ASGI, existing reviewers/Guard, Rec1/Action1 each, Daily0/GP0, identical retry, controlled other models"
+  },
+  "Chrome": "1 PASS actual Chrome / actual RAM-ASGI / captured C replay, saved JSON unchanged, source-verified reload, no auto/chat or duplicates; NOT fresh model inference",
+  "input_cost": {"B_tokens":11608,"C_tokens":3835,"B_system_chars":26668,"C_system_chars":8308,"same_realized_reasoning_compute":false},
+  "IC01_next": "MEMORY_COUNTERFACTUAL_PLAN.json: unapproved four-request current-adapter contrast, NOT_RUN",
+  "budget": "BUDGET.json",
+  "raw": ["raw/API_LEDGER.json","raw/AB_PLAN.json","raw/AB_RESULTS.json","raw/C_REQUEST.json","raw/C_RESULTS.json","raw/IC02_A_REQUEST.json","raw/IC02_A_RESULTS.json"],
+  "checks": "CHECKS.json",
+  "source": ["VERIFIED_SOURCE_MANIFEST.json","COMMIT_SOURCE_MATCH.json"],
+  "historical": "All original FAIL/HOLD/NOT_RUN including IC01/IC02/State whole-path failures are preserved; limited work-order question PASS not concrete ordering",
+  "PostgreSQL": "NOT_RUN; inherited results and incomplete-source Recovery409 functional gap remain",
+  "holds": ["Object legacy compatibility","PostgreSQL residual/concurrency","Safe Mode","Behavior","shared response partial reuse"],
+  "operating_DB_or_credentials_or_remote_actions": false
+}

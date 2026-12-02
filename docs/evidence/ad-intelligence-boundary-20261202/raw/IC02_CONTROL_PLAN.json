@@ -1,0 +1,17 @@
+{
+  "scope": "one basic input control versus historical ordinary NOIE generation139; not a fresh paired /chat",
+  "same_model": "gpt-6-luna",
+  "same_reasoning": {
+    "effort": "low"
+  },
+  "same_output_cap": 8192,
+  "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+  "unchanged_selected_memory": "- 그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+  "required_requests": 2,
+  "reserved_before_dispatch": true,
+  "rubric_not_sent_to_model": [
+    "15 minute window retained",
+    "No additional contact or invented friend intent",
+    "Distinct practical options rather than over-window sequence"
+  ]
+}

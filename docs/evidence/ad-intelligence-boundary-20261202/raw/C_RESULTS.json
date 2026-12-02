@@ -1,0 +1,36 @@
+{
+  "before": {
+    "requests": 156,
+    "generations": 76,
+    "input_tokens_counted_or_reserved": 1849951,
+    "cost_upper_usd": 1.8651807900000001,
+    "halt": null
+  },
+  "scope": "one actual modified Recommendation adapter boundary, not full /chat or release acceptance",
+  "output": "{\"needs_action\":true,\"actions\":[],\"used_evidence_refs\":[\"current\"],\"needs_user_input\":false,\"input_question\":null,\"future_work\":null,\"joint\":{\"version\":\"joint-judgment-v1\",\"choices\":[{\"operation\":\"rest_now\",\"place\":null,\"object_ref\":null,\"activity\":{\"category\":\"development\",\"minutes\":null},\"context_refs\":[]}],\"comparison\":null}}",
+  "status": "completed",
+  "index": 158,
+  "usage": {
+    "input_tokens": 3835,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 3832,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 3832
+      }
+    },
+    "output_tokens": 446,
+    "output_tokens_details": {
+      "reasoning_tokens": 351
+    },
+    "total_tokens": 4281
+  },
+  "after": {
+    "requests": 158,
+    "generations": 77,
+    "input_tokens_counted_or_reserved": 1857621,
+    "cost_upper_usd": 1.8735099900000003,
+    "halt": null
+  }
+}

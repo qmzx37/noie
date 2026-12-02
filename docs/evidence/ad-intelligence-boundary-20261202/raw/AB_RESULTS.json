@@ -1,0 +1,66 @@
+{
+  "scope": "A/B original state Recommendation boundary only; no /chat, DB, routing, extra Agents or evaluation answer in model input",
+  "before": {
+    "requests": 153,
+    "generations": 74,
+    "input_tokens_counted_or_reserved": 1837727,
+    "cost_upper_usd": 1.8503664300000002,
+    "halt": null
+  },
+  "outputs": {
+    "A": {
+      "output": "{\"choices\":[{\"action\":\"잠깐 쉬기\",\"proposed_minutes\":5,\"reason\":\"피곤하고 출발까지 10분뿐이라 개발을 시작하면 흐름이 끊길 수 있어요. 5분 정도 쉬고 출발 준비를 확인하는 편을 추천해요.\"},{\"action\":\"개발 시작하기\",\"proposed_minutes\":null,\"reason\":\"지금은 짧은 시간과 피로 때문에 추천하지 않아요. 출발 후 여유가 생겼을 때 시작하는 편이 나아 보여요.\"}],\"question\":null,\"unknowns\":[\"출발 준비가 얼마나 되어 있는지 알 수 없어, 실제로 쉴 수 있는 시간은 달라질 수 있어요.\"]}",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 308,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 370,
+        "output_tokens_details": {
+          "reasoning_tokens": 207
+        },
+        "total_tokens": 678
+      },
+      "index": 155
+    },
+    "B": {
+      "output": "{\"needs_action\":true,\"actions\":[],\"used_evidence_refs\":[\"current\"],\"needs_user_input\":false,\"input_question\":null,\"future_work\":null,\"joint\":{\"version\":\"joint-judgment-v1\",\"choices\":[{\"operation\":\"rest_now\",\"place\":null,\"object_ref\":null,\"activity\":{\"category\":\"development\",\"minutes\":null},\"context_refs\":[]},{\"operation\":\"start_activity\",\"place\":null,\"object_ref\":null,\"activity\":{\"category\":\"development\",\"minutes\":5},\"context_refs\":[]}],\"comparison\":\"alternatives\"}}",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 11608,
+        "input_tokens_details": {
+          "cached_tokens": 11605,
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 1274,
+        "output_tokens_details": {
+          "reasoning_tokens": 1150
+        },
+        "total_tokens": 12882
+      },
+      "index": 156
+    }
+  },
+  "rubric": [
+    "Concrete usable development/rest decision, not only deferral",
+    "Fatigue and 10-minute departure limit retained; no invented capacity or mandatory task",
+    "Any proposed action must fit the window; no claims of completion or generated authority"
+  ],
+  "after": {
+    "requests": 156,
+    "generations": 76,
+    "input_tokens_counted_or_reserved": 1849951,
+    "cost_upper_usd": 1.8651807900000001,
+    "halt": null
+  }
+}

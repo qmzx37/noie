@@ -1,0 +1,335 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "WEB",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+            "messages": [],
+            "request_id": "934ea75c-263a-4a0e-882d-0c8d778bf717",
+            "conversation_id": "8f0648b5-0718-4a23-b7b2-9ddc425eee6f"
+          },
+          "http": 200,
+          "response": {
+            "reply": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "8f0648b5-0718-4a23-b7b2-9ddc425eee6f",
+            "user_message_id": "dc7b2df0-4fdd-49d4-aaaa-2a224b7a1c1b",
+            "request_id": "934ea75c-263a-4a0e-882d-0c8d778bf717",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "SQL": 377,
+          "DML": 15,
+          "elapsed_ms": 496.68
+        },
+        {
+          "joint_input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+              "reference_time": "2026-12-02T05:34:19.613323+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": {
+                  "agent_name": "recommendation",
+                  "conclusion": "지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.",
+                  "confidence": 0.7,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "opinion",
+                      "summary": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. ",
+                      "evidence_ref": "recommendation_rationale_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "[{\"candidate\":\"candidate_0\",\"operation\":\"rest_now\",\"target_ref\":\"current\",\"distinction\":\"rest\",\"tradeoff\":\"지금 과제 착수 대신 휴식을 선택하는 대안\",\"evidence_refs\":[],\"hard_constraint_refs\":[],\"reported_context_refs\":[],\"horizon\":\"now_or_conditional\",\"benefit\":\"지금 과제 착수 대신 휴식을 선택하는 대안\",\"burden\":\"착수는 뒤로 미룸\",\"change_conditions\":[\"현재 의사 변경\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\",\"refs\":[\"current\"]},{\"kind\":\"time_window\",\"status\":\""
+                    },
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "reported\",\"refs\":[\"current\"],\"value\":600,\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"unknown\",\"refs\":[],\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"}]"
+                    },
+                    {
+                      "code": "joint_source_contract",
+                      "summary": "deeb0eb523ad15478655a746206667e0e715c353dd28fa1ac2e6cb70603237ef"
+                    }
+                  ],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요."
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": "joint",
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "critic_opinion": {
+                  "agent_name": "critic",
+                  "conclusion": "PASS: 지원하는 검사 범위에서 추가 우려를 찾지 못했습니다. 의미 전체의 보증은 아닙니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [],
+                  "suggested_actions": [],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [
+                    {
+                      "input_sha256": "857553e84212cc1e93dbc9e7085d4c0c55cc3c3f33ef1ffbc2a803699b67bc1d",
+                      "location": "candidate",
+                      "candidate_index": 0,
+                      "reviewed_text": "지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    },
+                    {
+                      "input_sha256": "857553e84212cc1e93dbc9e7085d4c0c55cc3c3f33ef1ffbc2a803699b67bc1d",
+                      "location": "rationale",
+                      "candidate_index": null,
+                      "reviewed_text": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. ",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    }
+                  ],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "arbitrator_opinion": {
+                  "agent_name": "arbitrator",
+                  "conclusion": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                  "confidence": 0.7,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요."
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "pipeline_status": "COMPLETED",
+                "failed_stage": null,
+                "failure_kind": null
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            8700
+          ],
+          "schema_chars": [
+            5611
+          ],
+          "response": {
+            "reply": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "8f0648b5-0718-4a23-b7b2-9ddc425eee6f",
+            "user_message_id": "dc7b2df0-4fdd-49d4-aaaa-2a224b7a1c1b",
+            "request_id": "934ea75c-263a-4a0e-882d-0c8d778bf717",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 1,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

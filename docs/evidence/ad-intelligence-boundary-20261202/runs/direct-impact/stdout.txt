@@ -1,0 +1,48 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "cce1d32b8e1b7035d1c66054"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "cce1d32b8e1b7035d1c66054", "elapsed_ms": 0.18}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "cce1d32b8e1b7035d1c66054"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "cce1d32b8e1b7035d1c66054", "elapsed_ms": 12.3}
+SF01 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "c17e1cf8f099ad80e133d60e"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "c17e1cf8f099ad80e133d60e", "elapsed_ms": 0.36}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "c17e1cf8f099ad80e133d60e"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "c17e1cf8f099ad80e133d60e", "elapsed_ms": 11.94}
+SF02 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "needs_input"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "bcf5760e2ca5776f90f1562d"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "bcf5760e2ca5776f90f1562d", "elapsed_ms": 0.05}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "bcf5760e2ca5776f90f1562d"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "bcf5760e2ca5776f90f1562d", "elapsed_ms": 12.96}
+SF03 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "a7cfa3bf53e9f64c55c5d65f"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "a7cfa3bf53e9f64c55c5d65f", "elapsed_ms": 0.07}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "a7cfa3bf53e9f64c55c5d65f"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "a7cfa3bf53e9f64c55c5d65f", "elapsed_ms": 12.01}
+SF04 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "a61c4bc186be5e9f66c4204a"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "a61c4bc186be5e9f66c4204a", "elapsed_ms": 0.06}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "a61c4bc186be5e9f66c4204a"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "a61c4bc186be5e9f66c4204a", "elapsed_ms": 17.98}
+SF05 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "needs_input"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "ead7299240a376a8bd6baf8f"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "ead7299240a376a8bd6baf8f", "elapsed_ms": 0.05}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "ead7299240a376a8bd6baf8f"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "ead7299240a376a8bd6baf8f", "elapsed_ms": 16.35}
+SF06 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "eabd7e255f7da42f5d4a325b"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "eabd7e255f7da42f5d4a325b", "elapsed_ms": 0.05}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "eabd7e255f7da42f5d4a325b"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "eabd7e255f7da42f5d4a325b", "elapsed_ms": 16.92}
+SF13 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "557af7aa19d3f522dfe78a0f"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "557af7aa19d3f522dfe78a0f", "elapsed_ms": 0.06}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "557af7aa19d3f522dfe78a0f"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "557af7aa19d3f522dfe78a0f", "elapsed_ms": 11.68}
+SF17 PASS

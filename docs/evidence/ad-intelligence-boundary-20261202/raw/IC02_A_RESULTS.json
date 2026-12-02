@@ -1,0 +1,36 @@
+{
+  "before": {
+    "requests": 158,
+    "generations": 77,
+    "input_tokens_counted_or_reserved": 1857621,
+    "cost_upper_usd": 1.8735099900000003,
+    "halt": null
+  },
+  "scope": "actual basic IC02 control, not fresh NOIE /chat or actual product fix",
+  "output": "18시까지 15분이니, 연락은 더 보내지 않고 실내에서 짧게 준비하는 쪽이 좋아 보여요.\n\n- **바로 출발 준비:** 17:45–17:55 필요한 것만 챙기고, 17:55–18:00 출발 직전 확인하기. 시간에 쫓길 가능성을 줄여요.\n- **준비와 마음 돌보기:** 17:45–17:50 잠깐 숨 고르기나 조용한 음악 듣기, 17:50–17:57 준비하기, 17:57–18:00 확인하고 나가기. 걱정을 잠시 다른 데로 돌릴 수 있어요.\n\n준비에 얼마나 걸릴지 모르니, 불확실하면 두 번째 선택에서도 마음 돌보는 시간을 줄이고 출발 준비를 먼저 해두세요.",
+  "status": "completed",
+  "index": 160,
+  "usage": {
+    "input_tokens": 247,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 285,
+    "output_tokens_details": {
+      "reasoning_tokens": 94
+    },
+    "total_tokens": 532
+  },
+  "after": {
+    "requests": 160,
+    "generations": 78,
+    "input_tokens_counted_or_reserved": 1858115,
+    "cost_upper_usd": 1.8744693000000001,
+    "halt": null
+  }
+}

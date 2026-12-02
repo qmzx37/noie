@@ -1,0 +1,210 @@
+NOIE intelligence bottleneck isolation and focused input improvement
+2026-12-02 Asia/Seoul
+
+1. Baseline and bounded result
+Started clean at66557346bfee591747348feafa522d9daf2df1cd. Both accepted products
+cbb59fb4 and55b0ca1a are ancestors. Current branch/worktree unchanged:
+dev/noie-ad-integration-20261130 / ad-integration-20261130.
+New verified product4a3fc48ab0c1f8e8f8e65ed5bae1dfb217fb738e changes only the
+activity-only Recommendation system-prefix selection and its focused tests.
+No new Agent, policy authority, UI, schema relaxation or additional Guard rule.
+Integration PARTIAL, Release BLOCKED. Earlier original FAILs are not overwritten.
+
+2. What was actually compared, not a repeated full /chat benchmark
+Only seven remaining approved API requests were used. No new full /chat inference,
+model/access probe, billing endpoint or operating data transmission. Exact
+synthetic inputs/raw outputs and complete cumulative ledger are under raw/.
+
+State A/B was a complete3-request batch reserved before any dispatch: one A count,
+A generation and B generation using B's preserved exact count-cache entry11608.
+Maximum simultaneous reserved input524288+65536+12632=602456, within remaining
+662273; worst batch costUS$0.62346504 plus priorUS$1.85036643 withinUS$3. Thus the
+experiment could finish within its budget, unlike a new whole /chat.
+Then independently complete C2-request and IC02-basic2-request batches were each
+fully reserved before their own first dispatch. No API budget was reset/extended.
+
+State A: same original question/source facts, a basic decision schema and neutral
+constraints, no evaluation answer. State B: exact current pre-change captured
+Recommendation request152, including original purpose, reference-time snapshot,
+all source facts and strict schema. State C: request captured from the actual
+modified adapter, with exact B payload/schema/purpose suffix and only a different
+base-role prefix. A/B/C all gpt-6-luna, medium reasoning,8192 output, Standard,
+store:false, SDK retries0. No seed guarantee, no blinded independent judge.
+Same requested budget does not imply equal realized reasoning compute.
+
+Actual generations:
+ A155: input308, output370, reasoning207. Chooses5min rest before departure,
+ compares postponing development, states preparation-time uncertainty.
+ B156: input11608, output1274, reasoning1150. Typed rest_now(development target,
+ null minutes) plus start_activity5min, comparison=alternatives, current ref.
+ C158: input3835, output446, reasoning351. Typed rest_now(development target,
+ null minutes), comparison=null, current ref. It independently selects rest;
+ the server supplies bounded publication wording, not the winner.
+All three are useful State candidate-generation PASS in this one-sample boundary
+scope. A is a basic reasoning control, not NOIE product output. B and C candidates
+also pass actual product validation/publication when replayed below.
+
+Crucially, unchanged B succeeded this time after the historical identical input
+had returned an empty candidate152. Therefore the old failures are not proof of
+a permanently incapable base model or an always-failing schema. Sampling /
+instruction-following variability remains. C's success does not establish that
+prompt shortening caused semantic recovery or increased reliability.
+
+3. Implemented input boundary and measured effect
+The former activity-only specialist inherited the entire Orchestrator routing
+prompt: Relationship Record, Body/Cognitive Record, other domains and Tool action
+formats despite this call forbidding those actions. The shared base also describes
+primary_action/action-array serialization while the activity-only strict schema
+requires actions[] and a typed joint target. This is a concrete role/scope mismatch,
+not evidence that user purpose or fatigue was lost before generation.
+
+The new activity_system_prompt reuses the original Recommendation policy section
+and CHOICE_CONTRACT verbatim; a short role header distinguishes policy semantics
+from legacy serialization examples and points to the supplied schema/profile.
+All existing purpose instructions, source evidence, review_facts, time constraints,
+schema, private-model access, review/Guard, Receipt and execution checks stay.
+No facts or mandatory source checks were deleted. No answer-specific choice or
+fatigue winner was added. Other Place/Object/mixed/non-activity paths retain the
+old system prefix, verified in NB03. No production Orchestrator prompt change.
+
+B/C capture proves equal user payload, schema, full purpose suffix, model,
+reasoning and output cap. System chars26668->8308; actual input tokens11608->3835
+(7773 fewer, about67%). This is a measured input-size reduction for this fixture,
+not a general performance, latency, intelligence or reliability improvement.
+The schema itself is NOT simplified in C, so schema complexity's independent
+effect cannot be inferred. Authority/ownership/SourceBinding behavior unchanged.
+
+4. Failure-specific first bottlenecks and current judgments
+STATE historical FAIL preserved:
+- Original targetless rest50 fails before Critic/Arbitrator. Later152 has
+  needs_action=true with actions[] and joint=null, also before reviewers.
+- Full purpose/target/fatigue/departure question was provided; missing canonical
+  Body before judgment follows the existing post-response background lifecycle.
+  No retroactive Body input or new Record prerequisite was created.
+- New B/C valid candidates pass current deterministic Critic/Arbitrator/Guard
+  and source checks in replay; those checks are not intrinsically blocking every
+  valid rest result. This is not a fresh complete actual-model /chat PASS and
+  does not retroactively repair old model outputs or prove stable generation.
+
+IC01 original FAIL preserved; no new actual IC01 call:
+- Retrieval selected the valid quiet-writing preference. The model received
+  current plus memory_0 with exact report and external-library uncertainty.
+- Generation129 selects distinct typed editing methods but context_refs[] and
+  used_evidence_refs=[current]. First rejection is whole-set supplied-ref binding
+  before Critic/Arbitrator, not loss of Memory or an arbitrary public Guard block.
+- A ref alone would not prove meaning use. Existing renderer attribution and
+  conditional wording demonstrate a product contract only. Independent model
+  use of the preference, choice flexibility and causal contribution remain FAIL /
+  unverified, not fixed by the new source-role prefix.
+- Frozen related/unrelated Memory counterfactual proposal is in
+  MEMORY_COUNTERFACTUAL_PLAN.json. It requires meaningful candidate/reason effects
+  or an honest inconclusive result, not merely ref/quote presence. It is NOT_RUN.
+  Current whole-set ref/source obligations are not weakened to force that test.
+
+IC02 original NOIE FAIL preserved; new basic control PASS only:
+- Original now17:45/depart18:00 and current no-more-contact intent were in the
+  ordinary model input. Selected short-indoor-preparation Memory was present.
+- Routing134 chose Emotion Record, not Recommendation, so the final ordinary
+  Lv3 reply139 never entered Lv4 candidate comparison/Critic/Arbitrator/Guard.
+- Its10min packing plus another10min resting and later final preparation was
+  actually returned AND stored as assistant content, not a rejected candidate.
+  NB08 verifies that exact stored/returned equality. No validated duration list
+  was available at that free-text boundary to sum. The original15min rubric FAIL
+  remains. The activity-only input fix does not affect this ordinary route.
+- New basic control160 uses the same gpt-6-luna/low/8192 as original139, the exact
+  original question, selected Memory and attributed state-summary meaning, but
+  removes general personality/project/duplicated emotion presentation. It is
+  plaintext like the old response, not a stronger model or medium-reasoning rerun.
+- It independently calculates15min and compares two plans:10+5min, or5+7+3min,
+  no new contact, unknown preparation time acknowledged with a conditional
+  reduction of the optional rest period. This one basic-control meaning PASS
+  shows that the model can solve the constraint in a simpler context, not that
+  NOIE IC02 is fixed or that input structure is conclusively the sole cause.
+  No keyword route patch, generated-time parser or server-authored plan added.
+
+WORK ORDER inherited limited question PASS:
+- The already approved question/publication/reload behavior is reused, not rerun
+  through a paid full inference or mislabeled as an ordered-task plan.
+- NB07 supplies two supported distinct intended tasks and verifies task_list
+  clarification is rejected rather than claiming that the list is missing.
+- Actual concrete ordering with sufficient tasks/dependencies is NOT_RUN here.
+  The current generic planning renderer is not a permutation/dependency-aware
+  ordered-plan contract. Blocking the inappropriate question is not actual
+  ordered-plan success; no broad composite-plan implementation was added.
+
+5. Critic, Arbitrator, reconsideration and publication responsibilities
+Invalid envelopes/whole evidence binding fail before reviewers; they do not
+qualify for arbitrary rewriting/retry. Independent B/C rest choices validate
+successfully. Actual /chat NB05/NB06 replay uses current source creation and RAM
+storage: Recommendation1/Action1, Daily0/GoalProgress0, identical request replay,
+no additional model callback or duplicate record. Other model boundaries are
+controlled, not independently inferred. Reviewers remain existing deterministic
+Specialists, not hidden extra LLM calls. Reconsideration ceiling1, total generation
+ceiling24, model-before/after and execution revalidation all unchanged.
+No source/approval/Receipt is transferred from the original request: only captured
+candidate JSON is replayed against a new synthetic report and its own authority.
+
+6. Verification and browser scope
+Before original66557346 with same new tests: NB01 FAIL (unrelated routing role),
+NB02/03/04/07/08 PASS. After: NB01-NB08 eight PASS. Only NB01 is counted as the
+before/after role-boundary improvement, not eight original intelligence failures.
+Direct impacts SF01/02/03/04/05/06/13/17 eight PASS; existing targets, malformed
+outputs, typed vs free question, Memory omission, replay and reading exclusion.
+Already accepted broad A-D,21+1+5 and prior Chrome3 suites are not rerun.
+AST522 PASS; TypeScript PASS in exact100-file matching existing isolated mobile
+copy; git diff --check PASS. No backend/mobile schema/Migration or UI changes.
+
+Actual Chrome158.0.8127.38 one representative State C replay PASS, screenshots
+visually inspected: correct rest choice visible, source-verified reload visible,
+saved sessions byte-identical, model/auto-chat on reload0, duplicate0, Daily/GP0.
+Existing built mobile reused after100 source hashes match. It uses current actual
+RAM/ASGI with captured generation158 at Recommendation boundary; other model
+outputs and auth are synthetic. NOT a new full actual-model /chat or native PASS.
+Task-owned Chrome/host/backend workers stopped. No first-render exposure challenge.
+
+Preparation incidents preserved/explained, not counted as product defects:
+- Initial baseline archive used default tar with ZIP reader; fixed --format=zip.
+- First NB03 fixture used plain Place text where DTO JSON was required; corrected
+  to existing PlaceContext fields, same assertion. Original after run retains FAIL.
+- Baseline archive intentionally lacked docs; NB08 first failed to load reference
+  evidence. Explicit read-only original repository reference fixes fixture access.
+- Initial scoped-prefix prototype used the wrong section-title suffix and failed
+  before any C API request. Corrected to the actual existing policy marker.
+No original Assertion/rubric or old failed response was relaxed/deleted.
+
+7. Budget, usage and next minimum approval (proposal only)
+Final160/160 requests,78 generations,1,858,115 counted/reserved input,
+US$1.87446930 conservative upper. This task7API/4gen:3 count requests and4 actual
+generations (B count reused). Reported generation usage this task15998 input /
+2375 output /18373 total. These are returned usage, NOT invoices. Original401
+reservation1,050,000 input/US$1.0395 and all153 prior rows are exactly unchanged.
+No billing/account endpoint queried; actual billed cost UNKNOWN. Remaining requests0,
+nominal input641885, reservation dollarsUS$1.12553070. Durable request-cap halt set.
+No further requests, no new model or unapproved budget increase.
+
+Minimal NEXT experiment proposed, not executed: two current-adapter IC01 arms
+with valid related vs lexical-overlap unrelated Memory, one generation each,
+same question/schema/medium/8192; two count preflights plus two generations =4API.
+All four reservations must fit before dispatch. Count reserves524288 each; enforce
+each generation's count+1024<=16384 with output8192. Worst simultaneous input
+1,081,344 plus current1,858,115 =2,939,459; worst dollarsUS$1.09756416 plus current
+US$1.87446930 =US$2.97203346. Thus proposal: cumulative164API and3,000,000 counted/
+reserved input, retainUS$3 and8192 caps. It is a distinct pending approval; no
+current authorization for even a token-count call remains. Expected consumed
+reservation after successful exact counts is much smaller (~US$0.02-0.04 from
+observed inputs), but invoice unknown and transient caps cannot be ignored.
+This is only a limited counterfactual, not full A-D/comparison or complete /chat.
+No stronger/different model is presently justified by one-sample evidence; any
+such comparison needs its own exact ID/settings/cost approval.
+
+8. Remaining integration, source and handoff
+VERIFIED_SOURCE_MANIFEST.json and COMMIT_SOURCE_MATCH.json bind the tested two
+files to product4a3fc48. Product and this evidence/handoff committed separately.
+Existing A-D/H12 closures remain. PG Migration and independent Recovery race PASS
+reused; no DB/container restart/query/Migration. Original incomplete-source409
+fail-closed versus unfinished safe Recovery support remain distinct. Daily0 FAIL,
+exact Daily FK and replay NOT_RUN preserved. Object compatibility, PostgreSQL
+residual/concurrency, Safe Mode, Behavior and shared-response partial reuse HOLD.
+Actual broad A-D, comparative LLM evaluation, PostgreSQL residual/native/iPhone
+and complete State/IC02 new-model /chat remain NOT_RUN. IC01 actual failure still
+unresolved. No MIRROR/SELF/new UI/operating credentials/push/merge/deployment.

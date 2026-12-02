@@ -1,0 +1,9 @@
+{
+  "B_system_chars": 26668,
+  "C_system_chars": 8308,
+  "exact_payload": true,
+  "exact_schema": true,
+  "exact_purpose_suffix": true,
+  "exact_model_reasoning_output": true,
+  "change": "Only the shared base role/domain routing prefix; original Recommendation policy retained verbatim. No new correct answer."
+}

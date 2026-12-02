@@ -1,0 +1,104 @@
+{
+  "results": {
+    "before-final": [
+      {
+        "id": "NB01",
+        "status": "FAIL"
+      },
+      {
+        "id": "NB02",
+        "status": "PASS"
+      },
+      {
+        "id": "NB03",
+        "status": "PASS"
+      },
+      {
+        "id": "NB04",
+        "status": "PASS"
+      },
+      {
+        "id": "NB07",
+        "status": "PASS"
+      },
+      {
+        "id": "NB08",
+        "status": "PASS"
+      }
+    ],
+    "after-final": [
+      {
+        "id": "NB01",
+        "status": "PASS"
+      },
+      {
+        "id": "NB02",
+        "status": "PASS"
+      },
+      {
+        "id": "NB03",
+        "status": "PASS"
+      },
+      {
+        "id": "NB04",
+        "status": "PASS"
+      },
+      {
+        "id": "NB05",
+        "status": "PASS"
+      },
+      {
+        "id": "NB06",
+        "status": "PASS"
+      },
+      {
+        "id": "NB07",
+        "status": "PASS"
+      },
+      {
+        "id": "NB08",
+        "status": "PASS"
+      }
+    ],
+    "direct-impact": [
+      {
+        "id": "SF01",
+        "status": "PASS"
+      },
+      {
+        "id": "SF02",
+        "status": "PASS"
+      },
+      {
+        "id": "SF03",
+        "status": "PASS"
+      },
+      {
+        "id": "SF04",
+        "status": "PASS"
+      },
+      {
+        "id": "SF05",
+        "status": "PASS"
+      },
+      {
+        "id": "SF06",
+        "status": "PASS"
+      },
+      {
+        "id": "SF13",
+        "status": "PASS"
+      },
+      {
+        "id": "SF17",
+        "status": "PASS"
+      }
+    ]
+  },
+  "AST": 522,
+  "AST_status": "PASS",
+  "TypeScript": "PASS exact100-file isolated copy",
+  "Chrome": "1 PASS actual Chrome / actual RAM-ASGI / captured C replay, NOT fresh complete model /chat",
+  "mobile_changed": false,
+  "diff_check": "PASS"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "StateC",
+    "mode": "current",
+    "chrome": "158.0.8127.38",
+    "scope": "actual generation158 Recommendation replay; other boundaries controlled, NOT fresh full /chat inference",
+    "status": "PASS",
+    "auto_chat_on_reload": 0,
+    "storage_unchanged": true,
+    "duplicates": 0,
+    "page_errors": [],
+    "worker_stopped": true
+  }
+]

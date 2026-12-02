@@ -1,0 +1,122 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n14:34\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 연결 전환 검증\n+\n지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n제안 · 활동 완료의 근거가 아니에요\nnoie 답변\n일반 답변\n보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.\n상태 요약\nSynthetic state\n감정 분석\n지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n1차 반응\n호감 like\nMid\n불호 dislike\nLow\n2차 감정 8축\nF 공포\nLow\nA 분노\nLow\nD 우울\nLow\nJ 기쁨\nLow\nC 호기심\nLow\nG 욕구\nLow\nT 긴장\nLow\nR 안정\nLow\nsource\nrule_based\n저장 판단 보기\n개발자 정보 보기\n전송",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"8f0648b5-0718-4a23-b7b2-9ddc425eee6f\",\"messages\":[{\"id\":\"user-1796189659501-zhskn8s0vwd\",\"role\":\"user\",\"text\":\"지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\",\"createdAt\":\"2026-12-02T05:34:19.501Z\"},{\"id\":\"assistant-1796189659501-11xtptcapd\",\"role\":\"assistant\",\"text\":\"보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.\",\"reply\":\"보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"8f0648b5-0718-4a23-b7b2-9ddc425eee6f\",\"messageId\":\"dc7b2df0-4fdd-49d4-aaaa-2a224b7a1c1b\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\",\"normalizedText\":\"지금 피곤하고 출발까지 10분 남았어 개발을 시작할지 잠깐 쉴지 추천해줘\",\"confidence\":1,\"reason\":\"원문에 결속된 완료 보고 확인 없음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T05:34:19.501Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:34:20.018Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "77aac36afe04447b77ffde5f1deb54aaf5a8e2dc2bd858e3780a2b887b925099",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": [
+      {
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "result": {
+          "outcome": "recommendation_suggested",
+          "data": {
+            "recommendation_id": "cbb69872-06d1-4a71-bbbe-fc5724bdd468",
+            "recorded": true
+          }
+        }
+      }
+    ]
+  },
+  "observer": {
+    "installedAt": 57.600000001490116,
+    "readyState": "loading",
+    "mutationCount": 32,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 229.40000000596046,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 229.60000000149012,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 229.60000000149012,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 229.60000000149012,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 229.60000000149012,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 229.60000000149012,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 229.60000000149012,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 229.60000000149012,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 229.60000000149012,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 229.60000000149012,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 229.60000000149012,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 229.60000000149012,
+        "kind": "added",
+        "text": "14:34"
+      }
+    ],
+    "responses": [],
+    "storage": [
+      {
+        "at": 266.6000000014901,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"8f0648b5-0718-4a23-b7b2-9ddc425eee6f\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 838.7000000029802,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"8f0648b5-0718-4a23-b7b2-9ddc425eee6f\",\"messages\":[{\"id\":\"user-1796189659501-zhskn8s0vwd\",\"role\":\"user\",\"text\":\"지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\",\"createdAt\":\"2026-12-02T05:34:19.501Z\"},{\"id\":\"assistant-1796189659501-11xtptcapd\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-12-02T05:34:19.501Z\",\"pendingChat\":{\"requestId\":\"934ea75c-263a-4a0e-882d-0c8d778bf717\",\"accountNamespace\":\"noie_u_874474dd78529c061872ac3a5db1786ee51e47206894214a8ed601ebc21e091e\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796189659501-zhskn8s0vwd\",\"originalText\":\"지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\",\"createdAt\":\"2026-12-02T05:34:19.501Z\",\"conversationId\":\"8f0648b5-0718-4a23-b7b2-9ddc425eee6f\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:34:19.501Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 838.9000000059605,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"8f0648b5-0718-4a23-b7b2-9ddc425eee6f\",\"messages\":[{\"id\":\"user-1796189659501-zhskn8s0vwd\",\"role\":\"user\",\"text\":\"지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\",\"createdAt\":\"2026-12-02T05:34:19.501Z\"},{\"id\":\"assistant-1796189659501-11xtptcapd\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-12-02T05:34:19.501Z\",\"pendingChat\":{\"requestId\":\"934ea75c-263a-4a0e-882d-0c8d778bf717\",\"accountNamespace\":\"noie_u_874474dd78529c061872ac3a5db1786ee51e47206894214a8ed601ebc21e091e\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796189659501-zhskn8s0vwd\",\"originalText\":\"지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\",\"createdAt\":\"2026-12-02T05:34:19.501Z\",\"conversationId\":\"8f0648b5-0718-4a23-b7b2-9ddc425eee6f\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:34:19.501Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1354.2000000029802,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"8f0648b5-0718-4a23-b7b2-9ddc425eee6f\",\"messages\":[{\"id\":\"user-1796189659501-zhskn8s0vwd\",\"role\":\"user\",\"text\":\"지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\",\"createdAt\":\"2026-12-02T05:34:19.501Z\"},{\"id\":\"assistant-1796189659501-11xtptcapd\",\"role\":\"assistant\",\"text\":\"보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.\",\"reply\":\"보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"8f0648b5-0718-4a23-b7b2-9ddc425eee6f\",\"messageId\":\"dc7b2df0-4fdd-49d4-aaaa-2a224b7a1c1b\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\",\"normalizedText\":\"지금 피곤하고 출발까지 10분 남았어 개발을 시작할지 잠깐 쉴지 추천해줘\",\"confidence\":1,\"reason\":\"원문에 결속된 완료 보고 확인 없음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T05:34:19.501Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:34:20.018Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"8f0648b5-0718-4a23-b7b2-9ddc425eee6f\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}
