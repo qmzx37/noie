@@ -1,11 +1,15 @@
 """기존 joint 후보의 활동/시간 의미. DB 접근과 자유문장 재게시를 하지 않습니다."""
 from datetime import datetime
+import re
 from typing import Literal
 from pydantic import Field
 from agent.lv4.schemas import ContractModel
 
 OPERATIONS={'start_activity','prepare_activity','defer_activity','rest_now'}
-LABELS={'study':'공부','development':'개발','assignment':'과제'}
+LABELS={'study':'공부','development':'개발','assignment':'과제','writing':'글 다듬기','planning':'작업 순서 정리','departure':'출발 준비'}
+EXTENDED_WORDS={'writing':('원고','글쓰기','글을','문장','퇴고','편집'),
+    'planning':('작업순서','우선순위','일의순서','할일순서','뭐부터'),
+    'departure':('출발','외출준비','나갈준비')}
 READINESS_QUESTION='지금 제안할 활동에 쓸 시간 범위를 알려주실래요?'
 
 
@@ -14,14 +18,43 @@ class ReadinessRequired(ValueError):
 
 
 class ActivityTarget(ContractModel):
-    category:Literal['study','development','assignment']
+    category:Literal['study','development','assignment','writing','planning','departure']
     minutes:int|None=Field(default=None,strict=True,ge=1,le=120)
+
+
+def purpose_clauses(question):
+    # An explicit new own/current clause need not inherit a preceding declined noun.
+    # Keep reported/third-person/hypothetical scopes outside this bounded split.
+    clauses=[question]
+    if not re.search(r'친구|동료|그녀|그사람|만약|가정|["“”‘’]',question):
+        anchors=r'나는|저는|내가|제가'
+        if re.match(r'\s*(?:새(?:로운)?|기존|다른|추가)\s+\S+(?:은|는|이|가)\s',question):
+            anchors+='|오늘은|지금은|현재는'
+        clauses=re.split(r'(?:않고|말고|대신)\s+(?=(?:'+anchors+r')\s)',question)
+    return clauses
 
 
 def categories(question):
     from agent.lv4.recommendation_specialist import GOAL_WORDS,_context_clauses
-    return {name for clause in _context_clauses(question,nominal_subjects=('일정','상태','목표'))
-        for name,words in GOAL_WORDS.items() if any(w in clause for w in words)}
+    clauses=purpose_clauses(question)
+    return {name for part in clauses for clause in _context_clauses(part,nominal_subjects=('일정','상태','목표'))
+        for name,words in {**GOAL_WORDS,**EXTENDED_WORDS}.items() if any(w in clause for w in words)}
+
+
+def reported_window(question):
+    """Only explicit own departure/deadline intervals; never inferred task duration."""
+    from agent.lv4.recommendation_specialist import _context_clauses
+    values=[]
+    for clause in _context_clauses(question,factual=True):
+        for m in re.finditer(r'(?:출발|마감|약속|일정시작)(?:전)?까지(\d{1,3})(분|시간)남',clause):
+            values.append(int(m[1])*(60 if m[2]=='분' else 3600))
+        now=re.search(r'(?:지금|현재)(?:은|는)?(\d{1,2})시(?:(\d{1,2})분)?',clause)
+        end=re.search(r'(\d{1,2})시(?:(\d{1,2})분)?(?:에|까지)?(?:출발|마감|나가)',clause)
+        if now and end:
+            nh,nm,eh,em=int(now[1]),int(now[2] or 0),int(end[1]),int(end[2] or 0)
+            if nh<24 and eh<24 and nm<60 and em<60 and 0<=(eh*60+em)-(nh*60+nm)<=720:
+                values.append(((eh*60+em)-(nh*60+nm))*60)
+    return min(values) if values else None
 
 
 def policy(option,question,rows,now,*,captured_at=None):
@@ -33,7 +66,8 @@ def policy(option,question,rows,now,*,captured_at=None):
     if target is None or target.category not in categories(question):raise ValueError('activity_current_purpose_unconfirmed')
     if option.operation not in OPERATIONS:raise ValueError('activity_operation_invalid')
     if option.operation in {'rest_now','defer_activity'} and target.minutes is not None:raise ValueError('activity_duration_irrelevant')
-    attitudes=operation_attitudes(question,GOAL_WORDS)
+    attitudes={}
+    for part in purpose_clauses(question):attitudes.update(operation_attitudes(part,{**GOAL_WORDS,**EXTENDED_WORDS}))
     attitude=attitudes.get(target.category)
     if option.operation in {'start_activity','prepare_activity'} and attitude and attitude.kind=='forbid':raise ValueError('activity_current_decline')
     selected={ref:rows[ref] for ref in option.refs()}
@@ -54,6 +88,10 @@ def policy(option,question,rows,now,*,captured_at=None):
     if current['budget_seconds'] is not None:
         elapsed=max(0,(now-captured_at).total_seconds()) if captured_at else 0
         budgets.append(max(0,current['budget_seconds']-elapsed))
+    reported=reported_window(question)
+    if reported is not None:
+        elapsed=max(0,(now-captured_at).total_seconds()) if captured_at else 0
+        budgets.append(max(0,reported-elapsed))
     budget=min(budgets) if budgets else None
     if busy and option.operation!='defer_activity':raise ValueError('activity_ongoing_schedule')
     if option.operation in {'start_activity','prepare_activity'} and budget is not None:
@@ -79,6 +117,30 @@ def render_activity(option,question,rows,now,*,expression_version='comparison-v1
         'defer_activity':f'지금 {label} 시작은 미루고, 일정과 의사를 다시 확인한 뒤 선택해 보세요.',
         'rest_now':f'지금은 잠시 쉬는 쪽을 제안해요. {label}를 할지는 이후 다시 선택할 수 있어요.'}
     action=actions[option.operation]
+    memory_reason=''
+    if expression_version=='comparison-v3' and option.activity.category in EXTENDED_WORDS:
+        category=option.activity.category
+        if category=='writing':
+            actions['start_activity']=f'{amount}원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요.'
+            actions['prepare_activity']=f'{amount}고칠 부분과 수정 기준을 먼저 표시한 뒤 원고를 다듬는 쪽을 제안해요.'
+        elif category=='planning':
+            actions['start_activity']=f'{amount}할 일을 적고, 마감과 선행 조건을 확인해 먼저 할 일을 고르는 쪽을 제안해요.'
+            actions['prepare_activity']=f'{amount}작업들을 작은 단계로 나누고, 먼저 필요한 단계부터 순서를 정하는 쪽을 제안해요.'
+        elif category=='departure':
+            actions['start_activity']=f'{amount}출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.'
+            actions['prepare_activity']=f'{amount}출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.'
+        action=actions[option.operation]
+        selected=[rows[r] for r in option.refs() if rows[r]['domain']=='memory']
+        relevant=[r for r in rows.values() if r['domain']=='memory' and any(w in r['summary'] for w in EXTENDED_WORDS[category])]
+        if selected and (len(selected)>2 or any(r not in relevant for r in selected)):
+            raise ValueError('activity_memory_unrelated')
+        if relevant and not selected:raise ValueError('activity_memory_omitted')
+        if selected:
+            import json
+            quotes=' / '.join(json.dumps(r['summary'][:120]+('...' if len(r['summary'])>120 else ''),ensure_ascii=False) for r in selected)
+            memory_reason=f'당시 사용자 보고 {quotes}를 현재 {label}의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. '
+            if option.operation=='start_activity':
+                action='위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, '+action
     if expression_version=='comparison-v1':
         if info['budget_seconds'] is None and option.operation in {'start_activity','prepare_activity'}:action='그 시간을 낼 수 있다면, '+action
     elif option.operation in {'start_activity','prepare_activity'}:
@@ -90,7 +152,7 @@ def render_activity(option,question,rows,now,*,expression_version='comparison-v1
     if info['schedule_refs'] or info['budget_seconds'] is not None:reason+='확인된 시간 제약 안에서만 시작 후보를 남겼어요. '
     if info['current_attitude']=='avoid':reason+='내키지 않는다는 현재 선호는 금지와 구분해 참고했어요. '
     if any(row['domain']=='goal' for row in rows.values()):reason+='과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. '
-    reason+='시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. '
+    reason+=memory_reason+'시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. '
     return action,reason,''
 
 

@@ -14,6 +14,7 @@ from .place_question import PlaceQuestion
 from .object_question import ObjectQuestion
 from agent.place_suggestion import PlaceSuggestion
 from agent.joint_judgment import JointPlan
+from agent.activity_question import ActivityQuestion
 
 from .recommendation_context import RecommendationContext, related_relationship, relationship_choice, relationship_evidence_summary, selected_memories
 from .state_specialist import state_review_issues, fuse_state, with_fusion_summary, StateFusion
@@ -37,6 +38,7 @@ class RecommendationDecision(ContractModel):
     object_question: ObjectQuestion | None = None
     place_suggestion: PlaceSuggestion | None = None
     joint: JointPlan | None = None
+    activity_question: ActivityQuestion | None = None
     candidate_exclusions: tuple[ShortText,...] = Field(default=(),max_length=2)
     candidate_reviews: tuple[dict,...] = Field(default=(),max_length=2)
     semantic_candidates: tuple[SemanticCandidate, ...] = Field(default=(), max_length=2)
@@ -48,11 +50,14 @@ class RecommendationDecision(ContractModel):
         if len(set(self.used_evidence_refs)) != len(self.used_evidence_refs):
             raise ValueError("근거 참조는 중복될 수 없습니다.")
         if self.reasoning_checks and (self.recommendation is None or self.needs_user_input or
-                any((self.joint,self.future_work,self.place_suggestion,self.place_question,self.object_question,self.semantic_profile))):
+                any((self.joint,self.future_work,self.place_suggestion,self.place_question,self.object_question,self.semantic_profile,self.activity_question))):
             raise ValueError('Argument mappings are limited to ordinary recommendation review')
         if self.joint is not None and (self.needs_user_input or self.input_question is not None or any((self.place_question,self.object_question,self.place_suggestion,self.future_work,self.semantic_profile))):
             raise ValueError('joint_decision_invalid')
-        if self.needs_user_input and (self.recommendation is not None or (self.input_question is None and self.place_question is None and self.object_question is None)):
+        if self.activity_question is not None and (not self.needs_user_input or self.recommendation is not None or self.input_question is not None
+                or any((self.joint,self.future_work,self.place_suggestion,self.place_question,self.object_question,self.semantic_profile))
+                or self.used_evidence_refs!=['current']):raise ValueError('activity_question_decision_invalid')
+        if self.needs_user_input and (self.recommendation is not None or (self.input_question is None and self.place_question is None and self.object_question is None and self.activity_question is None)):
             raise ValueError("필수 정보 질문은 추천 없이 명확한 질문으로 반환해야 합니다.")
         if not self.needs_user_input and self.input_question is not None:
             raise ValueError("질문은 needs_user_input과 함께 반환해야 합니다.")
@@ -509,6 +514,7 @@ class RecommendationSpecialist(SpecialistAgent):
             if decision.object_question is not None:
                 question=decision.object_question.render(request.current_utterance,{ref:available[ref].summary for ref in decision.object_question.refs()},
                     {f'object_{i}':item.label for i,item in enumerate(request.objects)})
+            if decision.activity_question is not None:question=decision.activity_question.render(request.current_utterance)
             if any(marker in question for marker in ("무조건", "너는 항상", "반드시 해야", "이번 주 못 했으니", "그래도 개발해")):
                 raise ValueError("강제 질문은 반환하지 않습니다.")
             return AgentOpinion(agent_name="recommendation", conclusion=single_clarification(question), confidence=None, evidence=[available[ref] for ref in decision.used_evidence_refs], risks=[OpinionRisk(code="insufficient_context", summary="선택 제안 전에 필수 정보가 필요합니다.")], needs_user_input=True, result_status="NEEDS_INPUT")

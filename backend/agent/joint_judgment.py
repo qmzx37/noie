@@ -54,7 +54,7 @@ class Material(ContractModel):
     captured_at:AwareDatetime
     rows:dict[str,dict]=Field(max_length=7)
     sources:tuple[dict,...]=Field(max_length=7)
-    expression_version:Literal['comparison-v1','comparison-v2']='comparison-v1'
+    expression_version:Literal['comparison-v1','comparison-v2','comparison-v3']='comparison-v1'
 
     @model_validator(mode='after')
     def current_request_only(self):
@@ -62,6 +62,8 @@ class Material(ContractModel):
         if (not self.rows or not self.sources) and (self.rows or self.sources or
                 any(c.activity is None or c.refs() for c in self.plan.choices)):
             raise ValueError('joint_empty_external_source')
+        if any(c.activity and c.activity.category in {'writing','planning','departure'} for c in self.plan.choices) and self.expression_version!='comparison-v3':
+            raise ValueError('joint_expression_version_required')
         return self
 
     def arguments(self):
@@ -275,7 +277,8 @@ def compile_material(plan,context,evidence,links):
             # Missing a supplied state/time constraint cannot authorize immediate activity.
             required={ref for ref,r in rows.items() if r['domain'] in {'body','emotion','cognitive','schedule'}}
             if not required<=set(option.refs()):raise ValueError('joint_constraint_omitted')
-            render(option,context.current_utterance,rows,context.reference_time,comparison=bool(plan.comparison))
+            render(option,context.current_utterance,rows,context.reference_time,comparison=bool(plan.comparison),
+                expression_version='comparison-v3' if option.activity and option.activity.category in {'writing','planning','departure'} else 'comparison-v2')
             target=(rows[option.object_ref].get('question_reference',{}).get('identity_id',option.object_ref) if option.object_ref else
                 rows[option.place.preference_ref]['identity'] if option.place else option.activity.category)
             key=(target,option.operation)
@@ -300,12 +303,44 @@ def compile_material(plan,context,evidence,links):
         if runtime.query()!=context.current_utterance or runtime.reported_at is None:raise ValueError('joint_current_report_unbound')
         captured=runtime.reported_at
     result=Material(plan=JointPlan(version=PROFILE,choices=tuple(valid),comparison=plan.comparison if len(valid)>1 else None),question=context.current_utterance,
-        captured_at=captured,rows=rows,sources=proofs,expression_version='comparison-v2')
+        captured_at=captured,rows=rows,sources=proofs,expression_version='comparison-v3' if any(
+            c.activity and c.activity.category in {'writing','planning','departure'} for c in valid) else 'comparison-v2')
     result.arguments()
     return result,rejected
 
 
 def marked(decision):return isinstance(decision,dict) and 'joint_judgment' in decision
+
+
+def output_schema(evidence, activity_categories):
+    """Mirror target coupling before generation; runtime source checks still apply."""
+    from copy import deepcopy
+    schema=JointPlan.model_json_schema()
+    option=schema['$defs']['JointOption']
+    external=[e.evidence_ref for e in evidence if e.source_type!='utterance']
+    refs={'type':'array','items':{'type':'string'},'maxItems':6 if external else 0}
+    if external:refs['items']['enum']=external
+    branches=[]
+    def branch(operations,target,value):
+        properties=deepcopy(option['properties'])
+        properties.update(operation={'type':'string','enum':operations},context_refs=deepcopy(refs))
+        for name in ('place','object_ref','activity'):properties[name]=value if name==target else {'type':'null'}
+        branches.append({'type':'object','properties':properties,'required':list(properties),'additionalProperties':False})
+    kinds={e.source_type for e in evidence}
+    if 'place' in kinds:branch(['consider_place','defer_place'],'place',{'$ref':'#/$defs/PlaceSuggestion'})
+    # Intersect supplied evidence with the existing runtime target contract.
+    object_types=option['properties']['object_ref'].get('anyOf',[])
+    object_refs=[e.evidence_ref for e in evidence if e.source_type=='object' and any(
+        b.get('const')==e.evidence_ref or e.evidence_ref in b.get('enum',()) for b in object_types)]
+    if object_refs:branch(['continue_use','check_use','review_repair','review_replacement','defer_decision'],'object_ref',{
+        'type':'string','enum':object_refs})
+    if activity_categories:
+        for ops,minutes in ((['start_activity','prepare_activity'],{'anyOf':[{'type':'integer','minimum':1,'maximum':120},{'type':'null'}]}),
+                (['rest_now','defer_activity'],{'type':'null'})):
+            branch(ops,'activity',{'type':'object','properties':{'category':{'type':'string','enum':sorted(activity_categories)},'minutes':minutes},
+                'required':['category','minutes'],'additionalProperties':False})
+    schema['$defs']['JointOption']={'anyOf':branches}
+    return schema
 
 
 def require_arguments(arguments,decision):

@@ -103,6 +103,7 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
     place_suggestions = []
     joint_materials=[]
     readiness_questions=[]
+    activity_questions=[]
     profile_inputs, profile_errors = [], []
     links = ()
     final_check = None
@@ -234,6 +235,9 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
                     'candidate_reviews':tuple(review_material(material))})
         if result.future_work is not None:
             future_choices.append(result.future_work)
+        if result.activity_question is not None:
+            if model_refs!=('current',):raise PrivateModelAccessDenied
+            activity_questions.append(result.activity_question.render(context.current_utterance))
         if result.place_question is not None:
             choice = result.place_question
             if (set(model_refs) != {'current', *choice.refs()}
@@ -394,6 +398,18 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
             raise PrivateModelAccessDenied
         final_check();return reply
     result._readiness_check=readiness_check
+    def activity_question_check(checked):
+        if not activity_questions:return None
+        reply=activity_questions[-1]
+        if (_decision_fingerprint(checked,context.current_utterance)!=expected_review or final_check is None
+                or not _evidence_complete(result,checked) or result._relationship_inputs
+                or checked.recommendation_opinion is None or checked.recommendation_opinion.conclusion!=reply
+                or checked.recommendation_opinion.result_status!='NEEDS_INPUT' or checked.critic_opinion is None
+                or any(r.code!='upstream_needs_input' for r in checked.critic_opinion.risks)
+                or checked.arbitrator_opinion is None or checked.arbitrator_opinion.result_status!='NEEDS_INPUT'
+                or checked.arbitrator_opinion.conclusion!=reply or checked.arbitrator_opinion.suggested_actions):raise PrivateModelAccessDenied
+        final_check();return reply
+    result._activity_question_check=activity_question_check
     def future_check(checked):
         if not future_choices:
             return None
@@ -930,6 +946,9 @@ def project_lv4_decision(result, text):
         readiness_check=getattr(result,'_readiness_check',None)
         readiness_reply=readiness_check(checked) if callable(readiness_check) else None
         if readiness_reply is not None:return Lv4ProductionDecision('NEEDS_INPUT',readiness_reply)
+        activity_check=getattr(result,'_activity_question_check',None)
+        activity_reply=activity_check(checked) if callable(activity_check) else None
+        if activity_reply is not None:return Lv4ProductionDecision('NEEDS_INPUT',activity_reply)
         object_check=getattr(result,'_object_question_check',None)
         object_reply=object_check(checked) if callable(object_check) else None
         if object_reply is not None:

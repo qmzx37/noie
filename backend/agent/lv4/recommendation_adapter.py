@@ -24,6 +24,7 @@ from .place_question import PlaceQuestion
 from .object_question import ObjectQuestion
 from agent.place_suggestion import PlaceSuggestion
 from agent.joint_judgment import JointPlan
+from agent.activity_question import ActivityQuestion
 
 # 이번 Gate의 유일한 생성 지시 추가입니다. 기존 purpose 회귀 지문은 유지하되 전체 prompt는 변경됩니다.
 CHOICE_CONTRACT = "\n명시적 선택 도움 요청에 명확한 선택지 둘 이상과 현재 state/일정/직접 선호 등 충분한 판단 근거가 있으면 primary_action은 그중 하나를 이름으로 짚은 구체적 선택 후보여야 한다. 일반 시작 조언이나 중요도 되묻기로 대체하지 말고 짧은 근거와 필요시 대안 하나만 제시하며 최종 선택권은 사용자에게 둔다. 필수 대상/안전 정보가 부족하면 승자를 강제하지 않고 기존 NEEDS_INPUT, 결정 완료나 추천 불필요는 NO_RECOMMENDATION 계약을 유지한다."
@@ -55,6 +56,7 @@ class RecommendationEnvelope(ContractModel):
     object_question: ObjectQuestion | None = None
     place_suggestion: PlaceSuggestion | None = None
     joint: JointPlan | None = None
+    activity_question: ActivityQuestion | None = None
     reasoning_checks: tuple[ReasoningCheck,...] = Field(default=(),max_length=6)
 
     @model_validator(mode="after")
@@ -105,8 +107,13 @@ class OpenAIRecommendationAdapter:
                 or (e.source_type=='utterance' and e.evidence_ref=='current' and e.summary==context.current_utterance) for e in evidence)
             and not any(e.source_type=='state' and (e.evidence_ref or '').startswith('behavior_') for e in evidence))
         joint_mode=place_mode or object_mode or activity_mode
+        activity_only=activity_mode and not place_mode and not object_mode
+        if activity_only:
+            # A supported activity has a server renderer; do not offer an unusable free-text action.
+            schema['properties']['actions']['maxItems']=0
         if joint_mode:
-            joint_schema=JointPlan.model_json_schema()
+            from agent.joint_judgment import output_schema
+            joint_schema=output_schema(evidence,categories(context.current_utterance) if activity_mode else set())
             def strict_joint(node):
                 if isinstance(node,dict):
                     if node.get('type')=='object' and 'properties' in node:
@@ -119,6 +126,10 @@ class OpenAIRecommendationAdapter:
             schema.setdefault('$defs',{}).update(joint_schema.pop('$defs',{}))
             schema['properties']['joint']={'anyOf':[joint_schema,{'type':'null'}]}
             schema['required'].append('joint')
+        if 'planning' in categories(context.current_utterance):
+            question_schema=ActivityQuestion.model_json_schema()
+            schema['properties']['activity_question']={'anyOf':[question_schema,{'type':'null'}]}
+            schema['required'].append('activity_question')
         if object_mode:
             object_schema=ObjectQuestion.model_json_schema()
             schema['properties']['object_question']={'anyOf':[object_schema,{'type':'null'}]}
@@ -150,11 +161,26 @@ class OpenAIRecommendationAdapter:
                 'Never invent prices, success rates, durations or a universal best choice. The server supplies conditional comparison reasons and unknowns.')
             if activity_mode:
                 purpose += (' Activity alternatives may use start_activity, prepare_activity, defer_activity or rest_now, with activity.category '
-                    'study/development/assignment supported by the CURRENT purpose, place=null, object_ref=null. '
+                    'from the supplied schema categories supported by the CURRENT purpose, place=null, object_ref=null. '
+                    'Every activity operation INCLUDING rest_now/defer_activity requires the non-null activity target. Only its minutes is null for rest/defer. '
+                    'context_refs contains only external supplied references; current is already bound as the question and NEVER goes in context_refs. '
+                    'For writing/planning/departure, the server can render concrete generic methods without claiming an existing file, completed work or proven capacity. '
+                    'Use relevant supplied Memory refs in context_refs to explain the selected method. No private quotation or public wording is model-generated. '
+                    'When methods/options are requested and two distinct supported strategies help, compare start versus preparation/defer/rest rather than word variants. '
                     'Activity minutes is a proposed bounded timebox, never a factual task duration; null for rest/defer. '
                     'Keep exact supplied context_refs, including state/time constraints. The server filters time conflicts, distinguishes hard refusal from preference, '
                     'and reviews current burden without treating a historical goal as obligation. No claims of completion, success or proven capacity. '
                     'Use two options only when different directions help; compare short-term burden with declared long-term purpose without inventing future outcomes.')
+        if 'planning' in categories(context.current_utterance):
+            purpose+=(' Missing actual tasks for an ordering decision may use activity_question={missing:task_list}, with actions=[], needs_action=false, '
+                'needs_user_input=true, input_question=null, used_evidence_refs=[current], all other profiles null. '
+                'The server renders the task-list question. Do not put a free clarification into input_question for this profile. '
+                'If a generic planning method is useful instead, use the typed planning activity without inventing tasks. Otherwise activity_question=null.')
+        if activity_only:
+            purpose+=(' For this activity-only request actions MUST be empty. Use the typed joint activity for a supported suggestion; '
+                'do not return an unrenderable free-text action. When an independent rest/defer choice is valid, keep it even if a start choice '
+                'would require missing duration/capacity information. Do not invent that information. A genuine missing-task question may use '
+                'activity_question; otherwise use the existing no-suggestion/needs-input contract. This does not authorize execution.')
         if object_mode:
             purpose += (' Object clarification may select object_question with purpose=experience_followup/condition_check/replacement_check/ownership_check and object_ref from supplied Object evidence. '
                 'Only choose a purpose supported by the CURRENT request and relevant direct report. No public wording, new facts, objective specifications, prices, causes, IDs, revisions or approval. '
@@ -276,6 +302,7 @@ class OpenAIRecommendationAdapter:
                 expected_keys.add('object_question')
             if isinstance(payload,dict) and 'joint' in payload:expected_keys.add('joint')
             if isinstance(payload,dict) and 'reasoning_checks' in payload:expected_keys.add('reasoning_checks')
+            if isinstance(payload,dict) and 'activity_question' in payload:expected_keys.add('activity_question')
             if not isinstance(payload, dict):
                 raise ValueError("추천 출력은 JSON object여야 합니다.")
             if expected_keys - set(payload):
@@ -286,8 +313,14 @@ class OpenAIRecommendationAdapter:
             # 문자열 'false' 등을 bool로 강제 변환하지 않습니다. required null 필드도 생략하면 실패입니다.
             failure_code = "envelope_contract_invalid"
             envelope = RecommendationEnvelope.model_validate(payload)
-            if envelope.reasoning_checks and any((envelope.joint,envelope.future_work,envelope.place_suggestion,envelope.place_question,envelope.object_question)):
+            if envelope.reasoning_checks and any((envelope.joint,envelope.future_work,envelope.place_suggestion,envelope.place_question,envelope.object_question,envelope.activity_question)):
                 raise ValueError('argument_mapping_profile_conflict')
+            if envelope.activity_question is not None:
+                if (envelope.needs_action or envelope.actions or not envelope.needs_user_input or envelope.input_question is not None
+                        or any((envelope.joint,envelope.future_work,envelope.place_suggestion,envelope.place_question,envelope.object_question))
+                        or envelope.used_evidence_refs!=['current']):raise ValueError('activity_question_envelope_invalid')
+                envelope.activity_question.render(context.current_utterance)
+                return RecommendationDecision(recommendation=None,used_evidence_refs=['current'],needs_user_input=True,activity_question=envelope.activity_question)
             if envelope.joint is not None:
                 if (not joint_mode or not envelope.needs_action or envelope.actions or envelope.needs_user_input
                         or envelope.input_question is not None or any((envelope.object_question,envelope.place_question,envelope.place_suggestion,envelope.future_work))):
