@@ -32,6 +32,16 @@ CHOICE_CONTRACT = "\n명시적 선택 도움 요청에 명확한 선택지 둘 �
 ORCHESTRATOR_SYSTEM_PROMPT = BASE_ORCHESTRATOR_SYSTEM_PROMPT + CHOICE_CONTRACT
 
 
+def activity_system_prompt():
+    """활동 판단에는 기존 추천 정책만 전달하고 다른 도메인의 Record 지시는 분리합니다."""
+    start=BASE_ORCHESTRATOR_SYSTEM_PROMPT.index('Recommendation v0.1:')
+    end=BASE_ORCHESTRATOR_SYSTEM_PROMPT.index('Cognitive State v0.1',start)
+    return ('너는 NOIE의 Recommendation 후보 생성 담당이다. 다른 Agent를 라우팅하거나 기록·도구 실행을 하지 않는다. '
+        '아래 기존 추천 정책은 판단의 의미를 규정한다. primary_action 등 기존 형식의 예시는 이번 호출의 '
+        'JSON 형식을 추가하지 않는다. 실제 출력은 함께 제공된 schema와 전용 profile 계약만 따른다.\n'
+        +BASE_ORCHESTRATOR_SYSTEM_PROMPT[start:end]+CHOICE_CONTRACT)
+
+
 def argument_schema():
     """JSON Schema 주석 title만 제거합니다. 검증·한도·필수/null 계약은 바꾸지 않습니다."""
     def compact(value):
@@ -280,7 +290,7 @@ class OpenAIRecommendationAdapter:
             response = client.responses.create(
                 model=os.getenv("OPENAI_AGENT_MODEL", os.getenv("OPENAI_MODEL", "gpt-6-luna")),
                 reasoning_effort="medium",
-                input=[{"role": "system", "content": ORCHESTRATOR_SYSTEM_PROMPT + purpose + behavior_instruction}, {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
+                input=[{"role": "system", "content": (activity_system_prompt() if activity_only else ORCHESTRATOR_SYSTEM_PROMPT) + purpose + behavior_instruction}, {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
                 text={"format": {"type": "json_schema", "name": "noie_lv4_recommendation", "schema": schema, "strict": True}},
             )
             boundary, failure_code = "Structured Output parsing", "response_incomplete"
