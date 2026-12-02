@@ -220,8 +220,9 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
         if result.joint is not None:
             from agent.joint_judgment import compile_material,review_material,UnsupportedJointChoices
             from agent.activity_comparison import ReadinessRequired,READINESS_QUESTION
-            if set(model_refs)!=supplied_refs:raise PrivateModelAccessDenied
-            try:material,rejected=compile_material(result.joint,context,model_evidence,prepared)
+            selected_refs={'current',*(ref for choice in result.joint.choices for ref in choice.refs())}
+            if set(model_refs)!=selected_refs or not selected_refs<=supplied_refs:raise PrivateModelAccessDenied
+            try:material,rejected=compile_material(result.joint,context,model_evidence,prepared,used_refs=set(model_refs))
             except ReadinessRequired:
                 readiness_questions.append(READINESS_QUESTION)
                 result=RecommendationDecision(recommendation=None,used_evidence_refs=list(model_refs),needs_user_input=True,input_question=READINESS_QUESTION)
@@ -300,7 +301,8 @@ def _run_pipeline_once(context, *, candidate_state_evaluation=True):
     from agent.lv4.reconsideration import current_reconsideration
     retry = current_reconsideration(context.current_utterance)
     state_reuse = (retry.state_input_sha256, retry.state_opinion) if retry is not None and retry.state_opinion is not None else None
-    with question_scope(context.objects):
+    from agent.joint_judgment import compiled_review_scope
+    with question_scope(context.objects),compiled_review_scope():
         result = Lv4CollaborationPipeline(
             state_agent=StateSpecialist(), recommendation_agent=RecommendationSpecialist(reasoner, product_state_evaluation=product_mode),
             critic_agent=CriticSpecialist(), arbitrator_agent=ArbitratorSpecialist(),

@@ -1,5 +1,8 @@
 """Source-only joint suggestions, without model fact strings or domain execution authority."""
 import json
+import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime,timezone
 from typing import Literal
 from pydantic import AwareDatetime,Field,model_validator
@@ -8,6 +11,33 @@ from agent.place_suggestion import PlaceSuggestion
 from agent.activity_comparison import ActivityTarget,OPERATIONS as ACTIVITY_OPERATIONS
 
 PROFILE='joint-judgment-v1'
+_review_materials=ContextVar('joint_compiled_review_materials',default=None)
+
+
+@contextmanager
+def compiled_review_scope():
+    token=_review_materials.set([])
+    try:yield
+    finally:_review_materials.reset(token)
+
+
+def relative_activity_proven(request,choices):
+    """Only exact expressions compiled in this request, never a public trust flag."""
+    if not choices or request.recommendation_opinion.candidate_contract!='joint':return False
+    sources={(e.source_type,e.evidence_ref,e.summary) for e in request.recommendation_opinion.evidence if e.source_type!='opinion'}
+    for material in _review_materials.get() or ():
+        if material.question!=request.current_utterance:continue
+        expected={('utterance','current',material.question),*((('state' if r['domain'] in {'body','emotion','cognitive'} else r['domain']),ref,r['summary']) for ref,r in material.rows.items())}
+        if sources!=expected:continue
+        texts=[]
+        for option in material.plan.choices:
+            if not option.activity or option.operation=='order_tasks':continue
+            from agent.activity_comparison import policy
+            policy(option,material.question,material.rows,request.reference_time,captured_at=material.captured_at)
+            text=render(option,material.question,material.rows,material.captured_at,expression_version=material.expression_version)[0]
+            if not re.search(r'\d+\s*시(?!간)|\d{1,2}:\d{2}',text):texts.append(text)
+        if all(c.summary in texts for c in choices):return True
+    return False
 
 
 class UnsupportedJointChoices(ValueError):
@@ -19,7 +49,7 @@ class UnsupportedJointChoices(ValueError):
 
 class JointOption(ContractModel):
     operation:Literal['consider_place','defer_place','continue_use','check_use','review_repair','review_replacement','defer_decision',
-        'start_activity','prepare_activity','defer_activity','rest_now']
+        'start_activity','prepare_activity','defer_activity','rest_now','order_tasks']
     place:PlaceSuggestion|None=None
     object_ref:Literal['object_0']|None=None
     activity:ActivityTarget|None=None
@@ -43,6 +73,8 @@ class JointPlan(ContractModel):
 
     @model_validator(mode='after')
     def comparison_scope(self):
+        if any(c.operation=='order_tasks' for c in self.choices) and (len(self.choices)!=1 or self.comparison):
+            raise ValueError('task_order_single_sequence_required')
         if self.comparison and len({'place' if c.place else 'object' if c.object_ref else 'activity' for c in self.choices})!=1:
             raise ValueError('joint_comparison_different_problems')
         return self
@@ -54,7 +86,7 @@ class Material(ContractModel):
     captured_at:AwareDatetime
     rows:dict[str,dict]=Field(max_length=7)
     sources:tuple[dict,...]=Field(max_length=7)
-    expression_version:Literal['comparison-v1','comparison-v2','comparison-v3']='comparison-v1'
+    expression_version:Literal['comparison-v1','comparison-v2','comparison-v3','comparison-v4']='comparison-v1'
 
     @model_validator(mode='after')
     def current_request_only(self):
@@ -62,7 +94,9 @@ class Material(ContractModel):
         if (not self.rows or not self.sources) and (self.rows or self.sources or
                 any(c.activity is None or c.refs() for c in self.plan.choices)):
             raise ValueError('joint_empty_external_source')
-        if any(c.activity and c.activity.category in {'writing','planning','departure'} for c in self.plan.choices) and self.expression_version!='comparison-v3':
+        if any(c.operation=='order_tasks' for c in self.plan.choices):
+            if self.expression_version!='comparison-v4':raise ValueError('task_order_expression_version_required')
+        elif any(c.activity and c.activity.category in {'writing','planning','departure'} for c in self.plan.choices) and self.expression_version!='comparison-v3':
             raise ValueError('joint_expression_version_required')
         return self
 
@@ -100,7 +134,8 @@ def assessments(plan,rows):
         'start_activity':('start','현재 목적의 작은 행동을 시작하는 대안'),
         'prepare_activity':('prepare','전체 수행 대신 준비 범위로 나누는 대안'),
         'defer_activity':('defer','현재 목적의 시작을 미루고 다시 선택하는 대안'),
-        'rest_now':('rest','지금 과제 착수 대신 휴식을 선택하는 대안')}
+        'rest_now':('rest','지금 과제 착수 대신 휴식을 선택하는 대안'),
+        'order_tasks':('reported_order','보고된 작업과 선행 조건에 따른 순서 제안')}
     return [dict(candidate=f'candidate_{i}',operation=c.operation,target_ref=c.object_ref or (c.place.preference_ref if c.place else 'current'),
         distinction=tradeoffs[c.operation][0],tradeoff=tradeoffs[c.operation][1],evidence_refs=c.refs(),
         hard_constraint_refs=[r for r in c.refs() if rows[r]['domain']=='schedule'],
@@ -249,7 +284,7 @@ def render(option,question,rows,now,*,comparison=False,expression_version='compa
     return action,reason,constraint+goal
 
 
-def compile_material(plan,context,evidence,links):
+def compile_material(plan,context,evidence,links,*,used_refs=None):
     from agent.chat_recommendation_binding import SourceBinding,digest
     by_ref={e.evidence_ref:e for e in evidence if e.source_type!='utterance'}
     sources={link.evidence_ref:link for link in links}
@@ -278,7 +313,7 @@ def compile_material(plan,context,evidence,links):
             required={ref for ref,r in rows.items() if r['domain'] in {'body','emotion','cognitive','schedule'}}
             if not required<=set(option.refs()):raise ValueError('joint_constraint_omitted')
             render(option,context.current_utterance,rows,context.reference_time,comparison=bool(plan.comparison),
-                expression_version='comparison-v3' if option.activity and option.activity.category in {'writing','planning','departure'} else 'comparison-v2')
+                expression_version='comparison-v4' if option.operation=='order_tasks' else 'comparison-v3' if option.activity and option.activity.category in {'writing','planning','departure'} else 'comparison-v2')
             target=(rows[option.object_ref].get('question_reference',{}).get('identity_id',option.object_ref) if option.object_ref else
                 rows[option.place.preference_ref]['identity'] if option.place else option.activity.category)
             key=(target,option.operation)
@@ -295,7 +330,8 @@ def compile_material(plan,context,evidence,links):
     from agent.activity_comparison import order
     valid=order(valid,context.current_utterance,rows,context.reference_time)
     proofs=tuple(SourceBinding(domain=link.domain,evidence_ref=ref,owner_id=link.owner_id,record_id=link.record_id,
-        message_ids=link.message_ids,snapshot_sha256=digest(link.snapshot),usage='MODEL_REPORTED_USED').model_dump(mode='json')
+        message_ids=link.message_ids,snapshot_sha256=digest(link.snapshot),
+        usage='MODEL_REPORTED_USED' if used_refs is None or ref in used_refs else 'SUPPLIED_TO_ADAPTER').model_dump(mode='json')
         for ref,link in sources.items())
     from agent.task_plan import current_task_plan
     runtime=current_task_plan();captured=context.reference_time
@@ -303,16 +339,18 @@ def compile_material(plan,context,evidence,links):
         if runtime.query()!=context.current_utterance or runtime.reported_at is None:raise ValueError('joint_current_report_unbound')
         captured=runtime.reported_at
     result=Material(plan=JointPlan(version=PROFILE,choices=tuple(valid),comparison=plan.comparison if len(valid)>1 else None),question=context.current_utterance,
-        captured_at=captured,rows=rows,sources=proofs,expression_version='comparison-v3' if any(
+        captured_at=captured,rows=rows,sources=proofs,expression_version='comparison-v4' if any(c.operation=='order_tasks' for c in valid) else 'comparison-v3' if any(
             c.activity and c.activity.category in {'writing','planning','departure'} for c in valid) else 'comparison-v2')
     result.arguments()
+    active=_review_materials.get()
+    if active is not None:active.append(result)
     return result,rejected
 
 
 def marked(decision):return isinstance(decision,dict) and 'joint_judgment' in decision
 
 
-def output_schema(evidence, activity_categories):
+def output_schema(evidence, activity_categories, task_inventory=None):
     """Mirror target coupling before generation; runtime source checks still apply."""
     from copy import deepcopy
     schema=JointPlan.model_json_schema()
@@ -339,6 +377,11 @@ def output_schema(evidence, activity_categories):
                 (['rest_now','defer_activity'],{'type':'null'})):
             branch(ops,'activity',{'type':'object','properties':{'category':{'type':'string','enum':sorted(activity_categories)},'minutes':minutes},
                 'required':['category','minutes'],'additionalProperties':False})
+    if task_inventory is not None and 'planning' in activity_categories:
+        branch(['order_tasks'],'activity',{'type':'object','properties':{'category':{'type':'string','enum':['planning']},
+            'minutes':{'type':'null'},'task_order':{'type':'array','items':{'type':'integer','enum':[t['ref'] for t in task_inventory['tasks']]},
+                'minItems':len(task_inventory['tasks']),'maxItems':len(task_inventory['tasks'])}},
+            'required':['category','minutes','task_order'],'additionalProperties':False})
     schema['$defs']['JointOption']={'anyOf':branches}
     return schema
 

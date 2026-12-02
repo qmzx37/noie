@@ -482,7 +482,8 @@ class RecommendationSpecialist(SpecialistAgent):
             raise ValueError("전달하지 않은 근거를 사용할 수 없습니다.")
         if decision.joint is not None:
             from agent.joint_judgment import opinion_stamp
-            if decision.recommendation is None or set(decision.used_evidence_refs)!=set(available):raise ValueError('joint_source_coverage')
+            selected={'current',*(ref for choice in decision.joint.choices for ref in choice.refs())}
+            if decision.recommendation is None or not selected<=set(decision.used_evidence_refs):raise ValueError('joint_source_coverage')
             args=decision.recommendation
             opinion=AgentOpinion(agent_name='recommendation',conclusion=args.primary_action,confidence=args.confidence,
                 candidate_contract='joint',

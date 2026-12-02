@@ -177,10 +177,12 @@ def cases(previous,env):
             value,_,_=send(c,text,writer=lambda data:candidate(data,'writing',('start_activity',),5))
             c.assertNotIn('선택 후보:',value['reply']);c.assertEqual(c.rows(Recommendation),[])
 
-        return {**h['tests'],'SF01':schema,'SF02':malformed,'SF03':clarify,'SF04':forged,'SF05':writing_flow,
+        tests={**h['tests'],'SF01':schema,'SF02':malformed,'SF03':clarify,'SF04':forged,'SF05':writing_flow,
             'SF06':omitted,'SF07':unknown,'SF08':wrong,'SF09':time,'SF10':scope,'SF11':stale,'SF12':tamper,
             'SF13':lambda c:writing_flow(c,True),'SF14':clauses,'SF15':declined,'SF16':target_refs,'SF17':reading_not_editing,
             'SF18':supplied_tasks,'SF19':historical_method}
+        extension=env.get('semantic_extension')
+        return extension(dict(tests=tests,send=send,candidate=candidate,memory=memory,question=question)) if extension else tests
     return current(previous,{**env,'current_extension':extend})
 
 

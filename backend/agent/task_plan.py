@@ -32,6 +32,42 @@ class RequestTasks(BaseModel):
     tasks: tuple[RequestTask, ...] = Field(min_length=1, max_length=12)
 
 
+def bind_read_spans(plan,question):
+    """Resolve only an exact unique read-text reference; never reinterpret authority."""
+    tasks=[]
+    for task in plan.tasks:
+        if (task.kind=='read' and question[task.start:task.end]!=task.text
+                and question.count(task.text)==1):
+            start=question.index(task.text)
+            task=task.model_copy(update=dict(start=start,end=start+len(task.text)))
+        tasks.append(task)
+    return plan.model_copy(update=dict(tasks=tuple(tasks)))
+
+
+def constrain_task_schema(schema):
+    """Mirror existing tool/result coupling before generation; runtime verifies DAGs."""
+    from copy import deepcopy
+    def visit(node):
+        if isinstance(node,dict):
+            props=node.get('properties',{})
+            if {'task_id','tool','result_from','action_order'}<=set(props):
+                branches=[]
+                for kind in ('root','judgment','detail'):
+                    branch=deepcopy(node);p=branch['properties']
+                    p['tool']={'type':'string','enum':['object_detail' if kind=='detail' else 'context']}
+                    p['result_from']={'type':'null'} if kind=='root' else {'type':'string','minLength':1,'maxLength':40,'pattern':r'^[a-z][a-z0-9_]*$'}
+                    if kind!='root':
+                        p['kind']={'type':'string','enum':['read' if kind=='detail' else 'judge']}
+                        p['source']={'type':'string','enum':['object' if kind=='detail' else 'current']}
+                        p['depends_on']['minItems']=1;p['action_order']={'type':'null'}
+                    branches.append(branch)
+                return {'anyOf':branches}
+            return {k:visit(v) for k,v in node.items()}
+        if isinstance(node,list):return [visit(v) for v in node]
+        return node
+    return visit(schema)
+
+
 @dataclass
 class TaskRuntime:
     plan: RequestTasks
@@ -49,6 +85,7 @@ class TaskRuntime:
 
     def validate(self, actions):
         try:
+            self.plan=bind_read_spans(self.plan,self.question)
             keys = [t.task_id for t in self.plan.tasks]
             if len(keys) != len(set(keys)):
                 raise ValueError('duplicate_task')

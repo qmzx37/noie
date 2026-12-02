@@ -39,6 +39,9 @@ def recommendation_needed(text: str) -> bool:
     questions = ("할까", "갈까", "쉴까", "나을까", "좋을까", "연락해볼까", "연락해도될까", "추천해", "추천부탁", "뭐부터", "무엇부터", "뭘할", "어떻게할", "어디갈", "선택해", "골라줘")
     decisions = ("할래", "갈래", "쉴래", "할게", "갈게", "쉴게", "잘거야", "기로했", "결정했")
     question_at = max((compact.rfind(word) for word in questions), default=-1)
+    time_use = re.search(r'(?:시간|[0-9]+분)(?:을|은|는)?어떻게(?:쓰|쓸|보내|보낼|활용|사용)[^.!?]{0,16}(?:까|나요|까요)[?]?$'
+        , compact)
+    if time_use is not None:question_at=max(question_at,time_use.start())
     decision_at = max((compact.rfind(word) for word in decisions), default=-1)
     if decision_at > question_at:
         return False

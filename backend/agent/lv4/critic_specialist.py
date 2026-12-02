@@ -404,8 +404,10 @@ class CriticSpecialist(SpecialistAgent):
                 concern("historical_risk", "과거 피로 경험은 참고할 위험이며 현재 선택을 금지하는 근거는 아닙니다.", [quoted, fatigue_memory], "짧은 시간 경계 후 재평가하는 후보를 검토")
 
             schedules = [item for item in request.relevant_constraints.schedules if item.relevance >= 0.55]
+            from agent.joint_judgment import relative_activity_proven
+            relative_proposal=relative_activity_proven(request,choices)
             # 명시 시간표 요청에 event가 없으면 candidate의 시각을 일정 사실로 대신 쓰지 않습니다.
-            if not schedules and any(temporal_verdict(choice.summary, request.current_utterance, request.reference_time, None) is not None for choice in choices):
+            if not schedules and not relative_proposal and any(temporal_verdict(choice.summary, request.current_utterance, request.reference_time, None) is not None for choice in choices):
                 concern("insufficient_temporal_info", "시간표 검증에 필요한 명시 일정/소요 정보가 부족합니다.", [user, quoted])
             if schedules and request.reference_time is None:
                 concern("missing_reference_time", "일정 제약을 비교할 기준 시각이 없습니다.", [])
@@ -418,6 +420,7 @@ class CriticSpecialist(SpecialistAgent):
                     available = (item.start_at-request.reference_time).total_seconds()
                     # Schedule은 시작/종료의 소유자입니다. Critic은 기존 시간 근거의 불가능한 순서만 검토합니다.
                     for choice in choices:
+                        if relative_proposal:continue
                         for code in sorted(ordering_issues(choice.summary, request.current_utterance, request.reference_time, item.start_at)):
                             concern(code, "준비/출발/일정 시작 순서 또는 명시 소요 근거를 확인해야 합니다. 시간을 새로 만들지 않습니다.", [user, quoted, OpinionEvidence(source_type="schedule", summary=f"{item.title[:120]}: {item.start_at.isoformat()}")])
                         if temporal_verdict(choice.summary, request.current_utterance, request.reference_time, item.start_at) == "INSUFFICIENT_TEMPORAL_INFO":

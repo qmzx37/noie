@@ -2,10 +2,10 @@
 from datetime import datetime
 import re
 from typing import Literal
-from pydantic import Field
+from pydantic import Field,StrictInt,model_serializer
 from agent.lv4.schemas import ContractModel
 
-OPERATIONS={'start_activity','prepare_activity','defer_activity','rest_now'}
+OPERATIONS={'start_activity','prepare_activity','defer_activity','rest_now','order_tasks'}
 LABELS={'study':'공부','development':'개발','assignment':'과제','writing':'글 다듬기','planning':'작업 순서 정리','departure':'출발 준비'}
 EXTENDED_WORDS={'writing':('원고','글쓰기','글을','문장','퇴고','편집'),
     'planning':('작업순서','우선순위','일의순서','할일순서','뭐부터'),
@@ -21,6 +21,13 @@ class ReadinessRequired(ValueError):
 class ActivityTarget(ContractModel):
     category:Literal['study','development','assignment','writing','planning','departure']
     minutes:int|None=Field(default=None,strict=True,ge=1,le=120)
+    task_order:tuple[StrictInt,...]|None=Field(default=None,min_length=2,max_length=12)
+
+    @model_serializer(mode='wrap')
+    def preserve_old_targets(self,handler):
+        value=handler(self)
+        if self.task_order is None:value.pop('task_order',None)
+        return value
 
 
 def purpose_clauses(question):
@@ -74,6 +81,11 @@ def policy(option,question,rows,now,*,captured_at=None):
     target=option.activity
     if target is None or target.category not in categories(question):raise ValueError('activity_current_purpose_unconfirmed')
     if option.operation not in OPERATIONS:raise ValueError('activity_operation_invalid')
+    if option.operation=='order_tasks':
+        from agent.task_order_suggest import validate
+        if target.category!='planning' or target.minutes is not None:raise ValueError('task_order_target_invalid')
+        validate(target.task_order,question)
+    elif target.task_order is not None:raise ValueError('task_order_operation_invalid')
     if option.operation in {'rest_now','defer_activity'} and target.minutes is not None:raise ValueError('activity_duration_irrelevant')
     attitudes={}
     for part in purpose_clauses(question):attitudes.update(operation_attitudes(part,{**GOAL_WORDS,**EXTENDED_WORDS}))
@@ -119,6 +131,10 @@ def policy(option,question,rows,now,*,captured_at=None):
 
 def render_activity(option,question,rows,now,*,expression_version='comparison-v1'):
     info=policy(option,question,rows,now);label=LABELS[option.activity.category];minutes=option.activity.minutes
+    if option.operation=='order_tasks':
+        if expression_version!='comparison-v4':raise ValueError('task_order_expression_version_required')
+        from agent.task_order_suggest import render
+        return render(option.activity.task_order,question)
     amount=f'{minutes}분 동안 ' if minutes else '작은 범위에서 '
     actions={
         'start_activity':f'{amount}{label}를 시작해 보는 쪽을 제안해요.',
@@ -163,6 +179,15 @@ def render_activity(option,question,rows,now,*,expression_version='comparison-v1
     if any(row['domain']=='goal' for row in rows.values()):reason+='과거 목표 선언은 장기적 참고이며 현재 진행 여부나 당장의 의무는 확인하지 않았어요. '
     reason+=memory_reason+'시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. '
     return action,reason,''
+
+
+def method_contract(category):
+    """Expose existing renderer meanings, without ranking or selecting an answer."""
+    return {
+        'writing':dict(start_activity='원고의 한 부분을 골라 문장을 직접 다듬기',prepare_activity='고칠 부분과 수정 기준을 먼저 표시한 뒤 다듬기'),
+        'planning':dict(start_activity='할 일과 마감·선행 조건을 적고 먼저 할 일을 고르기',prepare_activity='작업을 작은 단계로 나누어 선행 단계 확인하기'),
+        'departure':dict(start_activity='출발 준비물을 확인하고 챙기기',prepare_activity='필요한 준비를 적고 하나씩 확인하기'),
+    }.get(category,dict(start_activity='현재 활동의 작은 범위에 착수하기',prepare_activity='착수 전 할 일을 나누고 준비하기'))
 
 
 def order(options,question,rows,now):

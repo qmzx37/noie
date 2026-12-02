@@ -268,9 +268,9 @@ ORCHESTRATOR_OUTPUT_SCHEMA["properties"]["actions"]["items"]["properties"]["argu
 from agent.thing_candidate_adapter import ObjectCandidate
 ORCHESTRATOR_OUTPUT_SCHEMA['properties']['object_candidate']={'anyOf':[_schedule_output_schema(ObjectCandidate),{'type':'null'}]}
 ORCHESTRATOR_OUTPUT_SCHEMA['required'].append('object_candidate')
-from agent.task_plan import RequestTasks
+from agent.task_plan import RequestTasks,constrain_task_schema
 ORCHESTRATOR_OUTPUT_SCHEMA['properties']['task_plan'] = {
-    'anyOf': [_schedule_output_schema(RequestTasks), {'type': 'null'}]}
+    'anyOf': [constrain_task_schema(_schedule_output_schema(RequestTasks)), {'type': 'null'}]}
 ORCHESTRATOR_OUTPUT_SCHEMA['required'].append('task_plan')
 
 
@@ -501,7 +501,9 @@ def orchestrate_with_openai(
             "For an explicit follow-up object judgment with an unresolved object pronoun, result_from may bind its necessary prior object context read. "
             "Keep independent judgment purposes separate. At most one completed Recommendation is stored per request; remaining purposes are explicitly unfinished. "
             "Never put tool arguments, Identity IDs or an approval in a task. Preserve separate question spans and dependency failures. "
-            "Use exact Python character spans from current_user_utterance, unique task_id and depends_on references. "
+            "Use exact text slices from current_user_utterance, unique task_id and depends_on references. "
+            "Read-only spans are proposed offsets: the server can bind an exact uniquely occurring task text, never a paraphrase or a guessed target. "
+            "Record/change spans and all authority must still match exactly. Root reads use context with result_from=null; detail requires a prior context result. "
             "Bind record/change action_order to an existing action; NEVER create authority or infer consent. "
             "A read dependency is required only if its result is necessary. Unrelated tasks stay independent. "
             "No cycles, duplicate tasks or unrequested tasks. task_plan=null for simple conversation. "

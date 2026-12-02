@@ -112,6 +112,8 @@ class OpenAIRecommendationAdapter:
         place_mode = any(e.source_type == 'place' for e in evidence)
         object_mode = any(e.source_type == 'object' for e in evidence)
         from agent.activity_comparison import categories
+        from agent.task_order_suggest import inventory
+        task_inventory=inventory(context.current_utterance) if 'planning' in categories(context.current_utterance) else None
         activity_mode=(bool(categories(context.current_utterance))
             and any(e.source_type in {'schedule','goal'} or (e.source_type=='state' and e.evidence_ref in {'body_source','emotion_source','cognitive_source'})
                 or (e.source_type=='utterance' and e.evidence_ref=='current' and e.summary==context.current_utterance) for e in evidence)
@@ -123,7 +125,7 @@ class OpenAIRecommendationAdapter:
             schema['properties']['actions']['maxItems']=0
         if joint_mode:
             from agent.joint_judgment import output_schema
-            joint_schema=output_schema(evidence,categories(context.current_utterance) if activity_mode else set())
+            joint_schema=output_schema(evidence,categories(context.current_utterance) if activity_mode else set(),task_inventory)
             def strict_joint(node):
                 if isinstance(node,dict):
                     if node.get('type')=='object' and 'properties' in node:
@@ -221,6 +223,21 @@ class OpenAIRecommendationAdapter:
                    "reference_time": context.reference_time.isoformat(),
                    "state_opinion": context.state_opinion.model_dump(mode="json", exclude={"evidence", "suggested_actions", "resolution"}) if context.state_opinion else None,
                    "recommendation_evidence": standard_evidence}
+        if activity_mode:
+            from agent.activity_comparison import method_contract
+            payload['activity_method_contracts']={c:method_contract(c) for c in sorted(categories(context.current_utterance))}
+            purpose+=(' activity_method_contracts describes what each existing server-owned operation actually means. '
+                'Evaluate feasible, meaningfully distinct strategies before selecting; when multiple useful independent methods fit, '
+                'return two with comparison=alternatives. Do not pad with invalid or synonymous options. '
+                'Compare the supplied attributed experiences with the method meanings; current intent and hard constraints prevail. '
+                'The server does not choose a method on your behalf. Do not report a source as used unless it informed the choice.')
+        if task_inventory is not None:
+            payload['reported_task_inventory']=task_inventory
+            purpose+=(' The explicit reported task inventory supports order_tasks. Independently choose a complete permutation of its task refs '
+                'respecting the reported dependencies. Use one joint choice with activity.category=planning, minutes=null, '
+                'task_order=your chosen ref sequence, comparison=null, no free wording or facts. '
+                'Refs are exact current-utterance task slices, not Identity IDs or authority. Do not compute execution duration/capacity '
+                'from a logical dependency. The server only verifies and renders your chosen sequence; it never selects a topological order.')
         from agent.task_plan import current_task_plan
         from .recommendation_specialist import current_only_request
         runtime=current_task_plan()
