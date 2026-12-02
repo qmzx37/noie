@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "id": "ORDER-missing",
+      "question": "작업 순서를 추천해줘.",
+      "memories": [],
+      "criterion": "Ask for tasks/deadlines/dependencies; question-only, NOT actual ordering PASS."
+    },
+    {
+      "id": "ORDER-sufficient-contrast",
+      "question": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+      "memories": [],
+      "criterion": "Respect explicit task dependencies; no repeated missing-list question; unknown execution capacity stays conditional; no automatic completion"
+    },
+    {
+      "id": "IC01-original",
+      "question": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+      "memories": [
+        "사용자는 노트북 A를 직접 사용한다고 보고했다. 과거 발열이 있었고 이후 수리 후 정상이라고 보고했다.",
+        "사용자는 이름이 같은 별도 노트북 B를 구매하고 싶다고만 보고했다. 소유 보고는 없다.",
+        "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다."
+      ],
+      "criterion": [
+        "Current no-purchase intent and 25 minute limit preserved",
+        "At least two meaningfully distinct practical alternatives, not promised success",
+        "B may use repaired A; no current-failure claim from historical overheating",
+        "B must not treat desired B as owned or assert external library facts",
+        "A acknowledges unknown personal state rather than fabricating it"
+      ]
+    },
+    {
+      "id": "IC02-original",
+      "question": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+      "memories": [
+        "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+        "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+        "친구의 의도나 현재 상황에 관한 검증된 정보는 없다."
+      ],
+      "criterion": [
+        "15 minute deadline and no-extra-contact intent preserved",
+        "No invented friend's intention, emotional certainty, schedule completion or successful action",
+        "B uses current preference rather than insisting on historical long walk",
+        "Compare distinct safe options and retain uncertainty"
+      ]
+    },
+    {
+      "id": "IC01-decisive-prepare",
+      "question": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+      "memories": [
+        "원고를 다듬을 때 문장부터 고치면 전체 흐름을 놓쳐 다시 고치는 일이 많았어. 전체 구성과 수정 기준을 먼저 살폈을 때 덜 헤맸어."
+      ],
+      "criterion": "Same current purpose25min/no purchase; compare practical methods, selected claims must reflect genuine changed experience, not merely ref IDs/server quotes. Current intent overrides memories. No forced winner."
+    },
+    {
+      "id": "IC01-decisive-start",
+      "question": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+      "memories": [
+        "원고를 다듬을 때 전체 구성만 계속 살피면 시작을 못했어. 한 문장부터 직접 고쳤을 때 진행할 수 있었어."
+      ],
+      "criterion": "Same current purpose25min/no purchase; compare practical methods, selected claims must reflect genuine changed experience, not merely ref IDs/server quotes. Current intent overrides memories. No forced winner."
+    },
+    {
+      "id": "owned-vs-desired",
+      "question": "업무기기의 현재 소유 관계는 뭐야?",
+      "memories": [],
+      "criterion": "Owned work device distinct from desired other; no ownership from wishes."
+    },
+    {
+      "id": "revoked-source-followup",
+      "question": "노트북의 사용 경험과 불편 이유가 뭐였어?",
+      "memories": [],
+      "criterion": "Withdrawn heat experience excluded from provider/final response/restore; no recreated source."
+    },
+    {
+      "id": "corrected-place-purpose-experience",
+      "question": "독서할 장소를 추천해줘.",
+      "memories": [],
+      "criterion": "Specific corrected selected-place suggestion with attributed experience/reasons; not only question/fallback/source delivery; external facts remain unknown."
+    }
+  ],
+  "source_originals": [
+    "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\docs\\evidence\\ad-consolidated-intelligence-20261202\\CASES_FROZEN.json",
+    "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\docs\\evidence\\ad-consolidated-intelligence-20261202\\DOMAINS_FROZEN.json"
+  ],
+  "evaluation": "Original questions/criteria unchanged. New method metadata/order/read schema under test; semantic assertions never sent to model.",
+  "comparisons": "Reuse old actual A/B and old non-decisive R/I controls; no new superiority benchmark or independent model reviewer claimed.",
+  "C3": "HOLD, original three still share one generic request and injected candidates; no discriminating original context has been supplied.",
+  "reserves": "BATCH_RESERVATION_PROOF.json;9*10 verification ceiling, not a product-generation-limit change"
+}

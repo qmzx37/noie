@@ -1,0 +1,7 @@
+{
+  "scope": "only python/node/chrome using this task Temp path",
+  "observed_remaining": 0,
+  "method": "owning-user read-only Win32_Process name/PID check",
+  "other_user_processes_modified": false,
+  "chrome_workers": "all worker_stopped=true in Web summaries"
+}

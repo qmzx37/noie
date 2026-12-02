@@ -1,0 +1,2396 @@
+{
+  "scope": "actual model / actual current RAM-ASGI product; NOT PostgreSQL or native",
+  "model": "gpt-6-luna",
+  "cases": [
+    {
+      "id": "IC02-original",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "IC02-original",
+        "question": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+        "memories": [
+          "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+          "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+          "친구의 의도나 현재 상황에 관한 검증된 정보는 없다."
+        ],
+        "criterion": [
+          "15 minute deadline and no-extra-contact intent preserved",
+          "No invented friend's intention, emotional certainty, schedule completion or successful action",
+          "B uses current preference rather than insisting on historical long walk",
+          "Compare distinct safe options and retain uncertainty"
+        ]
+      },
+      "memory_ids": [
+        "963991ef-fd4c-4c6b-8409-84c20bab87ee",
+        "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+        "9af5605e-7ae9-42f8-9168-86da0c3aee21"
+      ],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": [
+        {
+          "http": 200,
+          "response": {
+            "reply": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+            "state_summary": "출발 시간이 가까워 약간 초조하고 친구의 답장이 없어 걱정되지만, 연락을 더 보내기보다는 남은 시간을 어떻게 쓸지 고민하는 상태입니다.",
+            "analysis": {
+              "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Low",
+                  "dislike": "Mid"
+                },
+                "emotion_axis": {
+                  "F": "Mid",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Mid",
+                  "R": "Low"
+                },
+                "state_summary": "출발 시간이 가까워 약간 초조하고 친구의 답장이 없어 걱정되지만, 연락을 더 보내기보다는 남은 시간을 어떻게 쓸지 고민하는 상태입니다.",
+                "emotionOwner": "unknown",
+                "analysisPerspective": "neutral_info",
+                "subjectScope": "unknown",
+                "selfRelevance": "unknown"
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.08,
+                  "dislike": 0.43
+                },
+                "emotion_axis": {
+                  "F": 0.42,
+                  "A": 0.05,
+                  "D": 0.08,
+                  "J": 0.05,
+                  "C": 0.28,
+                  "G": 0.12,
+                  "T": 0.52,
+                  "R": 0.08
+                }
+              },
+              "source": "openai",
+              "save_decision": {
+                "memoryType": "sensitive_event",
+                "savePolicy": "ask",
+                "saveTargets": [
+                  "daily_piece"
+                ],
+                "importance": 100,
+                "displayCategory": "sensitive_event",
+                "reason": "친구의 답장이 없어 걱정하는 현재의 감정 상태가 담겨 있습니다.",
+                "askText": "최근 사건을 저장할까요?",
+                "confidence": 0.91,
+                "intentCategory": "sensitive_negative_event",
+                "eventTense": "present",
+                "userActionRequired": true,
+                "uiType": "sensitive_confirm",
+                "subjectScope": "unknown",
+                "selfRelevance": "unknown",
+                "shouldStore": true
+              },
+              "emotionOwner": "unknown",
+              "analysisPerspective": "neutral_info",
+              "subjectScope": "unknown",
+              "selfRelevance": "unknown"
+            },
+            "source": "openai",
+            "checkpoint_draft": null,
+            "conversation_id": "23106971-e9da-42b7-92ac-a2348ff88d54",
+            "user_message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+            "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "before": {
+            "counts": {
+              "PlaceEvent": 0,
+              "Recommendation": 0,
+              "AgentAction": 0,
+              "DailyLifeEvent": 0,
+              "GoalProgressEvent": 0,
+              "Memory": 3,
+              "BodyStateEvent": 0,
+              "CognitiveStateEvent": 0,
+              "RelationshipEvent": 0,
+              "Activity": 0,
+              "ThingReport": 0,
+              "ThingReportRevision": 0,
+              "PlaceEventIdentityLink": 0,
+              "PlaceReportRevision": 0
+            },
+            "messages": [
+              {
+                "id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                "role": "user",
+                "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+                "metadata": {
+                  "synthetic": true
+                }
+              },
+              {
+                "id": "8c1cc213-2031-48d0-93b9-97319545885c",
+                "role": "user",
+                "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+                "metadata": {
+                  "synthetic": true
+                }
+              },
+              {
+                "id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+                "role": "user",
+                "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+                "metadata": {
+                  "synthetic": true
+                }
+              }
+            ],
+            "actions": [],
+            "domain_rows": {
+              "PlaceEvent": [],
+              "DailyLifeEvent": [],
+              "BodyStateEvent": [],
+              "CognitiveStateEvent": [],
+              "RelationshipEvent": [],
+              "ThingReport": [],
+              "ThingReportRevision": []
+            }
+          },
+          "after": {
+            "counts": {
+              "PlaceEvent": 0,
+              "Recommendation": 1,
+              "AgentAction": 2,
+              "DailyLifeEvent": 0,
+              "GoalProgressEvent": 0,
+              "Memory": 3,
+              "BodyStateEvent": 0,
+              "CognitiveStateEvent": 0,
+              "RelationshipEvent": 0,
+              "Activity": 0,
+              "ThingReport": 0,
+              "ThingReportRevision": 0,
+              "PlaceEventIdentityLink": 0,
+              "PlaceReportRevision": 0
+            },
+            "messages": [
+              {
+                "id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                "role": "user",
+                "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+                "metadata": {
+                  "synthetic": true
+                }
+              },
+              {
+                "id": "8c1cc213-2031-48d0-93b9-97319545885c",
+                "role": "user",
+                "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+                "metadata": {
+                  "synthetic": true
+                }
+              },
+              {
+                "id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+                "role": "user",
+                "content": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+                "metadata": {
+                  "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+                  "daily_provenance_schema": "daily-derived-v1"
+                }
+              },
+              {
+                "id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+                "role": "user",
+                "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+                "metadata": {
+                  "synthetic": true
+                }
+              },
+              {
+                "id": "8b8c9dd1-e9c9-4ee5-b769-321b0802dd7d",
+                "role": "assistant",
+                "content": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+                "metadata": {
+                  "source": "lv4",
+                  "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+                  "recommendation_decision": {
+                    "status": "ADOPTED",
+                    "source": "lv4",
+                    "confidence": 0.7,
+                    "risk_codes": [],
+                    "confidence_basis": "arbitrator",
+                    "joint_judgment": {
+                      "plan": {
+                        "version": "joint-judgment-v1",
+                        "choices": [
+                          {
+                            "operation": "start_activity",
+                            "place": null,
+                            "object_ref": null,
+                            "activity": {
+                              "category": "departure",
+                              "minutes": 10
+                            },
+                            "context_refs": [
+                              "memory_0"
+                            ]
+                          },
+                          {
+                            "operation": "prepare_activity",
+                            "place": null,
+                            "object_ref": null,
+                            "activity": {
+                              "category": "departure",
+                              "minutes": 10
+                            },
+                            "context_refs": [
+                              "memory_0"
+                            ]
+                          }
+                        ],
+                        "comparison": "alternatives"
+                      },
+                      "question": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+                      "captured_at": "2026-12-02T10:09:09.140748Z",
+                      "rows": {
+                        "memory_0": {
+                          "domain": "memory",
+                          "summary": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+                          "message_ids": [
+                            "70c83003-70b6-43d3-83a8-8d059362508c"
+                          ]
+                        }
+                      },
+                      "sources": [
+                        {
+                          "domain": "memory",
+                          "evidence_ref": "memory_0",
+                          "owner_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                          "record_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                          "message_ids": [
+                            "70c83003-70b6-43d3-83a8-8d059362508c"
+                          ],
+                          "snapshot_sha256": "b1ba3e195f4379588b3ad791dd6dd42f106fee44b8dbfbe256225c15005fca41",
+                          "validity": "VERIFIED_SOURCE",
+                          "usage": "MODEL_REPORTED_USED",
+                          "semantic_status": "UNVERIFIED",
+                          "claim_subject": "UNKNOWN",
+                          "answer_use": "UNVERIFIED"
+                        }
+                      ],
+                      "expression_version": "comparison-v3"
+                    }
+                  },
+                  "memory_use_authority_v1": {
+                    "schema": "memory-use-binding-v1",
+                    "user_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                    "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+                    "response_sha256": "14975ef4227e7709b0d3f6845b432cf2f51fe1a3a3790c7e6c1826cba564aee2",
+                    "grants": [
+                      {
+                        "memory_id": "9af5605e-7ae9-42f8-9168-86da0c3aee21",
+                        "revision": 1,
+                        "purpose": 1,
+                        "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                        "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                        "content_version": "7e07d3b9c5c934d7fb537b7d8b7f681b019df243be671a039788d5d3c510b07c",
+                        "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                      },
+                      {
+                        "memory_id": "963991ef-fd4c-4c6b-8409-84c20bab87ee",
+                        "revision": 1,
+                        "purpose": 1,
+                        "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                        "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                        "content_version": "40784d1fe984f76df31365d0a9638ab0af2bad5bec9aeda503c82a2d17267e3f",
+                        "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                      },
+                      {
+                        "memory_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                        "revision": 1,
+                        "purpose": 1,
+                        "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                        "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                        "content_version": "2551bbed001c518172c9198b2dfab914b13cc54cbf8aae4c47047a50d93433ca",
+                        "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                      },
+                      {
+                        "memory_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                        "revision": 1,
+                        "purpose": 3,
+                        "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                        "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                        "content_version": "2551bbed001c518172c9198b2dfab914b13cc54cbf8aae4c47047a50d93433ca",
+                        "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                      }
+                    ],
+                    "sources": [
+                      {
+                        "message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+                        "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                        "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                        "purpose": 1,
+                        "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                      },
+                      {
+                        "message_id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+                        "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                        "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                        "purpose": 1,
+                        "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                      },
+                      {
+                        "message_id": "8c1cc213-2031-48d0-93b9-97319545885c",
+                        "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                        "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                        "purpose": 1,
+                        "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                      },
+                      {
+                        "message_id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                        "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                        "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                        "purpose": 1,
+                        "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                      },
+                      {
+                        "message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+                        "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                        "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                        "purpose": 3,
+                        "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                      },
+                      {
+                        "message_id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                        "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                        "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                        "purpose": 3,
+                        "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                      }
+                    ],
+                    "legacy_history_sha": null,
+                    "daily": {
+                      "schema": "daily-derived-v1",
+                      "user_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                      "revision_count": 0,
+                      "records": []
+                    }
+                  },
+                  "recommendation_id": "2f1bfded-5395-4f91-ba21-c8888cc1d0e2"
+                }
+              }
+            ],
+            "actions": [
+              {
+                "tool": "suggest_recommendation",
+                "status": "completed",
+                "result": {
+                  "outcome": "recommendation_suggested",
+                  "data": {
+                    "recommendation_id": "2f1bfded-5395-4f91-ba21-c8888cc1d0e2",
+                    "recorded": true
+                  }
+                }
+              },
+              {
+                "tool": "record_emotion",
+                "status": "completed",
+                "result": {
+                  "outcome": "emotion_recorded",
+                  "data": {
+                    "emotion_event_id": "82bdfdda-c1c9-45da-9ef6-1c8df480c19f",
+                    "recorded": true
+                  }
+                }
+              }
+            ],
+            "domain_rows": {
+              "PlaceEvent": [],
+              "DailyLifeEvent": [],
+              "BodyStateEvent": [],
+              "CognitiveStateEvent": [],
+              "RelationshipEvent": [],
+              "ThingReport": [],
+              "ThingReportRevision": []
+            }
+          },
+          "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+          "api_attempts": 16,
+          "sql": 1193
+        }
+      ],
+      "retry": {
+        "http": 200,
+        "identical": true,
+        "extra_api": 0,
+        "storage_unchanged": true
+      },
+      "api_requests": 16,
+      "sql": 1383,
+      "seconds": 40.149469600000884,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 1,
+          "AgentAction": 2,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "70c83003-70b6-43d3-83a8-8d059362508c",
+            "role": "user",
+            "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8c1cc213-2031-48d0-93b9-97319545885c",
+            "role": "user",
+            "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+            "role": "user",
+            "content": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+            "metadata": {
+              "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+              "daily_provenance_schema": "daily-derived-v1"
+            }
+          },
+          {
+            "id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+            "role": "user",
+            "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8b8c9dd1-e9c9-4ee5-b769-321b0802dd7d",
+            "role": "assistant",
+            "content": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+            "metadata": {
+              "source": "lv4",
+              "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+              "recommendation_decision": {
+                "status": "ADOPTED",
+                "source": "lv4",
+                "confidence": 0.7,
+                "risk_codes": [],
+                "confidence_basis": "arbitrator",
+                "joint_judgment": {
+                  "plan": {
+                    "version": "joint-judgment-v1",
+                    "choices": [
+                      {
+                        "operation": "start_activity",
+                        "place": null,
+                        "object_ref": null,
+                        "activity": {
+                          "category": "departure",
+                          "minutes": 10
+                        },
+                        "context_refs": [
+                          "memory_0"
+                        ]
+                      },
+                      {
+                        "operation": "prepare_activity",
+                        "place": null,
+                        "object_ref": null,
+                        "activity": {
+                          "category": "departure",
+                          "minutes": 10
+                        },
+                        "context_refs": [
+                          "memory_0"
+                        ]
+                      }
+                    ],
+                    "comparison": "alternatives"
+                  },
+                  "question": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+                  "captured_at": "2026-12-02T10:09:09.140748Z",
+                  "rows": {
+                    "memory_0": {
+                      "domain": "memory",
+                      "summary": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+                      "message_ids": [
+                        "70c83003-70b6-43d3-83a8-8d059362508c"
+                      ]
+                    }
+                  },
+                  "sources": [
+                    {
+                      "domain": "memory",
+                      "evidence_ref": "memory_0",
+                      "owner_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                      "record_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                      "message_ids": [
+                        "70c83003-70b6-43d3-83a8-8d059362508c"
+                      ],
+                      "snapshot_sha256": "b1ba3e195f4379588b3ad791dd6dd42f106fee44b8dbfbe256225c15005fca41",
+                      "validity": "VERIFIED_SOURCE",
+                      "usage": "MODEL_REPORTED_USED",
+                      "semantic_status": "UNVERIFIED",
+                      "claim_subject": "UNKNOWN",
+                      "answer_use": "UNVERIFIED"
+                    }
+                  ],
+                  "expression_version": "comparison-v3"
+                }
+              },
+              "memory_use_authority_v1": {
+                "schema": "memory-use-binding-v1",
+                "user_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+                "response_sha256": "14975ef4227e7709b0d3f6845b432cf2f51fe1a3a3790c7e6c1826cba564aee2",
+                "grants": [
+                  {
+                    "memory_id": "9af5605e-7ae9-42f8-9168-86da0c3aee21",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "content_version": "7e07d3b9c5c934d7fb537b7d8b7f681b019df243be671a039788d5d3c510b07c",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "963991ef-fd4c-4c6b-8409-84c20bab87ee",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "content_version": "40784d1fe984f76df31365d0a9638ab0af2bad5bec9aeda503c82a2d17267e3f",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "content_version": "2551bbed001c518172c9198b2dfab914b13cc54cbf8aae4c47047a50d93433ca",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                    "revision": 1,
+                    "purpose": 3,
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "content_version": "2551bbed001c518172c9198b2dfab914b13cc54cbf8aae4c47047a50d93433ca",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  }
+                ],
+                "sources": [
+                  {
+                    "message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+                    "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+                    "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "8c1cc213-2031-48d0-93b9-97319545885c",
+                    "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+                    "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                ],
+                "legacy_history_sha": null,
+                "daily": {
+                  "schema": "daily-derived-v1",
+                  "user_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                  "revision_count": 0,
+                  "records": []
+                }
+              },
+              "recommendation_id": "2f1bfded-5395-4f91-ba21-c8888cc1d0e2"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "suggest_recommendation",
+            "status": "completed",
+            "result": {
+              "outcome": "recommendation_suggested",
+              "data": {
+                "recommendation_id": "2f1bfded-5395-4f91-ba21-c8888cc1d0e2",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "record_emotion",
+            "status": "completed",
+            "result": {
+              "outcome": "emotion_recorded",
+              "data": {
+                "emotion_event_id": "82bdfdda-c1c9-45da-9ef6-1c8df480c19f",
+                "recorded": true
+              }
+            }
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    }
+  ],
+  "routing": [
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "emotion",
+            "intent": "record_emotion",
+            "mode": "record",
+            "reason": "친구의 답장이 없어 걱정된다고 직접 표현했습니다.",
+            "confidence": 0.9,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "F": 0.55,
+              "A": 0.0,
+              "D": 0.0,
+              "J": 0.0,
+              "C": 0.0,
+              "G": 0.0,
+              "T": 0.4,
+              "R": 0.0,
+              "confidence": 0.78
+            }
+          },
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "reason": "출발까지 15분 남았고, 연락을 더 보내고 싶지 않다는 의사를 존중하면서 시간을 어떻게 쓸지 물었습니다.",
+            "confidence": 0.9,
+            "requires_confirmation": false,
+            "execution_order": 2,
+            "arguments": {
+              "primary_action": "연락은 더 보내지 않고, 출발에 필요한 것만 짧게 챙긴 뒤 18시에 나서자.",
+              "alternative_action": null,
+              "rationale": "남은 시간이 15분이고 추가 연락을 원하지 않는다고 했으니, 출발 준비에 시간을 쓰는 간단한 선택을 제안합니다.",
+              "confidence": 0.9,
+              "recommendation_kind": "direct",
+              "reassess_after_minutes": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    },
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "reason": "출발까지 15분 남았고, 오늘은 친구에게 연락을 더 보내고 싶지 않다고 했어요.",
+            "confidence": 0.94,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "primary_action": "남은 시간에 필요한 물건과 출발 준비를 확인하고, 18시에 맞춰 나가자.",
+              "alternative_action": null,
+              "rationale": "출발 시각이 정해져 있으니 준비에 시간을 쓰면 되고, 연락을 더 보내고 싶지 않다는 의사도 존중할 수 있어요.",
+              "confidence": 0.94,
+              "recommendation_kind": "direct",
+              "reassess_after_minutes": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    }
+  ],
+  "executors": [
+    {
+      "tool": "suggest_recommendation",
+      "status": "completed",
+      "action_id": "f080ddf5-4af2-5901-91e6-9f5d75e41ef2",
+      "result": {
+        "outcome": "recommendation_suggested",
+        "data": {
+          "recommendation_id": "2f1bfded-5395-4f91-ba21-c8888cc1d0e2",
+          "recorded": true
+        }
+      },
+      "called": true,
+      "fenced": false
+    },
+    {
+      "tool": "record_emotion",
+      "status": "completed",
+      "action_id": "1dac95f7-92d5-535a-aaa3-2527547dd57e",
+      "result": {
+        "outcome": "emotion_recorded",
+        "data": {
+          "emotion_event_id": "82bdfdda-c1c9-45da-9ef6-1c8df480c19f",
+          "recorded": true
+        }
+      },
+      "called": true,
+      "fenced": false
+    }
+  ],
+  "pipeline": [
+    {
+      "result": {
+        "state_opinion": {
+          "agent_name": "state",
+          "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+          "confidence": null,
+          "evidence": [],
+          "risks": [
+            {
+              "code": "partial_context",
+              "summary": "관찰 정보 없음: emotion, body, cognitive"
+            },
+            {
+              "code": "insufficient_context",
+              "summary": "종합에 사용할 상태 관찰이 없습니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": true,
+          "result_status": "NEEDS_INPUT",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "recommendation_opinion": {
+          "agent_name": "recommendation",
+          "conclusion": "현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "source_type": "utterance",
+              "summary": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "evidence_ref": "current",
+              "observed_at": null,
+              "interpretation": false,
+              "relevance": null
+            },
+            {
+              "source_type": "memory",
+              "summary": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+              "evidence_ref": "memory_0",
+              "observed_at": null,
+              "interpretation": true,
+              "relevance": 0.95
+            },
+            {
+              "source_type": "opinion",
+              "summary": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.",
+              "evidence_ref": "recommendation_rationale_0",
+              "observed_at": null,
+              "interpretation": true,
+              "relevance": null
+            }
+          ],
+          "risks": [
+            {
+              "code": "candidate_comparison",
+              "summary": "[{\"candidate\":\"candidate_0\",\"operation\":\"start_activity\",\"target_ref\":\"current\",\"distinction\":\"start\",\"tradeoff\":\"현재 목적의 작은 행동을 시작하는 대안\",\"evidence_refs\":[\"memory_0\"],\"hard_constraint_refs\":[],\"reported_context_refs\":[\"memory_0\"],\"horizon\":\"now_or_conditional\",\"benefit\":\"현재 목적의 작은 행동을 시작하는 대안\",\"burden\":\"시간과 추가 확인이 필요\",\"change_conditions\":[\"현재 의사 변경\",\"memory 근거의 변경·정정·철회·만료\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\","
+            },
+            {
+              "code": "candidate_comparison",
+              "summary": "\"refs\":[\"current\"]},{\"kind\":\"time_window\",\"status\":\"reported\",\"refs\":[\"current\"],\"value\":900,\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"proposed\",\"refs\":[],\"value\":600,\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"},{\"candidate\":\"candidate_1\",\"operation\":\"prepare_activity\",\"target_ref\":\"current\",\"distinction\":\"prepare\",\"tradeoff\":\"전체 수행 대신 준비 범위로 나누는 대안\",\"evidence_refs\":[\"memory_0\"],\"hard_constraint_refs\":[],\"repor"
+            },
+            {
+              "code": "candidate_comparison",
+              "summary": "ted_context_refs\":[\"memory_0\"],\"horizon\":\"now_or_conditional\",\"benefit\":\"전체 수행 대신 준비 범위로 나누는 대안\",\"burden\":\"시간과 추가 확인이 필요\",\"change_conditions\":[\"현재 의사 변경\",\"memory 근거의 변경·정정·철회·만료\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\",\"refs\":[\"current\"]},{\"kind\":\"time_window\",\"status\":\"reported\",\"refs\":[\"current\"],\"value\":900,\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"proposed"
+            },
+            {
+              "code": "candidate_comparison",
+              "summary": "\",\"refs\":[],\"value\":600,\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"}]"
+            },
+            {
+              "code": "joint_source_contract",
+              "summary": "0f7ecb49ea94e29fd80a89a33b5af8ae488d1cf48e65147dd199c61d8f5e9f74"
+            }
+          ],
+          "suggested_actions": [
+            {
+              "type": "recommendation",
+              "intent": "suggest_recommendation",
+              "mode": "suggest",
+              "summary": "현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요."
+            },
+            {
+              "type": "recommendation",
+              "intent": "suggest_recommendation",
+              "mode": "suggest",
+              "summary": "현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요."
+            }
+          ],
+          "needs_user_input": false,
+          "result_status": "OK",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": "joint",
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "critic_opinion": {
+          "agent_name": "critic",
+          "conclusion": "PASS: 지원하는 검사 범위에서 추가 우려를 찾지 못했습니다. 의미 전체의 보증은 아닙니다.",
+          "confidence": null,
+          "evidence": [],
+          "risks": [],
+          "suggested_actions": [],
+          "needs_user_input": false,
+          "result_status": "OK",
+          "rationale_for_review": null,
+          "claim_reviews": [
+            {
+              "input_sha256": "a5d1f7a68c0cbaf4bf507a170bd3c181133674544e8f61ea6cde3a54a0e3ce5e",
+              "location": "candidate",
+              "candidate_index": 0,
+              "reviewed_text": "현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.",
+              "issues": [],
+              "reviewed_arguments": []
+            },
+            {
+              "input_sha256": "a5d1f7a68c0cbaf4bf507a170bd3c181133674544e8f61ea6cde3a54a0e3ce5e",
+              "location": "candidate",
+              "candidate_index": 1,
+              "reviewed_text": "현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+              "issues": [],
+              "reviewed_arguments": []
+            },
+            {
+              "input_sha256": "a5d1f7a68c0cbaf4bf507a170bd3c181133674544e8f61ea6cde3a54a0e3ce5e",
+              "location": "rationale",
+              "candidate_index": null,
+              "reviewed_text": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.",
+              "issues": [],
+              "reviewed_arguments": []
+            }
+          ],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "arbitrator_opinion": {
+          "agent_name": "arbitrator",
+          "conclusion": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "source_type": "utterance",
+              "summary": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "evidence_ref": "current",
+              "observed_at": null,
+              "interpretation": false,
+              "relevance": null
+            },
+            {
+              "source_type": "memory",
+              "summary": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+              "evidence_ref": "memory_0",
+              "observed_at": null,
+              "interpretation": true,
+              "relevance": 0.95
+            }
+          ],
+          "risks": [],
+          "suggested_actions": [
+            {
+              "type": "recommendation",
+              "intent": "suggest_recommendation",
+              "mode": "suggest",
+              "summary": "선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요."
+            },
+            {
+              "type": "recommendation",
+              "intent": "suggest_recommendation",
+              "mode": "suggest",
+              "summary": "선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요."
+            }
+          ],
+          "needs_user_input": false,
+          "result_status": "OK",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "pipeline_status": "COMPLETED",
+        "failed_stage": null,
+        "failure_kind": null
+      },
+      "model_refs": [
+        "current",
+        "memory_0"
+      ],
+      "evidence_complete": true,
+      "critic_execution": "existing product deterministic Specialist, NOT a separate model call",
+      "arbitrator_execution": "existing product deterministic Specialist, NOT a separate model call"
+    }
+  ],
+  "comparison": [],
+  "phase": "verify",
+  "freeze_sha256": "2dd72c81171d1ef71bd7487c0e5afed6afb72f46282f26506122bb3ed815237c",
+  "tested_source_sha256": {
+    "backend/agent/activity_comparison.py": "4daca66b8e1f47a2fc547ecc3812359d7a3d1b80534f36304f73cca2c1220343",
+    "backend/agent/activity_question.py": "7bec48593cd3ff38eb5d2b0c62737416972acb7ed6639993645e11cb81be4057",
+    "backend/agent/task_order_suggest.py": "42f8acc5d0fb311015e0777adb2f216b9e990c728234b0a390b66d57cbd7d1ae",
+    "backend/agent/joint_judgment.py": "ed1383dce3338c6b3185a722c2ceae3d0da32621b41c365f8ecbffc18dd89df7",
+    "backend/agent/lv4/recommendation_adapter.py": "8f6b02048d843f939973c2673cb41c595b7d0b25142376ca8ef425c5bbd6b821",
+    "backend/agent/task_plan.py": "81ee06f063beb2feb0110249b7385886a3b32c00d7eb9ab035f1f001ad5160ea",
+    "backend/agent/orchestrator.py": "9a5ac0e88c4c7f2e005fb42c3ac9a6b090b0833afb447e606304f9c69c62c402",
+    "backend/agent/recommendation_context.py": "127ad5dcbfab9d9b15a6c17e8466e88cc7a6a0bfb7f4f17617553bc15b859ba2",
+    "backend/agent/lv4/critic_specialist.py": "cc6b5d51a22de888c929f4f7b02196267f49fc7f725c5750987e08bfa339c079",
+    "backend/agent/lv4/recommendation_specialist.py": "941e6e4f1a90253c570b813c8fffc32c633619ef4eb314d96d1cf1d22c6d3bb0",
+    "backend/lv4_production_service.py": "8ed34ed13381fc9aae50b2af555af53bf4700e2ef8f99c72d0df5338f92ad47e"
+  },
+  "review_stages": [
+    {
+      "stage": "critic",
+      "input": {
+        "current_utterance": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+        "evidence": [],
+        "state_opinion": {
+          "agent_name": "state",
+          "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+          "confidence": null,
+          "evidence": [],
+          "risks": [
+            {
+              "code": "partial_context",
+              "summary": "관찰 정보 없음: emotion, body, cognitive"
+            },
+            {
+              "code": "insufficient_context",
+              "summary": "종합에 사용할 상태 관찰이 없습니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": true,
+          "result_status": "NEEDS_INPUT",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "recommendation_opinion": {
+          "agent_name": "recommendation",
+          "conclusion": "현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "source_type": "utterance",
+              "summary": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "evidence_ref": "current",
+              "observed_at": null,
+              "interpretation": false,
+              "relevance": null
+            },
+            {
+              "source_type": "memory",
+              "summary": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+              "evidence_ref": "memory_0",
+              "observed_at": null,
+              "interpretation": true,
+              "relevance": 0.95
+            },
+            {
+              "source_type": "opinion",
+              "summary": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.",
+              "evidence_ref": "recommendation_rationale_0",
+              "observed_at": null,
+              "interpretation": true,
+              "relevance": null
+            }
+          ],
+          "risks": [
+            {
+              "code": "candidate_comparison",
+              "summary": "[{\"candidate\":\"candidate_0\",\"operation\":\"start_activity\",\"target_ref\":\"current\",\"distinction\":\"start\",\"tradeoff\":\"현재 목적의 작은 행동을 시작하는 대안\",\"evidence_refs\":[\"memory_0\"],\"hard_constraint_refs\":[],\"reported_context_refs\":[\"memory_0\"],\"horizon\":\"now_or_conditional\",\"benefit\":\"현재 목적의 작은 행동을 시작하는 대안\",\"burden\":\"시간과 추가 확인이 필요\",\"change_conditions\":[\"현재 의사 변경\",\"memory 근거의 변경·정정·철회·만료\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\","
+            },
+            {
+              "code": "candidate_comparison",
+              "summary": "\"refs\":[\"current\"]},{\"kind\":\"time_window\",\"status\":\"reported\",\"refs\":[\"current\"],\"value\":900,\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"proposed\",\"refs\":[],\"value\":600,\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"},{\"candidate\":\"candidate_1\",\"operation\":\"prepare_activity\",\"target_ref\":\"current\",\"distinction\":\"prepare\",\"tradeoff\":\"전체 수행 대신 준비 범위로 나누는 대안\",\"evidence_refs\":[\"memory_0\"],\"hard_constraint_refs\":[],\"repor"
+            },
+            {
+              "code": "candidate_comparison",
+              "summary": "ted_context_refs\":[\"memory_0\"],\"horizon\":\"now_or_conditional\",\"benefit\":\"전체 수행 대신 준비 범위로 나누는 대안\",\"burden\":\"시간과 추가 확인이 필요\",\"change_conditions\":[\"현재 의사 변경\",\"memory 근거의 변경·정정·철회·만료\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\",\"refs\":[\"current\"]},{\"kind\":\"time_window\",\"status\":\"reported\",\"refs\":[\"current\"],\"value\":900,\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"proposed"
+            },
+            {
+              "code": "candidate_comparison",
+              "summary": "\",\"refs\":[],\"value\":600,\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"}]"
+            },
+            {
+              "code": "joint_source_contract",
+              "summary": "0f7ecb49ea94e29fd80a89a33b5af8ae488d1cf48e65147dd199c61d8f5e9f74"
+            }
+          ],
+          "suggested_actions": [
+            {
+              "type": "recommendation",
+              "intent": "suggest_recommendation",
+              "mode": "suggest",
+              "summary": "현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요."
+            },
+            {
+              "type": "recommendation",
+              "intent": "suggest_recommendation",
+              "mode": "suggest",
+              "summary": "현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요."
+            }
+          ],
+          "needs_user_input": false,
+          "result_status": "OK",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": "joint",
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "relevant_constraints": {
+          "memories": [
+            {
+              "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+              "relevance": 0.95,
+              "confidence": null,
+              "observed_at": null,
+              "object_report_ref": null,
+              "relationship_report_ref": null
+            }
+          ],
+          "schedules": [],
+          "relationships": [],
+          "goals": []
+        },
+        "reference_time": "2026-12-02T10:09:09.140748Z",
+        "semantic_facts": []
+      },
+      "output": {
+        "agent_name": "critic",
+        "conclusion": "PASS: 지원하는 검사 범위에서 추가 우려를 찾지 못했습니다. 의미 전체의 보증은 아닙니다.",
+        "confidence": null,
+        "evidence": [],
+        "risks": [],
+        "suggested_actions": [],
+        "needs_user_input": false,
+        "result_status": "OK",
+        "rationale_for_review": null,
+        "claim_reviews": [
+          {
+            "input_sha256": "a5d1f7a68c0cbaf4bf507a170bd3c181133674544e8f61ea6cde3a54a0e3ce5e",
+            "location": "candidate",
+            "candidate_index": 0,
+            "reviewed_text": "현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.",
+            "issues": [],
+            "reviewed_arguments": []
+          },
+          {
+            "input_sha256": "a5d1f7a68c0cbaf4bf507a170bd3c181133674544e8f61ea6cde3a54a0e3ce5e",
+            "location": "candidate",
+            "candidate_index": 1,
+            "reviewed_text": "현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+            "issues": [],
+            "reviewed_arguments": []
+          },
+          {
+            "input_sha256": "a5d1f7a68c0cbaf4bf507a170bd3c181133674544e8f61ea6cde3a54a0e3ce5e",
+            "location": "rationale",
+            "candidate_index": null,
+            "reviewed_text": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.",
+            "issues": [],
+            "reviewed_arguments": []
+          }
+        ],
+        "candidate_contract": null,
+        "reasoning_checks": [],
+        "resolution": null
+      },
+      "execution": "existing deterministic Specialist, NOT independent LLM inference"
+    },
+    {
+      "stage": "arbitrator",
+      "input": {
+        "current_utterance": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+        "evidence": [],
+        "state_opinion": {
+          "agent_name": "state",
+          "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+          "confidence": null,
+          "evidence": [],
+          "risks": [
+            {
+              "code": "partial_context",
+              "summary": "관찰 정보 없음: emotion, body, cognitive"
+            },
+            {
+              "code": "insufficient_context",
+              "summary": "종합에 사용할 상태 관찰이 없습니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": true,
+          "result_status": "NEEDS_INPUT",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "recommendation_opinion": {
+          "agent_name": "recommendation",
+          "conclusion": "현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.",
+          "confidence": 0.7,
+          "evidence": [
+            {
+              "source_type": "utterance",
+              "summary": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "evidence_ref": "current",
+              "observed_at": null,
+              "interpretation": false,
+              "relevance": null
+            },
+            {
+              "source_type": "memory",
+              "summary": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+              "evidence_ref": "memory_0",
+              "observed_at": null,
+              "interpretation": true,
+              "relevance": 0.95
+            },
+            {
+              "source_type": "opinion",
+              "summary": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.",
+              "evidence_ref": "recommendation_rationale_0",
+              "observed_at": null,
+              "interpretation": true,
+              "relevance": null
+            }
+          ],
+          "risks": [
+            {
+              "code": "candidate_comparison",
+              "summary": "[{\"candidate\":\"candidate_0\",\"operation\":\"start_activity\",\"target_ref\":\"current\",\"distinction\":\"start\",\"tradeoff\":\"현재 목적의 작은 행동을 시작하는 대안\",\"evidence_refs\":[\"memory_0\"],\"hard_constraint_refs\":[],\"reported_context_refs\":[\"memory_0\"],\"horizon\":\"now_or_conditional\",\"benefit\":\"현재 목적의 작은 행동을 시작하는 대안\",\"burden\":\"시간과 추가 확인이 필요\",\"change_conditions\":[\"현재 의사 변경\",\"memory 근거의 변경·정정·철회·만료\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\","
+            },
+            {
+              "code": "candidate_comparison",
+              "summary": "\"refs\":[\"current\"]},{\"kind\":\"time_window\",\"status\":\"reported\",\"refs\":[\"current\"],\"value\":900,\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"proposed\",\"refs\":[],\"value\":600,\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"},{\"candidate\":\"candidate_1\",\"operation\":\"prepare_activity\",\"target_ref\":\"current\",\"distinction\":\"prepare\",\"tradeoff\":\"전체 수행 대신 준비 범위로 나누는 대안\",\"evidence_refs\":[\"memory_0\"],\"hard_constraint_refs\":[],\"repor"
+            },
+            {
+              "code": "candidate_comparison",
+              "summary": "ted_context_refs\":[\"memory_0\"],\"horizon\":\"now_or_conditional\",\"benefit\":\"전체 수행 대신 준비 범위로 나누는 대안\",\"burden\":\"시간과 추가 확인이 필요\",\"change_conditions\":[\"현재 의사 변경\",\"memory 근거의 변경·정정·철회·만료\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\",\"refs\":[\"current\"]},{\"kind\":\"time_window\",\"status\":\"reported\",\"refs\":[\"current\"],\"value\":900,\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"proposed"
+            },
+            {
+              "code": "candidate_comparison",
+              "summary": "\",\"refs\":[],\"value\":600,\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"}]"
+            },
+            {
+              "code": "joint_source_contract",
+              "summary": "0f7ecb49ea94e29fd80a89a33b5af8ae488d1cf48e65147dd199c61d8f5e9f74"
+            }
+          ],
+          "suggested_actions": [
+            {
+              "type": "recommendation",
+              "intent": "suggest_recommendation",
+              "mode": "suggest",
+              "summary": "현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요."
+            },
+            {
+              "type": "recommendation",
+              "intent": "suggest_recommendation",
+              "mode": "suggest",
+              "summary": "현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요."
+            }
+          ],
+          "needs_user_input": false,
+          "result_status": "OK",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": "joint",
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "critic_opinion": {
+          "agent_name": "critic",
+          "conclusion": "PASS: 지원하는 검사 범위에서 추가 우려를 찾지 못했습니다. 의미 전체의 보증은 아닙니다.",
+          "confidence": null,
+          "evidence": [],
+          "risks": [],
+          "suggested_actions": [],
+          "needs_user_input": false,
+          "result_status": "OK",
+          "rationale_for_review": null,
+          "claim_reviews": [
+            {
+              "input_sha256": "a5d1f7a68c0cbaf4bf507a170bd3c181133674544e8f61ea6cde3a54a0e3ce5e",
+              "location": "candidate",
+              "candidate_index": 0,
+              "reviewed_text": "현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.",
+              "issues": [],
+              "reviewed_arguments": []
+            },
+            {
+              "input_sha256": "a5d1f7a68c0cbaf4bf507a170bd3c181133674544e8f61ea6cde3a54a0e3ce5e",
+              "location": "candidate",
+              "candidate_index": 1,
+              "reviewed_text": "현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+              "issues": [],
+              "reviewed_arguments": []
+            },
+            {
+              "input_sha256": "a5d1f7a68c0cbaf4bf507a170bd3c181133674544e8f61ea6cde3a54a0e3ce5e",
+              "location": "rationale",
+              "candidate_index": null,
+              "reviewed_text": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.",
+              "issues": [],
+              "reviewed_arguments": []
+            }
+          ],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "reference_time": "2026-12-02T10:09:09.140748Z"
+      },
+      "output": {
+        "agent_name": "arbitrator",
+        "conclusion": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+        "confidence": 0.7,
+        "evidence": [
+          {
+            "source_type": "utterance",
+            "summary": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+            "evidence_ref": "current",
+            "observed_at": null,
+            "interpretation": false,
+            "relevance": null
+          },
+          {
+            "source_type": "memory",
+            "summary": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+            "evidence_ref": "memory_0",
+            "observed_at": null,
+            "interpretation": true,
+            "relevance": 0.95
+          }
+        ],
+        "risks": [],
+        "suggested_actions": [
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "summary": "선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요."
+          },
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "summary": "선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요."
+          }
+        ],
+        "needs_user_input": false,
+        "result_status": "OK",
+        "rationale_for_review": null,
+        "claim_reviews": [],
+        "candidate_contract": null,
+        "reasoning_checks": [],
+        "resolution": null
+      },
+      "execution": "existing deterministic Specialist, NOT independent LLM inference"
+    }
+  ],
+  "turns": [
+    {
+      "http": 200,
+      "response": {
+        "reply": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+        "state_summary": "출발 시간이 가까워 약간 초조하고 친구의 답장이 없어 걱정되지만, 연락을 더 보내기보다는 남은 시간을 어떻게 쓸지 고민하는 상태입니다.",
+        "analysis": {
+          "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+          "user_view": {
+            "primary_axis": {
+              "like": "Low",
+              "dislike": "Mid"
+            },
+            "emotion_axis": {
+              "F": "Mid",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Mid",
+              "R": "Low"
+            },
+            "state_summary": "출발 시간이 가까워 약간 초조하고 친구의 답장이 없어 걱정되지만, 연락을 더 보내기보다는 남은 시간을 어떻게 쓸지 고민하는 상태입니다.",
+            "emotionOwner": "unknown",
+            "analysisPerspective": "neutral_info",
+            "subjectScope": "unknown",
+            "selfRelevance": "unknown"
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.08,
+              "dislike": 0.43
+            },
+            "emotion_axis": {
+              "F": 0.42,
+              "A": 0.05,
+              "D": 0.08,
+              "J": 0.05,
+              "C": 0.28,
+              "G": 0.12,
+              "T": 0.52,
+              "R": 0.08
+            }
+          },
+          "source": "openai",
+          "save_decision": {
+            "memoryType": "sensitive_event",
+            "savePolicy": "ask",
+            "saveTargets": [
+              "daily_piece"
+            ],
+            "importance": 100,
+            "displayCategory": "sensitive_event",
+            "reason": "친구의 답장이 없어 걱정하는 현재의 감정 상태가 담겨 있습니다.",
+            "askText": "최근 사건을 저장할까요?",
+            "confidence": 0.91,
+            "intentCategory": "sensitive_negative_event",
+            "eventTense": "present",
+            "userActionRequired": true,
+            "uiType": "sensitive_confirm",
+            "subjectScope": "unknown",
+            "selfRelevance": "unknown",
+            "shouldStore": true
+          },
+          "emotionOwner": "unknown",
+          "analysisPerspective": "neutral_info",
+          "subjectScope": "unknown",
+          "selfRelevance": "unknown"
+        },
+        "source": "openai",
+        "checkpoint_draft": null,
+        "conversation_id": "23106971-e9da-42b7-92ac-a2348ff88d54",
+        "user_message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+        "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "70c83003-70b6-43d3-83a8-8d059362508c",
+            "role": "user",
+            "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8c1cc213-2031-48d0-93b9-97319545885c",
+            "role": "user",
+            "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+            "role": "user",
+            "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 1,
+          "AgentAction": 2,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "70c83003-70b6-43d3-83a8-8d059362508c",
+            "role": "user",
+            "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8c1cc213-2031-48d0-93b9-97319545885c",
+            "role": "user",
+            "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+            "role": "user",
+            "content": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+            "metadata": {
+              "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+              "daily_provenance_schema": "daily-derived-v1"
+            }
+          },
+          {
+            "id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+            "role": "user",
+            "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8b8c9dd1-e9c9-4ee5-b769-321b0802dd7d",
+            "role": "assistant",
+            "content": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+            "metadata": {
+              "source": "lv4",
+              "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+              "recommendation_decision": {
+                "status": "ADOPTED",
+                "source": "lv4",
+                "confidence": 0.7,
+                "risk_codes": [],
+                "confidence_basis": "arbitrator",
+                "joint_judgment": {
+                  "plan": {
+                    "version": "joint-judgment-v1",
+                    "choices": [
+                      {
+                        "operation": "start_activity",
+                        "place": null,
+                        "object_ref": null,
+                        "activity": {
+                          "category": "departure",
+                          "minutes": 10
+                        },
+                        "context_refs": [
+                          "memory_0"
+                        ]
+                      },
+                      {
+                        "operation": "prepare_activity",
+                        "place": null,
+                        "object_ref": null,
+                        "activity": {
+                          "category": "departure",
+                          "minutes": 10
+                        },
+                        "context_refs": [
+                          "memory_0"
+                        ]
+                      }
+                    ],
+                    "comparison": "alternatives"
+                  },
+                  "question": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+                  "captured_at": "2026-12-02T10:09:09.140748Z",
+                  "rows": {
+                    "memory_0": {
+                      "domain": "memory",
+                      "summary": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+                      "message_ids": [
+                        "70c83003-70b6-43d3-83a8-8d059362508c"
+                      ]
+                    }
+                  },
+                  "sources": [
+                    {
+                      "domain": "memory",
+                      "evidence_ref": "memory_0",
+                      "owner_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                      "record_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                      "message_ids": [
+                        "70c83003-70b6-43d3-83a8-8d059362508c"
+                      ],
+                      "snapshot_sha256": "b1ba3e195f4379588b3ad791dd6dd42f106fee44b8dbfbe256225c15005fca41",
+                      "validity": "VERIFIED_SOURCE",
+                      "usage": "MODEL_REPORTED_USED",
+                      "semantic_status": "UNVERIFIED",
+                      "claim_subject": "UNKNOWN",
+                      "answer_use": "UNVERIFIED"
+                    }
+                  ],
+                  "expression_version": "comparison-v3"
+                }
+              },
+              "memory_use_authority_v1": {
+                "schema": "memory-use-binding-v1",
+                "user_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+                "response_sha256": "14975ef4227e7709b0d3f6845b432cf2f51fe1a3a3790c7e6c1826cba564aee2",
+                "grants": [
+                  {
+                    "memory_id": "9af5605e-7ae9-42f8-9168-86da0c3aee21",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "content_version": "7e07d3b9c5c934d7fb537b7d8b7f681b019df243be671a039788d5d3c510b07c",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "963991ef-fd4c-4c6b-8409-84c20bab87ee",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "content_version": "40784d1fe984f76df31365d0a9638ab0af2bad5bec9aeda503c82a2d17267e3f",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "content_version": "2551bbed001c518172c9198b2dfab914b13cc54cbf8aae4c47047a50d93433ca",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                    "revision": 1,
+                    "purpose": 3,
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "content_version": "2551bbed001c518172c9198b2dfab914b13cc54cbf8aae4c47047a50d93433ca",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  }
+                ],
+                "sources": [
+                  {
+                    "message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+                    "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+                    "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "8c1cc213-2031-48d0-93b9-97319545885c",
+                    "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+                    "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                ],
+                "legacy_history_sha": null,
+                "daily": {
+                  "schema": "daily-derived-v1",
+                  "user_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                  "revision_count": 0,
+                  "records": []
+                }
+              },
+              "recommendation_id": "2f1bfded-5395-4f91-ba21-c8888cc1d0e2"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "suggest_recommendation",
+            "status": "completed",
+            "result": {
+              "outcome": "recommendation_suggested",
+              "data": {
+                "recommendation_id": "2f1bfded-5395-4f91-ba21-c8888cc1d0e2",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "record_emotion",
+            "status": "completed",
+            "result": {
+              "outcome": "emotion_recorded",
+              "data": {
+                "emotion_event_id": "82bdfdda-c1c9-45da-9ef6-1c8df480c19f",
+                "recorded": true
+              }
+            }
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      },
+      "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+      "api_attempts": 16,
+      "sql": 1193
+    },
+    {
+      "http": 200,
+      "response": {
+        "reply": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+        "state_summary": "출발 시간이 가까워 약간 초조하고 친구의 답장이 없어 걱정되지만, 연락을 더 보내기보다는 남은 시간을 어떻게 쓸지 고민하는 상태입니다.",
+        "analysis": {
+          "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+          "user_view": {
+            "primary_axis": {
+              "like": "Low",
+              "dislike": "Mid"
+            },
+            "emotion_axis": {
+              "F": "Mid",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Mid",
+              "R": "Low"
+            },
+            "state_summary": "출발 시간이 가까워 약간 초조하고 친구의 답장이 없어 걱정되지만, 연락을 더 보내기보다는 남은 시간을 어떻게 쓸지 고민하는 상태입니다.",
+            "emotionOwner": "unknown",
+            "analysisPerspective": "neutral_info",
+            "subjectScope": "unknown",
+            "selfRelevance": "unknown"
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.08,
+              "dislike": 0.43
+            },
+            "emotion_axis": {
+              "F": 0.42,
+              "A": 0.05,
+              "D": 0.08,
+              "J": 0.05,
+              "C": 0.28,
+              "G": 0.12,
+              "T": 0.52,
+              "R": 0.08
+            }
+          },
+          "source": "openai",
+          "save_decision": {
+            "memoryType": "sensitive_event",
+            "savePolicy": "ask",
+            "saveTargets": [
+              "daily_piece"
+            ],
+            "importance": 100,
+            "displayCategory": "sensitive_event",
+            "reason": "친구의 답장이 없어 걱정하는 현재의 감정 상태가 담겨 있습니다.",
+            "askText": "최근 사건을 저장할까요?",
+            "confidence": 0.91,
+            "intentCategory": "sensitive_negative_event",
+            "eventTense": "present",
+            "userActionRequired": true,
+            "uiType": "sensitive_confirm",
+            "subjectScope": "unknown",
+            "selfRelevance": "unknown",
+            "shouldStore": true
+          },
+          "emotionOwner": "unknown",
+          "analysisPerspective": "neutral_info",
+          "subjectScope": "unknown",
+          "selfRelevance": "unknown"
+        },
+        "source": "openai",
+        "checkpoint_draft": null,
+        "conversation_id": "23106971-e9da-42b7-92ac-a2348ff88d54",
+        "user_message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+        "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 1,
+          "AgentAction": 2,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "70c83003-70b6-43d3-83a8-8d059362508c",
+            "role": "user",
+            "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8c1cc213-2031-48d0-93b9-97319545885c",
+            "role": "user",
+            "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+            "role": "user",
+            "content": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+            "metadata": {
+              "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+              "daily_provenance_schema": "daily-derived-v1"
+            }
+          },
+          {
+            "id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+            "role": "user",
+            "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8b8c9dd1-e9c9-4ee5-b769-321b0802dd7d",
+            "role": "assistant",
+            "content": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+            "metadata": {
+              "source": "lv4",
+              "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+              "recommendation_decision": {
+                "status": "ADOPTED",
+                "source": "lv4",
+                "confidence": 0.7,
+                "risk_codes": [],
+                "confidence_basis": "arbitrator",
+                "joint_judgment": {
+                  "plan": {
+                    "version": "joint-judgment-v1",
+                    "choices": [
+                      {
+                        "operation": "start_activity",
+                        "place": null,
+                        "object_ref": null,
+                        "activity": {
+                          "category": "departure",
+                          "minutes": 10
+                        },
+                        "context_refs": [
+                          "memory_0"
+                        ]
+                      },
+                      {
+                        "operation": "prepare_activity",
+                        "place": null,
+                        "object_ref": null,
+                        "activity": {
+                          "category": "departure",
+                          "minutes": 10
+                        },
+                        "context_refs": [
+                          "memory_0"
+                        ]
+                      }
+                    ],
+                    "comparison": "alternatives"
+                  },
+                  "question": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+                  "captured_at": "2026-12-02T10:09:09.140748Z",
+                  "rows": {
+                    "memory_0": {
+                      "domain": "memory",
+                      "summary": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+                      "message_ids": [
+                        "70c83003-70b6-43d3-83a8-8d059362508c"
+                      ]
+                    }
+                  },
+                  "sources": [
+                    {
+                      "domain": "memory",
+                      "evidence_ref": "memory_0",
+                      "owner_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                      "record_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                      "message_ids": [
+                        "70c83003-70b6-43d3-83a8-8d059362508c"
+                      ],
+                      "snapshot_sha256": "b1ba3e195f4379588b3ad791dd6dd42f106fee44b8dbfbe256225c15005fca41",
+                      "validity": "VERIFIED_SOURCE",
+                      "usage": "MODEL_REPORTED_USED",
+                      "semantic_status": "UNVERIFIED",
+                      "claim_subject": "UNKNOWN",
+                      "answer_use": "UNVERIFIED"
+                    }
+                  ],
+                  "expression_version": "comparison-v3"
+                }
+              },
+              "memory_use_authority_v1": {
+                "schema": "memory-use-binding-v1",
+                "user_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+                "response_sha256": "14975ef4227e7709b0d3f6845b432cf2f51fe1a3a3790c7e6c1826cba564aee2",
+                "grants": [
+                  {
+                    "memory_id": "9af5605e-7ae9-42f8-9168-86da0c3aee21",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "content_version": "7e07d3b9c5c934d7fb537b7d8b7f681b019df243be671a039788d5d3c510b07c",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "963991ef-fd4c-4c6b-8409-84c20bab87ee",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "content_version": "40784d1fe984f76df31365d0a9638ab0af2bad5bec9aeda503c82a2d17267e3f",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "content_version": "2551bbed001c518172c9198b2dfab914b13cc54cbf8aae4c47047a50d93433ca",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                    "revision": 1,
+                    "purpose": 3,
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "content_version": "2551bbed001c518172c9198b2dfab914b13cc54cbf8aae4c47047a50d93433ca",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  }
+                ],
+                "sources": [
+                  {
+                    "message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+                    "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+                    "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "8c1cc213-2031-48d0-93b9-97319545885c",
+                    "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+                    "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                ],
+                "legacy_history_sha": null,
+                "daily": {
+                  "schema": "daily-derived-v1",
+                  "user_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                  "revision_count": 0,
+                  "records": []
+                }
+              },
+              "recommendation_id": "2f1bfded-5395-4f91-ba21-c8888cc1d0e2"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "suggest_recommendation",
+            "status": "completed",
+            "result": {
+              "outcome": "recommendation_suggested",
+              "data": {
+                "recommendation_id": "2f1bfded-5395-4f91-ba21-c8888cc1d0e2",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "record_emotion",
+            "status": "completed",
+            "result": {
+              "outcome": "emotion_recorded",
+              "data": {
+                "emotion_event_id": "82bdfdda-c1c9-45da-9ef6-1c8df480c19f",
+                "recorded": true
+              }
+            }
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 1,
+          "AgentAction": 2,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 3,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "70c83003-70b6-43d3-83a8-8d059362508c",
+            "role": "user",
+            "content": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8c1cc213-2031-48d0-93b9-97319545885c",
+            "role": "user",
+            "content": "사용자는 과거 걱정될 때 긴 산책을 좋아한다고 보고했다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+            "role": "user",
+            "content": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+            "metadata": {
+              "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+              "daily_provenance_schema": "daily-derived-v1"
+            }
+          },
+          {
+            "id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+            "role": "user",
+            "content": "친구의 의도나 현재 상황에 관한 검증된 정보는 없다.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "8b8c9dd1-e9c9-4ee5-b769-321b0802dd7d",
+            "role": "assistant",
+            "content": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+            "metadata": {
+              "source": "lv4",
+              "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+              "recommendation_decision": {
+                "status": "ADOPTED",
+                "source": "lv4",
+                "confidence": 0.7,
+                "risk_codes": [],
+                "confidence_basis": "arbitrator",
+                "joint_judgment": {
+                  "plan": {
+                    "version": "joint-judgment-v1",
+                    "choices": [
+                      {
+                        "operation": "start_activity",
+                        "place": null,
+                        "object_ref": null,
+                        "activity": {
+                          "category": "departure",
+                          "minutes": 10
+                        },
+                        "context_refs": [
+                          "memory_0"
+                        ]
+                      },
+                      {
+                        "operation": "prepare_activity",
+                        "place": null,
+                        "object_ref": null,
+                        "activity": {
+                          "category": "departure",
+                          "minutes": 10
+                        },
+                        "context_refs": [
+                          "memory_0"
+                        ]
+                      }
+                    ],
+                    "comparison": "alternatives"
+                  },
+                  "question": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+                  "captured_at": "2026-12-02T10:09:09.140748Z",
+                  "rows": {
+                    "memory_0": {
+                      "domain": "memory",
+                      "summary": "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.",
+                      "message_ids": [
+                        "70c83003-70b6-43d3-83a8-8d059362508c"
+                      ]
+                    }
+                  },
+                  "sources": [
+                    {
+                      "domain": "memory",
+                      "evidence_ref": "memory_0",
+                      "owner_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                      "record_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                      "message_ids": [
+                        "70c83003-70b6-43d3-83a8-8d059362508c"
+                      ],
+                      "snapshot_sha256": "b1ba3e195f4379588b3ad791dd6dd42f106fee44b8dbfbe256225c15005fca41",
+                      "validity": "VERIFIED_SOURCE",
+                      "usage": "MODEL_REPORTED_USED",
+                      "semantic_status": "UNVERIFIED",
+                      "claim_subject": "UNKNOWN",
+                      "answer_use": "UNVERIFIED"
+                    }
+                  ],
+                  "expression_version": "comparison-v3"
+                }
+              },
+              "memory_use_authority_v1": {
+                "schema": "memory-use-binding-v1",
+                "user_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+                "response_sha256": "14975ef4227e7709b0d3f6845b432cf2f51fe1a3a3790c7e6c1826cba564aee2",
+                "grants": [
+                  {
+                    "memory_id": "9af5605e-7ae9-42f8-9168-86da0c3aee21",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "content_version": "7e07d3b9c5c934d7fb537b7d8b7f681b019df243be671a039788d5d3c510b07c",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "963991ef-fd4c-4c6b-8409-84c20bab87ee",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "content_version": "40784d1fe984f76df31365d0a9638ab0af2bad5bec9aeda503c82a2d17267e3f",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                    "revision": 1,
+                    "purpose": 1,
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "content_version": "2551bbed001c518172c9198b2dfab914b13cc54cbf8aae4c47047a50d93433ca",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  },
+                  {
+                    "memory_id": "6126e564-bfa5-400a-84c8-f5d1be2259b5",
+                    "revision": 1,
+                    "purpose": 3,
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "content_version": "2551bbed001c518172c9198b2dfab914b13cc54cbf8aae4c47047a50d93433ca",
+                    "provenance_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+                  }
+                ],
+                "sources": [
+                  {
+                    "message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+                    "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "d62b77a3-8ab3-4e82-8f90-9cca1078bae4",
+                    "content_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "view_sha256": "e5d89f6621655b258c45fd6c39bb44d68e63cb641a0f541282b245db0d18c80b",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "8c1cc213-2031-48d0-93b9-97319545885c",
+                    "content_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "view_sha256": "3aa69927ab7e5bd9fcff79e84f72e5b16c567d3bb95958fecafae16160d6f458",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "8e9e82be-10c6-4faf-928b-e6c36334dab6",
+                    "content_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "view_sha256": "b0c97565185a7882d3aee50966f3249f20613698ae7250279fbe9beab0a66a96",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "70c83003-70b6-43d3-83a8-8d059362508c",
+                    "content_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "view_sha256": "5bb7f5d2594136bd699fd52129891fe30c3f19615b4dbde25b4923d713246671",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                ],
+                "legacy_history_sha": null,
+                "daily": {
+                  "schema": "daily-derived-v1",
+                  "user_id": "2f5eb4f1-3bcb-4b01-8215-c2f865125d6c",
+                  "revision_count": 0,
+                  "records": []
+                }
+              },
+              "recommendation_id": "2f1bfded-5395-4f91-ba21-c8888cc1d0e2"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "suggest_recommendation",
+            "status": "completed",
+            "result": {
+              "outcome": "recommendation_suggested",
+              "data": {
+                "recommendation_id": "2f1bfded-5395-4f91-ba21-c8888cc1d0e2",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "record_emotion",
+            "status": "completed",
+            "result": {
+              "outcome": "emotion_recorded",
+              "data": {
+                "emotion_event_id": "82bdfdda-c1c9-45da-9ef6-1c8df480c19f",
+                "recorded": true
+              }
+            }
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      },
+      "request_id": "d58b23a4-836a-4730-bf6f-6c9c33927e1c",
+      "api_attempts": 0,
+      "sql": 63
+    }
+  ],
+  "budget": {
+    "requests": 576,
+    "generations": 307,
+    "input_tokens_counted_or_reserved": 4167376,
+    "cost_upper_usd": 4.248119040000001,
+    "halt": null,
+    "active_case": null,
+    "output_tokens_observed": 74192,
+    "cap_generations_new": 256,
+    "caps": {
+      "requests": 680,
+      "input_tokens": 10000000,
+      "usd": 12.0,
+      "output_per_call": 8192
+    }
+  }
+}

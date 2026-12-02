@@ -1,0 +1,88 @@
+[
+  {
+    "id": "RJ01",
+    "before": {
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\residual_judgment_tests.py\", line 88, in ordered\n    c.assertIn('자료 수집 → 분석 → 보고서 작성',value['reply']);c.assertIn('선행 조건',value['reply'])\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1192, in assertIn\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: '자료 수집 → 분석 → 보고서 작성' not found in '추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.'\n",
+      "SQL": [
+        136
+      ]
+    },
+    "after": {
+      "status": "PASS",
+      "error": null,
+      "SQL": [
+        357,
+        30
+      ]
+    }
+  },
+  {
+    "id": "RJ02",
+    "before": {
+      "status": "PASS",
+      "error": null,
+      "SQL": [
+        136
+      ]
+    },
+    "after": {
+      "status": "PASS",
+      "error": null,
+      "SQL": [
+        136
+      ]
+    }
+  },
+  {
+    "id": "RJ03",
+    "before": {
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\residual_judgment_tests.py\", line 102, in methods\n    c.assertEqual(value['reply'].count('선택 후보:'),2);c.assertEqual(len(c.rows(Recommendation)),1)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 0 != 2\n",
+      "SQL": [
+        134
+      ]
+    },
+    "after": {
+      "status": "PASS",
+      "error": null,
+      "SQL": [
+        355
+      ]
+    }
+  },
+  {
+    "id": "RJ04",
+    "before": {
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\residual_judgment_tests.py\", line 105, in time_compare\n    c.assertEqual(value['reply'].count('선택 후보:'),2);c.assertNotIn('보류',value['reply'])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 0 != 2\n",
+      "SQL": [
+        61
+      ]
+    },
+    "after": {
+      "status": "PASS",
+      "error": null,
+      "SQL": [
+        362
+      ]
+    }
+  },
+  {
+    "id": "RJ05",
+    "before": {
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\residual_judgment_tests.py\", line 117, in selected_memory\n    c.assertEqual(value['reply'].count('선택 후보:'),2);c.assertNotIn('보류',value['reply'])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 0 != 2\n",
+      "SQL": [
+        86
+      ]
+    },
+    "after": {
+      "status": "PASS",
+      "error": null,
+      "SQL": [
+        530
+      ]
+    }
+  }
+]

@@ -1,0 +1,412 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "WEB",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+            "messages": [],
+            "request_id": "3393ccd1-29c7-4ae8-b7be-8da49e537462",
+            "conversation_id": "0d4d83d7-10d8-4db6-ac88-1f2a9eb7b9bf"
+          },
+          "http": 200,
+          "response": {
+            "reply": "당시 사용자 보고 \"사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.\"를 현재 글 다듬기의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요.\n- 선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 25분 동안 고칠 부분과 수정 기준을 먼저 표시한 뒤 원고를 다듬는 쪽을 제안해요.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "0d4d83d7-10d8-4db6-ac88-1f2a9eb7b9bf",
+            "user_message_id": "d13788a6-4ae7-4347-9bb6-19e9aca75d42",
+            "request_id": "3393ccd1-29c7-4ae8-b7be-8da49e537462",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "SQL": 506,
+          "DML": 15,
+          "elapsed_ms": 857.13
+        },
+        {
+          "joint_input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "model_input": [
+            {
+              "current_user_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "reference_time": "2026-12-02T10:12:58.684432+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                },
+                {
+                  "source_type": "memory",
+                  "summary": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                  "evidence_ref": "memory_0",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": 0.95
+                }
+              ],
+              "activity_method_contracts": {
+                "writing": {
+                  "start_activity": "원고의 한 부분을 골라 문장을 직접 다듬기",
+                  "prepare_activity": "고칠 부분과 수정 기준을 먼저 표시한 뒤 다듬기"
+                }
+              },
+              "state_evidence_dependencies": [],
+              "review_facts": [
+                {
+                  "key": "memory_0.source_text",
+                  "source_ref": "memory_0",
+                  "subject_ref": "memory_0",
+                  "predicate": "source_text",
+                  "value": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                  "time_scope": "unknown",
+                  "basis": "unknown",
+                  "relation": "observation"
+                }
+              ]
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": {
+                  "agent_name": "recommendation",
+                  "conclusion": "25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요.",
+                  "confidence": 0.7,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "memory",
+                      "summary": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                      "evidence_ref": "memory_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 0.95
+                    },
+                    {
+                      "source_type": "opinion",
+                      "summary": "당시 사용자 보고 \"사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.\"를 현재 글 다듬기의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.",
+                      "evidence_ref": "recommendation_rationale_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "[{\"candidate\":\"candidate_0\",\"operation\":\"start_activity\",\"target_ref\":\"current\",\"distinction\":\"start\",\"tradeoff\":\"현재 목적의 작은 행동을 시작하는 대안\",\"evidence_refs\":[\"memory_0\"],\"hard_constraint_refs\":[],\"reported_context_refs\":[\"memory_0\"],\"horizon\":\"now_or_conditional\",\"benefit\":\"현재 목적의 작은 행동을 시작하는 대안\",\"burden\":\"시간과 추가 확인이 필요\",\"change_conditions\":[\"현재 의사 변경\",\"memory 근거의 변경·정정·철회·만료\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\","
+                    },
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "\"refs\":[\"current\"]},{\"kind\":\"time_window\",\"status\":\"unknown\",\"refs\":[\"current\"],\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"proposed\",\"refs\":[],\"value\":1500,\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"},{\"candidate\":\"candidate_1\",\"operation\":\"prepare_activity\",\"target_ref\":\"current\",\"distinction\":\"prepare\",\"tradeoff\":\"전체 수행 대신 준비 범위로 나누는 대안\",\"evidence_refs\":[\"memory_0\"],\"hard_constraint_refs\":[],\"reported_context_"
+                    },
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "refs\":[\"memory_0\"],\"horizon\":\"now_or_conditional\",\"benefit\":\"전체 수행 대신 준비 범위로 나누는 대안\",\"burden\":\"시간과 추가 확인이 필요\",\"change_conditions\":[\"현재 의사 변경\",\"memory 근거의 변경·정정·철회·만료\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\",\"refs\":[\"current\"]},{\"kind\":\"time_window\",\"status\":\"unknown\",\"refs\":[\"current\"],\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"proposed\",\"refs\":[],\"value\":1500,"
+                    },
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"}]"
+                    },
+                    {
+                      "code": "joint_source_contract",
+                      "summary": "e4c7dd437e8c5ee7b434920d1d01c05da84bd3cd221e4c1dc0c4bc2d03d01d14"
+                    }
+                  ],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요."
+                    },
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "25분을 낼 수 있고 현재 상태에 무리가 없다면, 25분 동안 고칠 부분과 수정 기준을 먼저 표시한 뒤 원고를 다듬는 쪽을 제안해요."
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": "joint",
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "critic_opinion": {
+                  "agent_name": "critic",
+                  "conclusion": "PASS: 지원하는 검사 범위에서 추가 우려를 찾지 못했습니다. 의미 전체의 보증은 아닙니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [],
+                  "suggested_actions": [],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [
+                    {
+                      "input_sha256": "8f4b9df86e868e06c689b22954e63833584ce3712aded1600b9f1b04b70d186e",
+                      "location": "candidate",
+                      "candidate_index": 0,
+                      "reviewed_text": "25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요.",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    },
+                    {
+                      "input_sha256": "8f4b9df86e868e06c689b22954e63833584ce3712aded1600b9f1b04b70d186e",
+                      "location": "candidate",
+                      "candidate_index": 1,
+                      "reviewed_text": "25분을 낼 수 있고 현재 상태에 무리가 없다면, 25분 동안 고칠 부분과 수정 기준을 먼저 표시한 뒤 원고를 다듬는 쪽을 제안해요.",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    },
+                    {
+                      "input_sha256": "8f4b9df86e868e06c689b22954e63833584ce3712aded1600b9f1b04b70d186e",
+                      "location": "rationale",
+                      "candidate_index": null,
+                      "reviewed_text": "당시 사용자 보고 \"사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.\"를 현재 글 다듬기의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    }
+                  ],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "arbitrator_opinion": {
+                  "agent_name": "arbitrator",
+                  "conclusion": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                  "confidence": 0.7,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "memory",
+                      "summary": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                      "evidence_ref": "memory_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 0.95
+                    }
+                  ],
+                  "risks": [],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요."
+                    },
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 25분 동안 고칠 부분과 수정 기준을 먼저 표시한 뒤 원고를 다듬는 쪽을 제안해요."
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "pipeline_status": "COMPLETED",
+                "failed_stage": null,
+                "failure_kind": null
+              },
+              "complete": true,
+              "links": [
+                {
+                  "domain": "memory",
+                  "ref": "memory_0",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "MODEL_REPORTED_USED"
+                }
+              ]
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            11327
+          ],
+          "schema_chars": [
+            7366
+          ],
+          "response": {
+            "reply": "당시 사용자 보고 \"사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.\"를 현재 글 다듬기의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요.\n- 선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 25분 동안 고칠 부분과 수정 기준을 먼저 표시한 뒤 원고를 다듬는 쪽을 제안해요.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "0d4d83d7-10d8-4db6-ac88-1f2a9eb7b9bf",
+            "user_message_id": "d13788a6-4ae7-4347-9bb6-19e9aca75d42",
+            "request_id": "3393ccd1-29c7-4ae8-b7be-8da49e537462",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 1,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

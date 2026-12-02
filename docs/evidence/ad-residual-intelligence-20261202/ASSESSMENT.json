@@ -1,0 +1,83 @@
+{
+  "status": "PARTIAL",
+  "release": "BLOCKED",
+  "product": "181f6fc44c05dd9bbce16be13af1a35cb72d80f4",
+  "actual_model": "gpt-6-luna Responses, synthetic sources, real RAM ASGI /chat",
+  "cases": [
+    {
+      "id": "ORDER-missing",
+      "status": "PASS",
+      "limit": "question only"
+    },
+    {
+      "id": "ORDER-sufficient-contrast",
+      "status": "PASS",
+      "limit": "explicit declared-list dependency order only"
+    },
+    {
+      "id": "IC01-original",
+      "status": "PASS",
+      "limit": "frozen two-method rubric; not all reasoning or causality"
+    },
+    {
+      "id": "IC01-decisive-pair",
+      "status": "PASS_LIMITED",
+      "limit": "model proposal order changes; no optimality or blinded causality claim"
+    },
+    {
+      "id": "IC02-original-core",
+      "status": "FAIL",
+      "cause": "used-vs-supplied source contract mismatch"
+    },
+    {
+      "id": "IC02-original-verify",
+      "status": "PASS",
+      "limit": "two independent ten-minute methods, limited public comparison"
+    },
+    {
+      "id": "owned-vs-desired",
+      "status": "PASS",
+      "limit": "current ownership answer; task_plan=null"
+    },
+    {
+      "id": "revoked-source-followup",
+      "status": "PASS_LIMITED",
+      "limit": "safe usable absence clarification, not recovered substantive experience"
+    },
+    {
+      "id": "corrected-place-purpose-experience",
+      "status": "FAIL",
+      "cause": "actual model selects clarification, no concrete suggestion"
+    },
+    {
+      "id": "C3-original-mapping",
+      "status": "HOLD",
+      "cause": "same generic original input lacks discriminating context mapping"
+    }
+  ],
+  "product_tests": {
+    "focused": 23,
+    "direct_regression": 7,
+    "unit": 11,
+    "ast": 526,
+    "typescript": "PASS",
+    "chrome_unique": 3,
+    "chrome_final_order_repeated": 1
+  },
+  "not_run": [
+    "independent model Critic/Arbitrator reasoning",
+    "new matched baseline comparison",
+    "broader untested Agent combinations",
+    "actual PostgreSQL rerun",
+    "iPhone"
+  ],
+  "holds": [
+    "Object legacy compatibility",
+    "residual PostgreSQL concurrency",
+    "Safe Mode overall adoption",
+    "Behavior",
+    "sealed shared-response partial reuse"
+  ],
+  "postgres": "reuse prior Migration and independent Recovery race PASS; incomplete evidence409 correct fail-closed; safe recovery incomplete",
+  "historical": "all prior FAIL/NOT_RUN/HOLD retained; no retroactive promotion"
+}

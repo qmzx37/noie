@@ -1,0 +1,34 @@
+{
+  "ast": {
+    "status": "PASS",
+    "files": 526
+  },
+  "unit": {
+    "exit": 0,
+    "output": "test_ambiguous_and_changes_not_rebound (__main__.unit_suite.<locals>.Tests.test_ambiguous_and_changes_not_rebound) ... ok\ntest_dependency_names_are_not_substrings_or_hypotheses (__main__.unit_suite.<locals>.Tests.test_dependency_names_are_not_substrings_or_hypotheses) ... ok\ntest_generation_tool_contract_rejects_unbound_detail (__main__.unit_suite.<locals>.Tests.test_generation_tool_contract_rejects_unbound_detail) ... ok\ntest_no_list_or_ambiguous_reference (__main__.unit_suite.<locals>.Tests.test_no_list_or_ambiguous_reference) ... ok\ntest_order_numbers_are_strict (__main__.unit_suite.<locals>.Tests.test_order_numbers_are_strict) ... ok\ntest_order_source_spans_and_dependencies (__main__.unit_suite.<locals>.Tests.test_order_source_spans_and_dependencies) ... ok\ntest_public_joint_flag_is_not_temporal_proof (__main__.unit_suite.<locals>.Tests.test_public_joint_flag_is_not_temporal_proof) ... ok\ntest_reference_only_read_binding (__main__.unit_suite.<locals>.Tests.test_reference_only_read_binding) ... ok\ntest_time_use_intent_not_record (__main__.unit_suite.<locals>.Tests.test_time_use_intent_not_record) ... ok\ntest_unseen_task_names (__main__.unit_suite.<locals>.Tests.test_unseen_task_names) ... ok\ntest_wrong_or_incomplete_permutations (__main__.unit_suite.<locals>.Tests.test_wrong_or_incomplete_permutations) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.121s\n\nOK\n"
+  },
+  "diff_check": {
+    "exit": 0,
+    "output": "warning: in the working copy of 'backend/evals/core_semantic_tests.py', LF will be replaced by CRLF the next time Git touches it\n"
+  },
+  "mobile_typescript": {
+    "status": "PASS",
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "source_match": "WEB_MOBILE_SOURCE_MATCH.json",
+    "exit": 0
+  },
+  "tested_source_sha256": {
+    "backend/agent/activity_comparison.py": "4daca66b8e1f47a2fc547ecc3812359d7a3d1b80534f36304f73cca2c1220343",
+    "backend/agent/joint_judgment.py": "ed1383dce3338c6b3185a722c2ceae3d0da32621b41c365f8ecbffc18dd89df7",
+    "backend/agent/lv4/critic_specialist.py": "cc6b5d51a22de888c929f4f7b02196267f49fc7f725c5750987e08bfa339c079",
+    "backend/agent/lv4/recommendation_adapter.py": "8f6b02048d843f939973c2673cb41c595b7d0b25142376ca8ef425c5bbd6b821",
+    "backend/agent/lv4/recommendation_specialist.py": "941e6e4f1a90253c570b813c8fffc32c633619ef4eb314d96d1cf1d22c6d3bb0",
+    "backend/agent/orchestrator.py": "9a5ac0e88c4c7f2e005fb42c3ac9a6b090b0833afb447e606304f9c69c62c402",
+    "backend/agent/recommendation_context.py": "127ad5dcbfab9d9b15a6c17e8466e88cc7a6a0bfb7f4f17617553bc15b859ba2",
+    "backend/agent/task_order_suggest.py": "3194dd029d5ef130a15329dad84a7efbc0d0159806e59c13896fdb718e8ecbd0",
+    "backend/agent/task_plan.py": "81ee06f063beb2feb0110249b7385886a3b32c00d7eb9ab035f1f001ad5160ea",
+    "backend/evals/core_semantic_tests.py": "24dd1c64f7b6d3cd43cfb41e5825d4e95c9a914544f2bde92868ee575531fe95",
+    "backend/evals/residual_judgment_tests.py": "56c987353eb7fdd85846042d5a3201168a17590b8071abbf6fc65d1e8c420374",
+    "backend/lv4_production_service.py": "8ed34ed13381fc9aae50b2af555af53bf4700e2ef8f99c72d0df5338f92ad47e"
+  }
+}

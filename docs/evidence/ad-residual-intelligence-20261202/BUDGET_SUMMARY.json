@@ -1,0 +1,42 @@
+{
+  "start": {
+    "requests": 448,
+    "generations": 235,
+    "input_counted_or_reserved": 3505036,
+    "upper_usd": "3.56331954000000025802",
+    "observed_usage_rows": 235,
+    "observed_input_tokens": 1258088,
+    "observed_output_tokens": 56566,
+    "standard_usage_cost_not_invoice": "0.067653820000000000979"
+  },
+  "added": {
+    "requests": 128,
+    "generations": 72,
+    "input_counted_or_reserved": 662340,
+    "upper_usd": "0.68479950000000007893",
+    "observed_usage_rows": 72,
+    "observed_input_tokens": 355541,
+    "observed_output_tokens": 17626,
+    "standard_usage_cost_not_invoice": "0.020269240000000000525"
+  },
+  "cumulative": {
+    "requests": 576,
+    "generations": 307,
+    "input_counted_or_reserved": 4167376,
+    "upper_usd": "4.24811904000000033695",
+    "observed_usage_rows": 307,
+    "observed_input_tokens": 1613629,
+    "observed_output_tokens": 74192,
+    "standard_usage_cost_not_invoice": "0.087923060000000001504"
+  },
+  "caps": {
+    "requests": 680,
+    "input_tokens": 10000000,
+    "usd": 12.0,
+    "output_per_call": 8192
+  },
+  "original_448_rows_byte_semantics_unchanged": true,
+  "first_401_reservation_preserved": true,
+  "actual_billing": "NOT_QUERIED; response usage and standard prices are not an invoice",
+  "active_cases": []
+}

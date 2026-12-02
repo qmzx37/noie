@@ -1,0 +1,182 @@
+{
+  "id": "Time",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "exact captured Luna Recommendation replay, auxiliary models controlled; NOT fresh live inference",
+  "status": "PASS",
+  "auto_chat_on_reload": 0,
+  "storage_unchanged": true,
+  "duplicates": 0,
+  "after": {
+    "fingerprint": "3b4b0b1ebfe5cee07c91dc34bc1431144e0deae7c12e1d753be3c8c8da955741",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": [
+      {
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "result": {
+          "outcome": "recommendation_suggested",
+          "data": {
+            "recommendation_id": "ea991645-f69e-45b2-b156-47c0e433be0d",
+            "recorded": true
+          }
+        }
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "884382f65525724a820906f6f94628282b6da0193f719abbd0ce9556c5124010",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": []
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "58595960-34dc-48d8-be18-b94cc7128984"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+        "messages": [],
+        "request_id": "cf1aa33f-36c1-4a8c-89bc-3eb9854e04a0",
+        "conversation_id": "05e6f05f-2e55-4bbd-a28d-055412ed1116"
+      },
+      "SQL": 530,
+      "DML": 15,
+      "status": 200,
+      "response": {
+        "reply": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요.",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "05e6f05f-2e55-4bbd-a28d-055412ed1116",
+        "user_message_id": "b223c8ea-ed5c-4558-b643-5ecfb0352309",
+        "request_id": "cf1aa33f-36c1-4a8c-89bc-3eb9854e04a0",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "path": "/extract-daily-trace",
+      "method": "POST",
+      "body": {
+        "text": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+        "current_date": "2026-12-02"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "58595960-34dc-48d8-be18-b94cc7128984"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=05e6f05f-2e55-4bbd-a28d-055412ed1116&message_id=b223c8ea-ed5c-4558-b643-5ecfb0352309",
+      "method": "GET",
+      "body": null,
+      "SQL": 53,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "05e6f05f-2e55-4bbd-a28d-055412ed1116",
+        "message_id": "b223c8ea-ed5c-4558-b643-5ecfb0352309",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "확인된 시간 제약 안에서만 시작 후보를 남겼어요. 당시 사용자 보고 \"그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다.\"를 현재 출발 준비의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 현재 목적의 작은 행동을 시작하는 대안 쪽과 전체 수행 대신 준비 범위로 나누는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 10분 동안 출발에 필요한 준비물을 확인하고 챙기는 쪽을 제안해요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 10분 동안 출발 전 필요한 준비를 적고 한 가지씩 확인하는 쪽을 제안해요."
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

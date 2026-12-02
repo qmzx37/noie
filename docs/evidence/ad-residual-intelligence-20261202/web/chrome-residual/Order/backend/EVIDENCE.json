@@ -1,0 +1,377 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "WEB",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+            "messages": [],
+            "request_id": "8147c1a5-241c-4373-be28-c00075656282",
+            "conversation_id": "8297db74-e5d4-41bc-8a40-73f76a9f067f"
+          },
+          "http": 200,
+          "response": {
+            "reply": "말씀하신 선행 조건 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해.에 맞춘 순서예요. 실제 소요 시간·수행 능력·마감 내 완료는 확인하지 않았고, 실행 승인이나 완료 보고가 아니에요. \n- 선택 후보: 자료 수집 → 분석 → 보고서 작성 순서로 진행하는 것을 제안해요.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "8297db74-e5d4-41bc-8a40-73f76a9f067f",
+            "user_message_id": "78436647-31dc-429a-9ed1-a0e41d5cd95e",
+            "request_id": "8147c1a5-241c-4373-be28-c00075656282",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "SQL": 357,
+          "DML": 15,
+          "elapsed_ms": 521.83
+        },
+        {
+          "joint_input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+              "reference_time": "2026-12-02T10:12:51.523351+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "activity_method_contracts": {
+                "planning": {
+                  "start_activity": "할 일과 마감·선행 조건을 적고 먼저 할 일을 고르기",
+                  "prepare_activity": "작업을 작은 단계로 나누어 선행 단계 확인하기"
+                }
+              },
+              "reported_task_inventory": {
+                "tasks": [
+                  {
+                    "ref": 0,
+                    "label": "자료 수집",
+                    "start": 4,
+                    "end": 9
+                  },
+                  {
+                    "ref": 1,
+                    "label": "분석",
+                    "start": 11,
+                    "end": 13
+                  },
+                  {
+                    "ref": 2,
+                    "label": "보고서 작성",
+                    "start": 15,
+                    "end": 21
+                  }
+                ],
+                "dependencies": [
+                  {
+                    "before": 0,
+                    "after": 1,
+                    "quote": "분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해."
+                  },
+                  {
+                    "before": 1,
+                    "after": 2,
+                    "quote": "분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해."
+                  }
+                ],
+                "scope": "reported_dependencies_only",
+                "duration": "unknown"
+              },
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": {
+                  "agent_name": "recommendation",
+                  "conclusion": "자료 수집 → 분석 → 보고서 작성 순서로 진행하는 것을 제안해요.",
+                  "confidence": 0.7,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "opinion",
+                      "summary": "말씀하신 선행 조건 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해.에 맞춘 순서예요. 실제 소요 시간·수행 능력·마감 내 완료는 확인하지 않았고, 실행 승인이나 완료 보고가 아니에요. ",
+                      "evidence_ref": "recommendation_rationale_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "[{\"candidate\":\"candidate_0\",\"operation\":\"order_tasks\",\"target_ref\":\"current\",\"distinction\":\"reported_order\",\"tradeoff\":\"보고된 작업과 선행 조건에 따른 순서 제안\",\"evidence_refs\":[],\"hard_constraint_refs\":[],\"reported_context_refs\":[],\"horizon\":\"now_or_conditional\",\"benefit\":\"보고된 작업과 선행 조건에 따른 순서 제안\",\"burden\":\"시간과 추가 확인이 필요\",\"change_conditions\":[\"현재 의사 변경\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\",\"refs\":[\"current\"]},{\"kind\":\"time_w"
+                    },
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "indow\",\"status\":\"unknown\",\"refs\":[\"current\"],\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"unknown\",\"refs\":[],\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"}]"
+                    },
+                    {
+                      "code": "joint_source_contract",
+                      "summary": "58c18b01d473a5b5b894ad05d8ba7609d647d4ed960fd9a3ad0dfc88383b5040"
+                    }
+                  ],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "자료 수집 → 분석 → 보고서 작성 순서로 진행하는 것을 제안해요."
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": "joint",
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "critic_opinion": {
+                  "agent_name": "critic",
+                  "conclusion": "PASS: 지원하는 검사 범위에서 추가 우려를 찾지 못했습니다. 의미 전체의 보증은 아닙니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [],
+                  "suggested_actions": [],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [
+                    {
+                      "input_sha256": "6971e5fe23fda49244288908f8197297b606000b21243a59fc11aecacec83a59",
+                      "location": "candidate",
+                      "candidate_index": 0,
+                      "reviewed_text": "자료 수집 → 분석 → 보고서 작성 순서로 진행하는 것을 제안해요.",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    },
+                    {
+                      "input_sha256": "6971e5fe23fda49244288908f8197297b606000b21243a59fc11aecacec83a59",
+                      "location": "rationale",
+                      "candidate_index": null,
+                      "reviewed_text": "말씀하신 선행 조건 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해.에 맞춘 순서예요. 실제 소요 시간·수행 능력·마감 내 완료는 확인하지 않았고, 실행 승인이나 완료 보고가 아니에요. ",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    }
+                  ],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "arbitrator_opinion": {
+                  "agent_name": "arbitrator",
+                  "conclusion": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                  "confidence": 0.7,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 자료 수집 → 분석 → 보고서 작성 순서로 진행하는 것을 제안해요."
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "pipeline_status": "COMPLETED",
+                "failed_stage": null,
+                "failure_kind": null
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            10885
+          ],
+          "schema_chars": [
+            6691
+          ],
+          "response": {
+            "reply": "말씀하신 선행 조건 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해.에 맞춘 순서예요. 실제 소요 시간·수행 능력·마감 내 완료는 확인하지 않았고, 실행 승인이나 완료 보고가 아니에요. \n- 선택 후보: 자료 수집 → 분석 → 보고서 작성 순서로 진행하는 것을 제안해요.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "8297db74-e5d4-41bc-8a40-73f76a9f067f",
+            "user_message_id": "78436647-31dc-429a-9ed1-a0e41d5cd95e",
+            "request_id": "8147c1a5-241c-4373-be28-c00075656282",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 1,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

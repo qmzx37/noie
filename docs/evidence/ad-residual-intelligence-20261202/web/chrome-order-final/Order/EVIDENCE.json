@@ -1,0 +1,182 @@
+{
+  "id": "Order",
+  "mode": "--order-final",
+  "chrome": "158.0.8127.38",
+  "scope": "exact captured Luna Recommendation replay, auxiliary models controlled; NOT fresh live inference",
+  "status": "PASS",
+  "auto_chat_on_reload": 0,
+  "storage_unchanged": true,
+  "duplicates": 0,
+  "after": {
+    "fingerprint": "0173e627907a02c0fed9594c4ac2518ee6a26277b90e7e407ef2af500bffac08",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": [
+      {
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "result": {
+          "outcome": "recommendation_suggested",
+          "data": {
+            "recommendation_id": "172aaf5c-ae67-4d01-8614-9b1871c97c17",
+            "recorded": true
+          }
+        }
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "52eee02e2b2082ca1b8740b5f1dd8a08634b0da2f2e82b489fb38de33d03b2a1",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": []
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "0d2e6e6c-227d-4407-b121-c80acfccd1e0"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+        "messages": [],
+        "request_id": "960be08f-4b66-4b71-868a-6015d9ce3c98",
+        "conversation_id": "1d0cc532-8c88-4ba6-ba0b-e81b4fed61b5"
+      },
+      "SQL": 357,
+      "DML": 15,
+      "status": 200,
+      "response": {
+        "reply": "말씀하신 선행 조건 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해.에 맞춘 순서예요. 실제 소요 시간·수행 능력·마감 내 완료는 확인하지 않았고, 실행 승인이나 완료 보고가 아니에요. \n- 선택 후보: 자료 수집 → 분석 → 보고서 작성 순서로 진행하는 것을 제안해요.",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "1d0cc532-8c88-4ba6-ba0b-e81b4fed61b5",
+        "user_message_id": "e3a3abc7-c4b2-4257-bebc-d1e68e5ba792",
+        "request_id": "960be08f-4b66-4b71-868a-6015d9ce3c98",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "path": "/extract-daily-trace",
+      "method": "POST",
+      "body": {
+        "text": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+        "current_date": "2026-12-02"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "0d2e6e6c-227d-4407-b121-c80acfccd1e0"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=1d0cc532-8c88-4ba6-ba0b-e81b4fed61b5&message_id=e3a3abc7-c4b2-4257-bebc-d1e68e5ba792",
+      "method": "GET",
+      "body": null,
+      "SQL": 35,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "1d0cc532-8c88-4ba6-ba0b-e81b4fed61b5",
+        "message_id": "e3a3abc7-c4b2-4257-bebc-d1e68e5ba792",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "말씀하신 선행 조건 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해.에 맞춘 순서예요. 실제 소요 시간·수행 능력·마감 내 완료는 확인하지 않았고, 실행 승인이나 완료 보고가 아니에요. \n- 선택 후보: 자료 수집 → 분석 → 보고서 작성 순서로 진행하는 것을 제안해요."
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

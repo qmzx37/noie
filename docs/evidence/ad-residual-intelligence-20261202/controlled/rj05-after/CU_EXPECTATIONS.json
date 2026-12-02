@@ -1,0 +1,26 @@
+{
+  "scope": "Actual RAM/ASGI; controlled routing/model, not autonomous model understanding",
+  "cases": {
+    "CU01": "no_memory",
+    "CU02": "current_state",
+    "CU03": "preference",
+    "CU04": "schedule",
+    "CU05": "integrated",
+    "CU06": "missing",
+    "CU07": "nonfacts",
+    "CU08": "source",
+    "CU09": "independent",
+    "CU10": "false_claim",
+    "CU11": "repair",
+    "CU12": "recover",
+    "CULOSS": "<lambda>",
+    "CUEXPIRE": "expired",
+    "CU08A": "<lambda>",
+    "CUMUTATE": "mutation",
+    "CUELAPSED": "elapsed",
+    "CUELAPSEDJ": "<lambda>",
+    "CUCLOCK": "changed_clock"
+  },
+  "assertions": "d3_current_utterance_tests.py original source retained; original AD12/B/CUR are imported unchanged",
+  "current_evidence": "Exact Message/task spans; not a new Memory or execution permission"
+}

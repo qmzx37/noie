@@ -1,0 +1,14 @@
+[
+  {
+    "id": "Order",
+    "mode": "--order-final",
+    "chrome": "158.0.8127.38",
+    "scope": "exact captured Luna Recommendation replay, auxiliary models controlled; NOT fresh live inference",
+    "status": "PASS",
+    "auto_chat_on_reload": 0,
+    "storage_unchanged": true,
+    "duplicates": 0,
+    "page_errors": [],
+    "worker_stopped": true
+  }
+]

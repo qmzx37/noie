@@ -1,0 +1,11 @@
+{
+  "cases": 9,
+  "generation_limit_per_verification_case": 10,
+  "product_limit_unchanged": 24,
+  "requests_reserved_max": 180,
+  "generations_reserved_max": 90,
+  "output_reserved_max": 737280,
+  "cumulative_input_worst": 9835404,
+  "cumulative_usd_worst": 11.04689586,
+  "rule": "One serial process/SDK; each complete case also acquires the existing durable pool. Unknown failure retained; stop case on its cap. No semantic retry."
+}

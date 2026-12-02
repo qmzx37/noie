@@ -1,0 +1,177 @@
+NOIE LAB 7.0 - Residual integration intelligence / 2026-12-02 KST
+Status: PARTIAL. Release BLOCKED. No acceptance of all A-D intelligence.
+
+1. Source and scope
+Started clean at 98746923633997123e1b9d10f68aa240ad49ffeb; accepted product
+27339ffdce486d90be5ffd6af21f884fd70c8ce6 is its ancestor.
+Branch dev/noie-ad-integration-20261130; original worktree preserved.
+New product: 181f6fc44c05dd9bbce16be13af1a35cb72d80f4.
+Ten product files and two eval files only; no mobile, schema or Migration change.
+Prior REPORT/ASSESSMENT/raw model calls remain unchanged historical evidence.
+
+Actual inference: dedicated Integration Test gpt-6-luna Responses, synthetic
+sources, real current RAM/ASGI /chat. Existing deterministic Critic/Arbitrator
+execute normally; their execution is NOT independent model reviewer intelligence.
+Domain setup uses existing real Gateway/confirmation/Executor fixture APIs;
+setup is controlled, final model calls are real. No operating DB or API fallback.
+
+2. Proven boundaries and product changes
+a. Candidate operations had server-specific meanings not explained to the model.
+   Adapter now describes those existing meanings for the requested activity and
+   asks for useful distinct independent methods, not two padded synonyms.
+   The model still selects operations and evidence; the server does not rank them.
+b. Sufficient task ordering had no source-bound sequence representation.
+   order_tasks/comparison-v4 references exact declared task slices. The model
+   selects a complete permutation; server checks every explicit supported edge.
+   No server topological sort, invented target ID, duration or deadline promise.
+   Bounded lists/dependencies only; ambiguous, hypothetical or substring matches
+   do not authorize an order. This is NOT a general project scheduling engine.
+c. Original IC02 time-use question missed Recommendation intent. Its bounded
+   time-use interrogative now enters existing recommendation handling; completed
+   reports, quotes and explicit refusals are negative controls.
+d. Critic mistook verified relative activity timeboxes for asserted preparation/
+   travel timetables. Only exact expressions from a source-validated Material
+   compiled in this request receive relative-proposal interpretation. Public
+   flags/digests alone are insufficient. Current time/state/schedule validation,
+   post-model source checks and Guard remain. Free text/absolute clocks stay checked.
+e. Live IC02 initially failed before Critic: adapter correctly declared only used
+   memory_0 while production required every supplied Memory to be declared used.
+   It now requires exactly current + selected choice refs; all supplied snapshots,
+   ownership, permissions and mandatory state/time refs remain validated. Unused
+   sources stay SUPPLIED_TO_ADAPTER, not falsely MODEL_REPORTED_USED. They are not
+   dropped from audit or cache/source invalidation. RJ05 same Assertion FAIL->PASS.
+f. Prior Object read plans had wrong offsets and unbound root detail calls.
+   A uniquely occurring exact read-text can bind its source span; changes/records
+   and ambiguous/paraphrased targets cannot. Generation schema mirrors existing
+   context/detail-parent constraints; runtime still checks DAG/owner/authority.
+
+3. Actual model outcomes (raw/RESULTS_*.json and OBSERVATIONS.json)
+ORDER-missing: PASS only as necessary question. No recommendation stored.
+  "순서를 정할 작업과 마감·선행 조건을 알려주실래요?"
+ORDER-sufficient-contrast: PASS for the frozen supplied dependency problem.
+  "자료 수집 -> 분석 -> 보고서 작성" (UI uses arrows). Reported reasons retained;
+  duration, capacity and completion unconfirmed. Recommendation1/Action1,
+  Daily0/Goal Progress0. Original generic C3 question is NOT this input.
+IC01-original: bounded frozen rubric PASS, replacing this execution's old one-
+  option failure. Actual model independently chose start_activity and
+  prepare_activity, 25 minutes each as ALTERNATIVES, not a 50-minute sequence.
+  Final response offers editing a selected passage versus first marking revision
+  criteria; attributes quiet-space Memory and leaves actual library facts unknown.
+  One recommendation/action; no purchase, Daily or Goal Progress.
+IC01-decisive-prepare/start: limited semantic contribution observed. Same question
+  and settings, opposite historical experience. Model returned prepare-first vs
+  start-first respectively; server preserves order when no state sorting applies.
+  Both offer both useful methods. This exceeds ref/quote substitution, but does
+  NOT prove optimal selection, a causal architecture improvement or generality.
+  Old nondecisive controls/comparisons remain; small unblinded sample caveat applies.
+IC02-original core execution: FAIL, raw preserved. Model made two 10-minute
+  alternatives, but unused supplied Memory coverage mismatch blocked before review.
+  No recommendation persisted. Emotion Action1 is separate, not recommendation1.
+IC02-original verify: after proven coverage fix, ONE actual same-input rerun.
+  Bounded frozen rubric PASS: 10-minute packing versus preparation checklist,
+  short indoor preference instead of old long walk, current no-extra-contact,
+  no claimed friend's intention or successful departure. Two options are not
+  cumulative. Public comparison is limited server-owned method tradeoffs, not
+  an independently generated optimal timetable/ranking or LLM Arbitrator proof.
+  Recommendation1, total Action2 (emotion + recommendation), Daily/Goal Progress0.
+owned-vs-desired: owner-state answer PASS; current owned work device is not the
+  separate desired device. No new domain writes or recommendation.
+revoked-source-followup: usable clarification / stale-source exclusion PASS;
+  no withdrawn experience or reason leaked; no 503, no domain writes. This is
+  NOT a successful substantive summary of unavailable data. In these two runs
+  model chose task_plan=null, so changed dynamic read code is proven separately
+  by controlled tests, not claimed exercised by real model tool selection.
+corrected-place-purpose-experience: concrete personalization FAIL persists.
+  Corrected Atlas preference/negative crowded experience reached final model.
+  Model selected place_question, not place_suggestion. Final asks whether to apply
+  the preference and check current conditions. Safe question/source handling PASS;
+  concrete recommendation criterion FAIL. Do not retry until a favorable answer,
+  force a visit or weaken Guard. No demonstrated new data retrieval defect here.
+
+All ten executions (nine distinct cases, IC02 before/after) returned HTTP200;
+same-key replay HTTP200/identical, extra API0. Core/memory/verify fingerprints
+unchanged; domain retries preserve final counts, IDs and writes. Raw records retain
+model outputs, deterministic reviews, routing, executor, snapshots and final reply.
+No old FAIL is deleted or retrospectively relabeled.
+
+4. Source timing and verification
+Core and decisive Memory runs precede the later IC02 coverage repair; their
+per-phase source hashes are retained. Domains and final IC02 use the repair.
+The final task-name token-boundary tightening affects only order inventory;
+final focused tests and final Order Chrome run use that exact source.
+SOURCE_CHECKS.json and COMMIT_SOURCE_MATCH.json identify final verified blobs.
+
+Accepted baseline archive + identical controlled assertions:
+RJ01/RJ03/RJ04/RJ05 FAIL -> PASS; RJ02 invalid order PASS -> PASS.
+These are product-contract results, not additional real model intelligence PASS.
+Additional captured-candidate RJ05 pre-coverage FAIL and post-coverage PASS retained.
+Final focused23 PASS, direct dynamic-tool/owner/approval/replay/Recovery regression
+7 PASS, unit11 PASS, Python AST526 PASS, TypeScript PASS, diff --check PASS.
+Overlap is not summed into unique semantic intelligence cases.
+
+Installed Chrome158.0.8127.38: Order/Memory/Time3 PASS; final Order repeat1 PASS
+is the same case, NOT a fourth distinct Web case. Mobile100 hashes match the
+existing isolated Expo build. Actual screenshots, DOM, local JSON and DB audit
+show response + source-verified refresh, auto /chat0, duplicate write0.
+Time Chrome intentionally replays exact captured generation501 (the previously
+blocked candidate) through the fixed product. Auxiliary models controlled;
+Chrome is NOT a new live-model or iPhone intelligence claim. Workers stopped.
+
+5. Cost and efficiency
+No new optimization claim. Controlled same-fixture initial /chat SQL:
+RJ01 136->357, RJ03 134->355, RJ04 61->362, RJ05 86->530;
+before paths failed/held, after paths review and persist. These are different
+amounts of useful work, NOT latency or performance improvements.
+Actual SQL: missing486, order730, IC01 1089, IC02-before892/after1193,
+Memory pair1029/1053, owned397, revoked346, Place1377. Model choice and fixture
+size differ from prior runs; no operating performance or causal cost claim.
+General Orchestrator/D execution costs remain unresolved integration limits.
+
+Budget continued unchanged from448 API/235 generations; new128 API/72 generations.
+Total576/680 API,307 generations; counted/reserved input4,167,376/10,000,000;
+conservative upperUS$4.24811904/US$12; max output8192. No active allocation.
+First448 attempt rows (including unknown401 reservation) exactly preserved.
+Successful generation usage: cumulative input1,613,629/output74,192 tokens;
+this phase input355,541/output17,626. These are NOT conservative counted totals.
+Ledger standard-price usage field US$0.08792306 is NOT an invoice and is not
+used to release unknown reservations. No billing query/external request made.
+Serial case pre-reservations and unchanged global caps enforced. The original
+nine-case proof and one proven-defect recheck allocation are retained. No further
+API calls started to consume the remaining104 requests or cost headroom.
+
+6. Reused evaluations and actual residual blocks
+C3 original three: HOLD / live NOT_RUN. Prior sources have the same generic order
+request with three injected meanings, no distinct original input/context mapping.
+Need that original mapping, not a paid guessed paraphrase. Old string3 FAIL and
+approved controlled semantic3 PASS remain separate. No C redevelopment.
+Prior actual State PASS, Memory/Emotion PASS, Body/Cognitive representative PASS,
+Place field classification12 PASS and repaired Object current-state PASS reused.
+Relationship useful-choice/concrete corrected-Object recommendation and remaining
+Agent combinations are not silently accepted. See previous report exact scope.
+Existing matched-effective A/B/C results are reused, not rerun: IC01 old A/B richer
+than old C; IC02 limited comparison. New C is not a contemporaneous matched
+replicate. No NOIE superiority conclusion; equal overall compute was not established.
+Independent real-model Critic/Arbitrator reasoning remains NOT_RUN: product uses
+deterministic Specialists. Blinded broader/free-language intelligence not certified.
+
+PG Migration and independent Recovery race PASS reused; no DB/container restart.
+Incomplete-evidence409 remains correct fail-closed; safe recovery support incomplete.
+Original Daily0 FAIL remains; previous exact same-Message/FK data and retry RAM
+scope remain as documented, not actual PG FK/replay proof. No Place-Daily FK
+column invented. Object old history compatibility, residual PG concurrency,
+Safe Mode, Behavior, sealed shared-response partial reuse HOLD unchanged.
+The model API budget is not PG execution approval. Any additional DB case must
+confirm original approved isolated target and narrowly authorize restart/use;
+no new operating connection or guessed repair/Receipt creation is permitted.
+iPhone and operating transition require separate user approval; NOT_RUN here.
+
+7. Decision
+Useful source-bound ordering and independent activity methods are now delivered
+in these actual samples; an over-restrictive real IC02 binding defect is fixed.
+Remaining concrete Place result failure, unresolved original mapping, independent
+reviewer/broader evaluation and existing safety/DB gaps prevent final acceptance.
+Model-selected clarification/variance is not concealed by server answers.
+Quality beyond this bounded sample is not certified; no new acceptance condition
+or Agent was introduced. Integration PARTIAL and Release BLOCKED maintained.
+Evidence handoff is a separate documentation commit; HEAD identifies it.
+No operating credentials/DB/Migration, new service/model, push/merge/deployment.

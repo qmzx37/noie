@@ -1,0 +1,45 @@
+{
+  "scope": "one proven IC02 source-coverage defect recheck, not semantic success fishing",
+  "start": {
+    "requests": 560,
+    "generations": 298,
+    "input": 4081021,
+    "upper_usd": "4.15704069"
+  },
+  "allocation": {
+    "requests": 20,
+    "generations": 10,
+    "input_tokens": 1169408,
+    "usd": 1.29288192
+  },
+  "worst_with_allocation": {
+    "requests": 580,
+    "generations": 308,
+    "input": 5250429,
+    "upper_usd": "5.44992261"
+  },
+  "caps": {
+    "requests": 680,
+    "input_tokens": 10000000,
+    "usd": 12.0,
+    "output_per_call": 8192
+  },
+  "legacy_pool_generation_ceiling": 336,
+  "pre_dispatch_pool_record": {
+    "id": 58,
+    "name": "IC02-original",
+    "status": "closed_unused_allocation_only",
+    "initial": {
+      "requests": 20,
+      "generations": 10,
+      "input_tokens": 1169408,
+      "usd": 1.29288192
+    },
+    "remaining": {
+      "requests": 4,
+      "generations": 1,
+      "input_tokens": 1083053,
+      "usd": 1.2018035699999994
+    }
+  }
+}

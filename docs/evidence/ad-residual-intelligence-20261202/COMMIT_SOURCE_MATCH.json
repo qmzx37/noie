@@ -1,0 +1,77 @@
+{
+  "product": "181f6fc44c05dd9bbce16be13af1a35cb72d80f4",
+  "files": [
+    {
+      "path": "backend/agent/activity_comparison.py",
+      "verified_sha256": "4daca66b8e1f47a2fc547ecc3812359d7a3d1b80534f36304f73cca2c1220343",
+      "git_blob": "e3ccd5598472d99446f54ebc71bed54b6467ce3b",
+      "match": true
+    },
+    {
+      "path": "backend/agent/joint_judgment.py",
+      "verified_sha256": "ed1383dce3338c6b3185a722c2ceae3d0da32621b41c365f8ecbffc18dd89df7",
+      "git_blob": "604a530e423ea7d3d897db8ffb86f4b6329b6fb9",
+      "match": true
+    },
+    {
+      "path": "backend/agent/lv4/critic_specialist.py",
+      "verified_sha256": "cc6b5d51a22de888c929f4f7b02196267f49fc7f725c5750987e08bfa339c079",
+      "git_blob": "0d02ef8972d9b701206fe8e05f3a9767c20823ca",
+      "match": true
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_adapter.py",
+      "verified_sha256": "8f6b02048d843f939973c2673cb41c595b7d0b25142376ca8ef425c5bbd6b821",
+      "git_blob": "288f724cb615f7c1518a57679ae8593ea859062f",
+      "match": true
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_specialist.py",
+      "verified_sha256": "941e6e4f1a90253c570b813c8fffc32c633619ef4eb314d96d1cf1d22c6d3bb0",
+      "git_blob": "57826bca35754124fe2d1c123056d94e395d4573",
+      "match": true
+    },
+    {
+      "path": "backend/agent/orchestrator.py",
+      "verified_sha256": "9a5ac0e88c4c7f2e005fb42c3ac9a6b090b0833afb447e606304f9c69c62c402",
+      "git_blob": "2c76307e349d7311fbd4b49e7a7e81f090b0367a",
+      "match": true
+    },
+    {
+      "path": "backend/agent/recommendation_context.py",
+      "verified_sha256": "127ad5dcbfab9d9b15a6c17e8466e88cc7a6a0bfb7f4f17617553bc15b859ba2",
+      "git_blob": "070c513c6d28c111f5ddcd7b0276ef341220250f",
+      "match": true
+    },
+    {
+      "path": "backend/agent/task_order_suggest.py",
+      "verified_sha256": "3194dd029d5ef130a15329dad84a7efbc0d0159806e59c13896fdb718e8ecbd0",
+      "git_blob": "6c6630b103d86f1370bed64f8e82ce8679804a6f",
+      "match": true
+    },
+    {
+      "path": "backend/agent/task_plan.py",
+      "verified_sha256": "81ee06f063beb2feb0110249b7385886a3b32c00d7eb9ab035f1f001ad5160ea",
+      "git_blob": "43181b33513bfb57c65237fa69d32050658fd5ec",
+      "match": true
+    },
+    {
+      "path": "backend/evals/core_semantic_tests.py",
+      "verified_sha256": "24dd1c64f7b6d3cd43cfb41e5825d4e95c9a914544f2bde92868ee575531fe95",
+      "git_blob": "f920589de3283f568bd923122a01d2529798b641",
+      "match": true
+    },
+    {
+      "path": "backend/evals/residual_judgment_tests.py",
+      "verified_sha256": "56c987353eb7fdd85846042d5a3201168a17590b8071abbf6fc65d1e8c420374",
+      "git_blob": "790e87ef95c6cc6e26f26f6f260952b1c1ec1cd5",
+      "match": true
+    },
+    {
+      "path": "backend/lv4_production_service.py",
+      "verified_sha256": "8ed34ed13381fc9aae50b2af555af53bf4700e2ef8f99c72d0df5338f92ad47e",
+      "git_blob": "a2a2e6612fa4c1c2679a7d478d11657b0c47eeac",
+      "match": true
+    }
+  ]
+}

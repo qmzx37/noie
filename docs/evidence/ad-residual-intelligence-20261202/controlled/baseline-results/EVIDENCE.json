@@ -1,0 +1,1521 @@
+{
+  "subject": "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline",
+  "results": [
+    {
+      "id": "RJ01",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\residual_judgment_tests.py\", line 88, in ordered\n    c.assertIn('자료 수집 → 분석 → 보고서 작성',value['reply']);c.assertIn('선행 조건',value['reply'])\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1192, in assertIn\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: '자료 수집 → 분석 → 보고서 작성' not found in '추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.'\n",
+      "observations": [
+        {
+          "pipeline": {
+            "state_opinion": {
+              "agent_name": "state",
+              "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+              "confidence": null,
+              "evidence": [],
+              "risks": [
+                {
+                  "code": "partial_context",
+                  "summary": "관찰 정보 없음: emotion, body, cognitive"
+                },
+                {
+                  "code": "insufficient_context",
+                  "summary": "종합에 사용할 상태 관찰이 없습니다."
+                }
+              ],
+              "suggested_actions": [],
+              "needs_user_input": true,
+              "result_status": "NEEDS_INPUT",
+              "rationale_for_review": null,
+              "claim_reviews": [],
+              "candidate_contract": null,
+              "reasoning_checks": [],
+              "resolution": null
+            },
+            "recommendation_opinion": null,
+            "critic_opinion": null,
+            "arbitrator_opinion": null,
+            "pipeline_status": "FAILED",
+            "failed_stage": "recommendation",
+            "failure_kind": "exception"
+          },
+          "complete": false,
+          "diagnostic": {
+            "stage": "RECOMMENDATION",
+            "boundary": "schema validation",
+            "error_type": "ValidationError",
+            "safe_message": "envelope_contract_invalid",
+            "validation_codes": [
+              "invalid_enum",
+              "unexpected_field"
+            ],
+            "stack_location": "recommendation_adapter.py:325",
+            "typed_decision_completed": false,
+            "result_status": "FAILED"
+          }
+        },
+        {
+          "path": "/chat",
+          "request": {
+            "text": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+            "conversation_id": "3a648d28-3e68-45b4-9776-b24ee40a6c98",
+            "request_id": "fb3b2b5d-a704-4227-b4f7-d7cd126c9fe7"
+          },
+          "http": 200,
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "3a648d28-3e68-45b4-9776-b24ee40a6c98",
+            "user_message_id": "3b457fe8-f018-4e47-847d-32291a7fa79c",
+            "request_id": "fb3b2b5d-a704-4227-b4f7-d7cd126c9fe7"
+          },
+          "SQL": 136,
+          "DML": 6,
+          "elapsed_ms": 209.42
+        },
+        {
+          "joint_input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+              "reference_time": "2026-12-02T10:11:29.725067+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            9239
+          ],
+          "schema_chars": [
+            5846
+          ],
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "3a648d28-3e68-45b4-9776-b24ee40a6c98",
+            "user_message_id": "3b457fe8-f018-4e47-847d-32291a7fa79c",
+            "request_id": "fb3b2b5d-a704-4227-b4f7-d7cd126c9fe7"
+          }
+        },
+        {
+          "current_utterance": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+                "reference_time": "2026-12-02T10:11:29.725067+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "order_tasks",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "planning",
+                        "minutes": null,
+                        "task_order": [
+                          0,
+                          1,
+                          2
+                        ]
+                      },
+                      "context_refs": []
+                    }
+                  ],
+                  "comparison": null
+                }
+              }
+            }
+          ],
+          "before": {
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0,
+            "Activity": 0,
+            "ThingReport": 0,
+            "PlaceEvent": 0
+          },
+          "after": {
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0,
+            "Activity": 0,
+            "ThingReport": 0,
+            "PlaceEvent": 0
+          },
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "3a648d28-3e68-45b4-9776-b24ee40a6c98",
+            "user_message_id": "3b457fe8-f018-4e47-847d-32291a7fa79c",
+            "request_id": "fb3b2b5d-a704-4227-b4f7-d7cd126c9fe7"
+          },
+          "scope": "normal /chat; controlled model; no synthetic compound graph"
+        }
+      ]
+    },
+    {
+      "id": "RJ02",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "pipeline": {
+            "state_opinion": {
+              "agent_name": "state",
+              "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+              "confidence": null,
+              "evidence": [],
+              "risks": [
+                {
+                  "code": "partial_context",
+                  "summary": "관찰 정보 없음: emotion, body, cognitive"
+                },
+                {
+                  "code": "insufficient_context",
+                  "summary": "종합에 사용할 상태 관찰이 없습니다."
+                }
+              ],
+              "suggested_actions": [],
+              "needs_user_input": true,
+              "result_status": "NEEDS_INPUT",
+              "rationale_for_review": null,
+              "claim_reviews": [],
+              "candidate_contract": null,
+              "reasoning_checks": [],
+              "resolution": null
+            },
+            "recommendation_opinion": null,
+            "critic_opinion": null,
+            "arbitrator_opinion": null,
+            "pipeline_status": "FAILED",
+            "failed_stage": "recommendation",
+            "failure_kind": "exception"
+          },
+          "complete": false,
+          "diagnostic": {
+            "stage": "RECOMMENDATION",
+            "boundary": "schema validation",
+            "error_type": "ValidationError",
+            "safe_message": "envelope_contract_invalid",
+            "validation_codes": [
+              "invalid_enum",
+              "unexpected_field"
+            ],
+            "stack_location": "recommendation_adapter.py:325",
+            "typed_decision_completed": false,
+            "result_status": "FAILED"
+          }
+        },
+        {
+          "path": "/chat",
+          "request": {
+            "text": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+            "conversation_id": "1dc1ae4e-8de1-4f89-bafa-ccc5be951841",
+            "request_id": "1347e7bc-b1ee-4c44-a00a-c5c7ee662fde"
+          },
+          "http": 200,
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "1dc1ae4e-8de1-4f89-bafa-ccc5be951841",
+            "user_message_id": "c0f5b054-8c5b-463d-a702-246ebb021128",
+            "request_id": "1347e7bc-b1ee-4c44-a00a-c5c7ee662fde"
+          },
+          "SQL": 136,
+          "DML": 6,
+          "elapsed_ms": 160.42
+        },
+        {
+          "joint_input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+              "reference_time": "2026-12-02T10:11:29.954334+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            9239
+          ],
+          "schema_chars": [
+            5846
+          ],
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "1dc1ae4e-8de1-4f89-bafa-ccc5be951841",
+            "user_message_id": "c0f5b054-8c5b-463d-a702-246ebb021128",
+            "request_id": "1347e7bc-b1ee-4c44-a00a-c5c7ee662fde"
+          }
+        },
+        {
+          "current_utterance": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+                "reference_time": "2026-12-02T10:11:29.954334+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "order_tasks",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "planning",
+                        "minutes": null,
+                        "task_order": [
+                          1,
+                          0,
+                          2
+                        ]
+                      },
+                      "context_refs": []
+                    }
+                  ],
+                  "comparison": null
+                }
+              }
+            }
+          ],
+          "before": {
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0,
+            "Activity": 0,
+            "ThingReport": 0,
+            "PlaceEvent": 0
+          },
+          "after": {
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0,
+            "Activity": 0,
+            "ThingReport": 0,
+            "PlaceEvent": 0
+          },
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "1dc1ae4e-8de1-4f89-bafa-ccc5be951841",
+            "user_message_id": "c0f5b054-8c5b-463d-a702-246ebb021128",
+            "request_id": "1347e7bc-b1ee-4c44-a00a-c5c7ee662fde"
+          },
+          "scope": "normal /chat; controlled model; no synthetic compound graph"
+        }
+      ]
+    },
+    {
+      "id": "RJ03",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\residual_judgment_tests.py\", line 102, in methods\n    c.assertEqual(value['reply'].count('선택 후보:'),2);c.assertEqual(len(c.rows(Recommendation)),1)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 0 != 2\n",
+      "observations": [
+        {
+          "pipeline": {
+            "state_opinion": {
+              "agent_name": "state",
+              "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+              "confidence": null,
+              "evidence": [],
+              "risks": [
+                {
+                  "code": "partial_context",
+                  "summary": "관찰 정보 없음: emotion, body, cognitive"
+                },
+                {
+                  "code": "insufficient_context",
+                  "summary": "종합에 사용할 상태 관찰이 없습니다."
+                }
+              ],
+              "suggested_actions": [],
+              "needs_user_input": true,
+              "result_status": "NEEDS_INPUT",
+              "rationale_for_review": null,
+              "claim_reviews": [],
+              "candidate_contract": null,
+              "reasoning_checks": [],
+              "resolution": null
+            },
+            "recommendation_opinion": null,
+            "critic_opinion": null,
+            "arbitrator_opinion": null,
+            "pipeline_status": "FAILED",
+            "failed_stage": "recommendation",
+            "failure_kind": "exception"
+          },
+          "complete": false,
+          "diagnostic": {
+            "stage": "RECOMMENDATION",
+            "boundary": "OpenAI adapter",
+            "error_type": "OtherError",
+            "safe_message": "adapter_call_failed",
+            "validation_codes": [],
+            "stack_location": "recommendation_adapter.py:290",
+            "typed_decision_completed": false,
+            "result_status": "FAILED"
+          }
+        },
+        {
+          "path": "/chat",
+          "request": {
+            "text": "오늘은 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+            "conversation_id": "052dc0fd-f526-437b-87ea-106430c9ac08",
+            "request_id": "1887cd89-be60-4e0d-909f-712203b127a3"
+          },
+          "http": 200,
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "오늘은 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "052dc0fd-f526-437b-87ea-106430c9ac08",
+            "user_message_id": "be8ef464-d59c-4fb2-92bf-c04fbd370d69",
+            "request_id": "1887cd89-be60-4e0d-909f-712203b127a3"
+          },
+          "SQL": 134,
+          "DML": 6,
+          "elapsed_ms": 140.84
+        },
+        {
+          "joint_input": "오늘은 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "model_input": [
+            {
+              "current_user_utterance": "오늘은 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "reference_time": "2026-12-02T10:11:30.164638+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "오늘은 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            8684
+          ],
+          "schema_chars": [
+            5577
+          ],
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "오늘은 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "052dc0fd-f526-437b-87ea-106430c9ac08",
+            "user_message_id": "be8ef464-d59c-4fb2-92bf-c04fbd370d69",
+            "request_id": "1887cd89-be60-4e0d-909f-712203b127a3"
+          }
+        },
+        {
+          "current_utterance": "오늘은 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "candidates": [],
+          "before": {
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0,
+            "Activity": 0,
+            "ThingReport": 0,
+            "PlaceEvent": 0
+          },
+          "after": {
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0,
+            "Activity": 0,
+            "ThingReport": 0,
+            "PlaceEvent": 0
+          },
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "오늘은 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "052dc0fd-f526-437b-87ea-106430c9ac08",
+            "user_message_id": "be8ef464-d59c-4fb2-92bf-c04fbd370d69",
+            "request_id": "1887cd89-be60-4e0d-909f-712203b127a3"
+          },
+          "scope": "normal /chat; controlled model; no synthetic compound graph"
+        }
+      ]
+    },
+    {
+      "id": "RJ04",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\residual_judgment_tests.py\", line 105, in time_compare\n    c.assertEqual(value['reply'].count('선택 후보:'),2);c.assertNotIn('보류',value['reply'])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 0 != 2\n",
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+            "conversation_id": "2e0034b8-6173-460b-950a-282dc5c6464d",
+            "request_id": "3782cdf0-aa8c-4524-a3a7-9a7c2b1cb0b7"
+          },
+          "http": 200,
+          "response": {
+            "reply": "일반 응답입니다.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "2e0034b8-6173-460b-950a-282dc5c6464d",
+            "user_message_id": "416752da-5bab-4550-9313-984c8924fa0c",
+            "request_id": "3782cdf0-aa8c-4524-a3a7-9a7c2b1cb0b7"
+          },
+          "SQL": 61,
+          "DML": 6,
+          "elapsed_ms": 76.32
+        },
+        {
+          "joint_input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+          "model_input": [],
+          "pipeline": [],
+          "actual_model": "NOT_RUN",
+          "model_calls": 0,
+          "input_chars": [],
+          "schema_chars": [],
+          "response": {
+            "reply": "일반 응답입니다.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "2e0034b8-6173-460b-950a-282dc5c6464d",
+            "user_message_id": "416752da-5bab-4550-9313-984c8924fa0c",
+            "request_id": "3782cdf0-aa8c-4524-a3a7-9a7c2b1cb0b7"
+          }
+        },
+        {
+          "current_utterance": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+          "candidates": [],
+          "before": {
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0,
+            "Activity": 0,
+            "ThingReport": 0,
+            "PlaceEvent": 0
+          },
+          "after": {
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0,
+            "Activity": 0,
+            "ThingReport": 0,
+            "PlaceEvent": 0
+          },
+          "response": {
+            "reply": "일반 응답입니다.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "2e0034b8-6173-460b-950a-282dc5c6464d",
+            "user_message_id": "416752da-5bab-4550-9313-984c8924fa0c",
+            "request_id": "3782cdf0-aa8c-4524-a3a7-9a7c2b1cb0b7"
+          },
+          "scope": "normal /chat; controlled model; no synthetic compound graph"
+        }
+      ]
+    },
+    {
+      "id": "RJ05",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-residual-20261202-1\\baseline\\backend\\evals\\residual_judgment_tests.py\", line 117, in selected_memory\n    c.assertEqual(value['reply'].count('선택 후보:'),2);c.assertNotIn('보류',value['reply'])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 0 != 2\n",
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+            "conversation_id": "a624c8c2-f5a4-40e2-9f0b-a6232cd14fe1",
+            "request_id": "abde1ead-9d1e-4028-aa4b-4f76aaffd5df"
+          },
+          "http": 200,
+          "response": {
+            "reply": "일반 응답입니다.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "a624c8c2-f5a4-40e2-9f0b-a6232cd14fe1",
+            "user_message_id": "9d4727b1-5e12-47e2-9b34-ad1dda02b164",
+            "request_id": "abde1ead-9d1e-4028-aa4b-4f76aaffd5df"
+          },
+          "SQL": 86,
+          "DML": 6,
+          "elapsed_ms": 122.1
+        },
+        {
+          "joint_input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+          "model_input": [],
+          "pipeline": [],
+          "actual_model": "NOT_RUN",
+          "model_calls": 0,
+          "input_chars": [],
+          "schema_chars": [],
+          "response": {
+            "reply": "일반 응답입니다.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "a624c8c2-f5a4-40e2-9f0b-a6232cd14fe1",
+            "user_message_id": "9d4727b1-5e12-47e2-9b34-ad1dda02b164",
+            "request_id": "abde1ead-9d1e-4028-aa4b-4f76aaffd5df"
+          }
+        },
+        {
+          "current_utterance": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+          "candidates": [],
+          "before": {
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 2,
+            "Activity": 0,
+            "ThingReport": 0,
+            "PlaceEvent": 0
+          },
+          "after": {
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 2,
+            "Activity": 0,
+            "ThingReport": 0,
+            "PlaceEvent": 0
+          },
+          "response": {
+            "reply": "일반 응답입니다.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "a624c8c2-f5a4-40e2-9f0b-a6232cd14fe1",
+            "user_message_id": "9d4727b1-5e12-47e2-9b34-ad1dda02b164",
+            "request_id": "abde1ead-9d1e-4028-aa4b-4f76aaffd5df"
+          },
+          "scope": "normal /chat; controlled model; no synthetic compound graph"
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 5,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

@@ -179,3 +179,35 @@ PG rerun, push, merge or deployment. Existing PG Migration/Recovery race PASS
 is reused; incomplete-evidence409 remains correct fail-closed with safe recovery
 support incomplete. Object legacy compatibility, residual PG concurrency,
 Safe Mode, Behavior and shared-response partial reuse HOLD remain.
+
+## Residual Intelligence - 2026-12-02
+
+[Report](evidence/ad-residual-intelligence-20261202/REPORT.txt),
+[Actual Observations](evidence/ad-residual-intelligence-20261202/OBSERVATIONS.json),
+[Budget](evidence/ad-residual-intelligence-20261202/BUDGET_SUMMARY.json).
+
+- Product `181f6fc44c05dd9bbce16be13af1a35cb72d80f4`: explain existing activity
+  operation meanings, source-bound model-selected task permutation, bounded
+  time-use intent, exact compiled relative-proposal review, used-vs-supplied
+  Memory distinction with every source snapshot retained, read reference/tool binding.
+- Actual sufficient-order sample PASS; missing-order remains question-only PASS.
+  IC01 two-method bounded rubric PASS and decisive Memory pair changes proposal
+  order; small sample, not a causal/general architecture intelligence claim.
+- IC02 new live coverage FAIL preserved, proven defect fixed, same-input live
+  recheck bounded PASS: independent10-minute alternatives, not a20-minute sequence.
+  Public method comparison is not independent real-model Arbitrator reasoning.
+- Object owner/desired separation and revoked-source usable clarification PASS;
+  dynamic read selection was not exercised by those live runs. Concrete corrected
+  Place recommendation still FAIL: question only. C3 original mapping HOLD.
+- Baseline identical-assertion product4 FAIL->PASS; focused23, regression7, unit11,
+  AST526, TypeScript and Chrome3 PASS are separate scopes, not unique intelligence
+  totals. Captured-candidate Chrome replay is not fresh real-model inference.
+- Total576/680 API,307 generations, counted/reserved input4,167,376/10M,
+  conservative upperUS$4.24811904/US$12; all448 previous rows/401 reservation kept.
+  No remaining-budget consumption or billing query. No performance claim.
+- Previous A/B/C comparison remains exploratory, not proof of NOIE superiority.
+  Independent model Critic/Arbitrator, broader evaluation, C3 original mapping,
+  existing PG/Recovery/compatibility/shared reuse and iPhone limits remain explicit.
+
+Integration PARTIAL / Release BLOCKED. Existing Safe Mode/Behavior/PG HOLD remain.
+No new DB run, operating connection, UI, model, Agent, push, merge or deployment.
