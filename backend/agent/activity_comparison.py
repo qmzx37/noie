@@ -35,12 +35,19 @@ def purpose_clauses(question):
     return clauses
 
 
+def mentioned_categories(text):
+    """Topic relevance only, including history; never proof of current own intent."""
+    from agent.lv4.recommendation_specialist import GOAL_WORDS
+    text=re.sub(r'\s+','',text).lower()
+    return {name for name,words in {**GOAL_WORDS,**EXTENDED_WORDS}.items()
+        if any(w in text for w in words) and (name!='writing' or any(p in text for p in WRITING_PREDICATES))}
+
+
 def categories(question):
-    from agent.lv4.recommendation_specialist import GOAL_WORDS,_context_clauses
+    from agent.lv4.recommendation_specialist import _context_clauses
     clauses=purpose_clauses(question)
     return {name for part in clauses for clause in _context_clauses(part,nominal_subjects=('일정','상태','목표'))
-        for name,words in {**GOAL_WORDS,**EXTENDED_WORDS}.items() if any(w in clause for w in words)
-        and (name!='writing' or any(p in clause for p in WRITING_PREDICATES))}
+        for name in mentioned_categories(clause)}
 
 
 def reported_window(question):

@@ -27,10 +27,13 @@ class MemoryContext(ContractModel):
 
 
 def selected_memories(memories,question):
-    """A server-proposed Object scope still requires exact source proof before the model."""
+    """Match supported activity purposes; source grants remain separately required."""
     from agent.recommendation_context import related_memories
+    from agent.activity_comparison import categories,mentioned_categories
     topical=related_memories(memories,question)
-    return [m for m in memories if m in topical or m.object_report_ref=='object_0'][:4]
+    extended=categories(question)&{'writing','planning','departure'}
+    return [m for m in memories if m in topical or m.object_report_ref=='object_0'
+        or extended.intersection(mentioned_categories(m.content))][:4]
 
 
 class ScheduleContext(ContractModel):

@@ -56,13 +56,21 @@ def cases(previous,env):
         def question(data):
             return dict(needs_action=False,actions=[],used_evidence_refs=['current'],needs_user_input=True,
                 input_question=None,future_work=None,activity_question=dict(missing='task_list'))
-        def memory(c):
-            text='사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.'
+        def memory(c,text='사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.'):
             mid=c.message(text)
             with c.factory() as db:
                 row=Memory(user_id=c.uid,kind='preference',content=text,metadata_={});db.add(row);db.flush()
                 db.add(MemoryEvidence(memory_id=row.id,message_id=mid));db.flush();bind_provenance(db,row);db.commit();ident=row.id
             return [SelectedMemory(memory_id=ident,content=text,relevance=.95,confidence=.95,reason='Related source-bound writing preference',evidence_message_ids=frozenset({mid}))],mid
+        def historical_method(c):
+            text='원고를 다듬을 때 문장부터 고치면 전체 흐름을 놓쳐 다시 고치는 일이 많았어. 전체 구성과 수정 기준을 먼저 살폈을 때 덜 헤맸어.'
+            memories,mid=memory(c,text)
+            def choose(data):
+                c.assertEqual([e['summary'] for e in data['recommendation_evidence'] if e['source_type']=='memory'],[text])
+                return candidate(data,'writing',('prepare_activity','start_activity'),5)
+            value,_,_=send(c,writing,writer=choose,memories=memories)
+            c.assertIn('전체 구성',value['reply']);c.assertIn('당시 사용자 보고',value['reply'])
+            c.assertEqual(len(c.rows(Recommendation)),1)
 
         def schema(c):
             c.assertTrue(hasattr(joint_module,'output_schema'),'generation schema lacks target coupling')
@@ -90,6 +98,14 @@ def cases(previous,env):
                 v=question(data);v.pop('activity_question');v['input_question']=ActivityQuestion(missing='task_list').render(order);return v
             value,_,_=send(c,order,writer=writer)
             c.assertIn('보류',value['reply']);c.assertEqual(c.rows(Recommendation),[])
+        def supplied_tasks(c):
+            text='작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.'
+            with c.assertRaisesRegex(ValueError,'activity_question_tasks_already_supplied'):
+                ActivityQuestion(missing='task_list').render(text)
+            value,_,_=send(c,text,writer=question)
+            c.assertNotEqual(value['reply'],ActivityQuestion(missing='task_list').render(order))
+            c.assertIn('보류',value['reply'])
+            c.assertEqual(c.rows(Recommendation),[])
         def writing_flow(c,replay=False):
             memories,mid=memory(c)
             value,calls,_=send(c,writing,writer=lambda data:candidate(data,'writing',('start_activity','prepare_activity'),20),memories=memories)
@@ -163,7 +179,8 @@ def cases(previous,env):
 
         return {**h['tests'],'SF01':schema,'SF02':malformed,'SF03':clarify,'SF04':forged,'SF05':writing_flow,
             'SF06':omitted,'SF07':unknown,'SF08':wrong,'SF09':time,'SF10':scope,'SF11':stale,'SF12':tamper,
-            'SF13':lambda c:writing_flow(c,True),'SF14':clauses,'SF15':declined,'SF16':target_refs,'SF17':reading_not_editing}
+            'SF13':lambda c:writing_flow(c,True),'SF14':clauses,'SF15':declined,'SF16':target_refs,'SF17':reading_not_editing,
+            'SF18':supplied_tasks,'SF19':historical_method}
     return current(previous,{**env,'current_extension':extend})
 
 
