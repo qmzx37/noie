@@ -1,0 +1,37 @@
+{
+  "status": "PASS arithmetic only, no SDK pool implementation or API run",
+  "current_approval_permits_another_request": false,
+  "full_case_bound": {
+    "API_slots": 48,
+    "generation_slots": 24,
+    "serial_API_inflight": 1,
+    "input": 2072576,
+    "usd_upper": 2.37625344,
+    "derivation": "24*(count<=31744 + generation<=32768) plus one524288 transient count;24*8192 output. Serialize SDK dispatch and retain old per-call preflight reservations.",
+    "accounting": "Durable test reservation pool separate from actual attempt rows; one active case only. Transfer allocation on dispatch, close only proven unused allocation; never release unknown/failed transmitted usage or old401. Implement/review offline before new paid run.",
+    "private_access": "Recheck the active owner/source/privacy guard after acquiring the serial gate, immediately before count and generation dispatch; never queue after the only access check or hold a DB transaction during network calls. Keep existing post-model checks."
+  },
+  "proposed_caps": {
+    "requests": 680,
+    "input_tokens": 10000000,
+    "usd": 12.0,
+    "output_per_call": 8192
+  },
+  "expected": {
+    "new_counted_input": 1709244,
+    "new_output_reservation": 1261568,
+    "illustrative_settled_output": 78848,
+    "new_usd_upper_reference": 1.8222507600000002,
+    "cumulative_input": 3585611,
+    "cumulative_usd_reference": 3.7163075400000003,
+    "invoice": "UNKNOWN; estimates use unchanged conservative ledger factors, not billed cost"
+  },
+  "stress": {
+    "expected_final_plus_next_case_input": 5658187,
+    "expected_final_plus_next_case_usd": 6.09256098,
+    "stress_mean_generation_input": 8000,
+    "stress_generations": 256,
+    "stress_input_plus_case": 8044943,
+    "stress_usd_plus_case": 11.78565102
+  }
+}

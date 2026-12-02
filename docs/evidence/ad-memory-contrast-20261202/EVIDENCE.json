@@ -1,0 +1,39 @@
+{
+  "baseline": "e5c19dc3bc5b7bdbe59313c3233d01cdce37a8d4",
+  "product_unchanged": "4a3fc48ab0c1f8e8f8e65ed5bae1dfb217fb738e",
+  "actual_model": {
+    "requests": 4,
+    "generations": 2,
+    "R": "memory_0 selected, one writing25min option",
+    "I": "memory_0 omitted, same one writing25min option",
+    "meaning": "NOT_DEMONSTRATED / INCONCLUSIVE, not Memory intelligence PASS",
+    "original_IC01": "FAIL; two distinct practical alternatives absent",
+    "source_retrieval": "prior evidence reused; deliberately supplied negative control is not retrieval performance",
+    "full_chat_actual_model": "NOT_RUN"
+  },
+  "product_replay": "2 PASS actual RAM-ASGI with captured candidates and controlled other models; R saves one, I holds, retries identical with no new callback/duplicate",
+  "product_change": "NONE; no proven new runtime/input defect",
+  "new_Chrome": "NOT_RUN; code/display/restore unchanged; existing scoped proofs reused",
+  "TypeScript": "prior PASS reused with100 mobile hashes matched; NOT_RUN anew",
+  "AST": "522 backend files PASS and new runner syntax PASS",
+  "budget": "BUDGET.json",
+  "pre_dispatch_proof": "raw/PRE_DISPATCH_RESERVATIONS.json",
+  "raw_outputs": "raw/MEMORY_RESULTS.json",
+  "interpretation": "SEMANTIC_REVIEW.json",
+  "source": "SOURCE_PRESERVATION.json",
+  "next_execution": {
+    "plan": "NEXT_BATCH_PLAN.json",
+    "simulation": "BUDGET_SIMULATION.json",
+    "status": "PROPOSAL_ONLY; current approval exhausted",
+    "proposed_cumulative": {"requests":680,"input_tokens":10000000,"usd":12.0,"output_per_call":8192},
+    "expected_new": {"requests_cold":308,"generations":154},
+    "scope": "19 full cases including3 conditional C3,16 component/baseline cases; passed MC01/EC01 reused",
+    "readiness_gaps": ["offline input/Assertion freeze and sufficient-order representability", "original C3 input-to-action mapping", "implement/test exclusive serial whole-case reservation pool before network"],
+    "no_implicit_budget_or_policy_approval": true
+  },
+  "independent_DB": "NOT_RUN; previous actual Migration and R05 PASS preserved; R03 fail-closed and safe Recovery gap distinct",
+  "holds": ["Object compatibility","PostgreSQL residual/concurrency","Safe Mode","Behavior","shared response partial reuse"],
+  "integration": "PARTIAL",
+  "release": "BLOCKED",
+  "operating_DB_credentials_remote_changes": false
+}

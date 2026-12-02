@@ -1,0 +1,22 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "PREPARE",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-ad-memory-batch-20261202-1\\prepare_capture.py\", line 73, in capture\n    c.assertEqual(set(changes),{'/recommendation_evidence/1/summary','/review_facts/2/value'})\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1185, in assertSetEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: Items in the first set but not the second:\n'/review_facts/0/value'\nItems in the second set but not the first:\n'/review_facts/2/value'\n",
+      "observations": []
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 1,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

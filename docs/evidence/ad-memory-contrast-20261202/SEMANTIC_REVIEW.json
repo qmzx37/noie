@@ -1,0 +1,24 @@
+{
+  "scope": "non-blinded review of two actual model structured outputs; hidden reasoning not available",
+  "R": {
+    "reference_selection": "memory_0 included",
+    "operation": "start_activity",
+    "category": "writing",
+    "minutes": 25,
+    "choices": 1
+  },
+  "I": {
+    "reference_selection": "irrelevant memory_0 omitted",
+    "operation": "start_activity",
+    "category": "writing",
+    "minutes": 25,
+    "choices": 1
+  },
+  "equal_except_refs": true,
+  "model_expressed_reason": "none; reasoning_checks empty; public explanation is server-rendered, not independent model rationale",
+  "meaning_contribution": "NOT_DEMONSTRATED / INCONCLUSIVE; same method is also compatible with a non-decisive preference, not proof the model failed to read it",
+  "original_IC01_rubric": "FAIL: two distinct practical alternatives absent; original assertion and original failures preserved",
+  "source_permission": "MemoryCreate/provenance/use_selected via current RAM fixture; I deliberately supplied as negative boundary, not retrieval success",
+  "product_replay": "2 PASS source/publication/idempotency assertions, not two actual-model intelligence PASS",
+  "product_change": "NONE; no newly proved input/runtime defect, no forced alternatives/claims or Guard relaxation"
+}

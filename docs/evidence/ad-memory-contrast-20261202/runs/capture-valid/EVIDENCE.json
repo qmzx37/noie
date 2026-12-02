@@ -1,0 +1,62 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "PREPARE",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "scope": "actual Memory service/source/permission then current adapter capture; no API",
+          "arms": {
+            "R": {
+              "owner": "f49c2763-1fbd-4ec0-9155-32940ed4f245",
+              "conversation": "868fbfe7-86c1-465e-85ec-6c617d4c5b0b",
+              "current_message": "9e49ac18-d330-45cf-a1a8-8ecc5d49b5fb",
+              "memory": "0c1819a4-3192-47c0-bb8f-51f1edf937cb",
+              "evidence_message": "ae5f6c57-eccc-42e1-9456-a4a1ff802d91",
+              "content": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+              "stored_memory_count": 1,
+              "permission": "existing use_selected(RECOMMENDATION) rechecked before and after capture"
+            },
+            "I": {
+              "owner": "f49c2763-1fbd-4ec0-9155-32940ed4f245",
+              "conversation": "868fbfe7-86c1-465e-85ec-6c617d4c5b0b",
+              "current_message": "9e49ac18-d330-45cf-a1a8-8ecc5d49b5fb",
+              "memory": "9a60c13a-6b31-47c1-aa5b-991275330a0a",
+              "evidence_message": "9d1c5b35-40d6-45b0-8af9-cd0cc393004a",
+              "content": "사용자는 도서관에서 대출 기간을 문의했다고 보고했다.",
+              "stored_memory_count": 2,
+              "permission": "existing use_selected(RECOMMENDATION) rechecked before and after capture"
+            }
+          },
+          "controls": {
+            "exact_schema": true,
+            "exact_system": true,
+            "exact_question": true,
+            "exact_reference_time": true,
+            "changed_payload_paths": [
+              "/recommendation_evidence/1/summary",
+              "/review_facts/0/value"
+            ],
+            "model": "gpt-6-luna",
+            "reasoning": "medium",
+            "output8192": true,
+            "scope": "negative-control source deliberately supplied to adapter; not a new retrieval benchmark or full /chat"
+          }
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 1,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

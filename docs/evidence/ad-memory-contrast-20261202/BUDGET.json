@@ -1,0 +1,26 @@
+{
+  "requests": 164,
+  "generations": 80,
+  "input_counted_reserved": 1876367,
+  "upper_usd": 1.89405678,
+  "new_requests": 4,
+  "new_generations": 2,
+  "reported_new_generation_usage": {
+    "input_tokens": 9126,
+    "output_tokens": 920,
+    "total_tokens": 10046
+  },
+  "original_160_rows_exact": true,
+  "original401_retained": true,
+  "original401_input": 1050000,
+  "original401_usd": 1.0395,
+  "caps": {
+    "requests": 164,
+    "input_tokens": 3000000,
+    "usd": 3.0,
+    "output_per_call": 8192
+  },
+  "billed_cost": "UNKNOWN; no billing query",
+  "halt": "approved_memory_batch_complete_no_more_calls",
+  "requests_remaining": 0
+}

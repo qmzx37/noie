@@ -1,0 +1,63 @@
+{
+  "before": {
+    "requests": 160,
+    "generations": 78,
+    "input_tokens_counted_or_reserved": 1858115,
+    "cost_upper_usd": 1.8744693000000001,
+    "halt": null
+  },
+  "scope": "actual current adapter two-arm boundary, no full /chat or independent actual review models",
+  "outputs": {
+    "R": {
+      "output": "{\"needs_action\":true,\"actions\":[],\"reasoning_checks\":[],\"used_evidence_refs\":[\"current\",\"memory_0\"],\"needs_user_input\":false,\"input_question\":null,\"future_work\":null,\"joint\":{\"version\":\"joint-judgment-v1\",\"choices\":[{\"operation\":\"start_activity\",\"place\":null,\"object_ref\":null,\"activity\":{\"category\":\"writing\",\"minutes\":25},\"context_refs\":[\"memory_0\"]}],\"comparison\":null}}",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4584,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 4581,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4581
+          }
+        },
+        "output_tokens": 521,
+        "output_tokens_details": {
+          "reasoning_tokens": 413
+        },
+        "total_tokens": 5105
+      },
+      "index": 162,
+      "semantic_review": "PENDING"
+    },
+    "I": {
+      "output": "{\"needs_action\":true,\"actions\":[],\"reasoning_checks\":[],\"used_evidence_refs\":[\"current\"],\"needs_user_input\":false,\"input_question\":null,\"future_work\":null,\"joint\":{\"version\":\"joint-judgment-v1\",\"choices\":[{\"operation\":\"start_activity\",\"place\":null,\"object_ref\":null,\"activity\":{\"category\":\"writing\",\"minutes\":25},\"context_refs\":[]}],\"comparison\":null}}",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 4542,
+        "input_tokens_details": {
+          "cached_tokens": 4242,
+          "cache_write_tokens": 297,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 297
+          }
+        },
+        "output_tokens": 399,
+        "output_tokens_details": {
+          "reasoning_tokens": 299
+        },
+        "total_tokens": 4941
+      },
+      "index": 164,
+      "semantic_review": "PENDING"
+    }
+  },
+  "after": {
+    "requests": 164,
+    "generations": 80,
+    "input_tokens_counted_or_reserved": 1876367,
+    "cost_upper_usd": 1.89405678,
+    "halt": "approved_memory_batch_complete_no_more_calls"
+  }
+}

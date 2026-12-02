@@ -318,3 +318,34 @@ Durable halt: request cap exhausted. No further count/probe/generation authorize
 requests separate approval for four more boundary requests and3M input cap,
 retainingUS$3/8192. It is NOT_RUN, not a new allowance or a full A-D budget.
 No PG/native run or operating connection; existing HOLDs, PARTIAL and BLOCKED stay.
+
+## IC01 Memory Contrast and Batch Preparation (2026-12-02)
+
+[Report](evidence/ad-memory-contrast-20261202/REPORT.txt) preserves the approved
+two-arm actual model experiment. Related Memory was referenced and unrelated
+Memory omitted, but both returned the same single writing25min method. References
+alone do not prove meaning contribution: NOT_DEMONSTRATED/INCONCLUSIVE. Original
+IC01 two-alternative rubric remains FAIL. Captured-output current RAM/ASGI replay
+has2 product-contract PASS (related source saves1; negative holds; identical retry),
+not2 model-intelligence PASS. No proven new product defect or product modification.
+Accepted product4a3fc48 remains; source trees and100 mobile hashes match. AST522
+and temporary runner syntax checked; prior TypeScript/Chrome scope reused.
+
+Cumulative164API/80gen/1876367 counted-reserved input/US$1.89405678 conservative
+upper. All four requests reserved together before dispatch; original160 rows and
+unknown401 reservation unchanged. Actual invoice UNKNOWN; no further API access.
+
+[Consolidated plan](evidence/ad-memory-contrast-20261202/NEXT_BATCH_PLAN.json) is
+PROPOSAL ONLY:19 full cases (including3 conditional C3) plus16 component/baseline
+cases, expected308 newAPI/154gen. Proposed cumulative680API/10M input/US$12 with
+8192 output, not a series of small automatic top-ups. Expected consumed-reference
+cumulative cost~US$3.7163 is not billing or a reliability promise. Whole-case
+reservation math includes serial preflight headroom; exclusive SDK pool still
+needs offline implementation/tests before paid execution. Preserve source/schema,
+per-chat24gen/one extra and all accounting. Stop on insufficient complete allocation.
+C3 original input mapping and explicit-order representability must be resolved
+offline, not guessed with paid calls. Comparison-v2 approval does not rewrite old
+frozen A/B/C results. Full A-D/comparison and iPhone are not automatically PASS.
+
+No new PG operation; inherited Migration/Recovery race PASS, R03 fail-closed gap,
+Daily0 FAIL/FK-replay NOT_RUN and all HOLDs remain. PARTIAL / Release BLOCKED.

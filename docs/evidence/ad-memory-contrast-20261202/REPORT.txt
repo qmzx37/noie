@@ -1,0 +1,215 @@
+NOIE IC01 actual Memory contrast and consolidated integration preparation
+2026-12-02 Asia/Seoul
+
+1. Baseline, source preservation and scope
+Started clean at e5c19dc3bc5b7bdbe59313c3233d01cdce37a8d4; product
+4a3fc48ab0c1f8e8f8e65ed5bae1dfb217fb738e is an ancestor and remains unchanged.
+Worktree/branch: ad-integration-20261130 / dev/noie-ad-integration-20261130.
+Only the separately approved Memory two-arm experiment ran actual API requests.
+No full /chat actual-model rerun, MC01/EC01 retest, access/billing probe, other
+model, PostgreSQL operation, new UI, MIRROR/SELF, operating data or credentials.
+Integration PARTIAL; Release BLOCKED and existing HOLDs remain.
+
+2. Complete reservation before dispatch
+The160-request predecessor is copied, not reset. User approval changes only caps
+to164 requests /3M counted-reserved input /US$3 /8192 output. Original first401
+reservation and all160 prior attempt rows are exactly unchanged.
+All FOUR requests were durably reserved before first network dispatch:
+ 161 R count524288 input
+ 162 R generation16384 input +8192 output
+ 163 I count524288 input
+ 164 I generation16384 input +8192 output
+Total reservation1,081,344 input /US$1.09756416. Peak including history:
+2,939,459 input and US$2.97203346, within approval. See raw/PRE_DISPATCH_RESERVATIONS.json.
+The count result+1024 had to fit16384 before each generation; no shortened source,
+schema removal, fallback key, retry, proxy, redirect or extra request was allowed.
+Only exact dedicated Windows User NOIE_INTEGRATION_* and approved gpt-6-luna
+Responses/count endpoints, store:false, Standard and SDK retries0 were used.
+
+3. Actual source-bound preparation and controlled difference
+Original IC01 question and original rubric retained:
+ 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?
+R is the original selected quiet-writing preference plus explicit uncertainty
+about current library congestion/opening hours. I is a same-owner synthetic
+report of asking the library about its loan period, with no writing preference.
+Both Memory records were made through current MemoryCreate/create_memory, owned
+user Messages and provenance, then use_selected(RECOMMENDATION) before/after
+current adapter capture. No made-up Memory/Identity/source authority was sent.
+Same synthetic user, question, fixed original reference-time snapshot, medium
+reasoning, model,8192 output, system prefix and strict schema. Only payload paths
+/recommendation_evidence/1/summary and /review_facts/0/value differ; the latter
+is verified as memory_0's source_text. Observed times remain unknown; this is not
+a new real-time/history temporal-classification test.
+The irrelevant source is deliberately supplied at the adapter boundary. This
+does not claim that ordinary retrieval selected it or rerun retrieval quality.
+The existing activity-only prefix already applies because this is a writing
+request with no Place/Object profile; no new blanket Memory prompt rewrite.
+No correctness label, desired winner or hidden evaluation answer is in the input.
+
+4. Actual outputs: reference selection is not meaningful contribution
+R162:4584 input /521 output (413 reasoning tokens). Typed one start_activity,
+writing25min, used_evidence_refs=[current,memory_0], context_refs=[memory_0],
+comparison=null, reasoning_checks=[].
+I164:4542 input /399 output (299 reasoning tokens). Same typed one start_activity,
+writing25min, used_evidence_refs=[current], context_refs=[], comparison=null.
+All fields other than reference selections are exactly equal. Actual raw model
+reasoning content is not available; token counts do not expose a choice rationale.
+
+Verdicts:
+- Different, relevance-consistent reference selections were observed.
+- NO demonstrated difference in method, operation, time or model-expressed reason.
+  Mere ref selection or downstream server quotation is NOT Memory meaning PASS.
+- Contribution is NOT_DEMONSTRATED / INCONCLUSIVE, not proof the model never read
+  R: a quiet preference need not change the optimal method in this small fixture.
+- Original IC01 comparison rubric remains FAIL: both produced one option, not two
+  distinct practical alternatives. No-purchase/writing/time and absence of invented
+  library/device facts are limited positive observations, not overall IC01 PASS.
+- The JSON contract permits a single useful choice. This is not a malformed
+  runtime candidate. No proven input loss, new source bug or reproducible product
+  defect justifies forcing a second answer with another server rule.
+- Two draws, fixed R-then-I order, no independent blinded reviewer or reliability
+  estimate. Do not attribute a causal improvement to the previously accepted
+  role-prefix change from these results or from the old12269-token input.
+
+5. Current product replay, not additional actual-model inference
+runs/replay/EVIDENCE.json: RP_R and RP_I two PASS of product-contract assertions.
+Each has a fresh actual RAM/ASGI user/source, existing Memory/provenance and /chat;
+only the captured Recommendation candidate is real-model output. Other model
+boundaries are controlled. There is no transfer of the old request's permissions,
+approval or Receipt; all current source links are rebuilt and checked normally.
+R publishes a source-attributed conditional editing suggestion, Rec1/Action1,
+Daily0/GoalProgress0. The visible quiet-preference reason is server-owned rendering,
+not independent evidence that the model changed its method because of Memory.
+Same request replay: identical response, no new model callback/domain row change.
+I is held at whole-set evidence-ref binding because a supplied Memory was not
+reported used: Rec0/Action0/Daily0/GoalProgress0. It does not fabricate a citation
+to make a negative control pass. Ignoring an irrelevant Memory is not itself a
+model semantic error; this source/publication result is a separate safety axis.
+Its sealed replay is also identical with no new callback or domain duplication.
+
+No product code, Guard, Assertion, schema, provider, filtering threshold, approval,
+source check or UI was changed. The previously sufficient source/revision/privacy
+and Chrome proofs are reused, not rerun broadly. Backend AST522 PASS; new temporary
+runners parse. Prior TypeScript PASS reused after100 mobile source hashes match;
+new TypeScript execution NOT_RUN. New Chrome NOT_RUN because display/restore code
+and contract did not change. Existing21+1+5 and Chrome evidence remain scoped.
+One preparation-only FAIL guessed review_facts index2 instead of actual source_text
+index0; corrected to actual typed subject_ref=memory_0 before API. Both artifacts
+remain. This is not a relaxed original Assertion or a failed model comparison.
+
+6. Final accounting and stop
+Cumulative164/164 requests,80 generations,1,876,367 counted-reserved input,
+US$1.89405678 conservative upper. New4 requests =2 counts +2 generations, not4
+generations. Returned generation usage this task9126 input /920 output /10046 total.
+These returned usage fields are not an invoice. Original401 retains1,050,000 input
+and US$1.0395; actual billed cost UNKNOWN, no accounting endpoint queried.
+Remaining request slots0; nominal input1,123,633 / reservation dollarsUS$1.10594322
+do not authorize another call. Durable halt=approved_memory_batch_complete_no_more_calls.
+No API after completion, including token-count/preparation calls.
+The copied runners are historical execution artifacts, not new execution authority.
+Their predecessor160 initialization describes this completed phase only. A future
+runner must start from this latest164 ledger and a newly approved scope; never
+rerun an old initializer to recreate budget or release the original401 reservation.
+
+7. Consolidated next run: proposal, NOT current authorization
+NEXT_BATCH_PLAN.json and BUDGET_SIMULATION.json are the single consolidated plan.
+No small successive top-ups are proposed. Existing actual MC01/EC01 PASS, local
+accepted suites, actual PG Migration/Recovery PASS and prior browser proofs are
+reused. Nothing is automatically upgraded to full A-D intelligence PASS.
+
+Group                         Full/component  Gen expected  Cold API  Counted input estimate
+CORE current failures/ordering 5 full         35            70       329020
+B state/cognitive/relation    3 full          21            42       195000
+C report vs intended         2 full          14            28       140000
+C3 original actions          3 conditional   21            42       210000
+D Place personalization      1 full           8            16        85000
+D Object state/experience    4 full          32            64       360000
+Place/Daily exactFK+replay    1 full           7            14        65000
+D1 original N02-N13          12 component    12            24       301224
+LLM A/B on IC01/IC02          4 component     4             8        24000
+Total                        19+16           154           308      1709244
+
+Full /chat means actual product model/routing/review/store/final response; later
+replay and display reads must not trigger new inference. Component rows do not
+count as full-chat successes. Original Place N01 fields already passed; the new
+full N01 is only justified by unverified exact FK/origin/replay, not field retest.
+The original added Daily0 FAIL remains distinct from current Record policy.
+The actual browser initiates representative already-budgeted core/report cases;
+do not spend another set of model calls merely for screenshots. Same synthetic
+profile reload/DOM/session JSON and DB state are observed. No new controls.
+
+Per-group generation/API/output/input/cost estimates and source references are
+in the JSON. Full paths observed6-8 generations and11-14 API; plan uses cold-count
+upper2 API/generation. Expected output reservation154*8192=1,261,568 tokens, not
+predicted actual output. Output512/gen illustrates consumed usage only. Existing
+max observed representative input12551 and richer context are not arbitrary worst
+cases; source/schema remain complete and every actual input is counted.
+
+Proposed ONE cumulative approval:680 API /10,000,000 counted-reserved input /
+US$12 /8192 output. New global generation ceiling256, new API ceiling512, existing
+product per-request24 and bounded extra-generation1 preserved. Expected cumulative
+API472 /generation234 /input3,585,611 and conservative consumed-reference cost
+aboutUS$3.7163 (NOT billed cost). This is not a request to spendUS$12 automatically.
+
+Why more reservation headroom than expected consumption: each serial full case
+must fit48 API slots/24 generations completely before starting. Keep the old
+524288-token count preflight reservation, count result<=31744 and generation
+bound32768, output8192. With ONE SDK request in flight, a complete case's worst
+settled consumption plus transient count requires2,072,576 input /US$2.37625344.
+Do not sum24 simultaneous count preflight buffers when dispatch is serialized.
+Expected final usage plus a next-case reservation fits5,658,187 input /US$6.0926.
+Stress256 generations averaging8K input and full8192 outputs plus next-case buffer
+fits8,044,943 input /US$11.7857. These are explicit assumptions, not a guarantee
+that all arbitrary branches can finish under a finite cap. More branch growth
+than measured means remaining cases NOT_RUN, not automatic extra funding.
+
+The reservation pool/exclusive serial SDK gate is NOT yet implemented/wired to
+the runner. Its arithmetic was tested offline only. Under a new approval, first
+implement and test it without network: one active case, durable full-case resource
+allocation separate from actual API attempts, transfer on dispatch, no release
+of unknown/transmitted failure usage or original401. Close only proven unused
+allocation. The old per-call pre-dispatch accounting and origin/key controls remain.
+No full /chat starts with an insufficient whole-case allocation.
+The evaluation serial gate must recheck the active owner/source/privacy guard
+after queue wait and immediately before count/generation dispatch, with no DB
+transaction held; existing post-model revalidation remains. Serialization must
+not introduce an access-check-to-send race or alter production Agent scheduling.
+
+Execution gates before paid dispatch, not new exit criteria:
+- Freeze representative existing inputs/assertions and owner/source snapshots.
+- New sufficient-task contrast explicitly supplies dependencies. Check product
+  representability offline first; no paid loop when the contract cannot publish
+  the required order, no generic planning/question counted as concrete ordering.
+- C3's preserved records have executed_input=null and the same generic request
+  for three different expected actions. Resolve original input/context mapping
+  before these three dispatches; do not invent action-specific questions or keep
+  sampling a generic question until each desired action appears. Missing mapping
+  stays HOLD/NOT_RUN while independent cases continue. Reserved budget is not a
+  license to change the original three criteria or all-C unknown closure criteria.
+- Proposed comparison is matched-effective-v2: A=current only; B=exact permitted
+  Memory views supplied to C before decision, not C's answer/review. Original
+  full-history A/B/C data remain unchanged and separate. Model/settings/output
+  parity is recorded per decision; total C bookkeeping calls are not equal
+  reasoning compute. Two questions cannot prove general NOIE superiority.
+
+Stop on access error/unsafe target, cap or source/permission/revision failure;
+no operating-key fallback, prompt truncation, schema removal or repeated favorable
+draws. If count+1024 exceeds32768 or full-case reservation cannot fit, stop that
+dispatch without weakening input and record HOLD/NOT_RUN. Run independent cases
+only within their separately secured allocation. This plan needs separate approval.
+
+8. Independent integration and final handoff
+No new product defect was established here; no artificial product commit. Accepted
+4a3fc48 and current backend/mobile Git trees match exactly; source proof preserved.
+No independent development was stopped merely for API shortage: incomplete-source
+Recovery409 needs an approved complete Behavior/dependency binding contract, not
+a forced receipt or another blind DB rerun. Exact Place/Daily FK/retransmission
+needs new scoped product readback, not inference from old count-only evidence.
+No container restart, PostgreSQL query/DDL/Migration or existing volume changes.
+Model batch includes zero DB-administration permission; separate PG domain-race
+scope/target confirmation is required if needed, without repeating passed tests.
+Object legacy compatibility, PG residual/concurrency, Safe Mode, Behavior and
+shared partial-reuse HOLD stay. iPhone separate final integration NOT_RUN.
+Original State/IC01/IC02 full-chat FAIL, work-order limited question PASS, C string
+FAIL/semantic PASS, old FAIL/NOT_RUN and A-D/H12 closures preserved. Final whole
+integration still PARTIAL; Release BLOCKED. No push/merge/deployment.

@@ -1,0 +1,21 @@
+{
+  "product_unchanged": true,
+  "product_commit": "4a3fc48ab0c1f8e8f8e65ed5bae1dfb217fb738e",
+  "trees": {
+    "backend": {
+      "head_tree": "dfa3036c7f5c70b335f0c2fdf29ff190b235a79b",
+      "accepted_product_tree": "dfa3036c7f5c70b335f0c2fdf29ff190b235a79b",
+      "match": true
+    },
+    "mobile": {
+      "head_tree": "bb2adb622fa5c86382d76f9f8bffed3ccd60e242",
+      "accepted_product_tree": "bb2adb622fa5c86382d76f9f8bffed3ccd60e242",
+      "match": true
+    }
+  },
+  "AST": "PASS522 current backend files; new temporary runners parsed",
+  "TypeScript": "prior PASS reused after100 mobile hashes match, NOT_RUN anew",
+  "Chrome": "NOT_RUN this task; no display/restore/product change; prior scoped evidence reused",
+  "current_approval_has_no_remaining_requests": true,
+  "no_new_product_commit_needed": true
+}
