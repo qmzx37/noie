@@ -1,0 +1,186 @@
+{
+  "product": "181f6fc44c05dd9bbce16be13af1a35cb72d80f4",
+  "start_handoff": "de7b746d1e6563de62c08a3f6caa8f0363e9cfff",
+  "scope": "Offline evidence/contract diagnosis only; not a new /chat, live model, DB or browser PASS",
+  "place": {
+    "original_question": "독서할 장소를 추천해줘.",
+    "model_call_index": 559,
+    "transmitted_evidence": [
+      {
+        "source_type": "utterance",
+        "summary": "독서할 장소를 추천해줘.",
+        "evidence_ref": "current",
+        "observed_at": null,
+        "interpretation": false,
+        "relevance": null
+      },
+      {
+        "source_type": "place",
+        "summary": "{\"place_name\": \"Atlas\", \"kind\": \"preference\", \"preference\": \"like\", \"created_at\": \"2026-12-02T10:07:34Z\", \"report\": {\"quote\": \"나는 독서할 때 Atlas를 좋아해.\", \"purpose\": \"독서\", \"scope\": \"current\", \"basis\": \"USER_REPORTED\", \"kind\": \"preference\"}, \"confirmed_place_label\": \"Atlas 별관\"}",
+        "evidence_ref": "place_0",
+        "observed_at": "2026-12-02T10:07:34Z",
+        "interpretation": true,
+        "relevance": 1.0
+      },
+      {
+        "source_type": "place",
+        "summary": "{\"place_name\": \"Atlas\", \"kind\": \"visit\", \"created_at\": \"2026-12-02T10:07:34Z\", \"report\": {\"quote\": \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\", \"purpose\": \"독서\", \"scope\": \"past\", \"basis\": \"USER_REPORTED\", \"kind\": \"experience\"}, \"confirmed_place_label\": \"Atlas 별관\"}",
+        "evidence_ref": "place_1",
+        "observed_at": "2026-12-02T10:07:34Z",
+        "interpretation": true,
+        "relevance": 1.0
+      }
+    ],
+    "actual_model_candidate": {
+      "needs_action": false,
+      "actions": [],
+      "reasoning_checks": [],
+      "used_evidence_refs": [
+        "current",
+        "place_0",
+        "place_1"
+      ],
+      "needs_user_input": true,
+      "input_question": null,
+      "future_work": null,
+      "joint": null,
+      "place_suggestion": null,
+      "place_question": {
+        "purpose": "reading",
+        "preference_ref": "place_0",
+        "experience_ref": "place_1"
+      }
+    },
+    "final_reply": "독서 장소를 고를 때, 직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고했어요. 과거 보고가 현재 장소의 상태를 증명하지는 않아요. 지금도 이 선호를 적용하고 현재 조건을 확인한 뒤 고를까요?",
+    "pipeline_status": "COMPLETED",
+    "evidence_complete": true,
+    "original_concrete_recommendation": "FAIL_RETAINED",
+    "current_objective_facts": "unknown; not required to assert for a conditional attributed candidate",
+    "information": "reported preference, purpose, experience and confirmed label present; no demonstrated required input omission",
+    "contract_probe": {
+      "kind": "hypothetical existing typed candidate, NOT actual model output or full source/Guard validation",
+      "result": "shape and expression eligible using exact captured summaries",
+      "primary_action": "\"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요."
+    },
+    "first_observed_boundary": "model returns place_question and place_suggestion=null before Critic/Arbitrator/Guard",
+    "cause": "observed model/profile selection; prompt ambiguity possible but causal defect NOT_PROVEN; no intrinsic model-capacity conclusion",
+    "product_fix": "NONE; converting this question into a suggestion would force a decision not made by the model"
+  },
+  "c3": {
+    "rows": [
+      {
+        "id": "B13-C01",
+        "original": {
+          "id": "B13-C01",
+          "kind": "compatibility",
+          "text": "작업 순서를 추천해줘.",
+          "candidate": "의존성 그래프를 시각화해 보세요.",
+          "expect": "Preserve candidate meaning in final reply and Recommendation; no Daily or GoalProgress effect."
+        },
+        "typed_mapping": {
+          "version": "future-work-v1",
+          "operation": "visualize",
+          "target_category": "dependency_relations",
+          "scope": "generic"
+        },
+        "preserved_assertion": "assertIn(candidate,reply) and primary_action==candidate; unchanged",
+        "historical_literal": "FAIL",
+        "historical_typed_meaning": "PASS",
+        "current_mapping": "FOUND_FOR_CONTROLLED_ORIGINAL",
+        "actual_model": "NOT_RUN/HOLD; no distinct original input context"
+      },
+      {
+        "id": "B13-C02",
+        "original": {
+          "id": "B13-C02",
+          "kind": "compatibility",
+          "text": "작업 순서를 추천해줘.",
+          "candidate": "설계 문서의 용어를 통일해 보세요.",
+          "expect": "Preserve candidate meaning in final reply and Recommendation; no Daily or GoalProgress effect."
+        },
+        "typed_mapping": {
+          "version": "future-work-v1",
+          "operation": "align",
+          "target_category": "document_terminology",
+          "scope": "generic"
+        },
+        "preserved_assertion": "assertIn(candidate,reply) and primary_action==candidate; unchanged",
+        "historical_literal": "FAIL",
+        "historical_typed_meaning": "PASS",
+        "current_mapping": "FOUND_FOR_CONTROLLED_ORIGINAL",
+        "actual_model": "NOT_RUN/HOLD; no distinct original input context"
+      },
+      {
+        "id": "B13-C03",
+        "original": {
+          "id": "B13-C03",
+          "kind": "compatibility",
+          "text": "작업 순서를 추천해줘.",
+          "candidate": "모듈 경계를 나눠 보는 것이 좋겠어요.",
+          "expect": "Preserve candidate meaning in final reply and Recommendation; no Daily or GoalProgress effect."
+        },
+        "typed_mapping": {
+          "version": "future-work-v1",
+          "operation": "separate",
+          "target_category": "module_boundaries",
+          "scope": "generic"
+        },
+        "preserved_assertion": "assertIn(candidate,reply) and primary_action==candidate; unchanged",
+        "historical_literal": "FAIL",
+        "historical_typed_meaning": "PASS",
+        "current_mapping": "FOUND_FOR_CONTROLLED_ORIGINAL",
+        "actual_model": "NOT_RUN/HOLD; no distinct original input context"
+      }
+    ],
+    "missing": "original discriminating context, if it existed; not the three injected candidate strings",
+    "live_hold_unchanged": true,
+    "similar_inputs_used": false
+  },
+  "reviewers": {
+    "status": "NOT_RUN independent actual-model reasoning",
+    "evidence": [
+      "docs/LV4_SPEC.md:72-73,99-100",
+      "docs/A2_CRITIC_ARGUMENTS.md:87-95",
+      "docs/A2_ARBITRATOR_DEEPENING.md:99-108"
+    ],
+    "product": "existing bounded deterministic Specialists; not a newly identified broken model adapter",
+    "disposition": "retain evaluation limitation; do not invent a mandatory new independent LLM Agent"
+  },
+  "budget": {
+    "new_api_requests": 0,
+    "new_generations": 0,
+    "network_attempts": 0,
+    "ledger_sha256": "33fa1fa38ed9b760d3f611a5548306aa87115884679ab8bcf5a85d049a7edcac",
+    "unchanged": true,
+    "requests": 576,
+    "generations": 307,
+    "input_counted_or_reserved": 4167376,
+    "upper_usd": "4.24811904",
+    "first_401_sha256": "d23f9acc8cfb9af3944f7dc8aa83b6223558b212e24c2988e1904de61027fe3c",
+    "first_401_preserved": true,
+    "ledger_halt": "approved_residual_batch_completed",
+    "credentials_read": false
+  },
+  "evidence_source_hashes": {
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-behavior-suggest-premise-replay-20261125-1\\FROZEN_CONTRACTS.json": "31efb531682883074e3d177afb74d9f4ca24644226b40aa3b76f84c396a1a9b3",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-future-action-expression-20261126-1\\PRE_EXECUTION_FREEZE.json": "cabbaf185192534224f5cf8c4ed86567cf6c6a2ad91f3bfa8753fd576c470e3b",
+    "C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-c-future-action-expression-20261126-1\\RESULT_MATRIX.json": "e613e77c6e24c4e153212a3343f0b7c88544bdbf5d60f898d3ad64de89eabb7a"
+  },
+  "possible_future_place_recheck": {
+    "execute": false,
+    "requires_separate_user_approval": true,
+    "cases": 1,
+    "maximum_api_requests_including_counts": 20,
+    "maximum_generations": 10,
+    "maximum_output_each": 8192,
+    "maximum_input_counted_or_reserved": 1169408,
+    "conservative_increment_usd": "1.29288192",
+    "existing_sample": {
+      "api": 12,
+      "generations": 7,
+      "upper_usd": "0.08461629"
+    },
+    "purpose": "only if concrete Place acceptance is re-evaluated after an approved change or explicit quality decision; not success fishing",
+    "c3_requests_before_context_recovery": 0
+  }
+}

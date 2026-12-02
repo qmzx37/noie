@@ -211,3 +211,27 @@ Safe Mode, Behavior and shared-response partial reuse HOLD remain.
 
 Integration PARTIAL / Release BLOCKED. Existing Safe Mode/Behavior/PG HOLD remain.
 No new DB run, operating connection, UI, model, Agent, push, merge or deployment.
+
+## Residual Disposition - No Paid Calls
+
+[Focused Disposition](evidence/ad-residual-disposition-20261202/REPORT.txt),
+[Exact Evidence](evidence/ad-residual-disposition-20261202/EVIDENCE.json).
+
+Product remains `181f6fc44c05dd9bbce16be13af1a35cb72d80f4`; no product defect
+demonstrated or code changed. Place call559 received the valid purpose/preference/
+experience and selected a typed question itself; no concrete candidate was shown
+to be lost or blocked. Concrete recommendation FAIL remains, not a replay PASS.
+C3 controlled original input/candidate/Assertions are found; all three inputs are
+the same generic request. Missing live discriminating context remains HOLD;
+original literal3 FAIL and approved semantic3 PASS are preserved separately.
+
+Independent model Critic/Arbitrator NOT_RUN is an evaluation limitation, not a new
+requirement to add an LLM Agent to the existing deterministic contract. Existing
+functional judgment debt, PG/adoption gates and all prior HOLD remain; correct
+incomplete-evidence409 is not relabeled a product defect. Follow-up quality and
+partial reuse/legacy support do not create new exit conditions. Integration
+PARTIAL / Release BLOCKED unchanged.
+
+New API0; ledger bytes/401 reservation unchanged:576 API,307 generations,
+4,167,376 counted-reserved input, upperUS$4.24811904. No balance consumption,
+model/DB/browser execution, repeated regression, operating access or remote work.

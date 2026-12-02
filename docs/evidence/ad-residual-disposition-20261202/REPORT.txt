@@ -1,0 +1,76 @@
+NOIE residual disposition - 2026-12-02 KST
+Integration PARTIAL / Release BLOCKED. No new acceptance criterion.
+
+Baseline product181f6fc44c05dd9bbce16be13af1a35cb72d80f4;
+starting handoffde7b746d1e6563de62c08a3f6caa8f0363e9cfff, clean, ancestry verified.
+No product defect proven in this task; backend/mobile unchanged, no product commit.
+Only this focused disposition/evidence and handoff index are newly documented.
+No prior successful suite, Chrome flow, live model or PostgreSQL rerun.
+
+Place exact original: "독서할 장소를 추천해줘." Actual call559 has current
+purpose, explicit like preference, negative crowded experience, original quotes,
+and corrected confirmed label "Atlas 별관" for both refs. Input read evidence is
+complete. Current crowding/hours/distance are unknown; a conditional suggestion
+does not require inventing them. No mandatory source omission was demonstrated.
+Both place_suggestion and place_question were offered by the actual schema.
+Model explicitly returned place_suggestion=null and a typed place_question.
+The server rendered that question exactly; no concrete typed suggestion reached
+Critic/Arbitrator/Guard and was then refused. The first observed boundary is model
+profile selection, NOT proven Guard overblocking. Intrinsic model incapacity and
+causal prompt ambiguity are not established by this one observed selection.
+Offline existing-expression eligibility with exact captured summaries succeeds;
+this hypothetical shape/render probe is NOT a live model, full source validation,
+new /chat PASS, or repair of the original concrete-recommendation FAIL.
+No forced suggestion, defaults, prompt rewrite or safety relaxation is justified.
+
+C3 mapping clarification: original controlled cases and Assertions WERE FOUND.
+B13-C01 graph / B13-C02 terminology / B13-C03 module separation all use exactly
+"작업 순서를 추천해줘." but inject distinct model candidates. The original frozen
+file SHA matches the later typed experiment's recorded origin. EVIDENCE.json
+preserves each exact input/candidate/Assertion and typed pair. Original literal3
+FAIL and approved historical typed semantic3 PASS remain unchanged, not rerun.
+The live HOLD is the missing discriminating original context/action expectation,
+not missing candidate strings. No similar new input substitutes for the original.
+
+Disposition of existing residuals (does NOT authorize lifting any HOLD):
+- Release/adoption gates: Safe Mode/Behavior and existing operating/iPhone/PG
+  approval/evidence gaps remain locked. Scoped Migration/Recovery race PASS do
+  not certify residual PG concurrency or operating adoption; no new DB run.
+- Existing functional acceptance debt: concrete Place recommendation FAIL and
+  the previously recorded narrower Relationship/Object choice limits prevent
+  claiming all requested A-D concrete judgment outcomes passed. No new product
+  corruption or lost evidence is proved here. C3 original live mapping and other
+  previously NOT_RUN evaluation scopes remain unverified, not automatically PASS.
+  Their existing transfer status is retained; no new comprehensive exit matrix.
+- Independent model Critic/Arbitrator: NOT_RUN retained. LV4_SPEC explicitly uses
+  bounded OpenAI-free reviewers; A2_CRITIC_ARGUMENTS and A2_ARBITRATOR_DEEPENING
+  distinguish these from unproven independent model discovery. This is a limit
+  on intelligence claims/evaluation, NOT evidence of a broken independent-model
+  adapter or a requirement to create a new Agent in this cleanup.
+- Incomplete-evidence Recovery409: correct fail-closed, not a demonstrated defect
+  in the valid-evidence Recovery path. Supporting unavailable historical evidence
+  is unresolved support/design work, not permission to fabricate authorization.
+- Object old source-hash compatibility and shared-response partial reuse: HOLD
+  retained. General backfill, partial-reuse implementation or unsupported legacy
+  recovery is not newly required here. Current source checks stay mandatory.
+- Follow-up quality: optimal ranking, free-language generality, architecture
+  superiority, larger/blinded comparisons and common SQL costs remain limited.
+  They are not retroactively promoted to PASS or new compulsory feature work.
+Existing functional FAILs cannot be relabeled as acceptable quality without a
+separate user scope/acceptance decision. No release gate is discharged here.
+
+If an actual Place acceptance recheck is separately approved: minimum1 exact
+existing case, max20 API requests including counts /10 generations, output8192
+each; conservative increment capUS$1.29288192 with existing reservation policy.
+Prior sample used12 API/7 generations, upperUS$0.08461629 (not an invoice).
+No such run is started; do not success-fish on unchanged product. C3 needs its
+original discriminating context/acceptance clarification BEFORE any paid trial.
+
+New API0/generation0/network0; no credential lookup, Llama, model download or DB.
+Original raw ledger bytes unchanged:576 API/307 generations/4,167,376 counted-
+reserved input tokens/upperUS$4.24811904; original401 reservation preserved.
+Remaining approved balance is not dispatched. Actual billing remains distinct.
+EVIDENCE.json records source hashes, exact outputs, offline probe and budget hash.
+No product change => no repeated product/TypeScript/Web regressions. Documentation
+JSON/diff/source equality and final clean state are checked for local handoff.
+No operating access, Migration, push, merge, deployment or new paid service.
