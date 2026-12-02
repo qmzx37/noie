@@ -1,0 +1,18 @@
+{
+  "ast_files": 521,
+  "AST": "PASS",
+  "diff_check": "PASS",
+  "TypeScript": "PASS; node node_modules/typescript/bin/tsc --noEmit in exact100-file matching isolated mobile copy",
+  "mobile_changed": false,
+  "original_92_attempts_unchanged": true,
+  "focused_cases": 21,
+  "Chrome": "2 previous captured/controlled PASS +1 new controlled negative PASS; not three intelligence PASS",
+  "initial_verified_product": "cbb59fb4f5b9736c26e4b91bed2691b18e96fa6a",
+  "final_verified_product": "55b0ca1a9edb7002991bb6da4e890ce59e9bfe3c",
+  "supplemental_cases": {
+    "new_SF17": "FAIL -> PASS",
+    "direct_impact": 5,
+    "run_total": 6,
+    "overlap_not_summed": true
+  }
+}

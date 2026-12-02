@@ -1,0 +1,78 @@
+{
+  "scope": "actual Luna /chat RAM-ASGI plus controlled product tests and real Chrome",
+  "integration": "PARTIAL",
+  "release": "BLOCKED",
+  "baseline": "ecc98b9862877f20b7210fedf144f657c06cf998",
+  "initial_product_commit": "cbb59fb4f5b9736c26e4b91bed2691b18e96fa6a",
+  "product_commit": "55b0ca1a9edb7002991bb6da4e890ce59e9bfe3c",
+  "actual_cases": [
+    {
+      "id": "STATE",
+      "semantic_status": "FAIL",
+      "initial_generation": 103,
+      "initial_reason": "free action led to NEEDS_INPUT instead of concrete choice",
+      "retest_generation": 152,
+      "retest_reason": "needs_action true, actions empty, joint null; rejected before reviewers",
+      "recommendations": 0,
+      "daily": 0,
+      "goal_progress": 0
+    },
+    {
+      "id": "WORK_ORDER",
+      "semantic_status": "PASS",
+      "scope": "appropriate missing-task clarification only, NOT ordered plan or original C3 action meaning",
+      "generation": 115,
+      "reply": "순서를 정할 작업과 마감·선행 조건을 알려주실래요?",
+      "critic": "NEEDS_INPUT",
+      "arbitrator": "NEEDS_INPUT",
+      "recommendations": 0,
+      "daily": 0,
+      "goal_progress": 0,
+      "fresh_inference_after_final_schema_only_delta": "NOT_RUN; final source validated by controlled/replay paths"
+    },
+    {
+      "id": "IC01",
+      "semantic_status": "FAIL",
+      "generation": 129,
+      "memory_supplied": true,
+      "memory_used": false,
+      "reason": "distinct typed writing methods generated but missing supplied memory_0 references; before Critic/Arbitrator",
+      "recommendations": 0,
+      "daily": 0,
+      "goal_progress": 0,
+      "final_delta_fresh_model": "NOT_RUN"
+    },
+    {
+      "id": "IC02",
+      "semantic_status": "FAIL",
+      "generation": 139,
+      "route": "ordinary Lv3 response, no Recommendation; Lv4 reviewers not invoked",
+      "reason": "20+ minute sequence cannot fit 15 minute window; no distinct alternatives",
+      "prior_incomplete": "preserved; now one new complete inference",
+      "recommendations": 0,
+      "daily": 0,
+      "goal_progress": 0
+    }
+  ],
+  "focused_product": {"PASS": 21, "FAIL": 0, "scope": "first verified product", "file": "runs/final-verified/EVIDENCE.json", "real_model_intelligence_PASS": false},
+  "predicate_supplement": {"SF17": "FAIL -> PASS", "new_cases": 1, "direct_impact_PASS": 5, "overlap_not_summed": true, "file": "runs/reading-after/EVIDENCE.json"},
+  "Chrome": {
+    "PASS": 2,
+    "file": "web/chrome-core-2/SUMMARY.json",
+    "question": "captured generation115 Recommendation replay, other model boundaries controlled",
+    "memory": "controlled typed candidate, NOT actual IC01 model PASS",
+    "screenshots_visually_inspected": true,
+    "predicate_negative_supplement": "1 controlled negative PASS; web/chrome-reading/SUMMARY.json; NOT useful reading advice/model PASS",
+    "native": "NOT_RUN",
+    "first_render_nonexposure_challenge": "NOT_RUN"
+  },
+  "api_accounting": "BUDGET.json",
+  "raw_actual": ["raw/API_LEDGER.json", "raw/LUNA_PRODUCT_RESULTS.json", "raw/STATE_RETEST_RESULTS.json"],
+  "source": ["PRODUCT_SOURCE_MANIFEST.json", "COMMIT_SOURCE_MATCH.json"],
+  "checks": "CHECKS.json",
+  "historical_evidence": "preserved without edits",
+  "holds": ["Object legacy compatibility", "PostgreSQL residual/concurrency", "Safe Mode", "Behavior", "shared response partial reuse"],
+  "PostgreSQL_this_task": "NOT_RUN; no approved container restart or DB operation",
+  "remaining_AD_and_comparison": "NOT_RUN",
+  "additional_budget": "proposal only; no new authorization or further API requests"
+}

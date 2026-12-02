@@ -1,0 +1,165 @@
+{
+  "id": "Question",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "captured actual generation115 Recommendation replay; other models controlled",
+  "status": "PASS",
+  "auto_chat_on_reload": 0,
+  "storage_unchanged": true,
+  "duplicates": 0,
+  "after": {
+    "fingerprint": "1654c7c31c1b080a6aa819fe3699b3c1f65fc75073550a1537dd82403f3b0e01",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": []
+  },
+  "before": {
+    "fingerprint": "69f73e9daa1fc0f2b6acf56cee35204b96572c829a3f49b7235bf9cccdf1818c",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": []
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "1d681004-c480-4da5-9394-77831e37a2c5"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "작업 순서를 추천해줘.",
+        "messages": [],
+        "request_id": "249690cb-232a-428d-bfa0-1823ab57faf2",
+        "conversation_id": "267b03f7-7408-4f12-8071-bb7a626a27b0"
+      },
+      "SQL": 136,
+      "DML": 6,
+      "status": 200,
+      "response": {
+        "reply": "순서를 정할 작업과 마감·선행 조건을 알려주실래요?",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "작업 순서를 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "267b03f7-7408-4f12-8071-bb7a626a27b0",
+        "user_message_id": "82206947-a77c-423f-8285-bc6ae59d64ea",
+        "request_id": "249690cb-232a-428d-bfa0-1823ab57faf2"
+      }
+    },
+    {
+      "path": "/extract-daily-trace",
+      "method": "POST",
+      "body": {
+        "text": "작업 순서를 추천해줘.",
+        "current_date": "2026-12-02"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "1d681004-c480-4da5-9394-77831e37a2c5"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=267b03f7-7408-4f12-8071-bb7a626a27b0&message_id=82206947-a77c-423f-8285-bc6ae59d64ea",
+      "method": "GET",
+      "body": null,
+      "SQL": 17,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "267b03f7-7408-4f12-8071-bb7a626a27b0",
+        "message_id": "82206947-a77c-423f-8285-bc6ae59d64ea",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "순서를 정할 작업과 마감·선행 조건을 알려주실래요?"
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

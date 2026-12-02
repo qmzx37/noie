@@ -1,0 +1,31 @@
+{
+  "cumulative_requests": 153,
+  "cumulative_generations": 74,
+  "new_requests": 61,
+  "new_generations": 35,
+  "counted_reserved_input": 1837727,
+  "conservative_usd_upper": 1.8503664300000002,
+  "caps": {
+    "requests": 160,
+    "input_tokens": 2500000,
+    "usd": 3.0,
+    "output_per_call": 8192
+  },
+  "reported_generation_usage_cumulative": {
+    "input_tokens": 382468,
+    "output_tokens": 18798,
+    "total_tokens": 401266
+  },
+  "reported_generation_usage_this_task": {
+    "input_tokens": 195500,
+    "output_tokens": 9367,
+    "total_tokens": 204867
+  },
+  "actual_billed_usd": "UNKNOWN; no invoice/accounting API queried",
+  "original_401_reserved_input": 1050000,
+  "original_401_reserved_usd": 1.0395,
+  "remaining_requests": 7,
+  "remaining_input": 662273,
+  "remaining_conservative_usd": 1.1496335699999998,
+  "stop_reason": "7 API slots cannot fund the observed 11-14 request full /chat; no more paid requests"
+}

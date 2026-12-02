@@ -1,0 +1,6 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "925d9ce6427ae714a5b1a912"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "925d9ce6427ae714a5b1a912", "elapsed_ms": 0.24}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "925d9ce6427ae714a5b1a912"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "925d9ce6427ae714a5b1a912", "elapsed_ms": 89.71}
+WEB PASS

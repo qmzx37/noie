@@ -1,0 +1,62 @@
+{
+  "product_commit": "55b0ca1a9edb7002991bb6da4e890ce59e9bfe3c",
+  "all_match": true,
+  "files": [
+    {
+      "path": "backend/agent/activity_comparison.py",
+      "raw_sha256": "570b2aa30d62b187a7d965f5436f160a3f9ef675dfca2b5e14f42ed1afcf4631",
+      "committed_blob": "c88ca239590a2aa46f5fe300c389b8591891d58b",
+      "normalized_worktree_blob": "c88ca239590a2aa46f5fe300c389b8591891d58b",
+      "match": true
+    },
+    {
+      "path": "backend/agent/joint_judgment.py",
+      "raw_sha256": "f108af6beb706948cdf5e90a48a0dde9fa0d0de3523cd35fa544a61393343a32",
+      "committed_blob": "1017e711a1dc58ab746264aaa727031627ab27ab",
+      "normalized_worktree_blob": "1017e711a1dc58ab746264aaa727031627ab27ab",
+      "match": true
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_adapter.py",
+      "raw_sha256": "3fdfc8e4619461f88d6f2e7a570dcc1bc447d0e672ca64a0d05d76128ab81526",
+      "committed_blob": "ab993b9ea6fb36bc12abe9a6e4b9350434031553",
+      "normalized_worktree_blob": "ab993b9ea6fb36bc12abe9a6e4b9350434031553",
+      "match": true
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_specialist.py",
+      "raw_sha256": "9549c168b847b05f07f57d63925ef2deee17da56db0dfd47b6386cad69a010b2",
+      "committed_blob": "8a75fd7abccc3a514cc62a5ebd61002281ad13bd",
+      "normalized_worktree_blob": "8a75fd7abccc3a514cc62a5ebd61002281ad13bd",
+      "match": true
+    },
+    {
+      "path": "backend/agent/lv4/profile_reconsideration.py",
+      "raw_sha256": "9c89b318a2fa3ca7b73ee8aaf1bea8d72678eec611ad11944e9a811482795fdb",
+      "committed_blob": "4fd573c10c0cb1bb6f0a614437164b76562e3a31",
+      "normalized_worktree_blob": "4fd573c10c0cb1bb6f0a614437164b76562e3a31",
+      "match": true
+    },
+    {
+      "path": "backend/lv4_production_service.py",
+      "raw_sha256": "8f1c1b6cb3980490e03356e37d8a2a5bcee2fdf53e306d54880b14c4fc62dd29",
+      "committed_blob": "307b743f80cf559325e21e78e330e547c93a1777",
+      "normalized_worktree_blob": "307b743f80cf559325e21e78e330e547c93a1777",
+      "match": true
+    },
+    {
+      "path": "backend/agent/activity_question.py",
+      "raw_sha256": "d3611e0d3568005cb803077e63f6dc5859ce31a81d4384c72c5a422d5f300633",
+      "committed_blob": "21727a25a2124df2f98b9e5a73cbf1638f63c80d",
+      "normalized_worktree_blob": "21727a25a2124df2f98b9e5a73cbf1638f63c80d",
+      "match": true
+    },
+    {
+      "path": "backend/evals/core_semantic_tests.py",
+      "raw_sha256": "e85663a92d52b5170c269441770b90bb0b91004255f8490553a793a74aeacbcc",
+      "committed_blob": "b7b6f8e2c48d68034c5257bcede28f28b54b87e5",
+      "normalized_worktree_blob": "b7b6f8e2c48d68034c5257bcede28f28b54b87e5",
+      "match": true
+    }
+  ]
+}

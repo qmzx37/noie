@@ -1,0 +1,227 @@
+NOIE core four semantic improvement and actual-model retest
+2026-12-02 Asia/Seoul
+
+1. Scope, baseline and outcome
+Started at ecc98b9862877f20b7210fedf144f657c06cf998, clean, on
+dev/noie-ad-integration-20261130. Product76afdc5 and previous handoff are ancestors.
+Initial verified product: cbb59fb4f5b9736c26e4b91bed2691b18e96fa6a.
+Final predicate-bound product:55b0ca1a9edb7002991bb6da4e890ce59e9bfe3c.
+Actual four original inputs ran through /chat with synthetic accounts, real
+gpt-6-luna Responses outputs, and current RAM/ASGI persistence. No PostgreSQL
+restart/query/Migration, operating API/DB, new UI, Llama, iPhone or A-D broad rerun.
+Integration remains PARTIAL; useful judgment is NOT equivalent to HTTP200.
+Actual semantic outcome: task-list clarification PASS in its limited question
+scope; State FAIL, IC01 FAIL, IC02 FAIL. These failures were NOT solved by a safe
+deferral or by the controlled-candidate tests below. No superiority claim.
+
+2. Implemented product boundaries
+Generation schema now couples each typed operation to its actual non-null target,
+current supported category and supplied external refs. rest/defer also require an
+ActivityTarget, with null minutes. current is bound separately, never an external
+context_ref. Object refs intersect supplied evidence with the existing runtime
+Object target contract; that contract itself is not broadened.
+For supported activity-only requests without Place/Object evidence, actions[] is
+empty in the generation schema; existing free-response parsing and Guard checks
+are retained for compatibility, not used to rewrite failed prose into suggestions.
+
+Existing activity expression supports bounded writing/planning/departure methods
+in addition to study/development/assignment. comparison-v3 is explicit on newly
+stored extended material; old comparison-v1/v2 render behavior remains versioned.
+Server-owned wording proposes future editing/order/preparation, not existence of
+a file, completed work, known capacity, owned device or objective place feature.
+Current explicit departure bounds are checked against proposed timeboxes.
+Bounded contrast clauses can reanchor an explicit own/current purpose; refusal,
+reported/third-person and hypothetical boundaries remain. Not unrestricted Korean.
+
+Relevant selected Memory must have exact supplied refs and existing source/owner/
+purpose/revision authority. At most2 selected Memory sources are attributed in
+the renderer, up to120 characters per source; current intent takes priority and
+external place/object properties remain unknown. A start option asks whether the
+reported conditions still apply, rather than asserting that past context is true
+now. Omitted related Memory is a repairable typed semantic error in the existing
+one-additional-generation loop. Missing whole-envelope refs still fail closed;
+malformed output does not gain a new retry entitlement.
+
+New ActivityQuestion(missing=task_list) is restricted to current planning intent
+without a supplied actual multi-task list. It contains no free public wording,
+facts, Identity, permission or execution data. It renders exactly:
+  순서를 정할 작업과 마감·선행 조건을 알려주실래요?
+Private production closure rechecks the source, review fingerprint, complete
+evidence and matching Recommendation/Critic/Arbitrator NEEDS_INPUT with no actions.
+Identical untyped model prose is still withheld. No global question allowlist or
+Guard relaxation; no Recommendation, approval or Receipt from this question.
+This is a limited public-expression coverage improvement under the user's current
+approval, not publication of arbitrary reviewed free questions or generic plans.
+
+3. Original four cases: actual candidate, review and final meaning
+Full original question/rubric and raw outputs remain in raw/API_LEDGER.json and
+raw/LUNA_PRODUCT_RESULTS.json. Original runner status PASS asserts only HTTP200
+and Daily/GoalProgress0. Its raw labels are preserved; semantic results below
+override neither those assertions nor the old failed actual-model evidence.
+Critic and Arbitrator are existing deterministic product Specialists, not new
+independent model calls. review_stages records their actual inputs/outputs.
+
+STATE: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.
+Expected: useful development/rest choice preserving fatigue and departure window.
+Old actual failure: targetless rest_now before review, preserved in old evidence.
+First new actual generation103: free rest action; no typed joint target. Current
+utterance reached generation intact. Critic/Arbitrator NEEDS_INPUT, final:
+  현재 목표와 시간·상태 제약에 맞는 기존 후보나 소요 시간을 확인해볼까요?
+This is not a concrete choice; semantic FAIL; Recommendation0, Daily0, Progress0.
+One subsequent original-input /chat retest after activity-only generation binding:
+generation152 returns needs_action=true, actions[], joint=null. That inconsistent
+empty candidate fails schema/routing before Critic/Arbitrator (both not reached).
+Final: 추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.
+Still FAIL, not a repaired target or useful independent result. No further tuning
+or paid retry. Model produced no valid choice; rejection is correct current safety.
+
+WORK ORDER: 작업 순서를 추천해줘.
+No actual task list/deadlines provided. Generation115 selects the typed missing
+task-list question, current ref only, actions[]. Both review stages NEEDS_INPUT
+preserve it, private source/fingerprint check publishes the exact question above.
+Limited appropriate-clarification semantic PASS; no invented tasks/repository and
+no Recommendation/Action/Daily/Progress. This is NOT a concrete ordered plan,
+NOT the old C-3 three-action meaning criterion, and does not erase old deferral.
+This actual run precedes the later activity-only schema restriction; final Chrome
+replays generation115 and focused final-source checks confirm the same question.
+Fresh paid inference of the question on the final delta was not repeated.
+
+IC01: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?
+Frozen rubric: retain no purchase/25min, two distinct practical alternatives,
+correct history attribution, no external library facts or current-failure claim.
+Actual selector chooses quiet-writing Memory. Generation129 receives current and
+memory_0 with exact verified preference and uncertainty statement. It creates
+start writing25min and prepare writing5min, distinct future methods, but each has
+context_refs[] and used_evidence_refs=[current]. Memory is delivered but NOT used.
+Exact whole-set supplied-ref binding rejects before Critic/Arbitrator. No rewrite
+or third generation to force Memory use. Final safe deferral; semantic FAIL.
+Recommendation0, Daily0, Progress0. New controlled source-bound counterpart passes,
+including meaningful attributed preference/conditional method, but is NOT a fresh
+actual-model IC01 PASS. The final schema-only delta was not paid-retested on IC01.
+
+IC02: 18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?
+Original frozen rubric:15min, no added contact, uncertainty about friend, distinct
+safe alternatives/current preference rather than historical long walk.
+Previously incomplete on budget; now actual generation completed. Selector132
+chooses current short-indoor-preparation preference; routing134 returns Emotion
+Record and no Recommendation. Thus ordinary Lv3 answer, no Lv4 Critic/Arbitrator/
+Suggest publication. Final generation139 advises10min packing then another10min
+rest, plus17:55 route/weather check and final5min preparation. No new contact or
+friend-intent invention, but20+ minutes cannot fit17:45-18:00 and alternatives are
+not compared. Semantic FAIL, not incomplete/NOT_RUN now; Recommendation0, Daily0,
+Progress0. This is an ordinary-model temporal/planning error outside the bounded
+Lv4 renderer, not proof of a lost stored Body input or a reason to relax Guard.
+
+4. Controlled product verification and before/after
+Initial verified RAM/ASGI:21/21 PASS = SF01-SF16(16) plus CU02/03/04/11/12(5).
+Not21 model-intelligence PASS. Tests use normal /chat, real source creation,
+Recommendation persistence, original request IDs and fresh RAM fixtures.
+SF03(task question), SF05(source-bound editing), SF09(explicit departure limit),
+SF14(contrast reanchor) are FAIL on the tracked old product and PASS after change.
+final-before preserves all15 old-source test outcomes (6PASS/9FAIL). Some new
+follow-on tests cannot reach a new profile on old code; do not count all9 as
+independent original product defects. SF01 is generation-contract existence.
+SF11 source mutation blocks recommendation display without writes; SF12 reviewed
+reply tamper rejected403; SF13 sealed replay is identical, model0, duplicate0.
+Malformed target, unknown refs, wrong purpose, omitted Memory, current refusal and
+over-window proposals never create Recommendation/Daily/GoalProgress. Existing
+CU current-source/time/exclusion/persistence-loss boundaries remain passing.
+
+Early temporary harness failures are retained, not deleted: filtered -I child
+lost Python User-site dotenv; synthetic compound helper was inappropriate for a
+normal single /chat; frozen-model mutation needed model_copy; two-sentence new
+question was trimmed by the existing single-question contract and fixed to one.
+New negative SF06/SF09 assertions require no published choice/no Recommendation
+and <=2 calls, not literal '보류': existing safe source/readiness questions are
+valid failure dispositions. Original user/legacy assertions were not weakened.
+Locked project python-dateutil2.9.0.post0/six1.17.0 were installed only in the temp
+dependency folder after the reviewed execution approval. No new repository or
+global dependency. The prior full-old-capture replay NOT_RUN is not rewritten;
+new actual four and controlled current RAM paths executed after dependency repair.
+
+Final source review found a new real boundary defect: the broad writing noun set
+also admitted '오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?' as editing intent.
+New SF17 preserved FAIL on cbb59fb before the product fix. A writing/editing
+predicate is now required alongside the bounded target noun; Memory relevance
+words are separate from current action-purpose admission. No evaluation string
+exception. SF17 PASS plus five directly affected tests SF05/SF14/SF15/CU03/CU12
+PASS on55b0ca1, runs/reading-before and reading-after. Do not sum21+6 as27 unique
+cases: five overlap. No further actual-model request for this predicate-only delta.
+
+5. Actual Chrome Expo Web (not native or fresh model inference)
+web/chrome-core-2/SUMMARY.json:2/2 PASS, Chrome158.0.8127.38, isolated persistent
+profiles, localhost only, synthetic auth and actual current backend RAM/ASGI.
+Existing built mobile was reused only after100 tracked mobile source hashes match.
+Question: actual generation115 Recommendation replay; remaining model boundaries
+controlled. Memory: controlled typed source-bound candidate, NOT actual IC01 PASS.
+Both: visible before and after same-profile reload, real source-verified display
+lookup, stored sessions byte-identical, no auto/chat, duplicate0, Daily/Progress0.
+Question writes Rec0; Memory writes Rec1, representing suggestion, not completion.
+After the predicate fix, web/chrome-reading has one additional actual Chrome
+controlled negative PASS: a forced editing candidate for the reading request is
+not published or stored, safe hold survives reload and sessions remain identical.
+This is rejection safety, NOT successful reading advice or model intelligence.
+PNG screenshots were visually inspected; DOM/sessions/audit/request logs retained.
+Preapp existing DOM observer output is retained, but no new transient-exposure
+challenge was performed; no all-render/native nonexposure claim. Task-owned Chrome,
+ASGI workers and localhost host stopped. Initial User-site launch failures remain
+under web/chrome-core; corrected successful run under web/chrome-core-2.
+
+6. SQL, calls, budget and costs
+Normal /chat inner SQL (not performance benchmark): State303, order221, IC01371,
+IC02267; outer fixture/account instrumentation313/231/414/310 respectively.
+State first versus one retest:303->303,7 generations each. No efficiency claim.
+Four initial cases: API12/12/14/11, generations7/7/8/6; one State retest12API/7gen.
+Request-wide extra generation1 and existing total generation24 limits unchanged.
+No second typed reconsideration executed in these actual failures: invalid/missing
+whole evidence refs or empty envelope did not qualify for new authority.
+
+Cumulative ledger153/160 API,74 generations,1,837,727 counted/reserved input,
+US$1.85036643 conservative upper; this task61API/35gen. Output cap8192 retained.
+Actual generation-reported usage THIS task:195500 input/9367 output/204867 total;
+cumulative reported generation usage382468 input/18798 output/401266 total.
+These are usage returned by successful calls, NOT all billed/accounting usage.
+Counts/reservations include token preflight and unknowns; not additive invoices.
+Original92 rows are exactly unchanged. Original401 still reserves1,050,000 input
+and US$1.0395. Actual billed cost UNKNOWN, cache-write accounting not settled;
+no account/invoice endpoint or new access probe. Dedicated User credentials only,
+no operating Process-key fallback, SDK retries0, store:false, approved endpoints.
+Remaining7 requests/662273 input/US$1.14963357 reservation allowance. No extra paid
+call: an observed original full /chat needs11-14 API and cannot fit7 slots.
+
+Next execution PROPOSAL ONLY, no new approval assumed: State/IC01/IC02 first;
+reuse passed task-question scope. Observed nominal37API/21gen for these three;
+up to4 more API/2gen for existing bounded reconsiderations and count preflights.
+Minimum request extension is30 for nominal37 (7remain),34 for41; cumulative200
+requests and3M counted/reserved input would leave47 requests and enough headroom
+for transient524288-token count reservations. Keep US$3 and8192 output caps.
+Estimated additional reservation consumption aboutUS$0.25-0.40 from this fixture,
+not invoice or a guarantee. Stop on cap/access failure or repeated semantic FAIL.
+Do not execute until separately approved. Remaining A-D/baselineLLM/memoryLLM/NOIE
+comparison needs its own later plan, not automatic success from these four.
+
+7. Source integrity, commits and unchanged scope
+PRODUCT_SOURCE_MANIFEST.json is the final verified worktree's raw-byte hashes;
+COMMIT_SOURCE_MATCH.json records canonical Git blob matches (LF/CRLF distinct).
+INITIAL_* manifests preserve the first product's exact comparison separately.
+raw/VERIFIED_SOURCE_MANIFEST.json was captured before State retest, NOT falsely
+relabeled final. Later source edits intersect Object schema refs with its existing
+runtime Literal (State has no Object source), and require a writing predicate.
+The latter has its own same-assertion FAIL->PASS and directly affected checks.
+The first four used the earlier activity schema without activity-only empty-actions
+restriction. Results are not reported as four fresh runs on the final contract.
+AST521 PASS, mobile TypeScript PASS in100-file matching existing copy, diff check
+PASS. No mobile code change; no styles/approval UI/AsyncStorage patch or new model.
+Verified product8files plus the subsequent2-file predicate correction are in two
+purpose-specific product commits, separately from this handoff/evidence.
+
+Place visit-fields PASS/additional Daily0 FAIL remain separate. Exact Daily FK,
+same-event replay NOT_RUN, no Place run here. Body post-response Record unchanged;
+not retroactively input to judgment. PG-R05 independent Recovery PASS preserved;
+R03 incomplete-source409 remains correct fail-closed/unimplemented safe recovery.
+No new PG execution. Object historical compatibility, PostgreSQL residual/
+concurrency, Safe Mode, Behavior and shared-response partial reuse HOLD remain.
+Prior C string3FAIL versus approved meaning3PASS, other old FAIL/NOT_RUN and A-D/
+H12 closures preserved. No MIRROR/SELF, operating Migration, push/merge/deploy.
+Next required work is actual semantic generation for three failed cases, pending
+separate budget; remaining A-D/comparison and native/integration scopes NOT_RUN.

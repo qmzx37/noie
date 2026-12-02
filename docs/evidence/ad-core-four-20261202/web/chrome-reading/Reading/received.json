@@ -1,0 +1,110 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n14:15\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 연결 전환 검증\n+\n오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\nnoie 답변\n일반 답변\n추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\n상태 요약\nSynthetic state\n감정 분석\n오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\n1차 반응\n호감 like\nMid\n불호 dislike\nLow\n2차 감정 8축\nF 공포\nLow\nA 분노\nLow\nD 우울\nLow\nJ 기쁨\nLow\nC 호기심\nLow\nG 욕구\nLow\nT 긴장\nLow\nR 안정\nLow\nsource\nrule_based\n저장 판단 보기\n개발자 정보 보기\n전송",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"cc7337bd-ca7a-4e69-8d41-adf3a69e3033\",\"messages\":[{\"id\":\"user-1796188551768-y472xr0tfk\",\"role\":\"user\",\"text\":\"오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T05:15:51.768Z\"},{\"id\":\"assistant-1796188551768-lnhmk1t8i9o\",\"role\":\"assistant\",\"text\":\"추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\",\"reply\":\"추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\",\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"cc7337bd-ca7a-4e69-8d41-adf3a69e3033\",\"messageId\":\"b6092733-0d82-4022-80a5-9d6d1c52cbc9\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\",\"normalizedText\":\"오늘은 글을 읽기만 하고 싶어 어떤 방법이 좋을까\",\"confidence\":0.98,\"isOtherPerson\":true,\"reason\":\"다른 사람 이야기라 사용자 저장 제안을 만들지 않음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T05:15:51.768Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:15:52.595Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "e91dca54790c90efe08f9cfb404fb61f41e079b180b5dad44b7e3ed3d96e243f",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": []
+  },
+  "observer": {
+    "installedAt": 57.69999999552965,
+    "readyState": "loading",
+    "mutationCount": 31,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 219.29999999701977,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 219.69999999552965,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 219.69999999552965,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 219.69999999552965,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 219.69999999552965,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 219.69999999552965,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 219.69999999552965,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 219.69999999552965,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 219.69999999552965,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 219.69999999552965,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 219.69999999552965,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 219.69999999552965,
+        "kind": "added",
+        "text": "14:15"
+      }
+    ],
+    "responses": [],
+    "storage": [
+      {
+        "at": 255.19999999552965,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"cc7337bd-ca7a-4e69-8d41-adf3a69e3033\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1043.6999999955297,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"cc7337bd-ca7a-4e69-8d41-adf3a69e3033\",\"messages\":[{\"id\":\"user-1796188551768-y472xr0tfk\",\"role\":\"user\",\"text\":\"오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T05:15:51.768Z\"},{\"id\":\"assistant-1796188551768-lnhmk1t8i9o\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-12-02T05:15:51.768Z\",\"pendingChat\":{\"requestId\":\"43280a54-d1bb-433d-9ff3-e2116cab5f0d\",\"accountNamespace\":\"noie_u_edc4b03ba1dfcfbe8cd57d4d55752f12ab4b649a783afe162a3dec2167fb7b0b\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796188551768-y472xr0tfk\",\"originalText\":\"오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T05:15:51.768Z\",\"conversationId\":\"cc7337bd-ca7a-4e69-8d41-adf3a69e3033\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:15:51.768Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1043.8999999985099,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"cc7337bd-ca7a-4e69-8d41-adf3a69e3033\",\"messages\":[{\"id\":\"user-1796188551768-y472xr0tfk\",\"role\":\"user\",\"text\":\"오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T05:15:51.768Z\"},{\"id\":\"assistant-1796188551768-lnhmk1t8i9o\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-12-02T05:15:51.768Z\",\"pendingChat\":{\"requestId\":\"43280a54-d1bb-433d-9ff3-e2116cab5f0d\",\"accountNamespace\":\"noie_u_edc4b03ba1dfcfbe8cd57d4d55752f12ab4b649a783afe162a3dec2167fb7b0b\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796188551768-y472xr0tfk\",\"originalText\":\"오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T05:15:51.768Z\",\"conversationId\":\"cc7337bd-ca7a-4e69-8d41-adf3a69e3033\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:15:51.768Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1870.2999999970198,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"cc7337bd-ca7a-4e69-8d41-adf3a69e3033\",\"messages\":[{\"id\":\"user-1796188551768-y472xr0tfk\",\"role\":\"user\",\"text\":\"오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T05:15:51.768Z\"},{\"id\":\"assistant-1796188551768-lnhmk1t8i9o\",\"role\":\"assistant\",\"text\":\"추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\",\"reply\":\"추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\",\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"cc7337bd-ca7a-4e69-8d41-adf3a69e3033\",\"messageId\":\"b6092733-0d82-4022-80a5-9d6d1c52cbc9\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?\",\"normalizedText\":\"오늘은 글을 읽기만 하고 싶어 어떤 방법이 좋을까\",\"confidence\":0.98,\"isOtherPerson\":true,\"reason\":\"다른 사람 이야기라 사용자 저장 제안을 만들지 않음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T05:15:51.768Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:15:52.595Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"cc7337bd-ca7a-4e69-8d41-adf3a69e3033\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}

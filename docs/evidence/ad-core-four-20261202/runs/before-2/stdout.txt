@@ -1,0 +1,73 @@
+SF01 FAIL
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "17fc137f69c88e1511399ef3"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "17fc137f69c88e1511399ef3", "elapsed_ms": 15.25}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "17fc137f69c88e1511399ef3"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "17fc137f69c88e1511399ef3", "elapsed_ms": 0.04}
+SF02 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "6920360bc0295a6d89d340c7"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "6920360bc0295a6d89d340c7", "elapsed_ms": 11.5}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "6920360bc0295a6d89d340c7"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "6920360bc0295a6d89d340c7", "elapsed_ms": 0.05}
+SF03 FAIL
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "bac2d822113ac668ced6f471"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "bac2d822113ac668ced6f471", "elapsed_ms": 11.45}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "bac2d822113ac668ced6f471"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "bac2d822113ac668ced6f471", "elapsed_ms": 0.05}
+SF04 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "c0d0e609a67fafd2555ee535"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "c0d0e609a67fafd2555ee535", "elapsed_ms": 15.38}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "c0d0e609a67fafd2555ee535"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "c0d0e609a67fafd2555ee535", "elapsed_ms": 0.04}
+SF05 FAIL
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "bb268ed4c7ee557d504734a0"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "bb268ed4c7ee557d504734a0", "elapsed_ms": 39.93}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "bb268ed4c7ee557d504734a0"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "bb268ed4c7ee557d504734a0", "elapsed_ms": 0.04}
+SF06 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "2160a04f2fbfa03f0dd2361d"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "2160a04f2fbfa03f0dd2361d", "elapsed_ms": 11.98}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "2160a04f2fbfa03f0dd2361d"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "2160a04f2fbfa03f0dd2361d", "elapsed_ms": 0.05}
+SF07 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "10c9524ef1c70e182bb46988"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "10c9524ef1c70e182bb46988", "elapsed_ms": 11.3}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "10c9524ef1c70e182bb46988"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "10c9524ef1c70e182bb46988", "elapsed_ms": 0.03}
+SF08 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "6f9f37e13064c17364ee9a84"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "6f9f37e13064c17364ee9a84", "elapsed_ms": 11.52}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "6f9f37e13064c17364ee9a84"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "6f9f37e13064c17364ee9a84", "elapsed_ms": 0.05}
+SF09 FAIL
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "8608ef70c1be52ccf18ad0af"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "8608ef70c1be52ccf18ad0af", "elapsed_ms": 11.2}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "8608ef70c1be52ccf18ad0af"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "8608ef70c1be52ccf18ad0af", "elapsed_ms": 0.05}
+SF10 FAIL
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "e693d18facea75957e2058ef"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "e693d18facea75957e2058ef", "elapsed_ms": 15.6}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "e693d18facea75957e2058ef"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "e693d18facea75957e2058ef", "elapsed_ms": 0.05}
+SF11 FAIL
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "unavailable_result"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "31dcf8b4aeca19c5419d20e9"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "31dcf8b4aeca19c5419d20e9", "elapsed_ms": 10.88}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "31dcf8b4aeca19c5419d20e9"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "31dcf8b4aeca19c5419d20e9", "elapsed_ms": 0.05}
+SF12 FAIL
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "26859a699f6c00e8ca74f886"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "26859a699f6c00e8ca74f886", "elapsed_ms": 96.31}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "26859a699f6c00e8ca74f886"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "26859a699f6c00e8ca74f886", "elapsed_ms": 0.05}
+SF13 FAIL

@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy;sys.path.insert(0,sys.argv.pop(1));sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name='__main__')
+                                                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\backend\evals\core_semantic_tests.py", line 123, in <module>
+    raise SystemExit(run(cases))
+                     ~~~^^^^^^^
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\backend\evals\d2_object_acceptance_tests.py", line 12, in run
+    Base = build(subject)
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\backend\evals\proposal_view_tests.py", line 12, in build
+    Base=build_cases(subject)
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\backend\evals\behavior_reply_safety_tests.py", line 39, in build_cases
+    import c_regression as fixture
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\backend\evals\c_goal_daily\c_regression.py", line 20, in <module>
+    import public_action_regression as previous
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\backend\evals\b_reuse\public_action_regression.py", line 14, in <module>
+    import emotion_regression as previous
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\backend\evals\b_reuse\emotion_regression.py", line 14, in <module>
+    import state_regression as state
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\backend\evals\b_reuse\state_regression.py", line 15, in <module>
+    import relationship_regression as prior
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\backend\evals\b_reuse\relationship_regression.py", line 49, in <module>
+    import dotenv
+ModuleNotFoundError: No module named 'dotenv'

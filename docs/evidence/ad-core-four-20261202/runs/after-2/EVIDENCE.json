@@ -1,0 +1,3483 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "SF01",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+            "conversation_id": "fd86fff2-d25e-4264-9c7d-87664b9c6fe0",
+            "request_id": "0a1a1b92-5f93-4f11-86b1-502e011a8ade"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "fd86fff2-d25e-4264-9c7d-87664b9c6fe0",
+            "user_message_id": "8da6c2fb-330d-465f-892d-eaad7e2e4a1c",
+            "request_id": "0a1a1b92-5f93-4f11-86b1-502e011a8ade",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "SQL": 374,
+          "DML": 14,
+          "elapsed_ms": 655.07
+        },
+        {
+          "joint_input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+              "reference_time": "2026-12-02T04:47:25.730778+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": {
+                  "agent_name": "recommendation",
+                  "conclusion": "지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.",
+                  "confidence": 0.7,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "opinion",
+                      "summary": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.",
+                      "evidence_ref": "recommendation_rationale_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "[{\"candidate\":\"candidate_0\",\"operation\":\"rest_now\",\"target_ref\":\"current\",\"distinction\":\"rest\",\"tradeoff\":\"지금 과제 착수 대신 휴식을 선택하는 대안\",\"evidence_refs\":[],\"hard_constraint_refs\":[],\"reported_context_refs\":[],\"horizon\":\"now_or_conditional\",\"benefit\":\"지금 과제 착수 대신 휴식을 선택하는 대안\",\"burden\":\"착수는 뒤로 미룸\",\"change_conditions\":[\"현재 의사 변경\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\",\"refs\":[\"current\"]},{\"kind\":\"time_window\",\"status\":\""
+                    },
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "reported\",\"refs\":[\"current\"],\"value\":600,\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"unknown\",\"refs\":[],\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"},{\"candidate\":\"candidate_1\",\"operation\":\"start_activity\",\"target_ref\":\"current\",\"distinction\":\"start\",\"tradeoff\":\"현재 목적의 작은 행동을 시작하는 대안\",\"evidence_refs\":[],\"hard_constraint_refs\":[],\"reported_context_refs\":[],\"horizon\":\"now_or_conditional\",\"benefit\":\"현재 목적의 작은 행동을 시작하"
+                    },
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "는 대안\",\"burden\":\"시간과 추가 확인이 필요\",\"change_conditions\":[\"현재 의사 변경\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\",\"refs\":[\"current\"]},{\"kind\":\"time_window\",\"status\":\"reported\",\"refs\":[\"current\"],\"value\":600,\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"proposed\",\"refs\":[],\"value\":300,\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"}]"
+                    },
+                    {
+                      "code": "joint_source_contract",
+                      "summary": "159f591937fd1b95c76da86263f9d2300de661791df095feff7b61db6d7d71b6"
+                    }
+                  ],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요."
+                    },
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요."
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": "joint",
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "critic_opinion": {
+                  "agent_name": "critic",
+                  "conclusion": "PASS: 지원하는 검사 범위에서 추가 우려를 찾지 못했습니다. 의미 전체의 보증은 아닙니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [],
+                  "suggested_actions": [],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [
+                    {
+                      "input_sha256": "7404175c3ed821be52da4f313ca8fe254f90ffadbdeea335c6b7f0001e5be50f",
+                      "location": "candidate",
+                      "candidate_index": 0,
+                      "reviewed_text": "지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    },
+                    {
+                      "input_sha256": "7404175c3ed821be52da4f313ca8fe254f90ffadbdeea335c6b7f0001e5be50f",
+                      "location": "candidate",
+                      "candidate_index": 1,
+                      "reviewed_text": "현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    },
+                    {
+                      "input_sha256": "7404175c3ed821be52da4f313ca8fe254f90ffadbdeea335c6b7f0001e5be50f",
+                      "location": "rationale",
+                      "candidate_index": null,
+                      "reviewed_text": "보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    }
+                  ],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "arbitrator_opinion": {
+                  "agent_name": "arbitrator",
+                  "conclusion": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                  "confidence": 0.7,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요."
+                    },
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요."
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "pipeline_status": "COMPLETED",
+                "failed_stage": null,
+                "failure_kind": null
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            26580
+          ],
+          "schema_chars": [
+            5611
+          ],
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "fd86fff2-d25e-4264-9c7d-87664b9c6fe0",
+            "user_message_id": "8da6c2fb-330d-465f-892d-eaad7e2e4a1c",
+            "request_id": "0a1a1b92-5f93-4f11-86b1-502e011a8ade",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "relationship": 1,
+            "object": 1,
+            "goal": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "current_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "graph": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "judge",
+                "kind": "judge",
+                "source": "current",
+                "start": 0,
+                "end": 42,
+                "text": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                "reference_time": "2026-12-02T04:47:25.730778+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "rest_now",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "development",
+                        "minutes": null
+                      },
+                      "context_refs": []
+                    },
+                    {
+                      "operation": "start_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "development",
+                        "minutes": 5
+                      },
+                      "context_refs": []
+                    }
+                  ],
+                  "comparison": "alternatives"
+                }
+              }
+            }
+          ],
+          "roles": [
+            "critic",
+            "arbitrator"
+          ],
+          "trace": {
+            "tasks": {
+              "judge": "completed"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "a4e64d6c589ead886a476fb3f7f8d49be3903b0d3885faa7dd8ddf1da6ad24eb",
+            "tool_calls": []
+          },
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n보고된 부담을 고려했지만 실제 수행 능력이나 휴식 효과를 확정한 것은 아니에요. 확인된 시간 제약 안에서만 시작 후보를 남겼어요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요.  비교하면, 지금 과제 착수 대신 휴식을 선택하는 대안 쪽과 현재 목적의 작은 행동을 시작하는 대안 쪽이 있어요. 시작이나 준비에는 시간이 필요하고, 쉬거나 미루면 착수는 뒤로 가요. 어느 쪽의 결과가 더 좋을지는 확정하지 않았으며, 상태·일정·현재 의사가 바뀌면 다시 선택할 수 있어요.\n- 선택 후보: 지금은 잠시 쉬는 쪽을 제안해요. 개발를 할지는 이후 다시 선택할 수 있어요.\n- 선택 후보: 현재 상태에서 무리가 없다면, 5분 동안 개발를 시작해 보는 쪽을 제안해요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "fd86fff2-d25e-4264-9c7d-87664b9c6fe0",
+            "user_message_id": "8da6c2fb-330d-465f-892d-eaad7e2e4a1c",
+            "request_id": "0a1a1b92-5f93-4f11-86b1-502e011a8ade",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "before": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "after": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 1,
+            "actions": 1,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "actual_model": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "SF02",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+            "conversation_id": "d5b31413-4157-478f-8d2c-e04c42031d15",
+            "request_id": "f5d4a4fc-3f3c-41db-ab21-28741e317f21"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "d5b31413-4157-478f-8d2c-e04c42031d15",
+            "user_message_id": "ecf5cf58-a866-490e-810d-c8a79a90692d",
+            "request_id": "f5d4a4fc-3f3c-41db-ab21-28741e317f21",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "SQL": 152,
+          "DML": 6,
+          "elapsed_ms": 150.76
+        },
+        {
+          "joint_input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+              "reference_time": "2026-12-02T04:47:26.299542+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            26580
+          ],
+          "schema_chars": [
+            5611
+          ],
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "d5b31413-4157-478f-8d2c-e04c42031d15",
+            "user_message_id": "ecf5cf58-a866-490e-810d-c8a79a90692d",
+            "request_id": "f5d4a4fc-3f3c-41db-ab21-28741e317f21",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "relationship": 1,
+            "object": 1,
+            "goal": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "current_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "graph": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "judge",
+                "kind": "judge",
+                "source": "current",
+                "start": 0,
+                "end": 42,
+                "text": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                "reference_time": "2026-12-02T04:47:26.299542+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "rest_now",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": null,
+                      "context_refs": []
+                    },
+                    {
+                      "operation": "start_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "development",
+                        "minutes": 5
+                      },
+                      "context_refs": []
+                    }
+                  ],
+                  "comparison": "alternatives"
+                }
+              }
+            }
+          ],
+          "roles": [],
+          "trace": {
+            "tasks": {
+              "judge": "held"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "d7eb6b70896e1c6f076c93d7c7ee95338707c339faf33af1666efc9e3df98c86",
+            "tool_calls": []
+          },
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "d5b31413-4157-478f-8d2c-e04c42031d15",
+            "user_message_id": "ecf5cf58-a866-490e-810d-c8a79a90692d",
+            "request_id": "f5d4a4fc-3f3c-41db-ab21-28741e317f21",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "before": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "after": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "actual_model": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "SF03",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\core_semantic_tests.py\", line 57, in clarify\n    value,calls,_=send(c,order,writer=question)\n                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d3_current_utterance_tests.py\", line 56, in send\n    response=structured(c,text,generate,body=body,memories=list(memories),expected=expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d3_long_term_tests.py\", line 163, in structured\n    with patch.object(adapter,'budgeted_client',side_effect=client):return h['say'](c,text,**kwargs)\n                                                                           ~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d3_judgment_tests.py\", line 73, in say\n    response=c.request('/chat',body or dict(text=text,conversation_id=str(c.cid),request_id=str(uuid4())),expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 403 != 200 : {\"detail\":\"채팅 처리 권한을 확인할 수 없습니다.\"}\n",
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "작업 순서를 추천해줘.",
+            "conversation_id": "ade86c6f-9220-43bf-961f-93b1257aead1",
+            "request_id": "b9fdb78e-211e-4044-8abc-db9af9e37afd"
+          },
+          "http": 403,
+          "response": {
+            "detail": "채팅 처리 권한을 확인할 수 없습니다."
+          },
+          "SQL": 89,
+          "DML": 3,
+          "elapsed_ms": 93.72
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "object": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        }
+      ]
+    },
+    {
+      "id": "SF04",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "작업 순서를 추천해줘.",
+            "conversation_id": "107216ab-4b63-41e8-93d4-dbc34df8e12f",
+            "request_id": "fafb7146-64ad-4458-9955-c81a42632d43"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 작업 순서를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "107216ab-4b63-41e8-93d4-dbc34df8e12f",
+            "user_message_id": "2ebdedf1-9a3b-4760-a9eb-0ed64ce4a583",
+            "request_id": "fafb7146-64ad-4458-9955-c81a42632d43",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "SQL": 134,
+          "DML": 6,
+          "elapsed_ms": 134.17
+        },
+        {
+          "joint_input": "작업 순서를 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "작업 순서를 추천해줘.",
+              "reference_time": "2026-12-02T04:47:26.648482+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "작업 순서를 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": {
+                  "agent_name": "recommendation",
+                  "conclusion": "순서를 정할 작업들을 알려주실래요?",
+                  "confidence": null,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "작업 순서를 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "insufficient_context",
+                      "summary": "선택 제안 전에 필수 정보가 필요합니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "critic_opinion": {
+                  "agent_name": "critic",
+                  "conclusion": "concerns: 전달된 의견의 근거/제약을 재검토할 항목이 있습니다. 최종 선택은 사용자에게 있습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "upstream_needs_input",
+                      "summary": "Recommendation이 필수 사용자 정보가 필요하다고 표시했습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "arbitrator_opinion": {
+                  "agent_name": "arbitrator",
+                  "conclusion": "순서를 정할 작업들을 알려주실래요?",
+                  "confidence": null,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "작업 순서를 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "required_input",
+                      "summary": "추천 의견이 선택에 꼭 필요한 추가 정보를 요청했습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "pipeline_status": "COMPLETED",
+                "failed_stage": null,
+                "failure_kind": null
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            27001
+          ],
+          "schema_chars": [
+            5846
+          ],
+          "response": {
+            "reply": "질문: 작업 순서를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "107216ab-4b63-41e8-93d4-dbc34df8e12f",
+            "user_message_id": "2ebdedf1-9a3b-4760-a9eb-0ed64ce4a583",
+            "request_id": "fafb7146-64ad-4458-9955-c81a42632d43",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "object": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "current_utterance": "작업 순서를 추천해줘.",
+          "graph": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "judge",
+                "kind": "judge",
+                "source": "current",
+                "start": 0,
+                "end": 12,
+                "text": "작업 순서를 추천해줘.",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "작업 순서를 추천해줘.",
+                "reference_time": "2026-12-02T04:47:26.648482+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "작업 순서를 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": false,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": true,
+                "input_question": "순서를 정할 작업들을 알려주실래요? 마감이나 먼저 해야 하는 조건이 있으면 함께 알려주세요.",
+                "future_work": null
+              }
+            }
+          ],
+          "roles": [
+            "critic",
+            "arbitrator"
+          ],
+          "trace": {
+            "tasks": {
+              "judge": "held"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "688cfcc244a1c6358362260cfc36be34f11781a2b814e424730c689737032c54",
+            "tool_calls": []
+          },
+          "response": {
+            "reply": "질문: 작업 순서를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "107216ab-4b63-41e8-93d4-dbc34df8e12f",
+            "user_message_id": "2ebdedf1-9a3b-4760-a9eb-0ed64ce4a583",
+            "request_id": "fafb7146-64ad-4458-9955-c81a42632d43",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "before": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "after": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "actual_model": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "SF05",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\core_semantic_tests.py\", line 69, in writing_flow\n    c.assertIn('원고',value['reply']);c.assertIn('조용한 공간',value['reply'])\n                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1192, in assertIn\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: '조용한 공간' not found in '질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\\n판단 근거를 확인하지 못해 이 제안은 보류했어요.'\n",
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+            "conversation_id": "71aef07c-54c3-433d-b857-bd0f500d14a4",
+            "request_id": "4dc8b1ed-be97-41a0-8041-54c2e52038fa"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "71aef07c-54c3-433d-b857-bd0f500d14a4",
+            "user_message_id": "a8cd9aff-8b3f-45a1-8b86-7fcf363d5b1c",
+            "request_id": "4dc8b1ed-be97-41a0-8041-54c2e52038fa",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "SQL": 222,
+          "DML": 6,
+          "elapsed_ms": 308.27
+        },
+        {
+          "joint_input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "model_input": [
+            {
+              "current_user_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "reference_time": "2026-12-02T04:47:26.954320+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                },
+                {
+                  "source_type": "memory",
+                  "summary": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                  "evidence_ref": "memory_0",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": 0.95
+                }
+              ],
+              "state_evidence_dependencies": [],
+              "review_facts": [
+                {
+                  "key": "memory_0.source_text",
+                  "source_ref": "memory_0",
+                  "subject_ref": "memory_0",
+                  "predicate": "source_text",
+                  "value": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                  "time_scope": "unknown",
+                  "basis": "unknown",
+                  "relation": "observation"
+                }
+              ]
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": [
+                {
+                  "domain": "memory",
+                  "ref": "memory_0",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "SUPPLIED_TO_ADAPTER"
+                }
+              ]
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            25591
+          ],
+          "schema_chars": [
+            4372
+          ],
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "71aef07c-54c3-433d-b857-bd0f500d14a4",
+            "user_message_id": "a8cd9aff-8b3f-45a1-8b86-7fcf363d5b1c",
+            "request_id": "4dc8b1ed-be97-41a0-8041-54c2e52038fa",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "place": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "current_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "graph": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "judge",
+                "kind": "judge",
+                "source": "current",
+                "start": 0,
+                "end": 52,
+                "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                "reference_time": "2026-12-02T04:47:26.954320+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  },
+                  {
+                    "source_type": "memory",
+                    "summary": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                    "evidence_ref": "memory_0",
+                    "observed_at": null,
+                    "interpretation": true,
+                    "relevance": 0.95
+                  }
+                ],
+                "state_evidence_dependencies": [],
+                "review_facts": [
+                  {
+                    "key": "memory_0.source_text",
+                    "source_ref": "memory_0",
+                    "subject_ref": "memory_0",
+                    "predicate": "source_text",
+                    "value": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                    "time_scope": "unknown",
+                    "basis": "unknown",
+                    "relation": "observation"
+                  }
+                ]
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current",
+                  "memory_0"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "writing",
+                        "minutes": 20
+                      },
+                      "context_refs": [
+                        "memory_0"
+                      ]
+                    },
+                    {
+                      "operation": "prepare_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "writing",
+                        "minutes": 20
+                      },
+                      "context_refs": [
+                        "memory_0"
+                      ]
+                    }
+                  ],
+                  "comparison": "alternatives"
+                }
+              }
+            }
+          ],
+          "roles": [],
+          "trace": {
+            "tasks": {
+              "judge": "held"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "014aa22de619ce3c28061b8912e3d40addb5cf12bc21ec1e5770dcf59bd3be4b",
+            "tool_calls": []
+          },
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "71aef07c-54c3-433d-b857-bd0f500d14a4",
+            "user_message_id": "a8cd9aff-8b3f-45a1-8b86-7fcf363d5b1c",
+            "request_id": "4dc8b1ed-be97-41a0-8041-54c2e52038fa",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "before": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 1,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "after": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 1,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "actual_model": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "SF06",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+            "conversation_id": "5e64371b-b848-415b-a441-f3211a5d4b72",
+            "request_id": "52e19f59-cbb0-4ac4-886b-39118e0ec0ad"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "5e64371b-b848-415b-a441-f3211a5d4b72",
+            "user_message_id": "9187b705-1345-4ccd-bdcb-d7c593aeba55",
+            "request_id": "52e19f59-cbb0-4ac4-886b-39118e0ec0ad",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "SQL": 222,
+          "DML": 6,
+          "elapsed_ms": 282.29
+        },
+        {
+          "joint_input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "model_input": [
+            {
+              "current_user_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "reference_time": "2026-12-02T04:47:27.339936+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                },
+                {
+                  "source_type": "memory",
+                  "summary": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                  "evidence_ref": "memory_0",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": 0.95
+                }
+              ],
+              "state_evidence_dependencies": [],
+              "review_facts": [
+                {
+                  "key": "memory_0.source_text",
+                  "source_ref": "memory_0",
+                  "subject_ref": "memory_0",
+                  "predicate": "source_text",
+                  "value": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                  "time_scope": "unknown",
+                  "basis": "unknown",
+                  "relation": "observation"
+                }
+              ]
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": [
+                {
+                  "domain": "memory",
+                  "ref": "memory_0",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "SUPPLIED_TO_ADAPTER"
+                }
+              ]
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            25591
+          ],
+          "schema_chars": [
+            4372
+          ],
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "5e64371b-b848-415b-a441-f3211a5d4b72",
+            "user_message_id": "9187b705-1345-4ccd-bdcb-d7c593aeba55",
+            "request_id": "52e19f59-cbb0-4ac4-886b-39118e0ec0ad",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "place": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "current_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "graph": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "judge",
+                "kind": "judge",
+                "source": "current",
+                "start": 0,
+                "end": 52,
+                "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                "reference_time": "2026-12-02T04:47:27.339936+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  },
+                  {
+                    "source_type": "memory",
+                    "summary": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                    "evidence_ref": "memory_0",
+                    "observed_at": null,
+                    "interpretation": true,
+                    "relevance": 0.95
+                  }
+                ],
+                "state_evidence_dependencies": [],
+                "review_facts": [
+                  {
+                    "key": "memory_0.source_text",
+                    "source_ref": "memory_0",
+                    "subject_ref": "memory_0",
+                    "predicate": "source_text",
+                    "value": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                    "time_scope": "unknown",
+                    "basis": "unknown",
+                    "relation": "observation"
+                  }
+                ]
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current",
+                  "memory_0"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "writing",
+                        "minutes": 20
+                      },
+                      "context_refs": []
+                    },
+                    {
+                      "operation": "prepare_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "writing",
+                        "minutes": 20
+                      },
+                      "context_refs": []
+                    }
+                  ],
+                  "comparison": "alternatives"
+                }
+              }
+            }
+          ],
+          "roles": [],
+          "trace": {
+            "tasks": {
+              "judge": "held"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "3dabb38cbda81867e8c12ace88f5f864d1ee8470b14ed59b78b4b79129898809",
+            "tool_calls": []
+          },
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "5e64371b-b848-415b-a441-f3211a5d4b72",
+            "user_message_id": "9187b705-1345-4ccd-bdcb-d7c593aeba55",
+            "request_id": "52e19f59-cbb0-4ac4-886b-39118e0ec0ad",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "before": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 1,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "after": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 1,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "actual_model": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "SF07",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+            "conversation_id": "193e498b-def0-43e2-a125-ebbe3d3f8a0f",
+            "request_id": "ec11965d-e1d1-4f1c-b8b4-0b9ecc8a6309"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "193e498b-def0-43e2-a125-ebbe3d3f8a0f",
+            "user_message_id": "1fe1e2fe-c036-4813-8a86-ce73e12ee867",
+            "request_id": "ec11965d-e1d1-4f1c-b8b4-0b9ecc8a6309",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "SQL": 151,
+          "DML": 6,
+          "elapsed_ms": 151.91
+        },
+        {
+          "joint_input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "model_input": [
+            {
+              "current_user_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "reference_time": "2026-12-02T04:47:27.610229+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            23650
+          ],
+          "schema_chars": [
+            2806
+          ],
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "193e498b-def0-43e2-a125-ebbe3d3f8a0f",
+            "user_message_id": "1fe1e2fe-c036-4813-8a86-ce73e12ee867",
+            "request_id": "ec11965d-e1d1-4f1c-b8b4-0b9ecc8a6309",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "place": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "current_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "graph": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "judge",
+                "kind": "judge",
+                "source": "current",
+                "start": 0,
+                "end": 52,
+                "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                "reference_time": "2026-12-02T04:47:27.610229+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "writing",
+                        "minutes": 5
+                      },
+                      "context_refs": [
+                        "memory_0"
+                      ]
+                    }
+                  ],
+                  "comparison": null
+                }
+              }
+            }
+          ],
+          "roles": [],
+          "trace": {
+            "tasks": {
+              "judge": "held"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "d9cd9e0fd2a7c4b4b22655160b5d3ab53ca3689c9c7b9f2255c5a2f2f2243b0d",
+            "tool_calls": []
+          },
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "193e498b-def0-43e2-a125-ebbe3d3f8a0f",
+            "user_message_id": "1fe1e2fe-c036-4813-8a86-ce73e12ee867",
+            "request_id": "ec11965d-e1d1-4f1c-b8b4-0b9ecc8a6309",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "before": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "after": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "actual_model": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "SF08",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+            "conversation_id": "216fe5f5-dcb9-4aee-8a5b-a511867f90f3",
+            "request_id": "89bfed21-c984-4a3a-8656-e1f88fb1bf58"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "216fe5f5-dcb9-4aee-8a5b-a511867f90f3",
+            "user_message_id": "36645734-e9db-4641-af2c-797f90881d3d",
+            "request_id": "89bfed21-c984-4a3a-8656-e1f88fb1bf58",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "SQL": 152,
+          "DML": 6,
+          "elapsed_ms": 232.86
+        },
+        {
+          "joint_input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+              "reference_time": "2026-12-02T04:47:27.814900+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            26580
+          ],
+          "schema_chars": [
+            5611
+          ],
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "216fe5f5-dcb9-4aee-8a5b-a511867f90f3",
+            "user_message_id": "36645734-e9db-4641-af2c-797f90881d3d",
+            "request_id": "89bfed21-c984-4a3a-8656-e1f88fb1bf58",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "relationship": 1,
+            "object": 1,
+            "goal": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "current_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "graph": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "judge",
+                "kind": "judge",
+                "source": "current",
+                "start": 0,
+                "end": 42,
+                "text": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                "reference_time": "2026-12-02T04:47:27.814900+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "writing",
+                        "minutes": 5
+                      },
+                      "context_refs": []
+                    }
+                  ],
+                  "comparison": null
+                }
+              }
+            }
+          ],
+          "roles": [],
+          "trace": {
+            "tasks": {
+              "judge": "held"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "61e8c0e37408f3954be3d6a5be923c272bdc809bf9b19cee1d00499f69516d99",
+            "tool_calls": []
+          },
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "216fe5f5-dcb9-4aee-8a5b-a511867f90f3",
+            "user_message_id": "36645734-e9db-4641-af2c-797f90881d3d",
+            "request_id": "89bfed21-c984-4a3a-8656-e1f88fb1bf58",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "before": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "after": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "actual_model": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "SF09",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+            "conversation_id": "22cc2746-4a63-42f4-beaf-221e5db0d76b",
+            "request_id": "5f57ae9d-c69f-4428-8d00-e60253955770"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "22cc2746-4a63-42f4-beaf-221e5db0d76b",
+            "user_message_id": "d08d0495-249c-4777-bba6-57ee5140d2e8",
+            "request_id": "5f57ae9d-c69f-4428-8d00-e60253955770",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "SQL": 188,
+          "DML": 6,
+          "elapsed_ms": 213.09
+        },
+        {
+          "joint_input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+              "reference_time": "2026-12-02T04:47:28.099537+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            },
+            {
+              "current_user_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+              "reference_time": "2026-12-02T04:47:28.099537+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "reconsideration": {
+                "attempt": 1,
+                "input_sha256": "2bdca5224428833d416610e34392ee81a4deefe7cc485e72d65639c931e544d4",
+                "source_snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "previous_candidates": [],
+                "repairs": [
+                  {
+                    "candidate_index": 0,
+                    "code": "activity_time_unproven",
+                    "direction": "Recheck the whole typed candidate against supplied source facts and current purpose only."
+                  }
+                ],
+                "execution_authority": "none",
+                "profile": "joint-judgment-v1",
+                "previous_profile_candidate": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "development",
+                        "minutes": 60
+                      },
+                      "context_refs": []
+                    }
+                  ],
+                  "comparison": null
+                },
+                "task_plan_sha256": "fa4dbd2460c95fc0d50e3c9fb24e68e6f3008924218e108eef485be17724d5a5"
+              },
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": {
+                  "agent_name": "recommendation",
+                  "conclusion": "기존 행동 후보를 지지할 근거를 확인해볼까요?",
+                  "confidence": null,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "insufficient_context",
+                      "summary": "선택 제안 전에 필수 정보가 필요합니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "critic_opinion": {
+                  "agent_name": "critic",
+                  "conclusion": "concerns: 전달된 의견의 근거/제약을 재검토할 항목이 있습니다. 최종 선택은 사용자에게 있습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "upstream_needs_input",
+                      "summary": "Recommendation이 필수 사용자 정보가 필요하다고 표시했습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "arbitrator_opinion": {
+                  "agent_name": "arbitrator",
+                  "conclusion": "기존 행동 후보를 지지할 근거를 확인해볼까요?",
+                  "confidence": null,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "required_input",
+                      "summary": "추천 의견이 선택에 꼭 필요한 추가 정보를 요청했습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "pipeline_status": "COMPLETED",
+                "failed_stage": null,
+                "failure_kind": null
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 2,
+          "input_chars": [
+            26580,
+            28086
+          ],
+          "schema_chars": [
+            5611,
+            5611
+          ],
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "22cc2746-4a63-42f4-beaf-221e5db0d76b",
+            "user_message_id": "d08d0495-249c-4777-bba6-57ee5140d2e8",
+            "request_id": "5f57ae9d-c69f-4428-8d00-e60253955770",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "relationship": 1,
+            "object": 1,
+            "goal": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "current_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "graph": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "judge",
+                "kind": "judge",
+                "source": "current",
+                "start": 0,
+                "end": 42,
+                "text": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                "reference_time": "2026-12-02T04:47:28.099537+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "development",
+                        "minutes": 60
+                      },
+                      "context_refs": []
+                    }
+                  ],
+                  "comparison": null
+                }
+              }
+            },
+            {
+              "input": {
+                "current_user_utterance": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                "reference_time": "2026-12-02T04:47:28.099537+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "reconsideration": {
+                  "attempt": 1,
+                  "input_sha256": "2bdca5224428833d416610e34392ee81a4deefe7cc485e72d65639c931e544d4",
+                  "source_snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "previous_candidates": [],
+                  "repairs": [
+                    {
+                      "candidate_index": 0,
+                      "code": "activity_time_unproven",
+                      "direction": "Recheck the whole typed candidate against supplied source facts and current purpose only."
+                    }
+                  ],
+                  "execution_authority": "none",
+                  "profile": "joint-judgment-v1",
+                  "previous_profile_candidate": {
+                    "version": "joint-judgment-v1",
+                    "choices": [
+                      {
+                        "operation": "start_activity",
+                        "place": null,
+                        "object_ref": null,
+                        "activity": {
+                          "category": "development",
+                          "minutes": 60
+                        },
+                        "context_refs": []
+                      }
+                    ],
+                    "comparison": null
+                  },
+                  "task_plan_sha256": "fa4dbd2460c95fc0d50e3c9fb24e68e6f3008924218e108eef485be17724d5a5"
+                },
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "development",
+                        "minutes": 60
+                      },
+                      "context_refs": []
+                    }
+                  ],
+                  "comparison": null
+                }
+              }
+            }
+          ],
+          "roles": [
+            "critic",
+            "arbitrator",
+            "critic",
+            "arbitrator"
+          ],
+          "trace": {
+            "tasks": {
+              "judge": "held"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "a342d39362afb9ca9907c3050d85aa5c97d2eeedaa08b7175fa557683ab66170",
+            "tool_calls": []
+          },
+          "response": {
+            "reply": "질문: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "22cc2746-4a63-42f4-beaf-221e5db0d76b",
+            "user_message_id": "d08d0495-249c-4777-bba6-57ee5140d2e8",
+            "request_id": "5f57ae9d-c69f-4428-8d00-e60253955770",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "before": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "after": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "actual_model": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "SF10",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "작업 순서를 추천해줘.",
+            "conversation_id": "faf2b6d0-086b-4abe-ba33-91b499958fe7",
+            "request_id": "914dddb9-af96-43e6-a795-68e49d6d0f9e"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 작업 순서를 추천해줘.\n시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 5분을 낼 수 있고 현재 상태에 무리가 없다면, 5분 동안 작업들을 작은 단계로 나누고, 먼저 필요한 단계부터 순서를 정하는 쪽을 제안해요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "faf2b6d0-086b-4abe-ba33-91b499958fe7",
+            "user_message_id": "8ba613d3-26b7-4b1a-ba0a-c98e3e3dae95",
+            "request_id": "914dddb9-af96-43e6-a795-68e49d6d0f9e",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "SQL": 356,
+          "DML": 14,
+          "elapsed_ms": 380.0
+        },
+        {
+          "joint_input": "작업 순서를 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "작업 순서를 추천해줘.",
+              "reference_time": "2026-12-02T04:47:28.376819+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "작업 순서를 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": {
+                  "agent_name": "recommendation",
+                  "conclusion": "5분을 낼 수 있고 현재 상태에 무리가 없다면, 5분 동안 작업들을 작은 단계로 나누고, 먼저 필요한 단계부터 순서를 정하는 쪽을 제안해요.",
+                  "confidence": 0.7,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "작업 순서를 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "opinion",
+                      "summary": "시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. ",
+                      "evidence_ref": "recommendation_rationale_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "[{\"candidate\":\"candidate_0\",\"operation\":\"prepare_activity\",\"target_ref\":\"current\",\"distinction\":\"prepare\",\"tradeoff\":\"전체 수행 대신 준비 범위로 나누는 대안\",\"evidence_refs\":[],\"hard_constraint_refs\":[],\"reported_context_refs\":[],\"horizon\":\"now_or_conditional\",\"benefit\":\"전체 수행 대신 준비 범위로 나누는 대안\",\"burden\":\"시간과 추가 확인이 필요\",\"change_conditions\":[\"현재 의사 변경\"],\"uncertainty\":\"실제 수행 결과·전체 소요 시간은 미확인\",\"ranking\":\"unranked\",\"preconditions\":[{\"kind\":\"current_request\",\"status\":\"reported\",\"refs\":[\"current\"]},{\"kind\":\"time_windo"
+                    },
+                    {
+                      "code": "candidate_comparison",
+                      "summary": "w\",\"status\":\"unknown\",\"refs\":[\"current\"],\"unit\":\"seconds\"},{\"kind\":\"capacity\",\"status\":\"unknown\",\"refs\":[]},{\"kind\":\"duration\",\"status\":\"proposed\",\"refs\":[],\"value\":300,\"unit\":\"seconds\"}],\"execution_authority\":\"none\",\"feasibility\":\"conditional\"}]"
+                    },
+                    {
+                      "code": "joint_source_contract",
+                      "summary": "e2d1098e86267a2e0ae26c4e093f6539297131d4d06ec26e0040117686aa28b1"
+                    }
+                  ],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "5분을 낼 수 있고 현재 상태에 무리가 없다면, 5분 동안 작업들을 작은 단계로 나누고, 먼저 필요한 단계부터 순서를 정하는 쪽을 제안해요."
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": "joint",
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "critic_opinion": {
+                  "agent_name": "critic",
+                  "conclusion": "PASS: 지원하는 검사 범위에서 추가 우려를 찾지 못했습니다. 의미 전체의 보증은 아닙니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [],
+                  "suggested_actions": [],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [
+                    {
+                      "input_sha256": "8c6e3f2be9c184829a7bb3dac1997fe980ba5180802a8c0d8e1759869ff5b84f",
+                      "location": "candidate",
+                      "candidate_index": 0,
+                      "reviewed_text": "5분을 낼 수 있고 현재 상태에 무리가 없다면, 5분 동안 작업들을 작은 단계로 나누고, 먼저 필요한 단계부터 순서를 정하는 쪽을 제안해요.",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    },
+                    {
+                      "input_sha256": "8c6e3f2be9c184829a7bb3dac1997fe980ba5180802a8c0d8e1759869ff5b84f",
+                      "location": "rationale",
+                      "candidate_index": null,
+                      "reviewed_text": "시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. ",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    }
+                  ],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "arbitrator_opinion": {
+                  "agent_name": "arbitrator",
+                  "conclusion": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                  "confidence": 0.7,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "작업 순서를 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 5분을 낼 수 있고 현재 상태에 무리가 없다면, 5분 동안 작업들을 작은 단계로 나누고, 먼저 필요한 단계부터 순서를 정하는 쪽을 제안해요."
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "pipeline_status": "COMPLETED",
+                "failed_stage": null,
+                "failure_kind": null
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            27001
+          ],
+          "schema_chars": [
+            5846
+          ],
+          "response": {
+            "reply": "질문: 작업 순서를 추천해줘.\n시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 5분을 낼 수 있고 현재 상태에 무리가 없다면, 5분 동안 작업들을 작은 단계로 나누고, 먼저 필요한 단계부터 순서를 정하는 쪽을 제안해요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "faf2b6d0-086b-4abe-ba33-91b499958fe7",
+            "user_message_id": "8ba613d3-26b7-4b1a-ba0a-c98e3e3dae95",
+            "request_id": "914dddb9-af96-43e6-a795-68e49d6d0f9e",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "object": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "current_utterance": "작업 순서를 추천해줘.",
+          "graph": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "judge",
+                "kind": "judge",
+                "source": "current",
+                "start": 0,
+                "end": 12,
+                "text": "작업 순서를 추천해줘.",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "작업 순서를 추천해줘.",
+                "reference_time": "2026-12-02T04:47:28.376819+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "작업 순서를 추천해줘.",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  }
+                ],
+                "state_evidence_dependencies": []
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "prepare_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "planning",
+                        "minutes": 5
+                      },
+                      "context_refs": []
+                    }
+                  ],
+                  "comparison": null
+                }
+              }
+            }
+          ],
+          "roles": [
+            "critic",
+            "arbitrator"
+          ],
+          "trace": {
+            "tasks": {
+              "judge": "completed"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "c03c1ace3f3d650955652692e4d36e0e587f6e22c0f71c01f48f369714266686",
+            "tool_calls": []
+          },
+          "response": {
+            "reply": "질문: 작업 순서를 추천해줘.\n시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 5분을 낼 수 있고 현재 상태에 무리가 없다면, 5분 동안 작업들을 작은 단계로 나누고, 먼저 필요한 단계부터 순서를 정하는 쪽을 제안해요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "faf2b6d0-086b-4abe-ba33-91b499958fe7",
+            "user_message_id": "8ba613d3-26b7-4b1a-ba0a-c98e3e3dae95",
+            "request_id": "914dddb9-af96-43e6-a795-68e49d6d0f9e",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "before": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "after": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 0,
+            "recommendations": 1,
+            "actions": 1,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "actual_model": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "SF11",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\core_semantic_tests.py\", line 98, in stale\n    value,mid=writing_flow(c)\n              ~~~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\core_semantic_tests.py\", line 69, in writing_flow\n    c.assertIn('원고',value['reply']);c.assertIn('조용한 공간',value['reply'])\n                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1192, in assertIn\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: '조용한 공간' not found in '질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\\n판단 근거를 확인하지 못해 이 제안은 보류했어요.'\n",
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+            "conversation_id": "6341b05f-4f45-4da9-8f75-eae23fcba904",
+            "request_id": "a0ff1d4f-3c75-47a6-ae4c-304e9446ade8"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "6341b05f-4f45-4da9-8f75-eae23fcba904",
+            "user_message_id": "28b28cdb-8d3c-4c2c-bb11-ca16e148b1f9",
+            "request_id": "a0ff1d4f-3c75-47a6-ae4c-304e9446ade8",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "SQL": 222,
+          "DML": 6,
+          "elapsed_ms": 262.82
+        },
+        {
+          "joint_input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "model_input": [
+            {
+              "current_user_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "reference_time": "2026-12-02T04:47:28.850892+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                },
+                {
+                  "source_type": "memory",
+                  "summary": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                  "evidence_ref": "memory_0",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": 0.95
+                }
+              ],
+              "state_evidence_dependencies": [],
+              "review_facts": [
+                {
+                  "key": "memory_0.source_text",
+                  "source_ref": "memory_0",
+                  "subject_ref": "memory_0",
+                  "predicate": "source_text",
+                  "value": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                  "time_scope": "unknown",
+                  "basis": "unknown",
+                  "relation": "observation"
+                }
+              ]
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": [
+                {
+                  "domain": "memory",
+                  "ref": "memory_0",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "SUPPLIED_TO_ADAPTER"
+                }
+              ]
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            25591
+          ],
+          "schema_chars": [
+            4372
+          ],
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "6341b05f-4f45-4da9-8f75-eae23fcba904",
+            "user_message_id": "28b28cdb-8d3c-4c2c-bb11-ca16e148b1f9",
+            "request_id": "a0ff1d4f-3c75-47a6-ae4c-304e9446ade8",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "place": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "current_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "graph": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "judge",
+                "kind": "judge",
+                "source": "current",
+                "start": 0,
+                "end": 52,
+                "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                "reference_time": "2026-12-02T04:47:28.850892+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  },
+                  {
+                    "source_type": "memory",
+                    "summary": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                    "evidence_ref": "memory_0",
+                    "observed_at": null,
+                    "interpretation": true,
+                    "relevance": 0.95
+                  }
+                ],
+                "state_evidence_dependencies": [],
+                "review_facts": [
+                  {
+                    "key": "memory_0.source_text",
+                    "source_ref": "memory_0",
+                    "subject_ref": "memory_0",
+                    "predicate": "source_text",
+                    "value": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                    "time_scope": "unknown",
+                    "basis": "unknown",
+                    "relation": "observation"
+                  }
+                ]
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current",
+                  "memory_0"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "writing",
+                        "minutes": 20
+                      },
+                      "context_refs": [
+                        "memory_0"
+                      ]
+                    },
+                    {
+                      "operation": "prepare_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "writing",
+                        "minutes": 20
+                      },
+                      "context_refs": [
+                        "memory_0"
+                      ]
+                    }
+                  ],
+                  "comparison": "alternatives"
+                }
+              }
+            }
+          ],
+          "roles": [],
+          "trace": {
+            "tasks": {
+              "judge": "held"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "f1846fbd1706c52a3a554a8eb08b8de311135689ea70b64c0e01dbf2b310953b",
+            "tool_calls": []
+          },
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "6341b05f-4f45-4da9-8f75-eae23fcba904",
+            "user_message_id": "28b28cdb-8d3c-4c2c-bb11-ca16e148b1f9",
+            "request_id": "a0ff1d4f-3c75-47a6-ae4c-304e9446ade8",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "before": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 1,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "after": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 1,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "actual_model": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "id": "SF12",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\core_semantic_tests.py\", line 110, in tamper\n    value,_,_=send(c,order,writer=question,expected=403)\n              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d3_current_utterance_tests.py\", line 56, in send\n    response=structured(c,text,generate,body=body,memories=list(memories),expected=expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d3_long_term_tests.py\", line 163, in structured\n    with patch.object(adapter,'budgeted_client',side_effect=client):return h['say'](c,text,**kwargs)\n                                                                           ~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d3_judgment_tests.py\", line 73, in say\n    response=c.request('/chat',body or dict(text=text,conversation_id=str(c.cid),request_id=str(uuid4())),expected)\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d2_object_acceptance_tests.py\", line 65, in request\n    self.assertEqual(response.status_code, expected, response.text)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 200 != 403 : {\"reply\":\"질문: 작업 순서를 추천해줘.\\n판단 근거를 확인하지 못해 이 제안은 보류했어요.\",\"state_summary\":\"작업별 근거와 처리 결과\",\"analysis\":null,\"source\":\"rule_based\",\"checkpoint_draft\":null,\"conversation_id\":\"4160e8f8-f355-460c-8b7f-697fed5efa0a\",\"user_message_id\":\"6f2653e3-3bd1-4e71-b6e3-34a875d3c1f8\",\"request_id\":\"7994f702-455c-4586-9b33-c63fe2cc971f\",\"analysis_status\":\"NOT_RUN\",\"task_response\":\"task-response-v1\"}\n",
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "작업 순서를 추천해줘.",
+            "conversation_id": "4160e8f8-f355-460c-8b7f-697fed5efa0a",
+            "request_id": "7994f702-455c-4586-9b33-c63fe2cc971f"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 작업 순서를 추천해줘.\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "4160e8f8-f355-460c-8b7f-697fed5efa0a",
+            "user_message_id": "6f2653e3-3bd1-4e71-b6e3-34a875d3c1f8",
+            "request_id": "7994f702-455c-4586-9b33-c63fe2cc971f",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "SQL": 116,
+          "DML": 6,
+          "elapsed_ms": 220.83
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "object": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        }
+      ]
+    },
+    {
+      "id": "SF13",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\core_semantic_tests.py\", line 115, in <lambda>\n    'SF13':lambda c:writing_flow(c,True)}\n                    ~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\core_semantic_tests.py\", line 69, in writing_flow\n    c.assertIn('원고',value['reply']);c.assertIn('조용한 공간',value['reply'])\n                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 1192, in assertIn\n    self.fail(self._formatMessage(msg, standardMsg))\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 750, in fail\n    raise self.failureException(msg)\nAssertionError: '조용한 공간' not found in '질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\\n판단 근거를 확인하지 못해 이 제안은 보류했어요.'\n",
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+            "conversation_id": "433481a7-2128-405c-88f6-372e907874ea",
+            "request_id": "b54a2a83-d67f-41da-95e4-e540d3c90d3a"
+          },
+          "http": 200,
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "433481a7-2128-405c-88f6-372e907874ea",
+            "user_message_id": "cb348c9a-2573-412a-8d9b-119fa33ad5ce",
+            "request_id": "b54a2a83-d67f-41da-95e4-e540d3c90d3a",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "SQL": 222,
+          "DML": 6,
+          "elapsed_ms": 322.17
+        },
+        {
+          "joint_input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "model_input": [
+            {
+              "current_user_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+              "reference_time": "2026-12-02T04:47:29.450137+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                },
+                {
+                  "source_type": "memory",
+                  "summary": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                  "evidence_ref": "memory_0",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": 0.95
+                }
+              ],
+              "state_evidence_dependencies": [],
+              "review_facts": [
+                {
+                  "key": "memory_0.source_text",
+                  "source_ref": "memory_0",
+                  "subject_ref": "memory_0",
+                  "predicate": "source_text",
+                  "value": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                  "time_scope": "unknown",
+                  "basis": "unknown",
+                  "relation": "observation"
+                }
+              ]
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": [
+                {
+                  "domain": "memory",
+                  "ref": "memory_0",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "SUPPLIED_TO_ADAPTER"
+                }
+              ]
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            25591
+          ],
+          "schema_chars": [
+            4372
+          ],
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "433481a7-2128-405c-88f6-372e907874ea",
+            "user_message_id": "cb348c9a-2573-412a-8d9b-119fa33ad5ce",
+            "request_id": "b54a2a83-d67f-41da-95e4-e540d3c90d3a",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "place": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "current_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "graph": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "judge",
+                "kind": "judge",
+                "source": "current",
+                "start": 0,
+                "end": 52,
+                "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "input": {
+                "current_user_utterance": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                "reference_time": "2026-12-02T04:47:29.450137+00:00",
+                "state_opinion": null,
+                "recommendation_evidence": [
+                  {
+                    "source_type": "utterance",
+                    "summary": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+                    "evidence_ref": "current",
+                    "observed_at": null,
+                    "interpretation": false,
+                    "relevance": null
+                  },
+                  {
+                    "source_type": "memory",
+                    "summary": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                    "evidence_ref": "memory_0",
+                    "observed_at": null,
+                    "interpretation": true,
+                    "relevance": 0.95
+                  }
+                ],
+                "state_evidence_dependencies": [],
+                "review_facts": [
+                  {
+                    "key": "memory_0.source_text",
+                    "source_ref": "memory_0",
+                    "subject_ref": "memory_0",
+                    "predicate": "source_text",
+                    "value": "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다.",
+                    "time_scope": "unknown",
+                    "basis": "unknown",
+                    "relation": "observation"
+                  }
+                ]
+              },
+              "output": {
+                "needs_action": true,
+                "actions": [],
+                "used_evidence_refs": [
+                  "current",
+                  "memory_0"
+                ],
+                "needs_user_input": false,
+                "input_question": null,
+                "future_work": null,
+                "joint": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "start_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "writing",
+                        "minutes": 20
+                      },
+                      "context_refs": [
+                        "memory_0"
+                      ]
+                    },
+                    {
+                      "operation": "prepare_activity",
+                      "place": null,
+                      "object_ref": null,
+                      "activity": {
+                        "category": "writing",
+                        "minutes": 20
+                      },
+                      "context_refs": [
+                        "memory_0"
+                      ]
+                    }
+                  ],
+                  "comparison": "alternatives"
+                }
+              }
+            }
+          ],
+          "roles": [],
+          "trace": {
+            "tasks": {
+              "judge": "held"
+            },
+            "order": [
+              "judge"
+            ],
+            "error": null,
+            "completed_action_orders": [],
+            "attempted_action_orders": [],
+            "fingerprint": "c5b857091d1e129d83e014c878afcc910725f50c026047abc721441cf0fb1906",
+            "tool_calls": []
+          },
+          "response": {
+            "reply": "질문: 새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n판단 근거를 확인하지 못해 이 제안은 보류했어요.",
+            "state_summary": "작업별 근거와 처리 결과",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "433481a7-2128-405c-88f6-372e907874ea",
+            "user_message_id": "cb348c9a-2573-412a-8d9b-119fa33ad5ce",
+            "request_id": "b54a2a83-d67f-41da-95e4-e540d3c90d3a",
+            "analysis_status": "NOT_RUN",
+            "task_response": "task-response-v1"
+          },
+          "before": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 1,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "after": {
+            "daily": 0,
+            "progress": 0,
+            "memory": 1,
+            "recommendations": 0,
+            "actions": 0,
+            "activity": 0,
+            "thing": 0,
+            "place": 0
+          },
+          "actual_model": "NOT_RUN"
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 13,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

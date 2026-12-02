@@ -1,0 +1,213 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "WEB",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?",
+            "messages": [],
+            "request_id": "43280a54-d1bb-433d-9ff3-e2116cab5f0d",
+            "conversation_id": "cc7337bd-ca7a-4e69-8d41-adf3a69e3033"
+          },
+          "http": 200,
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "cc7337bd-ca7a-4e69-8d41-adf3a69e3033",
+            "user_message_id": "b6092733-0d82-4022-80a5-9d6d1c52cbc9",
+            "request_id": "43280a54-d1bb-433d-9ff3-e2116cab5f0d"
+          },
+          "SQL": 134,
+          "DML": 6,
+          "elapsed_ms": 802.07
+        },
+        {
+          "joint_input": "오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?",
+          "model_input": [
+            {
+              "current_user_utterance": "오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?",
+              "reference_time": "2026-12-02T05:15:52.046286+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": []
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            23604
+          ],
+          "schema_chars": [
+            2806
+          ],
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "cc7337bd-ca7a-4e69-8d41-adf3a69e3033",
+            "user_message_id": "b6092733-0d82-4022-80a5-9d6d1c52cbc9",
+            "request_id": "43280a54-d1bb-433d-9ff3-e2116cab5f0d"
+          }
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 1,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

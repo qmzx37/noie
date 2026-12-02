@@ -1,0 +1,490 @@
+{
+  "scope": "actual model / actual current RAM-ASGI product; NOT PostgreSQL or native",
+  "model": "gpt-6-luna",
+  "cases": [
+    {
+      "id": "AD-STATE-TIME-RECOMMENDATION-OBSERVATION",
+      "status": "PASS",
+      "observed": {
+        "http": 200,
+        "response": {
+          "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+          "state_summary": "피곤한 상태에서 출발까지 시간이 얼마 남지 않아, 개발을 시작할지 잠깐 쉴지 고민하고 있습니다.",
+          "analysis": {
+            "input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+            "user_view": {
+              "primary_axis": {
+                "like": "Low",
+                "dislike": "Low"
+              },
+              "emotion_axis": {
+                "F": "Low",
+                "A": "Low",
+                "D": "Low",
+                "J": "Low",
+                "C": "Low",
+                "G": "Low",
+                "T": "Low",
+                "R": "Low"
+              },
+              "state_summary": "피곤한 상태에서 출발까지 시간이 얼마 남지 않아, 개발을 시작할지 잠깐 쉴지 고민하고 있습니다.",
+              "emotionOwner": "user",
+              "analysisPerspective": "self_emotion",
+              "subjectScope": "self",
+              "selfRelevance": "direct"
+            },
+            "admin_view": {
+              "primary_axis": {
+                "like": 0.05,
+                "dislike": 0.24
+              },
+              "emotion_axis": {
+                "F": 0.08,
+                "A": 0.03,
+                "D": 0.25,
+                "J": 0.02,
+                "C": 0.18,
+                "G": 0.08,
+                "T": 0.3,
+                "R": 0.06
+              }
+            },
+            "source": "openai",
+            "save_decision": {
+              "memoryType": "none",
+              "savePolicy": "none",
+              "saveTargets": [],
+              "importance": 0,
+              "displayCategory": "저장 안 함",
+              "reason": "출발 전의 일시적인 피로와 선택에 대한 조언 요청으로, 저장할 만한 지속적 정보가 아닙니다.",
+              "askText": null,
+              "confidence": 0.97,
+              "intentCategory": "daily_note",
+              "eventTense": "present",
+              "userActionRequired": false,
+              "uiType": "none",
+              "subjectScope": "self",
+              "selfRelevance": "direct",
+              "shouldStore": true
+            },
+            "emotionOwner": "user",
+            "analysisPerspective": "self_emotion",
+            "subjectScope": "self",
+            "selfRelevance": "direct"
+          },
+          "source": "openai",
+          "checkpoint_draft": null,
+          "conversation_id": "c02f970d-cdc8-4286-aec0-abdd64e95d49",
+          "user_message_id": "93bb81f2-74c4-4f68-bd89-399b3d0ab869",
+          "request_id": "26d8ac92-b616-4f4a-a520-9e8ea44c2d70"
+        },
+        "before": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 0,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0
+          },
+          "messages": [],
+          "actions": []
+        },
+        "after": {
+          "counts": {
+            "PlaceEvent": 0,
+            "Recommendation": 0,
+            "AgentAction": 1,
+            "DailyLifeEvent": 0,
+            "GoalProgressEvent": 0,
+            "Memory": 0
+          },
+          "messages": [
+            {
+              "id": "93bb81f2-74c4-4f68-bd89-399b3d0ab869",
+              "role": "user",
+              "content": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+              "metadata": {
+                "request_id": "26d8ac92-b616-4f4a-a520-9e8ea44c2d70",
+                "daily_provenance_schema": "daily-derived-v1"
+              }
+            },
+            {
+              "id": "075d8904-927d-445f-99e4-f9a525b23adf",
+              "role": "assistant",
+              "content": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+              "metadata": {
+                "source": "lv4",
+                "request_id": "26d8ac92-b616-4f4a-a520-9e8ea44c2d70",
+                "recommendation_decision": {
+                  "status": "VALIDATION_REJECTED",
+                  "source": "lv4",
+                  "confidence": null,
+                  "risk_codes": [],
+                  "confidence_basis": "arbitrator"
+                },
+                "memory_use_authority_v1": {
+                  "schema": "memory-use-binding-v1",
+                  "user_id": "14e81441-2252-4a07-a1a6-7c5607a2c58c",
+                  "request_id": "26d8ac92-b616-4f4a-a520-9e8ea44c2d70",
+                  "response_sha256": "6ebcff89839235099a28cbb3b06508b00c7bd4c73a05d2e41ea159e32ac2c66a",
+                  "grants": [],
+                  "sources": [
+                    {
+                      "message_id": "93bb81f2-74c4-4f68-bd89-399b3d0ab869",
+                      "content_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                      "view_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                      "purpose": 1,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    },
+                    {
+                      "message_id": "93bb81f2-74c4-4f68-bd89-399b3d0ab869",
+                      "content_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                      "view_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                      "purpose": 3,
+                      "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                    }
+                  ],
+                  "legacy_history_sha": null,
+                  "daily": {
+                    "schema": "daily-derived-v1",
+                    "user_id": "14e81441-2252-4a07-a1a6-7c5607a2c58c",
+                    "revision_count": 0,
+                    "records": []
+                  }
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "tool": "record_body_state",
+              "status": "completed",
+              "result": {
+                "outcome": "body_state_recorded",
+                "data": {
+                  "body_state_event_id": "4a32e114-e9a4-4ea4-8422-763527c5b773",
+                  "recorded": true
+                }
+              }
+            }
+          ]
+        },
+        "request_id": "26d8ac92-b616-4f4a-a520-9e8ea44c2d70",
+        "api_attempts": 12,
+        "sql": 303
+      },
+      "api_attempts": 12,
+      "sql": 313,
+      "seconds": 24.59701469999709
+    }
+  ],
+  "routing": [
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "body_state",
+            "intent": "record_body_state",
+            "mode": "record",
+            "reason": "현재 피곤하다고 직접 표현함.",
+            "confidence": 0.94,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "fatigue": 0.75,
+              "sleepiness": null,
+              "energy": null,
+              "hunger": null,
+              "physical_tension": null,
+              "discomfort": null,
+              "confidence": 0.94
+            }
+          },
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "reason": "출발까지 10분 남은 상황에서 개발 시작과 잠깐 쉬기 중 추천을 요청함.",
+            "confidence": 0.88,
+            "requires_confirmation": false,
+            "execution_order": 2,
+            "arguments": {
+              "primary_action": "출발 전까지 잠깐 쉬고, 지금은 개발을 시작하지 않는 편이 좋겠어.",
+              "alternative_action": null,
+              "rationale": "피곤한 상태이고 출발까지 시간이 짧아 개발을 시작하기보다 잠깐 쉬는 선택이 부담이 적어 보여.",
+              "confidence": 0.88,
+              "recommendation_kind": "direct",
+              "reassess_after_minutes": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    },
+    {
+      "result": {
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "reason": "피곤한 상태이고 출발까지 10분뿐이라, 짧게 개발을 시작하기보다 잠깐 쉬는 선택을 추천해요.",
+            "confidence": 0.82,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "arguments": {
+              "primary_action": "출발 준비에 지장이 없도록 잠깐 쉬었다가 나가자.",
+              "alternative_action": null,
+              "rationale": "피곤하다고 했고 출발까지 시간이 짧아, 새 작업을 시작하기보다 남은 시간을 휴식에 쓰는 편이 부담이 적을 수 있어요. 개인 패턴에 관한 정보는 없으므로 현재 상황만 근거로 한 제안이에요.",
+              "confidence": 0.82,
+              "recommendation_kind": "direct",
+              "reassess_after_minutes": null
+            }
+          }
+        ],
+        "object_candidate": null,
+        "task_plan": null
+      }
+    }
+  ],
+  "executors": [
+    {
+      "tool": "record_body_state",
+      "status": "completed",
+      "action_id": "1aedc0d2-fad6-5fe9-87aa-243255ba1be7",
+      "result": {
+        "outcome": "body_state_recorded",
+        "data": {
+          "body_state_event_id": "4a32e114-e9a4-4ea4-8422-763527c5b773",
+          "recorded": true
+        }
+      },
+      "called": true,
+      "fenced": false
+    }
+  ],
+  "pipeline": [
+    {
+      "result": {
+        "state_opinion": {
+          "agent_name": "state",
+          "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+          "confidence": null,
+          "evidence": [],
+          "risks": [
+            {
+              "code": "partial_context",
+              "summary": "관찰 정보 없음: emotion, body, cognitive"
+            },
+            {
+              "code": "insufficient_context",
+              "summary": "종합에 사용할 상태 관찰이 없습니다."
+            }
+          ],
+          "suggested_actions": [],
+          "needs_user_input": true,
+          "result_status": "NEEDS_INPUT",
+          "rationale_for_review": null,
+          "claim_reviews": [],
+          "candidate_contract": null,
+          "reasoning_checks": [],
+          "resolution": null
+        },
+        "recommendation_opinion": null,
+        "critic_opinion": null,
+        "arbitrator_opinion": null,
+        "pipeline_status": "FAILED",
+        "failed_stage": "recommendation",
+        "failure_kind": "exception"
+      },
+      "model_refs": [],
+      "evidence_complete": true,
+      "critic_execution": "existing product deterministic Specialist, NOT a separate model call",
+      "arbitrator_execution": "existing product deterministic Specialist, NOT a separate model call"
+    }
+  ],
+  "comparison": [],
+  "turns": [
+    {
+      "http": 200,
+      "response": {
+        "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+        "state_summary": "피곤한 상태에서 출발까지 시간이 얼마 남지 않아, 개발을 시작할지 잠깐 쉴지 고민하고 있습니다.",
+        "analysis": {
+          "input": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Low",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "피곤한 상태에서 출발까지 시간이 얼마 남지 않아, 개발을 시작할지 잠깐 쉴지 고민하고 있습니다.",
+            "emotionOwner": "user",
+            "analysisPerspective": "self_emotion",
+            "subjectScope": "self",
+            "selfRelevance": "direct"
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.05,
+              "dislike": 0.24
+            },
+            "emotion_axis": {
+              "F": 0.08,
+              "A": 0.03,
+              "D": 0.25,
+              "J": 0.02,
+              "C": 0.18,
+              "G": 0.08,
+              "T": 0.3,
+              "R": 0.06
+            }
+          },
+          "source": "openai",
+          "save_decision": {
+            "memoryType": "none",
+            "savePolicy": "none",
+            "saveTargets": [],
+            "importance": 0,
+            "displayCategory": "저장 안 함",
+            "reason": "출발 전의 일시적인 피로와 선택에 대한 조언 요청으로, 저장할 만한 지속적 정보가 아닙니다.",
+            "askText": null,
+            "confidence": 0.97,
+            "intentCategory": "daily_note",
+            "eventTense": "present",
+            "userActionRequired": false,
+            "uiType": "none",
+            "subjectScope": "self",
+            "selfRelevance": "direct",
+            "shouldStore": true
+          },
+          "emotionOwner": "user",
+          "analysisPerspective": "self_emotion",
+          "subjectScope": "self",
+          "selfRelevance": "direct"
+        },
+        "source": "openai",
+        "checkpoint_draft": null,
+        "conversation_id": "c02f970d-cdc8-4286-aec0-abdd64e95d49",
+        "user_message_id": "93bb81f2-74c4-4f68-bd89-399b3d0ab869",
+        "request_id": "26d8ac92-b616-4f4a-a520-9e8ea44c2d70"
+      },
+      "before": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [],
+        "actions": []
+      },
+      "after": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 1,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0
+        },
+        "messages": [
+          {
+            "id": "93bb81f2-74c4-4f68-bd89-399b3d0ab869",
+            "role": "user",
+            "content": "지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.",
+            "metadata": {
+              "request_id": "26d8ac92-b616-4f4a-a520-9e8ea44c2d70",
+              "daily_provenance_schema": "daily-derived-v1"
+            }
+          },
+          {
+            "id": "075d8904-927d-445f-99e4-f9a525b23adf",
+            "role": "assistant",
+            "content": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "metadata": {
+              "source": "lv4",
+              "request_id": "26d8ac92-b616-4f4a-a520-9e8ea44c2d70",
+              "recommendation_decision": {
+                "status": "VALIDATION_REJECTED",
+                "source": "lv4",
+                "confidence": null,
+                "risk_codes": [],
+                "confidence_basis": "arbitrator"
+              },
+              "memory_use_authority_v1": {
+                "schema": "memory-use-binding-v1",
+                "user_id": "14e81441-2252-4a07-a1a6-7c5607a2c58c",
+                "request_id": "26d8ac92-b616-4f4a-a520-9e8ea44c2d70",
+                "response_sha256": "6ebcff89839235099a28cbb3b06508b00c7bd4c73a05d2e41ea159e32ac2c66a",
+                "grants": [],
+                "sources": [
+                  {
+                    "message_id": "93bb81f2-74c4-4f68-bd89-399b3d0ab869",
+                    "content_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                    "view_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                    "purpose": 1,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  },
+                  {
+                    "message_id": "93bb81f2-74c4-4f68-bd89-399b3d0ab869",
+                    "content_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                    "view_sha256": "6a889d27d9e2de3c284c4308c5574a3d88f6cb5c1ed6e3ef1fc10cb519b0a1e0",
+                    "purpose": 3,
+                    "policy_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                  }
+                ],
+                "legacy_history_sha": null,
+                "daily": {
+                  "schema": "daily-derived-v1",
+                  "user_id": "14e81441-2252-4a07-a1a6-7c5607a2c58c",
+                  "revision_count": 0,
+                  "records": []
+                }
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_body_state",
+            "status": "completed",
+            "result": {
+              "outcome": "body_state_recorded",
+              "data": {
+                "body_state_event_id": "4a32e114-e9a4-4ea4-8422-763527c5b773",
+                "recorded": true
+              }
+            }
+          }
+        ]
+      },
+      "request_id": "26d8ac92-b616-4f4a-a520-9e8ea44c2d70",
+      "api_attempts": 12,
+      "sql": 303
+    }
+  ],
+  "budget": {
+    "requests": 153,
+    "generations": 74,
+    "input_tokens_counted_or_reserved": 1837727,
+    "cost_upper_usd": 1.8503664300000002,
+    "halt": null
+  },
+  "comparison_freeze_sha256": "6cdea56917488c5582147065b52c12dfffbb9a2c33c36eb3ada8dcc672859351"
+}

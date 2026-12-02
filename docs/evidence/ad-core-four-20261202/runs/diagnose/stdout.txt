@@ -1,0 +1,8 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "access_denied"}
+SF03 FAIL
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "unavailable_result"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "4574e394f1ceb7a119e6bfc9"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "4574e394f1ceb7a119e6bfc9", "elapsed_ms": 16.71}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "4574e394f1ceb7a119e6bfc9"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "4574e394f1ceb7a119e6bfc9", "elapsed_ms": 0.04}
+SF05 FAIL

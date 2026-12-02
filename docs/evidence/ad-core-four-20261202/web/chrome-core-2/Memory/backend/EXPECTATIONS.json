@@ -1,0 +1,32 @@
+{
+  "scope": "Controlled routing/model, actual product API except reused explicit boundary checks",
+  "assertions": "Original test code in d3_adaptive_tests.py; freeze before execution",
+  "cases": {
+    "AD01": "simple",
+    "AD02": "depth",
+    "AD03": "integrated",
+    "AD04": "same_length",
+    "AD05": "condition",
+    "AD06": "unrelated",
+    "AD07": "<lambda>",
+    "AD08": "dual",
+    "AD09": "follow",
+    "AD10": "missing",
+    "AD11": "<lambda>",
+    "AD12": "budget",
+    "AD13": "snapshot",
+    "AD14": "approval",
+    "AD15": "recovery",
+    "AD16": "stale",
+    "ADEX": "<lambda>",
+    "AD12B": "<lambda>",
+    "AD12C": "<lambda>",
+    "ADR2": "recover_multi",
+    "ADLOSS": "<lambda>",
+    "ADREQ": "required_failure",
+    "ADCUR": "current",
+    "ADOLD": "legacy_snapshot",
+    "ADCOMPAT": "legacy"
+  },
+  "multi_receipt": "NOT_IMPLEMENTED; one completed Recommendation plus explicit incomplete purposes"
+}

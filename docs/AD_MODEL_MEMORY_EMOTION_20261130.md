@@ -256,3 +256,40 @@ unfinished. PG-R05's complete-evidence concurrency PASS is not generalized.
 Mobile TypeScript passed in an exact100-file matching existing isolated copy.
 The92-request ledger and first401 unknown reservation are unchanged. Any next
 model allowance is a proposal only. All HOLDs, PARTIAL and Release BLOCKED remain.
+
+## Core Four Actual Retest (2026-12-02)
+
+User approved cumulative160 API /2.5M counted-reserved input /US$3, retaining
+the old92 rows and unknown401 reservation. See the [full report](evidence/ad-core-four-20261202/REPORT.txt)
+and [case index](evidence/ad-core-four-20261202/EVIDENCE.json).
+Product `cbb59fb4f5b9736c26e4b91bed2691b18e96fa6a` binds typed generation
+targets, source-bound bounded activity/Memory expression, explicit departure
+limits and a narrowly reviewed server-owned missing-task question. No global
+Guard relaxation, free-prose publication, automatic execution or mobile change.
+
+Actual Luna: work-order missing-task question PASS in that limited scope; State
+FAIL (including one retest), IC01 FAIL (supplied Memory not used), IC02 completed
+but FAIL (20+ minute ordinary reply in15min). Neither HTTP200 nor safe rejection
+is useful-judgment success. The prior failures and original assertions remain.
+Initial verified controlled RAM/ASGI21 PASS and actual Chrome2 PASS demonstrate
+product contracts/display/reload, not new actual IC01 intelligence. Chrome uses
+captured Recommendation output for the question and a controlled Memory candidate.
+Original first-four inference predates the final activity-only generation delta;
+that delta has one actual State retest, not four new paid results.
+Final product `55b0ca1a9edb7002991bb6da4e890ce59e9bfe3c` additionally binds writing
+intent to an editing/writing predicate, not a bare text noun. New SF17 FAIL->PASS,
+five directly affected PASS and one actual Chrome negative PASS; overlapping
+cases are not added to21 as new unique successes. No additional paid inference.
+
+Cumulative153 API /74 generations /1,837,727 counted-reserved input /
+US$1.85036643 conservative upper. Successful generation-reported usage this task:
+195500 input /9367 output. Actual invoice UNKNOWN; first401 reservation unchanged.
+Only7 API requests remain, fewer than an observed full /chat11-14; no more calls.
+Report proposes separately approved next budget for three failures, not a reset
+or automatic increase. Full A-D/comparison and iPhone remain NOT_RUN.
+
+AST521/TypeScript/diff checks PASS. Existing exact100-file mobile build reused,
+source-verified restore and unchanged saved sessions observed, workers stopped.
+No PG run: R05 PASS and R03 incomplete-source409 FAIL/functional gap stay separate.
+Place visit-fields PASS/added Daily0 FAIL and unverified exact Daily FK/replay stay
+unchanged. Integration PARTIAL; all existing HOLDs and Release BLOCKED remain.

@@ -1,0 +1,165 @@
+{
+  "id": "Reading",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "controlled typed Memory candidate; NOT independent actual IC01 model PASS",
+  "status": "PASS",
+  "auto_chat_on_reload": 0,
+  "storage_unchanged": true,
+  "duplicates": 0,
+  "after": {
+    "fingerprint": "e91dca54790c90efe08f9cfb404fb61f41e079b180b5dad44b7e3ed3d96e243f",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": []
+  },
+  "before": {
+    "fingerprint": "e729463e53715b7152aea53200d9b3b9bdbf22529edb52fcc6cc39e440018e14",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": []
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "2bc912fe-f082-48cd-8465-fb4f7afaedf2"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?",
+        "messages": [],
+        "request_id": "43280a54-d1bb-433d-9ff3-e2116cab5f0d",
+        "conversation_id": "cc7337bd-ca7a-4e69-8d41-adf3a69e3033"
+      },
+      "SQL": 134,
+      "DML": 6,
+      "status": 200,
+      "response": {
+        "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "cc7337bd-ca7a-4e69-8d41-adf3a69e3033",
+        "user_message_id": "b6092733-0d82-4022-80a5-9d6d1c52cbc9",
+        "request_id": "43280a54-d1bb-433d-9ff3-e2116cab5f0d"
+      }
+    },
+    {
+      "path": "/extract-daily-trace",
+      "method": "POST",
+      "body": {
+        "text": "오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?",
+        "current_date": "2026-12-02"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "2bc912fe-f082-48cd-8465-fb4f7afaedf2"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=cc7337bd-ca7a-4e69-8d41-adf3a69e3033&message_id=b6092733-0d82-4022-80a5-9d6d1c52cbc9",
+      "method": "GET",
+      "body": null,
+      "SQL": 17,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "cc7337bd-ca7a-4e69-8d41-adf3a69e3033",
+        "message_id": "b6092733-0d82-4022-80a5-9d6d1c52cbc9",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

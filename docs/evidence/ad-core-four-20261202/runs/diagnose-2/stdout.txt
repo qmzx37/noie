@@ -1,0 +1,18 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "needs_input"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "51b9e3f8fa0171da354096a8"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "51b9e3f8fa0171da354096a8", "elapsed_ms": 11.03}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "51b9e3f8fa0171da354096a8"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "51b9e3f8fa0171da354096a8", "elapsed_ms": 0.07}
+SF03 FAIL
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "f20de53cb5a40b3aaf50f78f"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "f20de53cb5a40b3aaf50f78f", "elapsed_ms": 17.01}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "f20de53cb5a40b3aaf50f78f"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "f20de53cb5a40b3aaf50f78f", "elapsed_ms": 0.06}
+SF05 FAIL
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "unavailable_result"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "c9e5d32f46b713f48cfef7a0"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "c9e5d32f46b713f48cfef7a0", "elapsed_ms": 11.51}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "c9e5d32f46b713f48cfef7a0"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "c9e5d32f46b713f48cfef7a0", "elapsed_ms": 0.06}
+SF12 FAIL

@@ -1,0 +1,110 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n14:07\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 연결 전환 검증\n+\n작업 순서를 추천해줘.\nnoie 답변\n일반 답변\n순서를 정할 작업과 마감·선행 조건을 알려주실래요?\n상태 요약\nSynthetic state\n감정 분석\n작업 순서를 추천해줘.\n1차 반응\n호감 like\nMid\n불호 dislike\nLow\n2차 감정 8축\nF 공포\nLow\nA 분노\nLow\nD 우울\nLow\nJ 기쁨\nLow\nC 호기심\nLow\nG 욕구\nLow\nT 긴장\nLow\nR 안정\nLow\nsource\nrule_based\n저장 판단 보기\n개발자 정보 보기\n전송",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"267b03f7-7408-4f12-8071-bb7a626a27b0\",\"messages\":[{\"id\":\"user-1796188078453-ngojie1rsv9\",\"role\":\"user\",\"text\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T05:07:58.453Z\"},{\"id\":\"assistant-1796188078453-gk8uke3rlgk\",\"role\":\"assistant\",\"text\":\"순서를 정할 작업과 마감·선행 조건을 알려주실래요?\",\"reply\":\"순서를 정할 작업과 마감·선행 조건을 알려주실래요?\",\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"작업 순서를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"267b03f7-7408-4f12-8071-bb7a626a27b0\",\"messageId\":\"82206947-a77c-423f-8285-bc6ae59d64ea\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"작업 순서를 추천해줘.\",\"normalizedText\":\"작업 순서를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T05:07:58.453Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:07:58.845Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "1654c7c31c1b080a6aa819fe3699b3c1f65fc75073550a1537dd82403f3b0e01",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": []
+  },
+  "observer": {
+    "installedAt": 113.10000000149012,
+    "readyState": "loading",
+    "mutationCount": 31,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 441.40000000596046,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 441.6000000014901,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 441.70000000298023,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 441.70000000298023,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 441.70000000298023,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 441.70000000298023,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 441.70000000298023,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 441.70000000298023,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 441.70000000298023,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 441.70000000298023,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 441.70000000298023,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 441.70000000298023,
+        "kind": "added",
+        "text": "14:07"
+      }
+    ],
+    "responses": [],
+    "storage": [
+      {
+        "at": 480.30000000447035,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"267b03f7-7408-4f12-8071-bb7a626a27b0\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1094.6000000014901,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"267b03f7-7408-4f12-8071-bb7a626a27b0\",\"messages\":[{\"id\":\"user-1796188078453-ngojie1rsv9\",\"role\":\"user\",\"text\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T05:07:58.453Z\"},{\"id\":\"assistant-1796188078453-gk8uke3rlgk\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-12-02T05:07:58.453Z\",\"pendingChat\":{\"requestId\":\"249690cb-232a-428d-bfa0-1823ab57faf2\",\"accountNamespace\":\"noie_u_b0aeafb27037d8ee1b43c83238cea274cdb0ecd8cf1b656e1a0356cc0acc8a7a\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796188078453-ngojie1rsv9\",\"originalText\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T05:07:58.453Z\",\"conversationId\":\"267b03f7-7408-4f12-8071-bb7a626a27b0\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:07:58.453Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1094.9000000059605,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"267b03f7-7408-4f12-8071-bb7a626a27b0\",\"messages\":[{\"id\":\"user-1796188078453-ngojie1rsv9\",\"role\":\"user\",\"text\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T05:07:58.453Z\"},{\"id\":\"assistant-1796188078453-gk8uke3rlgk\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-12-02T05:07:58.453Z\",\"pendingChat\":{\"requestId\":\"249690cb-232a-428d-bfa0-1823ab57faf2\",\"accountNamespace\":\"noie_u_b0aeafb27037d8ee1b43c83238cea274cdb0ecd8cf1b656e1a0356cc0acc8a7a\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796188078453-ngojie1rsv9\",\"originalText\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T05:07:58.453Z\",\"conversationId\":\"267b03f7-7408-4f12-8071-bb7a626a27b0\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:07:58.453Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1486.5,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"267b03f7-7408-4f12-8071-bb7a626a27b0\",\"messages\":[{\"id\":\"user-1796188078453-ngojie1rsv9\",\"role\":\"user\",\"text\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T05:07:58.453Z\"},{\"id\":\"assistant-1796188078453-gk8uke3rlgk\",\"role\":\"assistant\",\"text\":\"순서를 정할 작업과 마감·선행 조건을 알려주실래요?\",\"reply\":\"순서를 정할 작업과 마감·선행 조건을 알려주실래요?\",\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"작업 순서를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"267b03f7-7408-4f12-8071-bb7a626a27b0\",\"messageId\":\"82206947-a77c-423f-8285-bc6ae59d64ea\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"작업 순서를 추천해줘.\",\"normalizedText\":\"작업 순서를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T05:07:58.453Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T05:07:58.845Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"267b03f7-7408-4f12-8071-bb7a626a27b0\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}

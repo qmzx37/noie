@@ -1,0 +1,28 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "c05a2f33dc91d6785eee5313"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "c05a2f33dc91d6785eee5313", "elapsed_ms": 0.07}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "c05a2f33dc91d6785eee5313"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "c05a2f33dc91d6785eee5313", "elapsed_ms": 11.93}
+SF17 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "77447cc2706dab3877195bcd"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "77447cc2706dab3877195bcd", "elapsed_ms": 1.19}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "77447cc2706dab3877195bcd"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "77447cc2706dab3877195bcd", "elapsed_ms": 57.33}
+SF05 PASS
+SF14 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "622f498dadd9f49169a07277"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "622f498dadd9f49169a07277", "elapsed_ms": 0.14}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "622f498dadd9f49169a07277"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "622f498dadd9f49169a07277", "elapsed_ms": 54.14}
+SF15 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "05c827f8e8834fcfdbbd5428"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "05c827f8e8834fcfdbbd5428", "elapsed_ms": 76.14}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "05c827f8e8834fcfdbbd5428"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "05c827f8e8834fcfdbbd5428", "elapsed_ms": 0.19}
+CU03 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] assistant message persistence failed: SQLAlchemyError
+CU12 PASS

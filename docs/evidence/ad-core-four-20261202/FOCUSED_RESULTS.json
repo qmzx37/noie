@@ -1,0 +1,150 @@
+{
+  "final-before": [
+    {
+      "id": "SF01",
+      "status": "FAIL"
+    },
+    {
+      "id": "SF02",
+      "status": "PASS"
+    },
+    {
+      "id": "SF03",
+      "status": "FAIL"
+    },
+    {
+      "id": "SF04",
+      "status": "PASS"
+    },
+    {
+      "id": "SF05",
+      "status": "FAIL"
+    },
+    {
+      "id": "SF06",
+      "status": "PASS"
+    },
+    {
+      "id": "SF07",
+      "status": "PASS"
+    },
+    {
+      "id": "SF08",
+      "status": "PASS"
+    },
+    {
+      "id": "SF09",
+      "status": "FAIL"
+    },
+    {
+      "id": "SF10",
+      "status": "FAIL"
+    },
+    {
+      "id": "SF11",
+      "status": "FAIL"
+    },
+    {
+      "id": "SF12",
+      "status": "FAIL"
+    },
+    {
+      "id": "SF13",
+      "status": "FAIL"
+    },
+    {
+      "id": "SF14",
+      "status": "FAIL"
+    },
+    {
+      "id": "SF15",
+      "status": "PASS"
+    }
+  ],
+  "final-verified": [
+    {
+      "id": "SF01",
+      "status": "PASS"
+    },
+    {
+      "id": "SF02",
+      "status": "PASS"
+    },
+    {
+      "id": "SF03",
+      "status": "PASS"
+    },
+    {
+      "id": "SF04",
+      "status": "PASS"
+    },
+    {
+      "id": "SF05",
+      "status": "PASS"
+    },
+    {
+      "id": "SF06",
+      "status": "PASS"
+    },
+    {
+      "id": "SF07",
+      "status": "PASS"
+    },
+    {
+      "id": "SF08",
+      "status": "PASS"
+    },
+    {
+      "id": "SF09",
+      "status": "PASS"
+    },
+    {
+      "id": "SF10",
+      "status": "PASS"
+    },
+    {
+      "id": "SF11",
+      "status": "PASS"
+    },
+    {
+      "id": "SF12",
+      "status": "PASS"
+    },
+    {
+      "id": "SF13",
+      "status": "PASS"
+    },
+    {
+      "id": "SF14",
+      "status": "PASS"
+    },
+    {
+      "id": "SF15",
+      "status": "PASS"
+    },
+    {
+      "id": "SF16",
+      "status": "PASS"
+    },
+    {
+      "id": "CU02",
+      "status": "PASS"
+    },
+    {
+      "id": "CU03",
+      "status": "PASS"
+    },
+    {
+      "id": "CU04",
+      "status": "PASS"
+    },
+    {
+      "id": "CU11",
+      "status": "PASS"
+    },
+    {
+      "id": "CU12",
+      "status": "PASS"
+    }
+  ]
+}

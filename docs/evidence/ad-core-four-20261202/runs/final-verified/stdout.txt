@@ -1,0 +1,109 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "a9788ef6e8c412dc56bae80a"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "a9788ef6e8c412dc56bae80a", "elapsed_ms": 0.07}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "a9788ef6e8c412dc56bae80a"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "a9788ef6e8c412dc56bae80a", "elapsed_ms": 11.53}
+SF01 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "8556d38cf70baffc30cc9236"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "8556d38cf70baffc30cc9236", "elapsed_ms": 0.21}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "8556d38cf70baffc30cc9236"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "8556d38cf70baffc30cc9236", "elapsed_ms": 11.73}
+SF02 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "needs_input"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "cc81b53289169cbbc9b704e0"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "cc81b53289169cbbc9b704e0", "elapsed_ms": 0.18}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "cc81b53289169cbbc9b704e0"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "cc81b53289169cbbc9b704e0", "elapsed_ms": 58.82}
+SF03 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "ff9e4c3e34d78a265c3b90eb"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "ff9e4c3e34d78a265c3b90eb", "elapsed_ms": 0.18}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "ff9e4c3e34d78a265c3b90eb"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "ff9e4c3e34d78a265c3b90eb", "elapsed_ms": 53.07}
+SF04 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "d083614fc19cb6ad9f671d3e"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "d083614fc19cb6ad9f671d3e", "elapsed_ms": 0.16}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "d083614fc19cb6ad9f671d3e"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "d083614fc19cb6ad9f671d3e", "elapsed_ms": 69.76}
+SF05 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "needs_input"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "110c5132bb3e0baa1a01332a"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "110c5132bb3e0baa1a01332a", "elapsed_ms": 0.16}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "110c5132bb3e0baa1a01332a"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "110c5132bb3e0baa1a01332a", "elapsed_ms": 162.29}
+SF06 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "5e32dec4ecca5b23f3fcf059"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "5e32dec4ecca5b23f3fcf059", "elapsed_ms": 0.17}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "5e32dec4ecca5b23f3fcf059"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "5e32dec4ecca5b23f3fcf059", "elapsed_ms": 146.42}
+SF07 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "35e36482d4b52641d9365027"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "35e36482d4b52641d9365027", "elapsed_ms": 0.15}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "35e36482d4b52641d9365027"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "35e36482d4b52641d9365027", "elapsed_ms": 49.56}
+SF08 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "needs_input"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "8db9802beeaaa888446c8c20"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "8db9802beeaaa888446c8c20", "elapsed_ms": 0.16}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "8db9802beeaaa888446c8c20"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "8db9802beeaaa888446c8c20", "elapsed_ms": 54.99}
+SF09 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "f67e4ed3837731fd517039c5"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "f67e4ed3837731fd517039c5", "elapsed_ms": 0.19}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "f67e4ed3837731fd517039c5"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "f67e4ed3837731fd517039c5", "elapsed_ms": 53.06}
+SF10 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "d104398cd7f8d95f49b0f70f"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "d104398cd7f8d95f49b0f70f", "elapsed_ms": 0.3}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "d104398cd7f8d95f49b0f70f"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "d104398cd7f8d95f49b0f70f", "elapsed_ms": 74.94}
+SF11 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "access_denied"}
+SF12 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "6e018ebb78540985cd08bcb6"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "6e018ebb78540985cd08bcb6", "elapsed_ms": 0.17}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "6e018ebb78540985cd08bcb6"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "6e018ebb78540985cd08bcb6", "elapsed_ms": 75.6}
+SF13 PASS
+SF14 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "19b7cc4958fe49e3c230f2eb"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "19b7cc4958fe49e3c230f2eb", "elapsed_ms": 0.16}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "19b7cc4958fe49e3c230f2eb"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "19b7cc4958fe49e3c230f2eb", "elapsed_ms": 51.12}
+SF15 PASS
+SF16 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "5934037e4a59390b7d2909c7"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "5934037e4a59390b7d2909c7", "elapsed_ms": 428.24}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "5934037e4a59390b7d2909c7"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "5934037e4a59390b7d2909c7", "elapsed_ms": 0.14}
+CU02 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "d0f508d91b295a16ff4ad14a"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "d0f508d91b295a16ff4ad14a", "elapsed_ms": 70.85}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "d0f508d91b295a16ff4ad14a"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "d0f508d91b295a16ff4ad14a", "elapsed_ms": 0.16}
+CU03 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "needs_input"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "df4416d0c723fb4ed631868f"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "df4416d0c723fb4ed631868f", "elapsed_ms": 49.87}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "df4416d0c723fb4ed631868f"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "df4416d0c723fb4ed631868f", "elapsed_ms": 0.17}
+CU04 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "213299f44eba42cbf4d1e101"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "213299f44eba42cbf4d1e101", "elapsed_ms": 51.46}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "213299f44eba42cbf4d1e101"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "213299f44eba42cbf4d1e101", "elapsed_ms": 0.14}
+CU11 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] assistant message persistence failed: SQLAlchemyError
+CU12 PASS

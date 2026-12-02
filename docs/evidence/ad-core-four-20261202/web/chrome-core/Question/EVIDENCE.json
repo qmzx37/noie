@@ -1,0 +1,10 @@
+{
+  "id": "Question",
+  "mode": "current",
+  "status": "FAIL",
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-h12-transition-20261130-1\\web_check.py\", line 29, in case\n    setup=receive();assert setup['ready'];save(out/'SETUP.json',setup)\n  File \"C:\\Users\\qmzx3\\AppData\\Local\\Temp\\noie-h12-transition-20261130-1\\web_check.py\", line 24, in receive\n    value=json.loads(replies.get(timeout=90))\n                     ~~~~~~~~~~~^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\queue.py\", line 209, in get\n    raise Empty\n_queue.Empty\n",
+  "requests": [],
+  "page_errors": [],
+  "worker_stopped": true
+}
