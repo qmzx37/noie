@@ -154,10 +154,16 @@ def cases(previous,env):
                 OpinionEvidence(source_type='object',evidence_ref='object_7',summary='unsupported runtime target')],set())
             branch=s['$defs']['JointOption']['anyOf'][0]
             c.assertEqual(branch['properties']['object_ref']['enum'],['object_0'])
+        def reading_not_editing(c):
+            from agent.activity_comparison import categories
+            text='오늘은 글을 읽기만 하고 싶어. 어떤 방법이 좋을까?'
+            c.assertNotIn('writing',categories(text))
+            value,_,_=send(c,text,writer=lambda data:candidate(data,'writing',('start_activity',),5))
+            c.assertNotIn('선택 후보:',value['reply']);c.assertEqual(c.rows(Recommendation),[])
 
         return {**h['tests'],'SF01':schema,'SF02':malformed,'SF03':clarify,'SF04':forged,'SF05':writing_flow,
             'SF06':omitted,'SF07':unknown,'SF08':wrong,'SF09':time,'SF10':scope,'SF11':stale,'SF12':tamper,
-            'SF13':lambda c:writing_flow(c,True),'SF14':clauses,'SF15':declined,'SF16':target_refs}
+            'SF13':lambda c:writing_flow(c,True),'SF14':clauses,'SF15':declined,'SF16':target_refs,'SF17':reading_not_editing}
     return current(previous,{**env,'current_extension':extend})
 
 

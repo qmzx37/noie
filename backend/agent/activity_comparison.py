@@ -10,6 +10,7 @@ LABELS={'study':'공부','development':'개발','assignment':'과제','writing':
 EXTENDED_WORDS={'writing':('원고','글쓰기','글을','문장','퇴고','편집'),
     'planning':('작업순서','우선순위','일의순서','할일순서','뭐부터'),
     'departure':('출발','외출준비','나갈준비')}
+WRITING_PREDICATES=('쓰','작성','다듬','고치','고쳐','수정','퇴고','편집')
 READINESS_QUESTION='지금 제안할 활동에 쓸 시간 범위를 알려주실래요?'
 
 
@@ -38,7 +39,8 @@ def categories(question):
     from agent.lv4.recommendation_specialist import GOAL_WORDS,_context_clauses
     clauses=purpose_clauses(question)
     return {name for part in clauses for clause in _context_clauses(part,nominal_subjects=('일정','상태','목표'))
-        for name,words in {**GOAL_WORDS,**EXTENDED_WORDS}.items() if any(w in clause for w in words)}
+        for name,words in {**GOAL_WORDS,**EXTENDED_WORDS}.items() if any(w in clause for w in words)
+        and (name!='writing' or any(p in clause for p in WRITING_PREDICATES))}
 
 
 def reported_window(question):
