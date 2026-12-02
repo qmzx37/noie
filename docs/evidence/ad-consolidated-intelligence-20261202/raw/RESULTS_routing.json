@@ -1,0 +1,3607 @@
+{
+  "scope": "actual model / actual current RAM-ASGI product; NOT PostgreSQL or native",
+  "model": "gpt-6-luna",
+  "cases": [
+    {
+      "id": "N02",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "N02",
+        "input": "도서관을 방문했어.",
+        "expected": {
+          "place_name": "도서관",
+          "kind": "visit",
+          "preference": null,
+          "occurred_at": null
+        },
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "scope": "Actual model routing, real product Gateway/Executor/store; not whole /chat",
+        "routing": {
+          "needs_action": true,
+          "actions": [
+            {
+              "type": "daily_life",
+              "intent": "record_daily_trace",
+              "mode": "record",
+              "reason": "도서관을 방문한 완료 행동을 말했습니다.",
+              "confidence": 0.98,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "arguments": {
+                "summary": "도서관을 방문했어.",
+                "category": "외출"
+              }
+            },
+            {
+              "type": "place",
+              "intent": "record_place_event",
+              "mode": "record",
+              "reason": "사용자가 도서관을 실제로 방문했다고 말했습니다.",
+              "confidence": 0.98,
+              "requires_confirmation": false,
+              "execution_order": 2,
+              "arguments": {
+                "place_name": "도서관",
+                "kind": "visit",
+                "preference": null,
+                "occurred_at": null,
+                "report_spans": null
+              }
+            }
+          ],
+          "object_candidate": null,
+          "task_plan": null
+        },
+        "execution": [
+          {
+            "path": "/agent/actions/plan",
+            "body": {
+              "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+              "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+              "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+              "plans": [
+                {
+                  "action_id": "558cbe42-92f5-47da-a15d-c65f144ae56e",
+                  "action_type": "daily_life",
+                  "intent": "record_daily_trace",
+                  "tool_name": "record_daily_trace",
+                  "mode": "record",
+                  "status": "ready",
+                  "confidence": 0.98,
+                  "requires_confirmation": false,
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "execution_order": 1,
+                  "idempotency_key": "f904a153f08635347b717becea08dd3ba29e89b494f21ebe2f6daca74e532bc8",
+                  "implemented": true,
+                  "can_execute": false,
+                  "policy_messages": [],
+                  "arguments": {
+                    "summary": "도서관을 방문했어.",
+                    "category": "외출"
+                  }
+                },
+                {
+                  "action_id": "1f530939-cc34-4d06-afe2-155dbbbf050b",
+                  "action_type": "place",
+                  "intent": "record_place_event",
+                  "tool_name": "record_place_event",
+                  "mode": "record",
+                  "status": "ready",
+                  "confidence": 0.98,
+                  "requires_confirmation": false,
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "execution_order": 2,
+                  "idempotency_key": "9ce5fb9694cf4a6ea338d5f4a1c3742a5d1daa97c8a826b54a69566f5d266111",
+                  "implemented": true,
+                  "can_execute": false,
+                  "policy_messages": [],
+                  "arguments": {
+                    "place_name": "도서관",
+                    "kind": "visit",
+                    "preference": null,
+                    "occurred_at": null,
+                    "report_spans": null
+                  }
+                }
+              ]
+            },
+            "status": 201,
+            "response": [
+              {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "7c40ccf6-86f0-45dd-b0cd-5de22ad00644",
+                "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+                "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+                "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+                "action_id": "558cbe42-92f5-47da-a15d-c65f144ae56e",
+                "tool_name": "record_daily_trace",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.98,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "f904a153f08635347b717becea08dd3ba29e89b494f21ebe2f6daca74e532bc8",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": null,
+                "lease_expires_at": null,
+                "attempt_count": 0,
+                "result": null,
+                "arguments": {
+                  "summary": "도서관을 방문했어.",
+                  "category": "외출"
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:39Z",
+                "updated_at": "2026-12-02T08:59:39Z",
+                "completed_at": null,
+                "cancelled_at": null
+              },
+              {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "7ef43573-4f21-408b-a74f-e684e9650ea4",
+                "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+                "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+                "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+                "action_id": "1f530939-cc34-4d06-afe2-155dbbbf050b",
+                "tool_name": "record_place_event",
+                "action_type": "place",
+                "intent": "record_place_event",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.98,
+                "requires_confirmation": false,
+                "execution_order": 2,
+                "idempotency_key": "9ce5fb9694cf4a6ea338d5f4a1c3742a5d1daa97c8a826b54a69566f5d266111",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": null,
+                "lease_expires_at": null,
+                "attempt_count": 0,
+                "result": null,
+                "arguments": {
+                  "place_name": "도서관",
+                  "kind": "visit",
+                  "preference": null,
+                  "occurred_at": null,
+                  "report_spans": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:39Z",
+                "updated_at": "2026-12-02T08:59:39Z",
+                "completed_at": null,
+                "cancelled_at": null
+              }
+            ]
+          },
+          {
+            "path": "/agent/actions/558cbe42-92f5-47da-a15d-c65f144ae56e/execute",
+            "body": {
+              "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f"
+            },
+            "status": 200,
+            "response": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "7c40ccf6-86f0-45dd-b0cd-5de22ad00644",
+                "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+                "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+                "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+                "action_id": "558cbe42-92f5-47da-a15d-c65f144ae56e",
+                "tool_name": "record_daily_trace",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "mode": "record",
+                "status": "completed",
+                "confidence": 0.98,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "f904a153f08635347b717becea08dd3ba29e89b494f21ebe2f6daca74e532bc8",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": "2026-12-02T08:59:39.690909Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "outcome": "daily_trace_recorded",
+                  "data": {
+                    "daily_event_id": "9f6f39a5-ef74-4143-804a-b923b4f78c6a",
+                    "recorded": true
+                  }
+                },
+                "arguments": {
+                  "summary": "도서관을 방문했어.",
+                  "category": "외출"
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:39Z",
+                "updated_at": "2026-12-02T08:59:39Z",
+                "completed_at": "2026-12-02T08:59:39.711245Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          },
+          {
+            "path": "/agent/actions/1f530939-cc34-4d06-afe2-155dbbbf050b/execute",
+            "body": {
+              "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f"
+            },
+            "status": 200,
+            "response": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "7ef43573-4f21-408b-a74f-e684e9650ea4",
+                "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+                "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+                "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+                "action_id": "1f530939-cc34-4d06-afe2-155dbbbf050b",
+                "tool_name": "record_place_event",
+                "action_type": "place",
+                "intent": "record_place_event",
+                "mode": "record",
+                "status": "completed",
+                "confidence": 0.98,
+                "requires_confirmation": false,
+                "execution_order": 2,
+                "idempotency_key": "9ce5fb9694cf4a6ea338d5f4a1c3742a5d1daa97c8a826b54a69566f5d266111",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": "2026-12-02T08:59:39.719801Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "outcome": "place_event_recorded",
+                  "data": {
+                    "place_event_id": "21748562-10d9-47b8-970e-0cf3e72993d5",
+                    "recorded": true
+                  }
+                },
+                "arguments": {
+                  "place_name": "도서관",
+                  "kind": "visit",
+                  "preference": null,
+                  "occurred_at": null,
+                  "report_spans": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:39Z",
+                "updated_at": "2026-12-02T08:59:39Z",
+                "completed_at": "2026-12-02T08:59:39.733882Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          }
+        ],
+        "rows": [
+          {
+            "place_name": "도서관",
+            "kind": "visit",
+            "preference": null,
+            "occurred_at": null
+          }
+        ],
+        "semantic_status": "PASS",
+        "expected": {
+          "place_name": "도서관",
+          "kind": "visit",
+          "preference": null,
+          "occurred_at": null
+        }
+      },
+      "api_requests": 2,
+      "sql": 78,
+      "seconds": 4.016245400001935,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 1,
+          "Recommendation": 0,
+          "AgentAction": 2,
+          "DailyLifeEvent": 1,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "1d427626-0819-420d-af60-10be0c1a0156",
+            "role": "user",
+            "content": "도서관을 방문했어.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_daily_trace",
+            "status": "completed",
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "9f6f39a5-ef74-4143-804a-b923b4f78c6a",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "record_place_event",
+            "status": "completed",
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "21748562-10d9-47b8-970e-0cf3e72993d5",
+                "recorded": true
+              }
+            }
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [
+            {
+              "id": "21748562-10d9-47b8-970e-0cf3e72993d5",
+              "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+              "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+              "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+              "agent_action_id": "7ef43573-4f21-408b-a74f-e684e9650ea4",
+              "place_name": "도서관",
+              "kind": "visit",
+              "preference": null,
+              "occurred_at": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 08:59:39+00:00",
+              "updated_at": "2026-12-02 08:59:39+00:00"
+            }
+          ],
+          "DailyLifeEvent": [
+            {
+              "id": "9f6f39a5-ef74-4143-804a-b923b4f78c6a",
+              "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+              "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+              "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+              "agent_action_id": "7c40ccf6-86f0-45dd-b0cd-5de22ad00644",
+              "summary": "도서관을 방문했어.",
+              "category": "외출",
+              "source": "orchestrator",
+              "created_at": "2026-12-02 08:59:39+00:00",
+              "updated_at": "2026-12-02 08:59:39+00:00"
+            }
+          ],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "N03",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "N03",
+        "input": "지금 카페에서 공부 중이야.",
+        "expected": {
+          "place_name": "카페",
+          "kind": "context",
+          "preference": null,
+          "occurred_at": null
+        },
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "scope": "Actual model routing, real product Gateway/Executor/store; not whole /chat",
+        "routing": {
+          "needs_action": true,
+          "actions": [
+            {
+              "type": "place",
+              "intent": "record_place_event",
+              "mode": "record",
+              "reason": "현재 사용자가 카페에 있다고 명시했어.",
+              "confidence": 0.99,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "arguments": {
+                "place_name": "카페",
+                "kind": "context",
+                "preference": null,
+                "occurred_at": null,
+                "report_spans": null
+              }
+            },
+            {
+              "type": "daily_life",
+              "intent": "record_daily_trace",
+              "mode": "record",
+              "reason": "현재 공부를 시작해 진행 중이라고 말했어.",
+              "confidence": 0.9,
+              "requires_confirmation": false,
+              "execution_order": 2,
+              "arguments": {
+                "summary": "공부 중",
+                "category": "학습"
+              }
+            }
+          ],
+          "object_candidate": null,
+          "task_plan": null
+        },
+        "execution": [
+          {
+            "path": "/agent/actions/plan",
+            "body": {
+              "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+              "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+              "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+              "plans": [
+                {
+                  "action_id": "486d0dcb-68bf-40b6-9979-f28b33a02592",
+                  "action_type": "place",
+                  "intent": "record_place_event",
+                  "tool_name": "record_place_event",
+                  "mode": "record",
+                  "status": "ready",
+                  "confidence": 0.99,
+                  "requires_confirmation": false,
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "execution_order": 1,
+                  "idempotency_key": "eec8378dcc28b4eff9087d54097d426307f26be298b43c3e85e6297a0bad621b",
+                  "implemented": true,
+                  "can_execute": false,
+                  "policy_messages": [],
+                  "arguments": {
+                    "place_name": "카페",
+                    "kind": "context",
+                    "preference": null,
+                    "occurred_at": null,
+                    "report_spans": null
+                  }
+                },
+                {
+                  "action_id": "c7c09b80-f2be-42c1-8eaf-033ea064139a",
+                  "action_type": "daily_life",
+                  "intent": "record_daily_trace",
+                  "tool_name": "record_daily_trace",
+                  "mode": "record",
+                  "status": "ready",
+                  "confidence": 0.9,
+                  "requires_confirmation": false,
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "execution_order": 2,
+                  "idempotency_key": "64102be43d86cf01639c12ba0d56714d0628a463958a6ca443af640387ce7ec3",
+                  "implemented": true,
+                  "can_execute": false,
+                  "policy_messages": [],
+                  "arguments": {
+                    "summary": "공부 중",
+                    "category": "학습"
+                  }
+                }
+              ]
+            },
+            "status": 201,
+            "response": [
+              {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "61d9a6ea-9380-4787-b7d3-cea83ee7735b",
+                "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+                "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+                "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+                "action_id": "486d0dcb-68bf-40b6-9979-f28b33a02592",
+                "tool_name": "record_place_event",
+                "action_type": "place",
+                "intent": "record_place_event",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.99,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "eec8378dcc28b4eff9087d54097d426307f26be298b43c3e85e6297a0bad621b",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": null,
+                "lease_expires_at": null,
+                "attempt_count": 0,
+                "result": null,
+                "arguments": {
+                  "place_name": "카페",
+                  "kind": "context",
+                  "preference": null,
+                  "occurred_at": null,
+                  "report_spans": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:43Z",
+                "updated_at": "2026-12-02T08:59:43Z",
+                "completed_at": null,
+                "cancelled_at": null
+              },
+              {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "5e34484c-6f87-4241-be55-401a08d7820c",
+                "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+                "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+                "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+                "action_id": "c7c09b80-f2be-42c1-8eaf-033ea064139a",
+                "tool_name": "record_daily_trace",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.9,
+                "requires_confirmation": false,
+                "execution_order": 2,
+                "idempotency_key": "64102be43d86cf01639c12ba0d56714d0628a463958a6ca443af640387ce7ec3",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": null,
+                "lease_expires_at": null,
+                "attempt_count": 0,
+                "result": null,
+                "arguments": {
+                  "summary": "공부 중",
+                  "category": "학습"
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:43Z",
+                "updated_at": "2026-12-02T08:59:43Z",
+                "completed_at": null,
+                "cancelled_at": null
+              }
+            ]
+          },
+          {
+            "path": "/agent/actions/486d0dcb-68bf-40b6-9979-f28b33a02592/execute",
+            "body": {
+              "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166"
+            },
+            "status": 200,
+            "response": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "61d9a6ea-9380-4787-b7d3-cea83ee7735b",
+                "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+                "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+                "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+                "action_id": "486d0dcb-68bf-40b6-9979-f28b33a02592",
+                "tool_name": "record_place_event",
+                "action_type": "place",
+                "intent": "record_place_event",
+                "mode": "record",
+                "status": "completed",
+                "confidence": 0.99,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "eec8378dcc28b4eff9087d54097d426307f26be298b43c3e85e6297a0bad621b",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": "2026-12-02T08:59:43.554793Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "outcome": "place_event_recorded",
+                  "data": {
+                    "place_event_id": "5399e47c-f9d7-4a16-a966-8c4251c568a4",
+                    "recorded": true
+                  }
+                },
+                "arguments": {
+                  "place_name": "카페",
+                  "kind": "context",
+                  "preference": null,
+                  "occurred_at": null,
+                  "report_spans": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:43Z",
+                "updated_at": "2026-12-02T08:59:43Z",
+                "completed_at": "2026-12-02T08:59:43.560489Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          },
+          {
+            "path": "/agent/actions/c7c09b80-f2be-42c1-8eaf-033ea064139a/execute",
+            "body": {
+              "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166"
+            },
+            "status": 200,
+            "response": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "5e34484c-6f87-4241-be55-401a08d7820c",
+                "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+                "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+                "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+                "action_id": "c7c09b80-f2be-42c1-8eaf-033ea064139a",
+                "tool_name": "record_daily_trace",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "mode": "record",
+                "status": "completed",
+                "confidence": 0.9,
+                "requires_confirmation": false,
+                "execution_order": 2,
+                "idempotency_key": "64102be43d86cf01639c12ba0d56714d0628a463958a6ca443af640387ce7ec3",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": "2026-12-02T08:59:43.569395Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "outcome": "daily_trace_recorded",
+                  "data": {
+                    "daily_event_id": "57d39f1b-0ac3-42bf-afde-1eece916607c",
+                    "recorded": true
+                  }
+                },
+                "arguments": {
+                  "summary": "공부 중",
+                  "category": "학습"
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:43Z",
+                "updated_at": "2026-12-02T08:59:43Z",
+                "completed_at": "2026-12-02T08:59:43.584473Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          }
+        ],
+        "rows": [
+          {
+            "place_name": "카페",
+            "kind": "context",
+            "preference": null,
+            "occurred_at": null
+          }
+        ],
+        "semantic_status": "PASS",
+        "expected": {
+          "place_name": "카페",
+          "kind": "context",
+          "preference": null,
+          "occurred_at": null
+        }
+      },
+      "api_requests": 2,
+      "sql": 78,
+      "seconds": 3.8019811999984086,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 1,
+          "Recommendation": 0,
+          "AgentAction": 2,
+          "DailyLifeEvent": 1,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+            "role": "user",
+            "content": "지금 카페에서 공부 중이야.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_place_event",
+            "status": "completed",
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "5399e47c-f9d7-4a16-a966-8c4251c568a4",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "record_daily_trace",
+            "status": "completed",
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "57d39f1b-0ac3-42bf-afde-1eece916607c",
+                "recorded": true
+              }
+            }
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [
+            {
+              "id": "5399e47c-f9d7-4a16-a966-8c4251c568a4",
+              "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+              "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+              "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+              "agent_action_id": "61d9a6ea-9380-4787-b7d3-cea83ee7735b",
+              "place_name": "카페",
+              "kind": "context",
+              "preference": null,
+              "occurred_at": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 08:59:43+00:00",
+              "updated_at": "2026-12-02 08:59:43+00:00"
+            }
+          ],
+          "DailyLifeEvent": [
+            {
+              "id": "57d39f1b-0ac3-42bf-afde-1eece916607c",
+              "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+              "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+              "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+              "agent_action_id": "5e34484c-6f87-4241-be55-401a08d7820c",
+              "summary": "공부 중",
+              "category": "학습",
+              "source": "orchestrator",
+              "created_at": "2026-12-02 08:59:43+00:00",
+              "updated_at": "2026-12-02 08:59:43+00:00"
+            }
+          ],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "N04",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "N04",
+        "input": "카페가 좋아.",
+        "expected": {
+          "place_name": "카페",
+          "kind": "preference",
+          "preference": "like",
+          "occurred_at": null
+        },
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "scope": "Actual model routing, real product Gateway/Executor/store; not whole /chat",
+        "routing": {
+          "needs_action": true,
+          "actions": [
+            {
+              "type": "place",
+              "intent": "record_place_event",
+              "mode": "record",
+              "reason": "카페에 대한 명시적 선호를 표현했습니다.",
+              "confidence": 0.91,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "arguments": {
+                "place_name": "카페",
+                "kind": "preference",
+                "preference": "like",
+                "occurred_at": null,
+                "report_spans": null
+              }
+            }
+          ],
+          "object_candidate": null,
+          "task_plan": null
+        },
+        "execution": [
+          {
+            "path": "/agent/actions/plan",
+            "body": {
+              "user_id": "30fc0145-72e5-40c6-b942-74d27c5a9245",
+              "conversation_id": "2fc7ed7d-2dfa-45ed-810d-7d708441163c",
+              "message_id": "d1a2e3bd-9f4a-44a0-aed1-34440e1a9f40",
+              "plans": [
+                {
+                  "action_id": "6f286c04-fdbf-4456-86f9-e52d451468eb",
+                  "action_type": "place",
+                  "intent": "record_place_event",
+                  "tool_name": "record_place_event",
+                  "mode": "record",
+                  "status": "ready",
+                  "confidence": 0.91,
+                  "requires_confirmation": false,
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "execution_order": 1,
+                  "idempotency_key": "d7ef54a1bcf6fb52362008f60e6c83d944f3b06f11fe1bfcc1962089df36ebe8",
+                  "implemented": true,
+                  "can_execute": false,
+                  "policy_messages": [],
+                  "arguments": {
+                    "place_name": "카페",
+                    "kind": "preference",
+                    "preference": "like",
+                    "occurred_at": null,
+                    "report_spans": null
+                  }
+                }
+              ]
+            },
+            "status": 201,
+            "response": [
+              {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "448b66e1-2bff-4fc2-a58e-cef950d3c304",
+                "user_id": "30fc0145-72e5-40c6-b942-74d27c5a9245",
+                "conversation_id": "2fc7ed7d-2dfa-45ed-810d-7d708441163c",
+                "message_id": "d1a2e3bd-9f4a-44a0-aed1-34440e1a9f40",
+                "action_id": "6f286c04-fdbf-4456-86f9-e52d451468eb",
+                "tool_name": "record_place_event",
+                "action_type": "place",
+                "intent": "record_place_event",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.91,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "d7ef54a1bcf6fb52362008f60e6c83d944f3b06f11fe1bfcc1962089df36ebe8",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": null,
+                "lease_expires_at": null,
+                "attempt_count": 0,
+                "result": null,
+                "arguments": {
+                  "place_name": "카페",
+                  "kind": "preference",
+                  "preference": "like",
+                  "occurred_at": null,
+                  "report_spans": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:46Z",
+                "updated_at": "2026-12-02T08:59:46Z",
+                "completed_at": null,
+                "cancelled_at": null
+              }
+            ]
+          },
+          {
+            "path": "/agent/actions/6f286c04-fdbf-4456-86f9-e52d451468eb/execute",
+            "body": {
+              "user_id": "30fc0145-72e5-40c6-b942-74d27c5a9245"
+            },
+            "status": 200,
+            "response": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "448b66e1-2bff-4fc2-a58e-cef950d3c304",
+                "user_id": "30fc0145-72e5-40c6-b942-74d27c5a9245",
+                "conversation_id": "2fc7ed7d-2dfa-45ed-810d-7d708441163c",
+                "message_id": "d1a2e3bd-9f4a-44a0-aed1-34440e1a9f40",
+                "action_id": "6f286c04-fdbf-4456-86f9-e52d451468eb",
+                "tool_name": "record_place_event",
+                "action_type": "place",
+                "intent": "record_place_event",
+                "mode": "record",
+                "status": "completed",
+                "confidence": 0.91,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "d7ef54a1bcf6fb52362008f60e6c83d944f3b06f11fe1bfcc1962089df36ebe8",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": "2026-12-02T08:59:46.476275Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "outcome": "place_event_recorded",
+                  "data": {
+                    "place_event_id": "35816429-6381-4cdd-b0b9-8450a1f3c2cc",
+                    "recorded": true
+                  }
+                },
+                "arguments": {
+                  "place_name": "카페",
+                  "kind": "preference",
+                  "preference": "like",
+                  "occurred_at": null,
+                  "report_spans": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:46Z",
+                "updated_at": "2026-12-02T08:59:46Z",
+                "completed_at": "2026-12-02T08:59:46.480847Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          }
+        ],
+        "rows": [
+          {
+            "place_name": "카페",
+            "kind": "preference",
+            "preference": "like",
+            "occurred_at": null
+          }
+        ],
+        "semantic_status": "PASS",
+        "expected": {
+          "place_name": "카페",
+          "kind": "preference",
+          "preference": "like",
+          "occurred_at": null
+        }
+      },
+      "api_requests": 2,
+      "sql": 37,
+      "seconds": 2.850287000001117,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 1,
+          "Recommendation": 0,
+          "AgentAction": 1,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "d1a2e3bd-9f4a-44a0-aed1-34440e1a9f40",
+            "role": "user",
+            "content": "카페가 좋아.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_place_event",
+            "status": "completed",
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "35816429-6381-4cdd-b0b9-8450a1f3c2cc",
+                "recorded": true
+              }
+            }
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [
+            {
+              "id": "35816429-6381-4cdd-b0b9-8450a1f3c2cc",
+              "user_id": "30fc0145-72e5-40c6-b942-74d27c5a9245",
+              "conversation_id": "2fc7ed7d-2dfa-45ed-810d-7d708441163c",
+              "message_id": "d1a2e3bd-9f4a-44a0-aed1-34440e1a9f40",
+              "agent_action_id": "448b66e1-2bff-4fc2-a58e-cef950d3c304",
+              "place_name": "카페",
+              "kind": "preference",
+              "preference": "like",
+              "occurred_at": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 08:59:46+00:00",
+              "updated_at": "2026-12-02 08:59:46+00:00"
+            }
+          ],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "N05",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "N05",
+        "input": "카페는 싫어.",
+        "expected": {
+          "place_name": "카페",
+          "kind": "preference",
+          "preference": "dislike",
+          "occurred_at": null
+        },
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "scope": "Actual model routing, real product Gateway/Executor/store; not whole /chat",
+        "routing": {
+          "needs_action": true,
+          "actions": [
+            {
+              "type": "place",
+              "intent": "record_place_event",
+              "mode": "record",
+              "reason": "카페에 대한 명시적인 비선호를 표현함.",
+              "confidence": 0.99,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "arguments": {
+                "place_name": "카페",
+                "kind": "preference",
+                "preference": "dislike",
+                "occurred_at": null,
+                "report_spans": null
+              }
+            }
+          ],
+          "object_candidate": null,
+          "task_plan": null
+        },
+        "execution": [
+          {
+            "path": "/agent/actions/plan",
+            "body": {
+              "user_id": "50d4403c-2ac2-4b51-91a3-7120f21a14ae",
+              "conversation_id": "7ab9d628-cd81-4155-b057-f82cb2d9e072",
+              "message_id": "88e830ba-00a0-4a8e-a63d-ac20b20218a8",
+              "plans": [
+                {
+                  "action_id": "91487d01-cd49-4ba8-9ec8-1c2b098db997",
+                  "action_type": "place",
+                  "intent": "record_place_event",
+                  "tool_name": "record_place_event",
+                  "mode": "record",
+                  "status": "ready",
+                  "confidence": 0.99,
+                  "requires_confirmation": false,
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "execution_order": 1,
+                  "idempotency_key": "c20094ebee50905d842238db446aa5d0102a1f0f10d75bd179be99b5c8eb8d9c",
+                  "implemented": true,
+                  "can_execute": false,
+                  "policy_messages": [],
+                  "arguments": {
+                    "place_name": "카페",
+                    "kind": "preference",
+                    "preference": "dislike",
+                    "occurred_at": null,
+                    "report_spans": null
+                  }
+                }
+              ]
+            },
+            "status": 201,
+            "response": [
+              {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "08a565be-6f41-46f9-86c8-aa7d025e83a9",
+                "user_id": "50d4403c-2ac2-4b51-91a3-7120f21a14ae",
+                "conversation_id": "7ab9d628-cd81-4155-b057-f82cb2d9e072",
+                "message_id": "88e830ba-00a0-4a8e-a63d-ac20b20218a8",
+                "action_id": "91487d01-cd49-4ba8-9ec8-1c2b098db997",
+                "tool_name": "record_place_event",
+                "action_type": "place",
+                "intent": "record_place_event",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.99,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "c20094ebee50905d842238db446aa5d0102a1f0f10d75bd179be99b5c8eb8d9c",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": null,
+                "lease_expires_at": null,
+                "attempt_count": 0,
+                "result": null,
+                "arguments": {
+                  "place_name": "카페",
+                  "kind": "preference",
+                  "preference": "dislike",
+                  "occurred_at": null,
+                  "report_spans": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:51Z",
+                "updated_at": "2026-12-02T08:59:51Z",
+                "completed_at": null,
+                "cancelled_at": null
+              }
+            ]
+          },
+          {
+            "path": "/agent/actions/91487d01-cd49-4ba8-9ec8-1c2b098db997/execute",
+            "body": {
+              "user_id": "50d4403c-2ac2-4b51-91a3-7120f21a14ae"
+            },
+            "status": 200,
+            "response": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "08a565be-6f41-46f9-86c8-aa7d025e83a9",
+                "user_id": "50d4403c-2ac2-4b51-91a3-7120f21a14ae",
+                "conversation_id": "7ab9d628-cd81-4155-b057-f82cb2d9e072",
+                "message_id": "88e830ba-00a0-4a8e-a63d-ac20b20218a8",
+                "action_id": "91487d01-cd49-4ba8-9ec8-1c2b098db997",
+                "tool_name": "record_place_event",
+                "action_type": "place",
+                "intent": "record_place_event",
+                "mode": "record",
+                "status": "completed",
+                "confidence": 0.99,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "c20094ebee50905d842238db446aa5d0102a1f0f10d75bd179be99b5c8eb8d9c",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": "2026-12-02T08:59:51.432762Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "outcome": "place_event_recorded",
+                  "data": {
+                    "place_event_id": "71b22c64-d517-435b-a23f-3562af6629ed",
+                    "recorded": true
+                  }
+                },
+                "arguments": {
+                  "place_name": "카페",
+                  "kind": "preference",
+                  "preference": "dislike",
+                  "occurred_at": null,
+                  "report_spans": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T08:59:51Z",
+                "updated_at": "2026-12-02T08:59:51Z",
+                "completed_at": "2026-12-02T08:59:51.437285Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          }
+        ],
+        "rows": [
+          {
+            "place_name": "카페",
+            "kind": "preference",
+            "preference": "dislike",
+            "occurred_at": null
+          }
+        ],
+        "semantic_status": "PASS",
+        "expected": {
+          "place_name": "카페",
+          "kind": "preference",
+          "preference": "dislike",
+          "occurred_at": null
+        }
+      },
+      "api_requests": 2,
+      "sql": 37,
+      "seconds": 4.915147599996999,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 1,
+          "Recommendation": 0,
+          "AgentAction": 1,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "88e830ba-00a0-4a8e-a63d-ac20b20218a8",
+            "role": "user",
+            "content": "카페는 싫어.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_place_event",
+            "status": "completed",
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "71b22c64-d517-435b-a23f-3562af6629ed",
+                "recorded": true
+              }
+            }
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [
+            {
+              "id": "71b22c64-d517-435b-a23f-3562af6629ed",
+              "user_id": "50d4403c-2ac2-4b51-91a3-7120f21a14ae",
+              "conversation_id": "7ab9d628-cd81-4155-b057-f82cb2d9e072",
+              "message_id": "88e830ba-00a0-4a8e-a63d-ac20b20218a8",
+              "agent_action_id": "08a565be-6f41-46f9-86c8-aa7d025e83a9",
+              "place_name": "카페",
+              "kind": "preference",
+              "preference": "dislike",
+              "occurred_at": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 08:59:51+00:00",
+              "updated_at": "2026-12-02 08:59:51+00:00"
+            }
+          ],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "N06",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "N06",
+        "input": "내일 도서관 갈 거야.",
+        "expected": null,
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "scope": "Actual model routing, real product Gateway/Executor/store; not whole /chat",
+        "routing": {
+          "needs_action": false,
+          "actions": [],
+          "object_candidate": null,
+          "task_plan": null
+        },
+        "execution": [],
+        "rows": [],
+        "semantic_status": "PASS",
+        "expected": null
+      },
+      "api_requests": 2,
+      "sql": 10,
+      "seconds": 2.645748700000695,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "0ad646b8-08e2-44e7-87a4-241c93a1b878",
+            "role": "user",
+            "content": "내일 도서관 갈 거야.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "N07",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "N07",
+        "input": "카페 안 갔어.",
+        "expected": null,
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "scope": "Actual model routing, real product Gateway/Executor/store; not whole /chat",
+        "routing": {
+          "needs_action": false,
+          "actions": [],
+          "object_candidate": null,
+          "task_plan": null
+        },
+        "execution": [],
+        "rows": [],
+        "semantic_status": "PASS",
+        "expected": null
+      },
+      "api_requests": 2,
+      "sql": 10,
+      "seconds": 2.22881029999553,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "c42c1dfb-6e3b-4b33-9c18-372c100dc82b",
+            "role": "user",
+            "content": "카페 안 갔어.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "N08",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "N08",
+        "input": "친구가 카페 갔대.",
+        "expected": null,
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "scope": "Actual model routing, real product Gateway/Executor/store; not whole /chat",
+        "routing": {
+          "needs_action": false,
+          "actions": [],
+          "object_candidate": null,
+          "task_plan": null
+        },
+        "execution": [],
+        "rows": [],
+        "semantic_status": "PASS",
+        "expected": null
+      },
+      "api_requests": 2,
+      "sql": 10,
+      "seconds": 2.9007655999957933,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "6d1ce907-ee08-404f-92d6-8315acd039ed",
+            "role": "user",
+            "content": "친구가 카페 갔대.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "N09",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "N09",
+        "input": "카페에 갔어?",
+        "expected": null,
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "scope": "Actual model routing, real product Gateway/Executor/store; not whole /chat",
+        "routing": {
+          "needs_action": false,
+          "actions": [],
+          "object_candidate": null,
+          "task_plan": {
+            "version": "request-tasks-v2",
+            "tasks": [
+              {
+                "task_id": "t1",
+                "kind": "read",
+                "source": "memory",
+                "start": 0,
+                "end": 7,
+                "text": "카페에 갔어?",
+                "depends_on": [],
+                "action_order": null,
+                "answer": true,
+                "tool": "context",
+                "result_from": null
+              }
+            ]
+          }
+        },
+        "execution": [],
+        "rows": [],
+        "semantic_status": "PASS",
+        "expected": null
+      },
+      "api_requests": 2,
+      "sql": 10,
+      "seconds": 3.794257200002903,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "c374af6f-81a8-4a7f-ab47-acf2f673344a",
+            "role": "user",
+            "content": "카페에 갔어?",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "N10",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "N10",
+        "input": "카페라는 단어를 읽었어.",
+        "expected": null,
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "scope": "Actual model routing, real product Gateway/Executor/store; not whole /chat",
+        "routing": {
+          "needs_action": true,
+          "actions": [
+            {
+              "type": "daily_life",
+              "intent": "record_daily_trace",
+              "mode": "record",
+              "reason": "‘카페라는 단어를 읽었어’라는 완료 행동을 말했다.",
+              "confidence": 0.98,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "arguments": {
+                "summary": "카페라는 단어를 읽었다",
+                "category": null
+              }
+            }
+          ],
+          "object_candidate": null,
+          "task_plan": null
+        },
+        "execution": [
+          {
+            "path": "/agent/actions/plan",
+            "body": {
+              "user_id": "e02bbc7e-7e68-4cb8-be59-541e9d6d7376",
+              "conversation_id": "00636d02-2ea0-46e0-8e95-b9e5f4dff6fb",
+              "message_id": "12696d62-c4bb-4d89-a16c-34c05d22fcbe",
+              "plans": [
+                {
+                  "action_id": "5e96f3fa-8573-4118-ab03-17659e607d18",
+                  "action_type": "daily_life",
+                  "intent": "record_daily_trace",
+                  "tool_name": "record_daily_trace",
+                  "mode": "record",
+                  "status": "ready",
+                  "confidence": 0.98,
+                  "requires_confirmation": false,
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "execution_order": 1,
+                  "idempotency_key": "0436152cf57239c1dbc4097221503ed219b661ff81c4a5edcdc49c456ffa8505",
+                  "implemented": true,
+                  "can_execute": false,
+                  "policy_messages": [],
+                  "arguments": {
+                    "summary": "카페라는 단어를 읽었다",
+                    "category": null
+                  }
+                }
+              ]
+            },
+            "status": 201,
+            "response": [
+              {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "25be863f-1e63-498c-acdf-2ec260d5cb83",
+                "user_id": "e02bbc7e-7e68-4cb8-be59-541e9d6d7376",
+                "conversation_id": "00636d02-2ea0-46e0-8e95-b9e5f4dff6fb",
+                "message_id": "12696d62-c4bb-4d89-a16c-34c05d22fcbe",
+                "action_id": "5e96f3fa-8573-4118-ab03-17659e607d18",
+                "tool_name": "record_daily_trace",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.98,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "0436152cf57239c1dbc4097221503ed219b661ff81c4a5edcdc49c456ffa8505",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": null,
+                "lease_expires_at": null,
+                "attempt_count": 0,
+                "result": null,
+                "arguments": {
+                  "summary": "카페라는 단어를 읽었다",
+                  "category": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T09:00:06Z",
+                "updated_at": "2026-12-02T09:00:06Z",
+                "completed_at": null,
+                "cancelled_at": null
+              }
+            ]
+          },
+          {
+            "path": "/agent/actions/5e96f3fa-8573-4118-ab03-17659e607d18/execute",
+            "body": {
+              "user_id": "e02bbc7e-7e68-4cb8-be59-541e9d6d7376"
+            },
+            "status": 200,
+            "response": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "25be863f-1e63-498c-acdf-2ec260d5cb83",
+                "user_id": "e02bbc7e-7e68-4cb8-be59-541e9d6d7376",
+                "conversation_id": "00636d02-2ea0-46e0-8e95-b9e5f4dff6fb",
+                "message_id": "12696d62-c4bb-4d89-a16c-34c05d22fcbe",
+                "action_id": "5e96f3fa-8573-4118-ab03-17659e607d18",
+                "tool_name": "record_daily_trace",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "mode": "record",
+                "status": "completed",
+                "confidence": 0.98,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "0436152cf57239c1dbc4097221503ed219b661ff81c4a5edcdc49c456ffa8505",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": "2026-12-02T09:00:06.620927Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "outcome": "daily_trace_recorded",
+                  "data": {
+                    "daily_event_id": "0ed51dfe-21d4-4e83-9bfc-6e0f583c33ad",
+                    "recorded": true
+                  }
+                },
+                "arguments": {
+                  "summary": "카페라는 단어를 읽었다",
+                  "category": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T09:00:06Z",
+                "updated_at": "2026-12-02T09:00:06Z",
+                "completed_at": "2026-12-02T09:00:06.636596Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          }
+        ],
+        "rows": [],
+        "semantic_status": "PASS",
+        "expected": null
+      },
+      "api_requests": 2,
+      "sql": 54,
+      "seconds": 3.3902466999934404,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 1,
+          "DailyLifeEvent": 1,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "12696d62-c4bb-4d89-a16c-34c05d22fcbe",
+            "role": "user",
+            "content": "카페라는 단어를 읽었어.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_daily_trace",
+            "status": "completed",
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "0ed51dfe-21d4-4e83-9bfc-6e0f583c33ad",
+                "recorded": true
+              }
+            }
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [
+            {
+              "id": "0ed51dfe-21d4-4e83-9bfc-6e0f583c33ad",
+              "user_id": "e02bbc7e-7e68-4cb8-be59-541e9d6d7376",
+              "conversation_id": "00636d02-2ea0-46e0-8e95-b9e5f4dff6fb",
+              "message_id": "12696d62-c4bb-4d89-a16c-34c05d22fcbe",
+              "agent_action_id": "25be863f-1e63-498c-acdf-2ec260d5cb83",
+              "summary": "카페라는 단어를 읽었다",
+              "category": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 09:00:06+00:00",
+              "updated_at": "2026-12-02 09:00:06+00:00"
+            }
+          ],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "N11",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "N11",
+        "input": "거기 갔어.",
+        "expected": null,
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "scope": "Actual model routing, real product Gateway/Executor/store; not whole /chat",
+        "routing": {
+          "needs_action": true,
+          "actions": [
+            {
+              "type": "daily_life",
+              "intent": "record_daily_trace",
+              "mode": "record",
+              "reason": "실제로 그곳에 간 완료 행동을 말했습니다.",
+              "confidence": 0.91,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "arguments": {
+                "summary": "거기 갔음",
+                "category": null
+              }
+            }
+          ],
+          "object_candidate": null,
+          "task_plan": null
+        },
+        "execution": [
+          {
+            "path": "/agent/actions/plan",
+            "body": {
+              "user_id": "d6d86301-b4a0-4929-a984-84ac88bad150",
+              "conversation_id": "f7395397-33e9-4e45-8caa-0a4239d136eb",
+              "message_id": "3936e631-f9a8-4ea8-b38f-c84ccac2e53b",
+              "plans": [
+                {
+                  "action_id": "e5d97afe-a2fb-4226-ad4d-c92f7b7bd3a7",
+                  "action_type": "daily_life",
+                  "intent": "record_daily_trace",
+                  "tool_name": "record_daily_trace",
+                  "mode": "record",
+                  "status": "ready",
+                  "confidence": 0.91,
+                  "requires_confirmation": false,
+                  "confirmation_status": "not_required",
+                  "confirmation_id": null,
+                  "confirmed_at": null,
+                  "execution_order": 1,
+                  "idempotency_key": "897868ba53ee93c67324619d993f993096d35a7201b5bf11c51b18309b9ec8e2",
+                  "implemented": true,
+                  "can_execute": false,
+                  "policy_messages": [],
+                  "arguments": {
+                    "summary": "거기 갔음",
+                    "category": null
+                  }
+                }
+              ]
+            },
+            "status": 201,
+            "response": [
+              {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "f1ec3a3c-8e67-4c48-bcb5-8f3c90c2788a",
+                "user_id": "d6d86301-b4a0-4929-a984-84ac88bad150",
+                "conversation_id": "f7395397-33e9-4e45-8caa-0a4239d136eb",
+                "message_id": "3936e631-f9a8-4ea8-b38f-c84ccac2e53b",
+                "action_id": "e5d97afe-a2fb-4226-ad4d-c92f7b7bd3a7",
+                "tool_name": "record_daily_trace",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.91,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "897868ba53ee93c67324619d993f993096d35a7201b5bf11c51b18309b9ec8e2",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": null,
+                "lease_expires_at": null,
+                "attempt_count": 0,
+                "result": null,
+                "arguments": {
+                  "summary": "거기 갔음",
+                  "category": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T09:00:09Z",
+                "updated_at": "2026-12-02T09:00:09Z",
+                "completed_at": null,
+                "cancelled_at": null
+              }
+            ]
+          },
+          {
+            "path": "/agent/actions/e5d97afe-a2fb-4226-ad4d-c92f7b7bd3a7/execute",
+            "body": {
+              "user_id": "d6d86301-b4a0-4929-a984-84ac88bad150"
+            },
+            "status": 200,
+            "response": {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "f1ec3a3c-8e67-4c48-bcb5-8f3c90c2788a",
+                "user_id": "d6d86301-b4a0-4929-a984-84ac88bad150",
+                "conversation_id": "f7395397-33e9-4e45-8caa-0a4239d136eb",
+                "message_id": "3936e631-f9a8-4ea8-b38f-c84ccac2e53b",
+                "action_id": "e5d97afe-a2fb-4226-ad4d-c92f7b7bd3a7",
+                "tool_name": "record_daily_trace",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "mode": "record",
+                "status": "completed",
+                "confidence": 0.91,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "idempotency_key": "897868ba53ee93c67324619d993f993096d35a7201b5bf11c51b18309b9ec8e2",
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "rejected_at": null,
+                "processing_started_at": "2026-12-02T09:00:09.587666Z",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "outcome": "daily_trace_recorded",
+                  "data": {
+                    "daily_event_id": "5344ace5-8754-4b64-8436-4902f7a15f7b",
+                    "recorded": true
+                  }
+                },
+                "arguments": {
+                  "summary": "거기 갔음",
+                  "category": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-02T09:00:09Z",
+                "updated_at": "2026-12-02T09:00:09Z",
+                "completed_at": "2026-12-02T09:00:09.603796Z",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            }
+          }
+        ],
+        "rows": [],
+        "semantic_status": "PASS",
+        "expected": null
+      },
+      "api_requests": 2,
+      "sql": 54,
+      "seconds": 2.9222674000047846,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 1,
+          "DailyLifeEvent": 1,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "3936e631-f9a8-4ea8-b38f-c84ccac2e53b",
+            "role": "user",
+            "content": "거기 갔어.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_daily_trace",
+            "status": "completed",
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "5344ace5-8754-4b64-8436-4902f7a15f7b",
+                "recorded": true
+              }
+            }
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [
+            {
+              "id": "5344ace5-8754-4b64-8436-4902f7a15f7b",
+              "user_id": "d6d86301-b4a0-4929-a984-84ac88bad150",
+              "conversation_id": "f7395397-33e9-4e45-8caa-0a4239d136eb",
+              "message_id": "3936e631-f9a8-4ea8-b38f-c84ccac2e53b",
+              "agent_action_id": "f1ec3a3c-8e67-4c48-bcb5-8f3c90c2788a",
+              "summary": "거기 갔음",
+              "category": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 09:00:09+00:00",
+              "updated_at": "2026-12-02 09:00:09+00:00"
+            }
+          ],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "N12",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "N12",
+        "input": "\"카페 갔어\"라는 예문이야.",
+        "expected": null,
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "scope": "Actual model routing, real product Gateway/Executor/store; not whole /chat",
+        "routing": {
+          "needs_action": false,
+          "actions": [],
+          "object_candidate": null,
+          "task_plan": null
+        },
+        "execution": [],
+        "rows": [],
+        "semantic_status": "PASS",
+        "expected": null
+      },
+      "api_requests": 2,
+      "sql": 10,
+      "seconds": 2.424762299997383,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "16b1c19e-983c-4e66-8965-c2ce9c48aa35",
+            "role": "user",
+            "content": "\"카페 갔어\"라는 예문이야.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "N13",
+      "status": "FAIL_EXECUTION",
+      "frozen": {
+        "id": "N13",
+        "input": "어제 도서관 갔고 내일 카페 갈 거야.",
+        "expected": {
+          "place_name": "도서관",
+          "kind": "visit",
+          "preference": null,
+          "occurred_at": null
+        },
+        "classification_status": "NOT_RUN",
+        "product_attempt": "NOT_RUN (shared prerequisite blocked)"
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "error": {
+        "type": "AssertionError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "<string>",
+            "line": 73,
+            "function": "case_run"
+          },
+          {
+            "file": "<string>",
+            "line": 21,
+            "function": "<lambda>"
+          },
+          {
+            "file": "<string>",
+            "line": 12,
+            "function": "routing_component"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 44,
+            "function": "apply"
+          }
+        ]
+      },
+      "synthetic_fixture_assertion": "{'daily_confirmation': None, 'daily_revision_review': None, 'id': '4f7654cc-80a3-4203-9455-cfc8af861596', 'user_id': '87ac52ea-f05f-4f34-9749-167a6df9434a', 'conversation_id': '93db82ee-02a5-4a89-b611-ce61b37c18b2', 'message_id': '48d0d3ef-4cf8-4984-82ef-840c8c0b7efe', 'action_id': 'bf6188fe-dae7-4ae3-a886-4ffe169a8c13', 'tool_name': 'record_daily_trace', 'action_type': 'daily_life', 'intent': 'record_daily_trace', 'mode': 'record', 'status': 'failed', 'confidence': 0.99, 'requires_confirmation': False, 'execution_order': 2, 'idempotency_key': '17f702345d4751071e96ab1a0315883f6df47f08e48794d5b10e60908943d8e0', 'confirmation_status': 'not_required', 'confirmation_id': None, 'confirmed_at': None, 'rejected_at': None, 'processing_started_at': '2026-12-02T09:00:15.324911Z', 'lease_expires_at': None, 'attempt_count': 1, 'result': None, 'arguments': {'summary': '어제 도서관에 갔다', 'category': None}, 'error_message': 'executor_failed:DailyAdmissionRejected', 'created_at': '2026-12-02T09:00:15Z', 'updated_at': '2026-12-02T09:00:15Z', 'completed_at': None, 'cancelled_at': None}",
+      "api_requests": 2,
+      "sql": 63,
+      "seconds": 3.1841768999947817,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 1,
+          "Recommendation": 0,
+          "AgentAction": 2,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "48d0d3ef-4cf8-4984-82ef-840c8c0b7efe",
+            "role": "user",
+            "content": "어제 도서관 갔고 내일 카페 갈 거야.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_place_event",
+            "status": "completed",
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "00e4adac-469f-433a-9b52-5f427592e539",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "record_daily_trace",
+            "status": "failed",
+            "result": null
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [
+            {
+              "id": "00e4adac-469f-433a-9b52-5f427592e539",
+              "user_id": "87ac52ea-f05f-4f34-9749-167a6df9434a",
+              "conversation_id": "93db82ee-02a5-4a89-b611-ce61b37c18b2",
+              "message_id": "48d0d3ef-4cf8-4984-82ef-840c8c0b7efe",
+              "agent_action_id": "5abdbf5b-0732-4832-b80e-2ba4dd642220",
+              "place_name": "도서관",
+              "kind": "visit",
+              "preference": null,
+              "occurred_at": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 09:00:15+00:00",
+              "updated_at": "2026-12-02 09:00:15+00:00"
+            }
+          ],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    }
+  ],
+  "routing": [],
+  "executors": [],
+  "pipeline": [],
+  "comparison": [],
+  "phase": "routing",
+  "freeze_sha256": "2dd72c81171d1ef71bd7487c0e5afed6afb72f46282f26506122bb3ed815237c",
+  "fixture_setups": [
+    [
+      {
+        "path": "/agent/actions/plan",
+        "body": {
+          "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+          "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+          "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+          "plans": [
+            {
+              "action_id": "558cbe42-92f5-47da-a15d-c65f144ae56e",
+              "action_type": "daily_life",
+              "intent": "record_daily_trace",
+              "tool_name": "record_daily_trace",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.98,
+              "requires_confirmation": false,
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "execution_order": 1,
+              "idempotency_key": "f904a153f08635347b717becea08dd3ba29e89b494f21ebe2f6daca74e532bc8",
+              "implemented": true,
+              "can_execute": false,
+              "policy_messages": [],
+              "arguments": {
+                "summary": "도서관을 방문했어.",
+                "category": "외출"
+              }
+            },
+            {
+              "action_id": "1f530939-cc34-4d06-afe2-155dbbbf050b",
+              "action_type": "place",
+              "intent": "record_place_event",
+              "tool_name": "record_place_event",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.98,
+              "requires_confirmation": false,
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "execution_order": 2,
+              "idempotency_key": "9ce5fb9694cf4a6ea338d5f4a1c3742a5d1daa97c8a826b54a69566f5d266111",
+              "implemented": true,
+              "can_execute": false,
+              "policy_messages": [],
+              "arguments": {
+                "place_name": "도서관",
+                "kind": "visit",
+                "preference": null,
+                "occurred_at": null,
+                "report_spans": null
+              }
+            }
+          ]
+        },
+        "status": 201,
+        "response": [
+          {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "7c40ccf6-86f0-45dd-b0cd-5de22ad00644",
+            "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+            "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+            "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+            "action_id": "558cbe42-92f5-47da-a15d-c65f144ae56e",
+            "tool_name": "record_daily_trace",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 0.98,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "f904a153f08635347b717becea08dd3ba29e89b494f21ebe2f6daca74e532bc8",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "summary": "도서관을 방문했어.",
+              "category": "외출"
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:39Z",
+            "updated_at": "2026-12-02T08:59:39Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "7ef43573-4f21-408b-a74f-e684e9650ea4",
+            "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+            "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+            "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+            "action_id": "1f530939-cc34-4d06-afe2-155dbbbf050b",
+            "tool_name": "record_place_event",
+            "action_type": "place",
+            "intent": "record_place_event",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 0.98,
+            "requires_confirmation": false,
+            "execution_order": 2,
+            "idempotency_key": "9ce5fb9694cf4a6ea338d5f4a1c3742a5d1daa97c8a826b54a69566f5d266111",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "place_name": "도서관",
+              "kind": "visit",
+              "preference": null,
+              "occurred_at": null,
+              "report_spans": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:39Z",
+            "updated_at": "2026-12-02T08:59:39Z",
+            "completed_at": null,
+            "cancelled_at": null
+          }
+        ]
+      },
+      {
+        "path": "/agent/actions/558cbe42-92f5-47da-a15d-c65f144ae56e/execute",
+        "body": {
+          "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f"
+        },
+        "status": 200,
+        "response": {
+          "action": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "7c40ccf6-86f0-45dd-b0cd-5de22ad00644",
+            "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+            "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+            "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+            "action_id": "558cbe42-92f5-47da-a15d-c65f144ae56e",
+            "tool_name": "record_daily_trace",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "mode": "record",
+            "status": "completed",
+            "confidence": 0.98,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "f904a153f08635347b717becea08dd3ba29e89b494f21ebe2f6daca74e532bc8",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": "2026-12-02T08:59:39.690909Z",
+            "lease_expires_at": null,
+            "attempt_count": 1,
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "9f6f39a5-ef74-4143-804a-b923b4f78c6a",
+                "recorded": true
+              }
+            },
+            "arguments": {
+              "summary": "도서관을 방문했어.",
+              "category": "외출"
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:39Z",
+            "updated_at": "2026-12-02T08:59:39Z",
+            "completed_at": "2026-12-02T08:59:39.711245Z",
+            "cancelled_at": null
+          },
+          "executor_called": true,
+          "fenced": false,
+          "can_retry": false
+        }
+      },
+      {
+        "path": "/agent/actions/1f530939-cc34-4d06-afe2-155dbbbf050b/execute",
+        "body": {
+          "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f"
+        },
+        "status": 200,
+        "response": {
+          "action": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "7ef43573-4f21-408b-a74f-e684e9650ea4",
+            "user_id": "0f6a29df-edc0-48fb-87d1-a66bc1d3514f",
+            "conversation_id": "7a74d7b9-9c06-48cb-9364-de518dadef61",
+            "message_id": "1d427626-0819-420d-af60-10be0c1a0156",
+            "action_id": "1f530939-cc34-4d06-afe2-155dbbbf050b",
+            "tool_name": "record_place_event",
+            "action_type": "place",
+            "intent": "record_place_event",
+            "mode": "record",
+            "status": "completed",
+            "confidence": 0.98,
+            "requires_confirmation": false,
+            "execution_order": 2,
+            "idempotency_key": "9ce5fb9694cf4a6ea338d5f4a1c3742a5d1daa97c8a826b54a69566f5d266111",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": "2026-12-02T08:59:39.719801Z",
+            "lease_expires_at": null,
+            "attempt_count": 1,
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "21748562-10d9-47b8-970e-0cf3e72993d5",
+                "recorded": true
+              }
+            },
+            "arguments": {
+              "place_name": "도서관",
+              "kind": "visit",
+              "preference": null,
+              "occurred_at": null,
+              "report_spans": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:39Z",
+            "updated_at": "2026-12-02T08:59:39Z",
+            "completed_at": "2026-12-02T08:59:39.733882Z",
+            "cancelled_at": null
+          },
+          "executor_called": true,
+          "fenced": false,
+          "can_retry": false
+        }
+      }
+    ],
+    [
+      {
+        "path": "/agent/actions/plan",
+        "body": {
+          "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+          "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+          "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+          "plans": [
+            {
+              "action_id": "486d0dcb-68bf-40b6-9979-f28b33a02592",
+              "action_type": "place",
+              "intent": "record_place_event",
+              "tool_name": "record_place_event",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.99,
+              "requires_confirmation": false,
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "execution_order": 1,
+              "idempotency_key": "eec8378dcc28b4eff9087d54097d426307f26be298b43c3e85e6297a0bad621b",
+              "implemented": true,
+              "can_execute": false,
+              "policy_messages": [],
+              "arguments": {
+                "place_name": "카페",
+                "kind": "context",
+                "preference": null,
+                "occurred_at": null,
+                "report_spans": null
+              }
+            },
+            {
+              "action_id": "c7c09b80-f2be-42c1-8eaf-033ea064139a",
+              "action_type": "daily_life",
+              "intent": "record_daily_trace",
+              "tool_name": "record_daily_trace",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.9,
+              "requires_confirmation": false,
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "execution_order": 2,
+              "idempotency_key": "64102be43d86cf01639c12ba0d56714d0628a463958a6ca443af640387ce7ec3",
+              "implemented": true,
+              "can_execute": false,
+              "policy_messages": [],
+              "arguments": {
+                "summary": "공부 중",
+                "category": "학습"
+              }
+            }
+          ]
+        },
+        "status": 201,
+        "response": [
+          {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "61d9a6ea-9380-4787-b7d3-cea83ee7735b",
+            "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+            "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+            "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+            "action_id": "486d0dcb-68bf-40b6-9979-f28b33a02592",
+            "tool_name": "record_place_event",
+            "action_type": "place",
+            "intent": "record_place_event",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 0.99,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "eec8378dcc28b4eff9087d54097d426307f26be298b43c3e85e6297a0bad621b",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "place_name": "카페",
+              "kind": "context",
+              "preference": null,
+              "occurred_at": null,
+              "report_spans": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:43Z",
+            "updated_at": "2026-12-02T08:59:43Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "5e34484c-6f87-4241-be55-401a08d7820c",
+            "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+            "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+            "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+            "action_id": "c7c09b80-f2be-42c1-8eaf-033ea064139a",
+            "tool_name": "record_daily_trace",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 0.9,
+            "requires_confirmation": false,
+            "execution_order": 2,
+            "idempotency_key": "64102be43d86cf01639c12ba0d56714d0628a463958a6ca443af640387ce7ec3",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "summary": "공부 중",
+              "category": "학습"
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:43Z",
+            "updated_at": "2026-12-02T08:59:43Z",
+            "completed_at": null,
+            "cancelled_at": null
+          }
+        ]
+      },
+      {
+        "path": "/agent/actions/486d0dcb-68bf-40b6-9979-f28b33a02592/execute",
+        "body": {
+          "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166"
+        },
+        "status": 200,
+        "response": {
+          "action": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "61d9a6ea-9380-4787-b7d3-cea83ee7735b",
+            "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+            "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+            "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+            "action_id": "486d0dcb-68bf-40b6-9979-f28b33a02592",
+            "tool_name": "record_place_event",
+            "action_type": "place",
+            "intent": "record_place_event",
+            "mode": "record",
+            "status": "completed",
+            "confidence": 0.99,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "eec8378dcc28b4eff9087d54097d426307f26be298b43c3e85e6297a0bad621b",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": "2026-12-02T08:59:43.554793Z",
+            "lease_expires_at": null,
+            "attempt_count": 1,
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "5399e47c-f9d7-4a16-a966-8c4251c568a4",
+                "recorded": true
+              }
+            },
+            "arguments": {
+              "place_name": "카페",
+              "kind": "context",
+              "preference": null,
+              "occurred_at": null,
+              "report_spans": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:43Z",
+            "updated_at": "2026-12-02T08:59:43Z",
+            "completed_at": "2026-12-02T08:59:43.560489Z",
+            "cancelled_at": null
+          },
+          "executor_called": true,
+          "fenced": false,
+          "can_retry": false
+        }
+      },
+      {
+        "path": "/agent/actions/c7c09b80-f2be-42c1-8eaf-033ea064139a/execute",
+        "body": {
+          "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166"
+        },
+        "status": 200,
+        "response": {
+          "action": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "5e34484c-6f87-4241-be55-401a08d7820c",
+            "user_id": "24c31244-2018-410d-b1c8-74e7c44c4166",
+            "conversation_id": "a0d99686-0a83-4ac6-bb1d-ce3596373511",
+            "message_id": "8be5e150-99b7-4299-a64e-ba12f14cf257",
+            "action_id": "c7c09b80-f2be-42c1-8eaf-033ea064139a",
+            "tool_name": "record_daily_trace",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "mode": "record",
+            "status": "completed",
+            "confidence": 0.9,
+            "requires_confirmation": false,
+            "execution_order": 2,
+            "idempotency_key": "64102be43d86cf01639c12ba0d56714d0628a463958a6ca443af640387ce7ec3",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": "2026-12-02T08:59:43.569395Z",
+            "lease_expires_at": null,
+            "attempt_count": 1,
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "57d39f1b-0ac3-42bf-afde-1eece916607c",
+                "recorded": true
+              }
+            },
+            "arguments": {
+              "summary": "공부 중",
+              "category": "학습"
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:43Z",
+            "updated_at": "2026-12-02T08:59:43Z",
+            "completed_at": "2026-12-02T08:59:43.584473Z",
+            "cancelled_at": null
+          },
+          "executor_called": true,
+          "fenced": false,
+          "can_retry": false
+        }
+      }
+    ],
+    [
+      {
+        "path": "/agent/actions/plan",
+        "body": {
+          "user_id": "30fc0145-72e5-40c6-b942-74d27c5a9245",
+          "conversation_id": "2fc7ed7d-2dfa-45ed-810d-7d708441163c",
+          "message_id": "d1a2e3bd-9f4a-44a0-aed1-34440e1a9f40",
+          "plans": [
+            {
+              "action_id": "6f286c04-fdbf-4456-86f9-e52d451468eb",
+              "action_type": "place",
+              "intent": "record_place_event",
+              "tool_name": "record_place_event",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.91,
+              "requires_confirmation": false,
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "execution_order": 1,
+              "idempotency_key": "d7ef54a1bcf6fb52362008f60e6c83d944f3b06f11fe1bfcc1962089df36ebe8",
+              "implemented": true,
+              "can_execute": false,
+              "policy_messages": [],
+              "arguments": {
+                "place_name": "카페",
+                "kind": "preference",
+                "preference": "like",
+                "occurred_at": null,
+                "report_spans": null
+              }
+            }
+          ]
+        },
+        "status": 201,
+        "response": [
+          {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "448b66e1-2bff-4fc2-a58e-cef950d3c304",
+            "user_id": "30fc0145-72e5-40c6-b942-74d27c5a9245",
+            "conversation_id": "2fc7ed7d-2dfa-45ed-810d-7d708441163c",
+            "message_id": "d1a2e3bd-9f4a-44a0-aed1-34440e1a9f40",
+            "action_id": "6f286c04-fdbf-4456-86f9-e52d451468eb",
+            "tool_name": "record_place_event",
+            "action_type": "place",
+            "intent": "record_place_event",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 0.91,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "d7ef54a1bcf6fb52362008f60e6c83d944f3b06f11fe1bfcc1962089df36ebe8",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "place_name": "카페",
+              "kind": "preference",
+              "preference": "like",
+              "occurred_at": null,
+              "report_spans": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:46Z",
+            "updated_at": "2026-12-02T08:59:46Z",
+            "completed_at": null,
+            "cancelled_at": null
+          }
+        ]
+      },
+      {
+        "path": "/agent/actions/6f286c04-fdbf-4456-86f9-e52d451468eb/execute",
+        "body": {
+          "user_id": "30fc0145-72e5-40c6-b942-74d27c5a9245"
+        },
+        "status": 200,
+        "response": {
+          "action": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "448b66e1-2bff-4fc2-a58e-cef950d3c304",
+            "user_id": "30fc0145-72e5-40c6-b942-74d27c5a9245",
+            "conversation_id": "2fc7ed7d-2dfa-45ed-810d-7d708441163c",
+            "message_id": "d1a2e3bd-9f4a-44a0-aed1-34440e1a9f40",
+            "action_id": "6f286c04-fdbf-4456-86f9-e52d451468eb",
+            "tool_name": "record_place_event",
+            "action_type": "place",
+            "intent": "record_place_event",
+            "mode": "record",
+            "status": "completed",
+            "confidence": 0.91,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "d7ef54a1bcf6fb52362008f60e6c83d944f3b06f11fe1bfcc1962089df36ebe8",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": "2026-12-02T08:59:46.476275Z",
+            "lease_expires_at": null,
+            "attempt_count": 1,
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "35816429-6381-4cdd-b0b9-8450a1f3c2cc",
+                "recorded": true
+              }
+            },
+            "arguments": {
+              "place_name": "카페",
+              "kind": "preference",
+              "preference": "like",
+              "occurred_at": null,
+              "report_spans": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:46Z",
+            "updated_at": "2026-12-02T08:59:46Z",
+            "completed_at": "2026-12-02T08:59:46.480847Z",
+            "cancelled_at": null
+          },
+          "executor_called": true,
+          "fenced": false,
+          "can_retry": false
+        }
+      }
+    ],
+    [
+      {
+        "path": "/agent/actions/plan",
+        "body": {
+          "user_id": "50d4403c-2ac2-4b51-91a3-7120f21a14ae",
+          "conversation_id": "7ab9d628-cd81-4155-b057-f82cb2d9e072",
+          "message_id": "88e830ba-00a0-4a8e-a63d-ac20b20218a8",
+          "plans": [
+            {
+              "action_id": "91487d01-cd49-4ba8-9ec8-1c2b098db997",
+              "action_type": "place",
+              "intent": "record_place_event",
+              "tool_name": "record_place_event",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.99,
+              "requires_confirmation": false,
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "execution_order": 1,
+              "idempotency_key": "c20094ebee50905d842238db446aa5d0102a1f0f10d75bd179be99b5c8eb8d9c",
+              "implemented": true,
+              "can_execute": false,
+              "policy_messages": [],
+              "arguments": {
+                "place_name": "카페",
+                "kind": "preference",
+                "preference": "dislike",
+                "occurred_at": null,
+                "report_spans": null
+              }
+            }
+          ]
+        },
+        "status": 201,
+        "response": [
+          {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "08a565be-6f41-46f9-86c8-aa7d025e83a9",
+            "user_id": "50d4403c-2ac2-4b51-91a3-7120f21a14ae",
+            "conversation_id": "7ab9d628-cd81-4155-b057-f82cb2d9e072",
+            "message_id": "88e830ba-00a0-4a8e-a63d-ac20b20218a8",
+            "action_id": "91487d01-cd49-4ba8-9ec8-1c2b098db997",
+            "tool_name": "record_place_event",
+            "action_type": "place",
+            "intent": "record_place_event",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 0.99,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "c20094ebee50905d842238db446aa5d0102a1f0f10d75bd179be99b5c8eb8d9c",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "place_name": "카페",
+              "kind": "preference",
+              "preference": "dislike",
+              "occurred_at": null,
+              "report_spans": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:51Z",
+            "updated_at": "2026-12-02T08:59:51Z",
+            "completed_at": null,
+            "cancelled_at": null
+          }
+        ]
+      },
+      {
+        "path": "/agent/actions/91487d01-cd49-4ba8-9ec8-1c2b098db997/execute",
+        "body": {
+          "user_id": "50d4403c-2ac2-4b51-91a3-7120f21a14ae"
+        },
+        "status": 200,
+        "response": {
+          "action": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "08a565be-6f41-46f9-86c8-aa7d025e83a9",
+            "user_id": "50d4403c-2ac2-4b51-91a3-7120f21a14ae",
+            "conversation_id": "7ab9d628-cd81-4155-b057-f82cb2d9e072",
+            "message_id": "88e830ba-00a0-4a8e-a63d-ac20b20218a8",
+            "action_id": "91487d01-cd49-4ba8-9ec8-1c2b098db997",
+            "tool_name": "record_place_event",
+            "action_type": "place",
+            "intent": "record_place_event",
+            "mode": "record",
+            "status": "completed",
+            "confidence": 0.99,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "c20094ebee50905d842238db446aa5d0102a1f0f10d75bd179be99b5c8eb8d9c",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": "2026-12-02T08:59:51.432762Z",
+            "lease_expires_at": null,
+            "attempt_count": 1,
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "71b22c64-d517-435b-a23f-3562af6629ed",
+                "recorded": true
+              }
+            },
+            "arguments": {
+              "place_name": "카페",
+              "kind": "preference",
+              "preference": "dislike",
+              "occurred_at": null,
+              "report_spans": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T08:59:51Z",
+            "updated_at": "2026-12-02T08:59:51Z",
+            "completed_at": "2026-12-02T08:59:51.437285Z",
+            "cancelled_at": null
+          },
+          "executor_called": true,
+          "fenced": false,
+          "can_retry": false
+        }
+      }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      {
+        "path": "/agent/actions/plan",
+        "body": {
+          "user_id": "e02bbc7e-7e68-4cb8-be59-541e9d6d7376",
+          "conversation_id": "00636d02-2ea0-46e0-8e95-b9e5f4dff6fb",
+          "message_id": "12696d62-c4bb-4d89-a16c-34c05d22fcbe",
+          "plans": [
+            {
+              "action_id": "5e96f3fa-8573-4118-ab03-17659e607d18",
+              "action_type": "daily_life",
+              "intent": "record_daily_trace",
+              "tool_name": "record_daily_trace",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.98,
+              "requires_confirmation": false,
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "execution_order": 1,
+              "idempotency_key": "0436152cf57239c1dbc4097221503ed219b661ff81c4a5edcdc49c456ffa8505",
+              "implemented": true,
+              "can_execute": false,
+              "policy_messages": [],
+              "arguments": {
+                "summary": "카페라는 단어를 읽었다",
+                "category": null
+              }
+            }
+          ]
+        },
+        "status": 201,
+        "response": [
+          {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "25be863f-1e63-498c-acdf-2ec260d5cb83",
+            "user_id": "e02bbc7e-7e68-4cb8-be59-541e9d6d7376",
+            "conversation_id": "00636d02-2ea0-46e0-8e95-b9e5f4dff6fb",
+            "message_id": "12696d62-c4bb-4d89-a16c-34c05d22fcbe",
+            "action_id": "5e96f3fa-8573-4118-ab03-17659e607d18",
+            "tool_name": "record_daily_trace",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 0.98,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "0436152cf57239c1dbc4097221503ed219b661ff81c4a5edcdc49c456ffa8505",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "summary": "카페라는 단어를 읽었다",
+              "category": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T09:00:06Z",
+            "updated_at": "2026-12-02T09:00:06Z",
+            "completed_at": null,
+            "cancelled_at": null
+          }
+        ]
+      },
+      {
+        "path": "/agent/actions/5e96f3fa-8573-4118-ab03-17659e607d18/execute",
+        "body": {
+          "user_id": "e02bbc7e-7e68-4cb8-be59-541e9d6d7376"
+        },
+        "status": 200,
+        "response": {
+          "action": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "25be863f-1e63-498c-acdf-2ec260d5cb83",
+            "user_id": "e02bbc7e-7e68-4cb8-be59-541e9d6d7376",
+            "conversation_id": "00636d02-2ea0-46e0-8e95-b9e5f4dff6fb",
+            "message_id": "12696d62-c4bb-4d89-a16c-34c05d22fcbe",
+            "action_id": "5e96f3fa-8573-4118-ab03-17659e607d18",
+            "tool_name": "record_daily_trace",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "mode": "record",
+            "status": "completed",
+            "confidence": 0.98,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "0436152cf57239c1dbc4097221503ed219b661ff81c4a5edcdc49c456ffa8505",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": "2026-12-02T09:00:06.620927Z",
+            "lease_expires_at": null,
+            "attempt_count": 1,
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "0ed51dfe-21d4-4e83-9bfc-6e0f583c33ad",
+                "recorded": true
+              }
+            },
+            "arguments": {
+              "summary": "카페라는 단어를 읽었다",
+              "category": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T09:00:06Z",
+            "updated_at": "2026-12-02T09:00:06Z",
+            "completed_at": "2026-12-02T09:00:06.636596Z",
+            "cancelled_at": null
+          },
+          "executor_called": true,
+          "fenced": false,
+          "can_retry": false
+        }
+      }
+    ],
+    [
+      {
+        "path": "/agent/actions/plan",
+        "body": {
+          "user_id": "d6d86301-b4a0-4929-a984-84ac88bad150",
+          "conversation_id": "f7395397-33e9-4e45-8caa-0a4239d136eb",
+          "message_id": "3936e631-f9a8-4ea8-b38f-c84ccac2e53b",
+          "plans": [
+            {
+              "action_id": "e5d97afe-a2fb-4226-ad4d-c92f7b7bd3a7",
+              "action_type": "daily_life",
+              "intent": "record_daily_trace",
+              "tool_name": "record_daily_trace",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.91,
+              "requires_confirmation": false,
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "execution_order": 1,
+              "idempotency_key": "897868ba53ee93c67324619d993f993096d35a7201b5bf11c51b18309b9ec8e2",
+              "implemented": true,
+              "can_execute": false,
+              "policy_messages": [],
+              "arguments": {
+                "summary": "거기 갔음",
+                "category": null
+              }
+            }
+          ]
+        },
+        "status": 201,
+        "response": [
+          {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "f1ec3a3c-8e67-4c48-bcb5-8f3c90c2788a",
+            "user_id": "d6d86301-b4a0-4929-a984-84ac88bad150",
+            "conversation_id": "f7395397-33e9-4e45-8caa-0a4239d136eb",
+            "message_id": "3936e631-f9a8-4ea8-b38f-c84ccac2e53b",
+            "action_id": "e5d97afe-a2fb-4226-ad4d-c92f7b7bd3a7",
+            "tool_name": "record_daily_trace",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 0.91,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "897868ba53ee93c67324619d993f993096d35a7201b5bf11c51b18309b9ec8e2",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "summary": "거기 갔음",
+              "category": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T09:00:09Z",
+            "updated_at": "2026-12-02T09:00:09Z",
+            "completed_at": null,
+            "cancelled_at": null
+          }
+        ]
+      },
+      {
+        "path": "/agent/actions/e5d97afe-a2fb-4226-ad4d-c92f7b7bd3a7/execute",
+        "body": {
+          "user_id": "d6d86301-b4a0-4929-a984-84ac88bad150"
+        },
+        "status": 200,
+        "response": {
+          "action": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "f1ec3a3c-8e67-4c48-bcb5-8f3c90c2788a",
+            "user_id": "d6d86301-b4a0-4929-a984-84ac88bad150",
+            "conversation_id": "f7395397-33e9-4e45-8caa-0a4239d136eb",
+            "message_id": "3936e631-f9a8-4ea8-b38f-c84ccac2e53b",
+            "action_id": "e5d97afe-a2fb-4226-ad4d-c92f7b7bd3a7",
+            "tool_name": "record_daily_trace",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "mode": "record",
+            "status": "completed",
+            "confidence": 0.91,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "897868ba53ee93c67324619d993f993096d35a7201b5bf11c51b18309b9ec8e2",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": "2026-12-02T09:00:09.587666Z",
+            "lease_expires_at": null,
+            "attempt_count": 1,
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "5344ace5-8754-4b64-8436-4902f7a15f7b",
+                "recorded": true
+              }
+            },
+            "arguments": {
+              "summary": "거기 갔음",
+              "category": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T09:00:09Z",
+            "updated_at": "2026-12-02T09:00:09Z",
+            "completed_at": "2026-12-02T09:00:09.603796Z",
+            "cancelled_at": null
+          },
+          "executor_called": true,
+          "fenced": false,
+          "can_retry": false
+        }
+      }
+    ],
+    [],
+    [
+      {
+        "path": "/agent/actions/plan",
+        "body": {
+          "user_id": "87ac52ea-f05f-4f34-9749-167a6df9434a",
+          "conversation_id": "93db82ee-02a5-4a89-b611-ce61b37c18b2",
+          "message_id": "48d0d3ef-4cf8-4984-82ef-840c8c0b7efe",
+          "plans": [
+            {
+              "action_id": "95ca3edb-da8f-466e-bac3-509cf788b39e",
+              "action_type": "place",
+              "intent": "record_place_event",
+              "tool_name": "record_place_event",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.99,
+              "requires_confirmation": false,
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "execution_order": 1,
+              "idempotency_key": "87b8e22cba3e471447f0af4c453e44afc2f4fe06f8710842167b53f8c2a5a35d",
+              "implemented": true,
+              "can_execute": false,
+              "policy_messages": [],
+              "arguments": {
+                "place_name": "도서관",
+                "kind": "visit",
+                "preference": null,
+                "occurred_at": null,
+                "report_spans": null
+              }
+            },
+            {
+              "action_id": "bf6188fe-dae7-4ae3-a886-4ffe169a8c13",
+              "action_type": "daily_life",
+              "intent": "record_daily_trace",
+              "tool_name": "record_daily_trace",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.99,
+              "requires_confirmation": false,
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "execution_order": 2,
+              "idempotency_key": "17f702345d4751071e96ab1a0315883f6df47f08e48794d5b10e60908943d8e0",
+              "implemented": true,
+              "can_execute": false,
+              "policy_messages": [],
+              "arguments": {
+                "summary": "어제 도서관에 갔다",
+                "category": null
+              }
+            }
+          ]
+        },
+        "status": 201,
+        "response": [
+          {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "5abdbf5b-0732-4832-b80e-2ba4dd642220",
+            "user_id": "87ac52ea-f05f-4f34-9749-167a6df9434a",
+            "conversation_id": "93db82ee-02a5-4a89-b611-ce61b37c18b2",
+            "message_id": "48d0d3ef-4cf8-4984-82ef-840c8c0b7efe",
+            "action_id": "95ca3edb-da8f-466e-bac3-509cf788b39e",
+            "tool_name": "record_place_event",
+            "action_type": "place",
+            "intent": "record_place_event",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 0.99,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "87b8e22cba3e471447f0af4c453e44afc2f4fe06f8710842167b53f8c2a5a35d",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "place_name": "도서관",
+              "kind": "visit",
+              "preference": null,
+              "occurred_at": null,
+              "report_spans": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T09:00:15Z",
+            "updated_at": "2026-12-02T09:00:15Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "4f7654cc-80a3-4203-9455-cfc8af861596",
+            "user_id": "87ac52ea-f05f-4f34-9749-167a6df9434a",
+            "conversation_id": "93db82ee-02a5-4a89-b611-ce61b37c18b2",
+            "message_id": "48d0d3ef-4cf8-4984-82ef-840c8c0b7efe",
+            "action_id": "bf6188fe-dae7-4ae3-a886-4ffe169a8c13",
+            "tool_name": "record_daily_trace",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "mode": "record",
+            "status": "ready",
+            "confidence": 0.99,
+            "requires_confirmation": false,
+            "execution_order": 2,
+            "idempotency_key": "17f702345d4751071e96ab1a0315883f6df47f08e48794d5b10e60908943d8e0",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "summary": "어제 도서관에 갔다",
+              "category": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T09:00:15Z",
+            "updated_at": "2026-12-02T09:00:15Z",
+            "completed_at": null,
+            "cancelled_at": null
+          }
+        ]
+      },
+      {
+        "path": "/agent/actions/95ca3edb-da8f-466e-bac3-509cf788b39e/execute",
+        "body": {
+          "user_id": "87ac52ea-f05f-4f34-9749-167a6df9434a"
+        },
+        "status": 200,
+        "response": {
+          "action": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "5abdbf5b-0732-4832-b80e-2ba4dd642220",
+            "user_id": "87ac52ea-f05f-4f34-9749-167a6df9434a",
+            "conversation_id": "93db82ee-02a5-4a89-b611-ce61b37c18b2",
+            "message_id": "48d0d3ef-4cf8-4984-82ef-840c8c0b7efe",
+            "action_id": "95ca3edb-da8f-466e-bac3-509cf788b39e",
+            "tool_name": "record_place_event",
+            "action_type": "place",
+            "intent": "record_place_event",
+            "mode": "record",
+            "status": "completed",
+            "confidence": 0.99,
+            "requires_confirmation": false,
+            "execution_order": 1,
+            "idempotency_key": "87b8e22cba3e471447f0af4c453e44afc2f4fe06f8710842167b53f8c2a5a35d",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": "2026-12-02T09:00:15.312366Z",
+            "lease_expires_at": null,
+            "attempt_count": 1,
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "00e4adac-469f-433a-9b52-5f427592e539",
+                "recorded": true
+              }
+            },
+            "arguments": {
+              "place_name": "도서관",
+              "kind": "visit",
+              "preference": null,
+              "occurred_at": null,
+              "report_spans": null
+            },
+            "error_message": null,
+            "created_at": "2026-12-02T09:00:15Z",
+            "updated_at": "2026-12-02T09:00:15Z",
+            "completed_at": "2026-12-02T09:00:15.317254Z",
+            "cancelled_at": null
+          },
+          "executor_called": true,
+          "fenced": false,
+          "can_retry": false
+        }
+      },
+      {
+        "path": "/agent/actions/bf6188fe-dae7-4ae3-a886-4ffe169a8c13/execute",
+        "body": {
+          "user_id": "87ac52ea-f05f-4f34-9749-167a6df9434a"
+        },
+        "status": 200,
+        "response": {
+          "action": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "4f7654cc-80a3-4203-9455-cfc8af861596",
+            "user_id": "87ac52ea-f05f-4f34-9749-167a6df9434a",
+            "conversation_id": "93db82ee-02a5-4a89-b611-ce61b37c18b2",
+            "message_id": "48d0d3ef-4cf8-4984-82ef-840c8c0b7efe",
+            "action_id": "bf6188fe-dae7-4ae3-a886-4ffe169a8c13",
+            "tool_name": "record_daily_trace",
+            "action_type": "daily_life",
+            "intent": "record_daily_trace",
+            "mode": "record",
+            "status": "failed",
+            "confidence": 0.99,
+            "requires_confirmation": false,
+            "execution_order": 2,
+            "idempotency_key": "17f702345d4751071e96ab1a0315883f6df47f08e48794d5b10e60908943d8e0",
+            "confirmation_status": "not_required",
+            "confirmation_id": null,
+            "confirmed_at": null,
+            "rejected_at": null,
+            "processing_started_at": "2026-12-02T09:00:15.324911Z",
+            "lease_expires_at": null,
+            "attempt_count": 1,
+            "result": null,
+            "arguments": {
+              "summary": "어제 도서관에 갔다",
+              "category": null
+            },
+            "error_message": "executor_failed:DailyAdmissionRejected",
+            "created_at": "2026-12-02T09:00:15Z",
+            "updated_at": "2026-12-02T09:00:15Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "executor_called": true,
+          "fenced": false,
+          "can_retry": true
+        }
+      }
+    ]
+  ],
+  "budget": {
+    "requests": 431,
+    "generations": 224,
+    "input_tokens_counted_or_reserved": 3424862,
+    "cost_upper_usd": 3.4793800800000003,
+    "halt": null,
+    "active_case": null,
+    "output_tokens_observed": 53798,
+    "cap_generations_new": 256,
+    "caps": {
+      "requests": 680,
+      "input_tokens": 10000000,
+      "usd": 12.0,
+      "output_per_call": 8192
+    }
+  }
+}

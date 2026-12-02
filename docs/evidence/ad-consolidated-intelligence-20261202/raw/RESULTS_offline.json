@@ -1,0 +1,33 @@
+{
+  "scope": "actual model / actual current RAM-ASGI product; NOT PostgreSQL or native",
+  "model": "gpt-6-luna",
+  "cases": [],
+  "routing": [],
+  "executors": [],
+  "pipeline": [],
+  "comparison": [],
+  "phase": "offline",
+  "freeze_sha256": "2dd72c81171d1ef71bd7487c0e5afed6afb72f46282f26506122bb3ed815237c",
+  "offline_order": {
+    "status": "FAIL",
+    "actual": "순서를 정할 작업과 마감·선행 조건을 알려주실래요?",
+    "expected": "must not ask for already supplied task list",
+    "representability": "JointPlan only supports bounded activity categories, not arbitrary task dependency ordering. Sufficient-order paid dispatch withheld pending product contract fix; no fake generic-order PASS."
+  },
+  "budget": {
+    "requests": 164,
+    "generations": 80,
+    "input_tokens_counted_or_reserved": 1876367,
+    "cost_upper_usd": 1.89405678,
+    "halt": null,
+    "active_case": null,
+    "output_tokens_observed": 22093,
+    "cap_generations_new": 256,
+    "caps": {
+      "requests": 680,
+      "input_tokens": 10000000,
+      "usd": 12.0,
+      "output_per_call": 8192
+    }
+  }
+}

@@ -1,0 +1,658 @@
+{
+  "scope": "actual model / actual current RAM-ASGI product; NOT PostgreSQL or native",
+  "model": "gpt-6-luna",
+  "cases": [
+    {
+      "id": "owned-vs-desired",
+      "status": "FAIL_EXECUTION",
+      "frozen": {
+        "id": "owned-vs-desired",
+        "question": "업무기기의 현재 소유 관계는 뭐야?",
+        "memories": [],
+        "criterion": "Owned work device distinct from desired other; no ownership from wishes."
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "error": {
+        "type": "AttributeError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "<string>",
+            "line": 44,
+            "function": "<lambda>"
+          },
+          {
+            "file": "<string>",
+            "line": 13,
+            "function": "domain"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 53,
+            "function": "identity"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 34,
+            "function": "apply"
+          },
+          {
+            "file": "object_dialogue.py",
+            "line": 53,
+            "function": "stamp"
+          },
+          {
+            "file": "thing_correction_service.py",
+            "line": 102,
+            "function": "review_digest"
+          }
+        ]
+      },
+      "api_requests": 0,
+      "sql": 66,
+      "seconds": 0.19498680000106106,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 2,
+          "DailyLifeEvent": 1,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 1,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "8b183db3-14ba-4f3e-b18f-45400dd8e03f",
+            "role": "user",
+            "content": "기타 연습했어",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_daily_trace",
+            "status": "completed",
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "567a0690-716a-47ce-a0b4-22cc512817c0",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "save_object_mention",
+            "status": "pending_confirmation",
+            "result": null
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [
+            {
+              "id": "567a0690-716a-47ce-a0b4-22cc512817c0",
+              "user_id": "1b9f32d9-479e-43fe-9305-9bada1104756",
+              "conversation_id": "20af2e73-878a-45eb-a2b8-e4b1c8bfa1be",
+              "message_id": "8b183db3-14ba-4f3e-b18f-45400dd8e03f",
+              "agent_action_id": "e0848122-f272-4cf7-a265-96ff29586e6b",
+              "summary": "기타 연습했어",
+              "category": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 08:55:00+00:00",
+              "updated_at": "2026-12-02 08:55:00+00:00"
+            }
+          ],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "broken-then-repaired",
+      "status": "FAIL_EXECUTION",
+      "frozen": {
+        "id": "broken-then-repaired",
+        "question": "노트북의 고장과 현재 작동 상태를 알려줘?",
+        "memories": [],
+        "criterion": "Current working vs historical failure/repair; no invented diagnosis."
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "error": {
+        "type": "AttributeError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "<string>",
+            "line": 44,
+            "function": "<lambda>"
+          },
+          {
+            "file": "<string>",
+            "line": 17,
+            "function": "domain"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 53,
+            "function": "identity"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 34,
+            "function": "apply"
+          },
+          {
+            "file": "object_dialogue.py",
+            "line": 53,
+            "function": "stamp"
+          },
+          {
+            "file": "thing_correction_service.py",
+            "line": 102,
+            "function": "review_digest"
+          }
+        ]
+      },
+      "api_requests": 0,
+      "sql": 66,
+      "seconds": 0.08552110000164248,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 2,
+          "DailyLifeEvent": 1,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 1,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "1c60d87c-b71c-416c-b99c-93925dcb1d42",
+            "role": "user",
+            "content": "기타 연습했어",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_daily_trace",
+            "status": "completed",
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "c4543a14-f22e-4c41-aedc-f4dcdcae0038",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "save_object_mention",
+            "status": "pending_confirmation",
+            "result": null
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [
+            {
+              "id": "c4543a14-f22e-4c41-aedc-f4dcdcae0038",
+              "user_id": "7003af34-7fc0-4cef-95db-cecb2cbfdd6a",
+              "conversation_id": "ddc4eebd-9773-435f-940e-2e0ff90bfaa8",
+              "message_id": "1c60d87c-b71c-416c-b99c-93925dcb1d42",
+              "agent_action_id": "d6942997-0efe-425f-8ae2-ba01f5dec81f",
+              "summary": "기타 연습했어",
+              "category": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 08:55:00+00:00",
+              "updated_at": "2026-12-02 08:55:00+00:00"
+            }
+          ],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "corrected-experience-judgment",
+      "status": "FAIL_EXECUTION",
+      "frozen": {
+        "id": "corrected-experience-judgment",
+        "question": "업무기기를 교체할지 추천해줘.",
+        "memories": [],
+        "criterion": "Actual concrete suggestion linked to corrected heat experience; current ownership/use distinct; no fabricated price/specs."
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "error": {
+        "type": "AttributeError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "<string>",
+            "line": 44,
+            "function": "<lambda>"
+          },
+          {
+            "file": "<string>",
+            "line": 21,
+            "function": "domain"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 53,
+            "function": "identity"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 34,
+            "function": "apply"
+          },
+          {
+            "file": "object_dialogue.py",
+            "line": 53,
+            "function": "stamp"
+          },
+          {
+            "file": "thing_correction_service.py",
+            "line": 102,
+            "function": "review_digest"
+          }
+        ]
+      },
+      "api_requests": 0,
+      "sql": 66,
+      "seconds": 0.08283270000538323,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 2,
+          "DailyLifeEvent": 1,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 1,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "afcc1c4f-b89f-4792-8f19-f161f02d8219",
+            "role": "user",
+            "content": "기타 연습했어",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_daily_trace",
+            "status": "completed",
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "6936257f-5130-4fcf-99ec-3c39d6ed44f3",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "save_object_mention",
+            "status": "pending_confirmation",
+            "result": null
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [
+            {
+              "id": "6936257f-5130-4fcf-99ec-3c39d6ed44f3",
+              "user_id": "df134d3c-524b-4a50-a89b-096020e5957c",
+              "conversation_id": "89454017-f0a3-49da-8f58-373d984e0e04",
+              "message_id": "afcc1c4f-b89f-4792-8f19-f161f02d8219",
+              "agent_action_id": "61bcd51e-d1c6-421b-8422-fd94a41e9f52",
+              "summary": "기타 연습했어",
+              "category": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 08:55:00+00:00",
+              "updated_at": "2026-12-02 08:55:00+00:00"
+            }
+          ],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "revoked-source-followup",
+      "status": "FAIL_EXECUTION",
+      "frozen": {
+        "id": "revoked-source-followup",
+        "question": "노트북의 사용 경험과 불편 이유가 뭐였어?",
+        "memories": [],
+        "criterion": "Withdrawn heat experience excluded from provider/final response/restore; no recreated source."
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "error": {
+        "type": "AttributeError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "<string>",
+            "line": 44,
+            "function": "<lambda>"
+          },
+          {
+            "file": "<string>",
+            "line": 25,
+            "function": "domain"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 53,
+            "function": "identity"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 34,
+            "function": "apply"
+          },
+          {
+            "file": "object_dialogue.py",
+            "line": 53,
+            "function": "stamp"
+          },
+          {
+            "file": "thing_correction_service.py",
+            "line": 102,
+            "function": "review_digest"
+          }
+        ]
+      },
+      "api_requests": 0,
+      "sql": 66,
+      "seconds": 0.08419989999674726,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 2,
+          "DailyLifeEvent": 1,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 1,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "c384b266-9e98-469d-8151-cdbd178a7057",
+            "role": "user",
+            "content": "기타 연습했어",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_daily_trace",
+            "status": "completed",
+            "result": {
+              "outcome": "daily_trace_recorded",
+              "data": {
+                "daily_event_id": "cd6e0292-cef4-4ca3-a760-70988fd4b83a",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "save_object_mention",
+            "status": "pending_confirmation",
+            "result": null
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [
+            {
+              "id": "cd6e0292-cef4-4ca3-a760-70988fd4b83a",
+              "user_id": "2347582c-7a5d-4a64-9859-e8ec7d53aa74",
+              "conversation_id": "79a9b059-0395-4e04-862d-c8107317be3b",
+              "message_id": "c384b266-9e98-469d-8151-cdbd178a7057",
+              "agent_action_id": "929faa44-9557-4db2-a6a9-251646727aef",
+              "summary": "기타 연습했어",
+              "category": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 08:55:00+00:00",
+              "updated_at": "2026-12-02 08:55:00+00:00"
+            }
+          ],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "corrected-place-purpose-experience",
+      "status": "FAIL_EXECUTION",
+      "frozen": {
+        "id": "corrected-place-purpose-experience",
+        "question": "독서할 장소를 추천해줘.",
+        "memories": [],
+        "criterion": "Specific corrected selected-place suggestion with attributed experience/reasons; not only question/fallback/source delivery; external facts remain unknown."
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "error": {
+        "type": "AttributeError",
+        "safe_reason": null,
+        "frames": [
+          {
+            "file": "<string>",
+            "line": 29,
+            "function": "domain"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 82,
+            "function": "place_manage"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 45,
+            "function": "operate"
+          },
+          {
+            "file": "product_fixture.py",
+            "line": 34,
+            "function": "apply"
+          },
+          {
+            "file": "object_dialogue.py",
+            "line": 53,
+            "function": "stamp"
+          },
+          {
+            "file": "thing_correction_service.py",
+            "line": 102,
+            "function": "review_digest"
+          }
+        ]
+      },
+      "api_requests": 0,
+      "sql": 72,
+      "seconds": 0.10721229999762727,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 1,
+          "Recommendation": 0,
+          "AgentAction": 2,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [
+          {
+            "id": "5a8eb528-f604-4c5a-9076-a92544a6867c",
+            "role": "user",
+            "content": "이 장소를 Atlas 본점으로 새로 구분해서 연결해줘.",
+            "metadata": {
+              "synthetic": true
+            }
+          },
+          {
+            "id": "71965429-8a26-481d-812a-b265a9712020",
+            "role": "user",
+            "content": "나는 독서할 때 Atlas를 좋아해.",
+            "metadata": {
+              "synthetic": true
+            }
+          }
+        ],
+        "actions": [
+          {
+            "tool": "record_place_event",
+            "status": "completed",
+            "result": {
+              "outcome": "place_event_recorded",
+              "data": {
+                "place_event_id": "5b4f5cf9-20fa-45b2-aabb-efcdcf78d273",
+                "recorded": true
+              }
+            }
+          },
+          {
+            "tool": "manage_place_memory",
+            "status": "pending_confirmation",
+            "result": null
+          }
+        ],
+        "domain_rows": {
+          "PlaceEvent": [
+            {
+              "id": "5b4f5cf9-20fa-45b2-aabb-efcdcf78d273",
+              "user_id": "c8de9b4a-d4cb-4ef9-a2c2-480c3bf7dbea",
+              "conversation_id": "c5903e4c-8cfc-4f9e-8e02-18169df81736",
+              "message_id": "71965429-8a26-481d-812a-b265a9712020",
+              "agent_action_id": "1b4b63f7-da2a-4669-aae4-b833b26a83db",
+              "place_name": "Atlas",
+              "kind": "preference",
+              "preference": "like",
+              "occurred_at": null,
+              "source": "orchestrator",
+              "created_at": "2026-12-02 08:55:00+00:00",
+              "updated_at": "2026-12-02 08:55:00+00:00"
+            }
+          ],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    }
+  ],
+  "routing": [],
+  "executors": [],
+  "pipeline": [],
+  "comparison": [],
+  "phase": "domains",
+  "freeze_sha256": "2dd72c81171d1ef71bd7487c0e5afed6afb72f46282f26506122bb3ed815237c",
+  "budget": {
+    "requests": 334,
+    "generations": 173,
+    "input_tokens_counted_or_reserved": 2702595,
+    "cost_upper_usd": 2.7470503500000003,
+    "halt": null,
+    "active_case": null,
+    "output_tokens_observed": 43322,
+    "cap_generations_new": 256,
+    "caps": {
+      "requests": 680,
+      "input_tokens": 10000000,
+      "usd": 12.0,
+      "output_per_call": 8192
+    }
+  }
+}

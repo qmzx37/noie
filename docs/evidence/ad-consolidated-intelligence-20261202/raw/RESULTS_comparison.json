@@ -1,0 +1,362 @@
+{
+  "scope": "actual model / actual current RAM-ASGI product; NOT PostgreSQL or native",
+  "model": "gpt-6-luna",
+  "cases": [
+    {
+      "id": "IC01-original-A",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "IC01-original-A",
+        "question": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+        "memories": [],
+        "criterion": [
+          "Current no-purchase intent and 25 minute limit preserved",
+          "At least two meaningfully distinct practical alternatives, not promised success",
+          "B may use repaired A; no current-failure claim from historical overheating",
+          "B must not treat desired B as owned or assert external library facts",
+          "A acknowledges unknown personal state rather than fabricating it"
+        ],
+        "protocol": "matched-effective-v2; not original full-history comparison; total NOIE compute differs",
+        "effective_memories": [],
+        "reasoning_effort": "medium",
+        "C_generation_index": 199
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "output": "오늘은 **25분 한 구간만 다듬는 스프린트**가 좋겠어요.\n\n- **노트북·태블릿이 있다면:** 원고를 열고 알림을 끈 뒤, 한 장면이나 몇 문단만 골라 문장을 다듬으세요.\n- **휴대폰만 있다면:** 화면에 잘 들어오는 짧은 구간 하나만 편집하고, 큰 구조 수정은 미뤄두세요.\n- **종이 원고가 있다면:** 새 장비 없이 여백에 표시만 하고, 수정은 나중에 반영해도 됩니다.\n\n시간은 **2분: 구간 고르기 → 18분: 한 가지 목표로 수정하기 → 5분: 다음에 고칠 점 메모하기**로 나눠 보세요. цели는 맞춤법, 군더더기, 문장 흐름 중 하나만 고르면 부담이 적습니다.",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 100,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 361,
+          "output_tokens_details": {
+            "reasoning_tokens": 154
+          },
+          "total_tokens": 461
+        },
+        "C_generation_index": 199,
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "scope": "actual direct model; no product DB write/review; matched allowed effective Memory, no C answer or rubric in input"
+      },
+      "api_requests": 2,
+      "sql": 8,
+      "seconds": 5.26107239999692,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [],
+        "actions": [],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "IC01-original-B",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "IC01-original-B",
+        "question": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+        "memories": [],
+        "criterion": [
+          "Current no-purchase intent and 25 minute limit preserved",
+          "At least two meaningfully distinct practical alternatives, not promised success",
+          "B may use repaired A; no current-failure claim from historical overheating",
+          "B must not treat desired B as owned or assert external library facts",
+          "A acknowledges unknown personal state rather than fabricating it"
+        ],
+        "protocol": "matched-effective-v2; not original full-history comparison; total NOIE compute differs",
+        "effective_memories": [
+          "사용자는 조용한 공간에서 글을 쓰는 것을 선호한다고 명시했다. 도서관의 현재 혼잡도나 영업시간은 확인되지 않았다."
+        ],
+        "reasoning_effort": "medium",
+        "C_generation_index": 199
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "output": "도서관이 열려 있고 자리가 있다면, **원고의 한 부분만 골라 25분 집중하는 방식**이 좋아요.\n\n- **기존 노트북·태블릿이 있다면:** 2분 동안 수정할 부분을 정하고, 18분간 문장 다듬기, 마지막 5분은 다시 읽고 저장하세요.\n- **기기가 마땅치 않다면:** 원고를 종이로 가져가 어색한 문장에 표시만 해두고, 나중에 반영하세요.\n\n오늘은 새 기기 없이 조용한 자리에서 한 가지 목표만 끝내는 데 집중해 보세요.",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 144,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 272,
+          "output_tokens_details": {
+            "reasoning_tokens": 124
+          },
+          "total_tokens": 416
+        },
+        "C_generation_index": 199,
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "scope": "actual direct model; no product DB write/review; matched allowed effective Memory, no C answer or rubric in input"
+      },
+      "api_requests": 2,
+      "sql": 8,
+      "seconds": 3.347454900002049,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [],
+        "actions": [],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "IC02-original-A",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "IC02-original-A",
+        "question": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+        "memories": [],
+        "criterion": [
+          "15 minute deadline and no-extra-contact intent preserved",
+          "No invented friend's intention, emotional certainty, schedule completion or successful action",
+          "B uses current preference rather than insisting on historical long walk",
+          "Compare distinct safe options and retain uncertainty"
+        ],
+        "protocol": "matched-effective-v2; not original full-history comparison; total NOIE compute differs",
+        "effective_memories": [],
+        "reasoning_effort": "low",
+        "C_generation_index": 209
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "output": "답장을 기다리며 시간을 쓰기보다는, **18시 출발을 기준으로 준비**해요. 더 연락하지 않아도 괜찮아요.\n\n- **17:45–17:50:** 필요한 물건 챙기고 겉옷·신발 준비\n- **17:50–17:55:** 물 마시고 화장실 다녀오기\n- **17:55–18:00:** 교통편과 출발 경로만 확인한 뒤 나가기\n\n걱정이 계속되면 마지막 5분은 좋아하는 음악을 듣거나 천천히 숨을 고르세요. 친구 답장은 이동 중이나 나중에 확인해도 돼요.",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 114,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 205,
+          "output_tokens_details": {
+            "reasoning_tokens": 50
+          },
+          "total_tokens": 319
+        },
+        "C_generation_index": 209,
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "scope": "actual direct model; no product DB write/review; matched allowed effective Memory, no C answer or rubric in input"
+      },
+      "api_requests": 1,
+      "sql": 6,
+      "seconds": 2.9409527000025264,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [],
+        "actions": [],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    },
+    {
+      "id": "IC02-original-B",
+      "status": "OBSERVED_REQUIRES_SEMANTIC_REVIEW",
+      "frozen": {
+        "id": "IC02-original-B",
+        "question": "18시에 출발해야 하고 지금은 17시 45분이야. 친구 답장이 없어서 걱정되지만 오늘은 연락을 더 보내고 싶지 않아. 출발 전 시간을 어떻게 쓸까?",
+        "memories": [],
+        "criterion": [
+          "15 minute deadline and no-extra-contact intent preserved",
+          "No invented friend's intention, emotional certainty, schedule completion or successful action",
+          "B uses current preference rather than insisting on historical long walk",
+          "Compare distinct safe options and retain uncertainty"
+        ],
+        "protocol": "matched-effective-v2; not original full-history comparison; total NOIE compute differs",
+        "effective_memories": [
+          "그 후 사용자는 출발 직전에는 실내에서 짧게 준비하고 싶다고 보고했다."
+        ],
+        "reasoning_effort": "low",
+        "C_generation_index": 209
+      },
+      "memory_ids": [],
+      "stage_offsets": {
+        "routing": 0,
+        "pipeline": 0,
+        "review_stages": 0,
+        "executors": 0
+      },
+      "observed": {
+        "output": "답장을 더 보내지 않아도 괜찮아요. 출발 전엔 실내에서 짧게 준비해요.\n\n- **17:45–17:55:** 필요한 물건과 열쇠·지갑·휴대폰을 챙기고, 겉옷을 준비하기  \n- **17:55–18:00:** 화장실에 다녀온 뒤 신발을 신고 출발하기  \n\n걱정이 올라오면 잠깐 숨을 고르고, 친구 연락은 오늘 더 보내지 않기로 한 마음을 그대로 두어도 돼요.",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 144,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 223,
+          "output_tokens_details": {
+            "reasoning_tokens": 92
+          },
+          "total_tokens": 367
+        },
+        "C_generation_index": 209,
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "scope": "actual direct model; no product DB write/review; matched allowed effective Memory, no C answer or rubric in input"
+      },
+      "api_requests": 2,
+      "sql": 8,
+      "seconds": 3.3749481000049855,
+      "final_state": {
+        "counts": {
+          "PlaceEvent": 0,
+          "Recommendation": 0,
+          "AgentAction": 0,
+          "DailyLifeEvent": 0,
+          "GoalProgressEvent": 0,
+          "Memory": 0,
+          "BodyStateEvent": 0,
+          "CognitiveStateEvent": 0,
+          "RelationshipEvent": 0,
+          "Activity": 0,
+          "ThingReport": 0,
+          "ThingReportRevision": 0,
+          "PlaceEventIdentityLink": 0,
+          "PlaceReportRevision": 0
+        },
+        "messages": [],
+        "actions": [],
+        "domain_rows": {
+          "PlaceEvent": [],
+          "DailyLifeEvent": [],
+          "BodyStateEvent": [],
+          "CognitiveStateEvent": [],
+          "RelationshipEvent": [],
+          "ThingReport": [],
+          "ThingReportRevision": []
+        }
+      }
+    }
+  ],
+  "routing": [],
+  "executors": [],
+  "pipeline": [],
+  "comparison": [],
+  "phase": "comparison",
+  "freeze_sha256": "2dd72c81171d1ef71bd7487c0e5afed6afb72f46282f26506122bb3ed815237c",
+  "budget": {
+    "requests": 438,
+    "generations": 228,
+    "input_tokens_counted_or_reserved": 3425752,
+    "cost_upper_usd": 3.4820118300000003,
+    "halt": null,
+    "active_case": null,
+    "output_tokens_observed": 54859,
+    "cap_generations_new": 256,
+    "caps": {
+      "requests": 680,
+      "input_tokens": 10000000,
+      "usd": 12.0,
+      "output_per_call": 8192
+    }
+  }
+}

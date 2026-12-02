@@ -1,0 +1,376 @@
+{
+  "files": [
+    {
+      "path": "APPROVED_PLAN.json",
+      "size": 17120,
+      "sha256": "a7d2e0644853ddb3dd62661ffe3c3600e9ed4d9b98f1bf6d3c726c704eedc59a"
+    },
+    {
+      "path": "ASSESSMENT.json",
+      "size": 14512,
+      "sha256": "75da2fbb08a69bfe4c5921b28f0f17037162a095f73f064236a3a5553dfc21be"
+    },
+    {
+      "path": "BEFORE_AFTER.json",
+      "size": 526,
+      "sha256": "b5281299c994e88a8098bbc59fb114e72abb382c85139a03aa824cb1cb4a5827"
+    },
+    {
+      "path": "BUDGET_FINAL.json",
+      "size": 1072,
+      "sha256": "22b25c86eb2ad04c804a0c6ed26d74a2f2784a7c1b1bfeaa2e2ccb656cce96e8"
+    },
+    {
+      "path": "CASES_FROZEN.json",
+      "size": 14355,
+      "sha256": "2dd72c81171d1ef71bd7487c0e5afed6afb72f46282f26506122bb3ed815237c"
+    },
+    {
+      "path": "chrome/Memory/backend.log",
+      "size": 537,
+      "sha256": "552e33d2a60db1c711323630f1bc0f7863e02b18092cf08fadb5a75c75fa038e"
+    },
+    {
+      "path": "chrome/Memory/EVIDENCE.json",
+      "size": 6688,
+      "sha256": "34c4a08877c41d0f54d98376c547649e66bbd538d6a9def3412481c512a9db7a"
+    },
+    {
+      "path": "chrome/Memory/received.json",
+      "size": 14877,
+      "sha256": "7aaf5baa2117eb25422392795b9ad1403e21853572ba19bc97b8bcb87e4baa47"
+    },
+    {
+      "path": "chrome/Memory/received.png",
+      "size": 71629,
+      "sha256": "44217c3f0d9d14ce478f0ac557907008112da2476e3e988cefe0866ecd60db43"
+    },
+    {
+      "path": "chrome/Memory/restored-source-verified.json",
+      "size": 15372,
+      "sha256": "1da3b501cc8adc9cbac40b2f69574e6f01a30b67d88a8b1e3f261a56b887faaa"
+    },
+    {
+      "path": "chrome/Memory/restored-source-verified.png",
+      "size": 71491,
+      "sha256": "30b9fa0dcff4624be7d7774be1dbca4bde341804ae7a94390081cc6dc88a9181"
+    },
+    {
+      "path": "chrome/Memory/SETUP.json",
+      "size": 272,
+      "sha256": "05e7d0894494f7c0884d346d4258b6fabbe49918f0f1be5247401170efc3df5a"
+    },
+    {
+      "path": "chrome/ProvidedTasks/backend.log",
+      "size": 550,
+      "sha256": "b35665e188487ed00471a5acf29c5bcb677909f2a6d809801c25a8c5bd4720b4"
+    },
+    {
+      "path": "chrome/ProvidedTasks/EVIDENCE.json",
+      "size": 5046,
+      "sha256": "27dd1e64d1db48b11aeb55c4821e634fec5db9c4f0120169946d5d0806f5daa2"
+    },
+    {
+      "path": "chrome/ProvidedTasks/received.json",
+      "size": 11819,
+      "sha256": "47c711133878f3d99c131b82faf627d5ba2859e5cfb6187212c00fab93bccbcd"
+    },
+    {
+      "path": "chrome/ProvidedTasks/received.png",
+      "size": 54124,
+      "sha256": "72e5b3838b8499d7e6bfdb3dbebb1a25d070e3fa051b41cf3c468db1d2d47502"
+    },
+    {
+      "path": "chrome/ProvidedTasks/restored-source-verified.json",
+      "size": 11022,
+      "sha256": "6e5d1908206c540ec8deff792da5c002f1a56490645d092c7f2e6f5f11f291f9"
+    },
+    {
+      "path": "chrome/ProvidedTasks/restored-source-verified.png",
+      "size": 54124,
+      "sha256": "72e5b3838b8499d7e6bfdb3dbebb1a25d070e3fa051b41cf3c468db1d2d47502"
+    },
+    {
+      "path": "chrome/ProvidedTasks/SETUP.json",
+      "size": 279,
+      "sha256": "c35528ee0d8196157eb7c47c1a0c498ab00ef6cd4d94f6910acf74a14de63f37"
+    },
+    {
+      "path": "chrome/Question/backend.log",
+      "size": 542,
+      "sha256": "3056464f3daf8d2a926606dded57749da67d4537d4b167815315fc616376ed1f"
+    },
+    {
+      "path": "chrome/Question/EVIDENCE.json",
+      "size": 4597,
+      "sha256": "98286658324442675963e5be3cb3656283978613fe38066f3c3008dda5e354f9"
+    },
+    {
+      "path": "chrome/Question/received.json",
+      "size": 9703,
+      "sha256": "294f0efcdfb54a28d61c40f9b9967b00558d19a2d6a6ea957ed3b85c2ae025ee"
+    },
+    {
+      "path": "chrome/Question/received.png",
+      "size": 47470,
+      "sha256": "9db803a865ebefeebb87e1a7919a54452eefacca7dd3eb4465fe9a90ca59435e"
+    },
+    {
+      "path": "chrome/Question/restored-source-verified.json",
+      "size": 8772,
+      "sha256": "c41f4e47998671937f6116624f5ebd1d11ab69e62002191430d3e9b33d085cd3"
+    },
+    {
+      "path": "chrome/Question/restored-source-verified.png",
+      "size": 47470,
+      "sha256": "9db803a865ebefeebb87e1a7919a54452eefacca7dd3eb4465fe9a90ca59435e"
+    },
+    {
+      "path": "chrome/Question/SETUP.json",
+      "size": 253,
+      "sha256": "28986060e67fa64eb3868eb845560457c189ca4c9227da2c2a91d2795855d6af"
+    },
+    {
+      "path": "chrome/SUMMARY.json",
+      "size": 1080,
+      "sha256": "ae88e998e468093e924b9dee456322ae43454f46e52d42183f173b9c3453c451"
+    },
+    {
+      "path": "COMMIT_SOURCE_MATCH.json",
+      "size": 1355,
+      "sha256": "7feb18665ea1a5d46a9cdfd86d417fc8a1f055046cf026614c0a9ff0b32d40b3"
+    },
+    {
+      "path": "DOMAINS_FROZEN.json",
+      "size": 1316,
+      "sha256": "9edca2bf6b44601d1e99066fce23d832a830467f37f0ce6cc523342b53bf55d7"
+    },
+    {
+      "path": "focused/CU_EXPECTATIONS.json",
+      "size": 840,
+      "sha256": "776f3a26edfc9e348ed0b7d2d01581ea5775f48b33db6134b299afec1c8d0f00"
+    },
+    {
+      "path": "focused/EVIDENCE.json",
+      "size": 279333,
+      "sha256": "e4afadf85763f3d5bf2ddf45fc5ef133fed530155308b61b53974b2b830bea71"
+    },
+    {
+      "path": "focused/EXPECTATIONS.json",
+      "size": 955,
+      "sha256": "2e3f96dbb501c99495aa3c4a9ecac20e0e540345cd2a2261481a3a24d9a58183"
+    },
+    {
+      "path": "PLACE_DAILY_READBACK.json",
+      "size": 1635,
+      "sha256": "6db41887757eb35f77378922ab89eb1c965c607588f50faeb87c6e08ef4aba53"
+    },
+    {
+      "path": "raw/API_LEDGER.json",
+      "size": 9198933,
+      "sha256": "1e20c2b6d1c7ce82af101a18510094c73a955fb072b4b2c2bd9b637f0fb5a0e9"
+    },
+    {
+      "path": "raw/RESULTS_comparison.json",
+      "size": 14698,
+      "sha256": "a9042a27d87ceb1517e2eb51128b67b2c2e7bd75f9e2e8365d1d821c8652de16"
+    },
+    {
+      "path": "raw/RESULTS_core-env-repaired.json",
+      "size": 175336,
+      "sha256": "2e72b02a22ae547426d987e324cc70006c8d31e7b15ba5e7191bbeb86f181610"
+    },
+    {
+      "path": "raw/RESULTS_core.json",
+      "size": 223684,
+      "sha256": "543c424e5f6bc56de01e592f57c3236dab2bc7c7fa09b819b8eb8605048168de"
+    },
+    {
+      "path": "raw/RESULTS_domains-env-repaired.json",
+      "size": 80652,
+      "sha256": "cfbcd2011ce27487cf4580467b0ff1a9631932817564ae2c7d079ca8e993190d"
+    },
+    {
+      "path": "raw/RESULTS_domains-fixture-fixed.json",
+      "size": 1163480,
+      "sha256": "60b6ef35d3cbdac9fe7da90387fc51759f35ef77a2c1c1f95042f96726e59aa4"
+    },
+    {
+      "path": "raw/RESULTS_domains.json",
+      "size": 19821,
+      "sha256": "9eab1e703dbe6928e53cdfd4dbcda847ad117b6ce1377f3766c6e296f87fafcd"
+    },
+    {
+      "path": "raw/RESULTS_memory-product-fixed.json",
+      "size": 185645,
+      "sha256": "4448344de0ac707d2b62925c9d53ba2cc8475a83ba71e729983959f8f23757af"
+    },
+    {
+      "path": "raw/RESULTS_memory.json",
+      "size": 154101,
+      "sha256": "0efb79fbc18a0e87ac7a40bf993934b2e4d16cf1a87cf3b6404f29e543c2bf10"
+    },
+    {
+      "path": "raw/RESULTS_offline.json",
+      "size": 1143,
+      "sha256": "c0f04f8e2613ad791ee194553304752375fcd2e76186afb22ccabe2113c30896"
+    },
+    {
+      "path": "raw/RESULTS_place-fixture-corrected.json",
+      "size": 212575,
+      "sha256": "73793aabdf9ef09944dc29534ac5c69323bb33c3557e7558a72b11c5aa3b7b68"
+    },
+    {
+      "path": "raw/RESULTS_representatives.json",
+      "size": 365473,
+      "sha256": "ec4c88b0bb8e89615a2efe03394122c45af67c5b50e1e084ba5fac4f9bce2e2f"
+    },
+    {
+      "path": "raw/RESULTS_routing.json",
+      "size": 135517,
+      "sha256": "13e0b2be17b531b4756e6bfda89060c2baa5602f8dbf1c01a643a152e65c3889"
+    },
+    {
+      "path": "raw/WEB_CAPTURE.json",
+      "size": 1264,
+      "sha256": "e88d922d588990834ff6d03c71f00573caf6f68ff80f79db1310f091adfb2f9a"
+    },
+    {
+      "path": "REPORT.txt",
+      "size": 14518,
+      "sha256": "131dc9d88315e38ad3cb7d5411478f89604d4e81ee26e73402072bdfc43093ae"
+    },
+    {
+      "path": "runners/base_boundary.py",
+      "size": 9526,
+      "sha256": "b32f6e8b29fe2f7922fa544a479f75bb3b2132dd3acee816c5f08776ab74797a"
+    },
+    {
+      "path": "runners/case_driver.py",
+      "size": 7137,
+      "sha256": "e25fe8b47fe68c1dfc43605e5d1fceb8da046b1577a94baaedc5d36d10d8030f"
+    },
+    {
+      "path": "runners/check_source.py",
+      "size": 1120,
+      "sha256": "c6e96e9dba50160480efbb24bcd74b8e101bb87bfe963c8518f4808aa83e2d60"
+    },
+    {
+      "path": "runners/collect.py",
+      "size": 13654,
+      "sha256": "f82de22a9df23bd11a370a41dd9bdd79438e2303527ffda90690d202a46c0bb2"
+    },
+    {
+      "path": "runners/comparison_driver.py",
+      "size": 2886,
+      "sha256": "297cbd2e3e954a0d6cf1c85b6b7e2ad53b6e0f93887f18bde941f8c26a7f5fd7"
+    },
+    {
+      "path": "runners/core_trace.py",
+      "size": 796,
+      "sha256": "72da5201617e697a86f292adb9e714b3b6caa55861489d5df95280b41d9d60c0"
+    },
+    {
+      "path": "runners/domains_driver.py",
+      "size": 4125,
+      "sha256": "0ea627deac819d2589047733f881366b01b0413f2a9c83eab0f7dcd96d97ca7b"
+    },
+    {
+      "path": "runners/freeze_cases.py",
+      "size": 4576,
+      "sha256": "3cef32e0fb56fd9f9bc7ef7104f4fce731dd9651749a04ea1cbe515b2ad9b8ae"
+    },
+    {
+      "path": "runners/luna_boundary.py",
+      "size": 1948,
+      "sha256": "5b56fa5a887c7fdddc83cbb1e553b37bde065fddcc541eecd18f2c5f0de030db"
+    },
+    {
+      "path": "runners/memory_link_tests.py",
+      "size": 1219,
+      "sha256": "1de3c548a215f2ed4ffb47b6c130f07c561a7dc1805880f526d2ae3c1e882164"
+    },
+    {
+      "path": "runners/package.py",
+      "size": 3059,
+      "sha256": "f4c5fd2111d793541e559ba71499e632a7ba6a84bc728a49186bbb1ed0e31bac"
+    },
+    {
+      "path": "runners/pool_tests.py",
+      "size": 3952,
+      "sha256": "0ab6caaca96b71f55c7740d6fe0c6d44dd6ada7a8b33525e018a08f20992a41d"
+    },
+    {
+      "path": "runners/prepare.py",
+      "size": 1526,
+      "sha256": "a223f796af3e6689e80eeed50f7f54b715324dabc1a6037c41f9870a30eb611c"
+    },
+    {
+      "path": "runners/product_fixture.py",
+      "size": 5543,
+      "sha256": "64517e45aa8048a15347d7f6b30095916f2f540a4c86e34760b79006ed43cc7d"
+    },
+    {
+      "path": "runners/reservation_pool.py",
+      "size": 4319,
+      "sha256": "417e36adb58d4a5489e87f70c77e54d2d760cf84937095221b626af99120fe15"
+    },
+    {
+      "path": "runners/routing_driver.py",
+      "size": 1693,
+      "sha256": "0de058472f302fc8fe5672a7c0b5efe923a159abd08db5ffc0abf8628412e500"
+    },
+    {
+      "path": "runners/run_batch.py",
+      "size": 1474,
+      "sha256": "d23117a9cef52a0b37df0105c96ca94ac5d568bb8fbe96ca7f27e18c77a4d482"
+    },
+    {
+      "path": "runners/run_focused.py",
+      "size": 789,
+      "sha256": "522565b29b40f28baf30b21ac60f06083be3eacfd9e9be9ffd723ca256b600e4"
+    },
+    {
+      "path": "runners/task_inventory_tests.py",
+      "size": 1628,
+      "sha256": "2558f84af76da4e3083d23fceede4c0a2814277bfaf938ee137f7fe4bd074eff"
+    },
+    {
+      "path": "runners/web_backend.py",
+      "size": 1625,
+      "sha256": "24c6705cd615abf2292abd048e2d5d3f973b4505fc26a49f1cb0a136b364349d"
+    },
+    {
+      "path": "runners/web_batch.py",
+      "size": 3065,
+      "sha256": "dabc9a33636feb3db6c5d8a0d9ddd85265b694198af7870bbdf3b23ce77d8021"
+    },
+    {
+      "path": "SOURCE_CHECK.json",
+      "size": 851,
+      "sha256": "293aa276d7032b39eef8de16506aa305ca9c167768ed7cd513baf2212e553231"
+    },
+    {
+      "path": "WEB_MOBILE_SOURCE_MATCH.json",
+      "size": 167,
+      "sha256": "f4098e0ed06d3084bef9a503794569a95c741398ca5425e61dcb40c58c499afc"
+    },
+    {
+      "path": "WEB_SCOPE_CORRECTION.json",
+      "size": 1193,
+      "sha256": "af5b6c156259fa296da38eaf52532cf241f3f98bee6a378c328afa69d714a907"
+    },
+    {
+      "path": ".gitattributes",
+      "size": 74,
+      "sha256": "574dca45282c721e228acd15bf9aaeef98616404a08f68a929e460f25f1b6cd1"
+    }
+  ],
+  "excludes": [
+    "browser profiles",
+    "runtime dependencies",
+    "tokens/headers",
+    "operating data"
+  ],
+  "runner_note": "Historical snapshots. Default run is blocked by missing/halted continued ledger; no new approval implied."
+}

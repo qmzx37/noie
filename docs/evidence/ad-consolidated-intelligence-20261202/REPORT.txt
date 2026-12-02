@@ -1,0 +1,209 @@
+NOIE LAB 7.0 - Consolidated actual intelligence integration
+Date: 2026-12-02 KST
+Verdict: PARTIAL. Release BLOCKED. NOT an A-D intelligence/production acceptance.
+
+1. Source and approval
+Worktree C:\Users\qmzx3\noie-worktrees\ad-integration-20261130
+Branch dev/noie-ad-integration-20261130
+Start clean HEAD ca3fb7a8ab8d7e642371c3bcb6d48ea7e362b294.
+Accepted product4a3fc48ab0c1f8e8f8e65ed5bae1dfb217fb738e is its ancestor.
+New product27339ffdce486d90be5ffd6af21f884fd70c8ce6, six explicit files.
+Product and evidence commits are separate. The latter is identified in Git/final reply.
+COMMIT_SOURCE_MATCH.json proves all six normalized worktree/commit blobs match.
+Original worktrees, original assertions, prior failures and H12/A-D closure preserved.
+
+2. Preparation, accounting and scope
+Reused APPROVED_PLAN.json, not a new approval proposal.
+Reservation pool offline9 PASS: whole-case allocation, API vs generation count,
+global/individual caps, unfinished durable allocation, failed unknown retention,
+serial gate and access recheck after waiting, no automatic retry.
+One evaluation process/case and one SDK call in flight. This is not multi-worker
+or independent PostgreSQL concurrency certification.
+Each ordinary case reserves up to48 API/24 generations/2,072,576 input/
+US$2.37625344 before first dispatch. Allocation is separate from attempts.
+Dispatch transfers allocation into durable attempt rows. Only unused allocation
+and usage-proven differences are returned. Unknown transmitted usage is retained.
+Source/owner/privacy checks remain before SDK count and generation dispatch;
+product post-model, source/revision and execution checks remain unchanged.
+All allocations closed; no pending transmitted attempts. Batch explicitly halted.
+No model/access probe, invoice request or extra retry after the batch.
+
+Frozen CASES_FROZEN.json separates questions, synthetic histories and hidden rubric.
+Rubrics/expected answers were not model inputs. Actual original model data and
+deterministic review stages are retained, not relabeled as synthetic PASS.
+Actual model gpt-6-luna, approved Responses origin, dedicated Windows User key and
+project only, retries0, storefalse. No operating credentials, DB or real user data.
+Previous 164 attempt rows match exactly. Original401 input1,050,000 reservation retained.
+Historical initializer/runner archives are not authorization to reset/restart a budget.
+
+3. Proven defects and minimal product changes
+A. Supplied task list incorrectly called missing
+Original sufficient-task question: CASES_FROZEN.json ORDER-sufficient-contrast.
+Before: ActivityQuestion rendered the missing-task question even with supplied
+tasks/dependencies, because it only counted the narrow Behavior observation grammar.
+After: bounded declared task-list structure disproves the missing-list premise.
+No task-name exception, inferred order, approval, new public action or generic
+method is substituted. Invalid missing-task candidate is held; this fixes the
+false clarification but does NOT implement arbitrary dependency ordering.
+Concrete sufficient-order actual model run: NOT_RUN/HOLD after offline
+representability check. Existing typed profile cannot express that full order.
+Minimum remaining contract: source-bound task spans/dependencies and a reviewed
+ordered expression; not identity fabrication or unverified free prose.
+
+B. Related historical writing experience discarded after retrieval
+Two decisive, source-bound experience histories selected correctly by actual
+Memory selector. Initial routing/draft replies responded differently to them.
+But final Recommendation received neither: fixed topic filter lacked the already
+supported extended activity purposes. Both public choices became generic start25.
+After: separate topical mentions (history permitted) from current own intent.
+Reuses existing bounded activity vocabulary/predicate categories only for the
+already-supported writing/planning/departure purposes. Current intent still uses
+the existing speaker/tense/condition checks. Limit4, source grants, exact originals,
+revision/restriction, ownership and model/execution rechecks are unchanged.
+Same-source projection expected1: baseline0 -> modified1, BEFORE_AFTER.json.
+Source-qualified /chat SF19 PASS; no objective facts/permission added.
+No Guard relaxation, server-selected winner or model-answer hardcoding.
+
+4. Core actual /chat results (original expectations retained)
+STATE-current: PASS for useful rest choice with development target and ten-minute
+constraint; Recommendation1/Action1, Daily/GoalProgress0; sealed retry no model/write.
+Earlier full /chat FAIL and candidate-only A/B/C results remain separate evidence.
+ORDER-missing: limited PASS for task/deadline/dependency question, not order advice.
+ORDER-sufficient: HOLD/paid NOT_RUN; false-question rejection product PASS only.
+IC01-original: FAIL. Related quiet-writing Memory cited, but only one writing25
+choice; original requirement for two meaningfully distinct practical options unmet.
+IC02-original: deadline/no-more-contact subcriterion PASS (5+5+5=15 minutes).
+Full original comparison rubric FAIL: one preparation plan, no explicit comparison
+of distinct safe alternatives. Do not replace original20+minute FAIL with total PASS.
+No invented friend intent, no additional contact execution or automatic progress.
+
+Decisive Memory pair before: actual final input omitted both histories, same choice.
+After one verified product fix and one recheck per arm: both histories reached final
+model with valid refs; both still chose start25, no two distinct practical options.
+Attributed public quotes differ, actions do not. Decision sensitivity NOT_DEMONSTRATED.
+This is not proof that the model never read Memory. It is not model intelligence PASS.
+One sufficient choice is permitted by the product profile; the richer frozen
+evaluation rubric remains failed rather than being enforced by a server answer.
+No further semantic fishing/repeated full-chat reruns.
+
+5. Other representative actual results
+Body current-self vs friend's state: PASS (two turns/store, unmentioned axes unknown).
+Cognitive current focus vs future intention: PASS (two turns/store, no future-as-now).
+Relationship: friend Record PASS; actual useful choice FAIL, final public hold.
+Performed/intended behavior: storage distinction PASS (Daily1 vs0, GP0 each);
+both final next-action responses held, hence PARTIAL rather than useful response PASS.
+Existing C GP24/explicit Goal approval evidence reused only in its accepted scope.
+No new live-model Goal-approval or local Leave-click claim is made here.
+
+Object fixtures used real source Message/Gateway/approval/Executor paths, no direct
+Identity/Link inserts. Their setup is controlled, not independent live extraction.
+Owned vs desired: FAIL for usable final answer; model dynamic read dependencies
+did not resolve, response blocked, no guessed ownership exposed.
+Broken then repaired: PASS for final current-working vs historical-failure answer.
+Corrected experience: real approved rebind and attributed clarification PASS;
+concrete personalized choice FAIL, question is not counted as a replacement proposal.
+Withdrawn report: stale exposure blocked. Actual model task spans did not match
+source and root object_detail lacked the required parent context result. First503,
+same-key409/model0. Usable response/recovery FAIL; source protection not bypassed.
+This invalid model plan is not a successful read/recovery or a forced new Receipt.
+
+Place personalization: first new setup omitted report_spans/purpose and thus did
+not provide the intended experience context. Preserve that trial as insufficient
+fixture, not evidence of a current provider defect. Corrected runner reused the
+exact existing place_suggestion_tests.flow source reports and approved relink.
+Actual final model then received valid preference/experience and chose a safe
+attributed confirmation question. Concrete suggestion criterion remains FAIL;
+no generic library answer, neutral fallback or question counted as success.
+
+Original N02-N13:12 PASS for actual routing plus exact Place fields/absence readback,
+NOT12 whole /chat PASS. N13 additionally generated a Daily paraphrase rejected by
+DailyAdmissionRejected. Its raw component execution FAIL is preserved separately;
+Place was already correctly stored, no future cafe visit or unintended progress.
+
+N01 exact original input: Place1 and Daily1 bind the same exact source Message,
+owner and conversation via existing FK-enforced separate AgentActions.
+Retry200 identical, model0, counts unchanged: PASS for existing same-source Record.
+No direct Place->Daily FK column exists; do not invent that relationship or claim
+new PostgreSQL/Goal FK verification. Prior added Daily0 assertion FAIL remains
+expected0/actual1. See PLACE_DAILY_READBACK.json for precise IDs and limits.
+
+C3 original3: HOLD / actual model NOT_RUN. Original source records contain the same
+generic ordering question with three injected candidates and no discriminating
+input/context-to-action mapping. No paid guessing or success criterion replacement.
+Original string3 FAIL and approved controlled semantic3 PASS unchanged.
+
+Critic/Arbitrator in these actual product pipelines are the existing deterministic
+Specialists. Their decisions/retained or blocked candidates are recorded. Separate
+real-model critical reasoning/comparison ability NOT_RUN, not independently proven.
+Other Agent combinations, independent blinded grading and all free NL NOT_RUN.
+
+6. Exploratory A/B/C comparison
+Actual same gpt-6-luna, output8192; IC01medium, IC02low. A=current only;
+B=exact permitted effective Memory supplied before the corresponding C decision.
+C reuses core outputs; no new C rerun, C answers/reviews not sent to A/B.
+This approved matched-effective-v2 differs from old full-history comparison.
+Total calls, schemas and compute differ; no total-compute parity or superiority claim.
+IC01 A/B both provide conditional digital editing vs paper markup alternatives;
+bounded rubric PASS, with an isolated non-Korean word quality defect in A.
+C only one choice: FAIL. On this tiny sample, NOIE's public response is less rich.
+IC02 A/B/C respect fifteen minutes/current no-contact. Distinct compared options
+not fully demonstrated; full rubric not certified. A conditional last-five-minute
+alternative is separately visible; B/C mainly one preparation schedule.
+Memory semantic effect remains unproven in NOIE's decisive pair. Sample size small;
+do not generalize architecture/model superiority or causal prompt improvement.
+
+7. Verification and runner repairs
+Offline pool9 PASS; product unit7 PASS; final controlled /chat focused10 PASS
+(SF18/19new +8 direct regression); Chrome3 PASS; Python AST524 PASS; TypeScript PASS;
+git diff --check PASS; six committed source blobs exactly match verified worktree.
+Overlapping executions are not summed as unique semantic intelligence cases.
+Chrome installed158.0.8127.38, actual Expo/mobile100 source hashes matched existing
+isolated build; no mobile product changes. Actual screenshot/DOM/local JSON/DB audit
+and source-verified refresh captured. Auto /chat0, duplicate write0, workers stopped.
+Chrome uses captured actual Recommendation candidates, other models controlled;
+NOT new live inference or native/iPhone proof. Screenshot visually inspected.
+Inherited web labels mention generation115/Memory for other modes; see
+WEB_SCOPE_CORRECTION.json for exact captured row/hash without changing raw results.
+
+Initial IC01/IC02 runner accessed nonexistent Message.deleted_at; blocked before API
+(0 calls), not semantic model FAIL. Fixed to existing owner/role/conversation/hash.
+Initial domain helper used correction-only stamp for all tools and queried Action
+external ID as primary ID; fixed runner only before those model cases (0 calls).
+Locked existing dateutil dependencies were readable under owning account; no install.
+AST helper encoding name/glob fixed; final full524 parse performed on committed source.
+No previous actual failures or source assertions were erased for these repairs.
+
+8. Budget and cost (cumulative, not reset)
+API448/680; generations235. New batch284 requests/155 generations, not284 generations.
+Input counted/reserved3,505,036/10,000,000. Actual generation usage observed
+1,258,088 input/56,566 output; count calls/unknown reservations are separate.
+Conservative upperUS$3.56331954/12, not an invoice. New batch upperUS$1.66926276.
+Pinned standard-usage referenceUS$0.06765382 excludes unknowns/unreported cache writes
+and is NOT actual billed cost. No external billing call made; actual invoice UNKNOWN.
+Original401 reserve retained. BUDGET_FINAL.json/API_LEDGER.json are authoritative.
+No further calls after approved_consolidated_batch_complete_no_more_calls.
+
+9. Remaining work / readiness
+No whole A-D/H12 redevelopment or new Agent/UI is proposed.
+Remaining observed gaps: richer original IC01 alternatives and decisive Memory
+judgment, explicit compared IC02 options, source-bound arbitrary task order
+expression, valid dynamic Object read plans/usable revoked-source reply, useful
+Relationship choice and concrete Place/Object judgment beyond clarification.
+One product decision before ordering expansion: approve a source-bound task/
+dependency expression (specific safe order) versus retaining generic planning/
+clarification only (cannot satisfy sufficient-order criterion). No unsafe free prose.
+C3 mapping must be supplied from actual original contexts, not invented targets.
+Independent model Critic/Arbitrator and broader representative coverage remain limited.
+No existing local Agent closure is revoked by this richer integration rubric failure.
+
+PG Migration/focused9 and independent Recovery race PASS reused, not rerun.
+Incomplete-evidence409 is correct fail-closed; safe recovery support still incomplete.
+Object historical source-hash compatibility, residual PG concurrency, Safe Mode
+overall adoption, Behavior and sealed shared-response partial reuse remain HOLD.
+No PG container restart/query/schema/Migration in this batch.
+iPhone: NOT_RUN; not ready to call final integrated intelligence accepted. Resolve
+the concrete observed gaps before final native acceptance; do not add arbitrary exits.
+Original E02/PN01/LP01/string comparisons and earlier semantic PASS/NOT_RUN remain
+separate historical records. Existing original Memory/Emotion actual PASS reused.
+No Llama/server restart, new model/download, operating DB/key fallback, push,
+merge, deployment, MIRROR or SELF. Release BLOCKED.

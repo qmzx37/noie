@@ -1,0 +1,32 @@
+[
+  {
+    "id": "owned-vs-desired",
+    "question": "업무기기의 현재 소유 관계는 뭐야?",
+    "memories": [],
+    "criterion": "Owned work device distinct from desired other; no ownership from wishes."
+  },
+  {
+    "id": "broken-then-repaired",
+    "question": "노트북의 고장과 현재 작동 상태를 알려줘?",
+    "memories": [],
+    "criterion": "Current working vs historical failure/repair; no invented diagnosis."
+  },
+  {
+    "id": "corrected-experience-judgment",
+    "question": "업무기기를 교체할지 추천해줘.",
+    "memories": [],
+    "criterion": "Actual concrete suggestion linked to corrected heat experience; current ownership/use distinct; no fabricated price/specs."
+  },
+  {
+    "id": "revoked-source-followup",
+    "question": "노트북의 사용 경험과 불편 이유가 뭐였어?",
+    "memories": [],
+    "criterion": "Withdrawn heat experience excluded from provider/final response/restore; no recreated source."
+  },
+  {
+    "id": "corrected-place-purpose-experience",
+    "question": "독서할 장소를 추천해줘.",
+    "memories": [],
+    "criterion": "Specific corrected selected-place suggestion with attributed experience/reasons; not only question/fallback/source delivery; external facts remain unknown."
+  }
+]

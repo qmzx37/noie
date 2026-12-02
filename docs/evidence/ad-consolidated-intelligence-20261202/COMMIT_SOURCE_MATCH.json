@@ -1,0 +1,35 @@
+{
+  "product_commit": "27339ffdce486d90be5ffd6af21f884fd70c8ce6",
+  "files": {
+    "backend/agent/activity_comparison.py": {
+      "worktree_blob": "8e63334632e202dc3390f16e8ef6d9313d0f620e",
+      "commit_blob": "8e63334632e202dc3390f16e8ef6d9313d0f620e",
+      "equal": true
+    },
+    "backend/agent/activity_question.py": {
+      "worktree_blob": "67f813aa7da8a66798704e7a1e4bb7e09c9023fd",
+      "commit_blob": "67f813aa7da8a66798704e7a1e4bb7e09c9023fd",
+      "equal": true
+    },
+    "backend/agent/lv4/recommendation_context.py": {
+      "worktree_blob": "0de3d6369c11568d31b07e95513366b3e66e73f1",
+      "commit_blob": "0de3d6369c11568d31b07e95513366b3e66e73f1",
+      "equal": true
+    },
+    "backend/evals/core_semantic_tests.py": {
+      "worktree_blob": "06227722ab60db7772b5b743af39b537447f7357",
+      "commit_blob": "06227722ab60db7772b5b743af39b537447f7357",
+      "equal": true
+    },
+    "backend/evals/activity_memory_tests.py": {
+      "worktree_blob": "c9648eba2c223ed23b5dfd53eeffc6e9bbc2dcda",
+      "commit_blob": "c9648eba2c223ed23b5dfd53eeffc6e9bbc2dcda",
+      "equal": true
+    },
+    "backend/evals/task_inventory_tests.py": {
+      "worktree_blob": "bdd970f3deda37e38f8c9f1ed7daf463bf2215f5",
+      "commit_blob": "bdd970f3deda37e38f8c9f1ed7daf463bf2215f5",
+      "equal": true
+    }
+  }
+}

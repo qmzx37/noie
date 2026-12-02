@@ -1,0 +1,17 @@
+{
+  "memory": {
+    "same_source": true,
+    "expected_count": 1,
+    "baseline_count": 0,
+    "modified_count": 1,
+    "live_before": "raw/RESULTS_memory.json",
+    "live_after": "raw/RESULTS_memory-product-fixed.json",
+    "judgment_change": "NOT_DEMONSTRATED"
+  },
+  "tasks": {
+    "original": "raw/RESULTS_offline.json",
+    "expected": "Do not ask missing task list when supplied",
+    "after": "focused/EVIDENCE.json id=SF18",
+    "actual_concrete_order": "HOLD; not a generic planning-method PASS"
+  }
+}

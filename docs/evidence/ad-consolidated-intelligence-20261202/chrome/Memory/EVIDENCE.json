@@ -1,0 +1,182 @@
+{
+  "id": "Memory",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "captured actual fixed Memory Recommendation replay; other models controlled, not fresh live /chat",
+  "status": "PASS",
+  "auto_chat_on_reload": 0,
+  "storage_unchanged": true,
+  "duplicates": 0,
+  "after": {
+    "fingerprint": "50af622b3fde1c265f71f90782dc60632af41d50b1a3b08abc8c5795d08a916c",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": [
+      {
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "result": {
+          "outcome": "recommendation_suggested",
+          "data": {
+            "recommendation_id": "4207aa12-e121-4321-919b-1c3b77233b4d",
+            "recorded": true
+          }
+        }
+      }
+    ]
+  },
+  "before": {
+    "fingerprint": "ab1e064bc55b6938d7792c777ed57d4f49eacbbf5ec481974153e77e1713c10e",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": []
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "de3f1e1d-3e60-4732-83ae-65f4aee9265d"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+        "messages": [],
+        "request_id": "77576ae2-a8ec-4f25-b227-8fc272da0379",
+        "conversation_id": "d74f182d-b2ec-4afb-98b8-b48a517eb898"
+      },
+      "SQL": 506,
+      "DML": 15,
+      "status": 200,
+      "response": {
+        "reply": "당시 사용자 보고 \"원고를 다듬을 때 문장부터 고치면 전체 흐름을 놓쳐 다시 고치는 일이 많았어. 전체 구성과 수정 기준을 먼저 살폈을 때 덜 헤맸어.\"를 현재 글 다듬기의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요.",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "d74f182d-b2ec-4afb-98b8-b48a517eb898",
+        "user_message_id": "b7423ef1-da05-48fe-bc9a-41e4f24bc016",
+        "request_id": "77576ae2-a8ec-4f25-b227-8fc272da0379",
+        "proposal_view": {
+          "content_role": "proposal",
+          "activity_evidence": "not_established_by_this_proposal",
+          "execution_authority": "none"
+        }
+      }
+    },
+    {
+      "path": "/extract-daily-trace",
+      "method": "POST",
+      "body": {
+        "text": "새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?",
+        "current_date": "2026-12-02"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "de3f1e1d-3e60-4732-83ae-65f4aee9265d"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=d74f182d-b2ec-4afb-98b8-b48a517eb898&message_id=b7423ef1-da05-48fe-bc9a-41e4f24bc016",
+      "method": "GET",
+      "body": null,
+      "SQL": 47,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "d74f182d-b2ec-4afb-98b8-b48a517eb898",
+        "message_id": "b7423ef1-da05-48fe-bc9a-41e4f24bc016",
+        "content_role": "proposal",
+        "state": "allowed",
+        "reply": "당시 사용자 보고 \"원고를 다듬을 때 문장부터 고치면 전체 흐름을 놓쳐 다시 고치는 일이 많았어. 전체 구성과 수정 기준을 먼저 살폈을 때 덜 헤맸어.\"를 현재 글 다듬기의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요."
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

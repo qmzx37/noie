@@ -1,0 +1,97 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n18:01\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 연결 전환 검증\n+\n작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.\nnoie 답변\n일반 답변\n추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\n상태 요약\nSynthetic state\n감정 분석\n작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.\n1차 반응\n호감 like\nMid\n불호 dislike\nLow\n2차 감정 8축\nF 공포\nLow\nA 분노\nLow\nD 우울\nLow\nJ 기쁨\nLow\nC 호기심\nLow\nG 욕구\nLow\nT 긴장\nLow\nR 안정\nLow\nsource\nrule_based\n저장 판단 보기\n개발자 정보 보기\n전송",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"f298e361-1566-4f14-9441-6af12a0dfc8d\",\"messages\":[{\"id\":\"user-1796202061177-2104fo394dih\",\"role\":\"user\",\"text\":\"작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T09:01:01.177Z\"},{\"id\":\"assistant-1796202061177-o44ujhudl4d\",\"role\":\"assistant\",\"text\":\"추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\",\"reply\":\"추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\",\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"f298e361-1566-4f14-9441-6af12a0dfc8d\",\"messageId\":\"fc8b95ce-c935-4e55-9506-610173b6674b\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.\",\"normalizedText\":\"작업은 자료 수집 분석 보고서 작성이야 분석은 자료 수집 뒤에 하고 보고서는 분석 뒤에 써야 해 작업 순서를 추천해줘\",\"confidence\":0.98,\"isOtherPerson\":true,\"reason\":\"다른 사람 이야기라 사용자 저장 제안을 만들지 않음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T09:01:01.177Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T09:01:01.394Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "660926390660c0fb3a83e978ecb58aeb5b5a4abda011cf0eb06ff57e6a56e4f4",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": []
+  },
+  "observer": {
+    "installedAt": 8.5,
+    "readyState": "loading",
+    "mutationCount": 26,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 80.10000000149012,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 80.30000000447035,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 80.30000000447035,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 80.30000000447035,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 80.30000000447035,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 80.30000000447035,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 80.30000000447035,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 80.30000000447035,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 80.30000000447035,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 80.30000000447035,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 80.30000000447035,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 80.30000000447035,
+        "kind": "added",
+        "text": "18:01"
+      }
+    ],
+    "responses": [
+      {
+        "at": 118.5,
+        "status": 200
+      }
+    ],
+    "storage": [
+      {
+        "at": 84.80000000447035,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"f298e361-1566-4f14-9441-6af12a0dfc8d\",\"messages\":[{\"id\":\"user-1796202061177-2104fo394dih\",\"role\":\"user\",\"text\":\"작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T09:01:01.177Z\"},{\"id\":\"assistant-1796202061177-o44ujhudl4d\",\"role\":\"assistant\",\"text\":\"추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\",\"reply\":\"추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\",\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"f298e361-1566-4f14-9441-6af12a0dfc8d\",\"messageId\":\"fc8b95ce-c935-4e55-9506-610173b6674b\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.\",\"normalizedText\":\"작업은 자료 수집 분석 보고서 작성이야 분석은 자료 수집 뒤에 하고 보고서는 분석 뒤에 써야 해 작업 순서를 추천해줘\",\"confidence\":0.98,\"isOtherPerson\":true,\"reason\":\"다른 사람 이야기라 사용자 저장 제안을 만들지 않음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T09:01:01.177Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T09:01:01.394Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"f298e361-1566-4f14-9441-6af12a0dfc8d\",\"messages\":[{\"id\":\"user-1796202061177-2104fo394dih\",\"role\":\"user\",\"text\":\"작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T09:01:01.177Z\"},{\"id\":\"assistant-1796202061177-o44ujhudl4d\",\"role\":\"assistant\",\"text\":\"추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\",\"reply\":\"추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.\",\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"f298e361-1566-4f14-9441-6af12a0dfc8d\",\"messageId\":\"fc8b95ce-c935-4e55-9506-610173b6674b\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.\",\"normalizedText\":\"작업은 자료 수집 분석 보고서 작성이야 분석은 자료 수집 뒤에 하고 보고서는 분석 뒤에 써야 해 작업 순서를 추천해줘\",\"confidence\":0.98,\"isOtherPerson\":true,\"reason\":\"다른 사람 이야기라 사용자 저장 제안을 만들지 않음\"},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T09:01:01.177Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T09:01:01.394Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}

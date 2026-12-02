@@ -130,3 +130,52 @@ No production credentials/DB/Migration, external service/model download, paid AP
 push, merge or deployment. Mobile unchanged; TypeScript and full browser suites
 were not rerun. The documentation/evidence commit is separate from the product
 commit above; its exact SHA is available in the local Git log and final report.
+
+## Consolidated Live Batch, 2026-12-02
+
+Current evidence: [Consolidated Report](evidence/ad-consolidated-intelligence-20261202/REPORT.txt),
+[Semantic Assessment](evidence/ad-consolidated-intelligence-20261202/ASSESSMENT.json),
+[Budget](evidence/ad-consolidated-intelligence-20261202/BUDGET_FINAL.json).
+Earlier sections and failures remain historical evidence, not current API limits.
+
+- Product `27339ffdce486d90be5ffd6af21f884fd70c8ce6`: reject a false
+  missing-task question when a bounded task inventory is supplied, and retain
+  relevant historical activity Memory in final Recommendation projection.
+  Existing source, permission, revision, approval, Guard and Receipt checks remain.
+- Actual State `/chat` useful-choice PASS; missing-order question limited PASS.
+  Sufficient-order actual dispatch HOLD after offline representability check,
+  not a generic planning-method success.
+- Original IC01 FAIL: one option, not two distinct practical alternatives.
+  Decisive Memory now reaches the final model, but both histories still yield
+  the same action. Different refs/attributed quotes are not cognitive success.
+- IC02 fifteen-minute/no-extra-contact subcriterion PASS; full frozen comparison
+  rubric remains FAIL. Original time violation is preserved separately.
+- Actual Body/Cognitive self/tense storage and repaired Object current-state
+  answer PASS in their representative scopes. Relationship choice, dynamic Object
+  read/revoked-source usable response, concrete Place/Object personalization
+  remain failed or limited. Clarification is not a concrete recommendation PASS.
+- Place N02-N13 actual routing/Place fields12 PASS, not12 full chats. N13 extra
+  Daily candidate rejected; its raw execution FAIL remains separate. N01 exact
+  same-Message Place1/Daily1 and same-key no-write/model retry PASS in RAM;
+  no new direct Place-Daily FK or PostgreSQL proof. Original Daily0 FAIL retained.
+- C3 original3 actual cases HOLD: no distinct original input/context mapping.
+  Original string3 FAIL and approved controlled semantic3 PASS remain separate.
+- Exploratory matched-effective A/B/C comparison does not establish superiority.
+  IC01 direct A/B responses had richer conditional alternatives than NOIE's one
+  option in this sample. Existing Critic/Arbitrator are deterministic; independent
+  real-model reviewer intelligence is not certified by their product execution.
+- Offline pool9, unit7, focused product10, actual Chrome3, AST524 and TypeScript
+  PASS are separate scopes with overlap, not a sum of unique intelligence cases.
+  Chrome replays actual captured candidates, auxiliary models controlled;
+  source-verified refresh/no automatic chat/no duplicates. Mobile unchanged.
+- Cumulative448 API/235 generations, counted-reserved input3,505,036,
+  conservative upperUS$3.56331954 of approved680/10M/US$12. Original164 rows
+  and unknown401 reservation preserved. Actual invoice UNKNOWN. Batch halted;
+  no additional request was made to consume remaining budget.
+
+Integration PARTIAL; Release BLOCKED. iPhone NOT_RUN and final integrated
+intelligence acceptance not ready. No new model, UI, Agent, operating connection,
+PG rerun, push, merge or deployment. Existing PG Migration/Recovery race PASS
+is reused; incomplete-evidence409 remains correct fail-closed with safe recovery
+support incomplete. Object legacy compatibility, residual PG concurrency,
+Safe Mode, Behavior and shared-response partial reuse HOLD remain.

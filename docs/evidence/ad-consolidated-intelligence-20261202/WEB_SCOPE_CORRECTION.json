@@ -1,0 +1,20 @@
+{
+  "Question": {
+    "actual_generation_index": 187,
+    "original_case": "ORDER-missing",
+    "scope": "Captured actual Recommendation replay through current RAM /chat in actual Chrome; auxiliary model outputs controlled, not fresh inference",
+    "raw_label_issue": "Inherited old fixture label115/Memory; this source-verified mapping corrects labels, not observations/assertions"
+  },
+  "ProvidedTasks": {
+    "actual_generation_index": 187,
+    "original_case": "ORDER-missing",
+    "scope": "Captured actual Recommendation replay through current RAM /chat in actual Chrome; auxiliary model outputs controlled, not fresh inference",
+    "raw_label_issue": "Inherited old fixture label115/Memory; this source-verified mapping corrects labels, not observations/assertions"
+  },
+  "Memory": {
+    "actual_generation_index": 393,
+    "original_case": "IC01-decisive-prepare",
+    "scope": "Captured actual Recommendation replay through current RAM /chat in actual Chrome; auxiliary model outputs controlled, not fresh inference",
+    "raw_label_issue": "Inherited old fixture label115/Memory; this source-verified mapping corrects labels, not observations/assertions"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "ast_files": 524,
+  "AST": "PASS",
+  "TypeScript": "PASS; existing exact hash-matched isolated Expo source; zero mobile changes",
+  "source_sha256": {
+    "backend/agent/activity_comparison.py": "bf80e18a0f7c5876ba20f5fd026fd88161a9c2186be3de380283156492a1405a",
+    "backend/agent/activity_question.py": "7bec48593cd3ff38eb5d2b0c62737416972acb7ed6639993645e11cb81be4057",
+    "backend/agent/lv4/recommendation_context.py": "bfe8534fbbd182fcf47f6cbc0313b97b57e35c01e724fddc731b5b7d6fcae95c",
+    "backend/evals/core_semantic_tests.py": "5beeedda6b294a2468fbdf6342ad9fbb6a3d872b581dbf521707890d47a0d396",
+    "backend/evals/activity_memory_tests.py": "81742e8ba6f3e00a155d602f1e8d2fd20c9d7b2b0f77ef336e92addacf21e749",
+    "backend/evals/task_inventory_tests.py": "2b6f4afae1595abd642e630bd1ed12893d17964e214c253d1ba87b74f6e264f4"
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "Question",
+    "mode": "current",
+    "chrome": "158.0.8127.38",
+    "scope": "captured actual generation115 Recommendation replay; other models controlled",
+    "status": "PASS",
+    "auto_chat_on_reload": 0,
+    "storage_unchanged": true,
+    "duplicates": 0,
+    "page_errors": [],
+    "worker_stopped": true
+  },
+  {
+    "id": "Memory",
+    "mode": "current",
+    "chrome": "158.0.8127.38",
+    "scope": "captured actual fixed Memory Recommendation replay; other models controlled, not fresh live /chat",
+    "status": "PASS",
+    "auto_chat_on_reload": 0,
+    "storage_unchanged": true,
+    "duplicates": 0,
+    "page_errors": [],
+    "worker_stopped": true
+  },
+  {
+    "id": "ProvidedTasks",
+    "mode": "current",
+    "chrome": "158.0.8127.38",
+    "scope": "captured actual fixed Memory Recommendation replay; other models controlled, not fresh live /chat",
+    "status": "PASS",
+    "auto_chat_on_reload": 0,
+    "storage_unchanged": true,
+    "duplicates": 0,
+    "page_errors": [],
+    "worker_stopped": true
+  }
+]

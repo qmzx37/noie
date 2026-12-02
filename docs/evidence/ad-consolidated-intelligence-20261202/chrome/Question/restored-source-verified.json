@@ -1,0 +1,97 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n18:00\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 연결 전환 검증\n+\n작업 순서를 추천해줘.\nnoie 답변\n일반 답변\n순서를 정할 작업과 마감·선행 조건을 알려주실래요?\n상태 요약\nSynthetic state\n감정 분석\n작업 순서를 추천해줘.\n1차 반응\n호감 like\nMid\n불호 dislike\nLow\n2차 감정 8축\nF 공포\nLow\nA 분노\nLow\nD 우울\nLow\nJ 기쁨\nLow\nC 호기심\nLow\nG 욕구\nLow\nT 긴장\nLow\nR 안정\nLow\nsource\nrule_based\n저장 판단 보기\n개발자 정보 보기\n전송",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"6a5bbf3a-df80-42c1-bac5-eaf58f75b201\",\"messages\":[{\"id\":\"user-1796202047775-ovh13x33xuo\",\"role\":\"user\",\"text\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T09:00:47.775Z\"},{\"id\":\"assistant-1796202047775-ir3rl00bd9j\",\"role\":\"assistant\",\"text\":\"순서를 정할 작업과 마감·선행 조건을 알려주실래요?\",\"reply\":\"순서를 정할 작업과 마감·선행 조건을 알려주실래요?\",\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"작업 순서를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"6a5bbf3a-df80-42c1-bac5-eaf58f75b201\",\"messageId\":\"07e875cb-9bd8-46ef-8636-0f7992fdaef2\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"작업 순서를 추천해줘.\",\"normalizedText\":\"작업 순서를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T09:00:47.775Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T09:00:47.991Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "925707e5cbefd1411ff08cea0751c8c21f94db9fd2eb2af8d8fcf32da32d52ae",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": []
+  },
+  "observer": {
+    "installedAt": 8.199999995529652,
+    "readyState": "loading",
+    "mutationCount": 26,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 74.60000000149012,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 74.69999999552965,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 74.69999999552965,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 74.69999999552965,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 74.69999999552965,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 74.69999999552965,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 74.69999999552965,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 74.69999999552965,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 74.69999999552965,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 74.69999999552965,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 74.69999999552965,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 74.69999999552965,
+        "kind": "added",
+        "text": "18:00"
+      }
+    ],
+    "responses": [
+      {
+        "at": 113.29999999701977,
+        "status": 200
+      }
+    ],
+    "storage": [
+      {
+        "at": 79.89999999850988,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"6a5bbf3a-df80-42c1-bac5-eaf58f75b201\",\"messages\":[{\"id\":\"user-1796202047775-ovh13x33xuo\",\"role\":\"user\",\"text\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T09:00:47.775Z\"},{\"id\":\"assistant-1796202047775-ir3rl00bd9j\",\"role\":\"assistant\",\"text\":\"순서를 정할 작업과 마감·선행 조건을 알려주실래요?\",\"reply\":\"순서를 정할 작업과 마감·선행 조건을 알려주실래요?\",\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"작업 순서를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"6a5bbf3a-df80-42c1-bac5-eaf58f75b201\",\"messageId\":\"07e875cb-9bd8-46ef-8636-0f7992fdaef2\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"작업 순서를 추천해줘.\",\"normalizedText\":\"작업 순서를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T09:00:47.775Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T09:00:47.991Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"6a5bbf3a-df80-42c1-bac5-eaf58f75b201\",\"messages\":[{\"id\":\"user-1796202047775-ovh13x33xuo\",\"role\":\"user\",\"text\":\"작업 순서를 추천해줘.\",\"createdAt\":\"2026-12-02T09:00:47.775Z\"},{\"id\":\"assistant-1796202047775-ir3rl00bd9j\",\"role\":\"assistant\",\"text\":\"순서를 정할 작업과 마감·선행 조건을 알려주실래요?\",\"reply\":\"순서를 정할 작업과 마감·선행 조건을 알려주실래요?\",\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"작업 순서를 추천해줘.\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"6a5bbf3a-df80-42c1-bac5-eaf58f75b201\",\"messageId\":\"07e875cb-9bd8-46ef-8636-0f7992fdaef2\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"작업 순서를 추천해줘.\",\"normalizedText\":\"작업 순서를 추천해줘\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T09:00:47.775Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T09:00:47.991Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}

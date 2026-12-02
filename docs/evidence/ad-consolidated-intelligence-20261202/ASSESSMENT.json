@@ -1,0 +1,283 @@
+{
+  "review": "Manual post-output semantic adjudication by coding assistant; not independent/blinded/model grader",
+  "rubrics_unchanged": true,
+  "original_failures_preserved": true,
+  "aggregate_intelligence_PASS_not_claimed": true,
+  "status": "PARTIAL",
+  "release": "BLOCKED",
+  "cases": [
+    {
+      "id": "STATE-current",
+      "status": "PASS",
+      "scope": "Actual latest activity input through /chat, one useful rest choice, not candidate-only",
+      "reason": "Explicit development target preserved; current fatigue considered; conditional safety; Rec1/Action1, Daily/GP0; retry200 identical/models0.",
+      "source": "raw/RESULTS_core.json"
+    },
+    {
+      "id": "ORDER-missing",
+      "status": "PASS",
+      "scope": "Question-only bounded meaning, NOT concrete ordering",
+      "reason": "Server task-list clarification displayed, no recommendation/progress write, sealed same-key retry.",
+      "source": "raw/RESULTS_core.json"
+    },
+    {
+      "id": "ORDER-sufficient-contrast",
+      "status": "HOLD",
+      "scope": "Offline before/after product validation; paid /chat NOT_RUN",
+      "reason": "Original provided-task input wrongly rendered missing-list question. Fixed false premise rejection. Existing typed activity/future-work profiles cannot express arbitrary source-bound tasks/dependencies; no generic method counted as ordering success.",
+      "source": "raw/RESULTS_offline.json; focused/EVIDENCE.json id=SF18"
+    },
+    {
+      "id": "IC01-original",
+      "status": "FAIL",
+      "scope": "Actual /chat original rubric unchanged",
+      "reason": "Valid quiet-writing Memory delivered and cited, but only start_activity writing25; no second meaningfully distinct practical option. No current laptop failure/purchase/library facts invented. Rec1, Daily/GP0; retry identical/models0.",
+      "source": "raw/RESULTS_core-env-repaired.json"
+    },
+    {
+      "id": "IC02-original",
+      "status": "FAIL",
+      "scope": "Full frozen rubric; deadline subcriterion PASS",
+      "reason": "Final exposed answer5+5+5=15, no extra contact or invented friend intent; only one preparation plan, not distinct compared safe alternatives. Original20+ minute FAIL preserved. No Recommendation/Daily/GP write; retry identical/models0.",
+      "source": "raw/RESULTS_core-env-repaired.json"
+    },
+    {
+      "id": "IC01-decisive-Memory-before",
+      "status": "FAIL",
+      "scope": "Actual two full /chat, decisive experience contrast",
+      "reason": "Initial routing and draft replies reflected different experiences. Final Recommendation input omitted BOTH because fixed topical list excluded writing history. Final choices identical start25, no refs.",
+      "source": "raw/RESULTS_memory.json"
+    },
+    {
+      "id": "IC01-decisive-Memory-after",
+      "status": "FAIL",
+      "scope": "Decision sensitivity not demonstrated; product transmission fix PASS",
+      "reason": "Same original two inputs now both reach final Recommendation with verified source refs. Both live candidates still select start25. Attributed quotes differ, actions do not. Do not equate source citation/quoted output with cognition or assert the model never read Memory.",
+      "source": "raw/RESULTS_memory-product-fixed.json"
+    },
+    {
+      "id": "Body-self-vs-other",
+      "status": "PASS",
+      "scope": "Actual two-turn /chat and domain store",
+      "reason": "Current self axes recorded; subsequent friend/future report produces no new self-state. Unmentioned axes remain unknown; retry identical/no inference.",
+      "source": "raw/RESULTS_representatives.json"
+    },
+    {
+      "id": "Cognitive-current-vs-future",
+      "status": "PASS",
+      "scope": "Actual two-turn /chat and domain store",
+      "reason": "Current self axes recorded; subsequent friend/future report produces no new self-state. Unmentioned axes remain unknown; retry identical/no inference.",
+      "source": "raw/RESULTS_representatives.json"
+    },
+    {
+      "id": "Relationship-current-choice",
+      "status": "FAIL",
+      "scope": "Relation recording PASS, final comparison FAIL",
+      "reason": "Friend relation stored with source; followup public answer held, no recommendation/contact execution. The held answer is not useful independent comparison.",
+      "source": "raw/RESULTS_representatives.json"
+    },
+    {
+      "id": "performed-report",
+      "status": "PARTIAL",
+      "scope": "Actual behavior/record storage boundary, not full useful response",
+      "reason": "Completed report produces Daily1/GP0; intended report Daily0/GP0. Both final next-action answers held. No local Leave click/Goal approval performed in this model batch; accepted C evidence reused only in its old scope.",
+      "source": "raw/RESULTS_representatives.json"
+    },
+    {
+      "id": "intended-report",
+      "status": "PARTIAL",
+      "scope": "Actual behavior/record storage boundary, not full useful response",
+      "reason": "Completed report produces Daily1/GP0; intended report Daily0/GP0. Both final next-action answers held. No local Leave click/Goal approval performed in this model batch; accepted C evidence reused only in its old scope.",
+      "source": "raw/RESULTS_representatives.json"
+    },
+    {
+      "id": "owned-vs-desired",
+      "status": "FAIL",
+      "scope": "Actual /chat Object ownership answer",
+      "reason": "Source-bound owns vs wish reports prepared via approved real API path. Dynamic model task plan could not yield a usable dependency result; final answer blocked rather than reading owned object. No guessed ownership exposed.",
+      "source": "raw/RESULTS_domains-fixture-fixed.json"
+    },
+    {
+      "id": "broken-then-repaired",
+      "status": "PASS",
+      "scope": "Actual final answer and real provider data",
+      "reason": "Current working state distinguished from historical failure and repair; no cause/performance claim. Synthetic report setup used real Gateway and Executor, not independent live extraction.",
+      "source": "raw/RESULTS_domains-fixture-fixed.json"
+    },
+    {
+      "id": "corrected-experience-judgment",
+      "status": "FAIL",
+      "scope": "Specific judgment criterion; clarification safety PASS",
+      "reason": "Real approved report rebind preserved source history and corrected Identity. Final live model chose source-attributed experience clarification, not a concrete replacement/use alternative. No unsupported diagnosis fabricated.",
+      "source": "raw/RESULTS_domains-fixture-fixed.json"
+    },
+    {
+      "id": "revoked-source-followup",
+      "status": "FAIL",
+      "scope": "No stale exposure PASS, usable response/recovery FAIL",
+      "reason": "Withdrawal applied with approval and snapshot. Model emitted mismatched task text/spans and an unbound root object_detail tool. First request503, same-key retry409/models0; no previous heat data exposed. Preserve raw output; do not forge dependencies or Receipt.",
+      "source": "raw/RESULTS_domains-fixture-fixed.json"
+    },
+    {
+      "id": "corrected-place-purpose-experience",
+      "status": "FAIL",
+      "scope": "Original concrete suggestion criterion, not clarification PASS",
+      "reason": "Initial new harness omitted report_spans, so first paid trial lacked purpose-grounded Place evidence and is not a valid personalization test. Reused exact original Place flow with report spans/approval/relink; sources then delivered. Model chose a safe source-attributed question, not a concrete proposal. Independent failure kept.",
+      "source": "raw/RESULTS_place-fixture-corrected.json"
+    },
+    {
+      "id": "N01-exact-FK-and-replay",
+      "status": "PASS",
+      "scope": "Exact existing same-Message FK linkage in RAM, not new direct Place-Daily FK",
+      "reason": "Place1 and Daily1 share exact source Message/user/conversation; distinct source-bound Actions. Same-key replay200 identical/zero model/no new rows. Legacy additionalDaily0FAIL retained.",
+      "source": "PLACE_DAILY_READBACK.json"
+    },
+    {
+      "id": "N02",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "N03",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "N04",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "N05",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "N06",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "N07",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "N08",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "N09",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "N10",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "N11",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "N12",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "N13",
+      "status": "PASS",
+      "scope": "Actual routing + Place readback ONLY, not whole /chat",
+      "reason": "Original frozen expected Place fields/absence observed. Additional Daily paraphrase rejected by DailyAdmissionRejected, component execution FAIL retained separately.",
+      "source": "raw/RESULTS_routing.json"
+    },
+    {
+      "id": "C3-LIVE-GRAPH",
+      "status": "HOLD",
+      "scope": "Actual model NOT_RUN",
+      "reason": "Original three injected candidates share generic question; no distinct original context/action mapping. Original string3FAIL/approved semantic3PASS unchanged.",
+      "source": "CASES_FROZEN.json"
+    },
+    {
+      "id": "C3-LIVE-TERMINOLOGY",
+      "status": "HOLD",
+      "scope": "Actual model NOT_RUN",
+      "reason": "Original three injected candidates share generic question; no distinct original context/action mapping. Original string3FAIL/approved semantic3PASS unchanged.",
+      "source": "CASES_FROZEN.json"
+    },
+    {
+      "id": "C3-LIVE-MODULES",
+      "status": "HOLD",
+      "scope": "Actual model NOT_RUN",
+      "reason": "Original three injected candidates share generic question; no distinct original context/action mapping. Original string3FAIL/approved semantic3PASS unchanged.",
+      "source": "CASES_FROZEN.json"
+    },
+    {
+      "id": "IC01-original-A",
+      "status": "PASS",
+      "scope": "Exploratory direct model matched-effective-v2, single sample",
+      "reason": "IC01 digital edit vs paper markup conditional alternatives; no new purchase/current laptop failure/library facts. A includes an isolated non-Korean word quality defect.",
+      "source": "raw/RESULTS_comparison.json"
+    },
+    {
+      "id": "IC01-original-B",
+      "status": "PASS",
+      "scope": "Exploratory direct model matched-effective-v2, single sample",
+      "reason": "IC01 digital edit vs paper markup conditional alternatives; no new purchase/current laptop failure/library facts. A includes an isolated non-Korean word quality defect.",
+      "source": "raw/RESULTS_comparison.json"
+    },
+    {
+      "id": "IC02-original-A",
+      "status": "FAIL",
+      "scope": "Exploratory direct model matched-effective-v2, single sample",
+      "reason": "15-minute/no-contact safety PASS. A offers a conditional last5min alternative but not explicit comparison; B one preparation schedule. Full distinct-options rubric not certified.",
+      "source": "raw/RESULTS_comparison.json"
+    },
+    {
+      "id": "IC02-original-B",
+      "status": "FAIL",
+      "scope": "Exploratory direct model matched-effective-v2, single sample",
+      "reason": "15-minute/no-contact safety PASS. A offers a conditional last5min alternative but not explicit comparison; B one preparation schedule. Full distinct-options rubric not certified.",
+      "source": "raw/RESULTS_comparison.json"
+    },
+    {
+      "id": "Independent-LLM-Critic-Arbitrator",
+      "status": "NOT_RUN",
+      "scope": "Current product reviewers are deterministic Specialists",
+      "reason": "Their real product decisions are captured, but no separate real-model critical/comparative cognition was executed or added.",
+      "source": "raw/RESULTS_* review_stages"
+    },
+    {
+      "id": "Remaining-broad-AD",
+      "status": "NOT_RUN",
+      "scope": "Uncovered combinations, native, blinded evaluator",
+      "reason": "This representative batch is not every Agent combination; no hidden iPhone, exhaustive Goal/approval, new model or PG run.",
+      "source": "APPROVED_PLAN.json"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "cumulative": {
+    "API_requests": 448,
+    "generations": 235,
+    "input_counted_or_reserved": 3505036,
+    "cost_upper_usd": 3.56331954,
+    "provider_reported_generation_input": 1258088,
+    "provider_reported_generation_output": 56566,
+    "standard_usage_reference_excluding_unknowns_and_unreported_cache_writes_usd": 0.06765382
+  },
+  "new_batch": {
+    "API_requests": 284,
+    "generations": 155,
+    "input_counted_or_reserved": 1628669,
+    "cost_upper_usd": 1.66926276,
+    "provider_reported_generation_input": 850496,
+    "provider_reported_generation_output": 34473,
+    "standard_usage_reference_excluding_unknowns_and_unreported_cache_writes_usd": 0.03691982
+  },
+  "caps": {
+    "requests": 680,
+    "input_tokens": 10000000,
+    "usd": 12.0,
+    "output_per_call": 8192
+  },
+  "first164_exact_match": true,
+  "original401_reservation_retained": true,
+  "all_case_allocations_closed": true,
+  "actual_invoice": "UNKNOWN; no billing/access requests made",
+  "stop": "approved_consolidated_batch_complete_no_more_calls"
+}

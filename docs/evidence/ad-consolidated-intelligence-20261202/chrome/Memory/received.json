@@ -1,0 +1,122 @@
+{
+  "DOM": "계정 삭제\n로그아웃\nnoie\n+ 새 채팅\n꿈의 조각\n감정 창고\n하루의 흔적\n프로젝트\n+ 새 프로젝트\n채팅 목록\n연결 전환 검증\n18:00\n삭제\nControl\n방금\n삭제\n노이에 데이터 전체 초기화\nnoie\n감정 분석 채팅 · 연결 전환 검증\n+\n새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n제안 · 활동 완료의 근거가 아니에요\nnoie 답변\n일반 답변\n당시 사용자 보고 \"원고를 다듬을 때 문장부터 고치면 전체 흐름을 놓쳐 다시 고치는 일이 많았어. 전체 구성과 수정 기준을 먼저 살폈을 때 덜 헤맸어.\"를 현재 글 다듬기의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \n- 선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요.\n상태 요약\nSynthetic state\n감정 분석\n새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\n1차 반응\n호감 like\nMid\n불호 dislike\nLow\n2차 감정 8축\nF 공포\nLow\nA 분노\nLow\nD 우울\nLow\nJ 기쁨\nLow\nC 호기심\nLow\nG 욕구\nLow\nT 긴장\nLow\nR 안정\nLow\nsource\nrule_based\n저장 판단 보기\n개발자 정보 보기\n전송",
+  "sessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"d74f182d-b2ec-4afb-98b8-b48a517eb898\",\"messages\":[{\"id\":\"user-1796202054283-db6gjqqzoi\",\"role\":\"user\",\"text\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T09:00:54.283Z\"},{\"id\":\"assistant-1796202054283-ytctbktw8xj\",\"role\":\"assistant\",\"text\":\"당시 사용자 보고 \\\"원고를 다듬을 때 문장부터 고치면 전체 흐름을 놓쳐 다시 고치는 일이 많았어. 전체 구성과 수정 기준을 먼저 살폈을 때 덜 헤맸어.\\\"를 현재 글 다듬기의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요.\",\"reply\":\"당시 사용자 보고 \\\"원고를 다듬을 때 문장부터 고치면 전체 흐름을 놓쳐 다시 고치는 일이 많았어. 전체 구성과 수정 기준을 먼저 살폈을 때 덜 헤맸어.\\\"를 현재 글 다듬기의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"d74f182d-b2ec-4afb-98b8-b48a517eb898\",\"messageId\":\"b7423ef1-da05-48fe-bc9a-41e4f24bc016\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\",\"normalizedText\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어 어떤 방법이 좋을까\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T09:00:54.283Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T09:00:54.957Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]",
+  "audit": {
+    "fingerprint": "50af622b3fde1c265f71f90782dc60632af41d50b1a3b08abc8c5795d08a916c",
+    "recommendations": 1,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": [
+      {
+        "tool": "suggest_recommendation",
+        "status": "completed",
+        "result": {
+          "outcome": "recommendation_suggested",
+          "data": {
+            "recommendation_id": "4207aa12-e121-4321-919b-1c3b77233b4d",
+            "recorded": true
+          }
+        }
+      }
+    ]
+  },
+  "observer": {
+    "installedAt": 12.399999998509884,
+    "readyState": "loading",
+    "mutationCount": 32,
+    "exposures": [],
+    "firstTexts": [
+      {
+        "at": 193.30000000447035,
+        "kind": "added",
+        "text": "계정 삭제"
+      },
+      {
+        "at": 193.60000000149012,
+        "kind": "added",
+        "text": "로그아웃"
+      },
+      {
+        "at": 193.60000000149012,
+        "kind": "added",
+        "text": "noie"
+      },
+      {
+        "at": 193.60000000149012,
+        "kind": "added",
+        "text": "+ 새 채팅"
+      },
+      {
+        "at": 193.60000000149012,
+        "kind": "added",
+        "text": "꿈의 조각"
+      },
+      {
+        "at": 193.60000000149012,
+        "kind": "added",
+        "text": "감정 창고"
+      },
+      {
+        "at": 193.60000000149012,
+        "kind": "added",
+        "text": "하루의 흔적"
+      },
+      {
+        "at": 193.60000000149012,
+        "kind": "added",
+        "text": "프로젝트"
+      },
+      {
+        "at": 193.60000000149012,
+        "kind": "added",
+        "text": "+ 새 프로젝트"
+      },
+      {
+        "at": 193.60000000149012,
+        "kind": "added",
+        "text": "채팅 목록"
+      },
+      {
+        "at": 193.60000000149012,
+        "kind": "added",
+        "text": "새 채팅"
+      },
+      {
+        "at": 193.60000000149012,
+        "kind": "added",
+        "text": "18:00"
+      }
+    ],
+    "responses": [],
+    "storage": [
+      {
+        "at": 198.60000000149012,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"d74f182d-b2ec-4afb-98b8-b48a517eb898\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 819.3999999985099,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"d74f182d-b2ec-4afb-98b8-b48a517eb898\",\"messages\":[{\"id\":\"user-1796202054283-db6gjqqzoi\",\"role\":\"user\",\"text\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T09:00:54.283Z\"},{\"id\":\"assistant-1796202054283-ytctbktw8xj\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-12-02T09:00:54.283Z\",\"pendingChat\":{\"requestId\":\"77576ae2-a8ec-4f25-b227-8fc272da0379\",\"accountNamespace\":\"noie_u_a3b511ae121f9d250a0802e4bed62c684249a63afdd14490ab5e23d8e757e9bd\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796202054283-db6gjqqzoi\",\"originalText\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T09:00:54.283Z\",\"conversationId\":\"d74f182d-b2ec-4afb-98b8-b48a517eb898\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T09:00:54.283Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 819.6000000014901,
+        "operation": "setItem",
+        "valueChanged": false,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"d74f182d-b2ec-4afb-98b8-b48a517eb898\",\"messages\":[{\"id\":\"user-1796202054283-db6gjqqzoi\",\"role\":\"user\",\"text\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T09:00:54.283Z\"},{\"id\":\"assistant-1796202054283-ytctbktw8xj\",\"role\":\"assistant\",\"text\":\"noie가 응답을 준비 중...\",\"isLoading\":true,\"createdAt\":\"2026-12-02T09:00:54.283Z\",\"pendingChat\":{\"requestId\":\"77576ae2-a8ec-4f25-b227-8fc272da0379\",\"accountNamespace\":\"noie_u_a3b511ae121f9d250a0802e4bed62c684249a63afdd14490ab5e23d8e757e9bd\",\"sessionId\":\"h12\",\"userMessageId\":\"user-1796202054283-db6gjqqzoi\",\"originalText\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T09:00:54.283Z\",\"conversationId\":\"d74f182d-b2ec-4afb-98b8-b48a517eb898\"}}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T09:00:54.283Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      },
+      {
+        "at": 1492.3999999985099,
+        "operation": "setItem",
+        "valueChanged": true,
+        "value": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"d74f182d-b2ec-4afb-98b8-b48a517eb898\",\"messages\":[{\"id\":\"user-1796202054283-db6gjqqzoi\",\"role\":\"user\",\"text\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\",\"createdAt\":\"2026-12-02T09:00:54.283Z\"},{\"id\":\"assistant-1796202054283-ytctbktw8xj\",\"role\":\"assistant\",\"text\":\"당시 사용자 보고 \\\"원고를 다듬을 때 문장부터 고치면 전체 흐름을 놓쳐 다시 고치는 일이 많았어. 전체 구성과 수정 기준을 먼저 살폈을 때 덜 헤맸어.\\\"를 현재 글 다듬기의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요.\",\"reply\":\"당시 사용자 보고 \\\"원고를 다듬을 때 문장부터 고치면 전체 흐름을 놓쳐 다시 고치는 일이 많았어. 전체 구성과 수정 기준을 먼저 살폈을 때 덜 헤맸어.\\\"를 현재 글 다듬기의 방식 선택에 참고했어요. 현재 의사가 우선이며 장소나 사물의 객관적 특성을 확인한 것은 아니에요. 시작·준비·휴식의 실제 결과와 작업 전체 소요 시간은 확인하지 않았어요. \\n- 선택 후보: 25분을 낼 수 있고 현재 상태에 무리가 없다면, 위 사용자 보고가 현재 작업 조건에도 맞는지 직접 확인한 뒤, 25분 동안 원고의 한 부분을 골라 문장을 다듬는 쪽을 제안해요.\",\"proposalView\":{\"content_role\":\"proposal\",\"activity_evidence\":\"not_established_by_this_proposal\",\"execution_authority\":\"none\"},\"stateSummary\":\"Synthetic state\",\"analysis\":{\"input\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\",\"user_view\":{\"primary_axis\":{\"like\":\"Mid\",\"dislike\":\"Low\"},\"emotion_axis\":{\"F\":\"Low\",\"A\":\"Low\",\"D\":\"Low\",\"J\":\"Low\",\"C\":\"Low\",\"G\":\"Low\",\"T\":\"Low\",\"R\":\"Low\"},\"state_summary\":\"Synthetic state\",\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"admin_view\":{\"primary_axis\":{\"like\":0.4,\"dislike\":0.1},\"emotion_axis\":{\"F\":0.1,\"A\":0.1,\"D\":0.1,\"J\":0.1,\"C\":0.1,\"G\":0.1,\"T\":0.1,\"R\":0.1}},\"source\":\"rule_based\",\"save_decision\":null,\"emotionOwner\":null,\"analysisPerspective\":null,\"subjectScope\":null,\"selfRelevance\":null},\"dailyMemoryPolicy\":{\"type\":\"none\",\"shouldSave\":false,\"requiresConfirmation\":false,\"label\":\"저장 안 함\",\"importance\":0},\"dailyBackendSource\":{\"conversationId\":\"d74f182d-b2ec-4afb-98b8-b48a517eb898\",\"messageId\":\"b7423ef1-da05-48fe-bc9a-41e4f24bc016\"},\"saveRoutingResult\":{\"route\":\"none\",\"title\":\"\",\"originalText\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어. 어떤 방법이 좋을까?\",\"normalizedText\":\"새 기기는 사지 않고 오늘은 도서관에서 25분 동안 원고를 다듬고 싶어 어떤 방법이 좋을까\",\"confidence\":0},\"showAdminView\":false,\"showSaveDecisionView\":false,\"createdAt\":\"2026-12-02T09:00:54.283Z\"}],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-12-02T09:00:54.957Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+      }
+    ],
+    "blockedSockets": [],
+    "initialSessions": "[{\"id\":\"h12\",\"title\":\"연결 전환 검증\",\"backendConversationId\":\"d74f182d-b2ec-4afb-98b8-b48a517eb898\",\"messages\":[],\"createdAt\":\"2026-11-30T00:00:00Z\",\"updatedAt\":\"2026-11-30T00:00:00Z\"},{\"id\":\"control\",\"title\":\"Control\",\"messages\":[]}]"
+  }
+}

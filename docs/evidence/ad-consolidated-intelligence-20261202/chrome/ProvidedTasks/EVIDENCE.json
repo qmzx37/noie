@@ -1,0 +1,165 @@
+{
+  "id": "ProvidedTasks",
+  "mode": "current",
+  "chrome": "158.0.8127.38",
+  "scope": "captured actual fixed Memory Recommendation replay; other models controlled, not fresh live /chat",
+  "status": "PASS",
+  "auto_chat_on_reload": 0,
+  "storage_unchanged": true,
+  "duplicates": 0,
+  "after": {
+    "fingerprint": "660926390660c0fb3a83e978ecb58aeb5b5a4abda011cf0eb06ff57e6a56e4f4",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 1,
+    "models": 1,
+    "actions": []
+  },
+  "before": {
+    "fingerprint": "1bfc1f55ff8ee0b8faed710897dbcd417751768f6326eb4c13a96cd39e351d32",
+    "recommendations": 0,
+    "daily": 0,
+    "progress": 0,
+    "assistants": 0,
+    "models": 0,
+    "actions": []
+  },
+  "requests": [
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "a4e23a8c-90d2-4aa6-9851-15c7b04aed12"
+      }
+    },
+    {
+      "path": "/chat",
+      "method": "POST",
+      "body": {
+        "text": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+        "messages": [],
+        "request_id": "422f9e2d-52f3-4461-81ea-c66a9219cbd4",
+        "conversation_id": "f298e361-1566-4f14-9441-6af12a0dfc8d"
+      },
+      "SQL": 136,
+      "DML": 6,
+      "status": 200,
+      "response": {
+        "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+        "state_summary": "Synthetic state",
+        "analysis": {
+          "input": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+          "user_view": {
+            "primary_axis": {
+              "like": "Mid",
+              "dislike": "Low"
+            },
+            "emotion_axis": {
+              "F": "Low",
+              "A": "Low",
+              "D": "Low",
+              "J": "Low",
+              "C": "Low",
+              "G": "Low",
+              "T": "Low",
+              "R": "Low"
+            },
+            "state_summary": "Synthetic state",
+            "emotionOwner": null,
+            "analysisPerspective": null,
+            "subjectScope": null,
+            "selfRelevance": null
+          },
+          "admin_view": {
+            "primary_axis": {
+              "like": 0.4,
+              "dislike": 0.1
+            },
+            "emotion_axis": {
+              "F": 0.1,
+              "A": 0.1,
+              "D": 0.1,
+              "J": 0.1,
+              "C": 0.1,
+              "G": 0.1,
+              "T": 0.1,
+              "R": 0.1
+            }
+          },
+          "source": "rule_based",
+          "save_decision": null,
+          "emotionOwner": null,
+          "analysisPerspective": null,
+          "subjectScope": null,
+          "selfRelevance": null
+        },
+        "source": "rule_based",
+        "checkpoint_draft": null,
+        "conversation_id": "f298e361-1566-4f14-9441-6af12a0dfc8d",
+        "user_message_id": "fc8b95ce-c935-4e55-9506-610173b6674b",
+        "request_id": "422f9e2d-52f3-4461-81ea-c66a9219cbd4"
+      }
+    },
+    {
+      "path": "/extract-daily-trace",
+      "method": "POST",
+      "body": {
+        "text": "작업은 자료 수집, 분석, 보고서 작성이야. 분석은 자료 수집 뒤에 하고, 보고서는 분석 뒤에 써야 해. 작업 순서를 추천해줘.",
+        "current_date": "2026-12-02"
+      },
+      "status": 200,
+      "response": {
+        "has_trace": false
+      }
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "is_anonymous": false
+      }
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "body": null,
+      "status": 200,
+      "response": {
+        "user_id": "a4e23a8c-90d2-4aa6-9851-15c7b04aed12"
+      }
+    },
+    {
+      "path": "/recommendations/display?conversation_id=f298e361-1566-4f14-9441-6af12a0dfc8d&message_id=fc8b95ce-c935-4e55-9506-610173b6674b",
+      "method": "GET",
+      "body": null,
+      "SQL": 17,
+      "DML": 0,
+      "status": 200,
+      "response": {
+        "conversation_id": "f298e361-1566-4f14-9441-6af12a0dfc8d",
+        "message_id": "fc8b95ce-c935-4e55-9506-610173b6674b",
+        "content_role": "response",
+        "state": "allowed",
+        "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게."
+      }
+    }
+  ],
+  "page_errors": [],
+  "worker_stopped": true
+}

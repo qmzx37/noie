@@ -1,0 +1,60 @@
+{
+  "Question": {
+    "needs_action": false,
+    "actions": [],
+    "used_evidence_refs": [
+      "current"
+    ],
+    "needs_user_input": true,
+    "input_question": null,
+    "future_work": null,
+    "joint": null,
+    "activity_question": {
+      "missing": "task_list"
+    }
+  },
+  "ProvidedTasks": {
+    "needs_action": false,
+    "actions": [],
+    "used_evidence_refs": [
+      "current"
+    ],
+    "needs_user_input": true,
+    "input_question": null,
+    "future_work": null,
+    "joint": null,
+    "activity_question": {
+      "missing": "task_list"
+    }
+  },
+  "Memory": {
+    "needs_action": true,
+    "actions": [],
+    "reasoning_checks": [],
+    "used_evidence_refs": [
+      "current",
+      "memory_0"
+    ],
+    "needs_user_input": false,
+    "input_question": null,
+    "future_work": null,
+    "joint": {
+      "version": "joint-judgment-v1",
+      "choices": [
+        {
+          "operation": "start_activity",
+          "place": null,
+          "object_ref": null,
+          "activity": {
+            "category": "writing",
+            "minutes": 25
+          },
+          "context_refs": [
+            "memory_0"
+          ]
+        }
+      ],
+      "comparison": null
+    }
+  }
+}
