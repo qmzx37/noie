@@ -1,0 +1,207 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_APPROVED",
+  "model": "gpt-6-luna",
+  "no_execution_authority": true,
+  "current_caps": {
+    "requests": 96,
+    "input_tokens": 2000000,
+    "usd": 2.0,
+    "output_per_call": 8192
+  },
+  "current": {
+    "api_requests": 92,
+    "generations": 39,
+    "input_counted_reserved": 1477698,
+    "cost_upper_usd": 1.47848217
+  },
+  "remaining": {
+    "api_slots": 4,
+    "input": 522302,
+    "cost_upper_usd": 0.52151783,
+    "next_count_fixed_reservation": 524288,
+    "extra_tokens_for_one_count_only": 1986,
+    "first401_unknown_reservation_retained": true
+  },
+  "accounting": "Generation and token-count requests both count; no thirteen-profile recount. No unknown reservation settlement without returned usage/billing evidence.",
+  "measured": {
+    "N01": {
+      "generations": 5,
+      "api_requests": 10,
+      "generation_input": 21762,
+      "generation_output": 776,
+      "count_plus_generation_input": 43524
+    },
+    "state": {
+      "generations": 7,
+      "api_requests": 14,
+      "generation_input": 42694,
+      "generation_output": 2088,
+      "count_plus_generation_input": 85388
+    },
+    "work_order": {
+      "generations": 7,
+      "api_requests": 14,
+      "generation_input": 41703,
+      "generation_output": 1162,
+      "count_plus_generation_input": 83406
+    },
+    "IC01": {
+      "generations": 9,
+      "api_requests": 18,
+      "generation_input": 55186,
+      "generation_output": 3003,
+      "count_plus_generation_input": 110372
+    },
+    "IC02_partial": {
+      "generations": 4,
+      "api_requests": 8,
+      "generation_input": 19416,
+      "generation_output": 1219,
+      "count_plus_generation_input": 38832
+    },
+    "AB_comparison": {
+      "generations": 4,
+      "api_requests": 8,
+      "generation_input": 594,
+      "generation_output": 927,
+      "count_plus_generation_input": 1188
+    }
+  },
+  "options": [
+    {
+      "id": "minimal-state-tranche",
+      "scope": [
+        "original state recommendation only"
+      ],
+      "generation_cap": 8,
+      "api_cap": 16,
+      "cumulative_caps": {
+        "requests": 108,
+        "input_tokens": 2125000,
+        "usd": 2.25,
+        "output_per_call": 8192
+      },
+      "increase_over_old_caps": {
+        "requests": 12,
+        "input_tokens": 125000,
+        "usd": 0.25
+      }
+    },
+    {
+      "id": "preferred-core-four",
+      "scope": [
+        "original state recommendation",
+        "original work-order",
+        "IC01 C",
+        "incomplete IC02 C"
+      ],
+      "estimated_generations": [
+        30,
+        32
+      ],
+      "estimated_api_requests": [
+        60,
+        64
+      ],
+      "generation_cap": 34,
+      "api_cap": 68,
+      "cumulative_caps": {
+        "requests": 160,
+        "input_tokens": 2500000,
+        "usd": 3.0,
+        "output_per_call": 8192
+      },
+      "increase_over_old_caps": {
+        "requests": 64,
+        "input_tokens": 500000,
+        "usd": 1
+      },
+      "estimated_generation_input": [
+        180000,
+        220000
+      ],
+      "estimated_count_plus_generation_input": [
+        360000,
+        440000
+      ],
+      "estimated_additional_usage_usd": [
+        0.03,
+        0.1
+      ],
+      "estimate_basis": "2026-12-01 preserved price snapshot and measured roles only; no current billing/price query; not an invoice or guaranteed minimum cost"
+    }
+  ],
+  "priority": [
+    {
+      "order": 0,
+      "scope": "restore existing dateutil/runtime before full product execution; Record timing resolved by source/control-flow/captured order, not a demonstrated provider loss",
+      "paid_api": 0
+    },
+    {
+      "order": 1,
+      "scope": "state and work-order",
+      "generations_estimate": [
+        14,
+        16
+      ],
+      "api_estimate": [
+        28,
+        32
+      ]
+    },
+    {
+      "order": 2,
+      "scope": "IC01 and IC02 C",
+      "generations_estimate": [
+        16,
+        18
+      ],
+      "api_estimate": [
+        32,
+        36
+      ]
+    },
+    {
+      "order": 3,
+      "scope": "Place/Daily exact FK and retransmission with captured outputs",
+      "paid_api": 0,
+      "optional_fresh_model_generation_estimate": 5,
+      "optional_fresh_model_api_estimate": 10
+    },
+    {
+      "order": 4,
+      "scope": "remaining already-approved Place/Object personalization and compound Orchestrator",
+      "per_single_place_or_object_generation_cap_estimate": 10,
+      "per_single_place_or_object_api_estimate": 20,
+      "compound_generation_cap_estimate": 12,
+      "compound_api_estimate": 24,
+      "grant": "not included in core4; concrete fixture/cap must be approved separately",
+      "critic_arbitrator": "deterministic product review is not independent LLM intelligence; no new adapter/Agent authority granted"
+    },
+    {
+      "order": 5,
+      "scope": "paired A/B/C",
+      "reuse_original_AB": true,
+      "C_in_core_four": true,
+      "optional_new_AB_generations": 4,
+      "optional_new_AB_API": 8,
+      "pairing_limit": "same alias across runs is not proof of identical backend snapshot; report if exact model-version equality cannot be confirmed"
+    }
+  ],
+  "preconditions": [
+    "established complete test runtime before full product execution; no claim of a repaired product",
+    "same original inputs and Assertions",
+    "one bounded observation, not sampling until PASS",
+    "test-only project/synthetic data only",
+    "no operating credential fallback",
+    "keep request max24generations and reconsideration max1; at most1stored recommendation"
+  ],
+  "stop_conditions": [
+    "any API/input/cost or pending reservation cap",
+    "401/403/404/429 without blind retry",
+    "source snapshot/revision/use permission change",
+    "isolation failure",
+    "max generation/reconsideration reached"
+  ],
+  "PostgreSQL": "independent approval stream; no DB startup/rerun this task; R03 needs source-complete behavior contract, never fabricated evidence flag"
+}

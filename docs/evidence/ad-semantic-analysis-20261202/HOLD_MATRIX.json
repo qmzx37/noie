@@ -1,0 +1,32 @@
+[
+  {
+    "id": "Object legacy compatibility",
+    "status": "HOLD",
+    "reason": "missing trusted original hashes cannot be guessed/backfilled; not investigated again"
+  },
+  {
+    "id": "PostgreSQL global concurrency",
+    "status": "HOLD",
+    "reason": "R05 complete-evidence Recovery PASS; domain-specific races/fencing/aggregate coverage not globally complete"
+  },
+  {
+    "id": "Safe Mode adoption",
+    "status": "HOLD",
+    "reason": "useful original actual recommendations still FAIL; publication policy not weakened"
+  },
+  {
+    "id": "Behavior",
+    "status": "HOLD",
+    "reason": "aggregate source completeness/Recovery gap remains; no manufactured complete flag"
+  },
+  {
+    "id": "shared response partial reuse",
+    "status": "HOLD",
+    "reason": "full response cannot reuse invalid aggregate dependency by guessing independent subset"
+  },
+  {
+    "id": "Release",
+    "status": "BLOCKED",
+    "reason": "integration PARTIAL; actual pending A-D/PostgreSQL/native scopes not completed"
+  }
+]

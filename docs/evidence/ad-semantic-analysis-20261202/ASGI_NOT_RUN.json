@@ -1,0 +1,14 @@
+{
+  "status": "NOT_RUN",
+  "attempted": true,
+  "command": "python replay_product.py --skip-ab",
+  "exit_code": 1,
+  "failure": "ModuleNotFoundError: dateutil at main -> Schedule import",
+  "before_any_model_callback": true,
+  "actual_API": 0,
+  "actual_PostgreSQL": 0,
+  "dependency_search": "installed314 and existing local pip cache inspected; no reusable dateutil found in inspected scope",
+  "new_download": false,
+  "stubbed_dependency": false,
+  "pending": "full RAM runtime requires dateutil; Record timing separately resolved through actual main.py lifecycle and captured model order, not live bridge instrumentation"
+}

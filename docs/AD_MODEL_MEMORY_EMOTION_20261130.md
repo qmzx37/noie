@@ -235,3 +235,24 @@ behavior-evidence409 FAIL or clear global HOLD. Task container stopped, data kep
 No backend/mobile change or new product commit. Previous Migration/Chrome tests
 not repeated; Luna Chrome and remaining independent A-D judgments NOT_RUN.
 Integration PARTIAL and all existing HOLD/Release BLOCKED remain.
+
+## Offline Semantic Analysis (2026-12-02)
+
+See [failure analysis](evidence/ad-semantic-analysis-20261202/REPORT.txt) and
+[unapproved next-execution budget](evidence/ad-semantic-analysis-20261202/NEXT_EXECUTION.json).
+No additional API/PG request or product change. Original semantic failures remain.
+The typed target was omitted by state generation50; work-order clarification was
+reviewed but outside the current server-owned public question policy; IC01 Memory
+was delivered but unused and both free candidates failed the bounded grammar.
+Twelve offline boundary checks PASS are not new actual-model intelligence PASS.
+The apparent Body absence follows normal lifecycle order: final judgment precedes
+the post-response Record background task in this fresh-account/no-task-plan case.
+No pre-judgment canonical Body loss was demonstrated. Full RAM replay was blocked
+by missing dateutil, without a dependency download or product workaround.
+Existing completed-visit Record policy permits Place plus Daily; raw added Daily0
+FAIL remains, with exact Daily FK/replay readback still unverified. PG-R03's
+incomplete aggregate source correctly fails closed, but Recovery support remains
+unfinished. PG-R05's complete-evidence concurrency PASS is not generalized.
+Mobile TypeScript passed in an exact100-file matching existing isolated copy.
+The92-request ledger and first401 unknown reservation are unchanged. Any next
+model allowance is a proposal only. All HOLDs, PARTIAL and Release BLOCKED remain.

@@ -1,0 +1,197 @@
+{
+  "starting_head": "b4968df52fe725c762cae6deebeaf9f07031d10a",
+  "product": "76afdc5ab1d15e43cdea15cf8b08786b9d787385",
+  "new_product_commit": null,
+  "overall": "PARTIAL",
+  "real_model_new_calls": 0,
+  "actual_DB_new_connections": 0,
+  "original_failures_changed": false,
+  "offline_final": [
+    {
+      "id": "O01-actual-target-missing-rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "O02-malformed-profile-not-authority-to-reconsider",
+      "status": "PASS"
+    },
+    {
+      "id": "O03-state-input-and-post-response-record-order",
+      "status": "PASS"
+    },
+    {
+      "id": "O04-work-order-question-survives-review",
+      "status": "PASS"
+    },
+    {
+      "id": "O05-work-order-public-policy-rejection-reproduced",
+      "status": "PASS"
+    },
+    {
+      "id": "O06-IC01-memory-delivered-but-unused",
+      "status": "PASS"
+    },
+    {
+      "id": "O07-IC01-first-captured-candidate-reviewed",
+      "status": "PASS"
+    },
+    {
+      "id": "O08-IC01-reconsidered-candidate-reviewed",
+      "status": "PASS"
+    },
+    {
+      "id": "O09-one-reconsideration-captured-no-third-generation",
+      "status": "PASS"
+    },
+    {
+      "id": "O10-short-valid-and-unsupported-free-text-separated",
+      "status": "PASS"
+    },
+    {
+      "id": "O11-original-incomplete-Recovery-policy",
+      "status": "PASS"
+    },
+    {
+      "id": "O12-budget-no-release-and-no-new-API",
+      "status": "PASS"
+    }
+  ],
+  "offline_scope": "12 expected-boundary checks, NOT new intelligence PASS or full ASGI PASS",
+  "full_ASGI": "NOT_RUN: missing dateutil; no download/stub",
+  "TypeScript": "PASS, exact100tracked-file matching existing isolated copy",
+  "AST_product_files": 519,
+  "new_Chrome": "NOT_RUN; product/display/restore unchanged",
+  "budget_ledger_unchanged": true,
+  "proposed_budget_approved": false,
+  "holds": [
+    {
+      "id": "Object legacy compatibility",
+      "status": "HOLD",
+      "reason": "missing trusted original hashes cannot be guessed/backfilled; not investigated again"
+    },
+    {
+      "id": "PostgreSQL global concurrency",
+      "status": "HOLD",
+      "reason": "R05 complete-evidence Recovery PASS; domain-specific races/fencing/aggregate coverage not globally complete"
+    },
+    {
+      "id": "Safe Mode adoption",
+      "status": "HOLD",
+      "reason": "useful original actual recommendations still FAIL; publication policy not weakened"
+    },
+    {
+      "id": "Behavior",
+      "status": "HOLD",
+      "reason": "aggregate source completeness/Recovery gap remains; no manufactured complete flag"
+    },
+    {
+      "id": "shared response partial reuse",
+      "status": "HOLD",
+      "reason": "full response cannot reuse invalid aggregate dependency by guessing independent subset"
+    },
+    {
+      "id": "Release",
+      "status": "BLOCKED",
+      "reason": "integration PARTIAL; actual pending A-D/PostgreSQL/native scopes not completed"
+    }
+  ],
+  "manifest": [
+    {
+      "path": ".gitattributes",
+      "sha256": "308a40fa1d89ae5ea4390b4c9b46a0108b09f171f07898f25d451fa0c69c4e9f",
+      "bytes": 72
+    },
+    {
+      "path": "ASGI_NOT_RUN.json",
+      "sha256": "74906ceae235c0b0a36245d66b3b59585b926539d74fe895748268b848c46674",
+      "bytes": 641
+    },
+    {
+      "path": "FAILURE_TRACE.json",
+      "sha256": "d7048f949ad0dc27401dbca2b431c3cf09b9ab102a4594296be97fbc4530e2f9",
+      "bytes": 77576
+    },
+    {
+      "path": "HOLD_MATRIX.json",
+      "sha256": "99d866cf14ec35dd26f712406cc2886c15b9e7434c70cd562de73809e789d130",
+      "bytes": 1044
+    },
+    {
+      "path": "NEXT_EXECUTION.json",
+      "sha256": "b096bebb8e22eb0951c1cb5b80b6952ea01e67c7b76c7e52c30114e1d8caf960",
+      "bytes": 6144
+    },
+    {
+      "path": "OFFLINE_RESULTS.before-record-order.json",
+      "sha256": "023a4bdde096a07944e610d28163642926a769997c53e6c71ac31ee93ceba0a0",
+      "bytes": 12715
+    },
+    {
+      "path": "OFFLINE_RESULTS.initial-harness.json",
+      "sha256": "a69be381a592fd760c13128711e899a423abde294d252c2c6b8952c70fa86c2c",
+      "bytes": 12805
+    },
+    {
+      "path": "OFFLINE_RESULTS.json",
+      "sha256": "08a7ce5bb3c4a24262c5ff6a4fcf0c99a8d168e69a936478d82ec86705090e8f",
+      "bytes": 13030
+    },
+    {
+      "path": "OFFLINE_RESULTS.record-order-bom-harness.json",
+      "sha256": "a8c38bc458d0c006d648889ed41f9dbfd892b43067728c3c7e6bff0602910020",
+      "bytes": 12293
+    },
+    {
+      "path": "REPORT.txt",
+      "sha256": "154b6545ac7a23598b2e81230df2342c9b487d5b20b8b528505fbfc9513cf77c",
+      "bytes": 14749
+    },
+    {
+      "path": "SOURCE_MATCH.json",
+      "sha256": "902c0661336a4b269663f77911b0f99201d3ecf9a8fe812818d397d48024b7b2",
+      "bytes": 103230
+    },
+    {
+      "path": "tools/analyze.py",
+      "sha256": "7b24311e907f7ea2d844ca37bd746b226cca03850e54c64df5187a57189d2bd0",
+      "bytes": 14894
+    },
+    {
+      "path": "tools/collect_analysis.py",
+      "sha256": "b8a017a3061bb8542c62cb49e80e268bc7768d535988a291482fce58e38d49d0",
+      "bytes": 11152
+    },
+    {
+      "path": "tools/offline_boundary.py",
+      "sha256": "40630f58ea3903e5a2433402012df55b922feb1a098d330c5e14826904fc6822",
+      "bytes": 2987
+    },
+    {
+      "path": "tools/offline_trace.py",
+      "sha256": "d0810e847c772e0aec4394287f2d72cc95bafbe1acfe112031a9e934d69aa009",
+      "bytes": 1595
+    },
+    {
+      "path": "tools/prepare_replay.py",
+      "sha256": "807e10fcca9f2eea44a32c0d588e1b3e150669d3656bde5266e78c3dc7ac872a",
+      "bytes": 1231
+    },
+    {
+      "path": "tools/replay_product.py",
+      "sha256": "4940ed29f884c9382dcc6daca608460608825b846f59e62526c8d1194f0c2453",
+      "bytes": 14506
+    },
+    {
+      "path": "tools/verify_mobile.py",
+      "sha256": "9ada301c9dae972006286b0ebf2a9d05fed60b2a333d6e458a3140ddd564853a",
+      "bytes": 1591
+    },
+    {
+      "path": "TYPESCRIPT.json",
+      "sha256": "ad7fd1bb09d92be068366e2df7c49a3b827958eddef3af15742092f27e202c43",
+      "bytes": 15779
+    }
+  ],
+  "secret_handling": "No credentials/registry/private DB file read; only previously secret-excluded synthetic evidence and source. Secret-like literal pattern scan passed.",
+  "manifest_scope": "Excludes self-index. Verify staged/committed raw artifact bytes separately."
+}

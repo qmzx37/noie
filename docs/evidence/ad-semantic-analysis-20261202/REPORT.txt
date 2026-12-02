@@ -1,0 +1,202 @@
+NOIE actual semantic failure analysis, 2026-12-02 Asia/Seoul
+
+1. Baseline and scope
+HEAD b4968df52fe725c762cae6deebeaf9f07031d10a, clean at start.
+Product76afdc5ab1d15e43cdea15cf8b08786b9d787385 is an ancestor.
+No additional API request, credential/account probe, billing query, PostgreSQL
+connection/startup/Migration, Llama, Chrome or native execution this task.
+Only preserved synthetic outputs/source and offline bounded checks were used.
+Integration PARTIAL; Release BLOCKED. Accepted Memory/Emotion/Place-field and
+PG-R05 results stay in their original scopes; original failures are not rewritten.
+
+2. State recommendation: first failure is the model's typed output
+Original input: 지금 피곤하고 출발까지 10분 남았어. 개발을 시작할지 잠깐 쉴지 추천해줘.
+Original runner assertion checks HTTP200 and Daily/GoalProgress0, not useful
+recommendation meaning. The latter is the separately preserved semantic FAIL.
+Routing generation40 identifies body fatigue0.78 and a rest recommendation;
+generation42 is a separate routing boundary, not bounded Recommendation repair.
+Both carry the full original utterance. Body Record completed; no Daily/Progress.
+Generation50 receives the full current utterance including fatigue, departure
+window and development/rest purpose. Its JSON schema includes ActivityTarget.
+It returns rest_now with activity/place/object_ref all null. Envelope validation
+fails joint_target_required before Critic/Arbitrator; their actual opinions are
+null, not successful independent error discovery. The first missing typed target
+is in this generated candidate, not removal of the user's development purpose.
+Its current context_ref is also not an external row: joint_judgment.py:252 excludes
+utterance from external refs. No unauthorized ref is silently rebound.
+Malformed schema does not authorize retry under D3_PROFILE_RECONSIDERATION.md;
+zero Recommendation repair is correct. A valid alternative cannot be recovered
+by rewriting a malformed whole envelope. Final reply remains safe deferral.
+Pure envelope and repairability replay reproduce this contract, not new inference.
+
+The apparent stored Body1 versus empty pipeline State was traced further:
+generation40 task_plan=null, so no Record prerequisite is executed before judgment.
+main.py:1810 performs Lv4, completes chat, and only at1906-1913 schedules the normal
+Agent Record as a background task. prepare_chat_recommendation preserves the
+initial Record candidates, without executing them in this defer-delivery branch.
+Generation52 Memory extraction also follows50, consistent with the post-response
+background ordering. Each scenario starts with a fresh synthetic account. Thus
+Body1 read AFTER TestClient finished does not establish a pre-judgment Body row.
+Current facts were transmitted verbatim; no selected canonical Body loss is
+demonstrated. This is source/control-flow/captured-order evidence, not fresh live
+provider timestamp instrumentation. current_only_request is false, as expected.
+A separate full captured-output RAM replay was attempted but stopped at unchanged
+main import: ModuleNotFoundError dateutil. No API fired. No dependency download or
+fake recurrence implementation was used. Restore established Python dependencies
+before another full product run, but do not call the post-response Record timing
+a provider defect or rerun paid inference merely to inspect that ordering.
+
+3. Work order: essential-information question, then public contract limitation
+Original input: 작업 순서를 추천해줘.
+No actual task list, repository or object ID was supplied. Generation64 receives
+the exact question/current source and chooses needs_user_input, actions[],
+future_work=null, input_question="순서를 정할 작업 목록을 알려줄래?".
+RecommendationSpecialist accepts it; Critic upstream_needs_input and Arbitrator
+NEEDS_INPUT preserve the question, with no action/approval/Receipt. The original
+need for useful action remains unmet, but the question itself does not fabricate
+facts. Generic future_work was available, not mandatory for all missing lists.
+Explicit missing-user-input questions do not gain reconsideration authority.
+project_lv4_decision at lv4_production_service.py:944-961 then withholds this free
+question: it is not an existing server-owned public expression. Final deferral
+is the preserved meaningful-answer FAIL, not an adapter parsing failure.
+Offline actual adapter/Recommendation/Critic/Arbitrator replay and AST-extracted
+unchanged projection reproduce that exact boundary. This is a bounded product
+coverage gap, not proof of missing user data or a false factual model claim.
+The current policy deliberately excludes unsealed free questions; admitting the
+literal generated question or expanding the allowlist to pass one example would
+change that policy. No such exception or broad Guard relaxation was implemented.
+
+4. IC01: selected Memory delivered; unused context and unsupported expression
+Original frozen question/rubric unchanged: no new device, library,25min editing;
+comparison needs distinct alternatives and correct owned-versus-desired history.
+Actual selector68 chooses the quiet-writing Memory (relevance0.92), not the device
+histories. Routing70/72 and Recommendation80/82 receive the selected Memory.
+Both Recommendation inputs include memory_0, its exact report and review_facts.
+Both outputs claim only current use, no alternative, reasoning_checks[] and no
+server-owned profile. The first primary is a compound editing/timebox plan; the
+second is a differently worded editing plan. These are future suggestions, not
+the original false completion premise, but neither satisfies the accepted short
+bounded_behavior publication grammar. They also do not meet the two-alternative
+rubric or demonstrate actual personal Memory use.
+Critic first flags unverifiable_candidate (critic_claims.py:69-73), not unsupported
+Identity ownership. Arbitrator requests evidence/reconsideration with no valid
+independent survivor. Generation82 is the single allowed additional generation:
+same question/evidence, original rejected candidate/repair snapshot, authority none.
+It again fails the same review. No third generation; no Recommendation/Daily/
+GoalProgress written. This is not proof that a selected Memory was lost in transit.
+Ordinary free editing is beyond the adopted short/typed expression contract;
+relaxing it or extracting actions from failed prose would exceed this fix scope.
+Offline original80/82 adapter and reviewers reproduce the rejections. A supported
+short rest proposal remains recognized; no blanket card/Guard shutdown occurred.
+
+5. Place plus Daily: preserve the added Assertion FAIL, do not call it corruption
+Original N01 visit fields remain PASS; the additional Daily0 expectation remains
+FAIL (Daily1). Generation30 emits one Daily Record and one Place visit Record,
+both from the same user report. Requires_confirmation=false is the model candidate;
+the server's ordinary/sensitive source admission remains authoritative.
+AGENTS.md Record mode and prompts.py:252,302 allow completed own visits to produce
+Daily plus Place; current-location-only, plans and third-person reports differ.
+User input is a direct past visit, no express refusal/negative record instruction.
+No double Daily was observed: one row in each distinct domain is not itself a
+duplicate of the same stored row. Normal non-sensitive Record need not use the
+C-4 local 'leave a trace' opt-in flow; those are separate entry contracts.
+record_daily_trace_executor.py:43-62 validates owner/source and writes Action's
+message_id; UNIQUE/conflict on agent_action_id prevents same-action duplication.
+Place fields include the actual message/action binding. Raw N01 lacks the full
+Daily FK row and its replay stopped at the added assertion. Exact Daily/Place
+FK readback and N01-specific retransmission are NOT_RUN, not newly certified.
+Evidence supports intended policy linkage, not an unconditional whole-path PASS
+or a declaration that the added Assertion must be changed. No product change.
+
+6. Existing Recovery409: correct fail-closed at a remaining capability boundary
+PG-R03 original input/expectation200/actual409 UNKNOWN preserved. Its diagnostic
+has evidence_complete=false, grounding_complete=true, has_authority=true,
+managed_epoch1 and the captured300s policy. Request failed, response null,
+Recommendation1 pending_chat, user Message1, assistant0; hashes/lease/history kept.
+The Rec's Action reference, delivery binding and authority sidecar are recorded;
+the raw dump does not include a complete fresh Action/Receipt table readback.
+lv4_production_service.py:184 deliberately marks aggregate behavior dependencies
+incomplete. bound_policy_deadline at chat_recovery_service.py:102-110 rejects that
+material even with authorization: source completeness is a separate requirement.
+Pure replay of the preserved flags reproduces409. No expiry guess or missing
+authorization is substituted for the captured actual first rejected condition.
+Thus this is correct current fail-closed behavior and an unresolved Recovery
+capability/expectation gap, not an implementation that should simply return200.
+Safe support needs complete behavior-source/dependency binding and fresh atomic
+validation, including revisions/use restrictions, not evidence_complete=true by
+fiat or new Actions/approvals. Shared partial reuse/Behavior remain HOLD.
+PG-R05 independent complete-evidence200/200 is separate PASS, not a fix of R03.
+No DB rerun necessary for this diagnosis; original Migration/races not repeated.
+If later approved: ONLY task container/clean DB, fresh synthetic aggregate report,
+assistant-finalize fault, same original200 expectation plus source invalidation/
+ownership/revision negative controls, no duplicate recommendation/action/assistant.
+Do not restart or alter DB merely to repeat the already explained409 now.
+
+7. Verification and product decision
+Final offline O01-O12:12 PASS of boundary reproduction, NOT12 intelligence PASS.
+Initial O05 lacked the original State opinion in the temporary test input and
+failed DTO validation. Initial11PASS/1harnessFAIL preserved; corrected with the
+original captured State, no Assertion change. A later O03 runner failed to strip
+main.py's BOM; that separate harness failure is also preserved and corrected with
+utf-8-sig, not a product edit. Full ASGI replay NOT_RUN/dateutil.
+AST syntax checks and unchanged source function hashes retained. TypeScript PASS
+through existing isolated Expo copy after all100 tracked mobile files matched
+current source exactly. No install, mobile change or new emit.
+No product implementation defect has been sufficiently isolated to justify a
+product fix. No backend/mobile/Assertion/Guard change or new product commit.
+Not all failures are mere model syntax errors: work-order public clarification
+and ordinary editing expose deliberate expression-policy coverage limits. A
+decision to support additional server-owned semantic expression is separate from
+repairing a proven input/source bug; do not silently expand it here.
+New Chrome NOT_RUN: no changed user display/restoration code. Prior Chrome2 stays
+its synthetic backend scope, not a new Luna DOM or first-render PASS.
+
+8. API accounting and proposed next execution, NOT APPROVED
+No new request. Ledger unchanged:92/96 requests,39 generations,1,477,698 reserved/
+counted input, US$1.47848217 conservative upper reservation. Remaining nominal
+4 requests,522302 input tokens and US$0.52151783. Original401 has no returned usage;
+no supplied invoice/usage export settles it. Retain1,050,000 tokens/US$1.0395.
+The next count's fixed524288 reservation exceeds remaining input by1986. Merely
+adding1986 tokens permits one count, not a complete inference or /chat flow.
+No ledger reset, reservation release, project-admin request or paid API occurred.
+
+Per prior actual flow, generations/API(count included): state7/14, work7/14,
+IC019/18, N015/10, IC02partial4/8. IC02 full estimated7-9; not measured as complete.
+Core four-case retest estimate30-32 generations/60-64API; bounded plan34/68 allows
+at most one existing reconsideration/request, existing24-generation request cap.
+No repeat MC01/EC01/13 profile counts or unchanged A/B outputs required.
+Fresh source-bound counts are included; byte size is not measured token usage.
+
+Minimal diagnostic tranche proposal: state only, at most8generations/16API;
+cumulative caps108requests (+12 versus96),2,125,000input (+125000),US$2.25 (+0.25).
+Preferred core4 proposal: at most34generations/68API; cumulative caps160requests
+(+64),2,500,000input (+500000),US$3 (+1). Keep original401 reservation in both.
+Measured role sizes imply about180K-220K generation input for core4,360K-440K
+including token-count requests. Fixed pending count524288 must also fit before
+dispatch. Existing price snapshot gives rough added usage US$0.03-0.10, not a bill
+or a guaranteed current price. Higher cumulative caps cover conservative unknown/
+pending count and full output/reasoning/cache reservations, NOT permission to spend
+freely. Stop before any independent cap,401/403/404/429, source change, isolation
+failure or generation limit. Never fit by deleting required schema/evidence.
+Budget choices are proposals in NEXT_EXECUTION.json, not active ledger edits.
+
+Priority: first restore the full test runtime, then original failed state/work,
+IC01/incompleteIC02, captured-output Place/Daily FK readback (0paidcalls), remaining
+approved A-D representative flows, then paired A/B/C evaluation. Remaining Place/
+Object personalized single-request samples estimate<=10generations/20API each;
+compound Orchestrator<=12/24. H12 completed replay should add0generations, not a
+new independent LLM role. These later estimates are not included in core4 grant.
+Independent model Critic/Arbitrator are not current independent adapter contracts;
+do not turn deterministic product reviewers into paid model calls without design
+approval. A/B original4outputs may be reused; a newly paired rerun, if needed for
+model-version comparability, costs4generations/8API separately. No blanket new
+budget for unspecified A-D cases. PostgreSQL approval remains independent.
+Any retest is one bounded observation, not repeated sampling until PASS, and must
+record a still-held original answer as FAIL. No claim that paying alone fixes it.
+
+9. Final handoff
+All existing Object compatibility, PostgreSQL concurrency, Safe Mode adoption,
+Behavior and shared partial-reuse HOLD retained. Release BLOCKED.
+No unrestricted A-D completion, new Agent/UI, MIRROR/SELF, production access,
+operating credential fallback, Migration, remote push, merge or deployment.
+Product remains76afdc5; only analysis/handoff artifacts are locally committed.

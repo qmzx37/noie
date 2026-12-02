@@ -1,0 +1,336 @@
+{
+  "scope": "offline product boundary replay ONLY, not a new actual-model intelligence result",
+  "product": "76afdc5ab1d15e43cdea15cf8b08786b9d787385",
+  "starting_head": "b4968df52fe725c762cae6deebeaf9f07031d10a",
+  "checks": [
+    {
+      "id": "O01-actual-target-missing-rejected",
+      "status": "PASS",
+      "observed": {
+        "first_failure": "model output target missing",
+        "errors": [
+          {
+            "type": "value_error",
+            "loc": [
+              "joint",
+              "choices",
+              0
+            ],
+            "msg": "Value error, joint_target_required",
+            "ctx": {
+              "error": "joint_target_required"
+            }
+          }
+        ],
+        "original_target": {
+          "operation": "rest_now",
+          "place": null,
+          "object_ref": null,
+          "activity": null,
+          "context_refs": [
+            "current"
+          ]
+        }
+      }
+    },
+    {
+      "id": "O02-malformed-profile-not-authority-to-reconsider",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "id": "O03-state-input-and-post-response-record-order",
+      "status": "FAIL",
+      "type": "SyntaxError",
+      "reason": "invalid non-printable character U+FEFF (<unknown>, line 1)"
+    },
+    {
+      "id": "O04-work-order-question-survives-review",
+      "status": "PASS",
+      "observed": {
+        "question": "순서를 정할 작업 목록을 알려줄래?",
+        "critic": [
+          "upstream_needs_input"
+        ],
+        "arbitrator": "NEEDS_INPUT",
+        "model_callbacks": 1,
+        "original_assertion": "raw original only checked HTTP200/Daily0/Progress0; meaningful action criterion separately FAIL"
+      }
+    },
+    {
+      "id": "O05-work-order-public-policy-rejection-reproduced",
+      "status": "PASS",
+      "observed": {
+        "status": "VALIDATION_REJECTED",
+        "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+        "boundary": "existing server-owned public question allowlist; no generalized free-question permission"
+      }
+    },
+    {
+      "id": "O06-IC01-memory-delivered-but-unused",
+      "status": "PASS",
+      "observed": {
+        "supplied_refs": [
+          "current",
+          "memory_0"
+        ],
+        "model_used_refs": [
+          "current"
+        ],
+        "both_attempts_same_evidence": true,
+        "missing_object_state": "not selected by actual retrieval; no proof selector/provider dropped a selected Identity"
+      }
+    },
+    {
+      "id": "O07-IC01-first-captured-candidate-reviewed",
+      "status": "PASS",
+      "observed": {
+        "primary": "새 기기 없이 원고를 열고 25분 타이머를 켠 뒤, 문장 다듬기처럼 편집 목표 하나만 정해 집중해봐.",
+        "model_used": [
+          "current"
+        ],
+        "critic": [
+          "unverifiable_candidate"
+        ],
+        "arbitrator": {
+          "input_sha256": "64bacc09c526c5e30bd479f8da0668793055ce91595cd63c06c1ba989a3bc200",
+          "outcome": "reconsider",
+          "selected_candidate_ids": [],
+          "candidates": [
+            {
+              "candidate_id": "537f1f345b4163b507ef3ceab595d74d71d9192efbcc11b6725b6453994ca5ab",
+              "candidate_index": 0,
+              "status": "needs_evidence",
+              "issue_codes": [
+                "unverifiable_candidate"
+              ],
+              "conditions": [
+                "주장에 직접 대응하는 근거를 확인하고 없으면 단정을 제외하세요."
+              ]
+            }
+          ],
+          "repairs": [
+            {
+              "candidate_id": "537f1f345b4163b507ef3ceab595d74d71d9192efbcc11b6725b6453994ca5ab",
+              "scope": "candidate",
+              "issue": {
+                "code": "unverifiable_candidate",
+                "summary": "일반 행동 제안 계약에서 원자적인 행동과 미검증 주장을 분리할 수 없습니다. 구조화 근거 검토가 필요합니다.",
+                "evidence_refs": [],
+                "disposition": "verify_evidence",
+                "direction": "주장에 직접 대응하는 근거를 확인하고 없으면 단정을 제외하세요.",
+                "claim_text": null,
+                "required_condition": null,
+                "impact": "candidate"
+              },
+              "claim_checks": []
+            }
+          ],
+          "considerations": [],
+          "execution_authority": "none",
+          "rerun_authority": "none"
+        },
+        "model_callbacks": 1
+      }
+    },
+    {
+      "id": "O08-IC01-reconsidered-candidate-reviewed",
+      "status": "PASS",
+      "observed": {
+        "primary": "원고에서 눈에 띄는 어색한 문장 하나부터 고치기 시작하고, 25분 동안 문장 다듬기에 집중해봐.",
+        "model_used": [
+          "current"
+        ],
+        "critic": [
+          "unverifiable_candidate"
+        ],
+        "arbitrator": {
+          "input_sha256": "7b473685012414ed6aec842f86cfb5459f116a2041cab4e81a34fd3384170e63",
+          "outcome": "reconsider",
+          "selected_candidate_ids": [],
+          "candidates": [
+            {
+              "candidate_id": "c227f1477140c87b761ccb70489a1ec4080a3eec0b188fa00e6158da3f0b7241",
+              "candidate_index": 0,
+              "status": "needs_evidence",
+              "issue_codes": [
+                "unverifiable_candidate"
+              ],
+              "conditions": [
+                "주장에 직접 대응하는 근거를 확인하고 없으면 단정을 제외하세요."
+              ]
+            }
+          ],
+          "repairs": [
+            {
+              "candidate_id": "c227f1477140c87b761ccb70489a1ec4080a3eec0b188fa00e6158da3f0b7241",
+              "scope": "candidate",
+              "issue": {
+                "code": "unverifiable_candidate",
+                "summary": "일반 행동 제안 계약에서 원자적인 행동과 미검증 주장을 분리할 수 없습니다. 구조화 근거 검토가 필요합니다.",
+                "evidence_refs": [],
+                "disposition": "verify_evidence",
+                "direction": "주장에 직접 대응하는 근거를 확인하고 없으면 단정을 제외하세요.",
+                "claim_text": null,
+                "required_condition": null,
+                "impact": "candidate"
+              },
+              "claim_checks": []
+            }
+          ],
+          "considerations": [],
+          "execution_authority": "none",
+          "rerun_authority": "none"
+        },
+        "model_callbacks": 1
+      }
+    },
+    {
+      "id": "O09-one-reconsideration-captured-no-third-generation",
+      "status": "PASS",
+      "observed": {
+        "attempt": 1,
+        "input_sha256": "7d18c68267ca54cd51e2cd20dc2ba92f3a362cb2ebce0d8a6e9fa1d283086785",
+        "source_snapshot_sha256": "e2cf78e06c6b34e8da4dc77f75f5a0f5885f196f44a17f74abdfc3eb289964fb",
+        "previous_candidates": [
+          {
+            "type": "recommendation",
+            "intent": "suggest_recommendation",
+            "mode": "suggest",
+            "summary": "새 기기 없이 원고를 열고 25분 타이머를 켠 뒤, 문장 다듬기처럼 편집 목표 하나만 정해 집중해봐."
+          }
+        ],
+        "repairs": [
+          {
+            "candidate_id": "537f1f345b4163b507ef3ceab595d74d71d9192efbcc11b6725b6453994ca5ab",
+            "scope": "candidate",
+            "issue": {
+              "code": "unverifiable_candidate",
+              "summary": "일반 행동 제안 계약에서 원자적인 행동과 미검증 주장을 분리할 수 없습니다. 구조화 근거 검토가 필요합니다.",
+              "evidence_refs": [],
+              "disposition": "verify_evidence",
+              "direction": "주장에 직접 대응하는 근거를 확인하고 없으면 단정을 제외하세요.",
+              "claim_text": null,
+              "required_condition": null,
+              "impact": "candidate"
+            },
+            "claim_checks": []
+          }
+        ],
+        "execution_authority": "none"
+      }
+    },
+    {
+      "id": "O10-short-valid-and-unsupported-free-text-separated",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "id": "O11-original-incomplete-Recovery-policy",
+      "status": "PASS",
+      "observed": {
+        "expected_original": 200,
+        "actual_original": 409,
+        "pure_policy_replay": 409,
+        "reason": "incomplete behavior dependency, not missing authorization; fail closed is current explicit Recovery contract"
+      }
+    },
+    {
+      "id": "O12-budget-no-release-and-no-new-API",
+      "status": "PASS",
+      "observed": {
+        "request_slots": 4,
+        "input_remaining": 522302,
+        "cost_remaining_upper_usd": 0.5215178299999998,
+        "next_count_reservation": 524288,
+        "extra_tokens_for_one_count_only": 1986,
+        "first401_actual_usage": "NOT_RETURNED; no existing billing export found in supplied evidence",
+        "release_reservation": false,
+        "ledger_sha256": "d260ba5f0db7178b7ac5e3e7795d9ec617406054c3adfaba1f6086e6289cef20"
+      }
+    }
+  ],
+  "api_calls": 0,
+  "db_connections": 0,
+  "executed_source_definitions": {
+    "Lv4ProductionDecision": {
+      "path": "backend/lv4_production_service.py",
+      "line": 516,
+      "ast_sha256": "2785eaf0aa3ded84d820997f8214b2f4f95de0521441f482cd4725eefa2b9f13"
+    },
+    "deferred_lv4_decision": {
+      "path": "backend/lv4_production_service.py",
+      "line": 562,
+      "ast_sha256": "1dc59cd18d9e538b71ebe8a98942ee2fa217c7cb785419970fe530bd23a731fc"
+    },
+    "_owned_report_reply": {
+      "path": "backend/lv4_production_service.py",
+      "line": 596,
+      "ast_sha256": "76458d3a0909dff6e0ead897ac5a2faaa150b41004f758756c114975f5885cd1"
+    },
+    "project_lv4_decision": {
+      "path": "backend/lv4_production_service.py",
+      "line": 888,
+      "ast_sha256": "edb615c90c8f331bab88ad05e0963a530d361ec797abdfd34769c5c378bfa2a3"
+    }
+  },
+  "measured_cost_groups": {
+    "N01": {
+      "generations": 5,
+      "api_requests": 10,
+      "generation_input": 21762,
+      "generation_output": 776,
+      "count_plus_generation_input": 43524
+    },
+    "state": {
+      "generations": 7,
+      "api_requests": 14,
+      "generation_input": 42694,
+      "generation_output": 2088,
+      "count_plus_generation_input": 85388
+    },
+    "work_order": {
+      "generations": 7,
+      "api_requests": 14,
+      "generation_input": 41703,
+      "generation_output": 1162,
+      "count_plus_generation_input": 83406
+    },
+    "IC01": {
+      "generations": 9,
+      "api_requests": 18,
+      "generation_input": 55186,
+      "generation_output": 3003,
+      "count_plus_generation_input": 110372
+    },
+    "IC02_partial": {
+      "generations": 4,
+      "api_requests": 8,
+      "generation_input": 19416,
+      "generation_output": 1219,
+      "count_plus_generation_input": 38832
+    },
+    "AB_comparison": {
+      "generations": 4,
+      "api_requests": 8,
+      "generation_input": 594,
+      "generation_output": 927,
+      "count_plus_generation_input": 1188
+    }
+  },
+  "full_ASGI_replay": {
+    "status": "NOT_RUN",
+    "attempted": true,
+    "cause": "ModuleNotFoundError: dateutil during unchanged app import",
+    "new_download": false,
+    "stubbed_dependency": false,
+    "real_API": 0,
+    "real_PostgreSQL": 0
+  },
+  "provider_diagnostic_gap": "No live bridge row-timestamp trace was captured. Source/control-flow and captured call order establish normal Record executes after judgment in this fresh-account no-task-plan flow; current facts were supplied. No source-loss defect demonstrated.",
+  "source_snapshot": {
+    "ledger_before": "d260ba5f0db7178b7ac5e3e7795d9ec617406054c3adfaba1f6086e6289cef20",
+    "ledger_after": "d260ba5f0db7178b7ac5e3e7795d9ec617406054c3adfaba1f6086e6289cef20",
+    "network_attempts": []
+  }
+}
