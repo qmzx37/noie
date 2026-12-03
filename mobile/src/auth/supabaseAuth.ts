@@ -4,6 +4,13 @@ import { API_BASE_URL } from "../constants/appConstants";
 import { environmentFetch as fetch } from "../constants/runtimeEnvironment";
 
 export const LOGIN_REQUIRED_MESSAGE = "로그인이 만료되었습니다. 다시 로그인해 주세요.";
+export class AuthConnectionError extends TypeError {
+  constructor(public readonly kind: "unreachable" | "service") {
+    super(kind === "service" ? "로그인 서버가 일시적으로 응답하지 않습니다. 잠시 후 다시 시도해 주세요."
+      : "로그인 서버에 연결할 수 없습니다. 연결 상태를 확인해 주세요.");
+    this.name = "AuthConnectionError";
+  }
+}
 let refreshInFlight: { revision: number; promise: Promise<AuthSession> } | null = null;
 
 // 공개 키만 허용하고, 설정 오류에서도 앱을 종료하거나 설정값을 출력하지 않습니다.
@@ -38,7 +45,10 @@ async function requestToken(grant: "password" | "refresh_token", body: object): 
     response = await fetch(`${url}/auth/v1/token?grant_type=${grant}`, {
       method: "POST", headers: { apikey: key, "Content-Type": "application/json" }, body: JSON.stringify(body),
     });
-  } catch { throw new Error("로그인 서버에 연결할 수 없습니다. 연결 상태를 확인해 주세요."); }
+  } catch { throw new AuthConnectionError("unreachable"); }
+  if (response.status === 408 || response.status === 429 || response.status >= 500) {
+    throw new AuthConnectionError("service");
+  }
   // raw 오류 응답은 개인정보를 포함할 수 있어 파싱/출력하지 않습니다.
   if (!response.ok) throw new Error(grant === "password"
     ? "로그인에 실패했습니다. 이메일과 비밀번호를 확인해 주세요." : LOGIN_REQUIRED_MESSAGE);
@@ -115,7 +125,10 @@ export function refreshAuthCredential(refreshToken: string, revision: number): P
       await saveAuthSession(next, revision, true);
       if ((await loadAuthSession())?.accessToken !== next.accessToken) throw new Error(LOGIN_REQUIRED_MESSAGE);
       return next;
-    } catch {
+    } catch (error) {
+      // An unavailable verifier is not revocation. Keep refresh authority, but
+      // reject this request instead of allowing the expired access token.
+      if (error instanceof AuthConnectionError) throw error;
       try { await clearAuthSession(revision); } catch { /* 화면은 이미 로그인 필요 상태입니다. */ }
       throw new Error(LOGIN_REQUIRED_MESSAGE);
     }

@@ -61,7 +61,11 @@ export async function fetchChatWithAuth(url: string, body: string, options?: { t
   try { return await Promise.race([perform(), deadline]); }
   catch (error) {
     if (expired) throw new ChatConnectionError("timeout");
-    if (error instanceof TypeError) throw new ChatConnectionError(typeof navigator !== "undefined" && navigator.onLine === false ? "offline" : "unreachable");
+    if (error instanceof TypeError) {
+      const service = error.name === "AuthConnectionError" && (error as TypeError & { kind?: string }).kind === "service";
+      throw new ChatConnectionError(service ? "service"
+        : typeof navigator !== "undefined" && navigator.onLine === false ? "offline" : "unreachable");
+    }
     throw error;
   } finally { clearTimeout(timer!); }
 }

@@ -236,7 +236,7 @@ function harness({ configured = true, configOverrides = {}, initial = {}, storag
       throw new Error(`Unexpected dependency ${name}`);
     };
     vm.runInNewContext(output, {
-      module, exports: module.exports, require: localRequire, Date, Set, Promise, Number, AbortController, setTimeout, clearTimeout,
+      module, exports: module.exports, require: localRequire, Date, Set, Promise, Number, TypeError, AbortController, setTimeout, clearTimeout,
       fetch: async (url, options) => {
         calls.push({ url, options });
         return url.endsWith("/auth/bootstrap") ? bootstrapImpl(url, options) : fetchImpl(url, options);
@@ -348,7 +348,7 @@ test("refresh failure clears session, not NOIE data", async () => {
   assert.equal(h.data.get("noie_projects_v1"), "keep");
 });
 
-test("malformed refresh JSON and network failure clear session without loops or raw errors", async () => {
+test("malformed refresh clears authority; network failure preserves it without loops or raw errors", async () => {
   for (const mode of ["json", "tokens", "network"]) {
     const h = harness();
     const session = h.load("src/auth/authSession.ts");
@@ -358,9 +358,14 @@ test("malformed refresh JSON and network failure clear session without loops or 
       if (mode === "json") return { ok: true, json: async () => { throw new Error("RAW_SECRET"); } };
       return response(200, { access_token: "missing-refresh" });
     });
-    await assert.rejects(h.load("src/auth/supabaseAuth.ts").getValidAuthSession(), /다시 로그인/);
+    await assert.rejects(h.load("src/auth/supabaseAuth.ts").getValidAuthSession(), error => {
+      assert.doesNotMatch(error.message, /RAW_SECRET/);
+      assert.match(error.message, mode === "network" ? /연결/ : /다시 로그인/);
+      return true;
+    });
     assert.equal(h.calls.length, 1);
-    assert.equal(await session.loadAuthSession(), null);
+    if (mode === "network") assert.equal((await session.loadAuthSession()).refreshToken, "test-refresh");
+    else assert.equal(await session.loadAuthSession(), null);
   }
 });
 
@@ -1121,6 +1126,123 @@ test("existing fresh startup avoids bootstrap; UI confirmation and Google contro
 });
 
 const credential = (refreshToken = "test-refresh") => JSON.stringify({ version: 1, refreshToken });
+
+test("OFFAUTH01: native offline refresh preserves secure authority and account generation without sending chat", async () => {
+  const h = harness({ platform: "ios", initial: { noie_sessions_v1: "keep-chat" } });
+  const session = h.load("src/auth/authSession.ts");
+  await session.saveAuthSession({ ...fresh(), expiresAt: 1 });
+  const revision = session.getAuthSessionRevision(), generation = session.getAuthSessionGeneration();
+  const seen = [];
+  session.subscribeAuthSession(value => seen.push(value));
+  h.fetch(async () => { throw new Error("PRIVATE_NETWORK_DETAIL"); });
+  await assert.rejects(h.load("src/auth/supabaseAuth.ts").getValidAuthSession(), error => {
+    assert.doesNotMatch(error.message, /PRIVATE_NETWORK_DETAIL|다시 로그인/);
+    return true;
+  });
+  assert.equal(h.secureData.get(secureKey), credential());
+  assert.equal(session.getAuthSessionRevision(), revision);
+  assert.equal(session.getAuthSessionGeneration(), generation);
+  assert.equal(seen.length, 0);
+  assert.equal(h.data.get("noie_sessions_v1"), "keep-chat");
+  assert.equal(h.calls.length, 1);
+  assert.match(h.calls[0].url, /grant_type=refresh_token$/);
+});
+
+test("OFFAUTH02: transient refresh service failures preserve credentials but cannot authorize a request", async () => {
+  for (const status of [408, 429, 500, 503]) {
+    const h = harness({ platform: "ios" });
+    const session = h.load("src/auth/authSession.ts");
+    await session.saveAuthSession({ ...fresh(), expiresAt: 1 });
+    h.fetch(async () => response(status));
+    await assert.rejects(h.load("src/auth/supabaseAuth.ts").getValidAuthSession());
+    assert.equal(h.secureData.get(secureKey), credential());
+    assert.equal(h.calls.length, 1);
+    assert.equal(h.secureCalls.some(call => call.operation === "delete"), false);
+  }
+});
+
+test("OFFAUTH03: reconnect refreshes once from preserved authority before using a fresh token", async () => {
+  const h = harness({ platform: "ios" });
+  const session = h.load("src/auth/authSession.ts");
+  const auth = h.load("src/auth/supabaseAuth.ts");
+  await session.saveAuthSession({ ...fresh(), expiresAt: 1 });
+  h.fetch(async () => { throw new Error("offline"); });
+  await assert.rejects(auth.getValidAuthSession());
+  h.fetch(async (_, options) => {
+    assert.equal(JSON.parse(options.body).refresh_token, "test-refresh");
+    return response(200, tokenResponse("reconnected"));
+  });
+  assert.equal((await auth.getValidAuthSession()).accessToken, "access-reconnected");
+  assert.equal(h.secureData.get(secureKey), credential("refresh-reconnected"));
+  assert.equal(h.calls.length, 2);
+});
+
+test("OFFAUTH04: explicit refresh rejection still removes secure authority", async () => {
+  for (const status of [400, 401, 403]) {
+    const h = harness({ platform: "ios" });
+    const session = h.load("src/auth/authSession.ts");
+    await session.saveAuthSession({ ...fresh(), expiresAt: 1 });
+    h.fetch(async () => response(status));
+    await assert.rejects(h.load("src/auth/supabaseAuth.ts").getValidAuthSession(), /다시 로그인/);
+    assert.equal(h.secureData.has(secureKey), false);
+    assert.equal(await session.loadAuthSession(), null);
+    assert.equal(h.calls.length, 1);
+  }
+});
+
+test("OFFAUTH05: a late transient failure cannot revive a logged-out session", async () => {
+  const h = harness({ platform: "ios" });
+  const session = h.load("src/auth/authSession.ts");
+  const auth = h.load("src/auth/supabaseAuth.ts");
+  await session.saveAuthSession({ ...fresh(), expiresAt: 1 });
+  const wait = deferred();
+  h.fetch(() => wait.promise);
+  const pending = auth.getValidAuthSession();
+  const failed = assert.rejects(pending);
+  await new Promise(setImmediate);
+  await session.clearAuthSession();
+  wait.resolve(response(503));
+  await failed;
+  assert.equal(await session.loadAuthSession(), null);
+  assert.equal(h.secureData.has(secureKey), false);
+});
+
+test("OFFAUTH06: expired offline chat never dispatches and explicit reconnect uses the same body once", async () => {
+  const h = harness({ platform: "ios" });
+  const session = h.load("src/auth/authSession.ts");
+  const api = h.load("src/auth/chatAuthFetch.ts");
+  await session.saveAuthSession({ ...fresh(), expiresAt: 1 });
+  const body = JSON.stringify({ request_id: "synthetic-original-request", text: "synthetic offline message" });
+  const chats = [];
+  h.fetch(async url => {
+    assert.match(url, /grant_type=refresh_token$/);
+    throw new Error("PRIVATE_NETWORK_DETAIL");
+  });
+  await assert.rejects(api.fetchChatWithAuth("https://example.test/chat", body), error => error.kind === "unreachable");
+  assert.equal(h.secureData.get(secureKey), credential());
+  assert.equal(h.calls.length, 1);
+  h.fetch(async (url, options) => {
+    if (url.includes("grant_type")) return response(200, tokenResponse("reconnected"));
+    chats.push(options);
+    return response(200);
+  });
+  assert.equal((await api.fetchChatWithAuth("https://example.test/chat", body)).status, 200);
+  assert.equal(chats.length, 1);
+  assert.equal(chats[0].body, body);
+  assert.equal(chats[0].headers.Authorization, "Bearer access-reconnected");
+});
+
+test("OFFAUTH07: offline cold restore preserves SecureStore without claiming an authenticated session", async () => {
+  const h = harness({ platform: "ios", secureInitial: { [secureKey]: credential() } });
+  const session = h.load("src/auth/authSession.ts");
+  const seen = [];
+  session.subscribeAuthSession(value => seen.push(value));
+  h.fetch(async () => { throw new Error("offline"); });
+  await assert.rejects(session.loadAuthSession());
+  assert.equal(h.secureData.get(secureKey), credential());
+  assert.equal(h.secureCalls.some(call => call.operation === "delete"), false);
+  assert.equal(seen.length, 0);
+});
 
 test("ATTACK-TOKEN-001/002 native persists refresh only and runtime access stays in memory", async () => {
   for (const platform of ["ios", "android"]) {
