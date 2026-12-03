@@ -1,0 +1,69 @@
+{
+  "baseline_product": "fb817e448ad6f8135187dbc21d76f78c1b1c0e31",
+  "product_fix_commit": "e96826d473919fcc254b499d97d3d8a68068d64d",
+  "verified_test_copy_fix_commit": "7e1336e972d8c94a4d46c4f76183fa56c2ce074b",
+  "device_evidence_commit": "84ed52dd4c2e05c9e7c470f3d4ae2cd08badb2e9",
+  "device_evidence_sha256": "f19f1df7862cdc979d07a0d76a2e864db221df6d55d8858c330099630c51b594",
+  "files": [
+    {
+      "path": "mobile/src/auth/supabaseAuth.ts",
+      "product_blob_sha256": "d9c3e02d25d68333f35ccc3d37d4fb2c843b64eed456e77bfe5cc2cb0ab6ca57",
+      "verified_fix_blob_sha256": "fb4c81fd1d096973b9ae71e81061b5fc006a189f2bbc7ef17ff893260194a7aa",
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "mobile/src/auth/chatAuthFetch.ts",
+      "product_blob_sha256": "9217387b03e8539633b95b4ee2596a32aefbfb66b1d6368d3944caed5b1cab02",
+      "verified_fix_blob_sha256": "64941a9b3eb7d8886cf79e0f8426e50213b62bc3c306a7965d2f32d878cb1e23",
+      "lf_normalized_equal": true
+    },
+    {
+      "path": "mobile/tests/auth.test.cjs",
+      "product_blob_sha256": "2898589e69d37cc64f5a6b58b627801d7fbbb6ab628e6542ae41ab1f1dd02460",
+      "verified_fix_blob_sha256": "8966280e2447e4121a6fec0c71bb09f5f5f14ee88581ee209558356b8c309da1",
+      "lf_normalized_equal": true
+    }
+  ],
+  "checks": {
+    "sdk48_affected_regression": {
+      "pass": 128,
+      "fail": 0,
+      "includes_new_focused_cases": 7,
+      "command": "node --test mobile/tests/auth.test.cjs mobile/tests/transition.test.cjs mobile/tests/integrationEnvironment.test.cjs mobile/tests/accountStorage.test.cjs"
+    },
+    "typescript": {
+      "result": "PASS",
+      "version": "4.9.5",
+      "command": "node ./node_modules/typescript/bin/tsc --noEmit (cwd: mobile)"
+    },
+    "dependencies": {
+      "expo": "48.0.21",
+      "react_native": "0.71.14",
+      "react_types": "18.0.38",
+      "rn_types": "0.71.13",
+      "lockfile_matches": true,
+      "source": "existing local SDK48 dependencies; no install/download; temporary junction removed"
+    },
+    "git_diff_check": "PASS"
+  },
+  "port_scope": "Two shared auth files and focused tests only; no SDK58 configs, issuer, server or firewall code imported",
+  "device_retest": "NOT_RUN on SDK48; reuse bounded Expo Go SDK58 evidence tied to equivalent auth source; no repeated device tests",
+  "existing_policy_preserved": [
+    "terminal 400/401/403 rejection",
+    "malformed tokens and storage failure fail closed",
+    "logout/account generation fences",
+    "no expired-token dispatch",
+    "no automatic pending replay"
+  ],
+  "new_paid_api_calls": 0,
+  "new_cost_usd": 0,
+  "release": "BLOCKED",
+  "natural_wifi_ip_change_recovery": "HOLD",
+  "archive_shutdown_commit": "c1ee8c26a0ba9cb116463e3f397db6787e91eb91",
+  "cleanup_sha256": "effecb88b72d7aa351a3142d82eb4e4a08f24632bf8d5a9a71e152544cbc71d5",
+  "security": {
+    "known_synthetic_password_scan_before_disposal": "PASS on exact archived DEVICE_EVIDENCE bytes",
+    "private_keys_passwords_raw_tokens_database_not_archived": true,
+    "global_user_credentials_untouched": true
+  }
+}

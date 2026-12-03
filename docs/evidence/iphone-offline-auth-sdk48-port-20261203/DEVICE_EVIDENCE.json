@@ -1,0 +1,872 @@
+{
+  "schema_version": 1,
+  "product_baseline": "fb817e448ad6f8135187dbc21d76f78c1b1c0e31",
+  "archival_only": true,
+  "no_current_device_test_interruption": true,
+  "new_api_calls": 0,
+  "new_cost_usd": 0,
+  "paid_ledger_preserved": {
+    "api": 576,
+    "generations": 307,
+    "input_counted_reserved_tokens": 4167376,
+    "conservative_usd": 4.24811904,
+    "initial_401_reservation": "preserved"
+  },
+  "prior_reported_not_rerun": [
+    {
+      "check": "TypeScript",
+      "result": "PASS",
+      "evidence": "prior execution tool output; not rerun for archive"
+    },
+    {
+      "check": "iOS Hermes export",
+      "result": "PASS",
+      "artifact": "mobile/.isolation-export/_expo/static/js/ios/entry-d601930028ca943a38c277b3bc692247.hbc",
+      "sha256": "7630cafe8f4c85099cef436af687d6a92d0beb7ee6dda02651d318654b871708"
+    },
+    {
+      "check": "mobile focused checks",
+      "result": "153 PASS",
+      "limitation": "legacy default-build test excluded for fail-closed dedicated integration copy"
+    },
+    {
+      "check": "backend isolation checks",
+      "result": "9 PASS"
+    },
+    {
+      "check": "synthetic issuer/product ASGI checks",
+      "result": "12 PASS",
+      "limitation": "not device/native or live model intelligence"
+    },
+    {
+      "check": "ingress safety cases",
+      "result": "6 PASS",
+      "evidence": "preceding execution tool output; retained equivalent cases in verification/ingress_boundary_cases.py"
+    }
+  ],
+  "user_attested": [
+    {
+      "check": "iPhone Safari HTTPS readiness",
+      "result": "PASS",
+      "details": "No certificate warning; model_calls blocked, database isolated_sqlite, synthetic_only true"
+    },
+    {
+      "check": "CA SHA-256 confirmation and full trust",
+      "result": "user confirmed",
+      "sha256": "2ef6608305f7f5f266f837039d98120ebcf36ee6acdf56eb146378969a3cd0b5"
+    },
+    {
+      "check": "iPhone 13 Pro Expo Go application launch and NOIE login screen",
+      "result": "PASS",
+      "recorded_utc": "2026-12-03T10:06:57.785Z",
+      "evidence": "User directly confirmed NOIE login screen visible on physical iPhone 13 Pro through Expo Go; not independently captured",
+      "scope": "App launch and login screen display only; authentication and data operations are not yet verified"
+    },
+    {
+      "check": "iPhone 13 Pro synthetic test account login",
+      "result": "PASS",
+      "recorded_utc": "2026-12-03T10:19:02.706Z",
+      "evidence": "User confirmed successful login; corroborated by actual phone token/bootstrap/user/account HTTP 200 logs"
+    },
+    {
+      "check": "IPHONE_CHAT_01 display",
+      "result": "PASS",
+      "recorded_utc": "2026-12-03T10:22:41.243Z",
+      "evidence": "User confirmed one send; user message, fallback reply, state summary and emotion UI visible",
+      "limitation": "UI display only; not actual model emotion or intelligence validation"
+    },
+    {
+      "check": "Expo Go full termination and same chat restoration",
+      "result": "PASS",
+      "recorded_utc": "2026-12-03T10:29:00.231Z",
+      "evidence": "User confirms same chat screen and original message/reply restored; extra typo message intentionally sent separately"
+    },
+    {
+      "check": "Updated-copy re-login and original pending offline message restoration",
+      "result": "PASS",
+      "recorded_utc": "2026-12-03T10:58:49.204Z",
+      "evidence": "User confirmed existing conversation and green pending message restored with explicit no-automatic-resend notice",
+      "limitation": "Not offline authentication fix acceptance"
+    }
+  ],
+  "available_sanitized_ingress_records": [
+    {
+      "event": "test_ingress",
+      "time_utc": "2026-12-03T09:47:49.877841+00:00",
+      "route": "readiness",
+      "method": "GET",
+      "checks": {
+        "environment_valid": true,
+        "https": true,
+        "peer_allowed": true,
+        "host_matches": true,
+        "no_forwarded_headers": true,
+        "route_allowed": true
+      },
+      "decision": "allow"
+    },
+    {
+      "event": "test_ingress",
+      "time_utc": "2026-12-03T09:49:19.195245+00:00",
+      "route": "readiness",
+      "method": "GET",
+      "checks": {
+        "environment_valid": true,
+        "https": true,
+        "peer_allowed": true,
+        "host_matches": true,
+        "no_forwarded_headers": true,
+        "route_allowed": true
+      },
+      "decision": "allow"
+    }
+  ],
+  "pending": [
+    {
+      "check": "Expo Go offline/online transition and account isolation",
+      "result": "NOT_RUN",
+      "note": "Chat and cold restart restoration passed separately; offline transition and device account isolation pending"
+    },
+    {
+      "check": "native independent iOS app",
+      "result": "NOT_RUN"
+    },
+    {
+      "check": "actual model intelligence",
+      "result": "NOT_RUN",
+      "note": "model calls intentionally blocked"
+    }
+  ],
+  "original_evidence": "FAIL/HOLD/NOT_RUN remain in original product repository; not copied or reclassified",
+  "integration_status": "PARTIAL",
+  "release": "BLOCKED",
+  "archive_checks": {
+    "python_ast_files": 11,
+    "javascript_syntax_files": 7,
+    "powershell_parser_files": 2,
+    "explicit_staged_files": 32,
+    "exact_live_and_staged_source_hashes": 26,
+    "secret_path_and_pattern_scan": "PASS",
+    "diff_check": "PASS",
+    "device_tests_repeated": 0,
+    "product_code_changed_for_archival": false
+  },
+  "expo_cli_account_fix": {
+    "recorded_utc": "2026-12-03T10:03:07.637Z",
+    "before": {
+      "original_error": "Expo Go signed in, Expo CLI account missing from manifest",
+      "root_cause": "Forced EXPO_OFFLINE prevents getUserAsync from resolving existing CLI credentials",
+      "manifest_account_present": false,
+      "cli_whoami_matches_phone": true
+    },
+    "after": {
+      "integration": true,
+      "https_server_restarted": false,
+      "unready_backend_regression": "1 PASS",
+      "focused_launcher_tests": "3 PASS",
+      "manifest_account_matches_phone": true,
+      "name": "NOIE Integration Test",
+      "host": "172.30.1.4:19058",
+      "synthetic_only": true,
+      "new_cost_usd": 0,
+      "sdk": "58.0.0",
+      "manifest_status": 200,
+      "native_retry": "NOT_RUN pending user scan",
+      "new_paid_api_calls": 0,
+      "tls_changed": false,
+      "firewall_changed": false
+    },
+    "official_contract": "https://docs.expo.dev/troubleshooting/expo-go-sign-in-required/",
+    "native_result": "User-confirmed PASS for Expo Go launch and NOIE login screen only; synthetic authentication and data flows pending"
+  },
+  "active_device_check": {
+    "completed": [
+      "HTTPS readiness (user confirmed)",
+      "Expo Go launch and NOIE login screen (user confirmed)",
+      "Synthetic login: user confirmed and actual phone auth HTTP 200 evidence",
+      "IPHONE_CHAT_01: user-confirmed UI plus read-only DB user/request/assistant 1 each; sealed reply binding and no duplicate",
+      "Expo Go cold restart: auth and original chat restored; original user/request/assistant remain 1 each; additional typo is separate request",
+      "Offline loaded-screen retention: user confirmed existing chat remains with airplane mode on and Wi-Fi off; no send and no banner",
+      "Updated copy online re-login, original chat unchanged and green pending restoration; no persisted automatic green replay observed",
+      "OFFLINE_AUTH_03: user at 20:05 KST confirms offline yellow send keeps chat and connection/no-auto-resend notice; server yellow/green counts remain zero",
+      "Alternative fixed-IP HTTPS test: blocked-send chat retention, same-issuer no-login continuation, 1/1/1 silver persistence, zero earlier pending records; ALT rule removed and original eight restored unchanged"
+    ],
+    "next": "No further test automatically started. Preserve natural reconnection HOLD, remaining device-account isolation/feature checks and overall Release BLOCKED. Dispose exposed synthetic credentials at overall test end, not during active isolated device session.",
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0
+  },
+  "device_login_investigation": {
+    "recorded_utc": "2026-12-03T10:12:06.243Z",
+    "original_user_result": "FAIL: password-login UI reports credentials error",
+    "prior_logging_limitation": "Previously accepted auth requests did not log response status; original device request rejection stage unknown",
+    "actual_local_https_checks": {
+      "existing_synthetic_password_grant": 200,
+      "wrong_password_rejected": 401,
+      "jwt_signature_and_subject_verified": true,
+      "mobile_shaped_bodyless_bootstrap": 200,
+      "signed_product_account": 200
+    },
+    "new_diagnostic_local_checks": {
+      "auth_status_cases": 4,
+      "result": "PASS",
+      "secret_free_logs": "PASS",
+      "external_requests": 0
+    },
+    "device_retry": "FAIL: actual phone password grant rejected with HTTP 401",
+    "secure_store": "NOT_RUN; reported UI error occurs before session storage stage",
+    "policy_changes": false,
+    "expo_restarted": false,
+    "certificate_changed": false,
+    "firewall_changed": false,
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0,
+    "actual_device_evidence": {
+      "request_time_utc": "2026-12-03T10:14:05.705019+00:00",
+      "token_http_status": 401,
+      "issuer_stage": "credentials_rejected",
+      "peer_class": "phone",
+      "request_reached_isolated_issuer": true,
+      "publishable_key_and_grant_body_shape_accepted": true,
+      "credential_pair_matches_registered_account": false,
+      "which_credential_differs": "NOT_DETERMINED; neither submitted value was logged",
+      "tokens_issued": false,
+      "secure_store_reached": false,
+      "issuer_events": [
+        {
+          "event": "test_synthetic_auth",
+          "stage": "credentials_rejected",
+          "peer": "phone"
+        }
+      ]
+    },
+    "required_next_step": "Re-enter email and password from the same existing synthetic account object; do not include JSON quotes or separator. No password reset or authentication bypass performed.",
+    "product_defect": "NOT_ESTABLISHED; valid existing credentials passed local HTTPS before device retry",
+    "product_changed": false
+  },
+  "device_authentication": {
+    "result": "PASS",
+    "scope": "Actual iPhone token grant, product bootstrap and authenticated user/account requests; user confirmed successful login",
+    "evidence": [
+      {
+        "event": "test_auth_http",
+        "time_utc": "2026-12-03T10:17:01.950046+00:00",
+        "route": "token",
+        "method": "POST",
+        "status": 200,
+        "peer": "phone"
+      },
+      {
+        "event": "test_auth_http",
+        "time_utc": "2026-12-03T10:17:02.193187+00:00",
+        "route": "bootstrap",
+        "method": "POST",
+        "status": 200,
+        "peer": "phone"
+      },
+      {
+        "event": "test_auth_http",
+        "time_utc": "2026-12-03T10:17:02.277475+00:00",
+        "route": "user",
+        "method": "GET",
+        "status": 200,
+        "peer": "phone"
+      },
+      {
+        "event": "test_auth_http",
+        "time_utc": "2026-12-03T10:17:02.369406+00:00",
+        "route": "account",
+        "method": "GET",
+        "status": 200,
+        "peer": "phone"
+      }
+    ],
+    "post_login_screen": "User confirmed successful login; screen not independently captured",
+    "secure_store_persistence": "PASS for user-confirmed authenticated cold restart, supported by new token/user/account 200 logs; raw Keychain content not inspected; grant type not logged",
+    "original_401_failure": "Preserved in device_login_investigation and prior commits",
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0
+  },
+  "synthetic_credential_cleanup": {
+    "status": "PENDING_TEST_END",
+    "reason": "User identifies synthetic password as exposed; treat as compromised",
+    "disposal": "Invalidate test session and issuer refresh state; discard private synthetic credential file; remove namespaced native auth material; never reuse password",
+    "secret_values_recorded": false,
+    "done_now": false
+  },
+  "device_chat_01": {
+    "result": "PASS",
+    "scope": "One actual iPhone synthetic chat; read-only DB and sanitized server evidence; not actual model intelligence",
+    "fixture_label": "IPHONE_CHAT_01",
+    "database_mode": "READ_ONLY",
+    "user_messages": 1,
+    "request_records": 1,
+    "assistant_messages_for_request": 1,
+    "request_status": "completed",
+    "sealed_reply_equals_stored_assistant": true,
+    "request_message_conversation_binding": true,
+    "stored_user_and_assistant_ownership_valid": true,
+    "original_text_sha256": "119cb4afdda8b5f1e015ea57f98e1789008fafc9b8cceabb2b47b848cac200ba",
+    "stored_reply_sha256": "52ac794ac11cb3d794d650f7ce234b77e025cb9285656262f15166f7b5eb17b7",
+    "request_id_sha256": "2f93f8fa399b2d006cd58ff0074e9076262452de07d92ab3b27d6795f44b4d3c",
+    "server_log_message_binding": true,
+    "server_model_outcome": {
+      "event": "reply_selected",
+      "outcome": "fallback",
+      "reason": "disabled"
+    },
+    "screen": "User confirmed sent message, fallback reply, state summary and emotion UI; no screenshot independently captured",
+    "restore_offline_account_isolation": "NOT_RUN",
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0
+  },
+  "device_restore_01": {
+    "result": "PASS",
+    "scope": "User-confirmed Expo Go cold restart with real phone auth logs and read-only SQLite corroboration; not independent native instrumentation",
+    "auth_events": [
+      {
+        "event": "test_auth_http",
+        "time_utc": "2026-12-03T10:25:33.206898+00:00",
+        "route": "token",
+        "method": "POST",
+        "status": 200,
+        "peer": "phone"
+      },
+      {
+        "event": "test_auth_http",
+        "time_utc": "2026-12-03T10:25:33.263858+00:00",
+        "route": "user",
+        "method": "GET",
+        "status": 200,
+        "peer": "phone"
+      },
+      {
+        "event": "test_auth_http",
+        "time_utc": "2026-12-03T10:25:33.311404+00:00",
+        "route": "account",
+        "method": "GET",
+        "status": 200,
+        "peer": "phone"
+      }
+    ],
+    "grant_type_limit": "Token grant type is not logged; refresh path supported by native source and user-confirmed no-login restart, not directly captured",
+    "database_mode": "READ_ONLY",
+    "original_chat": {
+      "user_messages": 1,
+      "request_records": 1,
+      "assistant_messages_for_request": 1,
+      "request_status": "completed",
+      "request_id_sha256": "2f93f8fa399b2d006cd58ff0074e9076262452de07d92ab3b27d6795f44b4d3c",
+      "stored_reply_sha256": "52ac794ac11cb3d794d650f7ce234b77e025cb9285656262f15166f7b5eb17b7",
+      "sealed_reply_equals_stored_assistant": true
+    },
+    "additional_separate_message": {
+      "user_messages": 1,
+      "request_records": 1,
+      "assistant_messages_for_request": 1,
+      "request_status": "completed",
+      "request_id_sha256": "ed74f3ec191fb5f481003f1644dbf178bb3126eff99a4461a9bcb7581c80f408",
+      "stored_reply_sha256": "52ac794ac11cb3d794d650f7ce234b77e025cb9285656262f15166f7b5eb17b7",
+      "sealed_reply_equals_stored_assistant": true
+    },
+    "original_request_and_reply_unchanged": true,
+    "original_chat_duplicate_count": 0,
+    "additional_message_is_distinct_request": true,
+    "screen": "User confirmed same chat restored after complete Expo Go termination",
+    "keychain_limit": "Persistent auth restoration behavior confirmed; raw SecureStore/Keychain contents not read",
+    "offline_transition": "NOT_RUN",
+    "account_isolation_on_device": "NOT_RUN",
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0
+  },
+  "device_offline_01": {
+    "result": "PASS",
+    "scope": "User-observed retention of already loaded chat while airplane mode enabled and Wi-Fi disabled",
+    "recorded_utc": "2026-12-03T10:34:17.778Z",
+    "user_attested": {
+      "airplane_mode": true,
+      "wifi_off": true,
+      "existing_user_and_assistant_messages_retained": true,
+      "offline_notice_or_error_visible": false,
+      "new_message_sent": false
+    },
+    "limitations": [
+      "No automatic connectivity detector claim",
+      "Offline submission, pending persistence, reconnection and replay still NOT_RUN",
+      "Loaded Expo Go project only; not cold offline launch"
+    ],
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0
+  },
+  "device_offline_02_auth_failure": {
+    "original_device_result": "FAIL: user observed return from loaded chat to login during offline transition",
+    "prior_offline_01": "Loaded-screen retention PASS remains separate; not full offline-transition acceptance",
+    "cause": "Existing refreshAuthCredential catch-all treated unavailable transport/service as revoked credentials, called clearAuthSession and native deleteAuthMaterial; reproduced in controlled native storage tests",
+    "actual_device_secret_deletion": "NOT_DIRECTLY_VERIFIED; iPhone SecureStore cannot be inspected from PC; deletion reproduced through same source with mocked SecureStore",
+    "actual_server_evidence": "No phone authentication rejection logged after last successful token/user/account events; no evidence of server revocation during outage",
+    "before": {
+      "same_cases": 5,
+      "pass": 2,
+      "fail": 3
+    },
+    "after": {
+      "focused_cases": 7,
+      "pass": 7,
+      "fail": 0
+    },
+    "regression": {
+      "combined_tests": 106,
+      "pass": 105,
+      "fail": 1,
+      "known_fail": "legacy build stays compatible; integration has separate identity and OTA disabled",
+      "known_fail_reason": "Previously excluded default SDK48-build expectation is incompatible with intentionally fail-closed SDK58-only app.config; unchanged by this fix",
+      "focused_cases_included_in_combined": true
+    },
+    "typescript": "PASS",
+    "ios_hermes_bundle": {
+      "result": "PASS",
+      "modules": 805,
+      "artifact": "mobile/.isolation-auth-fix/_expo/static/js/ios/entry-933806126ebe561b0e64be8d01ededbd.hbc",
+      "sha256": "f27ac74181130b547c6fadf7ed729a87ce3ce9c233ad48506461663e4e99476e"
+    },
+    "policy": {
+      "transport_failures_preserve_refresh": true,
+      "transient_408_429_5xx_preserve_refresh": true,
+      "expired_access_not_allowed_for_dispatch": true,
+      "explicit_400_401_403_still_clear": true,
+      "malformed_response_and_storage_failure_remain_fail_closed": true,
+      "logout_account_fences_preserved": true
+    },
+    "original_test_expectation_change": "Original network-failure-clears-session assertion is preserved in baseline Git blob; revised only network mode to require retention. JSON/token corruption rejection assertions retained. TypeError realm in mock shared to match real application runtime.",
+    "read_only_db_check": {
+      "mode": "READ_ONLY",
+      "counts": {
+        "original_chat": 1,
+        "offline_attempt": 0
+      },
+      "native_secure_store_contents": "NOT_INSPECTED",
+      "offline_pending_local_storage": "NOT_INSPECTED"
+    },
+    "native_fix_retest": "Bounded alternative fixed-IP HTTPS interruption/recovery PASS; original failure preserved; natural Wi-Fi/IP-change session-preserving recovery remains HOLD",
+    "scope": "SDK58 disposable test copy only; SDK48 product baseline unchanged",
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0
+  },
+  "approved_peer_change_38": {
+    "recorded_utc": "2026-12-03T10:50:06.868Z",
+    "user_confirmed_phone_ipv4": "172.30.1.38",
+    "pc_ipv4": "172.30.1.4",
+    "network_profile": "Private",
+    "previous_peer_removed": "172.30.1.62",
+    "firewall": {
+      "status": "peer_updated",
+      "count": 8,
+      "allowed_peer": "172.30.1.38",
+      "other_peer_blocks_verified": true,
+      "no_new_rules": true,
+      "no_whole_firewall_disable": true
+    },
+    "https": {
+      "strict_tls_status": 200,
+      "ca_unchanged": true,
+      "model_calls": "blocked",
+      "database": "isolated_sqlite",
+      "synthetic_only": true
+    },
+    "processes": {
+      "owned_api_restarted_for_ingress": true,
+      "issuer_in_memory_refresh_state_reset": true,
+      "existing_sqlite_and_credentials_preserved": true,
+      "owned_expo_restarted_for_auth_fix": true
+    },
+    "auth_fix_commit": "7e1336e972d8c94a4d46c4f76183fa56c2ce074b",
+    "tested_source_hash_matches": 3,
+    "expo": {
+      "manifest_status": 200,
+      "account_matches_phone": true,
+      "url": "exp://172.30.1.4:19058"
+    },
+    "native_retest": "NOT_RUN pending phone bundle reload and fresh synthetic login; operator-induced refresh reset must not be classified as offline failure",
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0
+  },
+  "device_updated_pending_restore": {
+    "result": "PASS",
+    "scope": "Updated-copy online re-login and local pending display; not yet offline-auth fix acceptance",
+    "database_mode": "READ_ONLY",
+    "original_blue_user_count": 1,
+    "original_blue_request_count": 1,
+    "original_blue_assistant_count": 1,
+    "original_request_and_reply_unchanged": true,
+    "green_server_user_count": 0,
+    "green_server_completed_request_count": 0,
+    "green_screen_status": "User confirmed restored pending message and explicit no-automatic-resend notice",
+    "additional_typo_user_count": 1,
+    "no_chat_processing_log_since_api_restart": true,
+    "automatic_resend_interpretation": "No completed/persisted green replay observed; not a packet-level claim",
+    "auth_events": [
+      {
+        "time_utc": "2026-12-03T10:56:15.288978+00:00",
+        "route": "token",
+        "status": 200,
+        "peer": "phone"
+      },
+      {
+        "time_utc": "2026-12-03T10:56:15.534661+00:00",
+        "route": "bootstrap",
+        "status": 200,
+        "peer": "phone"
+      },
+      {
+        "time_utc": "2026-12-03T10:56:15.601527+00:00",
+        "route": "user",
+        "status": 200,
+        "peer": "phone"
+      },
+      {
+        "time_utc": "2026-12-03T10:56:15.666588+00:00",
+        "route": "account",
+        "status": 200,
+        "peer": "phone"
+      }
+    ],
+    "offline_auth_fix_on_device": "NOT_RUN pending deliberate offline near-expiry attempt",
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0
+  },
+  "device_offline_auth_03": {
+    "result": "PASS",
+    "scope": "User-observed loaded foreground chat remains authenticated after offline send attempt; not full reconnect/refresh acceptance",
+    "user_reported_local_time": "2026-12-03 20:05 Asia/Seoul (minute precision)",
+    "user_attested": {
+      "airplane_mode": true,
+      "yellow_message_attempted_once": true,
+      "no_return_to_login": true,
+      "existing_chat_retained": true,
+      "connection_failure_and_no_auto_resend_notice_visible": true
+    },
+    "server_and_read_only_db": {
+      "database_mode": "READ_ONLY",
+      "message_counts": {
+        "blue_original": 1,
+        "green_pending": 0,
+        "yellow_offline_auth": 0
+      },
+      "phone_auth_events_since_current_server_start": [
+        {
+          "time_utc": "2026-12-03T10:56:15.288978+00:00",
+          "route": "token",
+          "status": 200
+        },
+        {
+          "time_utc": "2026-12-03T10:56:15.534661+00:00",
+          "route": "bootstrap",
+          "status": 200
+        },
+        {
+          "time_utc": "2026-12-03T10:56:15.601527+00:00",
+          "route": "user",
+          "status": 200
+        },
+        {
+          "time_utc": "2026-12-03T10:56:15.666588+00:00",
+          "route": "account",
+          "status": 200
+        }
+      ],
+      "interpretation": "Offline yellow and green messages have no persisted server user records; this does not prove phone Keychain contents or successful post-reconnect refresh",
+      "servers_restarted": false,
+      "new_paid_api_calls": 0,
+      "new_cost_usd": 0
+    },
+    "limitations": [
+      "Actual SecureStore contents not inspected",
+      "Post-reconnect authentication refresh pending",
+      "No claim that expired tokens authorize server requests",
+      "Earlier offline transition FAIL preserved separately"
+    ],
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0
+  },
+  "peer62_preserve_auth_session": {
+    "recorded_utc": "2026-12-03T11:18:26.886Z",
+    "scope": "Approved firewall peer change only; no auth restart or authentication bypass",
+    "firewall": {
+      "result": "PASS",
+      "allow_only": "172.30.1.62",
+      "previous_peer_removed": "172.30.1.38",
+      "private_only": true,
+      "existing_rules_updated": true
+    },
+    "session": {
+      "same_auth_pid_and_creation_confirmed": true,
+      "process_started_utc": "2026-12-03T10:48:33.6172390Z",
+      "server_ingress_still": "172.30.1.38",
+      "issuer_not_restarted": true,
+      "refresh_state_not_reset": true,
+      "expo_not_restarted": true
+    },
+    "read_only_db": {
+      "database_mode": "READ_ONLY",
+      "known_message_counts": {
+        "blue_original": 1,
+        "green_pending": 0,
+        "yellow_pending": 0
+      },
+      "current_server_started_utc": "2026-12-03 10:48:33.6172390",
+      "new_owner_user_messages_since_server_start": 0,
+      "new_owner_chat_requests_since_server_start": 0,
+      "chat_processing_log_present_since_current_start": false,
+      "additional_offline_message": "Additional fixture identified subsequently; see additional_message_check. Local pending item still not directly inspected.",
+      "server_restarted": false,
+      "server_ingress_peer_remains": "172.30.1.38",
+      "phone_now": "172.30.1.62",
+      "online_refresh": "HOLD: no hot peer update interface; do not reset issuer to claim refresh preservation",
+      "new_paid_api_calls": 0,
+      "new_cost_usd": 0
+    },
+    "online_refresh": {
+      "result": "HOLD",
+      "reason": "DeviceIngress stores launch peer in self.peers; current process has no live peer update path. .62 is permitted by firewall but denied by unchanged server ingress.",
+      "not_a_product_authentication_failure": true,
+      "no_claim_of_reconnect_pass": true
+    },
+    "next_decision": "Preserving this exact running issuer requires the phone and firewall to match existing .38 ingress again, subject to explicit user decision; do not inject code or widen/bypass filters.",
+    "additional_message_exact_text": "User identified ADDITIONAL_YELLOW_LETTER; exact reported-text hash and read-only zero count recorded without storing message body",
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0,
+    "additional_message_check": {
+      "result": "PASS",
+      "scope": "Read-only server persistence absence for user-identified extra offline fixture; not local device pending inspection or online refresh acceptance",
+      "fixture_label": "ADDITIONAL_YELLOW_LETTER",
+      "reported_text_sha256": "49398c91808cbc9f30f86799e85f8b58d5804406efa4a4f8706339436fbab7b1",
+      "server_user_messages": 0,
+      "database_mode": "READ_ONLY",
+      "auth_server_restarted": false,
+      "new_paid_api_calls": 0,
+      "new_cost_usd": 0
+    },
+    "user_confirmed_uac_completed": true
+  },
+  "alternative_fixed_ip_https_test": {
+    "recorded_utc": "2026-12-03T11:31:32.485Z",
+    "status": "BOUNDED_PASS_CLEANUP_COMPLETE",
+    "distinction": "Fixed phone .62 and Wi-Fi; block only isolated HTTPS path. Not natural Wi-Fi reconnection or full device offline acceptance.",
+    "old_natural_reconnection_hold": "PRESERVED unchanged",
+    "old_offline_observation_pass": "PRESERVED unchanged",
+    "setup": {
+      "new_session_restart_user_authorized": true,
+      "auth_peer": "172.30.1.62",
+      "new_process_created_utc": "2026-12-03T11:27:53.1213170Z",
+      "phase": "awaiting_fresh_synthetic_login",
+      "strict_tls": 200,
+      "existing_ca_and_sqlite_preserved": true,
+      "model_calls": "blocked",
+      "synthetic_only": true,
+      "expo_restarted": false
+    },
+    "controller": {
+      "syntax": "PASS",
+      "rule_name": "NOIE-SDK58-20261203-ALT-HTTPS-Block",
+      "direction": "Inbound",
+      "action": "Block",
+      "profile": "Private",
+      "interface": "Wi-Fi",
+      "program": "C:\\Python314\\python.exe",
+      "local": "172.30.1.4",
+      "port": 19443,
+      "remote": "172.30.1.62",
+      "prepared_initial_state": "Disabled",
+      "max_block_minutes_while_helper_alive": 15,
+      "manual_restore_mode": "Restore",
+      "final_cleanup_mode": "Remove",
+      "requires_verified_fresh_login_and_same_issuer_before_block": true
+    },
+    "actual_execution": {
+      "administrator_prepare": "PASS after explicit user reapproval",
+      "new_rule_exists": false,
+      "existing_rule_count": 8,
+      "existing_rules_snapshot_sha256": "cebde03e1ab42bade70b85724addb97a33ad0f4da3bd8a331170a05fec393bb3",
+      "fresh_phone_login": "PASS: phone token/bootstrap/user/account 200 and user-confirmed chat/pending restoration",
+      "block": "ACTIVE rule verified; actual phone blocked-send observation still NOT_RUN",
+      "post_expiry_failure": "PASS limited to user-observed chat retention and connection-failure notice during active fixed-IP block",
+      "restore": "PASS: user ran Restore; owned rule disabled; original issuer unchanged",
+      "authentication_refresh": "PASS for no-password-login continuation with post-expiry/post-restore token HTTP 200, unchanged issuer and successful authenticated chat; raw grant/body not logged",
+      "duplicate_prevention": "PASS for observed DB snapshot: silver user/request/assistant one each; green/yellow/yellow-letter/white zero",
+      "administrator_prepare_initial_attempt": "NOT_RUN: UAC canceled, preserved from prior evidence",
+      "administrator_prepare_time_utc": "2026-12-03T11:41:56.4888118Z",
+      "new_rule_enabled": false,
+      "existing_eight_rules_unchanged_by_canonical_readback": true,
+      "auth_process_unchanged_since_setup": true,
+      "fresh_login_events": [
+        {
+          "time_utc": "2026-12-03T11:46:12.006428+00:00",
+          "route": "token",
+          "status": 200,
+          "peer": "phone"
+        },
+        {
+          "time_utc": "2026-12-03T11:46:12.362776+00:00",
+          "route": "bootstrap",
+          "status": 200,
+          "peer": "phone"
+        },
+        {
+          "time_utc": "2026-12-03T11:46:12.534228+00:00",
+          "route": "user",
+          "status": 200,
+          "peer": "phone"
+        },
+        {
+          "time_utc": "2026-12-03T11:46:12.668833+00:00",
+          "route": "account",
+          "status": 200,
+          "peer": "phone"
+        }
+      ],
+      "fresh_login_user_local": "2026-12-03 20:46 Asia/Seoul (minute precision)",
+      "block_attempts": [
+        {
+          "result": "NOT_RUN",
+          "reason": "UAC launch canceled",
+          "recorded_utc": "2026-12-03T11:51:29.701Z",
+          "automatic_retry": false
+        },
+        {
+          "result": "ACTIVE_BY_MANUAL_ADMIN_POWERSHELL",
+          "started_utc": "2026-12-03T11:57:02.3731118Z",
+          "operator": "User confirmed no error and foreground controller remains running"
+        }
+      ],
+      "issuer_unchanged_after_fresh_login": true,
+      "blocked_white_server_user_messages": 0
+    },
+    "freeze_contract": "After fresh login, keep exact issuer PID and creation time unchanged through expiry, block, restoration and result verification; no auth bypass or permission broadening",
+    "product_code_changes_this_task": false,
+    "new_paid_api_calls": 0,
+    "new_cost_usd": 0,
+    "cleanup": {
+      "status": "PASS",
+      "evidence": {
+        "new_paid_api_calls": 0,
+        "cleanup_time_utc": "2026-12-03T12:16:03.0565629Z",
+        "new_cost_usd": 0,
+        "same_auth_process_through_cleanup": true,
+        "original_https_and_expo_left_running": true,
+        "existing_eight_rules_match_snapshot": true,
+        "temporary_rule_removed": true
+      },
+      "scope": "Only alternative ALT rule removed; original eight preserved; HTTPS and Expo stay running for remaining device testing"
+    },
+    "verified_session": {
+      "process_created_utc": "2026-12-03T11:27:53.1213170Z",
+      "phone_login_response_utc": "2026-12-03T11:46:12.006428+00:00",
+      "access_lifetime_seconds": 300,
+      "estimated_access_expiry_utc": "2026-12-03T11:51:12.006428+00:00",
+      "authority_values_recorded": false
+    },
+    "active_block_evidence": {
+      "observed_utc": "2026-12-03T11:59:14.170745+00:00",
+      "rule_state": "ACTIVE",
+      "scope": {
+        "remote": "172.30.1.62",
+        "local": "172.30.1.4",
+        "port": 19443,
+        "program": "C:\\Python314\\python.exe",
+        "profile": "Private",
+        "interface": "Wi-Fi"
+      },
+      "auth_pid_and_start_match_login_baseline": true,
+      "block_started_utc": "2026-12-03T11:57:02.3731118Z",
+      "conservative_send_not_before_utc": "2026-12-03T12:02:12.373111+00:00",
+      "automatic_restore_deadline_utc": "2026-12-03T12:12:02.1573226Z",
+      "user_reports_controller_window_running": true,
+      "actual_phone_failure_after_expiry": "NOT_RUN",
+      "restored_auth_refresh": "NOT_RUN",
+      "new_paid_api_calls": 0,
+      "new_cost_usd": 0
+    },
+    "blocked_send_evidence": {
+      "observed_utc": "2026-12-03T12:05:54.622461+00:00",
+      "scope": "Alternative fixed-IP HTTPS block, not natural Wi-Fi offline/reconnect",
+      "user_attested": "Sent white fixture once; remained in chat and saw connection-failure notice",
+      "server_rule_state_at_confirmation": "ACTIVE",
+      "auth_process_same_verified": true,
+      "database_mode": "READ_ONLY",
+      "server_user_message_counts": {
+        "original_blue": 1,
+        "green_pending": 0,
+        "yellow_pending": 0,
+        "extra_yellow_letter": 0,
+        "alternative_white": 0
+      },
+      "post_expiry_failure_ui": "PASS for user-observed chat retention and failure notice, with active block and unchanged issuer",
+      "native_secure_store_contents": "NOT_INSPECTED",
+      "online_refresh": "NOT_RUN",
+      "new_paid_api_calls": 0,
+      "new_cost_usd": 0
+    },
+    "restore_baseline": {
+      "restore_status": "restored",
+      "restore_utc": "2026-12-03T12:08:21.8642905Z",
+      "temporary_rule_disabled_verified": true,
+      "same_issuer_verified": true,
+      "database_mode": "READ_ONLY",
+      "server_user_counts_before_explicit_followup": {
+        "green": 0,
+        "yellow": 0,
+        "yellow_letter": 0,
+        "white_blocked": 0,
+        "silver_next": 0
+      },
+      "phone_authenticated_refresh_after_restore": "NOT_RUN",
+      "new_paid_api_calls": 0,
+      "new_cost_usd": 0
+    },
+    "final_result": {
+      "result": "PASS",
+      "scope": "Bounded iPhone fixed-IP HTTPS interruption, expired-session preservation and same-issuer recovery; not natural Wi-Fi reconnection or model intelligence",
+      "user_reported_followup_local": "2026-12-03 21:12 Asia/Seoul (minute precision)",
+      "renewed_token_http": {
+        "time_utc": "2026-12-03T12:12:24.863817+00:00",
+        "route": "token",
+        "status": 200,
+        "peer": "phone"
+      },
+      "no_new_bootstrap_after_original_login": true,
+      "renewal_after_restore_and_access_expiry": true,
+      "silver_created_after_renewal": true,
+      "grant_type_limit": "Grant query/body not logged; refresh is corroborated by no-password-login user action, no bootstrap, expiration ordering and actual mobile refresh contract, not raw token inspection",
+      "database_mode": "READ_ONLY",
+      "silver": {
+        "user_messages": 1,
+        "chat_requests": 1,
+        "assistant_messages": 1,
+        "status": "completed",
+        "sealed_reply_matches_stored": true,
+        "request_conversation_message_binding": true,
+        "request_id_sha256": "e9ec0acc079fdd7e188f9bf937b42a1e2aeaae93f9eeb379a9f7cb34c29f7e35",
+        "reply_sha256": "52ac794ac11cb3d794d650f7ce234b77e025cb9285656262f15166f7b5eb17b7"
+      },
+      "prior_pending_server_message_counts": {
+        "green": 0,
+        "yellow": 0,
+        "yellow_letter": 0,
+        "white": 0
+      },
+      "total_new_owner_user_messages_this_issuer": 1,
+      "total_new_owner_requests_this_issuer": 1,
+      "original_blue_preserved_once": true,
+      "model_calls": "blocked",
+      "raw_phone_secure_store_inspection": "NOT_RUN",
+      "new_paid_api_calls": 0,
+      "new_cost_usd": 0
+    },
+    "verdict_limits": [
+      "Fixed-IP isolated HTTPS path interruption only; not natural Wi-Fi/IP-change reconnect acceptance",
+      "User-observed phone screen, server auth logs and read-only synthetic DB; no raw Keychain inspection",
+      "Token grant query/body not logged; no-login refresh is supported by observed sequence and mobile source contract",
+      "Model calls remain disabled; no actual-model intelligence PASS",
+      "Not complete iPhone/standalone iOS or overall A-D release acceptance"
+    ]
+  }
+}

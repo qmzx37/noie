@@ -1,0 +1,19 @@
+{
+  "verified_utc": "2026-12-03T12:31:42.2046646Z",
+  "sqlite_sha256_unchanged": true,
+  "private_key_and_password_files_discarded": 5,
+  "native_keychain_raw_inspection": "NOT_RUN",
+  "phone_logout_and_project_close": "USER_CONFIRMED",
+  "sqlite_sha256": "831A57985CE8F446EEEFDDCE23926AB88B469BFC59586AA74ADC39AEBA607905",
+  "status": "COMPLETE",
+  "test_ports_listening": 0,
+  "paid_api_calls": 0,
+  "new_cost_usd": 0,
+  "global_expo_account_and_other_user_data_preserved": true,
+  "synthetic_sqlite_preserved": true,
+  "test_source_and_public_evidence_preserved": true,
+  "phone_test_ca_trust_off_and_profile_removed": "USER_CONFIRMED",
+  "test_rules_remaining": 0,
+  "preexisting_b7_rule_preserved": true,
+  "owned_servers_stopped": true
+}
