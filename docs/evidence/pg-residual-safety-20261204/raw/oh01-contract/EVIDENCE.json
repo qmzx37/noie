@@ -1,0 +1,1032 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "OH01",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "기타 연습했어",
+            "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+            "request_id": "c936466a-fb35-41b1-b6fd-692cdba15dce"
+          },
+          "http": 200,
+          "response": {
+            "reply": "말씀하신 내용을 확인했어요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "기타 연습했어",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+            "user_message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+            "request_id": "c936466a-fb35-41b1-b6fd-692cdba15dce"
+          },
+          "SQL": 59,
+          "DML": 6,
+          "elapsed_ms": 97.62
+        },
+        {
+          "path": "/agent/tool-plan",
+          "request": {
+            "actions": [
+              {
+                "type": "daily_life",
+                "intent": "record_daily_trace",
+                "mode": "record",
+                "reason": "Explicit synthetic user selection",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "summary": "기타 연습했어",
+                  "category": null
+                }
+              }
+            ]
+          },
+          "http": 200,
+          "response": {
+            "plans": [
+              {
+                "action_id": "8c39ceb8-14d3-4d47-a69f-260d6c1f0769",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "tool_name": "record_daily_trace",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "76a332bed0ad7dcc819579e1fffe50ea51bc033d1b7fc34d03c55947c0a7241b",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "summary": "기타 연습했어",
+                  "category": null
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "elapsed_ms": 5.93
+        },
+        {
+          "path": "/agent/actions/plan",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+            "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+            "message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+            "plans": [
+              {
+                "action_id": "8c39ceb8-14d3-4d47-a69f-260d6c1f0769",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "tool_name": "record_daily_trace",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "76a332bed0ad7dcc819579e1fffe50ea51bc033d1b7fc34d03c55947c0a7241b",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "summary": "기타 연습했어",
+                  "category": null
+                }
+              }
+            ]
+          },
+          "http": 201,
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "24792ec0-edd8-4670-9922-f55789067f4c",
+              "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+              "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+              "message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+              "action_id": "8c39ceb8-14d3-4d47-a69f-260d6c1f0769",
+              "tool_name": "record_daily_trace",
+              "action_type": "daily_life",
+              "intent": "record_daily_trace",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "76a332bed0ad7dcc819579e1fffe50ea51bc033d1b7fc34d03c55947c0a7241b",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "summary": "기타 연습했어",
+                "category": null
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T02:49:28Z",
+              "updated_at": "2026-12-04T02:49:28Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 6,
+          "DML": 1,
+          "elapsed_ms": 17.83
+        },
+        {
+          "path": "/agent/actions/8c39ceb8-14d3-4d47-a69f-260d6c1f0769/execute",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664"
+          },
+          "http": 200,
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "24792ec0-edd8-4670-9922-f55789067f4c",
+              "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+              "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+              "message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+              "action_id": "8c39ceb8-14d3-4d47-a69f-260d6c1f0769",
+              "tool_name": "record_daily_trace",
+              "action_type": "daily_life",
+              "intent": "record_daily_trace",
+              "mode": "record",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "76a332bed0ad7dcc819579e1fffe50ea51bc033d1b7fc34d03c55947c0a7241b",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": "2026-12-04T02:49:28.613690Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "daily_trace_recorded",
+                "data": {
+                  "daily_event_id": "368a272d-1362-4998-ad7b-d3f6db00992f",
+                  "recorded": true
+                }
+              },
+              "arguments": {
+                "summary": "기타 연습했어",
+                "category": null
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T02:49:28Z",
+              "updated_at": "2026-12-04T02:49:28Z",
+              "completed_at": "2026-12-04T02:49:28.638967Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 42,
+          "DML": 4,
+          "elapsed_ms": 41.43
+        },
+        {
+          "path": "/agent/tool-plan",
+          "request": {
+            "actions": [
+              {
+                "type": "object",
+                "intent": "save_object_mention",
+                "mode": "execute",
+                "reason": "Explicit synthetic user selection",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "activity_id": "c80f2b97-6f49-414e-a6ab-6d5a35b2d274",
+                  "kind": "thing",
+                  "label": "기타",
+                  "source_span": {
+                    "start": 0,
+                    "end": 2
+                  }
+                }
+              }
+            ]
+          },
+          "http": 200,
+          "response": {
+            "plans": [
+              {
+                "action_id": "840513b8-6f13-49a6-b4e6-168a49f4e4d1",
+                "action_type": "object",
+                "intent": "save_object_mention",
+                "tool_name": "save_object_mention",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "197aa268-abd2-469c-9ba8-ec7737ca54ac",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "d17767edd800bff5ec89e9cc8a490e19dd9255b34369fd2531461894df4e60b1",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [
+                  "confirmation_forced_by_gateway"
+                ],
+                "arguments": {
+                  "activity_id": "c80f2b97-6f49-414e-a6ab-6d5a35b2d274",
+                  "kind": "thing",
+                  "label": "기타",
+                  "source_span": {
+                    "start": 0,
+                    "end": 2
+                  }
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "elapsed_ms": 5.29
+        },
+        {
+          "path": "/agent/actions/plan",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+            "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+            "message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+            "plans": [
+              {
+                "action_id": "840513b8-6f13-49a6-b4e6-168a49f4e4d1",
+                "action_type": "object",
+                "intent": "save_object_mention",
+                "tool_name": "save_object_mention",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "197aa268-abd2-469c-9ba8-ec7737ca54ac",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "d17767edd800bff5ec89e9cc8a490e19dd9255b34369fd2531461894df4e60b1",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [
+                  "confirmation_forced_by_gateway"
+                ],
+                "arguments": {
+                  "activity_id": "c80f2b97-6f49-414e-a6ab-6d5a35b2d274",
+                  "kind": "thing",
+                  "label": "기타",
+                  "source_span": {
+                    "start": 0,
+                    "end": 2
+                  }
+                }
+              }
+            ]
+          },
+          "http": 201,
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "e27ef525-56cb-4d25-8d71-b1110f82ee9a",
+              "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+              "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+              "message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+              "action_id": "840513b8-6f13-49a6-b4e6-168a49f4e4d1",
+              "tool_name": "save_object_mention",
+              "action_type": "object",
+              "intent": "save_object_mention",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "d17767edd800bff5ec89e9cc8a490e19dd9255b34369fd2531461894df4e60b1",
+              "confirmation_status": "pending",
+              "confirmation_id": "c8000443-2f9a-4a1e-ad25-0f0fdd857b3c",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "activity_id": "c80f2b97-6f49-414e-a6ab-6d5a35b2d274",
+                "kind": "thing",
+                "label": "기타",
+                "source_span": {
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T02:49:28Z",
+              "updated_at": "2026-12-04T02:49:28Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 8,
+          "DML": 1,
+          "elapsed_ms": 17.5
+        },
+        {
+          "path": "/agent/actions/840513b8-6f13-49a6-b4e6-168a49f4e4d1/execute",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664"
+          },
+          "http": 409,
+          "response": {
+            "detail": "Object approval/source unavailable"
+          },
+          "SQL": 5,
+          "DML": 0,
+          "elapsed_ms": 7.73
+        },
+        {
+          "path": "/agent/actions/840513b8-6f13-49a6-b4e6-168a49f4e4d1/confirm",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+            "confirmation_id": "c8000443-2f9a-4a1e-ad25-0f0fdd857b3c"
+          },
+          "http": 200,
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "e27ef525-56cb-4d25-8d71-b1110f82ee9a",
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+            "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+            "message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+            "action_id": "840513b8-6f13-49a6-b4e6-168a49f4e4d1",
+            "tool_name": "save_object_mention",
+            "action_type": "object",
+            "intent": "save_object_mention",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "d17767edd800bff5ec89e9cc8a490e19dd9255b34369fd2531461894df4e60b1",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "c8000443-2f9a-4a1e-ad25-0f0fdd857b3c",
+            "confirmed_at": "2026-12-04T02:49:28.730350Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "activity_id": "c80f2b97-6f49-414e-a6ab-6d5a35b2d274",
+              "kind": "thing",
+              "label": "기타",
+              "source_span": {
+                "start": 0,
+                "end": 2
+              }
+            },
+            "error_message": null,
+            "created_at": "2026-12-04T02:49:28Z",
+            "updated_at": "2026-12-04T02:49:28Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 6,
+          "DML": 1,
+          "elapsed_ms": 15.63
+        },
+        {
+          "path": "/agent/actions/840513b8-6f13-49a6-b4e6-168a49f4e4d1/execute",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664"
+          },
+          "http": 200,
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "e27ef525-56cb-4d25-8d71-b1110f82ee9a",
+              "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+              "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+              "message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+              "action_id": "840513b8-6f13-49a6-b4e6-168a49f4e4d1",
+              "tool_name": "save_object_mention",
+              "action_type": "object",
+              "intent": "save_object_mention",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "d17767edd800bff5ec89e9cc8a490e19dd9255b34369fd2531461894df4e60b1",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "c8000443-2f9a-4a1e-ad25-0f0fdd857b3c",
+              "confirmed_at": "2026-12-04T02:49:28.730350Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-04T02:49:28.745904Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "object_mention_saved",
+                "data": {
+                  "mention_id": "75e099d3-9728-4897-b3ea-5e20f0a005bd",
+                  "reused": false
+                }
+              },
+              "arguments": {
+                "activity_id": "c80f2b97-6f49-414e-a6ab-6d5a35b2d274",
+                "kind": "thing",
+                "label": "기타",
+                "source_span": {
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T02:49:28Z",
+              "updated_at": "2026-12-04T02:49:28Z",
+              "completed_at": "2026-12-04T02:49:28.757669Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 25,
+          "DML": 3,
+          "elapsed_ms": 25.41
+        },
+        {
+          "path": "/agent/tool-plan",
+          "request": {
+            "actions": [
+              {
+                "type": "object",
+                "intent": "create_object_identity_from_mention",
+                "mode": "execute",
+                "reason": "Explicit synthetic user selection",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "mention_id": "75e099d3-9728-4897-b3ea-5e20f0a005bd",
+                  "alias": "연습용 기타",
+                  "naming_basis": "user_label"
+                }
+              }
+            ]
+          },
+          "http": 200,
+          "response": {
+            "plans": [
+              {
+                "action_id": "23e3e85b-3a0d-4702-b327-4573906b6c40",
+                "action_type": "object",
+                "intent": "create_object_identity_from_mention",
+                "tool_name": "create_object_identity_from_mention",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "40109974-8570-43af-b0df-ae38f33614d3",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "36699122611540ad25192a15761499e852d5f8cf04e37d6770116d2f4fe4dfcc",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [
+                  "confirmation_forced_by_gateway"
+                ],
+                "arguments": {
+                  "mention_id": "75e099d3-9728-4897-b3ea-5e20f0a005bd",
+                  "alias": "연습용 기타",
+                  "naming_basis": "user_label"
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "elapsed_ms": 6.27
+        },
+        {
+          "path": "/agent/actions/plan",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+            "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+            "message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+            "plans": [
+              {
+                "action_id": "23e3e85b-3a0d-4702-b327-4573906b6c40",
+                "action_type": "object",
+                "intent": "create_object_identity_from_mention",
+                "tool_name": "create_object_identity_from_mention",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "40109974-8570-43af-b0df-ae38f33614d3",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "36699122611540ad25192a15761499e852d5f8cf04e37d6770116d2f4fe4dfcc",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [
+                  "confirmation_forced_by_gateway"
+                ],
+                "arguments": {
+                  "mention_id": "75e099d3-9728-4897-b3ea-5e20f0a005bd",
+                  "alias": "연습용 기타",
+                  "naming_basis": "user_label"
+                }
+              }
+            ]
+          },
+          "http": 201,
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "95a8790b-e12a-4f3c-97f7-c086aea4c768",
+              "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+              "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+              "message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+              "action_id": "23e3e85b-3a0d-4702-b327-4573906b6c40",
+              "tool_name": "create_object_identity_from_mention",
+              "action_type": "object",
+              "intent": "create_object_identity_from_mention",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "36699122611540ad25192a15761499e852d5f8cf04e37d6770116d2f4fe4dfcc",
+              "confirmation_status": "pending",
+              "confirmation_id": "60d709b8-1f65-4697-890e-064e571cacba",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "mention_id": "75e099d3-9728-4897-b3ea-5e20f0a005bd",
+                "alias": "연습용 기타",
+                "naming_basis": "user_label"
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T02:49:28Z",
+              "updated_at": "2026-12-04T02:49:28Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 15,
+          "DML": 1,
+          "elapsed_ms": 20.98
+        },
+        {
+          "path": "/agent/actions/23e3e85b-3a0d-4702-b327-4573906b6c40/execute",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664"
+          },
+          "http": 409,
+          "response": {
+            "detail": "Object approval/source unavailable"
+          },
+          "SQL": 6,
+          "DML": 0,
+          "elapsed_ms": 8.15
+        },
+        {
+          "path": "/agent/actions/23e3e85b-3a0d-4702-b327-4573906b6c40/confirm",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+            "confirmation_id": "60d709b8-1f65-4697-890e-064e571cacba"
+          },
+          "http": 200,
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "95a8790b-e12a-4f3c-97f7-c086aea4c768",
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+            "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+            "message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+            "action_id": "23e3e85b-3a0d-4702-b327-4573906b6c40",
+            "tool_name": "create_object_identity_from_mention",
+            "action_type": "object",
+            "intent": "create_object_identity_from_mention",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "36699122611540ad25192a15761499e852d5f8cf04e37d6770116d2f4fe4dfcc",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "60d709b8-1f65-4697-890e-064e571cacba",
+            "confirmed_at": "2026-12-04T02:49:28.861083Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "mention_id": "75e099d3-9728-4897-b3ea-5e20f0a005bd",
+              "alias": "연습용 기타",
+              "naming_basis": "user_label"
+            },
+            "error_message": null,
+            "created_at": "2026-12-04T02:49:28Z",
+            "updated_at": "2026-12-04T02:49:28Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 17,
+          "DML": 1,
+          "elapsed_ms": 19.26
+        },
+        {
+          "path": "/agent/actions/23e3e85b-3a0d-4702-b327-4573906b6c40/execute",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664"
+          },
+          "http": 200,
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "95a8790b-e12a-4f3c-97f7-c086aea4c768",
+              "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+              "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+              "message_id": "3b7b083f-6a6a-46d8-b912-fb5501cd3b0c",
+              "action_id": "23e3e85b-3a0d-4702-b327-4573906b6c40",
+              "tool_name": "create_object_identity_from_mention",
+              "action_type": "object",
+              "intent": "create_object_identity_from_mention",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "36699122611540ad25192a15761499e852d5f8cf04e37d6770116d2f4fe4dfcc",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "60d709b8-1f65-4697-890e-064e571cacba",
+              "confirmed_at": "2026-12-04T02:49:28.861083Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-04T02:49:28.880827Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "object_identity_created",
+                "data": {
+                  "identity_id": "9a6be93d-0e59-4482-869e-f683e911bcb3",
+                  "alias_id": "8b09be75-8e12-489f-a040-e4e076ab25d1",
+                  "link_id": "751e8600-bf3e-487e-9ecf-8f7d383ec3b9",
+                  "reused": false
+                }
+              },
+              "arguments": {
+                "mention_id": "75e099d3-9728-4897-b3ea-5e20f0a005bd",
+                "alias": "연습용 기타",
+                "naming_basis": "user_label"
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T02:49:28Z",
+              "updated_at": "2026-12-04T02:49:28Z",
+              "completed_at": "2026-12-04T02:49:28.902134Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 57,
+          "DML": 5,
+          "elapsed_ms": 41.42
+        },
+        {
+          "path": "/chat",
+          "request": {
+            "text": "Explicit synthetic alias request",
+            "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+            "request_id": "c8985a03-3232-43f7-b096-d3708ef911d2"
+          },
+          "http": 200,
+          "response": {
+            "reply": "말씀하신 내용을 확인했어요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "Explicit synthetic alias request",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+            "user_message_id": "2466ffbe-4a26-4cd8-a82a-a07600fc800e",
+            "request_id": "c8985a03-3232-43f7-b096-d3708ef911d2"
+          },
+          "SQL": 59,
+          "DML": 6,
+          "elapsed_ms": 53.29
+        },
+        {
+          "path": "/agent/tool-plan",
+          "request": {
+            "actions": [
+              {
+                "type": "object",
+                "intent": "add_thing_identity_alias",
+                "mode": "execute",
+                "reason": "Explicit synthetic user selection",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "identity_id": "9a6be93d-0e59-4482-869e-f683e911bcb3",
+                  "expected_revision": 1,
+                  "alias": "Unapproved alias",
+                  "naming_basis": "user_label"
+                }
+              }
+            ]
+          },
+          "http": 200,
+          "response": {
+            "plans": [
+              {
+                "action_id": "fda64ec6-006b-4279-a259-f45649d4f79d",
+                "action_type": "object",
+                "intent": "add_thing_identity_alias",
+                "tool_name": "add_thing_identity_alias",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "a6ec21e2-fb58-40b7-8795-4f59c219ad16",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "5497dcf7bb7cd257a5b0b97698caba4ae3a4d2b2e1acb6854108e5f276e70b35",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [
+                  "confirmation_forced_by_gateway"
+                ],
+                "arguments": {
+                  "identity_id": "9a6be93d-0e59-4482-869e-f683e911bcb3",
+                  "expected_revision": 1,
+                  "alias": "Unapproved alias",
+                  "naming_basis": "user_label"
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "elapsed_ms": 5.48
+        },
+        {
+          "path": "/agent/actions/plan",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+            "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+            "message_id": "2466ffbe-4a26-4cd8-a82a-a07600fc800e",
+            "plans": [
+              {
+                "action_id": "fda64ec6-006b-4279-a259-f45649d4f79d",
+                "action_type": "object",
+                "intent": "add_thing_identity_alias",
+                "tool_name": "add_thing_identity_alias",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "a6ec21e2-fb58-40b7-8795-4f59c219ad16",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "5497dcf7bb7cd257a5b0b97698caba4ae3a4d2b2e1acb6854108e5f276e70b35",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [
+                  "confirmation_forced_by_gateway"
+                ],
+                "arguments": {
+                  "identity_id": "9a6be93d-0e59-4482-869e-f683e911bcb3",
+                  "expected_revision": 1,
+                  "alias": "Unapproved alias",
+                  "naming_basis": "user_label"
+                }
+              }
+            ]
+          },
+          "http": 201,
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "9bd53d69-a195-4a96-becc-e1f8a0a1807a",
+              "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+              "conversation_id": "3ee7c37f-de5f-47ea-b470-896020f8d43d",
+              "message_id": "2466ffbe-4a26-4cd8-a82a-a07600fc800e",
+              "action_id": "fda64ec6-006b-4279-a259-f45649d4f79d",
+              "tool_name": "add_thing_identity_alias",
+              "action_type": "object",
+              "intent": "add_thing_identity_alias",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "5497dcf7bb7cd257a5b0b97698caba4ae3a4d2b2e1acb6854108e5f276e70b35",
+              "confirmation_status": "pending",
+              "confirmation_id": "e3df45f6-ddd1-491e-9b4b-f07ba9d1f4d7",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "identity_id": "9a6be93d-0e59-4482-869e-f683e911bcb3",
+                "expected_revision": 1,
+                "alias": "Unapproved alias",
+                "naming_basis": "user_label"
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T02:49:28Z",
+              "updated_at": "2026-12-04T02:49:28Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 39,
+          "DML": 1,
+          "elapsed_ms": 36.08
+        },
+        {
+          "path": "/objects/things/read",
+          "request": {
+            "identity_id": "9a6be93d-0e59-4482-869e-f683e911bcb3"
+          },
+          "http": 404,
+          "response": {
+            "detail": "Thing identity reference not found"
+          },
+          "SQL": 15,
+          "DML": 0,
+          "elapsed_ms": 18.89
+        },
+        {
+          "path": "/agent/actions/fda64ec6-006b-4279-a259-f45649d4f79d/confirm",
+          "request": {
+            "user_id": "af4e540c-420c-4552-843b-574baa2b2664",
+            "confirmation_id": "e3df45f6-ddd1-491e-9b4b-f07ba9d1f4d7"
+          },
+          "http": 409,
+          "response": {
+            "detail": "Object source changed; new confirmation required"
+          },
+          "SQL": 20,
+          "DML": 0,
+          "elapsed_ms": 19.9
+        },
+        {
+          "contract": "missing trusted origin binding denies read and new approval, no backfill",
+          "compatibility": "HOLD; this is fail-closed evidence, NOT recovery of actual historical data"
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 1,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

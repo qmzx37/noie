@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-04 KST",
+  "product": "e96826d473919fcc254b499d97d3d8a68068d64d",
+  "starting_head": "7c67c2ba0d129f96fb031a5296d140b0af32820e",
+  "product_modified": false,
+  "actual_postgresql": {
+    "status": "NOT_RUN",
+    "hold": "Other-container autostart cannot be excluded; conditional engine-start approval not fulfilled",
+    "engine_started": false,
+    "new_connections": 0,
+    "schema_changes": 0,
+    "offline_desktop_autoStart": false,
+    "desktop_setting_is_not_container_restart_policy": true
+  },
+  "local_runs": [
+    {
+      "name": "first",
+      "cases": [
+        {
+          "id": "LF01",
+          "status": "PASS"
+        },
+        {
+          "id": "LF02",
+          "status": "PASS"
+        },
+        {
+          "id": "LF03",
+          "status": "PASS"
+        },
+        {
+          "id": "OH01",
+          "status": "FAIL"
+        }
+      ],
+      "guards": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 4,
+        "paid_calls": 0,
+        "runner_retries": 0
+      }
+    },
+    {
+      "name": "oh01-contract",
+      "cases": [
+        {
+          "id": "OH01",
+          "status": "PASS"
+        }
+      ],
+      "guards": {
+        "network_attempts": 0,
+        "subprocess_attempts": 0,
+        "non_ram_database_attempts": 0,
+        "environment_file_attempts": 0,
+        "ram_connections": 1,
+        "paid_calls": 0,
+        "runner_retries": 0
+      }
+    }
+  ],
+  "unique_final_local_pass": 4,
+  "test_expectation_correction": {
+    "id": "OH01",
+    "original_status": "FAIL",
+    "expected": 409,
+    "actual": 404,
+    "product_bug": false,
+    "contract": "backend/agent/thing_reference_service.py:49-55 normalizes invalid references to404",
+    "new_expected": 404,
+    "approval_expected": 409,
+    "zero_domain_changes": true
+  },
+  "holds": {
+    "postgresql": "HOLD",
+    "safe_mode_adoption": "HOLD",
+    "behavior_aggregate_recovery": "HOLD",
+    "object_legacy_compatibility": "HOLD",
+    "shared_response_partial_reuse": "HOLD",
+    "place_concrete_recommendation": "FAIL; live reevaluation not authorized",
+    "c3_live_original": "HOLD",
+    "independent_actual_model_evaluation": "NOT_RUN"
+  },
+  "new_paid_api_calls": 0,
+  "new_usd_cost": 0,
+  "preserved_ledger": {
+    "api_requests": 576,
+    "generations": 307,
+    "input_counted_reserved": 4167376,
+    "conservative_usd_upper": "4.24811904",
+    "original_401_reservation": "PRESERVED"
+  },
+  "integration": "PARTIAL",
+  "release": "BLOCKED"
+}

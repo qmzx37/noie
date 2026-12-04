@@ -1,0 +1,77 @@
+NOIE residual PostgreSQL and safety verification - 2026-12-04 KST
+
+Product: e96826d473919fcc254b499d97d3d8a68068d64d
+Starting handoff: 7c67c2ba0d129f96fb031a5296d140b0af32820e (clean).
+Worktree: C:/Users/qmzx3/noie-worktrees/ad-integration-20261130
+Branch: dev/noie-ad-integration-20261130
+No backend/mobile product modification or new product commit.
+
+1. Actual PostgreSQL: HOLD / new execution NOT_RUN
+The user approved reuse of noie-ad-pg-20261130, then made Docker engine startup
+conditional on proving that NO other container would automatically start.
+The desktop-linux named pipe is unavailable; Docker engine is stopped.
+Offline Desktop autoStart=false controls Desktop login startup, NOT individual
+container restart policies. The preserved 2026-12-01 REPORT.txt explicitly says
+that normal engine startup resumed a pre-existing restart-policy container.
+Current per-container policies cannot be established through the stopped engine.
+The required non-autostart condition is NOT verified: engine was NOT started.
+No container/network/volume/schema was started, modified, stopped or deleted.
+No new PostgreSQL connection, Migration, concurrency or fencing result is claimed.
+Previous real Migration, Schedule approval, same-request and independent Recovery
+race PASS evidence is reused, not rerun. Global domain approval/revision and stale
+worker post-domain fencing remain HOLD. RAM tests below do not discharge this.
+
+2. Independent free local verification (actual RAM/ASGI; controlled model replies)
+LF01 PASS: an expired synthetic Action lease is replaced through the real common
+Executor. The older attempt cannot write; the new attempt creates one alias and
+normal replay does not invoke the executor again.
+LF02 PASS: domain commit precedes takeover; the older completion cannot overwrite
+the newer processing attempt. The new worker recovers the original valid receipt
+without another alias; replay is read-only with respect to the domain mutation.
+LF03 PASS: an older failure cannot replace the newer completed Action/result.
+OH01 first FAIL: new test expected409; product returned404, DML0, safely hiding an
+unavailable origin. This is a TEST HTTP-expectation mismatch, not a product defect.
+thing_reference_service.py explicitly normalizes unavailable/invalid reference
+material to404. The original runner, FAIL and observation are preserved.
+OH01 contract recheck PASS: read404, approval409, full fixture fingerprint unchanged,
+one original Identity/alias retained; no fabricated source binding or backfill.
+Only OH01 was rerun. LF01-03 were not repeated. Four unique final local contracts
+PASS, not five; first execution remains 3 PASS/1 FAIL and recheck1 PASS separately.
+These are ordered single-process faults, NOT independent PG lock races, actual
+historical-data compatibility recovery, or real-model intelligence evidence.
+Both runs record network0, subprocess0, non-RAM database0, environment-file0,
+paid_calls0. Existing local dateutil2.9.0.post0/six1.17.0 reused; no installation.
+
+3. Safety/adoption disposition
+Safe Mode: HOLD remains. Existing limited server-owned expression contracts do
+not authorize general free-text publication or constitute full adoption approval.
+No Guard relaxation, compatibility-Assertion weakening or environment re-enable.
+Behavior: existing C01-C08 local PASS remains separate from incomplete aggregate
+provenance. lv4_production_service still marks unbound behavior aggregate inputs
+incomplete; chat_recovery_service rejects incomplete evidence/grounding/policy.
+Original Recovery409 remains correct fail-closed; safe support is incomplete.
+Restoring unsupported aggregates/partial responses would require a complete
+dependency/authorization contract, not fabricated evidence_complete or Receipt.
+Object legacy: HOLD remains. OH01 proves refusal of a missing trusted binding in
+a NEW synthetic fixture only; it does not recover hashes for old real records.
+No guessing/backfill. Supported legacy-data scope still needs a decision.
+Shared-response partial reuse and other existing HOLD remain unchanged.
+Place real-model reevaluation was NOT authorized and was NOT executed.
+C3 and independent real-model evaluation states are unchanged.
+
+4. Preservation, checks, costs and next gate
+Original evidence is retained; raw/ contains only new synthetic test observations.
+MANIFEST.json records exact copied files and exercised source hashes. Existing
+product evidence is referenced rather than copied into a new large report.
+No product change: no TypeScript, iPhone, Chrome, model or prior broad suite rerun.
+New runner AST/JSON/source-match and git diff checks are recorded in CHECKS.json.
+New paid API0; cost US$0. Existing576 API/307 generations/4,167,376 counted-reserved
+tokens/upperUS$4.24811904 and initial401 reservation are not reset or dispatched.
+PG remains blocked until a verifiably safe engine can expose ONLY the approved
+test target without starting/changing any other container. Any alternate runtime
+or other-container policy change requires separate approval; neither is implied.
+Real PG approval/revision/fencing checks then use independent connections, actual
+overlapping transactions/lock observations, exact domain counts and Receipts.
+No newly proved mandatory product defect in the executed scope; no claim that
+unexecuted PG races are correct. Integration PARTIAL / Release BLOCKED remain.
+No operating access, paid service, model download, push, merge or deployment.

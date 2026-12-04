@@ -1,0 +1,23 @@
+{
+  "raw_copies_sha256_match": "PASS",
+  "tested_runner_copies_sha256_match": "PASS",
+  "runner_AST": {
+    "status": "PASS",
+    "files": 3
+  },
+  "JSON_parse": {
+    "status": "PASS",
+    "files": 7
+  },
+  "product_git_blob_comparison": {
+    "status": "PASS",
+    "files": 10
+  },
+  "backend_mobile_baseline_unchanged": true,
+  "secret_marker_scan": "PASS",
+  "actual_pg": "NOT_RUN",
+  "real_model": "NOT_RUN",
+  "TypeScript": "NOT_RUN; no mobile change",
+  "Chrome_iPhone": "NOT_RUN; no display change or rerun",
+  "diff_check": "PASS; final staged git diff --check, no product change"
+}
