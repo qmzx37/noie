@@ -455,6 +455,7 @@ def _transition_confirmation(
             .where(AgentAction.action_id == action_id, AgentAction.user_id == data.user_id,
                    owned_object_action_context())
             .with_for_update()
+            .execution_options(populate_existing=True)
         )
         if row is None:
             raise ActionNotFoundError
