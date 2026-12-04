@@ -1,0 +1,191 @@
+def project_lv4_decision(result, text):
+    checked = Lv4CollaborationResult.model_validate(
+        result.model_dump() if isinstance(result, Lv4CollaborationResult) else result,
+    )
+    opinion = checked.arbitrator_opinion
+    if checked.pipeline_status != "COMPLETED" or opinion is None:
+        diagnostic = getattr(result, "_failure_diagnostic", None)
+        if (diagnostic is not None and diagnostic.stage == "RECOMMENDATION"
+                and diagnostic.boundary == "OpenAI adapter" and diagnostic.safe_message == "adapter_call_failed"
+                and diagnostic.error_type in {"APIConnectionError", "APITimeoutError", "RateLimitError", "InternalServerError",
+                    "RuntimeError", "AuthenticationError", "PermissionDeniedError", "NotFoundError"}):
+            return deferred_lv4_decision("TECHNICAL_FAILURE")
+        return deferred_lv4_decision()
+    if not any(item.source_type == "utterance" and item.summary == text for item in opinion.evidence):
+        return deferred_lv4_decision()
+    # Reported model refs cannot prove that a deserialized result never received private sources.
+    if type(getattr(result, "_relationship_inputs", None)) is not bool:
+        raise PrivateModelAccessDenied
+    relationship_inputs = (getattr(result, "_relationship_inputs", False)
+        or (checked.recommendation_opinion is not None
+            and any(item.source_type == "relationship" for item in checked.recommendation_opinion.evidence)))
+    semantic_selection = None
+    if relationship_inputs:
+        # An in-process guard is not serializable authority or an atomic persistence seal.
+        guard = getattr(result, "_relationship_final_check", None)
+        if not callable(guard):
+            raise PrivateModelAccessDenied
+        guard()
+        contract = getattr(result, '_relationship_contract_check', None)
+        if not callable(contract):
+            raise PrivateModelAccessDenied
+        semantic_selection = contract(checked)
+    else:
+        report_reply = _owned_report_reply(result, checked, text)
+        if report_reply is not None:
+            return Lv4ProductionDecision("NO_RECOMMENDATION", report_reply)
+    if (opinion.resolution is not None and opinion.resolution.outcome in {'hold', 'revise', 'reconsider'}
+            and not opinion.suggested_actions):
+        return deferred_lv4_decision()
+    if opinion.result_status in {"NEEDS_INPUT", "NO_RECOMMENDATION"}:
+        if opinion.suggested_actions or (opinion.result_status == "NO_RECOMMENDATION" and opinion.needs_user_input):
+            return deferred_lv4_decision()
+        readiness_check=getattr(result,'_readiness_check',None)
+        readiness_reply=readiness_check(checked) if callable(readiness_check) else None
+        if readiness_reply is not None:return Lv4ProductionDecision('NEEDS_INPUT',readiness_reply)
+        activity_check=getattr(result,'_activity_question_check',None)
+        activity_reply=activity_check(checked) if callable(activity_check) else None
+        if activity_reply is not None:return Lv4ProductionDecision('NEEDS_INPUT',activity_reply)
+        object_check=getattr(result,'_object_question_check',None)
+        object_reply=object_check(checked) if callable(object_check) else None
+        if object_reply is not None:
+            return Lv4ProductionDecision('NEEDS_INPUT',object_reply[0],object_question=object_reply[1])
+        place_check = getattr(result,'_place_question_check',None)
+        place_reply = place_check(checked) if callable(place_check) else None
+        if place_reply is not None:
+            return Lv4ProductionDecision('NEEDS_INPUT',place_reply[0],place_question=place_reply[1])
+        from agent.lv4.relationship_advice import public_clarification
+        reply = public_clarification(opinion.conclusion) if relationship_inputs and opinion.result_status == "NEEDS_INPUT" else opinion.conclusion
+        if not relationship_inputs:
+            # 모델의 자유 질문/결론을 완료 권한으로 사용하지 않습니다.
+            safe = {
+                "현재 말씀하신 결정을 존중하며 추가 행동을 제안하지 않습니다.",
+                "추가 추천 없이 현재 선택권을 유지합니다.",
+                "비교하고 있는 두 선택지가 무엇인가요?",
+                "기존 행동 후보를 지지할 근거를 확인해볼까요?",
+                "현재 질문에 연결된 추천 근거를 확인해볼까요?",
+                "충돌한 근거를 확인한 뒤 기존 후보를 다시 비교해볼까요?",
+                "현재 원하시는 선택과 기존 후보의 충돌을 먼저 확인해볼까요?",
+                "현재 의사에 맞는 비강제 후보로 원래 제안을 다시 검토해볼까요?",
+                "기존 후보의 준비·이동·일정 시각 근거를 먼저 확인해볼까요?",
+                "미래 성과를 보장할 근거는 없어 해당 추천은 보류합니다.",
+                "어떤 선택을 조정할지 필요한 의견을 확인해볼까요?",
+                "현재 목표와 시간·상태 제약에 맞는 기존 후보나 소요 시간을 확인해볼까요?",
+                "어느 분에게 연락할지 말씀해 주실래요?",
+            }
+            if reply not in safe:
+                return deferred_lv4_decision()
+        if _claims_execution(reply):
+            return deferred_lv4_decision()
+        return Lv4ProductionDecision(opinion.result_status, reply, confidence=opinion.confidence,
+            risk_codes=tuple(item.code for item in opinion.risks))
+    if opinion.result_status != "OK" or opinion.needs_user_input or not 1 <= len(opinion.suggested_actions) <= 2:
+        return deferred_lv4_decision()
+    if any((item.type, item.intent, item.mode) != ("recommendation", "suggest_recommendation", "suggest")
+           for item in opinion.suggested_actions):
+        return deferred_lv4_decision()
+    summaries = [item.summary.removeprefix("선택 후보: ") for item in opinion.suggested_actions]
+    joint_check=getattr(result,'_joint_check',None)
+    joint=joint_check(checked) if callable(joint_check) else None
+    if joint is not None:
+        return Lv4ProductionDecision('ADOPTED',joint.reply(),joint.arguments(),confidence=opinion.confidence,
+            evidence_links=tuple(result.evidence_read_links),evidence_complete=True,
+            model_evidence_refs=tuple(result._model_evidence_refs),joint_judgment=joint.model_dump(mode='json'))
+    place_check=getattr(result,'_place_suggestion_check',None)
+    place=place_check(checked) if callable(place_check) else None
+    if place is not None:
+        return Lv4ProductionDecision('ADOPTED',place.reply(),place.arguments(),confidence=opinion.confidence,
+            risk_codes=tuple(item.code for item in opinion.risks),evidence_links=tuple(getattr(result,'evidence_read_links',())),
+            evidence_complete=True,model_evidence_refs=tuple(getattr(result,'_model_evidence_refs',())),
+            place_suggestion=place.model_dump(mode='json'))
+    future_check = getattr(result, "_future_work_check", None)
+    future = future_check(checked) if callable(future_check) else None
+    if future is not None:
+        return Lv4ProductionDecision("ADOPTED", future.reply(), future.arguments(), confidence=opinion.confidence,
+            risk_codes=tuple(item.code for item in opinion.risks),
+            evidence_links=tuple(getattr(result, "evidence_read_links", ())), evidence_complete=True,
+            product_state_refs=tuple(getattr(result, "_product_state_refs", ())),
+            model_evidence_refs=tuple(getattr(result, "_model_evidence_refs", ())),
+            future_work=future.model_dump(mode="json"))
+    if not relationship_inputs and not all(_behavior_suggest_operation(summary) for summary in summaries):
+        return deferred_lv4_decision()
+    neutral_projection = False
+    if relationship_inputs and semantic_selection is None:
+        from agent.lv4.relationship_advice import public_operation, public_clarification, project_neutral_operations, neutral_protocol_preserved
+        if not all(public_operation(summary, text) for summary in summaries):
+            candidate = getattr(result, "_recommendation_candidate", None)
+            original = [candidate.primary_action] + ([candidate.alternative_action] if candidate.alternative_action else []) if candidate else []
+            projected = project_neutral_operations(summaries, text)
+            if (projected is None or summaries != original
+                    or summaries != [a.summary for a in checked.recommendation_opinion.suggested_actions]
+                    or not neutral_protocol_preserved(summaries, text, candidate.recommendation_kind, candidate.reassess_after_minutes)
+                    or checked.critic_opinion is None or checked.critic_opinion.result_status != "OK"
+                    or checked.critic_opinion.risks or not _evidence_complete(result, checked)):
+                return Lv4ProductionDecision("NEEDS_INPUT", public_clarification(""),
+                    risk_codes=("unsealed_relationship_output",))
+            summaries = projected
+            neutral_projection = True
+    candidate = getattr(result, "_recommendation_candidate", None)
+    same = (candidate is not None and summaries == [item.summary for item in checked.recommendation_opinion.suggested_actions]
+        and summaries == [candidate.primary_action] + ([candidate.alternative_action] if candidate.alternative_action else []))
+    complete = _evidence_complete(result, checked)
+    products = tuple(getattr(result, "_product_state_refs", ()))
+    if products and not complete:
+        return deferred_lv4_decision()
+    reviewed_reason = getattr(result, "_reviewed_selection_reason", None)
+    reason = (reviewed_reason[1] if complete and reviewed_reason is not None
+        and reviewed_reason[0] == _decision_fingerprint(checked, text) else opinion.conclusion)
+    option_reason = getattr(result, "_relationship_option_explanation", None)
+    if (reason == opinion.conclusion and option_reason is not None
+            and option_reason[0] == _decision_fingerprint(checked, text)):
+        reason = option_reason[1]
+    relationship_reason = getattr(result,'_relationship_h1_explanation',None)
+    if (complete and relationship_reason is not None
+            and relationship_reason[0]==_decision_fingerprint(checked,text)):
+        reason = relationship_reason[1] + (' ' + option_reason[1] if option_reason is not None
+            and option_reason[0]==_decision_fingerprint(checked,text) else '')
+    if neutral_projection:
+        from agent.lv4.relationship_advice import option_explanation
+        reason = option_explanation(summaries)
+        if not reason:
+            return deferred_lv4_decision()
+    if semantic_selection is not None:
+        choices, selection_audit = semantic_selection
+        reasons = {'greeting':'연락 여부와 시점은 직접 선택할 수 있어요.',
+            'postpone':'현재는 연락을 미루는 선택이며, 영구적인 연락 금지는 아니에요.',
+            'present_boundary':'현재의 거리 유지에 관한 제안이며, 연락을 의무화하지 않아요.',
+            'draft':'초안 작성만 제안하며 메시지를 보내지는 않아요.',
+            'deferred_review':'조건이 확인된 뒤 연락 여부를 다시 판단하는 제안이며, 지금 발송하지 않아요.'}
+        reason = ' '.join(dict.fromkeys(reasons[choice.kind] for choice in choices))
+        neutral_projection = True
+    if not relationship_inputs:
+        # Suggest Receipt는 추천 저장만 증명합니다. 모델 결론/과거 수행 문구를 복제하지 않습니다.
+        arbitration_reason = getattr(result, '_arbitration_reason', None)
+        conditional = opinion.resolution is not None and opinion.resolution.outcome == 'conditional' and opinion.resolution.considerations
+        reason = (arbitration_reason[1] if complete and conditional and arbitration_reason is not None
+            and arbitration_reason[0] == _decision_fingerprint(checked, text) else
+            reviewed_reason[1] if complete and reviewed_reason is not None
+            and reviewed_reason[0] == _decision_fingerprint(checked, text) else
+            arbitration_reason[1] if complete and arbitration_reason is not None
+            and arbitration_reason[0] == _decision_fingerprint(checked, text) else
+            "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.")
+        neutral_projection = True
+    try:
+        arguments = RecommendationArguments(primary_action=summaries[0], alternative_action=summaries[1] if len(summaries) == 2 else None,
+            rationale=reason, confidence=checked.recommendation_opinion.confidence,
+            recommendation_kind=(semantic_kind(choices)
+                if semantic_selection is not None else candidate.recommendation_kind if same else ("tradeoff" if len(summaries) == 2 else "direct")),
+            reassess_after_minutes=candidate.reassess_after_minutes if same else None)
+    except (ValidationError, AttributeError):
+        return deferred_lv4_decision()
+    reply = ("\n".join([reason, *("- 선택 후보: " + summary for summary in summaries)]) if neutral_projection else
+        "\n".join([*([reason] if reason != opinion.conclusion else []), opinion.conclusion,
+        *("- " + item.summary for item in opinion.suggested_actions)]))
+    if _claims_execution(_proposal_claim_text(reply) if not relationship_inputs else reply):
+        return deferred_lv4_decision()
+    links = tuple(getattr(result, "evidence_read_links", ()))
+    return Lv4ProductionDecision("ADOPTED", reply, arguments, confidence=opinion.confidence,
+        risk_codes=tuple(item.code for item in opinion.risks), evidence_links=links, evidence_complete=complete,
+        product_state_refs=products, model_evidence_refs=tuple(getattr(result, "_model_evidence_refs", ())),
+        relationship_provenance=getattr(result,'_relationship_provenance',None),
+        semantic_selection=selection_audit if semantic_selection is not None else None)

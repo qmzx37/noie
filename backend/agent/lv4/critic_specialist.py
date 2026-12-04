@@ -139,9 +139,21 @@ class CriticSpecialist(SpecialistAgent):
     def _run(self, request: SpecialistInput) -> AgentOpinion:
         if not isinstance(request,CriticContext):raise TypeError('CriticContext가 필요합니다.')
         from .critic_claims import review_claims
-        return review_claims(request,self._review,self._review(request))
+        baseline = self._review(request)
+        recommendation = request.recommendation_opinion
+        checker = self._review
+        if recommendation is not None:
+            chunks = ''.join(r.summary for r in recommendation.risks if r.code == 'contextual_selection')
+            try:
+                trace = json.loads(chunks) if chunks else {}
+            except (ValueError, TypeError):
+                trace = {}
+            if isinstance(trace, dict) and 'semantic_candidates' in trace:
+                # Proofs bind the whole opinion; local probes must not masquerade as a new whole.
+                checker = lambda probe: self._review(probe, semantic_recommendation=recommendation)
+        return review_claims(request,checker,baseline)
 
-    def _review(self, request: SpecialistInput) -> AgentOpinion:
+    def _review(self, request: SpecialistInput, *, semantic_recommendation: AgentOpinion | None = None) -> AgentOpinion:
         """명백한 계약/표현 경계를 검사합니다. PASS도 자연어 의미 전체의 보증은 아닙니다."""
         if not isinstance(request, CriticContext):
             raise TypeError("CriticContext가 필요합니다.")
@@ -205,8 +217,14 @@ class CriticSpecialist(SpecialistAgent):
             from .relationship_advice import semantic_review
             semantic_choices = None
             try:
-                semantic_choices = semantic_review(recommendation, request.current_utterance,
-                    {e.evidence_ref for e in recommendation.evidence if e.source_type == "relationship"})
+                whole = semantic_recommendation if semantic_recommendation is not None else recommendation
+                semantic_choices = semantic_review(whole, request.current_utterance,
+                    {e.evidence_ref for e in whole.evidence if e.source_type == "relationship"})
+                if semantic_recommendation is not None and semantic_choices is not None and choices:
+                    semantic_choices = tuple(choice for choice in semantic_choices
+                        if choice.render(request.current_utterance) in {a.summary for a in choices})
+                    if len(semantic_choices) != len(choices):
+                        raise ValueError('semantic_probe_mismatch')
             except (ValueError, KeyError, TypeError):
                 needs_input = True
                 concern("semantic_action_mismatch", "구조화 후보와 검토할 공개 행동이 일치하지 않습니다.", [user, quoted])

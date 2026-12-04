@@ -1057,11 +1057,13 @@ def project_lv4_decision(result, text):
     if semantic_selection is not None:
         choices, selection_audit = semantic_selection
         reasons = {'greeting':'연락 여부와 시점은 직접 선택할 수 있어요.',
-            'postpone':'현재는 연락을 미루는 선택이며, 영구적인 연락 금지는 아니에요.',
+            'postpone':'연락을 미루는 제안이며, 영구적인 연락 금지는 아니에요.',
             'present_boundary':'현재의 거리 유지에 관한 제안이며, 연락을 의무화하지 않아요.',
             'draft':'초안 작성만 제안하며 메시지를 보내지는 않아요.',
             'deferred_review':'조건이 확인된 뒤 연락 여부를 다시 판단하는 제안이며, 지금 발송하지 않아요.'}
-        reason = ' '.join(dict.fromkeys(reasons[choice.kind] for choice in choices))
+        reason = (reasons[choices[0].kind] if len(choices) == 1 else
+            '아래 후보는 서로 다른 대안이며, 제안만으로 연락을 실행하지는 않아요. '
+            + ' '.join(f'후보 {index}: {reasons[choice.kind]}' for index,choice in enumerate(choices, 1)))
         neutral_projection = True
     if not relationship_inputs:
         # Suggest Receipt는 추천 저장만 증명합니다. 모델 결론/과거 수행 문구를 복제하지 않습니다.
