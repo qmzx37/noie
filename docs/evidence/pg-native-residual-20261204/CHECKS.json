@@ -1,0 +1,17 @@
+{
+  "actual_postgresql_final": "13 PASS",
+  "offline_focused": "5 PASS",
+  "original_product_concurrency_FAIL_preserved": true,
+  "source_bytes_and_commit_blobs": {
+    "status": "PASS",
+    "files": 8
+  },
+  "AST": "PASS changed product files and archived runners",
+  "TypeScript": "NOT_RUN; no mobile changes",
+  "Chrome_iPhone": "NOT_RUN; no display changes; no device rerun",
+  "secret_marker_scan": "PASS",
+  "diff_check": "PASS; checked final staged files",
+  "publisher_integrity_limit": "official16.15 SHA256403; binaries NotSigned; no vendor-checksum or signature attestation",
+  "exact_task_secret_scan": "PASS",
+  "cleanup": "PASS; zero task processes/listeners, no service registered"
+}

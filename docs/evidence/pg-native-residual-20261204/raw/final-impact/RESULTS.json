@@ -1,0 +1,734 @@
+{
+  "product": "e96826d473919fcc254b499d97d3d8a68068d64d",
+  "database": "actual PostgreSQL; independent connections; existing approved synthetic DB",
+  "new_paid_api_calls": 0,
+  "actual_model": "NOT_RUN",
+  "cases": [
+    {
+      "id": "PG-RC-object-alias",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 1620,
+          "waiter": {
+            "pid": 19652,
+            "wait_event_type": "Lock",
+            "blockers": [
+              1620
+            ]
+          },
+          "http": [
+            200,
+            200
+          ],
+          "bodies": [
+            {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "af562377-1cd1-4ac9-b205-7b1fe727df34",
+                "user_id": "8c1b1ac4-9867-49e3-a1c3-43e8446ac200",
+                "conversation_id": "c3ac0c58-4122-496d-ad76-51de79390c3b",
+                "message_id": "abde0529-6255-4a04-94ab-cd9a827cf59f",
+                "action_id": "f46488bb-f109-4f1e-909b-a3577338ff93",
+                "tool_name": "add_thing_identity_alias",
+                "action_type": "object",
+                "intent": "add_thing_identity_alias",
+                "mode": "execute",
+                "status": "completed",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "fa29f95999d8161e70f8811cc644d912c92fccec7185f18cb9cff94ad08cc11f",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "8822ec27-66f5-48e3-9eba-ca0251dd2628",
+                "confirmed_at": "2026-12-04T13:27:12.963165+09:00",
+                "rejected_at": null,
+                "processing_started_at": "2026-12-04T13:27:13.039855+09:00",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "data": {
+                    "reused": false,
+                    "created": true,
+                    "revision": 2,
+                    "record_id": "9153121c-8e68-4e8e-b6ba-7d2f060cde90",
+                    "identity_id": "8b7b4eba-6a8f-4d0c-955f-c4e541ba32ae"
+                  },
+                  "outcome": "thing_operation_completed"
+                },
+                "arguments": {
+                  "alias": "Residual 0",
+                  "identity_id": "8b7b4eba-6a8f-4d0c-955f-c4e541ba32ae",
+                  "naming_basis": "user_label",
+                  "expected_revision": 1
+                },
+                "error_message": null,
+                "created_at": "2026-12-04T13:27:12.872842+09:00",
+                "updated_at": "2026-12-04T13:27:13.245968+09:00",
+                "completed_at": "2026-12-04T13:27:13.253600+09:00",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            },
+            {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "025c7db2-f2b2-438a-b7ed-4758c63d1175",
+                "user_id": "8c1b1ac4-9867-49e3-a1c3-43e8446ac200",
+                "conversation_id": "c3ac0c58-4122-496d-ad76-51de79390c3b",
+                "message_id": "c9e40eea-1605-4222-b479-695296a0808c",
+                "action_id": "a4019ee9-d7b8-4c64-bd65-19efc9c25cff",
+                "tool_name": "add_thing_identity_alias",
+                "action_type": "object",
+                "intent": "add_thing_identity_alias",
+                "mode": "execute",
+                "status": "failed",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "13bb17159a359b48243c50a16e87dd6c220dce4ae1e0f0376c7d8ff1244ce7e2",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "b4386b83-6b78-4e48-9d02-1b1a20957b1e",
+                "confirmed_at": "2026-12-04T13:27:12.999979+09:00",
+                "rejected_at": null,
+                "processing_started_at": "2026-12-04T13:27:13.174688+09:00",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": null,
+                "arguments": {
+                  "alias": "Residual 1",
+                  "identity_id": "8b7b4eba-6a8f-4d0c-955f-c4e541ba32ae",
+                  "naming_basis": "user_label",
+                  "expected_revision": 1
+                },
+                "error_message": "executor_failed:ObjectIdentityError",
+                "created_at": "2026-12-04T13:27:12.906328+09:00",
+                "updated_at": "2026-12-04T13:27:13.281769+09:00",
+                "completed_at": null,
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": true
+            }
+          ]
+        },
+        "aliases": 2,
+        "identity_revision": 2
+      },
+      "seconds": 0.753,
+      "SQL": 623
+    },
+    {
+      "id": "PG-RC-cross-identity-link",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 1620,
+          "waiter": {
+            "pid": 29084,
+            "wait_event_type": "Lock",
+            "blockers": [
+              1620
+            ]
+          },
+          "http": [
+            200,
+            200
+          ],
+          "bodies": [
+            {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "484b23ff-51d0-4a70-9760-cbc306273549",
+                "user_id": "5440fef0-f0d4-49b5-b267-d4bc98413643",
+                "conversation_id": "f7cdcf5c-7442-4286-8156-501db000491d",
+                "message_id": "0bc18e00-d94d-4cf2-ac62-f5f6130d7725",
+                "action_id": "78caaea0-53a2-4c9c-9c03-379a46f12585",
+                "tool_name": "apply_thing_link_correction",
+                "action_type": "object",
+                "intent": "apply_thing_link_correction",
+                "mode": "execute",
+                "status": "completed",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "e43b791b1448271b079da92f7ea7bf995fb6705bff42907b41af2b4b71617504",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "5a03c0b0-717e-4fb9-91da-0a956688a854",
+                "confirmed_at": "2026-12-04T13:27:15.666349+09:00",
+                "rejected_at": null,
+                "processing_started_at": "2026-12-04T13:27:16.518033+09:00",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "data": {
+                    "reused": false,
+                    "transition_id": "920cedc7-37ff-4176-844c-81e86e45507f",
+                    "application_id": "c7b6b30d-57f1-4e49-b3a1-4b04eb6261ff",
+                    "domain_applied": true,
+                    "affected_records": 1,
+                    "contract_revision": 1,
+                    "source_identity_id": "ecb49998-03e6-46d6-bf7a-907657935406",
+                    "target_identity_id": "4f8f995a-04fe-4187-9792-67a118ee9a4a",
+                    "source_after_revision": 2,
+                    "target_after_revision": 2,
+                    "source_before_revision": 1,
+                    "target_before_revision": 1
+                  },
+                  "outcome": "thing_link_corrected"
+                },
+                "arguments": {
+                  "plan_digest": "5a2203441c0e5095ad13f9c442c9565842d7e5dfc7f27f6d5699d5430288b662",
+                  "transition_id": "920cedc7-37ff-4176-844c-81e86e45507f",
+                  "source_revision": 1,
+                  "target_revision": 1
+                },
+                "error_message": null,
+                "created_at": "2026-12-04T13:27:15.006118+09:00",
+                "updated_at": "2026-12-04T13:27:17.458924+09:00",
+                "completed_at": "2026-12-04T13:27:17.470365+09:00",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            },
+            {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "f41da145-467d-4d9c-b9eb-70344c3c9e2e",
+                "user_id": "5440fef0-f0d4-49b5-b267-d4bc98413643",
+                "conversation_id": "f7cdcf5c-7442-4286-8156-501db000491d",
+                "message_id": "7f99947c-ff3c-4cf5-bace-c93b2693db9a",
+                "action_id": "5e2aa36e-3376-4cb0-bca2-d78a69647096",
+                "tool_name": "apply_thing_link_correction",
+                "action_type": "object",
+                "intent": "apply_thing_link_correction",
+                "mode": "execute",
+                "status": "failed",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "9bfc982790c264af968f13128a99b1d0b90d25f2cbd45d6a40c1ef9b688f48fb",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "404303c9-2fea-48db-b20c-510e683443fb",
+                "confirmed_at": "2026-12-04T13:27:16.267534+09:00",
+                "rejected_at": null,
+                "processing_started_at": "2026-12-04T13:27:17.137892+09:00",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": null,
+                "arguments": {
+                  "plan_digest": "5a2203441c0e5095ad13f9c442c9565842d7e5dfc7f27f6d5699d5430288b662",
+                  "transition_id": "920cedc7-37ff-4176-844c-81e86e45507f",
+                  "source_revision": 1,
+                  "target_revision": 1
+                },
+                "error_message": "executor_failed:ValueError",
+                "created_at": "2026-12-04T13:27:15.693110+09:00",
+                "updated_at": "2026-12-04T13:27:18.243545+09:00",
+                "completed_at": null,
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": true
+            }
+          ]
+        },
+        "applications": 1,
+        "old_link_preserved": true,
+        "unrelated_link_unchanged": true,
+        "source_revision": 2,
+        "target_revision": 2
+      },
+      "seconds": 4.993,
+      "SQL": 2213
+    },
+    {
+      "id": "PG-F05-chat-epoch-post-domain-fencing",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 29084,
+          "waiter": {
+            "pid": 19652,
+            "wait_event_type": "Lock",
+            "blockers": [
+              29084
+            ]
+          },
+          "http": [
+            200,
+            409
+          ],
+          "bodies": [
+            {
+              "reply": "앞으로 시도할 수 있는 작업 제안입니다. 실제 수행이나 완료를 뜻하지 않습니다.\n- 선택 후보: 작업 간 의존 관계를 그래프로 정리해 보세요.",
+              "source": "rule_based",
+              "analysis": {
+                "input": "synthetic",
+                "source": "rule_based",
+                "user_view": {
+                  "emotionOwner": null,
+                  "emotion_axis": {
+                    "A": "Low",
+                    "C": "Low",
+                    "D": "Low",
+                    "F": "Low",
+                    "G": "Low",
+                    "J": "Low",
+                    "R": "Low",
+                    "T": "Low"
+                  },
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "subjectScope": null,
+                  "selfRelevance": null,
+                  "state_summary": "Synthetic state",
+                  "analysisPerspective": null
+                },
+                "admin_view": {
+                  "emotion_axis": {
+                    "A": 0.1,
+                    "C": 0.1,
+                    "D": 0.1,
+                    "F": 0.1,
+                    "G": 0.1,
+                    "J": 0.1,
+                    "R": 0.1,
+                    "T": 0.1
+                  },
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  }
+                },
+                "emotionOwner": null,
+                "subjectScope": null,
+                "save_decision": null,
+                "selfRelevance": null,
+                "analysisPerspective": null
+              },
+              "request_id": "3ebe7974-059e-473c-9c86-1825796997e9",
+              "proposal_view": {
+                "content_role": "proposal",
+                "activity_evidence": "not_established_by_this_proposal",
+                "execution_authority": "none"
+              },
+              "state_summary": "Synthetic state",
+              "conversation_id": "9055426a-d0f9-4a26-bbb5-b1619ce027fe",
+              "user_message_id": "1426a49b-b6fa-4c9f-8fb7-f2702c078bea",
+              "checkpoint_draft": null
+            },
+            {
+              "internal_stale_completion_rejected": "AuthenticatedOwnershipError"
+            }
+          ]
+        },
+        "request_epoch_before": 1,
+        "request_epoch_after": 2,
+        "stale_completion_rejected": [
+          "AuthenticatedOwnershipError"
+        ],
+        "stale_action_success_and_failure_rejected": true,
+        "recommendations": 1,
+        "actions": 1,
+        "users": 1,
+        "assistants": 1,
+        "controlled_model_callbacks": 1,
+        "actual_model": "NOT_RUN",
+        "setup_recovery_is_not_recounted_as_prior_R05": true
+      },
+      "seconds": 3.007,
+      "SQL": 362
+    },
+    {
+      "id": "PG-RC-goal-progress-head",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 1620,
+          "waiter": {
+            "pid": 29084,
+            "wait_event_type": "Lock",
+            "blockers": [
+              1620
+            ]
+          },
+          "http": [
+            200,
+            200
+          ],
+          "bodies": [
+            {
+              "action": {
+                "status": "completed"
+              },
+              "executor_called": true
+            },
+            {
+              "action": {
+                "status": "failed"
+              },
+              "executor_called": true
+            }
+          ]
+        },
+        "transport": "actual product service/Gateway/Executor; response wrappers are NOT HTTP endpoint evidence",
+        "specs": 1,
+        "events": 1,
+        "goal_sequence": 1,
+        "progress_not_automatically_applied": true
+      },
+      "seconds": 1.229,
+      "SQL": 277
+    },
+    {
+      "id": "PG-RC-place-content-correction",
+      "status": "FAIL",
+      "error_type": "AssertionError",
+      "error": "{\"detail\":\"Object approval/source unavailable\"}",
+      "frames": [
+        {
+          "file": "pg_residual.py",
+          "line": 122,
+          "function": "case"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 724,
+          "function": "<lambda>"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 658,
+          "function": "correction_race"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 171,
+          "function": "plan"
+        }
+      ],
+      "seconds": 0.347,
+      "SQL": 56
+    },
+    {
+      "id": "PG-RC-thing-content-correction",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 19652,
+          "waiter": {
+            "pid": 1620,
+            "wait_event_type": "Lock",
+            "blockers": [
+              19652
+            ]
+          },
+          "http": [
+            200,
+            200
+          ],
+          "bodies": [
+            {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "e51dbe3c-f863-45f2-9969-663a71a80a68",
+                "user_id": "adf88917-9da1-4a67-86b0-8901e6734afe",
+                "conversation_id": "e82c2dc5-57eb-43fd-af15-963338d351be",
+                "message_id": "931e5039-1e28-4142-bbb2-19a381473b4d",
+                "action_id": "dcb34b26-f42d-412d-896c-fe4a8ba63491",
+                "tool_name": "revise_thing_report",
+                "action_type": "object",
+                "intent": "revise_thing_report",
+                "mode": "execute",
+                "status": "completed",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "5bf40b26a4677bc32019b91dc65f17571d1111cb7375a8278ae42b107227b92a",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "dba2c918-72bd-489a-8b06-0e6cacad6fde",
+                "confirmed_at": "2026-12-04T13:27:25.065635+09:00",
+                "rejected_at": null,
+                "processing_started_at": "2026-12-04T13:27:25.584721+09:00",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "data": {
+                    "stored": true,
+                    "revision": 2,
+                    "record_id": "517e122b-3a35-4b3a-83f5-b8d5c5ee53ea",
+                    "report_id": "1a76d975-d10a-422f-9689-77a08eb40b8e",
+                    "recorded_at": "2026-12-04T04:27:25.593948+00:00"
+                  },
+                  "outcome": "thing_report_revised"
+                },
+                "arguments": {
+                  "operation": "correct",
+                  "report_id": "1a76d975-d10a-422f-9689-77a08eb40b8e",
+                  "identity_id": "86cf92fd-4ef3-4d0f-ac44-6dbb78673713",
+                  "replacement": {
+                    "payload": {
+                      "facts": [
+                        {
+                          "span": {
+                            "end": 17,
+                            "start": 0
+                          },
+                          "basis": "direct",
+                          "facet": "evaluation",
+                          "value": "negative",
+                          "reason": {
+                            "end": 7,
+                            "start": 0
+                          },
+                          "purpose": null,
+                          "subject": "self",
+                          "temporal": "past"
+                        }
+                      ]
+                    },
+                    "identity_id": "86cf92fd-4ef3-4d0f-ac44-6dbb78673713",
+                    "target_span": {
+                      "end": 3,
+                      "start": 0
+                    },
+                    "selection_ref": null,
+                    "identity_revision": 1
+                  },
+                  "expected_digest": "f30b159f13c2019a669446f397b51301b84e714f1e5df8f524fa97791c64192b",
+                  "expected_revision": 1,
+                  "target_identity_id": null,
+                  "target_identity_revision": null
+                },
+                "error_message": null,
+                "created_at": "2026-12-04T13:27:24.241635+09:00",
+                "updated_at": "2026-12-04T13:27:26.674356+09:00",
+                "completed_at": "2026-12-04T13:27:26.685562+09:00",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            },
+            {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "3de9099f-90cc-4afe-97aa-0b2607e184ac",
+                "user_id": "adf88917-9da1-4a67-86b0-8901e6734afe",
+                "conversation_id": "e82c2dc5-57eb-43fd-af15-963338d351be",
+                "message_id": "83603b94-ce11-47f5-b019-6063ac66ec48",
+                "action_id": "229a2189-fd52-4e13-bb68-d1d79aadc5b0",
+                "tool_name": "revise_thing_report",
+                "action_type": "object",
+                "intent": "revise_thing_report",
+                "mode": "execute",
+                "status": "failed",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "7aee0e22ae0fbb74895fa1215ff473bf0e2878cd4c946b4572396f6c12003df1",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "be912f94-5311-44d5-93c1-ddfa58099f7e",
+                "confirmed_at": "2026-12-04T13:27:25.296966+09:00",
+                "rejected_at": null,
+                "processing_started_at": "2026-12-04T13:27:26.289544+09:00",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": null,
+                "arguments": {
+                  "operation": "correct",
+                  "report_id": "1a76d975-d10a-422f-9689-77a08eb40b8e",
+                  "identity_id": "86cf92fd-4ef3-4d0f-ac44-6dbb78673713",
+                  "replacement": {
+                    "payload": {
+                      "facts": [
+                        {
+                          "span": {
+                            "end": 17,
+                            "start": 0
+                          },
+                          "basis": "direct",
+                          "facet": "evaluation",
+                          "value": "negative",
+                          "reason": {
+                            "end": 7,
+                            "start": 0
+                          },
+                          "purpose": null,
+                          "subject": "self",
+                          "temporal": "past"
+                        }
+                      ]
+                    },
+                    "identity_id": "86cf92fd-4ef3-4d0f-ac44-6dbb78673713",
+                    "target_span": {
+                      "end": 3,
+                      "start": 0
+                    },
+                    "selection_ref": null,
+                    "identity_revision": 1
+                  },
+                  "expected_digest": "f30b159f13c2019a669446f397b51301b84e714f1e5df8f524fa97791c64192b",
+                  "expected_revision": 1,
+                  "target_identity_id": null,
+                  "target_identity_revision": null
+                },
+                "error_message": "executor_failed:ValueError",
+                "created_at": "2026-12-04T13:27:24.522492+09:00",
+                "updated_at": "2026-12-04T13:27:26.789003+09:00",
+                "completed_at": null,
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": true
+            }
+          ]
+        },
+        "revision_count": 1,
+        "original_report_preserved": true,
+        "current_corrected_projection": true
+      },
+      "seconds": 4.052,
+      "SQL": 1378
+    },
+    {
+      "id": "PG-RC-daily-content-correction",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 1620,
+          "waiter": {
+            "pid": 19652,
+            "wait_event_type": "Lock",
+            "blockers": [
+              1620
+            ]
+          },
+          "http": [
+            200,
+            200
+          ],
+          "bodies": [
+            {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "d82ab4c4-8069-4303-b7b2-ad39747f7973",
+                "user_id": "6b6e76ef-7e80-4572-8356-0961b8f1f53e",
+                "conversation_id": "ad18201c-d7ab-407c-b83d-3bbbb6f54a2d",
+                "message_id": "028929dc-31ae-4433-87bc-9d0219f742ca",
+                "action_id": "131f6483-c5a3-4873-bd9c-48cd8fe41248",
+                "tool_name": "revise_daily_life_event",
+                "action_type": "daily_life",
+                "intent": "revise_daily_life_event",
+                "mode": "execute",
+                "status": "completed",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "37f6a40b3537e3f2a07d988aa151437a5d3700cb1e01e930ff18c9709d33af3d",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "64c0a3e0-6867-49c2-9519-aeae110724a9",
+                "confirmed_at": "2026-12-04T13:27:27.402016+09:00",
+                "rejected_at": null,
+                "processing_started_at": "2026-12-04T13:27:27.527325+09:00",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "data": {
+                    "sequence": 1,
+                    "revision_id": "0cd4d724-f482-4155-b7d8-6b193bbfd4ec"
+                  },
+                  "outcome": "daily_revision_recorded"
+                },
+                "arguments": null,
+                "error_message": null,
+                "created_at": "2026-12-04T13:27:27.200190+09:00",
+                "updated_at": "2026-12-04T13:27:27.632485+09:00",
+                "completed_at": "2026-12-04T13:27:27.656649+09:00",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            },
+            {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "4c2a5d31-5555-438b-bec4-9626802ac1fc",
+                "user_id": "6b6e76ef-7e80-4572-8356-0961b8f1f53e",
+                "conversation_id": "ad18201c-d7ab-407c-b83d-3bbbb6f54a2d",
+                "message_id": "8b118cca-acd9-49f6-acf5-4c3b55c4b97e",
+                "action_id": "5bd706bf-9b70-4710-93be-6b1b33cf68b6",
+                "tool_name": "revise_daily_life_event",
+                "action_type": "daily_life",
+                "intent": "revise_daily_life_event",
+                "mode": "execute",
+                "status": "failed",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "2ac88980c8a5cbe85ad8568f661d3a77e72076e9977b3de88b9916d4a2599147",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "712629fb-72a0-4731-8013-1a0360ae42fb",
+                "confirmed_at": "2026-12-04T13:27:27.473088+09:00",
+                "rejected_at": null,
+                "processing_started_at": "2026-12-04T13:27:27.661878+09:00",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": null,
+                "arguments": null,
+                "error_message": "executor_failed:DailyRevisionError",
+                "created_at": "2026-12-04T13:27:27.278468+09:00",
+                "updated_at": "2026-12-04T13:27:27.716211+09:00",
+                "completed_at": null,
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": true
+            }
+          ]
+        },
+        "revision_count": 1,
+        "original_report_preserved": true,
+        "current_corrected_projection": true
+      },
+      "seconds": 0.841,
+      "SQL": 199
+    }
+  ],
+  "product_field_is_baseline_not_new_commit": true,
+  "source_sha256": {
+    "backend/agent/action_service.py": "de96efbe3ca6315bf2a8788b4e8362283b086431eecf114e6389ad7172dc45d7",
+    "backend/agent/executor_service.py": "35fb4278ca47b43cbf53989176667ce81624f03e6d6ca43a9d0c3c3baee1294c",
+    "backend/chat_request_lifecycle.py": "6e4fe2f855493271955b600ab876d889122bb264d05e002a9753aeb272198e1c",
+    "backend/chat_persistence_service.py": "2be7d5de80dd80f352c64d168f774ec801bb18f5b7c955747e7da484df4e9dc2",
+    "backend/chat_recovery_service.py": "c85af11eca398941011c0c0de4de853e8076aff8089361963abe72f926178406",
+    "backend/agent/place_memory_executor.py": "d138af6f65f5ace86512860f6683b962bcf95d17d3bb2b684e95be913769c049",
+    "backend/agent/thing_report_executor.py": "251e219712ff110e6d8cf88e9c70e83bb5917675cb67923dcd20016765cd776b",
+    "backend/agent/daily_revision_executor.py": "a66327f1436880d3cda64ac0a698abcd16320fd0b853529e74c382434fde0db4"
+  },
+  "server": {
+    "database": "noie_residual_pg_test",
+    "version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+    "pid": 1620
+  }
+}

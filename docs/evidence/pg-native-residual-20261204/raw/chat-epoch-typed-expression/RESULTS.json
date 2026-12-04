@@ -1,0 +1,33 @@
+{
+  "product": "e96826d473919fcc254b499d97d3d8a68068d64d",
+  "database": "actual PostgreSQL; independent connections; existing approved synthetic DB",
+  "new_paid_api_calls": 0,
+  "actual_model": "NOT_RUN",
+  "cases": [
+    {
+      "id": "PG-F05-chat-epoch-post-domain-fencing",
+      "status": "FAIL",
+      "error_type": "AssertionError",
+      "error": "",
+      "frames": [
+        {
+          "file": "pg_residual.py",
+          "line": 117,
+          "function": "case"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 578,
+          "function": "chat_epoch_fence"
+        }
+      ],
+      "seconds": 0.878,
+      "SQL": 362
+    }
+  ],
+  "server": {
+    "database": "noie_residual_pg_test",
+    "version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+    "pid": 11184
+  }
+}

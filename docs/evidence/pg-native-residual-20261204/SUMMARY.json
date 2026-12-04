@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-04 KST",
+  "product": "959bd7776cadc0627505ed4b958fbce2567b49bd",
+  "starting_head": "390012125765796e7b71c8244c2b0c1e9c5c84c8",
+  "new_environment": "PostgreSQL16.15 Windows x64; new loopback synthetic cluster",
+  "migration_head": "20261127_0035",
+  "migration_acceptance": "previous PASS reused; new schema setup only",
+  "actual_model": "NOT_RUN",
+  "new_paid_api_calls": 0,
+  "new_usd_cost": 0,
+  "product_defect": {
+    "id": "preloaded approval ORM cache",
+    "before": "two ready approvals after actual row-lock wait",
+    "fix": "populate_existing=True under existing FOR UPDATE and owner filter",
+    "after": "one ready approval, one conflict, zero domain changes before execute, one later Link"
+  },
+  "final_postgresql": {
+    "pass": 13,
+    "fail": 0,
+    "cases": [
+      {
+        "id": "PG-RA-place-approval",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-RA-thing-approval",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-RA-daily-approval",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-RC-object-alias",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-RC-cross-identity-link",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-F03-independent-stale-worker",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-F04-independent-post-domain-completion",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-F05-chat-epoch-post-domain-fencing",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-RA-goal-daily-approval",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-RC-goal-progress-head",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-RC-place-content-correction",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-RC-thing-content-correction",
+        "status": "PASS"
+      },
+      {
+        "id": "PG-RC-daily-content-correction",
+        "status": "PASS"
+      }
+    ]
+  },
+  "offline_regression": {
+    "pass": 5,
+    "fail": 0,
+    "scope": "new ORM2 + existing owner3; SQLite, not PostgreSQL locking"
+  },
+  "previous_runs": "raw failures and overlapping earlier PASS preserved, not summed into unique total",
+  "broad_postgresql_adoption": "not automatically cleared outside tested contracts",
+  "other_holds": "Safe Mode, Behavior incomplete aggregate recovery, Object legacy hashes, shared-response partial reuse preserved",
+  "place": "original live FAIL preserved; no live reevaluation",
+  "c3": "original live HOLD preserved",
+  "release": "BLOCKED",
+  "integration": "PARTIAL",
+  "api_ledger": {
+    "requests": 576,
+    "generations": 307,
+    "input_counted_reserved": 4167376,
+    "usd_conservative_upper": "4.24811904",
+    "first_401_reservation": "preserved"
+  }
+}

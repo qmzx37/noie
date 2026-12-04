@@ -1,0 +1,92 @@
+NOIE native PostgreSQL residual verification - 2026-12-04 KST
+
+Starting clean HEAD: 390012125765796e7b71c8244c2b0c1e9c5c84c8.
+Baseline product: e96826d473919fcc254b499d97d3d8a68068d64d.
+Verified product: 959bd7776cadc0627505ed4b958fbce2567b49bd.
+Branch/worktree: dev/noie-ad-integration-20261130;
+C:/Users/qmzx3/noie-worktrees/ad-integration-20261130.
+
+Environment and provenance
+The PostgreSQL Windows download page links to EDB's binary archive page.
+Downloaded https://get.enterprisedb.com/postgresql/postgresql-16.15-2-windows-x64-binaries.zip
+332445137 bytes; SHA256840B9D265F6AB6C0A971C1D8E9096DE564950D38DC2A5CCD98C8820179ECF115.
+All21669 ZIP entries passed CRC/path checks; postgres/initdb/pg_ctl report16.15.
+Official16.15 .sha256 URLs returned403, executables are NotSigned. Integrity
+evidence is HTTPS origin, ZIP CRC and local hashes, NOT a vendor-checksum match
+or a signed-publisher attestation. DOWNLOAD_PROVENANCE.json preserves this limit.
+Prior real PG evidence used16.15 Linux; this run uses16.15 Windows/MSVC x64.
+Version matches; platform/collation/execution plans are NOT claimed identical.
+
+A NEW cluster and synthetic DB were created under
+C:/Users/qmzx3/AppData/Local/Temp/noie-native-pg-20261204-1/cluster.
+Only127.0.0.1:15436; database noie_residual_pg_test; SCRAM synthetic role.
+New schema setup reached20261127_0035. This is necessary fresh-environment setup,
+NOT a rerun/recount of prior clean/upgrade Migration or rollback acceptance.
+No service registration, PATH change, Docker, old cluster/volume, operating DB
+or operating credentials. Private runtime/password files and DB bytes excluded.
+
+Reproduced product defect and minimal fix
+Goal-Daily confirmation preloads an Action before the shared FOR UPDATE query.
+After waiting for another transaction's approval, SQLAlchemy retained the pending
+ORM identity-map instance. Actual distinct PIDs/Lock wait observed; both callers
+returned ready (200/200 observation wrappers), violating single transition.
+The shared action_service._transition_confirmation query now uses
+execution_options(populate_existing=True) under the SAME owner filter/row lock.
+Original identical Assertion200/409: FAIL before, PASS after. One confirmed
+transition, zero domain writes during approval, one later Link, replay executor0.
+No new authorization, Receipt, approval policy, model answer or Guard relaxation.
+Two offline regressions also protect stale preloaded confirm AND reject callers.
+Only action_service.py and its focused security test file changed in the product.
+
+Committed-source actual PostgreSQL verification
+committed-source-focused:13 PASS/0 FAIL on the exact verified product source.
+- Place, Thing, Daily, Goal-Daily approval competitions:4 PASS.
+- Object alias revision, Cross-Identity single-Link correction, Goal Progress head:3 PASS.
+- Place/Thing/Daily content correction:3 PASS; original reports preserved and one current revision.
+- Independent Action workers before/after domain commit:2 PASS; different backend PIDs,
+  natural expiry of a one-second TEST lease, old writes/finalizers denied, one domain row.
+- Actual /chat domain commit/assistant rollback -> Recovery new epoch -> old worker
+  completion competition:1 PASS. Lock wait observed, epoch1->2; old completion and
+  old Action success/failure denied; Recommendation/Action/user/assistant1 each.
+  One controlled typed future-work callback, no real model; Recovery is setup for
+  the new fencing boundary, NOT another standalone prior R05 acceptance count.
+Direct service Goal-Daily/Goal Progress results use response-shaped observation
+containers, NOT claims of HTTP endpoint execution. Other domain Action routes and
+/chat use actual in-process ASGI; DB is real PostgreSQL, not RAM/SQLite.
+Same input/Assertion before/after and exact PID/wait observations remain in raw/.
+Existing Schedule race, Migration and Recovery PASS reused, not globally rerun.
+Offline focused5 PASS: new ORM regressions2 plus existing owner denial/read3.
+Earlier runs overlap: do NOT add every run into a unique total.
+
+Preserved failures and execution-tool corrections
+- First-run9 failures: Windows event-loop self socket hit the network guard before
+  product execution. Reused socket-free ASGI loop; guard was NOT loosened.
+- Original Daily stale-retry409 Assertion FAIL remains. Existing Daily contract
+  returns200 with action.status=failed/result=null. Separate strict contract PASS;
+  this is not a product fix or a weakening of the original assertion.
+- Full-chat setup failures retained: unbound test DB aliases, rejected old free
+  expressions, then a wrong assistant user_id filter. The supported server-owned
+  expression and Conversation-owner/request-id query were used in final setup.
+  Assistant user_id=NULL is the existing product contract, not missing ownership.
+- Place setup failures retained: missing spans/unsupported plain-visit correction
+  shape. Existing PR05 explicit experience/span contract used without bypassing it.
+- Initial pg_ctl pipe wait and missing child dependency path were runner issues;
+  server remained isolated; pg_ctl file logging/local installed dependency path fixed them.
+No paid calls or model-independent intelligence PASS is inferred from these tests.
+
+Cleanup and disposition
+Task pg_ctl normal shutdown completed; port15436 closed and task postgres/pg_ctl
+processes absent. New synthetic cluster/archive retained for review, not committed.
+Prior containers, volumes, services, original fixtures and FAIL evidence unchanged.
+Safety adoption/Behavior incomplete aggregate recovery/Object legacy hashes/shared
+partial-response reuse HOLD remain. Place live FAIL, C3 live HOLD and independent
+real-model NOT_RUN unchanged. Incomplete-evidence409 remains correct fail-closed.
+This resolves the no-native-runtime blocker and provides actual evidence for the
+specified13 residual contracts; it does NOT certify every PG domain/partial-result
+interleaving, operating readiness, intelligence or overall release acceptance.
+Broad existing HOLD outside these executed contracts is not silently removed.
+Integration PARTIAL / Release BLOCKED retained.
+New paid API0; new cost US$0. Prior576 API/307 generations/4167376 counted-reserved
+tokens/upperUS$4.24811904 and original401 reservation preserved, not dispatched.
+AST/diff/source-byte-to-product checks are recorded; no mobile change, so TypeScript,
+Chrome and already-passed iPhone/RAM suites were not repeated. No push/merge/deploy.

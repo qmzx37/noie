@@ -1,0 +1,74 @@
+{
+  "product": "e96826d473919fcc254b499d97d3d8a68068d64d",
+  "database": "actual PostgreSQL; independent connections; existing approved synthetic DB",
+  "new_paid_api_calls": 0,
+  "actual_model": "NOT_RUN",
+  "cases": [
+    {
+      "id": "PG-RA-goal-daily-approval",
+      "status": "FAIL",
+      "error_type": "AssertionError",
+      "error": "{'holder_pid': 28236, 'waiter': {'pid': 12272, 'wait_event_type': 'Lock', 'blockers': [28236]}, 'http': [200, 200], 'bodies': [{'status': 'ready'}, {'status': 'ready'}]}",
+      "frames": [
+        {
+          "file": "pg_residual.py",
+          "line": 117,
+          "function": "case"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 616,
+          "function": "goal_link_race"
+        }
+      ],
+      "seconds": 0.343,
+      "SQL": 187
+    },
+    {
+      "id": "PG-RC-goal-progress-head",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 12272,
+          "waiter": {
+            "pid": 28236,
+            "wait_event_type": "Lock",
+            "blockers": [
+              12272
+            ]
+          },
+          "http": [
+            200,
+            200
+          ],
+          "bodies": [
+            {
+              "action": {
+                "status": "completed"
+              },
+              "executor_called": true
+            },
+            {
+              "action": {
+                "status": "failed"
+              },
+              "executor_called": true
+            }
+          ]
+        },
+        "transport": "actual product service/Gateway/Executor; response wrappers are NOT HTTP endpoint evidence",
+        "specs": 1,
+        "events": 1,
+        "goal_sequence": 1,
+        "progress_not_automatically_applied": true
+      },
+      "seconds": 0.275,
+      "SQL": 276
+    }
+  ],
+  "server": {
+    "database": "noie_residual_pg_test",
+    "version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+    "pid": 28236
+  }
+}

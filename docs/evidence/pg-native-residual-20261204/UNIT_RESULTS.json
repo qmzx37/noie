@@ -1,0 +1,30 @@
+{
+  "scope": "synthetic SQLite; NOT PG contention",
+  "cases": [
+    {
+      "id": "test_preloaded_pending_cannot_confirm_after_other_transaction",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "test_preloaded_pending_cannot_reject_after_other_confirmation",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "test_rebound_source_owner_denies_confirmation_as_missing",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "test_rebound_source_owner_hides_action_detail",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "id": "test_rebound_source_owner_hides_action_list",
+      "status": "PASS",
+      "errors": []
+    }
+  ]
+}

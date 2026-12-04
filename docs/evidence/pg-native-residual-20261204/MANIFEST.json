@@ -1,0 +1,292 @@
+{
+  "product": "959bd7776cadc0627505ed4b958fbce2567b49bd",
+  "source_match": [
+    {
+      "path": "backend/agent/action_service.py",
+      "tested_sha256": "de96efbe3ca6315bf2a8788b4e8362283b086431eecf114e6389ad7172dc45d7",
+      "product_blob": "a3b962d6ab3650dae3f1c9333cd87fbb822d5cf3",
+      "match": true
+    },
+    {
+      "path": "backend/agent/executor_service.py",
+      "tested_sha256": "35fb4278ca47b43cbf53989176667ce81624f03e6d6ca43a9d0c3c3baee1294c",
+      "product_blob": "bca572487996b495eeeca4b38be4051f8790476b",
+      "match": true
+    },
+    {
+      "path": "backend/chat_request_lifecycle.py",
+      "tested_sha256": "6e4fe2f855493271955b600ab876d889122bb264d05e002a9753aeb272198e1c",
+      "product_blob": "42639abe6415abf94e9ab870c0fb2ac03534783a",
+      "match": true
+    },
+    {
+      "path": "backend/chat_persistence_service.py",
+      "tested_sha256": "2be7d5de80dd80f352c64d168f774ec801bb18f5b7c955747e7da484df4e9dc2",
+      "product_blob": "0a0e4722aace9ffe983c805dd955166377a7bfef",
+      "match": true
+    },
+    {
+      "path": "backend/chat_recovery_service.py",
+      "tested_sha256": "c85af11eca398941011c0c0de4de853e8076aff8089361963abe72f926178406",
+      "product_blob": "b1b111b1947272225ccbbf493a8834a7fbe64817",
+      "match": true
+    },
+    {
+      "path": "backend/agent/place_memory_executor.py",
+      "tested_sha256": "d138af6f65f5ace86512860f6683b962bcf95d17d3bb2b684e95be913769c049",
+      "product_blob": "c4c6a07f0c8b4c082d86264d2ecb73fdeb75f297",
+      "match": true
+    },
+    {
+      "path": "backend/agent/thing_report_executor.py",
+      "tested_sha256": "251e219712ff110e6d8cf88e9c70e83bb5917675cb67923dcd20016765cd776b",
+      "product_blob": "b1cdbc950fa42bf1a561a95e92ec344f69fd8859",
+      "match": true
+    },
+    {
+      "path": "backend/agent/daily_revision_executor.py",
+      "tested_sha256": "a66327f1436880d3cda64ac0a698abcd16320fd0b853529e74c382434fde0db4",
+      "product_blob": "b725bc2f49dc8fe78309a97146def985537f0021",
+      "match": true
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 21,
+      "sha256": "020690bc5bd5b90fc5e15d1ab7cbfee735a78cc4ff7e9315f3496eff8d36e93c"
+    },
+    {
+      "path": "CLEANUP.json",
+      "bytes": 578,
+      "sha256": "f0407a6a4d102a05506855886d873f7eed52563f7b40c2f654522959d44efedf"
+    },
+    {
+      "path": "DOWNLOAD_PROVENANCE.json",
+      "bytes": 1239,
+      "sha256": "16313b94639b34fc7e4cb5277a6db06e17ff47d8add130f53d2166cde8be7f5d"
+    },
+    {
+      "path": "raw/after-approval-fix/RESULTS.json",
+      "bytes": 8518,
+      "sha256": "460065b6c7009d4a8b3ab94af316f7b1a387c6b2012b2658caa6b153eff754a0"
+    },
+    {
+      "path": "raw/chat-epoch/RESULTS.json",
+      "bytes": 853,
+      "sha256": "e06090acb6767d8d0c8d4bf93e960c87adf89017b6ada40d5641f346266112da"
+    },
+    {
+      "path": "raw/chat-epoch-all-local-db/RESULTS.json",
+      "bytes": 854,
+      "sha256": "5cb749169083e4e8141f290ce8b1beb8e219047bdb8e7a3277165b2a03f19fb9"
+    },
+    {
+      "path": "raw/chat-epoch-db-bound/RESULTS.json",
+      "bytes": 853,
+      "sha256": "5643cee63e0b3216db4280fdf2757e156aa661e3672f109387daa9be01dccf17"
+    },
+    {
+      "path": "raw/chat-epoch-final/RESULTS.json",
+      "bytes": 3838,
+      "sha256": "10f97620a6db31610e4ad65d0b97df40ac37ead704f51b4253d63ae9c1cd3618"
+    },
+    {
+      "path": "raw/chat-epoch-supported-fixture/RESULTS.json",
+      "bytes": 1627,
+      "sha256": "ca6ec62e21b64682f6d5a587dba1ba7a668559e1fe0c592bc5c6e992fb25de94"
+    },
+    {
+      "path": "raw/chat-epoch-typed-expression/RESULTS.json",
+      "bytes": 855,
+      "sha256": "b1627527401d6aebe5b43762726eb3d7c8225f13acc7e1ebf22408db4edbcb7c"
+    },
+    {
+      "path": "raw/committed-source-focused/RESULTS.json",
+      "bytes": 42489,
+      "sha256": "378f1809dc7f606da08bb68defcc32d2e759e63f37c68f2bd608b74d40caf9c4"
+    },
+    {
+      "path": "raw/final-impact/RESULTS.json",
+      "bytes": 29545,
+      "sha256": "90121fa0f95bb8ea81ebf8426676751051f1e7d517450d8a7790f2ba250c6b4d"
+    },
+    {
+      "path": "raw/first-run/RESULTS.json",
+      "bytes": 11150,
+      "sha256": "2730698afd32573cf24ccaba01a81e1f89a85bf7ce77f1ee821f4a5dcb85edb7"
+    },
+    {
+      "path": "raw/focused-third/RESULTS.json",
+      "bytes": 11647,
+      "sha256": "c461c5d4a1a9c40f0708c92e7b0e7b725f8a085cd3cd110f451ce536bc5d4ce4"
+    },
+    {
+      "path": "raw/goal-domain/RESULTS.json",
+      "bytes": 2047,
+      "sha256": "5aff8daa3bd7548b8c52bc399793e8b20da4d9509a2cd18fea1c6ef9e2b2ee88"
+    },
+    {
+      "path": "raw/place-correction-contract/RESULTS.json",
+      "bytes": 5878,
+      "sha256": "7fd35a04efa5c89d7598d889482ad3bc53626eefbde7f13b94c93e6400260d6d"
+    },
+    {
+      "path": "raw/place-correction-source-bound/RESULTS.json",
+      "bytes": 2105,
+      "sha256": "80d1d10510afacb140eeb639efba2bb7dc3ec40d141e9f42115f666329b896ba"
+    },
+    {
+      "path": "raw/second-run/RESULTS.json",
+      "bytes": 25234,
+      "sha256": "0b63ef5cb5dbd6e4ab6cd5e8c9472d2863013fdaeb691d78bac75de3c38a6801"
+    },
+    {
+      "path": "REPORT.txt",
+      "bytes": 6457,
+      "sha256": "54184a8083abeba77a36783f19c8b32ee4d4368f83ace2bf235a6aa4fa37937e"
+    },
+    {
+      "path": "runners/native_setup.py",
+      "bytes": 5746,
+      "sha256": "28e2e3c5a2c93ed9d70364db568adabe02afcdbf498f6206f2d5e570b7f2b7b6"
+    },
+    {
+      "path": "runners/pg_residual.before-approval-fix.py",
+      "bytes": 38702,
+      "sha256": "4c79c6a6b7d0eaa749e4b4164db6cf994b2084601aeda8adbb17746da85718ad"
+    },
+    {
+      "path": "runners/pg_residual.before-final.py",
+      "bytes": 38702,
+      "sha256": "4c79c6a6b7d0eaa749e4b4164db6cf994b2084601aeda8adbb17746da85718ad"
+    },
+    {
+      "path": "runners/pg_residual.chat-count-first.py",
+      "bytes": 34507,
+      "sha256": "4837dbc2aeb3b5fba613545137c4f13a73a1ce1a9984ca8bcc01bdd3ff030fa0"
+    },
+    {
+      "path": "runners/pg_residual.chat-daily-first.py",
+      "bytes": 34048,
+      "sha256": "06137dec5613677d63c44213053eaa705d9841f9911280ea000fb7af94686786"
+    },
+    {
+      "path": "runners/pg_residual.chat-db-first.py",
+      "bytes": 34036,
+      "sha256": "aad33647b388331134775a69b961b05be16bcd26aa6738f9cf7e53aee6d74d51"
+    },
+    {
+      "path": "runners/pg_residual.chat-final.py",
+      "bytes": 34637,
+      "sha256": "19972f3e2dc8b326b47b1ef7408800c676ccafb03b867c7715dadaf218024cb6"
+    },
+    {
+      "path": "runners/pg_residual.chat-first.py",
+      "bytes": 33937,
+      "sha256": "e34a71e3a16e910c763bae4298c869fa88d9c283483dc95c2c2e39dc21c02c7f"
+    },
+    {
+      "path": "runners/pg_residual.chat-legacy-expression.py",
+      "bytes": 34570,
+      "sha256": "eebaaf644ddc0f0d84c2073820f7bff16e84a667667340ac17922fec7abaf7f5"
+    },
+    {
+      "path": "runners/pg_residual.harness-first.py",
+      "bytes": 19106,
+      "sha256": "191a49adab64d7c2bb2fa28aa684011dcb51e32ec4f606a3083fee927318791f"
+    },
+    {
+      "path": "runners/pg_residual.place-plain-visit-first.py",
+      "bytes": 42487,
+      "sha256": "9d06dffb32638e262fac2dbb4ac1ba66d5ddba0e648294b6a12cd91230ecaea7"
+    },
+    {
+      "path": "runners/pg_residual.place-span-first.py",
+      "bytes": 42273,
+      "sha256": "9e1be1dc46ef619595c285f2fa9a5dea41ece077786b08d9fc936bf3b1dcc30f"
+    },
+    {
+      "path": "runners/pg_residual.py",
+      "bytes": 42614,
+      "sha256": "91ae58ea92b4549f73c78dc0fd651d4535f62c03f96371835399a0430bd200e8"
+    },
+    {
+      "path": "runners/pg_residual.second.py",
+      "bytes": 19477,
+      "sha256": "2de496f2b45579b71ae7748dd6b9f6188432325f6d32c5220d3352daba0127c8"
+    },
+    {
+      "path": "runners/pg_residual.third.py",
+      "bytes": 26691,
+      "sha256": "7d5a74168d2e05b3c42745eb483b35bb948c521807760a48e85a1fe628362b58"
+    },
+    {
+      "path": "runners/unit_check.py",
+      "bytes": 1037,
+      "sha256": "5bc8b3bcd531a3fd8e46d7a01985acb2179d2f2927e94f8f598e81729bad09c1"
+    },
+    {
+      "path": "SCHEMA_SETUP.json",
+      "bytes": 347,
+      "sha256": "9a0bf5824e7f8c29af06755db8f0e5a54bb883e702ef34265c11e3fd59bf3208"
+    },
+    {
+      "path": "SUMMARY.json",
+      "bytes": 2752,
+      "sha256": "4262be05e5a26e62dfc66dad7b39cc941184e0ce978a1155ca93bff9259f3dbf"
+    },
+    {
+      "path": "UNIT_RESULTS.json",
+      "bytes": 696,
+      "sha256": "e43abaa165d8ea10d99ecf33807ec77bb249845e9a6cb17fd10fee90dcb33014"
+    },
+    {
+      "path": "raw/setup/DOWNLOAD_PROVENANCE.json",
+      "bytes": 1842,
+      "sha256": "02ae664aa7c2349a25c5dea1979ddec31bcd05cf9477bfa0d5f8a22a7c362bc6"
+    },
+    {
+      "path": "raw/setup/SCHEMA_SETUP.json",
+      "bytes": 355,
+      "sha256": "7426ff5adc3997a439399796d80591347acfb0f3454a6feae1d0bcce7940142a"
+    },
+    {
+      "path": "raw/setup/UNIT_RESULTS.json",
+      "bytes": 724,
+      "sha256": "cc075ac9352d043a47bdd8c6786bed7f8e43e2fcddc73a582443c591623af742"
+    }
+  ],
+  "reused_evidence": [
+    {
+      "path": "docs/evidence/ad-approved-execution-20261201/REPORT.txt",
+      "sha256": "2041b22c0f5879c95e8a42dac790feffe83f1b41479a2ce43c7974840d71cdc1"
+    },
+    {
+      "path": "docs/evidence/ad-live-resume-20261201/REPORT.txt",
+      "sha256": "25809db1ab523bc304367d5227ee94b643eb6420bcabeb535a3eea4c208b45d9"
+    },
+    {
+      "path": "docs/evidence/pg-residual-safety-20261204/REPORT.txt",
+      "sha256": "80fa5f94d63adf91afc585d0d13545ae89b773ec09bb8618f9052d96eaaba09c"
+    },
+    {
+      "path": "docs/BEHAVIOR_SUGGEST_SAFE_MODE.md",
+      "sha256": "b5de453eaf13f5eeb065e64dc621a8b49c873a6cf946c5371e72fb0550fb4fc8"
+    },
+    {
+      "path": "docs/C_LOCAL_ACCEPTANCE.md",
+      "sha256": "e7990650f8eacecd124cfc5b59b9bf3b52ad13d89ad0d12d1b59ca12d4cec21b"
+    }
+  ],
+  "excluded": [
+    "distribution/",
+    "cluster/",
+    "binary ZIP",
+    "RUNTIME_PRIVATE.json",
+    "INIT_PASSWORD.private",
+    "credentials and existing DB data"
+  ],
+  "raw_metadata_note": "old product field is the baseline, not a claim of active HEAD; legacy database description does not identify the old container: canonical server fields and SCHEMA_SETUP identify the fresh native DB",
+  "normalized_metadata": "Root download/schema/unit JSON use lossless parsed UTF8/LF serialization; byte-original Windows output retained in raw/setup"
+}

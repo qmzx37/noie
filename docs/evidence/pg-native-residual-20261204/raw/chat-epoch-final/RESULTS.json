@@ -1,0 +1,113 @@
+{
+  "product": "e96826d473919fcc254b499d97d3d8a68068d64d",
+  "database": "actual PostgreSQL; independent connections; existing approved synthetic DB",
+  "new_paid_api_calls": 0,
+  "actual_model": "NOT_RUN",
+  "cases": [
+    {
+      "id": "PG-F05-chat-epoch-post-domain-fencing",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 34392,
+          "waiter": {
+            "pid": 33992,
+            "wait_event_type": "Lock",
+            "blockers": [
+              34392
+            ]
+          },
+          "http": [
+            200,
+            409
+          ],
+          "bodies": [
+            {
+              "reply": "앞으로 시도할 수 있는 작업 제안입니다. 실제 수행이나 완료를 뜻하지 않습니다.\n- 선택 후보: 작업 간 의존 관계를 그래프로 정리해 보세요.",
+              "source": "rule_based",
+              "analysis": {
+                "input": "synthetic",
+                "source": "rule_based",
+                "user_view": {
+                  "emotionOwner": null,
+                  "emotion_axis": {
+                    "A": "Low",
+                    "C": "Low",
+                    "D": "Low",
+                    "F": "Low",
+                    "G": "Low",
+                    "J": "Low",
+                    "R": "Low",
+                    "T": "Low"
+                  },
+                  "primary_axis": {
+                    "like": "Mid",
+                    "dislike": "Low"
+                  },
+                  "subjectScope": null,
+                  "selfRelevance": null,
+                  "state_summary": "Synthetic state",
+                  "analysisPerspective": null
+                },
+                "admin_view": {
+                  "emotion_axis": {
+                    "A": 0.1,
+                    "C": 0.1,
+                    "D": 0.1,
+                    "F": 0.1,
+                    "G": 0.1,
+                    "J": 0.1,
+                    "R": 0.1,
+                    "T": 0.1
+                  },
+                  "primary_axis": {
+                    "like": 0.4,
+                    "dislike": 0.1
+                  }
+                },
+                "emotionOwner": null,
+                "subjectScope": null,
+                "save_decision": null,
+                "selfRelevance": null,
+                "analysisPerspective": null
+              },
+              "request_id": "efb91f4d-f80e-4e1f-b482-799f7a264664",
+              "proposal_view": {
+                "content_role": "proposal",
+                "activity_evidence": "not_established_by_this_proposal",
+                "execution_authority": "none"
+              },
+              "state_summary": "Synthetic state",
+              "conversation_id": "8841df4a-6bf0-4566-b8ef-6b07c95e2295",
+              "user_message_id": "f2d54e0d-063c-477b-8a02-b37c5b0531ec",
+              "checkpoint_draft": null
+            },
+            {
+              "internal_stale_completion_rejected": "AuthenticatedOwnershipError"
+            }
+          ]
+        },
+        "request_epoch_before": 1,
+        "request_epoch_after": 2,
+        "stale_completion_rejected": [
+          "AuthenticatedOwnershipError"
+        ],
+        "stale_action_success_and_failure_rejected": true,
+        "recommendations": 1,
+        "actions": 1,
+        "users": 1,
+        "assistants": 1,
+        "controlled_model_callbacks": 1,
+        "actual_model": "NOT_RUN",
+        "setup_recovery_is_not_recounted_as_prior_R05": true
+      },
+      "seconds": 0.891,
+      "SQL": 363
+    }
+  ],
+  "server": {
+    "database": "noie_residual_pg_test",
+    "version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+    "pid": 34392
+  }
+}

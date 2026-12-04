@@ -1,0 +1,242 @@
+{
+  "product": "e96826d473919fcc254b499d97d3d8a68068d64d",
+  "database": "actual PostgreSQL; independent connections; existing approved synthetic DB",
+  "new_paid_api_calls": 0,
+  "actual_model": "NOT_RUN",
+  "cases": [
+    {
+      "id": "PG-RA-place-approval",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 32976,
+          "waiter": {
+            "pid": 3388,
+            "wait_event_type": "Lock",
+            "blockers": [
+              32976
+            ]
+          },
+          "http": [
+            200,
+            409
+          ],
+          "bodies": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "ac8dd650-bd2a-4f43-999c-4c3c68a0db4b",
+              "user_id": "a12ea495-a488-4ac9-830e-07fe52a9d66b",
+              "conversation_id": "e4a3f749-9529-418b-a521-524f5d2629ab",
+              "message_id": "95c8faeb-12b3-415c-a0bd-c6258403a0d5",
+              "action_id": "04531e03-adb9-40cd-82e7-b577474edbcc",
+              "tool_name": "manage_place_memory",
+              "action_type": "place",
+              "intent": "manage_place_memory",
+              "mode": "execute",
+              "status": "ready",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "b70762b0808b62485eac11729fffd99d908b6abf199be057ce33a8782ad4b766",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "cf3e9387-857f-4ff9-8291-a68079671766",
+              "confirmed_at": "2026-12-04T13:25:03.060554+09:00",
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-04T13:25:02.957990+09:00",
+              "updated_at": "2026-12-04T13:25:03.010034+09:00",
+              "completed_at": null,
+              "cancelled_at": null
+            },
+            {
+              "detail": "현재 상태에서는 승인 또는 거절할 수 없습니다."
+            }
+          ]
+        },
+        "before_approval_changes": 0,
+        "after_changes": 1,
+        "replay_executor_called": false
+      },
+      "seconds": 0.45,
+      "SQL": 253
+    },
+    {
+      "id": "PG-RA-thing-approval",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 3388,
+          "waiter": {
+            "pid": 32976,
+            "wait_event_type": "Lock",
+            "blockers": [
+              3388
+            ]
+          },
+          "http": [
+            200,
+            409
+          ],
+          "bodies": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "638070c5-a2a8-44de-acc9-b417bc68b5be",
+              "user_id": "146468e4-a9cb-4e25-86be-25a020399166",
+              "conversation_id": "c5ae36b6-9d0d-4524-92a1-49f90158d5b0",
+              "message_id": "70f32efe-092a-49dc-8757-40bba9dd95b8",
+              "action_id": "e49a7285-ae10-40a5-baf7-bdc7db18e0a8",
+              "tool_name": "revise_thing_report",
+              "action_type": "object",
+              "intent": "revise_thing_report",
+              "mode": "execute",
+              "status": "ready",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "8a1425413ff144f3d92c6ad6fbbb2f2ea22630161d433feaba06ebd2a080c3c5",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "a44199bb-6507-4dcc-b2b1-01302a6f2fad",
+              "confirmed_at": "2026-12-04T13:25:03.858723+09:00",
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "operation": "withdraw",
+                "report_id": "553b923e-48c8-41fb-a796-0bc6be70e611",
+                "identity_id": "4732bbec-d65f-450e-a5e0-1bf990d70774",
+                "replacement": null,
+                "expected_digest": "2668b3e93ff2a788a8bc0c7f782bdc57855784bc10cdcdb8f544a4f9bbd9740a",
+                "expected_revision": 1,
+                "target_identity_id": null,
+                "target_identity_revision": null
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T13:25:03.777345+09:00",
+              "updated_at": "2026-12-04T13:25:03.826080+09:00",
+              "completed_at": null,
+              "cancelled_at": null
+            },
+            {
+              "detail": "현재 상태에서는 승인 또는 거절할 수 없습니다."
+            }
+          ]
+        },
+        "before_approval_changes": 0,
+        "after_changes": 1,
+        "replay_executor_called": false
+      },
+      "seconds": 0.803,
+      "SQL": 796
+    },
+    {
+      "id": "PG-RA-daily-approval",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 34104,
+          "waiter": {
+            "pid": 32976,
+            "wait_event_type": "Lock",
+            "blockers": [
+              34104
+            ]
+          },
+          "http": [
+            200,
+            409
+          ],
+          "bodies": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "d897fd5a-0a8c-4117-a475-4d5cf09db7a5",
+              "user_id": "b5f761fa-50a4-4cc8-b06b-d9a39b979051",
+              "conversation_id": "0562d98b-876d-4253-8f13-2763cfe30c2c",
+              "message_id": "542b6318-6bc9-4fdb-bc07-0ba1bd9cb236",
+              "action_id": "af234f42-295b-4742-9d5a-173879287e90",
+              "tool_name": "revise_daily_life_event",
+              "action_type": "daily_life",
+              "intent": "revise_daily_life_event",
+              "mode": "execute",
+              "status": "ready",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "81436ee6bb56b61a10f344cfc5ed1fc5d2e849bf646ca37ec62ea991f5d3298f",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "9b4535f1-8fef-4db4-8807-c3663582b35e",
+              "confirmed_at": "2026-12-04T13:25:04.344210+09:00",
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": null,
+              "error_message": null,
+              "created_at": "2026-12-04T13:25:04.212777+09:00",
+              "updated_at": "2026-12-04T13:25:04.297378+09:00",
+              "completed_at": null,
+              "cancelled_at": null
+            },
+            {
+              "detail": "현재 상태에서는 승인 또는 거절할 수 없습니다."
+            }
+          ]
+        },
+        "before_approval_changes": 0,
+        "after_changes": 1,
+        "replay_executor_called": false
+      },
+      "seconds": 0.484,
+      "SQL": 143
+    },
+    {
+      "id": "PG-RA-goal-daily-approval",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 32976,
+          "waiter": {
+            "pid": 3388,
+            "wait_event_type": "Lock",
+            "blockers": [
+              32976
+            ]
+          },
+          "http": [
+            200,
+            409
+          ],
+          "bodies": [
+            {
+              "status": "ready"
+            },
+            {
+              "rejected": "ActionConflictError"
+            }
+          ]
+        },
+        "transport": "actual product service/Gateway/Executor; response wrappers are NOT HTTP endpoint evidence",
+        "changes_before_approval": 0,
+        "link_count": 1,
+        "replay_executor_called": false
+      },
+      "seconds": 0.834,
+      "SQL": 220
+    }
+  ],
+  "server": {
+    "database": "noie_residual_pg_test",
+    "version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+    "pid": 32976
+  }
+}

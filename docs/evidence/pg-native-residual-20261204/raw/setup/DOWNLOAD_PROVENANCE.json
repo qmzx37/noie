@@ -1,0 +1,37 @@
+﻿{
+    "official_origin":  "https://www.postgresql.org/download/windows/",
+    "official_edb_page":  "https://www.enterprisedb.com/download-postgresql-binaries",
+    "download_url":  "https://get.enterprisedb.com/postgresql/postgresql-16.15-2-windows-x64-binaries.zip",
+    "download_bytes":  332445137,
+    "zip_sha256":  "840B9D265F6AB6C0A971C1D8E9096DE564950D38DC2A5CCD98C8820179ECF115",
+    "vendor_sha256_status":  "403 for both16.15-1 and16.15-2; NOT independently matched",
+    "zip_crc":  "PASS all21669 entries",
+    "zip_path_traversal_check":  "PASS",
+    "binary_versions":  [
+                            "postgres16.15",
+                            "initdb16.15",
+                            "pg_ctl16.15"
+                        ],
+    "authenticode":  [
+                         {
+                             "file":  "postgres.exe",
+                             "status":  "NotSigned",
+                             "publisher":  null,
+                             "sha256":  "89CCE8A568B9F8F198B2F4E034C7C90D60E3D5C6BA0BD77B9A9B727F7CDDB668"
+                         },
+                         {
+                             "file":  "initdb.exe",
+                             "status":  "NotSigned",
+                             "publisher":  null,
+                             "sha256":  "5576D27EBC86B16E569662C2BE596A5F43D0F900A7E5F8D73B249BB88575B45D"
+                         },
+                         {
+                             "file":  "pg_ctl.exe",
+                             "status":  "NotSigned",
+                             "publisher":  null,
+                             "sha256":  "595427FFC8C99D5BD2DABFF1E2A6A8D619B3EC783BE0FC8082C1028A50B3D2B9"
+                         }
+                     ],
+    "docker_started":  false,
+    "new_paid_api_calls":  0
+}

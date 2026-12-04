@@ -1,0 +1,16 @@
+{
+  "task_data": "C:/Users/qmzx3/AppData/Local/Temp/noie-native-pg-20261204-1/cluster",
+  "port": 15436,
+  "loopback_only": "127.0.0.1",
+  "native_pg_ctl_shutdown": "normal fast shutdown completed",
+  "task_listener_present": false,
+  "task_postgres_processes_present": false,
+  "docker_started": false,
+  "existing_container_volume_changes": false,
+  "windows_service_registered": false,
+  "global_PATH_changed": false,
+  "synthetic_cluster_retained": true,
+  "private_runtime_file": "retained outside Git with restricted ACL",
+  "new_paid_api_calls": 0,
+  "new_usd_cost": 0
+}

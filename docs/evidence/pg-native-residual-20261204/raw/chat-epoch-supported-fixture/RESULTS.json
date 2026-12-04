@@ -1,0 +1,63 @@
+{
+  "product": "e96826d473919fcc254b499d97d3d8a68068d64d",
+  "database": "actual PostgreSQL; independent connections; existing approved synthetic DB",
+  "new_paid_api_calls": 0,
+  "actual_model": "NOT_RUN",
+  "cases": [
+    {
+      "id": "PG-F05-chat-epoch-post-domain-fencing",
+      "status": "FAIL",
+      "error_type": "RuntimeError",
+      "error": "daily_context_unavailable",
+      "frames": [
+        {
+          "file": "routing.py",
+          "line": 316,
+          "function": "run_endpoint_function"
+        },
+        {
+          "file": "concurrency.py",
+          "line": 32,
+          "function": "run_in_threadpool"
+        },
+        {
+          "file": "to_thread.py",
+          "line": 63,
+          "function": "run_sync"
+        },
+        {
+          "file": "_asyncio.py",
+          "line": 2502,
+          "function": "run_sync_in_worker_thread"
+        },
+        {
+          "file": "_asyncio.py",
+          "line": 986,
+          "function": "run"
+        },
+        {
+          "file": "main.py",
+          "line": 1494,
+          "function": "chat"
+        },
+        {
+          "file": "main.py",
+          "line": 1680,
+          "function": "_chat_with_memory_use_policy"
+        },
+        {
+          "file": "recommendation_context.py",
+          "line": 100,
+          "function": "load_daily_context"
+        }
+      ],
+      "seconds": 0.557,
+      "SQL": 16
+    }
+  ],
+  "server": {
+    "database": "noie_residual_pg_test",
+    "version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+    "pid": 17788
+  }
+}

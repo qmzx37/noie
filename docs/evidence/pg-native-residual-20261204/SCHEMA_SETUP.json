@@ -1,0 +1,10 @@
+{
+  "version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+  "migration_head": "20261127_0035",
+  "pid": 19328,
+  "database": "noie_residual_pg_test",
+  "port": 15436,
+  "new_cluster": true,
+  "existing_data_accessed": false,
+  "migration_role": "new environment setup only; previous Migration PASS not repeated or recounted"
+}

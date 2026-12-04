@@ -1,0 +1,54 @@
+{
+  "product": "e96826d473919fcc254b499d97d3d8a68068d64d",
+  "database": "actual PostgreSQL; independent connections; existing approved synthetic DB",
+  "new_paid_api_calls": 0,
+  "actual_model": "NOT_RUN",
+  "cases": [
+    {
+      "id": "PG-RC-place-content-correction",
+      "status": "FAIL",
+      "error_type": "AssertionError",
+      "error": "{\"detail\":\"Object approval/source unavailable\"}",
+      "frames": [
+        {
+          "file": "pg_residual.py",
+          "line": 122,
+          "function": "case"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 727,
+          "function": "<lambda>"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 660,
+          "function": "correction_race"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 171,
+          "function": "plan"
+        }
+      ],
+      "seconds": 0.197,
+      "SQL": 56
+    }
+  ],
+  "product_field_is_baseline_not_new_commit": true,
+  "source_sha256": {
+    "backend/agent/action_service.py": "de96efbe3ca6315bf2a8788b4e8362283b086431eecf114e6389ad7172dc45d7",
+    "backend/agent/executor_service.py": "35fb4278ca47b43cbf53989176667ce81624f03e6d6ca43a9d0c3c3baee1294c",
+    "backend/chat_request_lifecycle.py": "6e4fe2f855493271955b600ab876d889122bb264d05e002a9753aeb272198e1c",
+    "backend/chat_persistence_service.py": "2be7d5de80dd80f352c64d168f774ec801bb18f5b7c955747e7da484df4e9dc2",
+    "backend/chat_recovery_service.py": "c85af11eca398941011c0c0de4de853e8076aff8089361963abe72f926178406",
+    "backend/agent/place_memory_executor.py": "d138af6f65f5ace86512860f6683b962bcf95d17d3bb2b684e95be913769c049",
+    "backend/agent/thing_report_executor.py": "251e219712ff110e6d8cf88e9c70e83bb5917675cb67923dcd20016765cd776b",
+    "backend/agent/daily_revision_executor.py": "a66327f1436880d3cda64ac0a698abcd16320fd0b853529e74c382434fde0db4"
+  },
+  "server": {
+    "database": "noie_residual_pg_test",
+    "version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+    "pid": 13704
+  }
+}

@@ -1,0 +1,463 @@
+{
+  "product": "e96826d473919fcc254b499d97d3d8a68068d64d",
+  "database": "actual PostgreSQL; independent connections; existing approved synthetic DB",
+  "new_paid_api_calls": 0,
+  "actual_model": "NOT_RUN",
+  "cases": [
+    {
+      "id": "PG-RA-place-approval",
+      "status": "FAIL",
+      "error_type": "RuntimeError",
+      "error": "external_network_blocked",
+      "frames": [
+        {
+          "file": "runners.py",
+          "line": 146,
+          "function": "_lazy_init"
+        },
+        {
+          "file": "events.py",
+          "line": 844,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "events.py",
+          "line": 732,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "windows_events.py",
+          "line": 316,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 639,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 786,
+          "function": "_make_self_pipe"
+        },
+        {
+          "file": "socket.py",
+          "line": 629,
+          "function": "_fallback_socketpair"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 50,
+          "function": "connect"
+        }
+      ],
+      "seconds": 0.106,
+      "SQL": 3
+    },
+    {
+      "id": "PG-RC-place-revision",
+      "status": "FAIL",
+      "error_type": "RuntimeError",
+      "error": "external_network_blocked",
+      "frames": [
+        {
+          "file": "runners.py",
+          "line": 146,
+          "function": "_lazy_init"
+        },
+        {
+          "file": "events.py",
+          "line": 844,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "events.py",
+          "line": 732,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "windows_events.py",
+          "line": 316,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 639,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 786,
+          "function": "_make_self_pipe"
+        },
+        {
+          "file": "socket.py",
+          "line": 629,
+          "function": "_fallback_socketpair"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 50,
+          "function": "connect"
+        }
+      ],
+      "seconds": 0.012,
+      "SQL": 3
+    },
+    {
+      "id": "PG-RA-thing-approval",
+      "status": "FAIL",
+      "error_type": "RuntimeError",
+      "error": "external_network_blocked",
+      "frames": [
+        {
+          "file": "runners.py",
+          "line": 146,
+          "function": "_lazy_init"
+        },
+        {
+          "file": "events.py",
+          "line": 844,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "events.py",
+          "line": 732,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "windows_events.py",
+          "line": 316,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 639,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 786,
+          "function": "_make_self_pipe"
+        },
+        {
+          "file": "socket.py",
+          "line": 629,
+          "function": "_fallback_socketpair"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 50,
+          "function": "connect"
+        }
+      ],
+      "seconds": 0.011,
+      "SQL": 3
+    },
+    {
+      "id": "PG-RC-thing-revision",
+      "status": "FAIL",
+      "error_type": "RuntimeError",
+      "error": "external_network_blocked",
+      "frames": [
+        {
+          "file": "runners.py",
+          "line": 146,
+          "function": "_lazy_init"
+        },
+        {
+          "file": "events.py",
+          "line": 844,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "events.py",
+          "line": 732,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "windows_events.py",
+          "line": 316,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 639,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 786,
+          "function": "_make_self_pipe"
+        },
+        {
+          "file": "socket.py",
+          "line": 629,
+          "function": "_fallback_socketpair"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 50,
+          "function": "connect"
+        }
+      ],
+      "seconds": 0.01,
+      "SQL": 3
+    },
+    {
+      "id": "PG-RA-daily-approval",
+      "status": "FAIL",
+      "error_type": "RuntimeError",
+      "error": "external_network_blocked",
+      "frames": [
+        {
+          "file": "runners.py",
+          "line": 146,
+          "function": "_lazy_init"
+        },
+        {
+          "file": "events.py",
+          "line": 844,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "events.py",
+          "line": 732,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "windows_events.py",
+          "line": 316,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 639,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 786,
+          "function": "_make_self_pipe"
+        },
+        {
+          "file": "socket.py",
+          "line": 629,
+          "function": "_fallback_socketpair"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 50,
+          "function": "connect"
+        }
+      ],
+      "seconds": 0.011,
+      "SQL": 3
+    },
+    {
+      "id": "PG-RC-daily-revision",
+      "status": "FAIL",
+      "error_type": "RuntimeError",
+      "error": "external_network_blocked",
+      "frames": [
+        {
+          "file": "runners.py",
+          "line": 146,
+          "function": "_lazy_init"
+        },
+        {
+          "file": "events.py",
+          "line": 844,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "events.py",
+          "line": 732,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "windows_events.py",
+          "line": 316,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 639,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 786,
+          "function": "_make_self_pipe"
+        },
+        {
+          "file": "socket.py",
+          "line": 629,
+          "function": "_fallback_socketpair"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 50,
+          "function": "connect"
+        }
+      ],
+      "seconds": 0.011,
+      "SQL": 3
+    },
+    {
+      "id": "PG-RC-object-alias",
+      "status": "FAIL",
+      "error_type": "RuntimeError",
+      "error": "external_network_blocked",
+      "frames": [
+        {
+          "file": "runners.py",
+          "line": 146,
+          "function": "_lazy_init"
+        },
+        {
+          "file": "events.py",
+          "line": 844,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "events.py",
+          "line": 732,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "windows_events.py",
+          "line": 316,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 639,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 786,
+          "function": "_make_self_pipe"
+        },
+        {
+          "file": "socket.py",
+          "line": 629,
+          "function": "_fallback_socketpair"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 50,
+          "function": "connect"
+        }
+      ],
+      "seconds": 0.011,
+      "SQL": 3
+    },
+    {
+      "id": "PG-F01-stale-domain-worker",
+      "status": "FAIL",
+      "error_type": "RuntimeError",
+      "error": "external_network_blocked",
+      "frames": [
+        {
+          "file": "runners.py",
+          "line": 146,
+          "function": "_lazy_init"
+        },
+        {
+          "file": "events.py",
+          "line": 844,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "events.py",
+          "line": 732,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "windows_events.py",
+          "line": 316,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 639,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 786,
+          "function": "_make_self_pipe"
+        },
+        {
+          "file": "socket.py",
+          "line": 629,
+          "function": "_fallback_socketpair"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 50,
+          "function": "connect"
+        }
+      ],
+      "seconds": 0.01,
+      "SQL": 3
+    },
+    {
+      "id": "PG-F02-post-domain-late-finalize",
+      "status": "FAIL",
+      "error_type": "RuntimeError",
+      "error": "external_network_blocked",
+      "frames": [
+        {
+          "file": "runners.py",
+          "line": 146,
+          "function": "_lazy_init"
+        },
+        {
+          "file": "events.py",
+          "line": 844,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "events.py",
+          "line": 732,
+          "function": "new_event_loop"
+        },
+        {
+          "file": "windows_events.py",
+          "line": 316,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 639,
+          "function": "__init__"
+        },
+        {
+          "file": "proactor_events.py",
+          "line": 786,
+          "function": "_make_self_pipe"
+        },
+        {
+          "file": "socket.py",
+          "line": 629,
+          "function": "_fallback_socketpair"
+        },
+        {
+          "file": "pg_residual.py",
+          "line": 50,
+          "function": "connect"
+        }
+      ],
+      "seconds": 0.011,
+      "SQL": 3
+    }
+  ],
+  "server": {
+    "database": "noie_residual_pg_test",
+    "version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+    "pid": 8580
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "product": "e96826d473919fcc254b499d97d3d8a68068d64d",
+  "database": "actual PostgreSQL; independent connections; existing approved synthetic DB",
+  "new_paid_api_calls": 0,
+  "actual_model": "NOT_RUN",
+  "cases": [
+    {
+      "id": "PG-RC-place-content-correction",
+      "status": "PASS",
+      "observed": {
+        "overlap": {
+          "holder_pid": 6132,
+          "waiter": {
+            "pid": 32272,
+            "wait_event_type": "Lock",
+            "blockers": [
+              6132
+            ]
+          },
+          "http": [
+            200,
+            200
+          ],
+          "bodies": [
+            {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "c9487436-0d5f-4b4a-9f73-cc8b6ad1236c",
+                "user_id": "fe0aadfc-0f56-456a-a53e-a04246f4038c",
+                "conversation_id": "aaefcf34-82d0-4018-84a2-c056f96509ba",
+                "message_id": "f6057e60-9cea-4b1e-a38b-0404a01cb5c0",
+                "action_id": "3b84f738-a1fa-4333-a4fc-47be2e9ad200",
+                "tool_name": "manage_place_memory",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "mode": "execute",
+                "status": "completed",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "d8455e5bbf36480b1305a8cbdb52def68534d109c2eaea47080bd6f17c7a0fd4",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "8574089b-b496-4fa2-86f0-f6395487fccd",
+                "confirmed_at": "2026-12-04T13:28:48.926128+09:00",
+                "rejected_at": null,
+                "processing_started_at": "2026-12-04T13:28:49.032254+09:00",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": {
+                  "data": {
+                    "revision": 1,
+                    "record_id": "c1e60313-5833-4c84-9c08-a5ad77cb9fd6",
+                    "record_type": "report"
+                  },
+                  "outcome": "place_memory_applied"
+                },
+                "arguments": null,
+                "error_message": null,
+                "created_at": "2026-12-04T13:28:48.777800+09:00",
+                "updated_at": "2026-12-04T13:28:49.202627+09:00",
+                "completed_at": "2026-12-04T13:28:49.208081+09:00",
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": false
+            },
+            {
+              "action": {
+                "daily_confirmation": null,
+                "daily_revision_review": null,
+                "id": "fb930c9c-1fdf-4dc8-b51f-1aefb320160c",
+                "user_id": "fe0aadfc-0f56-456a-a53e-a04246f4038c",
+                "conversation_id": "aaefcf34-82d0-4018-84a2-c056f96509ba",
+                "message_id": "73742e95-1c8e-404c-8f28-2e9badcb868b",
+                "action_id": "245f715f-4d6f-4659-93bf-bae0dfa0824e",
+                "tool_name": "manage_place_memory",
+                "action_type": "place",
+                "intent": "manage_place_memory",
+                "mode": "execute",
+                "status": "failed",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "execution_order": 1,
+                "idempotency_key": "70dab9d0217925ba2355477a1206e0ae5ede960087491bc3c3eaf9de3c4d1b2d",
+                "confirmation_status": "confirmed",
+                "confirmation_id": "9ddf0bce-c809-4ee3-838c-c04b43a27b4c",
+                "confirmed_at": "2026-12-04T13:28:48.986384+09:00",
+                "rejected_at": null,
+                "processing_started_at": "2026-12-04T13:28:49.171314+09:00",
+                "lease_expires_at": null,
+                "attempt_count": 1,
+                "result": null,
+                "arguments": null,
+                "error_message": "executor_failed:ValueError",
+                "created_at": "2026-12-04T13:28:48.845334+09:00",
+                "updated_at": "2026-12-04T13:28:49.276960+09:00",
+                "completed_at": null,
+                "cancelled_at": null
+              },
+              "executor_called": true,
+              "fenced": false,
+              "can_retry": true
+            }
+          ]
+        },
+        "revision_count": 1,
+        "original_report_preserved": true,
+        "current_corrected_projection": true
+      },
+      "seconds": 0.704,
+      "SQL": 432
+    }
+  ],
+  "product_field_is_baseline_not_new_commit": true,
+  "source_sha256": {
+    "backend/agent/action_service.py": "de96efbe3ca6315bf2a8788b4e8362283b086431eecf114e6389ad7172dc45d7",
+    "backend/agent/executor_service.py": "35fb4278ca47b43cbf53989176667ce81624f03e6d6ca43a9d0c3c3baee1294c",
+    "backend/chat_request_lifecycle.py": "6e4fe2f855493271955b600ab876d889122bb264d05e002a9753aeb272198e1c",
+    "backend/chat_persistence_service.py": "2be7d5de80dd80f352c64d168f774ec801bb18f5b7c955747e7da484df4e9dc2",
+    "backend/chat_recovery_service.py": "c85af11eca398941011c0c0de4de853e8076aff8089361963abe72f926178406",
+    "backend/agent/place_memory_executor.py": "d138af6f65f5ace86512860f6683b962bcf95d17d3bb2b684e95be913769c049",
+    "backend/agent/thing_report_executor.py": "251e219712ff110e6d8cf88e9c70e83bb5917675cb67923dcd20016765cd776b",
+    "backend/agent/daily_revision_executor.py": "a66327f1436880d3cda64ac0a698abcd16320fd0b853529e74c382434fde0db4"
+  },
+  "server": {
+    "database": "noie_residual_pg_test",
+    "version": "PostgreSQL 16.15, compiled by Visual C++ build 1944, 64-bit",
+    "pid": 6132
+  }
+}
