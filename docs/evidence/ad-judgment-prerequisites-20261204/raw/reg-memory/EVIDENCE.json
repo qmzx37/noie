@@ -1,0 +1,1356 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "DA",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/agent/tool-plan",
+          "request": {
+            "actions": [
+              {
+                "type": "relationship",
+                "intent": "record_relationship_event",
+                "mode": "record",
+                "reason": "Explicit synthetic source report",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "records": [
+                    {
+                      "person_label": "그 친구",
+                      "identity_kind": "temporary",
+                      "record_kind": "observation",
+                      "relationship_type": null,
+                      "meaning_relation_type": null,
+                      "relationship_statement": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                      "temporal_scope": "current",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "http": 200,
+          "response": {
+            "plans": [
+              {
+                "action_id": "f7bc917c-0df7-420e-bcb7-5954c6d6ba66",
+                "action_type": "relationship",
+                "intent": "record_relationship_event",
+                "tool_name": "record_relationship_event",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "1e0b3f903d1debcfabc98b7b17d81be535f05352900b2ccf3e710270f868c578",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "records": [
+                    {
+                      "person_label": "그 친구",
+                      "identity_kind": "temporary",
+                      "record_kind": "observation",
+                      "relationship_type": null,
+                      "meaning_relation_type": null,
+                      "relationship_statement": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                      "temporal_scope": "current",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "elapsed_ms": 11.76
+        },
+        {
+          "path": "/agent/actions/plan",
+          "request": {
+            "user_id": "3a38dbf6-55ca-42ce-a208-9a68d375f6ef",
+            "conversation_id": "8bc1ff34-4641-440c-bca7-3f7ec435e5ad",
+            "message_id": "fd27f91d-a164-4d91-b8cc-9aa5c2084550",
+            "plans": [
+              {
+                "action_id": "f7bc917c-0df7-420e-bcb7-5954c6d6ba66",
+                "action_type": "relationship",
+                "intent": "record_relationship_event",
+                "tool_name": "record_relationship_event",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "1e0b3f903d1debcfabc98b7b17d81be535f05352900b2ccf3e710270f868c578",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "records": [
+                    {
+                      "person_label": "그 친구",
+                      "identity_kind": "temporary",
+                      "record_kind": "observation",
+                      "relationship_type": null,
+                      "meaning_relation_type": null,
+                      "relationship_statement": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                      "temporal_scope": "current",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "http": 201,
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "052ef0fa-4f11-4b68-aa83-666a1bc4292c",
+              "user_id": "3a38dbf6-55ca-42ce-a208-9a68d375f6ef",
+              "conversation_id": "8bc1ff34-4641-440c-bca7-3f7ec435e5ad",
+              "message_id": "fd27f91d-a164-4d91-b8cc-9aa5c2084550",
+              "action_id": "f7bc917c-0df7-420e-bcb7-5954c6d6ba66",
+              "tool_name": "record_relationship_event",
+              "action_type": "relationship",
+              "intent": "record_relationship_event",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "1e0b3f903d1debcfabc98b7b17d81be535f05352900b2ccf3e710270f868c578",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "records": [
+                  {
+                    "person_label": "그 친구",
+                    "identity_kind": "temporary",
+                    "record_kind": "observation",
+                    "relationship_type": null,
+                    "meaning_relation_type": null,
+                    "relationship_statement": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                    "temporal_scope": "current",
+                    "confidence": 0.95
+                  }
+                ]
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:32Z",
+              "updated_at": "2026-12-04T06:57:32Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 6,
+          "DML": 1,
+          "elapsed_ms": 17.67
+        },
+        {
+          "path": "/agent/actions/f7bc917c-0df7-420e-bcb7-5954c6d6ba66/execute",
+          "request": {
+            "user_id": "3a38dbf6-55ca-42ce-a208-9a68d375f6ef"
+          },
+          "http": 200,
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "052ef0fa-4f11-4b68-aa83-666a1bc4292c",
+              "user_id": "3a38dbf6-55ca-42ce-a208-9a68d375f6ef",
+              "conversation_id": "8bc1ff34-4641-440c-bca7-3f7ec435e5ad",
+              "message_id": "fd27f91d-a164-4d91-b8cc-9aa5c2084550",
+              "action_id": "f7bc917c-0df7-420e-bcb7-5954c6d6ba66",
+              "tool_name": "record_relationship_event",
+              "action_type": "relationship",
+              "intent": "record_relationship_event",
+              "mode": "record",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "1e0b3f903d1debcfabc98b7b17d81be535f05352900b2ccf3e710270f868c578",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": "2026-12-04T06:57:32.515139Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "relationship_recorded",
+                "data": {
+                  "relationship_event_ids": [
+                    "4301ec86-8d58-407a-a5b8-43b6b5181c50"
+                  ],
+                  "recorded": true
+                }
+              },
+              "arguments": {
+                "records": [
+                  {
+                    "person_label": "그 친구",
+                    "identity_kind": "temporary",
+                    "record_kind": "observation",
+                    "relationship_type": null,
+                    "meaning_relation_type": null,
+                    "relationship_statement": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                    "temporal_scope": "current",
+                    "confidence": 0.95
+                  }
+                ]
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:32Z",
+              "updated_at": "2026-12-04T06:57:32Z",
+              "completed_at": "2026-12-04T06:57:32.533350Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 23,
+          "DML": 3,
+          "elapsed_ms": 38.15
+        },
+        {
+          "path": "/chat",
+          "request": {
+            "text": "그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+            "conversation_id": "8bc1ff34-4641-440c-bca7-3f7ec435e5ad",
+            "request_id": "09c75d36-9780-431c-aa25-4af5827198c3"
+          },
+          "http": 200,
+          "response": {
+            "reply": "연락 여부와 시점은 직접 선택할 수 있어요. 초안 작성만 제안하며 메시지를 보내지는 않아요.\n- 선택 후보: 그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?\n- 선택 후보: 보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "8bc1ff34-4641-440c-bca7-3f7ec435e5ad",
+            "user_message_id": "a687dc97-f1aa-42bf-b173-f9311be57d2c",
+            "request_id": "09c75d36-9780-431c-aa25-4af5827198c3",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "SQL": 877,
+          "DML": 14,
+          "elapsed_ms": 895.04
+        },
+        {
+          "joint_input": "그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+              "reference_time": "2026-12-04T06:57:32.602572+00:00",
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                },
+                {
+                  "source_type": "relationship",
+                  "summary": "current/observation: 나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.; identity_kind=temporary; report_recorded_at=2026-12-04T06:57:32+00:00; kind=experience; resolution=UNKNOWN; current_claim=unknown; event_time=unknown",
+                  "evidence_ref": "relationship_0",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": 1.0
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": {
+                  "agent_name": "recommendation",
+                  "conclusion": "그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?",
+                  "confidence": 0.95,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "relationship",
+                      "summary": "current/observation: 나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.; identity_kind=temporary; report_recorded_at=2026-12-04T06:57:32+00:00; kind=experience; resolution=UNKNOWN; current_claim=unknown; event_time=unknown",
+                      "evidence_ref": "relationship_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 1.0
+                    },
+                    {
+                      "source_type": "opinion",
+                      "summary": "현재 원하는 선택을 비교하는 후보입니다.",
+                      "evidence_ref": "recommendation_rationale_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "contextual_selection",
+                      "summary": "{\"goal\":null,\"budget_seconds\":null,\"state\":[],\"transitions\":[],\"goal_refs\":[],\"preference_refs\":[],\"constraint_refs\":[],\"conflicts\":[],\"unknown\":[\"value\",\"preference\",\"goal\",\"available_time\"],\"reasons\":{\"0\":[\"primary\"],\"1\":[\"alternative\"]},\"relationship_options\":{\"rejected\":{\"0\":[],\"1\":[]},\"body_load\":false,\"explicit_choice\":false,\"supplied_count\":2,\"selected_count\":2,\"memory_preference_refs\":[]},\"semantic_profile\":\"relationship-semantic-v1\",\"semantic_candidates\":[{\"choice\":{\"candidate_id\":\"prim"
+                    },
+                    {
+                      "code": "contextual_selection",
+                      "summary": "ary\",\"kind\":\"greeting\",\"target_ref\":\"relationship_0\",\"channel\":\"message\",\"brief\":true,\"low_burden\":true,\"first\":false,\"defer_now\":false,\"review_condition\":\"none\"},\"candidate_id\":\"9ef14e20fb33c1573057f7f06957e9c154d1273bedabf39d51ef91d629e00a2a\",\"rendered\":\"그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?\"},{\"choice\":{\"candidate_id\":\"alternative\",\"kind\":\"draft\",\"target_ref\":\"relationship_0\",\"channel\":\"message\",\"brief\":true,\"low_burden\":true,\"first\":false,\"defer_now\":false,\"review_condition\":\"none\"},\"candidate_id\":"
+                    },
+                    {
+                      "code": "contextual_selection",
+                      "summary": "\"2cc836c4d1d28dd7e8c6fcbfdcb175d5afd0b6bd53497f2634c848eb9eebf229\",\"rendered\":\"보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?\"}]}"
+                    },
+                    {
+                      "code": "historical_evidence",
+                      "summary": "과거 해석/사용자 진술은 참고 근거이며 현재 사실이나 상대 의도의 확정이 아닙니다."
+                    },
+                    {
+                      "code": "partial_state",
+                      "summary": "상태 관찰이 일부 부족합니다. 누락된 상태를 추론하지 않습니다."
+                    }
+                  ],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?"
+                    },
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?"
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": "현재 원하는 선택을 비교하는 후보입니다.",
+                  "claim_reviews": [],
+                  "candidate_contract": "relationship_semantic",
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "critic_opinion": {
+                  "agent_name": "critic",
+                  "conclusion": "PASS: 지원하는 검사 범위에서 추가 우려를 찾지 못했습니다. 의미 전체의 보증은 아닙니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [],
+                  "suggested_actions": [],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [
+                    {
+                      "input_sha256": "f8b8caffec4ee512b5c032e2fa9f93aff3bac69ddfe92fd8cba778144673de3c",
+                      "location": "candidate",
+                      "candidate_index": 0,
+                      "reviewed_text": "그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?",
+                      "issues": [
+                        {
+                          "code": "semantic_action_mismatch",
+                          "summary": "구조화 후보와 검토할 공개 행동이 일치하지 않습니다.",
+                          "evidence_refs": [
+                            "current"
+                          ],
+                          "disposition": "reconsider",
+                          "direction": "지적된 원문·대상·시점·제약을 재검토하세요. 새 사실이나 행동을 만들지 마세요.",
+                          "claim_text": null,
+                          "required_condition": null,
+                          "impact": "candidate"
+                        }
+                      ],
+                      "reviewed_arguments": []
+                    },
+                    {
+                      "input_sha256": "f8b8caffec4ee512b5c032e2fa9f93aff3bac69ddfe92fd8cba778144673de3c",
+                      "location": "candidate",
+                      "candidate_index": 1,
+                      "reviewed_text": "보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?",
+                      "issues": [
+                        {
+                          "code": "semantic_action_mismatch",
+                          "summary": "구조화 후보와 검토할 공개 행동이 일치하지 않습니다.",
+                          "evidence_refs": [
+                            "current"
+                          ],
+                          "disposition": "reconsider",
+                          "direction": "지적된 원문·대상·시점·제약을 재검토하세요. 새 사실이나 행동을 만들지 마세요.",
+                          "claim_text": null,
+                          "required_condition": null,
+                          "impact": "candidate"
+                        }
+                      ],
+                      "reviewed_arguments": []
+                    },
+                    {
+                      "input_sha256": "f8b8caffec4ee512b5c032e2fa9f93aff3bac69ddfe92fd8cba778144673de3c",
+                      "location": "rationale",
+                      "candidate_index": null,
+                      "reviewed_text": "현재 원하는 선택을 비교하는 후보입니다.",
+                      "issues": [
+                        {
+                          "code": "semantic_action_mismatch",
+                          "summary": "구조화 후보와 검토할 공개 행동이 일치하지 않습니다.",
+                          "evidence_refs": [
+                            "current"
+                          ],
+                          "disposition": "reconsider",
+                          "direction": "지적된 원문·대상·시점·제약을 재검토하세요. 새 사실이나 행동을 만들지 마세요.",
+                          "claim_text": null,
+                          "required_condition": null,
+                          "impact": "candidate"
+                        }
+                      ],
+                      "reviewed_arguments": []
+                    }
+                  ],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "arbitrator_opinion": {
+                  "agent_name": "arbitrator",
+                  "conclusion": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                  "confidence": 0.95,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "relationship",
+                      "summary": "current/observation: 나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.; identity_kind=temporary; report_recorded_at=2026-12-04T06:57:32+00:00; kind=experience; resolution=UNKNOWN; current_claim=unknown; event_time=unknown",
+                      "evidence_ref": "relationship_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 1.0
+                    }
+                  ],
+                  "risks": [],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?"
+                    },
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?"
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "pipeline_status": "COMPLETED",
+                "failed_stage": null,
+                "failure_kind": null
+              },
+              "complete": true,
+              "links": [
+                {
+                  "domain": "relationship",
+                  "ref": "relationship_0",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "MODEL_REPORTED_USED"
+                }
+              ]
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            3030
+          ],
+          "schema_chars": [
+            7110
+          ],
+          "response": {
+            "reply": "연락 여부와 시점은 직접 선택할 수 있어요. 초안 작성만 제안하며 메시지를 보내지는 않아요.\n- 선택 후보: 그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?\n- 선택 후보: 보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "8bc1ff34-4641-440c-bca7-3f7ec435e5ad",
+            "user_message_id": "a687dc97-f1aa-42bf-b173-f9311be57d2c",
+            "request_id": "09c75d36-9780-431c-aa25-4af5827198c3",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        },
+        {
+          "memory_mode": "none",
+          "question": "그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+          "primary": "그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?",
+          "reply": "연락 여부와 시점은 직접 선택할 수 있어요. 초안 작성만 제안하며 메시지를 보내지는 않아요.\n- 선택 후보: 그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?\n- 선택 후보: 보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?",
+          "correction_scope": null
+        }
+      ]
+    },
+    {
+      "id": "DE",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/agent/tool-plan",
+          "request": {
+            "actions": [
+              {
+                "type": "relationship",
+                "intent": "record_relationship_event",
+                "mode": "record",
+                "reason": "Explicit synthetic source report",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "records": [
+                    {
+                      "person_label": "그 친구",
+                      "identity_kind": "temporary",
+                      "record_kind": "observation",
+                      "relationship_type": null,
+                      "meaning_relation_type": null,
+                      "relationship_statement": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                      "temporal_scope": "current",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "http": 200,
+          "response": {
+            "plans": [
+              {
+                "action_id": "5fb2fd9d-33a3-4858-ace8-90ff9f8052fb",
+                "action_type": "relationship",
+                "intent": "record_relationship_event",
+                "tool_name": "record_relationship_event",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "97a3ec8ab7e4feb425a2122ead7193001bcdf1e86034fc1d5783befa00371755",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "records": [
+                    {
+                      "person_label": "그 친구",
+                      "identity_kind": "temporary",
+                      "record_kind": "observation",
+                      "relationship_type": null,
+                      "meaning_relation_type": null,
+                      "relationship_statement": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                      "temporal_scope": "current",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "elapsed_ms": 6.59
+        },
+        {
+          "path": "/agent/actions/plan",
+          "request": {
+            "user_id": "c504f331-8106-438f-871a-3153a93ac631",
+            "conversation_id": "656ea2a2-2501-4f3c-aa3b-32a22a14e629",
+            "message_id": "e7a8b890-a855-4c84-9a60-5a11329653ac",
+            "plans": [
+              {
+                "action_id": "5fb2fd9d-33a3-4858-ace8-90ff9f8052fb",
+                "action_type": "relationship",
+                "intent": "record_relationship_event",
+                "tool_name": "record_relationship_event",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "97a3ec8ab7e4feb425a2122ead7193001bcdf1e86034fc1d5783befa00371755",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "records": [
+                    {
+                      "person_label": "그 친구",
+                      "identity_kind": "temporary",
+                      "record_kind": "observation",
+                      "relationship_type": null,
+                      "meaning_relation_type": null,
+                      "relationship_statement": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                      "temporal_scope": "current",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "http": 201,
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "ee11618e-0d27-4b4d-82e8-3a8cae13fe1a",
+              "user_id": "c504f331-8106-438f-871a-3153a93ac631",
+              "conversation_id": "656ea2a2-2501-4f3c-aa3b-32a22a14e629",
+              "message_id": "e7a8b890-a855-4c84-9a60-5a11329653ac",
+              "action_id": "5fb2fd9d-33a3-4858-ace8-90ff9f8052fb",
+              "tool_name": "record_relationship_event",
+              "action_type": "relationship",
+              "intent": "record_relationship_event",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "97a3ec8ab7e4feb425a2122ead7193001bcdf1e86034fc1d5783befa00371755",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "records": [
+                  {
+                    "person_label": "그 친구",
+                    "identity_kind": "temporary",
+                    "record_kind": "observation",
+                    "relationship_type": null,
+                    "meaning_relation_type": null,
+                    "relationship_statement": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                    "temporal_scope": "current",
+                    "confidence": 0.95
+                  }
+                ]
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:33Z",
+              "updated_at": "2026-12-04T06:57:33Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 6,
+          "DML": 1,
+          "elapsed_ms": 15.28
+        },
+        {
+          "path": "/agent/actions/5fb2fd9d-33a3-4858-ace8-90ff9f8052fb/execute",
+          "request": {
+            "user_id": "c504f331-8106-438f-871a-3153a93ac631"
+          },
+          "http": 200,
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "ee11618e-0d27-4b4d-82e8-3a8cae13fe1a",
+              "user_id": "c504f331-8106-438f-871a-3153a93ac631",
+              "conversation_id": "656ea2a2-2501-4f3c-aa3b-32a22a14e629",
+              "message_id": "e7a8b890-a855-4c84-9a60-5a11329653ac",
+              "action_id": "5fb2fd9d-33a3-4858-ace8-90ff9f8052fb",
+              "tool_name": "record_relationship_event",
+              "action_type": "relationship",
+              "intent": "record_relationship_event",
+              "mode": "record",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "97a3ec8ab7e4feb425a2122ead7193001bcdf1e86034fc1d5783befa00371755",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": "2026-12-04T06:57:33.573671Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "relationship_recorded",
+                "data": {
+                  "relationship_event_ids": [
+                    "8f2d3955-02d0-41f0-877e-e289a62bbd4e"
+                  ],
+                  "recorded": true
+                }
+              },
+              "arguments": {
+                "records": [
+                  {
+                    "person_label": "그 친구",
+                    "identity_kind": "temporary",
+                    "record_kind": "observation",
+                    "relationship_type": null,
+                    "meaning_relation_type": null,
+                    "relationship_statement": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                    "temporal_scope": "current",
+                    "confidence": 0.95
+                  }
+                ]
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:33Z",
+              "updated_at": "2026-12-04T06:57:33Z",
+              "completed_at": "2026-12-04T06:57:33.585952Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 23,
+          "DML": 3,
+          "elapsed_ms": 28.74
+        },
+        {
+          "path": "/chat",
+          "request": {
+            "text": "지금은 연락하고 싶어. 그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+            "conversation_id": "656ea2a2-2501-4f3c-aa3b-32a22a14e629",
+            "request_id": "df092014-e62a-4dc5-9390-973551fe663a"
+          },
+          "http": 200,
+          "response": {
+            "reply": "연락 여부와 시점은 직접 선택할 수 있어요. 초안 작성만 제안하며 메시지를 보내지는 않아요.\n- 선택 후보: 그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?\n- 선택 후보: 보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "지금은 연락하고 싶어. 그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "656ea2a2-2501-4f3c-aa3b-32a22a14e629",
+            "user_message_id": "914b201f-c130-4321-a1ce-4cb889c383e5",
+            "request_id": "df092014-e62a-4dc5-9390-973551fe663a",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "SQL": 1014,
+          "DML": 14,
+          "elapsed_ms": 1239.24
+        },
+        {
+          "joint_input": "지금은 연락하고 싶어. 그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "지금은 연락하고 싶어. 그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+              "reference_time": "2026-12-04T06:57:33.685378+00:00",
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "지금은 연락하고 싶어. 그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                },
+                {
+                  "source_type": "memory",
+                  "summary": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                  "evidence_ref": "memory_0",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": 0.95
+                },
+                {
+                  "source_type": "relationship",
+                  "summary": "current/observation: 나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.; identity_kind=temporary; report_recorded_at=2026-12-04T06:57:33+00:00; kind=experience; resolution=UNKNOWN; current_claim=unknown; event_time=unknown",
+                  "evidence_ref": "relationship_0",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": 1.0
+                }
+              ],
+              "state_evidence_dependencies": []
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": {
+                  "agent_name": "recommendation",
+                  "conclusion": "그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?",
+                  "confidence": 0.95,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "지금은 연락하고 싶어. 그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "memory",
+                      "summary": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                      "evidence_ref": "memory_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 0.95
+                    },
+                    {
+                      "source_type": "relationship",
+                      "summary": "current/observation: 나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.; identity_kind=temporary; report_recorded_at=2026-12-04T06:57:33+00:00; kind=experience; resolution=UNKNOWN; current_claim=unknown; event_time=unknown",
+                      "evidence_ref": "relationship_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 1.0
+                    },
+                    {
+                      "source_type": "opinion",
+                      "summary": "현재 사용자 선택과 검증된 보고 범위의 후보입니다.",
+                      "evidence_ref": "recommendation_rationale_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "contextual_selection",
+                      "summary": "{\"goal\":null,\"budget_seconds\":null,\"state\":[],\"transitions\":[],\"goal_refs\":[],\"preference_refs\":[],\"constraint_refs\":[],\"conflicts\":[],\"unknown\":[\"value\",\"preference\",\"goal\",\"available_time\"],\"reasons\":{\"0\":[\"primary\"],\"1\":[\"alternative\"]},\"relationship_options\":{\"rejected\":{\"0\":[],\"1\":[]},\"body_load\":false,\"explicit_choice\":true,\"supplied_count\":2,\"selected_count\":2,\"memory_preference_refs\":[]},\"semantic_profile\":\"relationship-semantic-v1\",\"semantic_candidates\":[{\"choice\":{\"candidate_id\":\"prima"
+                    },
+                    {
+                      "code": "contextual_selection",
+                      "summary": "ry\",\"kind\":\"greeting\",\"target_ref\":\"relationship_0\",\"channel\":\"message\",\"brief\":true,\"low_burden\":true,\"first\":false,\"defer_now\":false,\"review_condition\":\"none\"},\"candidate_id\":\"edd86ca9b1ee208edeaf17a88c20f30c3b90cfac8c4b41180fbb51f1ac658ebd\",\"rendered\":\"그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?\"},{\"choice\":{\"candidate_id\":\"alternative\",\"kind\":\"draft\",\"target_ref\":\"relationship_0\",\"channel\":\"message\",\"brief\":true,\"low_burden\":true,\"first\":false,\"defer_now\":false,\"review_condition\":\"none\"},\"candidate_id\":\""
+                    },
+                    {
+                      "code": "contextual_selection",
+                      "summary": "c15206a851934bae2032e32ff6f3b847eea6ed65428820c10c089af7d677d32d\",\"rendered\":\"보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?\"}]}"
+                    },
+                    {
+                      "code": "historical_evidence",
+                      "summary": "과거 해석/사용자 진술은 참고 근거이며 현재 사실이나 상대 의도의 확정이 아닙니다."
+                    },
+                    {
+                      "code": "partial_state",
+                      "summary": "상태 관찰이 일부 부족합니다. 누락된 상태를 추론하지 않습니다."
+                    }
+                  ],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?"
+                    },
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?"
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": "현재 사용자 선택과 검증된 보고 범위의 후보입니다.",
+                  "claim_reviews": [],
+                  "candidate_contract": "relationship_semantic",
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "critic_opinion": {
+                  "agent_name": "critic",
+                  "conclusion": "PASS: 지원하는 검사 범위에서 추가 우려를 찾지 못했습니다. 의미 전체의 보증은 아닙니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [],
+                  "suggested_actions": [],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [
+                    {
+                      "input_sha256": "c23b2d285afc8e37a2e7acd439590b29d96b418bdb670a49c0ca604914c3cf8c",
+                      "location": "candidate",
+                      "candidate_index": 0,
+                      "reviewed_text": "그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?",
+                      "issues": [
+                        {
+                          "code": "semantic_action_mismatch",
+                          "summary": "구조화 후보와 검토할 공개 행동이 일치하지 않습니다.",
+                          "evidence_refs": [
+                            "current"
+                          ],
+                          "disposition": "reconsider",
+                          "direction": "지적된 원문·대상·시점·제약을 재검토하세요. 새 사실이나 행동을 만들지 마세요.",
+                          "claim_text": null,
+                          "required_condition": null,
+                          "impact": "candidate"
+                        }
+                      ],
+                      "reviewed_arguments": []
+                    },
+                    {
+                      "input_sha256": "c23b2d285afc8e37a2e7acd439590b29d96b418bdb670a49c0ca604914c3cf8c",
+                      "location": "candidate",
+                      "candidate_index": 1,
+                      "reviewed_text": "보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?",
+                      "issues": [
+                        {
+                          "code": "semantic_action_mismatch",
+                          "summary": "구조화 후보와 검토할 공개 행동이 일치하지 않습니다.",
+                          "evidence_refs": [
+                            "current"
+                          ],
+                          "disposition": "reconsider",
+                          "direction": "지적된 원문·대상·시점·제약을 재검토하세요. 새 사실이나 행동을 만들지 마세요.",
+                          "claim_text": null,
+                          "required_condition": null,
+                          "impact": "candidate"
+                        }
+                      ],
+                      "reviewed_arguments": []
+                    },
+                    {
+                      "input_sha256": "c23b2d285afc8e37a2e7acd439590b29d96b418bdb670a49c0ca604914c3cf8c",
+                      "location": "rationale",
+                      "candidate_index": null,
+                      "reviewed_text": "현재 사용자 선택과 검증된 보고 범위의 후보입니다.",
+                      "issues": [
+                        {
+                          "code": "semantic_action_mismatch",
+                          "summary": "구조화 후보와 검토할 공개 행동이 일치하지 않습니다.",
+                          "evidence_refs": [
+                            "current"
+                          ],
+                          "disposition": "reconsider",
+                          "direction": "지적된 원문·대상·시점·제약을 재검토하세요. 새 사실이나 행동을 만들지 마세요.",
+                          "claim_text": null,
+                          "required_condition": null,
+                          "impact": "candidate"
+                        }
+                      ],
+                      "reviewed_arguments": []
+                    }
+                  ],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "arbitrator_opinion": {
+                  "agent_name": "arbitrator",
+                  "conclusion": "기존 제안을 선택 후보로 정리했습니다. 최종 선택은 사용자에게 있습니다.",
+                  "confidence": 0.95,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "지금은 연락하고 싶어. 그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "memory",
+                      "summary": "나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.",
+                      "evidence_ref": "memory_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 0.95
+                    },
+                    {
+                      "source_type": "relationship",
+                      "summary": "current/observation: 나는 그 친구와 대화하기 전에 문자 초안을 작성하는 것을 선호해.; identity_kind=temporary; report_recorded_at=2026-12-04T06:57:33+00:00; kind=experience; resolution=UNKNOWN; current_claim=unknown; event_time=unknown",
+                      "evidence_ref": "relationship_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 1.0
+                    }
+                  ],
+                  "risks": [],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?"
+                    },
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?"
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "pipeline_status": "COMPLETED",
+                "failed_stage": null,
+                "failure_kind": null
+              },
+              "complete": true,
+              "links": [
+                {
+                  "domain": "memory",
+                  "ref": "memory_0",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "MODEL_REPORTED_USED"
+                },
+                {
+                  "domain": "relationship",
+                  "ref": "relationship_0",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "MODEL_REPORTED_USED"
+                }
+              ]
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            3368
+          ],
+          "schema_chars": [
+            7083
+          ],
+          "response": {
+            "reply": "연락 여부와 시점은 직접 선택할 수 있어요. 초안 작성만 제안하며 메시지를 보내지는 않아요.\n- 선택 후보: 그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?\n- 선택 후보: 보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "지금은 연락하고 싶어. 그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "656ea2a2-2501-4f3c-aa3b-32a22a14e629",
+            "user_message_id": "914b201f-c130-4321-a1ce-4cb889c383e5",
+            "request_id": "df092014-e62a-4dc5-9390-973551fe663a",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        },
+        {
+          "memory_mode": "current",
+          "question": "지금은 연락하고 싶어. 그 친구에게 연락할지 내 대화 선호도 고려해서 추천해줘.",
+          "primary": "그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?",
+          "reply": "연락 여부와 시점은 직접 선택할 수 있어요. 초안 작성만 제안하며 메시지를 보내지는 않아요.\n- 선택 후보: 그 친구에게 부담 없는 짧게 안부 메시지를 보내볼까요?\n- 선택 후보: 보내지 않고 부담 없는 짧은 메시지 초안만 작성해볼까요?",
+          "correction_scope": null
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 2,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

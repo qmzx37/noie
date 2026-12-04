@@ -1,0 +1,6 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "validation_rejected"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "e7f710ad2a2389e97c89f8db"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "e7f710ad2a2389e97c89f8db", "elapsed_ms": 0.07}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "e7f710ad2a2389e97c89f8db"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "e7f710ad2a2389e97c89f8db", "elapsed_ms": 13.71}
+RT01 FAIL

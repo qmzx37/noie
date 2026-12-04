@@ -1,0 +1,1332 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "RT08",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/chat",
+          "request": {
+            "text": "기타 연습했어",
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "request_id": "afaf6891-5e00-41c0-8190-ff34495f3a90"
+          },
+          "http": 200,
+          "response": {
+            "reply": "말씀하신 내용을 확인했어요.",
+            "state_summary": "합성 상태",
+            "analysis": {
+              "input": "기타 연습했어",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "합성 상태",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "user_message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+            "request_id": "afaf6891-5e00-41c0-8190-ff34495f3a90"
+          },
+          "SQL": 59,
+          "DML": 6,
+          "elapsed_ms": 95.11
+        },
+        {
+          "path": "/agent/tool-plan",
+          "request": {
+            "actions": [
+              {
+                "type": "daily_life",
+                "intent": "record_daily_trace",
+                "mode": "record",
+                "reason": "Explicit synthetic user selection",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "summary": "기타 연습했어",
+                  "category": null
+                }
+              }
+            ]
+          },
+          "http": 200,
+          "response": {
+            "plans": [
+              {
+                "action_id": "68b388f9-b85f-43d4-851f-bb4fa6320a54",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "tool_name": "record_daily_trace",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "d43fce9aa587b45a06f4cb968caf115c354cf4d24f0b82bdd0b845d03c73313d",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "summary": "기타 연습했어",
+                  "category": null
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "elapsed_ms": 6.97
+        },
+        {
+          "path": "/agent/actions/plan",
+          "request": {
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+            "plans": [
+              {
+                "action_id": "68b388f9-b85f-43d4-851f-bb4fa6320a54",
+                "action_type": "daily_life",
+                "intent": "record_daily_trace",
+                "tool_name": "record_daily_trace",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "d43fce9aa587b45a06f4cb968caf115c354cf4d24f0b82bdd0b845d03c73313d",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "summary": "기타 연습했어",
+                  "category": null
+                }
+              }
+            ]
+          },
+          "http": 201,
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "6bf7bd04-8429-4884-af26-6e76ec0d324f",
+              "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+              "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+              "message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+              "action_id": "68b388f9-b85f-43d4-851f-bb4fa6320a54",
+              "tool_name": "record_daily_trace",
+              "action_type": "daily_life",
+              "intent": "record_daily_trace",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "d43fce9aa587b45a06f4cb968caf115c354cf4d24f0b82bdd0b845d03c73313d",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "summary": "기타 연습했어",
+                "category": null
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:03Z",
+              "updated_at": "2026-12-04T06:57:03Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 6,
+          "DML": 1,
+          "elapsed_ms": 18.74
+        },
+        {
+          "path": "/agent/actions/68b388f9-b85f-43d4-851f-bb4fa6320a54/execute",
+          "request": {
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31"
+          },
+          "http": 200,
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "6bf7bd04-8429-4884-af26-6e76ec0d324f",
+              "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+              "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+              "message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+              "action_id": "68b388f9-b85f-43d4-851f-bb4fa6320a54",
+              "tool_name": "record_daily_trace",
+              "action_type": "daily_life",
+              "intent": "record_daily_trace",
+              "mode": "record",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "d43fce9aa587b45a06f4cb968caf115c354cf4d24f0b82bdd0b845d03c73313d",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": "2026-12-04T06:57:03.322390Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "daily_trace_recorded",
+                "data": {
+                  "daily_event_id": "cfa08aab-37c7-4b9a-b368-0ba09da0be05",
+                  "recorded": true
+                }
+              },
+              "arguments": {
+                "summary": "기타 연습했어",
+                "category": null
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:03Z",
+              "updated_at": "2026-12-04T06:57:03Z",
+              "completed_at": "2026-12-04T06:57:03.347165Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 42,
+          "DML": 4,
+          "elapsed_ms": 41.05
+        },
+        {
+          "path": "/agent/tool-plan",
+          "request": {
+            "actions": [
+              {
+                "type": "object",
+                "intent": "save_object_mention",
+                "mode": "execute",
+                "reason": "Explicit synthetic user selection",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "activity_id": "57215823-e7ba-42d0-9ec7-309b17996f3b",
+                  "kind": "thing",
+                  "label": "기타",
+                  "source_span": {
+                    "start": 0,
+                    "end": 2
+                  }
+                }
+              }
+            ]
+          },
+          "http": 200,
+          "response": {
+            "plans": [
+              {
+                "action_id": "87c74696-8537-4cd7-a237-1cbb096aa22a",
+                "action_type": "object",
+                "intent": "save_object_mention",
+                "tool_name": "save_object_mention",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "faeaee5a-f414-4d60-9584-bb173f0423e9",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "33939a08f6b6f3b5b1450410c66176e5f87fb64ac83bef7f487e98de900703bb",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [
+                  "confirmation_forced_by_gateway"
+                ],
+                "arguments": {
+                  "activity_id": "57215823-e7ba-42d0-9ec7-309b17996f3b",
+                  "kind": "thing",
+                  "label": "기타",
+                  "source_span": {
+                    "start": 0,
+                    "end": 2
+                  }
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "elapsed_ms": 5.71
+        },
+        {
+          "path": "/agent/actions/plan",
+          "request": {
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+            "plans": [
+              {
+                "action_id": "87c74696-8537-4cd7-a237-1cbb096aa22a",
+                "action_type": "object",
+                "intent": "save_object_mention",
+                "tool_name": "save_object_mention",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "faeaee5a-f414-4d60-9584-bb173f0423e9",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "33939a08f6b6f3b5b1450410c66176e5f87fb64ac83bef7f487e98de900703bb",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [
+                  "confirmation_forced_by_gateway"
+                ],
+                "arguments": {
+                  "activity_id": "57215823-e7ba-42d0-9ec7-309b17996f3b",
+                  "kind": "thing",
+                  "label": "기타",
+                  "source_span": {
+                    "start": 0,
+                    "end": 2
+                  }
+                }
+              }
+            ]
+          },
+          "http": 201,
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "90832f87-8378-4789-b511-a67ea7ddbc1e",
+              "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+              "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+              "message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+              "action_id": "87c74696-8537-4cd7-a237-1cbb096aa22a",
+              "tool_name": "save_object_mention",
+              "action_type": "object",
+              "intent": "save_object_mention",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "33939a08f6b6f3b5b1450410c66176e5f87fb64ac83bef7f487e98de900703bb",
+              "confirmation_status": "pending",
+              "confirmation_id": "ca1c13b9-c01f-436d-8062-28e44f2b101e",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "activity_id": "57215823-e7ba-42d0-9ec7-309b17996f3b",
+                "kind": "thing",
+                "label": "기타",
+                "source_span": {
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:03Z",
+              "updated_at": "2026-12-04T06:57:03Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 8,
+          "DML": 1,
+          "elapsed_ms": 16.52
+        },
+        {
+          "path": "/agent/actions/87c74696-8537-4cd7-a237-1cbb096aa22a/execute",
+          "request": {
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31"
+          },
+          "http": 409,
+          "response": {
+            "detail": "Object approval/source unavailable"
+          },
+          "SQL": 5,
+          "DML": 0,
+          "elapsed_ms": 7.57
+        },
+        {
+          "path": "/agent/actions/87c74696-8537-4cd7-a237-1cbb096aa22a/confirm",
+          "request": {
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+            "confirmation_id": "ca1c13b9-c01f-436d-8062-28e44f2b101e"
+          },
+          "http": 200,
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "90832f87-8378-4789-b511-a67ea7ddbc1e",
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+            "action_id": "87c74696-8537-4cd7-a237-1cbb096aa22a",
+            "tool_name": "save_object_mention",
+            "action_type": "object",
+            "intent": "save_object_mention",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "33939a08f6b6f3b5b1450410c66176e5f87fb64ac83bef7f487e98de900703bb",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "ca1c13b9-c01f-436d-8062-28e44f2b101e",
+            "confirmed_at": "2026-12-04T06:57:03.437006Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "activity_id": "57215823-e7ba-42d0-9ec7-309b17996f3b",
+              "kind": "thing",
+              "label": "기타",
+              "source_span": {
+                "start": 0,
+                "end": 2
+              }
+            },
+            "error_message": null,
+            "created_at": "2026-12-04T06:57:03Z",
+            "updated_at": "2026-12-04T06:57:03Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 6,
+          "DML": 1,
+          "elapsed_ms": 13.31
+        },
+        {
+          "path": "/agent/actions/87c74696-8537-4cd7-a237-1cbb096aa22a/execute",
+          "request": {
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31"
+          },
+          "http": 200,
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "90832f87-8378-4789-b511-a67ea7ddbc1e",
+              "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+              "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+              "message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+              "action_id": "87c74696-8537-4cd7-a237-1cbb096aa22a",
+              "tool_name": "save_object_mention",
+              "action_type": "object",
+              "intent": "save_object_mention",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "33939a08f6b6f3b5b1450410c66176e5f87fb64ac83bef7f487e98de900703bb",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "ca1c13b9-c01f-436d-8062-28e44f2b101e",
+              "confirmed_at": "2026-12-04T06:57:03.437006Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-04T06:57:03.452180Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "object_mention_saved",
+                "data": {
+                  "mention_id": "5741f485-898b-4fd4-9ea7-989e64696808",
+                  "reused": false
+                }
+              },
+              "arguments": {
+                "activity_id": "57215823-e7ba-42d0-9ec7-309b17996f3b",
+                "kind": "thing",
+                "label": "기타",
+                "source_span": {
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:03Z",
+              "updated_at": "2026-12-04T06:57:03Z",
+              "completed_at": "2026-12-04T06:57:03.463014Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 25,
+          "DML": 3,
+          "elapsed_ms": 26.56
+        },
+        {
+          "path": "/agent/tool-plan",
+          "request": {
+            "actions": [
+              {
+                "type": "object",
+                "intent": "create_object_identity_from_mention",
+                "mode": "execute",
+                "reason": "Explicit synthetic user selection",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "mention_id": "5741f485-898b-4fd4-9ea7-989e64696808",
+                  "alias": "업무기기",
+                  "naming_basis": "user_label"
+                }
+              }
+            ]
+          },
+          "http": 200,
+          "response": {
+            "plans": [
+              {
+                "action_id": "58c7cbfc-9272-414b-9376-324b09c821f0",
+                "action_type": "object",
+                "intent": "create_object_identity_from_mention",
+                "tool_name": "create_object_identity_from_mention",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "e6de9c2b-d89e-45ed-af05-f317496697c9",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "db12c5a8d74a19b7365bf5328021acd8cedb1abaa5385a91bbb0b8a5920d0fa0",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [
+                  "confirmation_forced_by_gateway"
+                ],
+                "arguments": {
+                  "mention_id": "5741f485-898b-4fd4-9ea7-989e64696808",
+                  "alias": "업무기기",
+                  "naming_basis": "user_label"
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "elapsed_ms": 5.82
+        },
+        {
+          "path": "/agent/actions/plan",
+          "request": {
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+            "plans": [
+              {
+                "action_id": "58c7cbfc-9272-414b-9376-324b09c821f0",
+                "action_type": "object",
+                "intent": "create_object_identity_from_mention",
+                "tool_name": "create_object_identity_from_mention",
+                "mode": "execute",
+                "status": "pending_confirmation",
+                "confidence": 0.95,
+                "requires_confirmation": true,
+                "confirmation_status": "pending",
+                "confirmation_id": "e6de9c2b-d89e-45ed-af05-f317496697c9",
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "db12c5a8d74a19b7365bf5328021acd8cedb1abaa5385a91bbb0b8a5920d0fa0",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [
+                  "confirmation_forced_by_gateway"
+                ],
+                "arguments": {
+                  "mention_id": "5741f485-898b-4fd4-9ea7-989e64696808",
+                  "alias": "업무기기",
+                  "naming_basis": "user_label"
+                }
+              }
+            ]
+          },
+          "http": 201,
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "9b058834-985d-422b-b978-f45fb80e2234",
+              "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+              "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+              "message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+              "action_id": "58c7cbfc-9272-414b-9376-324b09c821f0",
+              "tool_name": "create_object_identity_from_mention",
+              "action_type": "object",
+              "intent": "create_object_identity_from_mention",
+              "mode": "execute",
+              "status": "pending_confirmation",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "db12c5a8d74a19b7365bf5328021acd8cedb1abaa5385a91bbb0b8a5920d0fa0",
+              "confirmation_status": "pending",
+              "confirmation_id": "a010bcbc-9a80-465f-b8bf-4a02f29fca62",
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "mention_id": "5741f485-898b-4fd4-9ea7-989e64696808",
+                "alias": "업무기기",
+                "naming_basis": "user_label"
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:03Z",
+              "updated_at": "2026-12-04T06:57:03Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 15,
+          "DML": 1,
+          "elapsed_ms": 22.16
+        },
+        {
+          "path": "/agent/actions/58c7cbfc-9272-414b-9376-324b09c821f0/execute",
+          "request": {
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31"
+          },
+          "http": 409,
+          "response": {
+            "detail": "Object approval/source unavailable"
+          },
+          "SQL": 6,
+          "DML": 0,
+          "elapsed_ms": 7.99
+        },
+        {
+          "path": "/agent/actions/58c7cbfc-9272-414b-9376-324b09c821f0/confirm",
+          "request": {
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+            "confirmation_id": "a010bcbc-9a80-465f-b8bf-4a02f29fca62"
+          },
+          "http": 200,
+          "response": {
+            "daily_confirmation": null,
+            "daily_revision_review": null,
+            "id": "9b058834-985d-422b-b978-f45fb80e2234",
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+            "action_id": "58c7cbfc-9272-414b-9376-324b09c821f0",
+            "tool_name": "create_object_identity_from_mention",
+            "action_type": "object",
+            "intent": "create_object_identity_from_mention",
+            "mode": "execute",
+            "status": "ready",
+            "confidence": 0.95,
+            "requires_confirmation": true,
+            "execution_order": 1,
+            "idempotency_key": "db12c5a8d74a19b7365bf5328021acd8cedb1abaa5385a91bbb0b8a5920d0fa0",
+            "confirmation_status": "confirmed",
+            "confirmation_id": "a010bcbc-9a80-465f-b8bf-4a02f29fca62",
+            "confirmed_at": "2026-12-04T06:57:03.567204Z",
+            "rejected_at": null,
+            "processing_started_at": null,
+            "lease_expires_at": null,
+            "attempt_count": 0,
+            "result": null,
+            "arguments": {
+              "mention_id": "5741f485-898b-4fd4-9ea7-989e64696808",
+              "alias": "업무기기",
+              "naming_basis": "user_label"
+            },
+            "error_message": null,
+            "created_at": "2026-12-04T06:57:03Z",
+            "updated_at": "2026-12-04T06:57:03Z",
+            "completed_at": null,
+            "cancelled_at": null
+          },
+          "SQL": 17,
+          "DML": 1,
+          "elapsed_ms": 19.24
+        },
+        {
+          "path": "/agent/actions/58c7cbfc-9272-414b-9376-324b09c821f0/execute",
+          "request": {
+            "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31"
+          },
+          "http": 200,
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "9b058834-985d-422b-b978-f45fb80e2234",
+              "user_id": "31e9f885-efcd-4b4b-b123-7158cdb57b31",
+              "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+              "message_id": "81fc702e-af3e-419e-b08a-2262176ba49b",
+              "action_id": "58c7cbfc-9272-414b-9376-324b09c821f0",
+              "tool_name": "create_object_identity_from_mention",
+              "action_type": "object",
+              "intent": "create_object_identity_from_mention",
+              "mode": "execute",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": true,
+              "execution_order": 1,
+              "idempotency_key": "db12c5a8d74a19b7365bf5328021acd8cedb1abaa5385a91bbb0b8a5920d0fa0",
+              "confirmation_status": "confirmed",
+              "confirmation_id": "a010bcbc-9a80-465f-b8bf-4a02f29fca62",
+              "confirmed_at": "2026-12-04T06:57:03.567204Z",
+              "rejected_at": null,
+              "processing_started_at": "2026-12-04T06:57:03.586963Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "object_identity_created",
+                "data": {
+                  "identity_id": "d7c399d6-7685-4f68-bc45-349ae40f4593",
+                  "alias_id": "c8de3cb8-196e-4799-9da8-b6de798917ba",
+                  "link_id": "58a9a507-b709-47d4-97ea-3694d04bdcca",
+                  "reused": false
+                }
+              },
+              "arguments": {
+                "mention_id": "5741f485-898b-4fd4-9ea7-989e64696808",
+                "alias": "업무기기",
+                "naming_basis": "user_label"
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:03Z",
+              "updated_at": "2026-12-04T06:57:03Z",
+              "completed_at": "2026-12-04T06:57:03.607402Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 57,
+          "DML": 5,
+          "elapsed_ms": 39.03
+        },
+        {
+          "path": "/chat",
+          "request": {
+            "text": "업무기기는 발열 때문에 불편했어.",
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "request_id": "3febf459-6444-4855-8b59-19dcdb4549b5"
+          },
+          "http": 200,
+          "response": {
+            "reply": "선택한 사물의 사용자 보고로 기억했어요. 실제 구매·소유를 외부에서 인증한 뜻은 아니에요.",
+            "state_summary": "사물 기억 대화",
+            "analysis": null,
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "user_message_id": "b26d1138-ff07-4df3-9113-55e2f9b3b706",
+            "request_id": "3febf459-6444-4855-8b59-19dcdb4549b5",
+            "analysis_status": "NOT_RUN",
+            "object_dialogue": true,
+            "object_dialogue_digest": "61d4175eeab374da316cbde6cb9cbb2d25e851ef3a21e83c1515f59beda909bf"
+          },
+          "SQL": 364,
+          "DML": 12,
+          "elapsed_ms": 232.71
+        },
+        {
+          "synthetic_candidate": {
+            "needs_action": true,
+            "actions": [],
+            "needs_user_input": false,
+            "input_question": null,
+            "future_work": null,
+            "used_evidence_refs": [
+              "current",
+              "object_0"
+            ],
+            "joint": {
+              "version": "joint-judgment-v1",
+              "choices": [
+                {
+                  "operation": "review_replacement",
+                  "place": null,
+                  "object_ref": "object_0",
+                  "context_refs": []
+                }
+              ]
+            }
+          },
+          "output_chars": 310,
+          "output_bytes": 310,
+          "actual_model": "NOT_RUN"
+        },
+        {
+          "synthetic_candidate": {
+            "needs_action": true,
+            "actions": [],
+            "needs_user_input": false,
+            "input_question": null,
+            "future_work": null,
+            "used_evidence_refs": [
+              "current",
+              "object_0"
+            ],
+            "joint": {
+              "version": "joint-judgment-v1",
+              "choices": [
+                {
+                  "operation": "review_replacement",
+                  "place": null,
+                  "object_ref": "object_0",
+                  "context_refs": []
+                }
+              ]
+            }
+          },
+          "output_chars": 310,
+          "output_bytes": 310,
+          "actual_model": "NOT_RUN"
+        },
+        {
+          "path": "/chat",
+          "request": {
+            "text": "업무기기를 교체할지 추천해줘.",
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "request_id": "b27afdd7-c841-439e-8e5b-3eddb50dedd2"
+          },
+          "http": 200,
+          "response": {
+            "reply": "기존 행동 후보를 지지할 근거를 확인해볼까요?",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "업무기기를 교체할지 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "user_message_id": "132ad956-f58c-4107-96fb-f99bc660ade2",
+            "request_id": "b27afdd7-c841-439e-8e5b-3eddb50dedd2"
+          },
+          "SQL": 691,
+          "DML": 6,
+          "elapsed_ms": 565.04
+        },
+        {
+          "joint_input": "업무기기를 교체할지 추천해줘.",
+          "model_input": [
+            {
+              "current_user_utterance": "업무기기를 교체할지 추천해줘.",
+              "reference_time": "2026-12-04T06:57:03.897024+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "업무기기를 교체할지 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                },
+                {
+                  "source_type": "object",
+                  "summary": "{\"user_reported\":true,\"current\":{},\"history\":[{\"kind\":\"evaluation\",\"value\":\"negative\",\"scope\":\"past\",\"quote\":\"업무기기는 발열 때문에 불편했어.\",\"reason\":\"업무기기는 발열\",\"purpose\":null,\"reported_at\":\"2026-12-04T06:57:03+00:00\"}],\"unknown_is_not_false\":true}",
+                  "evidence_ref": "object_0",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": 1.0
+                }
+              ],
+              "state_evidence_dependencies": [],
+              "review_facts": [
+                {
+                  "key": "object_0.history_0",
+                  "source_ref": "object_0",
+                  "subject_ref": "object_0",
+                  "predicate": "evaluation",
+                  "value": "negative",
+                  "time_scope": "past",
+                  "basis": "reported",
+                  "relation": "observation"
+                },
+                {
+                  "key": "object_0.reason_0",
+                  "source_ref": "object_0",
+                  "subject_ref": "object_0",
+                  "predicate": "reported_reason",
+                  "value": "업무기기는 발열",
+                  "time_scope": "past",
+                  "basis": "reported",
+                  "relation": "interpretation"
+                }
+              ]
+            },
+            {
+              "current_user_utterance": "업무기기를 교체할지 추천해줘.",
+              "reference_time": "2026-12-04T06:57:03.897024+00:00",
+              "state_opinion": null,
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "업무기기를 교체할지 추천해줘.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                },
+                {
+                  "source_type": "object",
+                  "summary": "{\"user_reported\":true,\"current\":{},\"history\":[{\"kind\":\"evaluation\",\"value\":\"negative\",\"scope\":\"past\",\"quote\":\"업무기기는 발열 때문에 불편했어.\",\"reason\":\"업무기기는 발열\",\"purpose\":null,\"reported_at\":\"2026-12-04T06:57:03+00:00\"}],\"unknown_is_not_false\":true}",
+                  "evidence_ref": "object_0",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": 1.0
+                }
+              ],
+              "reconsideration": {
+                "attempt": 1,
+                "input_sha256": "da59bcb92455f5d41e0e36f99681f6abd8d6a2b920f00664ffdcac847ad4a258",
+                "source_snapshot_sha256": "3b172d8baf62154ca03e27cb92c4250db5ba959fb3a1659eaf1ecd63fda6fe5d",
+                "previous_candidates": [],
+                "repairs": [
+                  {
+                    "candidate_index": 0,
+                    "code": "joint_current_fault_unconfirmed",
+                    "direction": "Recheck the whole typed candidate against supplied source facts and current purpose only."
+                  }
+                ],
+                "execution_authority": "none",
+                "profile": "joint-judgment-v1",
+                "previous_profile_candidate": {
+                  "version": "joint-judgment-v1",
+                  "choices": [
+                    {
+                      "operation": "review_replacement",
+                      "place": null,
+                      "object_ref": "object_0",
+                      "activity": null,
+                      "context_refs": []
+                    }
+                  ],
+                  "comparison": null
+                }
+              },
+              "state_evidence_dependencies": [],
+              "review_facts": [
+                {
+                  "key": "object_0.history_0",
+                  "source_ref": "object_0",
+                  "subject_ref": "object_0",
+                  "predicate": "evaluation",
+                  "value": "negative",
+                  "time_scope": "past",
+                  "basis": "reported",
+                  "relation": "observation"
+                },
+                {
+                  "key": "object_0.reason_0",
+                  "source_ref": "object_0",
+                  "subject_ref": "object_0",
+                  "predicate": "reported_reason",
+                  "value": "업무기기는 발열",
+                  "time_scope": "past",
+                  "basis": "reported",
+                  "relation": "interpretation"
+                }
+              ]
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": {
+                  "agent_name": "recommendation",
+                  "conclusion": "기존 행동 후보를 지지할 근거를 확인해볼까요?",
+                  "confidence": null,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "업무기기를 교체할지 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "object",
+                      "summary": "{\"user_reported\":true,\"current\":{},\"history\":[{\"kind\":\"evaluation\",\"value\":\"negative\",\"scope\":\"past\",\"quote\":\"업무기기는 발열 때문에 불편했어.\",\"reason\":\"업무기기는 발열\",\"purpose\":null,\"reported_at\":\"2026-12-04T06:57:03+00:00\"}],\"unknown_is_not_false\":true}",
+                      "evidence_ref": "object_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 1.0
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "insufficient_context",
+                      "summary": "선택 제안 전에 필수 정보가 필요합니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "critic_opinion": {
+                  "agent_name": "critic",
+                  "conclusion": "concerns: 전달된 의견의 근거/제약을 재검토할 항목이 있습니다. 최종 선택은 사용자에게 있습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "upstream_needs_input",
+                      "summary": "Recommendation이 필수 사용자 정보가 필요하다고 표시했습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "arbitrator_opinion": {
+                  "agent_name": "arbitrator",
+                  "conclusion": "기존 행동 후보를 지지할 근거를 확인해볼까요?",
+                  "confidence": null,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "업무기기를 교체할지 추천해줘.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "object",
+                      "summary": "{\"user_reported\":true,\"current\":{},\"history\":[{\"kind\":\"evaluation\",\"value\":\"negative\",\"scope\":\"past\",\"quote\":\"업무기기는 발열 때문에 불편했어.\",\"reason\":\"업무기기는 발열\",\"purpose\":null,\"reported_at\":\"2026-12-04T06:57:03+00:00\"}],\"unknown_is_not_false\":true}",
+                      "evidence_ref": "object_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 1.0
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "required_input",
+                      "summary": "추천 의견이 선택에 꼭 필요한 추가 정보를 요청했습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "pipeline_status": "COMPLETED",
+                "failed_stage": null,
+                "failure_kind": null
+              },
+              "complete": true,
+              "links": [
+                {
+                  "domain": "object",
+                  "ref": "object_0",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "MODEL_REPORTED_USED"
+                }
+              ]
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 2,
+          "input_chars": [
+            28108,
+            29507
+          ],
+          "schema_chars": [
+            7053,
+            7053
+          ],
+          "response": {
+            "reply": "기존 행동 후보를 지지할 근거를 확인해볼까요?",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "업무기기를 교체할지 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "2794f247-f729-4a9a-9e02-fc37ac0d6e0a",
+            "user_message_id": "132ad956-f58c-4107-96fb-f99bc660ade2",
+            "request_id": "b27afdd7-c841-439e-8e5b-3eddb50dedd2"
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "object": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "scope": "Conditional expression eligibility, not the original rebind case or actual model judgment",
+          "captured": [
+            {
+              "source_type": "object",
+              "summary": "{\"user_reported\":true,\"current\":{},\"history\":[{\"kind\":\"evaluation\",\"value\":\"negative\",\"scope\":\"past\",\"quote\":\"업무기기는 발열 때문에 불편했어.\",\"reason\":\"업무기기는 발열\",\"purpose\":null,\"reported_at\":\"2026-12-04T06:57:03+00:00\"}],\"unknown_is_not_false\":true}",
+              "evidence_ref": "object_0",
+              "observed_at": null,
+              "interpretation": true,
+              "relevance": 1.0
+            },
+            {
+              "source_type": "object",
+              "summary": "{\"user_reported\":true,\"current\":{},\"history\":[{\"kind\":\"evaluation\",\"value\":\"negative\",\"scope\":\"past\",\"quote\":\"업무기기는 발열 때문에 불편했어.\",\"reason\":\"업무기기는 발열\",\"purpose\":null,\"reported_at\":\"2026-12-04T06:57:03+00:00\"}],\"unknown_is_not_false\":true}",
+              "evidence_ref": "object_0",
+              "observed_at": null,
+              "interpretation": true,
+              "relevance": 1.0
+            }
+          ],
+          "reply": "기존 행동 후보를 지지할 근거를 확인해볼까요?"
+        }
+      ]
+    },
+    {
+      "id": "RT09",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "scope": "Captured actual input and current bounded renderer only; not fresh source/DB validation or live intelligence PASS",
+          "input_refs": [
+            "place_0",
+            "place_1"
+          ],
+          "original_actual_candidate": {
+            "needs_action": false,
+            "actions": [],
+            "reasoning_checks": [],
+            "used_evidence_refs": [
+              "current",
+              "place_0",
+              "place_1"
+            ],
+            "needs_user_input": true,
+            "input_question": null,
+            "future_work": null,
+            "joint": null,
+            "place_suggestion": null,
+            "place_question": {
+              "purpose": "reading",
+              "preference_ref": "place_0",
+              "experience_ref": "place_1"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 2,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

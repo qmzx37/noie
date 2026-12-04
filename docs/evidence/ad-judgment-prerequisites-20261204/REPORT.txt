@@ -1,0 +1,113 @@
+NOIE residual judgment prerequisites - 2026-12-04 KST
+Starting clean HEAD 4b73690e57b1911061f9640bcd7d575d12164b45.
+Prior product959bd7776cadc0627505ed4b958fbce2567b49bd. See MANIFEST for final
+verified source hashes and separate product/document commit provenance.
+
+Product repair: Relationship target binding
+The original named request was rejected by semantic_subject's small label list
+before the dedicated Recommendation model call. relationship_choice also failed
+to mark a direct named contact choice for contextual candidate review.
+Reused RelationshipContext person_label/anchor/basis and existing source filters.
+A shared direct-recipient parser accepts a bounded single-token literal label or
+the existing 'geu + role' form. It is NOT identity proof. Only server-selected
+relationship Evidence refs get private permitted-label bindings. They are absent
+from model_dump/JSON schema. The adapter checks them before dispatch, restricts
+the target-ref schema, and the Specialist checks again after the model response.
+Existing source ownership/hash/projection checks, candidate fingerprints,
+Critic/Arbitrator, Guard, Receipt and final checks remain in place. No client or
+model-supplied identity/permission field, new persistence, Agent or UI.
+Multiple/unbound targets remain fail-closed. A general clarification model call
+is allowed when the existing provider excluded all ambiguous relationship data;
+that is not a selected relationship recommendation or execution authorization.
+No claim of unrestricted names, multiword labels, pronouns or global person
+identity resolution. No automatic alias or same-name merge.
+
+Before/after scope (do not promote to actual model intelligence)
+RT01 uses the original question and the same target/two-operations/save/replay
+Assertions. Captured original semantic_subject from starting Git HEAD was patched
+back into the current ASGI test: FAIL before the callback. Current source: PASS.
+This is a source-boundary replay in actual /chat, NOT an entire old-source rerun
+or a new live-model baseline. Captured baseline function SHA256:
+690ad97d5f307061af955a6ea1a16b08256632373ac6d8161d0bab67b844c2eb.
+Original real Relationship useful-comparison FAIL remains unresolved by live test.
+
+Executions retained separately
+- first: NOT_RUN, sandbox denied existing dateutil dependency before test entry.
+  Same existing file was readable with scoped elevation; no install/change.
+- second: 4 PASS/2 FAIL. RT03 tried to mutate a frozen DTO (fixture error). RT04
+  wrongly expected zero general clarification calls even after provider exclusion.
+- baseline-boundary: RT01 FAIL under the captured old function; same Assertion.
+- final: RT01-06 6 PASS.
+- contract-final: RT01-07 PASS; RT08/09 FAIL. RT08 omitted the existing one allowed
+  reconsideration from its expected callback count. RT09 used argv after the
+  reused harness had rewritten it. Both are test preparation errors, not model FAIL.
+- supplement: only RT08/09 rerun, 2 PASS. Final nine unique local contracts combine
+  seven PASS from contract-final with two supplemental PASS, not a nine-PASS run.
+- direct regressions: Memory DA/DE 2 PASS, Critic LP02 1 PASS, Arbitrator Z02 1 PASS.
+No duplicate execution counts are added to claim more unique contracts.
+All completed ASGI runs: network/subprocess/non-RAM DB/environment-file/paid
+attempts0. Failed first import is retained, not counted as a completed guarded run.
+
+Place and Object free checks
+RT09 reads the preserved actual call559 input: current explicit reading preference,
+past crowded/unpleasant experience and reading purpose share corrected Atlas
+annex label. Current bounded renderer preserves both source quotes and reasons.
+This is captured input/representability validation, NOT fresh live DB validation,
+optimal ranking or repair of the original concrete Place recommendation FAIL.
+RT07: actual RAM /chat with past negative Object evaluation and current={} can
+publish distinct source-bound check-use/defer-decision alternatives. No current
+ownership/fault or replacement necessity inferred. RT08: an unsupported current-
+fault replacement candidate remains blocked after the existing one reconsideration;
+Recommendation0. No extra Daily/GoalProgress. These controlled cases do not replace
+the original corrected-experience-judgment live FAIL or certify model reasoning.
+No Place/Object product change justified or made.
+
+Verification and limits
+Four runtime files and two test files reviewed/AST checked. SDK48 TypeScript PASS
+using existing Expo48.0.21/RN0.71.14 dependencies; no install. Temporary dependency
+junction removed. No mobile source/config change. git diff --check PASS.
+New Chrome/iPhone runs NOT_RUN: no client renderer/restore code change; no new
+browser/native PASS claimed. Current-source /chat final response/storage/replay
+are verified above; prior bounded UI evidence is reused only for its own scope.
+
+Final approval proposal: PLAN.json
+No paid dispatch. Three original final judgment requests, each once, no passed
+recording/approval extraction reruns. Synthetic setup uses real existing validated
+Gateway/Executor/source bindings, not fabricated historical Receipts. Keep each
+original current input, relevant source meanings and Assertion; record fixture
+equivalence before any dispatch. Setup equivalence failure stops the affected case.
+Keep both routing roles, Emotion, save decision, ordinary reply, Lv4 judgment and
+Memory extraction as actually invoked today. Two routing inputs differ in purpose
+and recommendation_context; same user text does not justify deduplication. The
+ordinary reply and Lv4 answer overlap in purpose but cannot simply be deleted
+without a separate proven product repair. No such optimization is made here.
+Deterministic State/Critic/Arbitrator/Guard do not add LLM generations. Existing
+one extra reconsideration remains available. Exact-request replay/restore should
+add no model calls; stop if it attempts a new generation. No repeated access probe,
+setup model calls, entire prior benchmark, standalone new LLM reviewers or C3 trial.
+
+Offline budget proof uses existing ReservationPool on memory copies only. Initial
+30-generation proposal is rejected by original internal generation cap336. Use
+one serial complete-batch pool27 with per-case cap9 instead: maximum54 API,
+input counted/reserved2,266,112, output reserve221,184, incrementUSD2.60840448.
+One outstanding count request permits sharing only its temporary headroom, NOT
+source data, authorization, cross-request facts or stale result caches. Each
+generation count<=31,744 plus accounting allowance<=32,768; output<=8,192.
+Unknown usage is not refunded; unsettled allocation cannot close. Stop the whole
+paid batch on unknown usage/access failure/cap exhaustion, never erase the401.
+The original ledger and halt were byte-preserved; copied halt is cleared only in
+the no-SDK arithmetic simulation. Actual execution remains unapproved and halted.
+
+Expected normal size: 21 generations/42 cold-count API; with a reconsideration
+for each case24/48. Maximum27/54, not a reduction of product reasoning procedures.
+Count/model-input estimates require exact preflight after fixture construction.
+Prior Place7 generations12 API, Object7/14. Prior Relationship final turn5/10 did
+NOT reach its dedicated reasoner, so it cannot be the completed-path cost estimate.
+Historical price/reservation arithmetic, not an invoice/current vendor quote.
+
+New actual API0/generation0, costUSD0. Original576 API/307 generations/4,167,376
+counted-reserved input/upperUSD4.24811904 and original401 reservation unchanged.
+C3 HOLD, original FAILs, independent model evaluation NOT_RUN and accepted limited
+Safe Mode/Behavior/Object policies preserved. PARTIAL / Release BLOCKED maintained.
+No model load/download, credentials, operating access, DB server/Migration, native
+retest, SELF/MIRROR/research work, push, merge or deployment. Test children exited.

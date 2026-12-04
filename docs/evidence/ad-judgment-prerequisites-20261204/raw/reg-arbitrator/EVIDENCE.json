@@ -1,0 +1,1050 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "Z02",
+      "status": "PASS",
+      "error": null,
+      "observations": [
+        {
+          "path": "/agent/tool-plan",
+          "request": {
+            "actions": [
+              {
+                "type": "body_state",
+                "intent": "record_body_state",
+                "mode": "record",
+                "reason": "Synthetic direct body report",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "fatigue": 0.2,
+                  "confidence": 0.95
+                }
+              }
+            ]
+          },
+          "http": 200,
+          "response": {
+            "plans": [
+              {
+                "action_id": "441de7b3-2b68-4824-82a6-1d74808d9e0a",
+                "action_type": "body_state",
+                "intent": "record_body_state",
+                "tool_name": "record_body_state",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "11ba56ff1e34f287f2c465f5e9997421b3751ea84cb67c3a4dc58be1dd5cf57f",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "fatigue": 0.2,
+                  "sleepiness": null,
+                  "energy": null,
+                  "hunger": null,
+                  "physical_tension": null,
+                  "discomfort": null,
+                  "confidence": 0.95
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "elapsed_ms": 12.86
+        },
+        {
+          "path": "/agent/actions/plan",
+          "request": {
+            "user_id": "0f73e676-1cb2-4386-b945-38a7ea8d6b41",
+            "conversation_id": "e40e418d-6b56-45a7-b884-a308149cfd98",
+            "message_id": "b9b527d5-032d-4185-98d8-2ce5600dc517",
+            "plans": [
+              {
+                "action_id": "441de7b3-2b68-4824-82a6-1d74808d9e0a",
+                "action_type": "body_state",
+                "intent": "record_body_state",
+                "tool_name": "record_body_state",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "11ba56ff1e34f287f2c465f5e9997421b3751ea84cb67c3a4dc58be1dd5cf57f",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "fatigue": 0.2,
+                  "sleepiness": null,
+                  "energy": null,
+                  "hunger": null,
+                  "physical_tension": null,
+                  "discomfort": null,
+                  "confidence": 0.95
+                }
+              }
+            ]
+          },
+          "http": 201,
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "8e4c14a5-4ee7-4af7-9ba0-ed5a77ffe8b5",
+              "user_id": "0f73e676-1cb2-4386-b945-38a7ea8d6b41",
+              "conversation_id": "e40e418d-6b56-45a7-b884-a308149cfd98",
+              "message_id": "b9b527d5-032d-4185-98d8-2ce5600dc517",
+              "action_id": "441de7b3-2b68-4824-82a6-1d74808d9e0a",
+              "tool_name": "record_body_state",
+              "action_type": "body_state",
+              "intent": "record_body_state",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "11ba56ff1e34f287f2c465f5e9997421b3751ea84cb67c3a4dc58be1dd5cf57f",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "fatigue": 0.2,
+                "sleepiness": null,
+                "energy": null,
+                "hunger": null,
+                "physical_tension": null,
+                "discomfort": null,
+                "confidence": 0.95
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:41Z",
+              "updated_at": "2026-12-04T06:57:41Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 6,
+          "DML": 1,
+          "elapsed_ms": 19.51
+        },
+        {
+          "path": "/agent/actions/441de7b3-2b68-4824-82a6-1d74808d9e0a/execute",
+          "request": {
+            "user_id": "0f73e676-1cb2-4386-b945-38a7ea8d6b41"
+          },
+          "http": 200,
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "8e4c14a5-4ee7-4af7-9ba0-ed5a77ffe8b5",
+              "user_id": "0f73e676-1cb2-4386-b945-38a7ea8d6b41",
+              "conversation_id": "e40e418d-6b56-45a7-b884-a308149cfd98",
+              "message_id": "b9b527d5-032d-4185-98d8-2ce5600dc517",
+              "action_id": "441de7b3-2b68-4824-82a6-1d74808d9e0a",
+              "tool_name": "record_body_state",
+              "action_type": "body_state",
+              "intent": "record_body_state",
+              "mode": "record",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "11ba56ff1e34f287f2c465f5e9997421b3751ea84cb67c3a4dc58be1dd5cf57f",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": "2026-12-04T06:57:41.148997Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "body_state_recorded",
+                "data": {
+                  "body_state_event_id": "6102687d-64ad-4a33-b4ce-bf82525517db",
+                  "recorded": true
+                }
+              },
+              "arguments": {
+                "fatigue": 0.2,
+                "sleepiness": null,
+                "energy": null,
+                "hunger": null,
+                "physical_tension": null,
+                "discomfort": null,
+                "confidence": 0.95
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:57:41Z",
+              "updated_at": "2026-12-04T06:57:41Z",
+              "completed_at": "2026-12-04T06:57:41.158424Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 23,
+          "DML": 3,
+          "elapsed_ms": 28.68
+        },
+        {
+          "synthetic_candidate": {
+            "needs_action": true,
+            "needs_user_input": false,
+            "input_question": null,
+            "future_work": null,
+            "reasoning_checks": [
+              {
+                "location": "candidate",
+                "candidate_index": 0,
+                "text": "21분 공부해볼까요?",
+                "premise_keys": [
+                  "memory_0.source_text"
+                ],
+                "subject_ref": "candidate_0",
+                "predicate": "ranking",
+                "value": "preferred",
+                "time_scope": "current",
+                "basis": "conditional"
+              },
+              {
+                "location": "candidate",
+                "candidate_index": 1,
+                "text": "9분 공부해볼까요?",
+                "premise_keys": [
+                  "memory_0.source_text"
+                ],
+                "subject_ref": "candidate_1",
+                "predicate": "ranking",
+                "value": "preferred",
+                "time_scope": "current",
+                "basis": "conditional"
+              }
+            ],
+            "actions": [
+              {
+                "type": "recommendation",
+                "intent": "suggest_recommendation",
+                "mode": "suggest",
+                "reason": "Synthetic reconsidered choice",
+                "confidence": 0.8,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "primary_action": "21분 공부해볼까요?",
+                  "alternative_action": "9분 공부해볼까요?",
+                  "rationale": "현재 다시 요청한 선택 범위의 후보입니다.",
+                  "confidence": 0.8,
+                  "recommendation_kind": "tradeoff"
+                }
+              }
+            ],
+            "used_evidence_refs": [
+              "current",
+              "body_source",
+              "memory_0"
+            ]
+          }
+        },
+        {
+          "path": "/chat",
+          "request": {
+            "text": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+            "conversation_id": "e40e418d-6b56-45a7-b884-a308149cfd98",
+            "request_id": "aafe9462-b233-433a-9d21-98116d5f33e2"
+          },
+          "http": 200,
+          "response": {
+            "reply": "대안의 비교와 전제에는 아직 확인되지 않은 조건이 있어요. 어느 쪽이 더 낫다고 확정하지 않고 기존 선택지를 남겼습니다. 결과나 수행 가능성을 보장하지 않습니다.\n- 선택 후보: 21분 공부해볼까요?\n- 선택 후보: 9분 공부해볼까요?",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "e40e418d-6b56-45a7-b884-a308149cfd98",
+            "user_message_id": "b5e83106-de28-4129-aeb3-03014108c161",
+            "request_id": "aafe9462-b233-433a-9d21-98116d5f33e2",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "SQL": 631,
+          "DML": 14,
+          "elapsed_ms": 806.99
+        },
+        {
+          "joint_input": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+          "model_input": [
+            {
+              "current_user_utterance": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+              "reference_time": "2026-12-04T06:57:41.288400+00:00",
+              "state_opinion": {
+                "agent_name": "state",
+                "conclusion": "전달된 관찰(현재성 보장 아님): 피로 낮음",
+                "confidence": 0.95,
+                "risks": [],
+                "needs_user_input": true,
+                "result_status": "NEEDS_INPUT",
+                "rationale_for_review": null,
+                "claim_reviews": [],
+                "candidate_contract": null,
+                "reasoning_checks": []
+              },
+              "recommendation_evidence": [
+                {
+                  "source_type": "utterance",
+                  "summary": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+                  "evidence_ref": "current",
+                  "observed_at": null,
+                  "interpretation": false,
+                  "relevance": null
+                },
+                {
+                  "source_type": "state",
+                  "summary": "body: fatigue=0.2; time_basis=recorded_at; actual_observed_at=unknown",
+                  "evidence_ref": "body_source",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": null
+                },
+                {
+                  "source_type": "memory",
+                  "summary": "공부 전에 신체 부담을 확인하는 편이 좋아.",
+                  "evidence_ref": "memory_0",
+                  "observed_at": null,
+                  "interpretation": true,
+                  "relevance": 0.95
+                }
+              ],
+              "activity_method_contracts": {
+                "study": {
+                  "start_activity": "현재 활동의 작은 범위에 착수하기",
+                  "prepare_activity": "착수 전 할 일을 나누고 준비하기"
+                }
+              },
+              "state_evidence_dependencies": [
+                "body_source"
+              ],
+              "review_facts": [
+                {
+                  "key": "body_source.fatigue",
+                  "source_ref": "body_source",
+                  "subject_ref": "body_source",
+                  "predicate": "fatigue",
+                  "value": "0.2",
+                  "time_scope": "unknown",
+                  "basis": "reported",
+                  "relation": "observation"
+                },
+                {
+                  "key": "memory_0.source_text",
+                  "source_ref": "memory_0",
+                  "subject_ref": "memory_0",
+                  "predicate": "source_text",
+                  "value": "공부 전에 신체 부담을 확인하는 편이 좋아.",
+                  "time_scope": "unknown",
+                  "basis": "unknown",
+                  "relation": "observation"
+                }
+              ]
+            }
+          ],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "전달된 관찰(현재성 보장 아님): 피로 낮음",
+                  "confidence": 0.95,
+                  "evidence": [
+                    {
+                      "source_type": "state",
+                      "summary": "body: fatigue=0.2; time_basis=recorded_at; actual_observed_at=unknown",
+                      "evidence_ref": "body_source",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": null
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, cognitive"
+                    },
+                    {
+                      "code": "unknown_observation_time",
+                      "summary": "관찰 시각 미상: body"
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": {
+                  "agent_name": "recommendation",
+                  "conclusion": "21분 공부해볼까요?",
+                  "confidence": 0.8,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "state",
+                      "summary": "body: fatigue=0.2; time_basis=recorded_at; actual_observed_at=unknown",
+                      "evidence_ref": "body_source",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "memory",
+                      "summary": "공부 전에 신체 부담을 확인하는 편이 좋아.",
+                      "evidence_ref": "memory_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 0.95
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "contextual_selection",
+                      "summary": "{\"goal\":\"study\",\"budget_seconds\":null,\"state\":[],\"transitions\":[],\"goal_refs\":[],\"preference_refs\":[],\"constraint_refs\":[],\"conflicts\":[],\"unknown\":[\"value\",\"preference\",\"available_time\"],\"reasons\":{\"0\":[\"primary\"],\"1\":[\"alternative\"]}}"
+                    },
+                    {
+                      "code": "historical_evidence",
+                      "summary": "과거 해석/사용자 진술은 참고 근거이며 현재 사실이나 상대 의도의 확정이 아닙니다."
+                    },
+                    {
+                      "code": "partial_state",
+                      "summary": "상태 관찰이 일부 부족합니다. 누락된 상태를 추론하지 않습니다."
+                    }
+                  ],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "21분 공부해볼까요?"
+                    },
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "9분 공부해볼까요?"
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": "현재 다시 요청한 선택 범위의 후보입니다.",
+                  "claim_reviews": [],
+                  "candidate_contract": "bounded_behavior",
+                  "reasoning_checks": [
+                    {
+                      "location": "candidate",
+                      "candidate_index": 0,
+                      "text": "21분 공부해볼까요?",
+                      "premise_keys": [
+                        "memory_0.source_text"
+                      ],
+                      "subject_ref": "candidate_0",
+                      "predicate": "ranking",
+                      "value": "preferred",
+                      "time_scope": "current",
+                      "basis": "conditional",
+                      "quantifier": "instance",
+                      "derivation": "direct"
+                    },
+                    {
+                      "location": "candidate",
+                      "candidate_index": 1,
+                      "text": "9분 공부해볼까요?",
+                      "premise_keys": [
+                        "memory_0.source_text"
+                      ],
+                      "subject_ref": "candidate_1",
+                      "predicate": "ranking",
+                      "value": "preferred",
+                      "time_scope": "current",
+                      "basis": "conditional",
+                      "quantifier": "instance",
+                      "derivation": "direct"
+                    }
+                  ],
+                  "resolution": null
+                },
+                "critic_opinion": {
+                  "agent_name": "critic",
+                  "conclusion": "PASS: 지원하는 검사 범위에서 추가 우려를 찾지 못했습니다. 의미 전체의 보증은 아닙니다.",
+                  "confidence": 0.8,
+                  "evidence": [],
+                  "risks": [],
+                  "suggested_actions": [],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [
+                    {
+                      "input_sha256": "7a0b5f64e9cd1590164e5ae704e0dd34d79092dbab4e8b7c3db4d184d03f0f76",
+                      "location": "candidate",
+                      "candidate_index": 0,
+                      "reviewed_text": "21분 공부해볼까요?",
+                      "issues": [],
+                      "reviewed_arguments": [
+                        {
+                          "check": {
+                            "location": "candidate",
+                            "candidate_index": 0,
+                            "text": "21분 공부해볼까요?",
+                            "premise_keys": [
+                              "memory_0.source_text"
+                            ],
+                            "subject_ref": "candidate_0",
+                            "predicate": "ranking",
+                            "value": "preferred",
+                            "time_scope": "current",
+                            "basis": "conditional",
+                            "quantifier": "instance",
+                            "derivation": "direct"
+                          },
+                          "evidence_refs": [
+                            "memory_0"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "input_sha256": "7a0b5f64e9cd1590164e5ae704e0dd34d79092dbab4e8b7c3db4d184d03f0f76",
+                      "location": "candidate",
+                      "candidate_index": 1,
+                      "reviewed_text": "9분 공부해볼까요?",
+                      "issues": [],
+                      "reviewed_arguments": [
+                        {
+                          "check": {
+                            "location": "candidate",
+                            "candidate_index": 1,
+                            "text": "9분 공부해볼까요?",
+                            "premise_keys": [
+                              "memory_0.source_text"
+                            ],
+                            "subject_ref": "candidate_1",
+                            "predicate": "ranking",
+                            "value": "preferred",
+                            "time_scope": "current",
+                            "basis": "conditional",
+                            "quantifier": "instance",
+                            "derivation": "direct"
+                          },
+                          "evidence_refs": [
+                            "memory_0"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "input_sha256": "7a0b5f64e9cd1590164e5ae704e0dd34d79092dbab4e8b7c3db4d184d03f0f76",
+                      "location": "rationale",
+                      "candidate_index": null,
+                      "reviewed_text": "현재 다시 요청한 선택 범위의 후보입니다.",
+                      "issues": [],
+                      "reviewed_arguments": []
+                    }
+                  ],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "arbitrator_opinion": {
+                  "agent_name": "arbitrator",
+                  "conclusion": "대안의 비교와 전제에는 아직 확인되지 않은 조건이 있어요. 어느 쪽이 더 낫다고 확정하지 않고 기존 선택지를 남겼습니다. 결과나 수행 가능성을 보장하지 않습니다.",
+                  "confidence": 0.8,
+                  "evidence": [
+                    {
+                      "source_type": "utterance",
+                      "summary": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+                      "evidence_ref": "current",
+                      "observed_at": null,
+                      "interpretation": false,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "state",
+                      "summary": "body: fatigue=0.2; time_basis=recorded_at; actual_observed_at=unknown",
+                      "evidence_ref": "body_source",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": null
+                    },
+                    {
+                      "source_type": "memory",
+                      "summary": "공부 전에 신체 부담을 확인하는 편이 좋아.",
+                      "evidence_ref": "memory_0",
+                      "observed_at": null,
+                      "interpretation": true,
+                      "relevance": 0.95
+                    }
+                  ],
+                  "risks": [
+                    {
+                      "code": "partial_state",
+                      "summary": "참고한 상태가 부분적이거나 confidence가 unknown입니다. 누락을 채우지 않습니다."
+                    }
+                  ],
+                  "suggested_actions": [
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 21분 공부해볼까요?"
+                    },
+                    {
+                      "type": "recommendation",
+                      "intent": "suggest_recommendation",
+                      "mode": "suggest",
+                      "summary": "선택 후보: 9분 공부해볼까요?"
+                    }
+                  ],
+                  "needs_user_input": false,
+                  "result_status": "OK",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": {
+                    "input_sha256": "7a0b5f64e9cd1590164e5ae704e0dd34d79092dbab4e8b7c3db4d184d03f0f76",
+                    "outcome": "conditional",
+                    "selected_candidate_ids": [
+                      "4b2431b45076981749e9a4ed30710590793d18197b0494ba125ec6a3d9afac21",
+                      "9259446143d34efbda846ee2cb637a6c1745594a30174e1490fb96cf0c32eb2c"
+                    ],
+                    "candidates": [
+                      {
+                        "candidate_id": "4b2431b45076981749e9a4ed30710590793d18197b0494ba125ec6a3d9afac21",
+                        "candidate_index": 0,
+                        "status": "conditional",
+                        "issue_codes": [],
+                        "conditions": [
+                          "ranking: preferred (미확인)"
+                        ]
+                      },
+                      {
+                        "candidate_id": "9259446143d34efbda846ee2cb637a6c1745594a30174e1490fb96cf0c32eb2c",
+                        "candidate_index": 1,
+                        "status": "conditional",
+                        "issue_codes": [],
+                        "conditions": [
+                          "ranking: preferred (미확인)"
+                        ]
+                      }
+                    ],
+                    "repairs": [],
+                    "considerations": [
+                      {
+                        "check": {
+                          "location": "candidate",
+                          "candidate_index": 0,
+                          "text": "21분 공부해볼까요?",
+                          "premise_keys": [
+                            "memory_0.source_text"
+                          ],
+                          "subject_ref": "candidate_0",
+                          "predicate": "ranking",
+                          "value": "preferred",
+                          "time_scope": "current",
+                          "basis": "conditional",
+                          "quantifier": "instance",
+                          "derivation": "direct"
+                        },
+                        "evidence_refs": [
+                          "memory_0"
+                        ],
+                        "candidate_id": "4b2431b45076981749e9a4ed30710590793d18197b0494ba125ec6a3d9afac21",
+                        "status": "conditional"
+                      },
+                      {
+                        "check": {
+                          "location": "candidate",
+                          "candidate_index": 1,
+                          "text": "9분 공부해볼까요?",
+                          "premise_keys": [
+                            "memory_0.source_text"
+                          ],
+                          "subject_ref": "candidate_1",
+                          "predicate": "ranking",
+                          "value": "preferred",
+                          "time_scope": "current",
+                          "basis": "conditional",
+                          "quantifier": "instance",
+                          "derivation": "direct"
+                        },
+                        "evidence_refs": [
+                          "memory_0"
+                        ],
+                        "candidate_id": "9259446143d34efbda846ee2cb637a6c1745594a30174e1490fb96cf0c32eb2c",
+                        "status": "conditional"
+                      }
+                    ],
+                    "execution_authority": "none",
+                    "rerun_authority": "none"
+                  }
+                },
+                "pipeline_status": "COMPLETED",
+                "failed_stage": null,
+                "failure_kind": null
+              },
+              "complete": true,
+              "links": [
+                {
+                  "domain": "body",
+                  "ref": "body_source",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "MODEL_REPORTED_USED"
+                },
+                {
+                  "domain": "memory",
+                  "ref": "memory_0",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "MODEL_REPORTED_USED"
+                }
+              ]
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 1,
+          "input_chars": [
+            11903
+          ],
+          "schema_chars": [
+            7407
+          ],
+          "response": {
+            "reply": "대안의 비교와 전제에는 아직 확인되지 않은 조건이 있어요. 어느 쪽이 더 낫다고 확정하지 않고 기존 선택지를 남겼습니다. 결과나 수행 가능성을 보장하지 않습니다.\n- 선택 후보: 21분 공부해볼까요?\n- 선택 후보: 9분 공부해볼까요?",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "e40e418d-6b56-45a7-b884-a308149cfd98",
+            "user_message_id": "b5e83106-de28-4129-aeb3-03014108c161",
+            "request_id": "aafe9462-b233-433a-9d21-98116d5f33e2",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        },
+        {
+          "provider_calls": {
+            "memory": 1,
+            "emotion": 1,
+            "body": 1,
+            "cognitive": 1,
+            "schedule": 1,
+            "object": 1,
+            "goal": 1
+          },
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "arbitrator_calls": 1,
+          "decision_sizes": [
+            {
+              "input_chars": 4366,
+              "output_chars": 2729
+            }
+          ],
+          "critic_calls": 1,
+          "review_counts": [
+            {
+              "candidates": 2,
+              "frames": 3
+            }
+          ]
+        },
+        {
+          "path": "/chat",
+          "request": {
+            "text": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+            "conversation_id": "e40e418d-6b56-45a7-b884-a308149cfd98",
+            "request_id": "aafe9462-b233-433a-9d21-98116d5f33e2"
+          },
+          "http": 200,
+          "response": {
+            "reply": "대안의 비교와 전제에는 아직 확인되지 않은 조건이 있어요. 어느 쪽이 더 낫다고 확정하지 않고 기존 선택지를 남겼습니다. 결과나 수행 가능성을 보장하지 않습니다.\n- 선택 후보: 21분 공부해볼까요?\n- 선택 후보: 9분 공부해볼까요?",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "e40e418d-6b56-45a7-b884-a308149cfd98",
+            "user_message_id": "b5e83106-de28-4129-aeb3-03014108c161",
+            "request_id": "aafe9462-b233-433a-9d21-98116d5f33e2",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          },
+          "SQL": 22,
+          "DML": 1,
+          "elapsed_ms": 35.07
+        },
+        {
+          "joint_input": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+          "model_input": [],
+          "pipeline": [],
+          "actual_model": "NOT_RUN",
+          "model_calls": 0,
+          "input_chars": [],
+          "schema_chars": [],
+          "response": {
+            "reply": "대안의 비교와 전제에는 아직 확인되지 않은 조건이 있어요. 어느 쪽이 더 낫다고 확정하지 않고 기존 선택지를 남겼습니다. 결과나 수행 가능성을 보장하지 않습니다.\n- 선택 후보: 21분 공부해볼까요?\n- 선택 후보: 9분 공부해볼까요?",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "처음에는 쉬기로 했어. 지금은 현재 몸 상태를 참고해서 공부 시작 범위의 추천 부탁해.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "e40e418d-6b56-45a7-b884-a308149cfd98",
+            "user_message_id": "b5e83106-de28-4129-aeb3-03014108c161",
+            "request_id": "aafe9462-b233-433a-9d21-98116d5f33e2",
+            "proposal_view": {
+              "content_role": "proposal",
+              "activity_evidence": "not_established_by_this_proposal",
+              "execution_authority": "none"
+            }
+          }
+        },
+        {
+          "provider_calls": {},
+          "scope": "Bridge calls; source/execution revalidation is included in SQL, not in this count"
+        },
+        {
+          "arbitrator_calls": 0,
+          "decision_sizes": [],
+          "critic_calls": 0,
+          "review_counts": []
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 1,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

@@ -1,0 +1,431 @@
+{
+  "subject": "C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130",
+  "results": [
+    {
+      "id": "RT01",
+      "status": "FAIL",
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\d2_object_acceptance_tests.py\", line 379, in run\n    cases[key](c)\n    ~~~~~~~~~~^^^\n  File \"C:\\Users\\qmzx3\\noie-worktrees\\ad-integration-20261130\\backend\\evals\\relationship_target_tests.py\", line 57, in original\n    c.assertEqual(len(calls), 1)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 925, in assertEqual\n    assertion_func(first, second, msg=msg)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\unittest\\case.py\", line 918, in _baseAssertEqual\n    raise self.failureException(msg)\nAssertionError: 0 != 1\n",
+      "observations": [
+        {
+          "path": "/agent/tool-plan",
+          "request": {
+            "actions": [
+              {
+                "type": "relationship",
+                "intent": "record_relationship_event",
+                "mode": "record",
+                "reason": "Explicit synthetic source report",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "execution_order": 1,
+                "arguments": {
+                  "records": [
+                    {
+                      "person_label": "민수",
+                      "identity_kind": "named",
+                      "record_kind": "social_relation",
+                      "relationship_type": "friend",
+                      "meaning_relation_type": null,
+                      "relationship_statement": "민수는 내 친구야.",
+                      "temporal_scope": "current",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "http": 200,
+          "response": {
+            "plans": [
+              {
+                "action_id": "4eefd0ce-0442-4d1c-90f0-24e13efc6ac4",
+                "action_type": "relationship",
+                "intent": "record_relationship_event",
+                "tool_name": "record_relationship_event",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "7f2418a240d475894d2027937ff819d55f83f1f8efd024cfb25b8f3bdf505132",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "records": [
+                    {
+                      "person_label": "민수",
+                      "identity_kind": "named",
+                      "record_kind": "social_relation",
+                      "relationship_type": "friend",
+                      "meaning_relation_type": null,
+                      "relationship_statement": "민수는 내 친구야.",
+                      "temporal_scope": "current",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              }
+            ],
+            "all_valid": true,
+            "execution_enabled": false
+          },
+          "SQL": 0,
+          "DML": 0,
+          "elapsed_ms": 12.61
+        },
+        {
+          "path": "/agent/actions/plan",
+          "request": {
+            "user_id": "e6b19225-f07d-4f57-9055-d7160452db48",
+            "conversation_id": "07f18e26-cc7c-4da6-b386-d9cefd5425af",
+            "message_id": "ba642d3f-b603-422d-b5aa-ab336e44e977",
+            "plans": [
+              {
+                "action_id": "4eefd0ce-0442-4d1c-90f0-24e13efc6ac4",
+                "action_type": "relationship",
+                "intent": "record_relationship_event",
+                "tool_name": "record_relationship_event",
+                "mode": "record",
+                "status": "ready",
+                "confidence": 0.95,
+                "requires_confirmation": false,
+                "confirmation_status": "not_required",
+                "confirmation_id": null,
+                "confirmed_at": null,
+                "execution_order": 1,
+                "idempotency_key": "7f2418a240d475894d2027937ff819d55f83f1f8efd024cfb25b8f3bdf505132",
+                "implemented": true,
+                "can_execute": false,
+                "policy_messages": [],
+                "arguments": {
+                  "records": [
+                    {
+                      "person_label": "민수",
+                      "identity_kind": "named",
+                      "record_kind": "social_relation",
+                      "relationship_type": "friend",
+                      "meaning_relation_type": null,
+                      "relationship_statement": "민수는 내 친구야.",
+                      "temporal_scope": "current",
+                      "confidence": 0.95
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "http": 201,
+          "response": [
+            {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "6e9351ee-4819-4614-a1ed-2c89b7a047bb",
+              "user_id": "e6b19225-f07d-4f57-9055-d7160452db48",
+              "conversation_id": "07f18e26-cc7c-4da6-b386-d9cefd5425af",
+              "message_id": "ba642d3f-b603-422d-b5aa-ab336e44e977",
+              "action_id": "4eefd0ce-0442-4d1c-90f0-24e13efc6ac4",
+              "tool_name": "record_relationship_event",
+              "action_type": "relationship",
+              "intent": "record_relationship_event",
+              "mode": "record",
+              "status": "ready",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "7f2418a240d475894d2027937ff819d55f83f1f8efd024cfb25b8f3bdf505132",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": null,
+              "lease_expires_at": null,
+              "attempt_count": 0,
+              "result": null,
+              "arguments": {
+                "records": [
+                  {
+                    "person_label": "민수",
+                    "identity_kind": "named",
+                    "record_kind": "social_relation",
+                    "relationship_type": "friend",
+                    "meaning_relation_type": null,
+                    "relationship_statement": "민수는 내 친구야.",
+                    "temporal_scope": "current",
+                    "confidence": 0.95
+                  }
+                ]
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:51:16Z",
+              "updated_at": "2026-12-04T06:51:16Z",
+              "completed_at": null,
+              "cancelled_at": null
+            }
+          ],
+          "SQL": 6,
+          "DML": 1,
+          "elapsed_ms": 21.81
+        },
+        {
+          "path": "/agent/actions/4eefd0ce-0442-4d1c-90f0-24e13efc6ac4/execute",
+          "request": {
+            "user_id": "e6b19225-f07d-4f57-9055-d7160452db48"
+          },
+          "http": 200,
+          "response": {
+            "action": {
+              "daily_confirmation": null,
+              "daily_revision_review": null,
+              "id": "6e9351ee-4819-4614-a1ed-2c89b7a047bb",
+              "user_id": "e6b19225-f07d-4f57-9055-d7160452db48",
+              "conversation_id": "07f18e26-cc7c-4da6-b386-d9cefd5425af",
+              "message_id": "ba642d3f-b603-422d-b5aa-ab336e44e977",
+              "action_id": "4eefd0ce-0442-4d1c-90f0-24e13efc6ac4",
+              "tool_name": "record_relationship_event",
+              "action_type": "relationship",
+              "intent": "record_relationship_event",
+              "mode": "record",
+              "status": "completed",
+              "confidence": 0.95,
+              "requires_confirmation": false,
+              "execution_order": 1,
+              "idempotency_key": "7f2418a240d475894d2027937ff819d55f83f1f8efd024cfb25b8f3bdf505132",
+              "confirmation_status": "not_required",
+              "confirmation_id": null,
+              "confirmed_at": null,
+              "rejected_at": null,
+              "processing_started_at": "2026-12-04T06:51:16.783159Z",
+              "lease_expires_at": null,
+              "attempt_count": 1,
+              "result": {
+                "outcome": "relationship_recorded",
+                "data": {
+                  "relationship_event_ids": [
+                    "dc84a64c-aa5d-426c-a429-d014db735e8d"
+                  ],
+                  "recorded": true
+                }
+              },
+              "arguments": {
+                "records": [
+                  {
+                    "person_label": "민수",
+                    "identity_kind": "named",
+                    "record_kind": "social_relation",
+                    "relationship_type": "friend",
+                    "meaning_relation_type": null,
+                    "relationship_statement": "민수는 내 친구야.",
+                    "temporal_scope": "current",
+                    "confidence": 0.95
+                  }
+                ]
+              },
+              "error_message": null,
+              "created_at": "2026-12-04T06:51:16Z",
+              "updated_at": "2026-12-04T06:51:16Z",
+              "completed_at": "2026-12-04T06:51:16.803445Z",
+              "cancelled_at": null
+            },
+            "executor_called": true,
+            "fenced": false,
+            "can_retry": false
+          },
+          "SQL": 21,
+          "DML": 3,
+          "elapsed_ms": 43.34
+        },
+        {
+          "path": "/chat",
+          "request": {
+            "text": "민수에게 연락할지 잠깐 기다릴지 추천해줘.",
+            "conversation_id": "07f18e26-cc7c-4da6-b386-d9cefd5425af",
+            "request_id": "a8dc7f5c-7803-4d3d-bd74-15e7d3caea3d"
+          },
+          "http": 200,
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "민수에게 연락할지 잠깐 기다릴지 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "07f18e26-cc7c-4da6-b386-d9cefd5425af",
+            "user_message_id": "2cfb4310-d8af-4256-b290-efcfa3c643a2",
+            "request_id": "a8dc7f5c-7803-4d3d-bd74-15e7d3caea3d"
+          },
+          "SQL": 328,
+          "DML": 6,
+          "elapsed_ms": 453.52
+        },
+        {
+          "joint_input": "민수에게 연락할지 잠깐 기다릴지 추천해줘.",
+          "model_input": [],
+          "pipeline": [
+            {
+              "result": {
+                "state_opinion": {
+                  "agent_name": "state",
+                  "conclusion": "상태 정보가 부족해 종합할 수 없습니다.",
+                  "confidence": null,
+                  "evidence": [],
+                  "risks": [
+                    {
+                      "code": "partial_context",
+                      "summary": "관찰 정보 없음: emotion, body, cognitive"
+                    },
+                    {
+                      "code": "insufficient_context",
+                      "summary": "종합에 사용할 상태 관찰이 없습니다."
+                    }
+                  ],
+                  "suggested_actions": [],
+                  "needs_user_input": true,
+                  "result_status": "NEEDS_INPUT",
+                  "rationale_for_review": null,
+                  "claim_reviews": [],
+                  "candidate_contract": null,
+                  "reasoning_checks": [],
+                  "resolution": null
+                },
+                "recommendation_opinion": null,
+                "critic_opinion": null,
+                "arbitrator_opinion": null,
+                "pipeline_status": "FAILED",
+                "failed_stage": "recommendation",
+                "failure_kind": "exception"
+              },
+              "complete": true,
+              "links": [
+                {
+                  "domain": "relationship",
+                  "ref": "relationship_0",
+                  "validity": "VERIFIED_SOURCE",
+                  "usage": "SUPPLIED_TO_ADAPTER"
+                }
+              ]
+            }
+          ],
+          "actual_model": "NOT_RUN",
+          "model_calls": 0,
+          "input_chars": [],
+          "schema_chars": [],
+          "response": {
+            "reply": "추천의 근거와 형식을 확인하지 못해 이번 제안은 보류할게.",
+            "state_summary": "Synthetic state",
+            "analysis": {
+              "input": "민수에게 연락할지 잠깐 기다릴지 추천해줘.",
+              "user_view": {
+                "primary_axis": {
+                  "like": "Mid",
+                  "dislike": "Low"
+                },
+                "emotion_axis": {
+                  "F": "Low",
+                  "A": "Low",
+                  "D": "Low",
+                  "J": "Low",
+                  "C": "Low",
+                  "G": "Low",
+                  "T": "Low",
+                  "R": "Low"
+                },
+                "state_summary": "Synthetic state",
+                "emotionOwner": null,
+                "analysisPerspective": null,
+                "subjectScope": null,
+                "selfRelevance": null
+              },
+              "admin_view": {
+                "primary_axis": {
+                  "like": 0.4,
+                  "dislike": 0.1
+                },
+                "emotion_axis": {
+                  "F": 0.1,
+                  "A": 0.1,
+                  "D": 0.1,
+                  "J": 0.1,
+                  "C": 0.1,
+                  "G": 0.1,
+                  "T": 0.1,
+                  "R": 0.1
+                }
+              },
+              "source": "rule_based",
+              "save_decision": null,
+              "emotionOwner": null,
+              "analysisPerspective": null,
+              "subjectScope": null,
+              "selfRelevance": null
+            },
+            "source": "rule_based",
+            "checkpoint_draft": null,
+            "conversation_id": "07f18e26-cc7c-4da6-b386-d9cefd5425af",
+            "user_message_id": "2cfb4310-d8af-4256-b290-efcfa3c643a2",
+            "request_id": "a8dc7f5c-7803-4d3d-bd74-15e7d3caea3d"
+          }
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "network_attempts": 0,
+    "subprocess_attempts": 0,
+    "non_ram_database_attempts": 0,
+    "environment_file_attempts": 0,
+    "ram_connections": 1,
+    "paid_calls": 0,
+    "runner_retries": 0
+  },
+  "actual_model": "NOT_RUN",
+  "scope": "Actual product RAM/ASGI with synthetic callbacks"
+}

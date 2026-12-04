@@ -1,0 +1,89 @@
+{
+  "status": "PROPOSAL_ONLY; paid execution NOT authorized",
+  "model": "gpt-6-luna",
+  "endpoint": "Responses API; existing isolated Integration Test project only",
+  "settings": "Preserve current per-role settings, no new model or reasoning-effort increase",
+  "cases": [
+    {
+      "id": "corrected-place-purpose-experience",
+      "source": "docs/evidence/ad-consolidated-intelligence-20261202/DOMAINS_FROZEN.json",
+      "scope": "One actual final /chat, corrected selected Identity and reading preference/negative experience; concrete attributed suggestion, not only a question"
+    },
+    {
+      "id": "Relationship-current-choice",
+      "source": "docs/evidence/ad-consolidated-intelligence-20261202/CASES_FROZEN.json",
+      "scope": "One actual final /chat after equivalent verified synthetic friend-report setup; contact/wait comparison, no inference of other's intent or contact execution"
+    },
+    {
+      "id": "corrected-experience-judgment",
+      "source": "docs/evidence/ad-consolidated-intelligence-20261202/DOMAINS_FROZEN.json",
+      "scope": "One actual final /chat after original approved experience rebind setup; valid conditional judgment, no assumed present fault/ownership or forced purchase"
+    }
+  ],
+  "before_dispatch": [
+    "Explicit user approval of this complete batch and its bounds; do not auto-spend historical balance",
+    "Verify exact committed product/test hashes and original input/Assertion; no expected answers in model prompts",
+    "Use synthetic accounts/data only and real existing setup validation; verify original source/evidence semantics after remapping test IDs",
+    "Validate all three fixtures and reserve the entire batch before dispatch; serial only",
+    "Use existing per-request product budgets, source checks, bounded reconsideration and final reviewers unchanged"
+  ],
+  "expected": {
+    "normal_generations": 21,
+    "cold_count_api_requests": 42,
+    "with_one_reconsideration_each_generations": 24,
+    "with_one_reconsideration_each_api_requests": 48,
+    "model_input_tokens_estimate": [110000, 180000],
+    "output_reservation_normal_to_reconsidered": [172032, 196608],
+    "note": "Estimate from prior 7-generation Place/Object paths, not an exact count or guaranteed model result"
+  },
+  "maximum": {
+    "cases": 3,
+    "generations_each": 9,
+    "generations_total": 27,
+    "api_requests_including_counts": 54,
+    "model_input_count_each": 31744,
+    "generation_accounting_each": 32768,
+    "output_each": 8192,
+    "output_reservation_total": 221184,
+    "input_counted_or_reserved_total": 2266112,
+    "conservative_increment_usd": "2.60840448"
+  },
+  "reservation_basis": {
+    "scope": "Existing ReservationPool, single serial batch on explicit future approval; case counters limited to 9 each",
+    "input_formula": "27 * (31744 + 32768) + 524288",
+    "usd_formula": "(2266112 * 0.99 + 221184 * 1.65) / 1000000",
+    "shared": "Only one outstanding count-request reservation headroom",
+    "not_shared": "Evidence, user permissions, approval, source validation or stale result caches",
+    "internal_generation_ceiling": 336,
+    "internal_api_ceiling": 676,
+    "old_30_generation_proposal": "REJECTED before dispatch: cumulative337 exceeds internal336",
+    "historical_rates_only": true,
+    "invoice": "NOT_QUERIED"
+  },
+  "cumulative_if_max_used": {
+    "api_requests": 630,
+    "generations": 334,
+    "input_counted_or_reserved": 6433488,
+    "conservative_upper_usd": "6.85652352",
+    "first_401_reservation_retained": true
+  },
+  "stop": [
+    "Source/owner/permission/revision/fixture mismatch before generation",
+    "Unknown usage or authentication/access failure: stop batch, retain reservation, no repeated probe",
+    "Per-case9 or batch27 generations /54 API / token / cost cap would be exceeded",
+    "Input exceeds supported bound: do not delete mandatory schema/evidence to fit",
+    "No retries until success; evaluate each original case once and retain semantic FAIL/abstention",
+    "Same-request replay or restore attempts a new model generation"
+  ],
+  "excluded": [
+    "Previously accepted model/recording/phone/PostgreSQL cases",
+    "C3: original discriminating context remains HOLD",
+    "New independent LLM Critic/Arbitrator Agents or unrelated standalone intelligence certification",
+    "SELF, MIRROR, Experience Loop and other research",
+    "Operating credentials/data, DB changes, push, merge and deployment"
+  ],
+  "actual_api_requests_this_task": 0,
+  "actual_cost_usd_this_task": "0",
+  "integration": "PARTIAL",
+  "release": "BLOCKED"
+}

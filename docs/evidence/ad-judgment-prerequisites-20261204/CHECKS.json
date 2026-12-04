@@ -1,0 +1,57 @@
+{
+  "product_commit": "58c4df64933c17196c8c58af3fffc33e27d0ea80",
+  "source_commit_match": 6,
+  "AST": "PASS6 product/test files",
+  "typescript": {
+    "status": "PASS",
+    "expo": "48.0.21",
+    "react_native": "0.71.14",
+    "temporary_junction_removed": true,
+    "install": false
+  },
+  "focused": {
+    "contract_final": {
+      "pass": 7,
+      "fail": 2,
+      "failed": [
+        "RT08 fixture omitted existing reconsideration",
+        "RT09 fixture argv rewritten"
+      ]
+    },
+    "supplement": {
+      "pass": 2,
+      "fail": 0,
+      "ids": [
+        "RT08",
+        "RT09"
+      ]
+    },
+    "unique_final_contracts": 9,
+    "not_a_single_nine_pass_execution": true,
+    "includes_existing_relationship_state_regression": 1
+  },
+  "direct_regressions": {
+    "Memory": [
+      "DA",
+      "DE"
+    ],
+    "Critic": [
+      "LP02"
+    ],
+    "Arbitrator": [
+      "Z02"
+    ],
+    "pass": 4,
+    "fail": 0
+  },
+  "model_intelligence": "NOT_RUN; actual original semantic FAILs retained",
+  "chrome": "NOT_RUN; no client renderer or restore source changed",
+  "iPhone": "NOT_RUN; no repeated device verification",
+  "budget_proof": "PASS; original ledger and halt preserved",
+  "new_API": 0,
+  "new_cost_usd": "0",
+  "ledger_sha256": "33fa1fa38ed9b760d3f611a5548306aa87115884679ab8bcf5a85d049a7edcac",
+  "release": "BLOCKED",
+  "integration": "PARTIAL",
+  "secret_marker_scan": "PASS; no databases, private keys or token files selected"
+}

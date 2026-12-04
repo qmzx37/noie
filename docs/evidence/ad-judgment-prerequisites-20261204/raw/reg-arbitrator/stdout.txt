@@ -1,0 +1,6 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "7b214c7dcffcf3aed8aa690b"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "7b214c7dcffcf3aed8aa690b", "elapsed_ms": 0.07}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "7b214c7dcffcf3aed8aa690b"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "7b214c7dcffcf3aed8aa690b", "elapsed_ms": 69.77}
+Z02 PASS

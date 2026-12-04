@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "Offline arithmetic, not API execution or execution approval",
+  "batch_allocation": {
+    "requests": 54,
+    "generations": 27,
+    "input_tokens": 2266112,
+    "usd": 2.60840448
+  },
+  "output_reservation": 221184,
+  "per_case_generation_cap": 9,
+  "existing_generation_ceiling": 336,
+  "rejected_30_generation_plan": true,
+  "original_halt_preserved": "approved_residual_batch_completed",
+  "paid_execution_authorized": false,
+  "serial_only": true,
+  "unknown_usage_not_released": true,
+  "original_401_unchanged": true,
+  "ledger_sha256": "33fa1fa38ed9b760d3f611a5548306aa87115884679ab8bcf5a85d049a7edcac",
+  "new_actual_requests": 0,
+  "new_actual_cost_usd": "0"
+}
