@@ -16,7 +16,7 @@ from agent.place_suggestion import PlaceSuggestion
 from agent.joint_judgment import JointPlan
 from agent.activity_question import ActivityQuestion
 
-from .recommendation_context import RecommendationContext, related_relationship, relationship_choice, relationship_evidence_summary, selected_memories
+from .recommendation_context import RecommendationContext, related_relationship, relationship_choice, relationship_evidence_summary, relationship_labels, selected_memories
 from .state_specialist import state_review_issues, fuse_state, with_fusion_summary, StateFusion
 from .schemas import AgentOpinion, ContractModel, OpinionEvidence, OpinionRisk, ShortText, SpecialistInput, SuggestedAction, ReasoningCheck
 from .specialist import SpecialistAgent
@@ -474,6 +474,10 @@ class RecommendationSpecialist(SpecialistAgent):
         if projected_state is not None:
             minimized = minimized.model_copy(update={"state_opinion": with_fusion_summary(projected_state, fusion)})
         available = {item.evidence_ref: item for item in evidence}
+        minimized._relationship_targets = {
+            f"relationship_{index}": tuple(relationship_labels(item, request.current_utterance))
+            for index, item in enumerate(request.relationships[:3]) if f"relationship_{index}" in available
+        }
         decision = self._reasoner(minimized, list(evidence))
         if not isinstance(decision, RecommendationDecision):
             raise TypeError("RecommendationDecision이 필요합니다.")
@@ -526,9 +530,11 @@ class RecommendationSpecialist(SpecialistAgent):
         else:recommendation = decision.recommendation
         semantic = decision.semantic_candidates
         if decision.semantic_profile is not None:
+            from .relationship_advice import semantic_target_refs
+            targets = semantic_target_refs(minimized, evidence)
             texts = [c.render(request.current_utterance) for c in semantic]
             if (not texts or texts != [recommendation.primary_action] + ([recommendation.alternative_action] if recommendation.alternative_action else [])
-                    or any(c.target_ref not in decision.used_evidence_refs or available[c.target_ref].source_type != "relationship" for c in semantic)
+                    or any(c.target_ref not in decision.used_evidence_refs or c.target_ref not in targets for c in semantic)
                     or recommendation.recommendation_kind != semantic_kind(semantic) or recommendation.reassess_after_minutes is not None):
                 raise ValueError("semantic_recommendation_mismatch")
         # 명백한 회피 문장만으로 된 후보는 성공으로 위장하지 않습니다. 새 후보/재호출 fallback은 없습니다.

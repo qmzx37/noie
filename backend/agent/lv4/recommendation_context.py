@@ -132,9 +132,8 @@ def contextual_person_question(question: str) -> bool:
     return bool(re.fullmatch(r"그 사람(?:에게|한테) 연락해 볼까[?？]", question.strip()))
 
 
-def related_relationship(item: RelationshipContext, question: str) -> bool:
-    """이름 등장만으로 전달하지 않습니다. 현재 선택과 연결된 진술만 제한적으로 참고합니다."""
-    # 이름의 부분 문자열(민수/민수진, 김민수)을 같은 사람으로 취급하지 않습니다.
+def relationship_labels(item: RelationshipContext, question: str) -> list[str]:
+    """기존 명시 label과 승인된 문맥 anchor만 재사용합니다."""
     names = [item.person_label, item.identity_anchor_label]
     # Relevance alone is not identity proof: Provider and H1 both require the same unique conversation anchor.
     if contextual_person_question(question):
@@ -142,7 +141,13 @@ def related_relationship(item: RelationshipContext, question: str) -> bool:
     role = re.search(r"(형|누나|언니|친구|선배|동료)$", item.identity_anchor_label or item.person_label)
     if role:
         names.append("그 " + role.group())
-    labels = "|".join(re.escape(label) for label in dict.fromkeys(names) if label)
+    return list(dict.fromkeys(label for label in names if label))
+
+
+def related_relationship(item: RelationshipContext, question: str) -> bool:
+    """이름 등장만으로 전달하지 않습니다. 현재 선택과 연결된 진술만 제한적으로 참고합니다."""
+    # 이름의 부분 문자열(민수/민수진, 김민수)을 같은 사람으로 취급하지 않습니다.
+    labels = "|".join(re.escape(label) for label in relationship_labels(item, question))
     label = rf"(?<![\w])(?:{labels})(?=\s|이랑|랑|와|과|하고|만나|처럼|같이|를|을|는|은|의|에게|한테|[.!?;,]|$)"
     clauses = re.split(r"[.!?;\n]", question)
     # 함께 할 행동/관계 선택과 의미적 참조를 구분합니다. 단순 이름 언급은 근거가 아닙니다.
@@ -182,9 +187,15 @@ def explicit_choice_labels(question: str) -> list[str]:
     return labels if len(labels) == 2 else []
 
 
+def direct_contact_labels(question: str) -> set[str]:
+    """직접 수신자 문법만 읽으며 label의 동일성이나 사용 권한은 확정하지 않습니다."""
+    return set(re.findall(r"(?<![\w])((?:그\s+)?[^\W_]+)(?:한테|에게)\s*연락", question))
+
+
 def relationship_choice(question: str) -> bool:
     """관계 선택의 이유를 검토자로 전달할 목적 표지만 검사합니다. 인물 동일성을 해결하지 않습니다."""
-    return bool(re.search(r"대화|이야기|연락|만날까", question) and re.search(r"랑|와|과|사람|형|선배|친구", question))
+    return bool(direct_contact_labels(question) or
+        (re.search(r"대화|이야기|연락|만날까", question) and re.search(r"랑|와|과|사람|형|선배|친구", question)))
 
 
 def relationship_history_question(question: str) -> bool:
@@ -211,6 +222,7 @@ class RecommendationContext(SpecialistInput):
     places: list[PlaceContext] = Field(default_factory=list, max_length=3)
     objects: list[ObjectContext] = Field(default_factory=list, max_length=1)
     goals: list[GoalContext] = Field(default_factory=list, max_length=1)
+    _relationship_targets: dict[str, tuple[str, ...]] = PrivateAttr(default_factory=dict)
 
     @model_validator(mode="after")
     def validate_state(self) -> "RecommendationContext":

@@ -414,16 +414,15 @@ class OpenAIRecommendationAdapter:
                 client.close()
 
     def _semantic(self, context, evidence):
-        from .relationship_advice import SemanticEnvelope, semantic_subject, semantic_kind, semantic_protocol_instruction
+        from .relationship_advice import SemanticEnvelope, semantic_target_refs, semantic_kind, semantic_protocol_instruction
         joint=any(e.source_type in {'state','memory'} for e in evidence)
         class JointEnvelope(SemanticEnvelope):
             # Joint context does not authorize a free-form causal or mental-state assertion.
             rationale: None
         envelope_type=JointEnvelope if joint else SemanticEnvelope
-        semantic_subject(context.current_utterance)
+        targets = sorted(semantic_target_refs(context, evidence))
         schema = envelope_type.model_json_schema()
         refs = [e.evidence_ref for e in evidence]
-        targets = [e.evidence_ref for e in evidence if e.source_type == "relationship"]
         for branch in schema["$defs"]["SemanticCandidate"]["anyOf"]:
             branch["properties"]["target_ref"]["enum"] = targets
         schema["properties"]["used_evidence_refs"]["items"]["enum"] = refs

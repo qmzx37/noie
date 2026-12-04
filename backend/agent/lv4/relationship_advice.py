@@ -34,11 +34,22 @@ def semantic_protocol_instruction():
 
 
 def semantic_subject(question):
-    aliases = set(re.findall(r"(그 (?:형|친구|사람)|아버지)(?:한테|에게)\s*연락", question))
-    mentioned = set(re.findall(r"그 (?:형|친구|사람)|아버지", question))
+    # 원문의 직접 수신자만 읽습니다. 실제 대상 권한은 별도 source-ref 결속으로 검증합니다.
+    from .recommendation_context import direct_contact_labels
+    aliases = direct_contact_labels(question)
+    mentioned = set(re.findall(r"그 (?:형|친구|사람)|아버지", question)) | aliases
     if len(aliases) != 1 or mentioned != aliases:
         raise ValueError("semantic_subject_ambiguous")
     return next(iter(aliases))
+
+
+def semantic_target_refs(context, evidence):
+    """선별된 관계 Context의 label과 모델용 opaque 참조를 정확히 결속합니다."""
+    subject = semantic_subject(context.current_utterance)
+    targets = {item.evidence_ref for item in evidence if item.source_type == "relationship"}
+    if not targets or any(subject not in context._relationship_targets.get(ref, ()) for ref in targets):
+        raise ValueError("semantic_subject_unbound")
+    return targets
 
 
 class SemanticCandidate(ContractModel):
