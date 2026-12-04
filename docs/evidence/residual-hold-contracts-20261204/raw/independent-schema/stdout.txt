@@ -1,0 +1,11 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "72ffe07bbb247628d53fc0cb"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "72ffe07bbb247628d53fc0cb", "elapsed_ms": 0.13}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "72ffe07bbb247628d53fc0cb"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "72ffe07bbb247628d53fc0cb", "elapsed_ms": 14.73}
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "a0af33509216555e3f8e01bb"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "a0af33509216555e3f8e01bb", "elapsed_ms": 0.22}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "a0af33509216555e3f8e01bb"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "a0af33509216555e3f8e01bb", "elapsed_ms": 51.84}
+OL03 PASS

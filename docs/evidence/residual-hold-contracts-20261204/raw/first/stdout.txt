@@ -1,0 +1,23 @@
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "3fd8c940e09b85d09296d0ae"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "3fd8c940e09b85d09296d0ae", "elapsed_ms": 0.26}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "3fd8c940e09b85d09296d0ae"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "3fd8c940e09b85d09296d0ae", "elapsed_ms": 57.6}
+OL01 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "fca01f096f36383694dfde0b"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "fca01f096f36383694dfde0b", "elapsed_ms": 0.67}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "fca01f096f36383694dfde0b"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "fca01f096f36383694dfde0b", "elapsed_ms": 55.13}
+OL02 PASS
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "6c68704c07782448a7463dfe"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "6c68704c07782448a7463dfe", "elapsed_ms": 0.17}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "6c68704c07782448a7463dfe"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "6c68704c07782448a7463dfe", "elapsed_ms": 55.87}
+[noie] lv4_production {"event": "reply_selected", "outcome": "fallback", "reason": "disabled"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "dd54b494ba5e8549eff3426d"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "dd54b494ba5e8549eff3426d", "elapsed_ms": 0.16}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "dd54b494ba5e8549eff3426d"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "dd54b494ba5e8549eff3426d", "elapsed_ms": 55.3}
+OL03 FAIL

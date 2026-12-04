@@ -1,0 +1,64 @@
+NOIE residual safety/legacy contracts - 2026-12-04 KST
+Product959bd7776cadc0627505ed4b958fbce2567b49bd; starting clean HEAD
+610c4b36c315ccbb307bef47649da66c19b6a549. Product unchanged, no product commit.
+
+Safe Mode
+Actual implementation commit662afe9e59cec549ba86a008db95fe682458b8fc, not the
+document's a1532238 base BEFORE the policy. The general free-prose deny function
+has identical normalized AST today. Initial comparison with the pre-policy base
+was different as expected; that reference-selection result is preserved separately.
+Existing supported-expression/publication/read/replay/Recovery evidence is reused.
+Later approved server-owned profiles are bounded exceptions, not arbitrary prose
+permission. This static comparison is NOT a new runtime safety/adoption PASS.
+Technical deny invariant retained; full adoption remains an explicit scope/loss
+acceptance decision. Original legitimate-expression/string FAILs remain unchanged.
+
+Behavior
+Original PG-R03 evidence explicitly has evidence_complete=false and
+grounding_complete=true; a policy was present. Do NOT call this failure merely
+an absent-policy problem. Some aggregate State inputs lacked sealed dependencies.
+Current bound_policy_deadline has identical normalized AST to the actual409
+verification product76afdc5. Complete evidence/grounding/policy are still required.
+Previously verified complete-material Recovery and C01-C08 report acknowledgement
+remain supported. Report acknowledgement is not adoption of an incomplete failed
+Recommendation seal. Original409 is correct fail-closed, not a new recovery bug.
+Current source/data cannot establish which missing aggregate facts were used at
+the historical decision. Full historical restoration/partial-result reuse needs
+an approved provenance contract or genuine missing proof, not a fabricated flag,
+Receipt, permission or fresh timestamp. Incomplete-aggregate support remains HOLD.
+
+Object: NEW guarded RAM/ASGI interactions, synthetic data only
+The tested gap is thing_request_source_binding missing from an older-style alias
+change Action, with its original Message, Receipt, Identity and audit retained.
+This differs from merely removing an Identity creation binding in prior OH01.
+OL01 PASS: current read404, incompatible Identity absent from catalog, completed
+Action execution/reuse409, whole fixture fingerprint unchanged and no backfill.
+OL02 PASS: pending experience-correction approval409 and already-approved report
+withdrawal execution409 after the gap; revision0, unchanged audit/data fingerprint.
+OL03 PASS: an independent valid Identity remains listed/readable and supplies only
+its own context; approved report correction then withdrawal creates two revisions,
+withdrawn facts/current context are empty, invalid legacy chain stays untouched.
+First run2 PASS/1 FAIL: OL03 incorrectly sent query=null; ThingSearch requires a
+string. Original422 result and runner retained. Only OL03 rerun with empty-string
+catalog search:1 PASS. Three unique final local contracts, not one three-case run.
+Network/subprocess/non-RAM DB/environment-file attempts0 and paid_calls0 in both
+runs. Existing local dependencies reused; no install. No real historical records
+were inspected, reconstructed, repaired or certified. Compatibility HOLD remains.
+
+Decisions needed, not implemented
+Recommended bounded disposition: explicitly adopt the restricted Safe Mode and
+its unsupported-expression losses; keep incomplete historical Behavior recovery
+as409/out of automatic adoption; exclude unverified Object chains from current
+inference/mutation while preserving audit and independent valid records.
+Alternatives: separately approve more source-bound expression coverage, a complete
+future aggregate-dependency snapshot contract, or a legacy quarantine/new-evidence
+re-attestation design. New evidence must not be called the missing historical hash.
+Do not silently exclude previously required compatibility or lift HOLD for release.
+No new product defect in executed scopes; no safety weakening or new feature.
+
+Previous PostgreSQL13 PASS/offline5 PASS and iPhone evidence reused, not repeated.
+No DB server, model, browser, Migration, operating access, push/merge/deploy.
+New paid API0, cost US$0. Existing576/307/4167376/upperUS$4.24811904 and401 reserve
+preserved. Broad existing HOLD, integration PARTIAL and Release BLOCKED retained.
+New test scripts/JSON/source match/diff checked; no product/mobile change, hence
+no unnecessary product suite or TypeScript rerun. See MANIFEST and CONTRACT_REVIEW.

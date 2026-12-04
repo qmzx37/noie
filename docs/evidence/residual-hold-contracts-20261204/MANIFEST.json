@@ -1,0 +1,193 @@
+{
+  "product": "959bd7776cadc0627505ed4b958fbce2567b49bd",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 21,
+      "sha256": "020690bc5bd5b90fc5e15d1ab7cbfee735a78cc4ff7e9315f3496eff8d36e93c"
+    },
+    {
+      "path": "CONTRACT_REVIEW.json",
+      "bytes": 3443,
+      "sha256": "13492aa6f4707a63140d4d50daffd04320ee58cead1811a70917d2f1ec66f9a5"
+    },
+    {
+      "path": "raw/first/EVIDENCE.json",
+      "bytes": 232200,
+      "sha256": "41ba7ab6325d6d943af0a360beeaa76154c4dc83394e3edff3feee87341ff98a"
+    },
+    {
+      "path": "raw/first/PROCESS.json",
+      "bytes": 85,
+      "sha256": "a7e40452ad32564da1fb89e3aa80b35ab3f96552b9fda83a71eeeffd27c8f03b"
+    },
+    {
+      "path": "raw/first/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/first/stdout.txt",
+      "bytes": 2147,
+      "sha256": "a7e5187e0e94bc97a0a1d9ec23af96e7d8df15bf201ab7d3ed15896113c89e53"
+    },
+    {
+      "path": "raw/independent-schema/EVIDENCE.json",
+      "bytes": 132963,
+      "sha256": "6bb5150145204a4b430a6d7537f693ca2b8739df5f65ddf039319d85225477cb"
+    },
+    {
+      "path": "raw/independent-schema/PROCESS.json",
+      "bytes": 85,
+      "sha256": "f72416f49455fb2094b9a673d54190488f208964e37c7400f76ddab0b6e2ec6d"
+    },
+    {
+      "path": "raw/independent-schema/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/independent-schema/stdout.txt",
+      "bytes": 1069,
+      "sha256": "7479de76c61bb3b0a57e1fb8230e7a252de7d443a081476a02559ca37dbdfcd3"
+    },
+    {
+      "path": "raw/review/CONTRACT_REVIEW.json",
+      "bytes": 3513,
+      "sha256": "d3a64554870e4f2c925f0d1fde23ccface33e043eaa2271f80d5f3f927654dda"
+    },
+    {
+      "path": "raw/review/CONTRACT_REVIEW.pre-policy-base.json",
+      "bytes": 3452,
+      "sha256": "9badc3344c231734cbf5f9c1ace11be3b50fb1282aa6e597051cccec3814b909"
+    },
+    {
+      "path": "REPORT.txt",
+      "bytes": 4527,
+      "sha256": "a4067f92a396884fd11fbf57c6625c8df34968f41804632bef6087596bc076d6"
+    },
+    {
+      "path": "runners/launch.py",
+      "bytes": 1385,
+      "sha256": "90f5fbca4217028538fe7f851763f7147469e27808a63a77aa1f6e357cccaca1"
+    },
+    {
+      "path": "runners/legacy_cases.first.py",
+      "bytes": 7687,
+      "sha256": "8a1681a3eb0d72fb587489ea0d92cf5a9b4e1fbad47f8211e5c1e4823885e55a"
+    },
+    {
+      "path": "runners/legacy_cases.py",
+      "bytes": 7685,
+      "sha256": "0d809c2c598c1d0815c8b93d022ba6aa14cd7403234cf540ccbccc7e2ca3c0c4"
+    },
+    {
+      "path": "runners/review_contracts.py",
+      "bytes": 4279,
+      "sha256": "f68e6df96c98f06058101d264b76f2a2acc40d1ad7b18f1732015cf8b4096c14"
+    },
+    {
+      "path": "SUMMARY.json",
+      "bytes": 1973,
+      "sha256": "42d7025ba3b4e13635251c70b627f216632877c7a9ea1f654fe1687b7688699b"
+    }
+  ],
+  "source_match": [
+    {
+      "path": "backend/agent/thing_management_service.py",
+      "working_sha256": "a94e96a316cb1f4fab66d8cbfafeba338598ff72fff5f16e9ab0ca5ffcba6ae8",
+      "product_git_blob": "ba0a0a7ce2d03c679c657bd62441e37b8132d4d6",
+      "git_filtered_match": true
+    },
+    {
+      "path": "backend/agent/thing_reference_service.py",
+      "working_sha256": "8596cbfc5c84de356507747f8c589841f913c14b38089ae579bea32f8245c9a6",
+      "product_git_blob": "1f2b9654da23fbcff1475804ae73c8e2dd5293e7",
+      "git_filtered_match": true
+    },
+    {
+      "path": "backend/agent/thing_app_service.py",
+      "working_sha256": "40c8174a676b9dea10de14a699c3787a16a12d26057da42f96753f213b84c8eb",
+      "product_git_blob": "b7d04c70ae78b4c0e84ab684553bcd6ea4dd0cd6",
+      "git_filtered_match": true
+    },
+    {
+      "path": "backend/agent/thing_report_service.py",
+      "working_sha256": "4896dfbe2b2096c4ea6933ebd43f43f49825796d52cda001c148170007eb95a8",
+      "product_git_blob": "affaf2351d67688c7d8da9ec072649670586adf4",
+      "git_filtered_match": true
+    },
+    {
+      "path": "backend/agent/lv4/object_context.py",
+      "working_sha256": "1362fa00c97170738271b5d5f2af6e3a3a6e39b95a0798cdf1cc019195e94652",
+      "product_git_blob": "8c5e33dd25c3acec241832161ad7a2483adc7ba2",
+      "git_filtered_match": true
+    },
+    {
+      "path": "backend/agent/object_action_admission.py",
+      "working_sha256": "758b3eea5a2ac4dbf8a82fb795d3bde446e757dc666c4c0436ec04f8f7899db5",
+      "product_git_blob": "3206051a56027a20bc0b4d78e196b81c06697071",
+      "git_filtered_match": true
+    },
+    {
+      "path": "backend/agent/action_service.py",
+      "working_sha256": "de96efbe3ca6315bf2a8788b4e8362283b086431eecf114e6389ad7172dc45d7",
+      "product_git_blob": "a3b962d6ab3650dae3f1c9333cd87fbb822d5cf3",
+      "git_filtered_match": true
+    },
+    {
+      "path": "backend/chat_recovery_service.py",
+      "working_sha256": "c85af11eca398941011c0c0de4de853e8076aff8089361963abe72f926178406",
+      "product_git_blob": "b1b111b1947272225ccbbf493a8834a7fbe64817",
+      "git_filtered_match": true
+    },
+    {
+      "path": "backend/lv4_production_service.py",
+      "working_sha256": "8ed34ed13381fc9aae50b2af555af53bf4700e2ef8f99c72d0df5338f92ad47e",
+      "product_git_blob": "a2a2e6612fa4c1c2679a7d478d11657b0c47eeac",
+      "git_filtered_match": true
+    },
+    {
+      "path": "backend/evals/d2_object_acceptance_tests.py",
+      "working_sha256": "dc96dba9247614ded085213a368ab9690324ea5edc0a54deda8f1c00f941075f",
+      "product_git_blob": "503eb44cd57a08e3f60990abf5fa031762579ef1",
+      "git_filtered_match": true
+    }
+  ],
+  "reused_evidence": [
+    {
+      "path": "docs/BEHAVIOR_SUGGEST_SAFE_MODE.md",
+      "sha256": "b5de453eaf13f5eeb065e64dc621a8b49c873a6cf946c5371e72fb0550fb4fc8"
+    },
+    {
+      "path": "docs/C_LOCAL_ACCEPTANCE.md",
+      "sha256": "e7990650f8eacecd124cfc5b59b9bf3b52ad13d89ad0d12d1b59ca12d4cec21b"
+    },
+    {
+      "path": "docs/D2_OBJECT_LOCAL_ACCEPTANCE.md",
+      "sha256": "820a11f74dcf928b32af9bfa8b80a9697f8444c869a7387a12397e53814649c7"
+    },
+    {
+      "path": "docs/evidence/pg-residual-safety-20261204/REPORT.txt",
+      "sha256": "80fa5f94d63adf91afc585d0d13545ae89b773ec09bb8618f9052d96eaaba09c"
+    },
+    {
+      "path": "docs/evidence/pg-native-residual-20261204/REPORT.txt",
+      "sha256": "54184a8083abeba77a36783f19c8b32ee4d4368f83ace2bf235a6aa4fa37937e"
+    },
+    {
+      "path": "docs/evidence/ad-approved-execution-20261201/PG_RESULTS.aggregate-behavior-recovery-block.json",
+      "sha256": "ed0cb95008532ef22635daab691594bc75f90b4be876c3933d047ebc2d892ade"
+    },
+    {
+      "path": "docs/D2_OBJECT_DEEPENING.md",
+      "sha256": "9eaf17d2c27d66c8a851ceca2ab08bd8310403b34db814f136298b90758d55d0"
+    },
+    {
+      "path": "docs/D2_OBJECT_CONTEXT.md",
+      "sha256": "71ae1fa539c0f6760ced4c8c97954eac37e6360a678913117863e97c0b0e5ad9"
+    }
+  ],
+  "excluded": "No credentials, operating records, SQLite files or binary distributions",
+  "limits": "Static invariants are not new runtime PASS; new RAM tests are not certification of actual old records"
+}

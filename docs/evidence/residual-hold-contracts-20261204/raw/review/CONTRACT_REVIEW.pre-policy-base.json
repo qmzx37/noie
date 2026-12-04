@@ -1,0 +1,71 @@
+{
+  "product": "610c4b36c315ccbb307bef47649da66c19b6a549",
+  "new_paid_api_calls": 0,
+  "new_postgresql_runs": 0,
+  "static_source_checks": [
+    {
+      "path": "backend/lv4_production_service.py",
+      "function": "_future_suggest_operation",
+      "approved_reference": "a1532238c5860aa4443fc34ccb1e2ce689d57ad1",
+      "normalized_AST_equal": false,
+      "current_source_sha256": "8ed34ed13381fc9aae50b2af555af53bf4700e2ef8f99c72d0df5338f92ad47e",
+      "scope": "STATIC invariant/source reuse, not runtime/adoption PASS"
+    },
+    {
+      "path": "backend/chat_recovery_service.py",
+      "function": "bound_policy_deadline",
+      "approved_reference": "76afdc5ab1d15e43cdea15cf8b08786b9d787385",
+      "normalized_AST_equal": true,
+      "current_source_sha256": "c85af11eca398941011c0c0de4de853e8076aff8089361963abe72f926178406",
+      "scope": "STATIC invariant/source reuse, not runtime/adoption PASS"
+    }
+  ],
+  "original_behavior_recovery_evidence": {
+    "path": "docs/evidence/ad-approved-execution-20261201/PG_RESULTS.aggregate-behavior-recovery-block.json",
+    "sha256": "ed0cb95008532ef22635daab691594bc75f90b4be876c3933d047ebc2d892ade",
+    "diagnostics": [
+      {
+        "path": "$.recovery_material_diagnostic",
+        "evidence_complete": false,
+        "grounding_complete": true,
+        "recovery_policy": {
+          "version": "explicit-chat-recovery-v1",
+          "eligible_until": "2026-12-01T12:39:48.592889+00:00",
+          "max_age_seconds": 300
+        }
+      }
+    ],
+    "status": "original409 reused, not rerun"
+  },
+  "contracts": {
+    "safe_mode": "general free prose denied; supported bounded profiles do not authorize arbitrary prose or full adoption",
+    "behavior": "complete immutable evidence+grounding+policy required; missing historical aggregate dependencies cannot be fabricated",
+    "object_legacy": "missing thing_request_source_binding on older change history denies trust; no current-content backfill"
+  },
+  "decisions": {
+    "safe_mode": {
+      "status": "HOLD pending explicit adoption decision",
+      "recommended": "accept bounded restrictive mode and its documented unsupported-expression losses",
+      "alternative": "require separately approved source-bound expression coverage; no free-text re-enable"
+    },
+    "behavior": {
+      "status": "HOLD for incomplete aggregate Recovery support",
+      "recommended": "keep409 and exclude unavailable historical proofs from automatic Recovery; retain valid complete-material Recovery",
+      "alternative": "approve minimal full dependency snapshot contract for future results; old incomplete seals remain unrecoverable without genuine evidence"
+    },
+    "object_legacy": {
+      "status": "HOLD for unverified historical-data compatibility",
+      "recommended": "exclude unverified legacy chains from current inference/mutation while retaining audit and independent valid objects",
+      "alternative": "separately design owner-scoped quarantine/re-attestation as NEW evidence, never retroactive hashes or old Receipt reuse"
+    }
+  },
+  "evidence_reused": [
+    "docs/BEHAVIOR_SUGGEST_SAFE_MODE.md",
+    "docs/C_LOCAL_ACCEPTANCE.md",
+    "docs/D2_OBJECT_LOCAL_ACCEPTANCE.md",
+    "docs/evidence/pg-residual-safety-20261204/REPORT.txt",
+    "docs/evidence/pg-native-residual-20261204/REPORT.txt"
+  ],
+  "release": "BLOCKED",
+  "integration": "PARTIAL"
+}

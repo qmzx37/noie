@@ -1,0 +1,16 @@
+{
+  "product_source_match": "PASS10 files",
+  "product_changed": false,
+  "original_422_fixture_FAIL_preserved": true,
+  "local_unique_final_pass": 3,
+  "network_and_paid_attempts": 0,
+  "secret_marker_scan": "PASS",
+  "AST_JSON": {
+    "status": "PASS",
+    "scripts": 4,
+    "json_files": 10
+  },
+  "diff_check": "PASS; final staged git diff --check",
+  "TypeScript": "NOT_RUN; no product/mobile change",
+  "new_pg_model_iPhone_runs": 0
+}

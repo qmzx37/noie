@@ -1,0 +1,45 @@
+{
+  "product": "959bd7776cadc0627505ed4b958fbce2567b49bd",
+  "starting_head": "610c4b36c315ccbb307bef47649da66c19b6a549",
+  "product_changed": false,
+  "local_runs": [
+    {
+      "run": "first",
+      "pass": 2,
+      "fail": 1
+    },
+    {
+      "run": "independent-schema",
+      "pass": 1,
+      "fail": 0
+    }
+  ],
+  "unique_final_local_contracts": 3,
+  "actual_model": "NOT_RUN",
+  "real_legacy_data": "NOT_RUN",
+  "postgresql": "not started; previous13 PASS reused",
+  "safe_mode": "technical deny invariant/source reuse confirmed; full adoption HOLD",
+  "behavior": "original incomplete-evidence409 valid; missing aggregate Recovery support HOLD",
+  "object": "legacy gap rejected, independent valid reads/correction/withdrawal PASS; historical compatibility HOLD",
+  "policy_choices": {
+    "safe_mode": {
+      "status": "HOLD pending explicit adoption decision",
+      "recommended": "accept bounded restrictive mode and its documented unsupported-expression losses",
+      "alternative": "require separately approved source-bound expression coverage; no free-text re-enable"
+    },
+    "behavior": {
+      "status": "HOLD for incomplete aggregate Recovery support",
+      "recommended": "keep409 and exclude unavailable historical proofs from automatic Recovery; retain valid complete-material Recovery",
+      "alternative": "approve minimal full dependency snapshot contract for future results; old incomplete seals remain unrecoverable without genuine evidence"
+    },
+    "object_legacy": {
+      "status": "HOLD for unverified historical-data compatibility",
+      "recommended": "exclude unverified legacy chains from current inference/mutation while retaining audit and independent valid objects",
+      "alternative": "separately design owner-scoped quarantine/re-attestation as NEW evidence, never retroactive hashes or old Receipt reuse"
+    }
+  },
+  "new_paid_api_calls": 0,
+  "new_usd_cost": 0,
+  "release": "BLOCKED",
+  "integration": "PARTIAL"
+}
