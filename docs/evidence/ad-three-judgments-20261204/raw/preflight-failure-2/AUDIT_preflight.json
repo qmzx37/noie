@@ -1,0 +1,8 @@
+{
+  "blocked_network": 1,
+  "approved_connects": 0,
+  "approved_dns": 0,
+  "non_ram_db": 0,
+  "environment_file": 0,
+  "subprocess": 0
+}

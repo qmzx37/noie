@@ -1,0 +1,31 @@
+START Relationship-current-choice
+[noie] memory_path {"stage": "candidates", "counts": {"offered": 0, "kept": 0, "filtered": 0, "candidate_cap_hit": 0, "priority_applied": 0}}
+[noie] memory_path {"stage": "selection", "counts": {"offered": 0, "kept": 0, "below_threshold": 0, "duplicates": 0}}
+[noie] memory_path {"stage": "candidates", "counts": {"offered": 0, "kept": 0, "filtered": 0, "candidate_cap_hit": 0, "priority_applied": 0}}
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "50ceb26be80b99a90d06fa39"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "50ceb26be80b99a90d06fa39", "elapsed_ms": 2658.86}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "50ceb26be80b99a90d06fa39"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "50ceb26be80b99a90d06fa39", "elapsed_ms": 85.16}
+END Relationship-current-choice OBSERVED_REQUIRES_SEMANTIC_REVIEW
+START corrected-place-purpose-experience
+[noie] memory_path {"stage": "candidates", "counts": {"offered": 0, "kept": 0, "filtered": 0, "candidate_cap_hit": 0, "priority_applied": 0}}
+[noie] memory_path {"stage": "selection", "counts": {"offered": 0, "kept": 0, "below_threshold": 0, "duplicates": 0}}
+[noie] memory_path {"stage": "candidates", "counts": {"offered": 0, "kept": 0, "filtered": 0, "candidate_cap_hit": 0, "priority_applied": 0}}
+[noie] lv4_production {"event": "reply_selected", "outcome": "adopted", "reason": "adopted"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "94c763fc7bea0f2444070500"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "94c763fc7bea0f2444070500", "elapsed_ms": 3227.35}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "94c763fc7bea0f2444070500"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "94c763fc7bea0f2444070500", "elapsed_ms": 84.43}
+END corrected-place-purpose-experience OBSERVED_REQUIRES_SEMANTIC_REVIEW
+START corrected-experience-judgment
+[noie] memory_path {"stage": "candidates", "counts": {"offered": 0, "kept": 0, "filtered": 0, "candidate_cap_hit": 0, "priority_applied": 0}}
+[noie] memory_path {"stage": "selection", "counts": {"offered": 0, "kept": 0, "below_threshold": 0, "duplicates": 0}}
+[noie] memory_path {"stage": "candidates", "counts": {"offered": 0, "kept": 0, "filtered": 0, "candidate_cap_hit": 0, "priority_applied": 0}}
+[noie] lv4_production {"event": "reply_selected", "outcome": "deferred", "reason": "needs_input"}
+[noie] chat_bg {"event": "started", "task": "memory", "correlation": "6b515c8d959762085af0df9c"}
+[noie] chat_bg {"event": "returned", "task": "memory", "correlation": "6b515c8d959762085af0df9c", "elapsed_ms": 2530.15}
+[noie] chat_bg {"event": "started", "task": "agent", "correlation": "6b515c8d959762085af0df9c"}
+[noie] chat_bg {"event": "returned", "task": "agent", "correlation": "6b515c8d959762085af0df9c", "elapsed_ms": 68.61}
+END corrected-experience-judgment OBSERVED_REQUIRES_SEMANTIC_REVIEW
+{"requests": 612, "generations": 328, "input_tokens_counted_or_reserved": 4391763, "cost_upper_usd": 4.47827292, "halt": "approved_three_judgments_completed_no_more_calls", "active_case": null, "output_tokens_observed": 79047, "cap_generations_new": 256, "caps": {"requests": 680, "input_tokens": 10000000, "usd": 12.0, "output_per_call": 8192}}

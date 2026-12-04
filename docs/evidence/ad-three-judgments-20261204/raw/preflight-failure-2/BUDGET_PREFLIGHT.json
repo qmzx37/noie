@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "allocation": {
+    "requests": 54,
+    "generations": 27,
+    "input_tokens": 1436672,
+    "usd": 1.78725888
+  },
+  "input_16385_blocked_before_generation": true,
+  "input_16384_allowed": true,
+  "output_8193_blocked": true,
+  "unknown_usage_not_released": true,
+  "original_401_preserved": true,
+  "ledger_sha256": "33fa1fa38ed9b760d3f611a5548306aa87115884679ab8bcf5a85d049a7edcac",
+  "new_api": 0,
+  "scope": "Free in-memory budget/client checks, not actual model intelligence"
+}

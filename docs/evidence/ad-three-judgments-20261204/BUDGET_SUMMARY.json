@@ -1,0 +1,40 @@
+{
+  "start": {
+    "api": 576,
+    "generations": 307,
+    "input_counted_or_reserved": 4167376,
+    "model_input_observed": 1613629,
+    "model_output_observed": 74192,
+    "conservative_upper_usd": "4.24811904000000033695",
+    "usage_price_not_invoice": "0.087923060000000001504"
+  },
+  "added": {
+    "api": 36,
+    "generations": 21,
+    "input_counted_or_reserved": 224387,
+    "model_input_observed": 121944,
+    "model_output_observed": 4855,
+    "conservative_upper_usd": "0.2301538800000000286",
+    "usage_price_not_invoice": "0.00907628000000000060"
+  },
+  "cumulative": {
+    "api": 612,
+    "generations": 328,
+    "input_counted_or_reserved": 4391763,
+    "model_input_observed": 1735573,
+    "model_output_observed": 79047,
+    "conservative_upper_usd": "4.47827292000000036555",
+    "usage_price_not_invoice": "0.096999340000000002104"
+  },
+  "approved_increment_usd": "1.78725888",
+  "unused_allowance_usd": "1.5571049999999999714",
+  "actual_billing": "NOT_QUERIED; response usage-price calculation is not an invoice",
+  "halt": "approved_three_judgments_completed_no_more_calls",
+  "original401_retained": true,
+  "prefix_576_unchanged": true,
+  "new_probe_requests": 0,
+  "new_case_submissions": 3,
+  "each_case_once": true,
+  "SDK_retries": 0,
+  "reconsideration_generations": 0
+}

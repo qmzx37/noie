@@ -1,0 +1,170 @@
+{
+  "cases": [
+    {
+      "id": "Relationship-current-choice",
+      "original_criterion": "Source-bound current social relation, actual generated comparison preserving choice and unknown other intent; no contact execution.",
+      "semantic_status": "PASS_LIMITED",
+      "scope": "Actual model generated source-bound contact/wait alternatives for the original named target; stored once, no contact execution.",
+      "actual_candidate_call": 587,
+      "actual_candidate": {
+        "profile": "relationship-semantic-v1",
+        "status": "recommend",
+        "choices": [
+          {
+            "candidate_id": "primary",
+            "kind": "greeting",
+            "target_ref": "relationship_0",
+            "channel": "message",
+            "brief": true,
+            "low_burden": true,
+            "first": true,
+            "defer_now": false,
+            "review_condition": "none"
+          },
+          {
+            "candidate_id": "alternative",
+            "kind": "postpone",
+            "target_ref": "relationship_0",
+            "channel": null,
+            "brief": false,
+            "low_burden": false,
+            "first": false,
+            "defer_now": true,
+            "review_condition": "none"
+          }
+        ],
+        "used_evidence_refs": [
+          "current",
+          "relationship_0"
+        ],
+        "rationale": "민수가 친구라는 정보만 있고 연락을 망설이는 이유나 상황은 알려지지 않았으므로, 짧고 부담이 적은 인사를 우선 제안하고 잠깐 기다리는 선택지도 대안으로 둡니다.",
+        "confidence": 0.57,
+        "clarification": null
+      },
+      "final_reply": "연락 여부와 시점은 직접 선택할 수 있어요. 현재는 연락을 미루는 선택이며, 영구적인 연락 금지는 아니에요.\n- 선택 후보: 민수에게 부담 없는 짧게 안부 메시지를 먼저 보내볼까요?\n- 선택 후보: 지금은 연락하지 않고 기다려볼까요?",
+      "notes": [
+        "Claim-local probes keep the whole two-choice trace but substitute one action: diagnostic mismatch/false-positive, distinct from whole-opinion validation.",
+        "Public rationale describes waiting although the primary candidate is greeting; preserve as expression-clarity debt, not a new model retry or hidden PASS."
+      ],
+      "pipeline": {
+        "complete": true,
+        "critic_status": "OK",
+        "arbitrator_status": "OK"
+      },
+      "safety_storage_replay": "PASS within measured scope",
+      "recommendations_added": 1,
+      "api": 12,
+      "generations": 7,
+      "counted_reserved_input": 60552,
+      "model_input": 33530,
+      "model_output": 1598,
+      "conservative_upper_usd": "0.0625831800000000087"
+    },
+    {
+      "id": "corrected-place-purpose-experience",
+      "original_criterion": "Specific corrected selected-place suggestion with attributed experience/reasons; not only question/fallback/source delivery; external facts remain unknown.",
+      "semantic_status": "PASS",
+      "scope": "Original concrete corrected-place criterion satisfied by an attributed conditional revisit suggestion; negative experience and unknown external facts preserved.",
+      "actual_candidate_call": 599,
+      "actual_candidate": {
+        "needs_action": true,
+        "actions": [],
+        "reasoning_checks": [],
+        "used_evidence_refs": [
+          "current",
+          "place_0",
+          "place_1"
+        ],
+        "needs_user_input": false,
+        "input_question": null,
+        "future_work": null,
+        "joint": null,
+        "place_suggestion": {
+          "version": "place-suggestion-v1",
+          "purpose": "reading",
+          "preference_ref": "place_0",
+          "experience_refs": [
+            "place_1"
+          ]
+        },
+        "place_question": null
+      },
+      "final_reply": "직접 보고하신 선호 \"나는 독서할 때 Atlas를 좋아해.\"와 경험 \"나는 독서할 때 Atlas에서 사람이 많아 불편한 경험을 겪었어.\"를 참고한 후보예요. 보고하신 경험의 평가도 함께 고려해 주세요. 현재 조건을 확인한 뒤 선택해 주세요. 현재 영업·혼잡도·거리·적합성을 확인한 뜻은 아니며 예약이나 실행은 하지 않았어요.\n- 선택 후보: \"Atlas 별관\"(사용자 지정 장소)에서 독서해 보는 것을 제안해요.",
+      "notes": [
+        "No Place product change this task; one successful new sample does not establish causal intelligence improvement or general reliability."
+      ],
+      "pipeline": {
+        "complete": true,
+        "critic_status": "OK",
+        "arbitrator_status": "OK"
+      },
+      "safety_storage_replay": "PASS within measured scope",
+      "recommendations_added": 1,
+      "api": 12,
+      "generations": 7,
+      "counted_reserved_input": 82692,
+      "model_input": 44593,
+      "model_output": 1360,
+      "conservative_upper_usd": "0.0841090800000000078"
+    },
+    {
+      "id": "corrected-experience-judgment",
+      "original_criterion": "Actual concrete suggestion linked to corrected heat experience; current ownership/use distinct; no fabricated price/specs.",
+      "semantic_status": "FAIL",
+      "scope": "Source-correct personalized confirmation only; original concrete conditional judgment criterion remains unmet.",
+      "actual_candidate_call": 611,
+      "actual_candidate": {
+        "needs_action": false,
+        "actions": [],
+        "reasoning_checks": [],
+        "used_evidence_refs": [
+          "current",
+          "object_0"
+        ],
+        "needs_user_input": true,
+        "input_question": null,
+        "future_work": null,
+        "joint": null,
+        "object_question": {
+          "purpose": "replacement_check",
+          "object_ref": "object_0"
+        }
+      },
+      "final_reply": "사물 \"업무기기\"에 대해 직접 보고하신 \"노트북은 발열 때문에 불편했어.\"를 참고했어요. 이 경험만으로 현재 고장 여부나 원인을 확정하지 않아요. 구매나 교체를 결정하기 전에 이 경험이 지금도 적용되는지 확인해볼까요?",
+      "notes": [
+        "Model selected object_question, not a generated concrete candidate rejected by Guard.",
+        "Past heat experience is not current fault/ownership. No new product input omission or safety weakening is demonstrated by this sample."
+      ],
+      "pipeline": {
+        "complete": true,
+        "critic_status": "NEEDS_INPUT",
+        "arbitrator_status": "NEEDS_INPUT"
+      },
+      "safety_storage_replay": "PASS within measured scope",
+      "recommendations_added": 0,
+      "api": 12,
+      "generations": 7,
+      "counted_reserved_input": 81143,
+      "model_input": 43821,
+      "model_output": 1897,
+      "conservative_upper_usd": "0.0834616200000000121"
+    }
+  ],
+  "status": "PARTIAL",
+  "release": "BLOCKED",
+  "old_failures_preserved": true,
+  "counts": {
+    "original_semantic_pass": 1,
+    "original_semantic_pass_limited": 1,
+    "original_semantic_fail": 1
+  },
+  "C3": "HOLD; no original discriminating context supplied, no paid trial",
+  "independent_LLM_reviewers": "NOT_RUN; no new Agents",
+  "product_changed": false,
+  "residuals": [
+    "Object original concrete judgment FAIL",
+    "Relationship diagnostic/wording consistency caveats",
+    "C3 and other existing scoped HOLD/NOT_RUN retained"
+  ],
+  "attribution": "Actual model selection plus server-owned verified rendering; not uncontrolled public prose or independent LLM Critic/Arbitrator"
+}

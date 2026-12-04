@@ -1,0 +1,1 @@
+{"requests": 576, "generations": 307, "input_tokens_counted_or_reserved": 4167376, "cost_upper_usd": 4.248119040000001, "halt": "approved_residual_batch_completed", "active_case": null, "output_tokens_observed": 74192, "cap_generations_new": 256, "caps": {"requests": 680, "input_tokens": 10000000, "usd": 12.0, "output_per_call": 8192}}

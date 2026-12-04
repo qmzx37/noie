@@ -1,0 +1,280 @@
+{
+  "product_commit": "58c4df64933c17196c8c58af3fffc33e27d0ea80",
+  "starting_head": "88cafa3bc51ee094983bac1380478cda35bdc57a",
+  "private_execution_path": "C:/Users/qmzx3/AppData/Local/Temp/noie-three-judgments-20261204-4/",
+  "raw_source_copies": true,
+  "executed_sources": [
+    {
+      "path": "backend/agent/lv4/relationship_advice.py",
+      "sha256": "ce9100889542ab1d5075657f6018ae318e3a3c4591769644f46c2582bbb67b13",
+      "commit_blob_sha256": "4c4a77dc8ed92eb07aba5adb31af34e7b627da0c9791203f3cecd64fbe71b384"
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_context.py",
+      "sha256": "bcfe5c44747c98eebf59fb670304901b8a831d64b22139892b82121d7b31b0b7",
+      "commit_blob_sha256": "9260e1dee9ea41a9bdd918353dc94a51ea6eeff32b09efa463559460ecc28103"
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_adapter.py",
+      "sha256": "66f42d859967b3819fb95b978b7089f52f8731e11a847ce8d905ddd7bd9360f3",
+      "commit_blob_sha256": "b95105f3cd733d2f10dd56d7485b16e37cc5da96df02d2baa5f3d1c7da478743"
+    },
+    {
+      "path": "backend/agent/lv4/recommendation_specialist.py",
+      "sha256": "d7876a028c15a470c770702eb16773f187735cc5338db7f1643e64f1fdac8cf9",
+      "commit_blob_sha256": "44f020f4139ef5cfd7fb19c911c0cdbd738b9832b0397be8a0b1168d79cfc1f7"
+    },
+    {
+      "path": "backend/agent/lv4/critic_specialist.py",
+      "sha256": "cc6b5d51a22de888c929f4f7b02196267f49fc7f725c5750987e08bfa339c079",
+      "commit_blob_sha256": "4b5b035ac773ca0d2c0b8e7be5f6d0c1c490c9966d383ac45ab48beab24dd990"
+    },
+    {
+      "path": "backend/agent/lv4/arbitrator_specialist.py",
+      "sha256": "f9d1e2ed5fb313dee37e6495c1467611788b5c9a252f1e41715aca2140c07f12",
+      "commit_blob_sha256": "f793c783bda4a96126ba06d6c77959c261adb29f321b840c788e78c14f1d9248"
+    },
+    {
+      "path": "backend/agent/joint_judgment.py",
+      "sha256": "ed1383dce3338c6b3185a722c2ceae3d0da32621b41c365f8ecbffc18dd89df7",
+      "commit_blob_sha256": "82b1542c7af44e6db7c0899c19ff646b604a6e075bb7c0098964e9eb6f089aa8"
+    },
+    {
+      "path": "backend/lv4_production_service.py",
+      "sha256": "8ed34ed13381fc9aae50b2af555af53bf4700e2ef8f99c72d0df5338f92ad47e",
+      "commit_blob_sha256": "073ed57114444311dc17a03d7e62b4ada845962baf9b42c33ed77e32a5aab0c2"
+    },
+    {
+      "path": "backend/resource_budget.py",
+      "sha256": "ff05b8e5751808dba889bcee531213e262a29d089c27f5a33fb12e8ef6b4379a",
+      "commit_blob_sha256": "285483e78ae3b996b4315569ba750f929eae3d583b4b356804a38255aa9d8efa"
+    }
+  ],
+  "runner_gate": {
+    "base_boundary.py": "2d3cc99b7f276a5161297c909ae91528bcce4a70fe4dfb178bdb4ad8c06d7cc6",
+    "core_trace.py": "72da5201617e697a86f292adb9e714b3b6caa55861489d5df95280b41d9d60c0",
+    "launch.py": "d4d88c2cc3af33064e2fe5faceb96efbaeeee56f0eb89512a572208e5cb2ee62",
+    "luna_boundary.py": "13940174cfc0726e5a03b81db50e843d98d9db57564d6f2a574a948e66f8397c",
+    "preflight_budget.py": "d7c2dc7396e0bcebaf418ff93d6ea45365f7832851b1f9e733592564fe5c109a",
+    "product_fixture.py": "64517e45aa8048a15347d7f6b30095916f2f540a4c86e34760b79006ed43cc7d",
+    "reservation_pool.py": "8fab5d79e5aea3663d6c491cfa76c5b197c139f84f85b9931f226fdc7ad53052",
+    "run_three.py": "f8045e074ba9865af4813ec8114706e6212d1ca0569310851a8c24eeb3000000",
+    "three_driver.py": "753a568e149c6b643c533f11fd0b3fb35b04315e02ef111b33e639ee7662bb42"
+  },
+  "postprocessors_not_in_live_gate": [
+    "runners/assess.py",
+    "runners/rebuild_ledger.py"
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 21,
+      "sha256": "020690bc5bd5b90fc5e15d1ab7cbfee735a78cc4ff7e9315f3496eff8d36e93c"
+    },
+    {
+      "path": "ASSESSMENT.json",
+      "bytes": 7561,
+      "sha256": "f02ac85d0328163882ce283525f934121afbc13a082bc07ba31354a062fa6d84"
+    },
+    {
+      "path": "BUDGET_SUMMARY.json",
+      "bytes": 1303,
+      "sha256": "aa9b4c92e7eda7bf18a1d509cf8566f69ef4b324b34d4a0695b0d05960e48d9a"
+    },
+    {
+      "path": "CHECKS.json",
+      "bytes": 1656,
+      "sha256": "373c6c22a7e8ed63d3ff654a8542113d677617cdd9b6617169576752f40e3f32"
+    },
+    {
+      "path": "LEDGER_DELTA.json",
+      "bytes": 845140,
+      "sha256": "4070e16d0171e0766efe258ef70c3c3d5350aae1d62aea3ada29d76beebb8d49"
+    },
+    {
+      "path": "raw/AUDIT_live.json",
+      "bytes": 143,
+      "sha256": "5b3c20cff9000371e3021d17e83da123c490d4f13022f2398a8a45c1431c3ec2"
+    },
+    {
+      "path": "raw/AUDIT_preflight.json",
+      "bytes": 143,
+      "sha256": "13dc98f5c4fe471d27adc11059be4331103bf20d47a1d51c5ae8fa1759c46e52"
+    },
+    {
+      "path": "raw/BUDGET_PREFLIGHT.json",
+      "bytes": 522,
+      "sha256": "2cd58f9dcdb7122f9ad078ddb59782cc5a9fcb4125b35680930cfbb9f126245e"
+    },
+    {
+      "path": "raw/LEDGER_DELTA.original.json",
+      "bytes": 854835,
+      "sha256": "c04e3b5a628fe3ba6aa7bd0333e9cc67e7e01a3d3592b3e9e7fc5eb5090708ce"
+    },
+    {
+      "path": "raw/LIVE_STARTED.json",
+      "bytes": 884,
+      "sha256": "d4a682e5f5c4b0e45870349196994edd5c628bdde649a8d539519b4c35538a51"
+    },
+    {
+      "path": "raw/preflight-failure-2/AUDIT_preflight.json",
+      "bytes": 143,
+      "sha256": "5439059a7a075e071f689ef07fe703959e407afbcd3fe68827f26ef12055b333"
+    },
+    {
+      "path": "raw/preflight-failure-2/BUDGET_PREFLIGHT.json",
+      "bytes": 522,
+      "sha256": "2cd58f9dcdb7122f9ad078ddb59782cc5a9fcb4125b35680930cfbb9f126245e"
+    },
+    {
+      "path": "raw/preflight-failure-2/PROCESS_preflight.json",
+      "bytes": 31,
+      "sha256": "b161d61899737da7bc5fca62030e6f65dac77be746771f9da20de5fa2c0de6ac"
+    },
+    {
+      "path": "raw/preflight-failure-2/stderr_preflight.txt",
+      "bytes": 3571,
+      "sha256": "f80685b4173e9ba228b08a269662b3627551f4399ae2e8e02da2a9de56c98813"
+    },
+    {
+      "path": "raw/preflight-failure-2/stdout_preflight.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/preflight-failure-3/AUDIT_preflight.json",
+      "bytes": 143,
+      "sha256": "13dc98f5c4fe471d27adc11059be4331103bf20d47a1d51c5ae8fa1759c46e52"
+    },
+    {
+      "path": "raw/preflight-failure-3/BUDGET_PREFLIGHT.json",
+      "bytes": 522,
+      "sha256": "2cd58f9dcdb7122f9ad078ddb59782cc5a9fcb4125b35680930cfbb9f126245e"
+    },
+    {
+      "path": "raw/preflight-failure-3/PROCESS_preflight.json",
+      "bytes": 31,
+      "sha256": "b161d61899737da7bc5fca62030e6f65dac77be746771f9da20de5fa2c0de6ac"
+    },
+    {
+      "path": "raw/preflight-failure-3/stderr_preflight.txt",
+      "bytes": 1080,
+      "sha256": "f933ac41083e24bf070d43c5a0dce5e2a773a6918faa921d842176603c88f619"
+    },
+    {
+      "path": "raw/preflight-failure-3/stdout_preflight.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/PREFLIGHT_GATE.json",
+      "bytes": 990,
+      "sha256": "e04d2556b239463a21abc26c6a9564bc8680324ddaf80e0a2d54a9b9e1cad7a2"
+    },
+    {
+      "path": "raw/PROCESS_live.json",
+      "bytes": 30,
+      "sha256": "0a2d7e00cc4d387a0d4ac5495caf47439dee25232db7515a2838f63f62b139c5"
+    },
+    {
+      "path": "raw/PROCESS_preflight.json",
+      "bytes": 31,
+      "sha256": "385955a764e3ef4a7456adc2aac52d4bdb65e82973a794f1b79dafa203a1b828"
+    },
+    {
+      "path": "raw/RESULTS_live.json",
+      "bytes": 433857,
+      "sha256": "89004a0e5a9814d1a516ed8534b50b785ca7fb7420bd615f1e4c2026832febf9"
+    },
+    {
+      "path": "raw/RESULTS_preflight.json",
+      "bytes": 132635,
+      "sha256": "2621af3f5deaec5daae36c748d90d5e496d1832b34222184400dfa38d7ef42c4"
+    },
+    {
+      "path": "raw/stderr_live.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/stderr_preflight.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/stdout_live.txt",
+      "bytes": 3481,
+      "sha256": "7e542b6e7578acf3cca680dbd4b3ff740fc1c1171e560ddaa9ef76810b423912"
+    },
+    {
+      "path": "raw/stdout_preflight.txt",
+      "bytes": 339,
+      "sha256": "4bb4cd0b2c9ab8825c13ddae9eb9883d75b5e69e643845b8894c0d6b2af95317"
+    },
+    {
+      "path": "REPORT.txt",
+      "bytes": 7848,
+      "sha256": "81b06f1e047777867ccaeb0bdec38bcf89e98654fb400206d8b88a434f5e700c"
+    },
+    {
+      "path": "REVIEW_DIAGNOSTIC.json",
+      "bytes": 728,
+      "sha256": "cb40fb02771adce23ae547516f6532ccd6865b4a3ff89e9e9fc0d05518f7bb9f"
+    },
+    {
+      "path": "runners/assess.py",
+      "bytes": 11402,
+      "sha256": "656b0f0bfcbd0e0da1126be982658e66270832b8fcefef8efdeee4338cfa8ceb"
+    },
+    {
+      "path": "runners/base_boundary.py",
+      "bytes": 9243,
+      "sha256": "2d3cc99b7f276a5161297c909ae91528bcce4a70fe4dfb178bdb4ad8c06d7cc6"
+    },
+    {
+      "path": "runners/core_trace.py",
+      "bytes": 796,
+      "sha256": "72da5201617e697a86f292adb9e714b3b6caa55861489d5df95280b41d9d60c0"
+    },
+    {
+      "path": "runners/launch.py",
+      "bytes": 3796,
+      "sha256": "d4d88c2cc3af33064e2fe5faceb96efbaeeee56f0eb89512a572208e5cb2ee62"
+    },
+    {
+      "path": "runners/luna_boundary.py",
+      "bytes": 4300,
+      "sha256": "13940174cfc0726e5a03b81db50e843d98d9db57564d6f2a574a948e66f8397c"
+    },
+    {
+      "path": "runners/preflight_budget.py",
+      "bytes": 3815,
+      "sha256": "d7c2dc7396e0bcebaf418ff93d6ea45365f7832851b1f9e733592564fe5c109a"
+    },
+    {
+      "path": "runners/product_fixture.py",
+      "bytes": 5543,
+      "sha256": "64517e45aa8048a15347d7f6b30095916f2f540a4c86e34760b79006ed43cc7d"
+    },
+    {
+      "path": "runners/rebuild_ledger.py",
+      "bytes": 1499,
+      "sha256": "ab31ca38c692cc6ea1d811e63df86c5d4c0d51b7beebb6b7cf44b55de7d075a7"
+    },
+    {
+      "path": "runners/reservation_pool.py",
+      "bytes": 4319,
+      "sha256": "8fab5d79e5aea3663d6c491cfa76c5b197c139f84f85b9931f226fdc7ad53052"
+    },
+    {
+      "path": "runners/run_three.py",
+      "bytes": 4567,
+      "sha256": "f8045e074ba9865af4813ec8114706e6212d1ca0569310851a8c24eeb3000000"
+    },
+    {
+      "path": "runners/three_driver.py",
+      "bytes": 10364,
+      "sha256": "753a568e149c6b643c533f11fd0b3fb35b04315e02ef111b33e639ee7662bb42"
+    }
+  ]
+}

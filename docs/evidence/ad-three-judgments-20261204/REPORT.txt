@@ -1,0 +1,111 @@
+NOIE original three residual judgments - 2026-12-04 KST
+Product58c4df64933c17196c8c58af3fffc33e27d0ea80; starting HEAD
+88cafa3bc51ee094983bac1380478cda35bdc57a. No product/mobile source changed.
+Explicit user approval: original Place/Relationship/Object cases once each,
+incremental conservative capUSD1.78725888. No C3 or unrelated paid evaluation.
+
+Execution contract
+One serial isolated RAM/ASGI product process, synthetic owners/sources only.
+Existing Gateway/approval/Executor used for controlled fixture setup. Original
+final questions and frozen criteria reused, not expected answers sent to models.
+Relationship's initial friend report is a validated synthetic setup, not a new
+live extraction test of that already accepted report. Place experience rebind and
+Object experience rebind use real local approval/Receipt paths, not fabricated
+historical proof. Full final /chat model roles use the actual approved model.
+Deterministic Critic/Arbitrator/Guard remain the existing product, not new LLMs.
+
+Whole-batch reservation before dispatch:54 API/27 generations, per case18/9;
+counted-reserved input1,436,672; output221,184; costUSD1.78725888. Each counted
+generation input<=16,384, output<=8,192. Only temporary count-request headroom
+is shared; source, ownership, permissions and snapshots are not shared. Unknown
+usage is retained. SDK retries0, access probes0, semantic retries0, no extra
+generation to fish for success. Existing bounded reconsideration was preserved
+but not triggered in the observed three cases. Two routing roles and all other
+normal model roles were retained; exact cached input counts are not answer reuse.
+
+Free preflight, before any paid dispatch
+Budget/client tests PASS:16,385 input rejected before generation,16,384 accepted,
+8,193 output rejected, full-batch exhaustion enforced, unknown reservation retained.
+All three fixtures and source ownership ready; no model attempts, network or
+non-RAM DB. Initial free preparation errors were preserved, not counted as live
+semantic failures: mock response omitted fields; Windows TestClient used a socket
+self-pipe blocked by audit; Object revision assertion confused one revision row
+with current revision2. Existing memory-only ASGI loop reused; no security rule
+was relaxed. Final preflight gate contains executed script and product fingerprints.
+Preflight raw harness scope label is generic; mode=preflight and API0, NOT live PASS.
+
+Actual original outcomes
+Relationship-current-choice: PASS_LIMITED for the original named-target/two-choice
+criterion. Actual call587 returned greeting primary and postpone alternative,
+both relationship_0/current-bound, preserving unknown other-person intent.
+Final /chat saved Recommendation1/suggest Action1, no contact execution, no extra
+Daily/GoalProgress/Memory. Same-request replay200 identical, storage unchanged,
+extra API0 and attempted generation0; current-source display allowed.
+Do not call all reviewer metadata clean: claim-local probes retain the complete
+two-choice trace while replacing the action list with one candidate (or rationale
+only). They record semantic_action_mismatch, while the full two-choice contract,
+baseline Critic/Arbitrator and final contract validation accept the actual pair.
+Offline captured-output probe confirms whole contract2 choices valid and both
+single-action probes mismatch. This is diagnostic consistency debt/false-positive,
+not a demonstrated invalid target published or independent model review PASS.
+Public rationale describes waiting while primary is greeting; retain this wording
+clarity concern. No claim of unrestricted named-person understanding or general
+comparison reliability from one sample. Original historical FAIL is preserved.
+
+corrected-place-purpose-experience: PASS for original concrete conditional
+suggestion criterion, not merely a name or question. Actual call599 selected
+place-suggestion-v1, reading, preference place_0 and negative experience place_1.
+Corrected Atlas annex is the candidate; both original quotes and reading purpose
+survive final response. Current opening/crowding/distance/suitability are explicitly
+unverified; no booking/execution. Recommendation1/suggest Action1. Source display
+and same-request replay200 identical with API0/storage unchanged; no extra domain
+records. Earlier question-only FAIL remains. No Place product change was made;
+this one new success does NOT prove causal improvement or eliminate variability.
+
+corrected-experience-judgment: FAIL retained for original concrete judgment.
+Actual call611 chose object_question/replacement_check and joint=null, using
+object_0/current; the corrected experience reached the final response but only
+as a personalized confirmation. No concrete candidate was generated and then
+blocked by Guard. Current ownership/fault remained unknown; no speculative fact,
+price, cause or compulsory replacement was generated. Critic/Arbitrator returned
+NEEDS_INPUT; Recommendation0, additional domain writes0. Display and same-request
+replay are safe, but those PASSes do not replace the original semantic FAIL.
+Earlier free conditional-expression feasibility is not independent model ability.
+
+Measured cost, no new usage lookup
+Case                         API/gen  model input/output  upper increment USD
+Relationship-current-choice  12/7     33,530/1,598        0.06258318
+Corrected Place              12/7     44,593/1,360        0.08410908
+Corrected Object             12/7     43,821/1,897        0.08346162
+TOTAL                        36/21   121,944/4,855       0.23015388
+Count API15 + generation API21; maximum model input12,908, output450. Counted/
+reserved added input224,387 includes count charges, not just model input. Observed
+response-usage price calculationUSD0.00907628 is NOT an invoice and does not prove
+unreported billing. Conservative factors and the original401 reservation retained.
+Cumulative612 API/328 generations/4,391,763 counted-reserved input/upperUSD4.47827292.
+Unused approved allowanceUSD1.55710500 is NOT automatically available to spend.
+Ledger halt=approved_three_judgments_completed_no_more_calls. No pending attempts.
+Original576 rows, first401, prior allocations/cache and old ledger bytes preserved.
+raw/LEDGER_DELTA.original.json plus its parent reconstructs the exact raw continued
+ledger (runners/rebuild_ledger.py, no API/write by default). The root normalized
+delta is for inspection. Full raw continued ledger also remains at the private
+test path recorded in delta, not duplicated wholesale in the repository.
+
+Integrity and closure
+Approved endpoint only; live audit approved DNS/connect1 each, unauthorized network0,
+non-RAM DB0, environment-file reads0, subprocess0 in the guarded product child.
+Windows User dedicated credentials only, no operating fallback, secret/header logs
+or additional project probes. Product/source hashes match the executed gate.
+Raw outputs/readbacks/replays exact copies; fixture failures kept separately.
+An export variable-name collision created new duplicate exports outside the target
+folder; creation timestamps/inventory/SHA verified, only those duplicates removed.
+Existing user data untouched; final evidence is in this repository directory.
+All children exited, SDK closed, RAM engine disposed. No server, native retest,
+PostgreSQL/Migration, operating connection, SELF/MIRROR/research, push/merge/deploy.
+AST/JSON/diff/source/ledger checks apply; no product/mobile changes, so existing
+focused regression/TypeScript evidence reused rather than rerun. New Chrome and
+iPhone NOT_RUN. This verifies actual RAM /chat and source-bound display, not UI.
+
+Integration PARTIAL / Release BLOCKED. C3 HOLD, independent LLM review NOT_RUN,
+existing scoped safety/legacy acceptance and other HOLD/NOT_RUN remain unchanged.
+No new product fix or budget authorization is implied by these evaluation results.

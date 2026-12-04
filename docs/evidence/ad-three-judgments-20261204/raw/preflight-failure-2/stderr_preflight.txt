@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy;sys.path.insert(0,sys.argv.pop(1));sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name='__main__')
+                                                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\docs\evidence\ad-three-judgments-20261204\runners\run_three.py", line 66, in <module>
+    exec(compile(ast.fix_missing_locations(ast.Module(body=nodes,type_ignores=[])),str(source),'exec'),globals())
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\docs\evidence\ad-core-four-20261202\runners\core_model_run.py", line 1, in <module>
+    import sys
+  File "<string>", line 75, in <module>
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\docs\evidence\ad-three-judgments-20261204\runners\product_fixture.py", line 48, in operate
+    return self.apply(self.plan(kind,intent,mode,args,self.message(text),approve))
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\docs\evidence\ad-three-judgments-20261204\runners\product_fixture.py", line 25, in plan
+    plans=self.post('/agent/tool-plan',dict(actions=[dict(type=kind,intent=intent,mode=mode,
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        reason='Explicit synthetic fixture request',confidence=.95,requires_confirmation=approve,execution_order=1,arguments=args)]))['plans']
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\qmzx3\noie-worktrees\ad-integration-20261130\docs\evidence\ad-three-judgments-20261204\runners\product_fixture.py", line 14, in post
+    self.log.append(dict(path=path,body=body,status=r.status_code,response=r.json()))
+                                                                           ~~~~~~^^
+  File "C:\Users/qmzx3/AppData/Roaming/Python/Python314/site-packages\httpx\_models.py", line 832, in json
+    return jsonlib.loads(self.content, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Python314\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\json\decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Exception ignored while calling deallocator <function BaseEventLoop.__del__ at 0x000001415BEAB110>:
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\base_events.py", line 760, in __del__
+    self.close()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 778, in _close_self_pipe
+    self._ssock.close()
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'

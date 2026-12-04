@@ -1,0 +1,14 @@
+{
+  "scope": "Observed offline captured-output probe during this task; not a new live model evaluation",
+  "case": "Relationship-current-choice",
+  "whole_contract_choices": 2,
+  "single_candidate_probes": [
+    "semantic_action_mismatch",
+    "semantic_action_mismatch"
+  ],
+  "source": "backend/agent/lv4/critic_claims.py:review_claims retains whole contextual_selection trace in candidate/rationale probes",
+  "whole_check": "backend/agent/lv4/relationship_advice.py:semantic_review accepts the original complete two-choice opinion",
+  "new_api": 0,
+  "product_changed": false,
+  "disposition": "Preserve diagnostic false-positive/consistency caveat; not independent LLM Critic PASS, not proof of invalid target admission"
+}
