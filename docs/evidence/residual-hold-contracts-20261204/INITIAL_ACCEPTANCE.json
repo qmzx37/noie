@@ -1,0 +1,66 @@
+{
+  "date_kst": "2026-12-04",
+  "authority": "Explicit user approval of three initial-product limited acceptance policies in this session",
+  "product": "959bd7776cadc0627505ed4b958fbce2567b49bd",
+  "evidence_baseline": "4d79fea6ccb68357dfd845d11cf6c827c48cc3e7",
+  "decision_document": "docs/INITIAL_PRODUCT_POLICY_ACCEPTANCE.md",
+  "policies": [
+    {
+      "area": "Safe Mode",
+      "decision": "POLICY_ACCEPTED_LIMITED",
+      "scope": "Accept current safety and expression limitations for initial product only",
+      "permanent_restriction": false,
+      "technical_status": "Existing bounded evidence reused; no new runtime PASS",
+      "follow_up": "Improve approved expression coverage without weakening safety",
+      "unsupported_features_declared_complete": false
+    },
+    {
+      "area": "Behavior",
+      "decision": "POLICY_ACCEPTED_LIMITED",
+      "scope": "Retain Recovery 409 for incomplete historical evidence; do not fabricate old Receipts",
+      "technical_status": "Complete-material Recovery evidence reused; historical incomplete-evidence recovery remains unsupported",
+      "original_409_failure_preserved": true,
+      "unsupported_features_declared_complete": false
+    },
+    {
+      "area": "Object",
+      "decision": "POLICY_ACCEPTED_LIMITED",
+      "scope": "Exclude unverifiable legacy history from current judgment; retain audit; no speculative backfill",
+      "technical_status": "OL01/02 first-run PASS and OL03 separate rerun PASS reused; no legacy compatibility implementation",
+      "legacy_compatibility_hold_preserved": true,
+      "unsupported_features_declared_complete": false
+    }
+  ],
+  "initial_scope_adoption_decisions": "RESOLVED_BY_USER_POLICY; not technical completion",
+  "historical_records_rewritten": false,
+  "integration": "PARTIAL",
+  "release": "BLOCKED",
+  "remaining": {
+    "place_concrete_personalization": "FAIL",
+    "C3_original_live_discriminating_context": "HOLD",
+    "C3_original_live_execution": "NOT_RUN",
+    "Relationship_current_choice": "FAIL",
+    "Object_corrected_experience_judgment": "FAIL",
+    "independent_actual_model_reviewer_reasoning": "NOT_RUN; evaluation claim limitation, not authorization for new Agents",
+    "new_matched_baseline_comparison": "NOT_RUN",
+    "sealed_shared_response_partial_reuse": "HOLD"
+  },
+  "paid_execution_authorized": false,
+  "new_api_requests": 0,
+  "new_cost_usd": "0",
+  "ledger_preserved": {
+    "api_requests": 576,
+    "generations": 307,
+    "input_counted_or_reserved": 4167376,
+    "conservative_upper_usd": "4.24811904",
+    "first_401_reservation_retained": true,
+    "billing": "NOT_QUERIED; historical usage-price calculation is not an invoice"
+  },
+  "scope_controls": {
+    "product_change": false,
+    "new_tests_or_runtime_evaluations": false,
+    "new_Agents_or_UI": false,
+    "operating_access": false,
+    "push_merge_deploy": false
+  }
+}
